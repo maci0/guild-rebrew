@@ -1,0 +1,140 @@
+{
+ "id": "ui-d2-choose-opponents-dialog",
+ "title": "New game: opponent starting bonus",
+ "level": 3,
+ "parent": "ui-d2-choose-city-dialog",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Shows one five step gauge per opponent slot, preset from cm_StartingBonusChoices. Any close writes the gauge values back.",
+ "sources": [
+  {
+   "function": "d2_RunChooseOpponentsDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c",
+   "module": "GOLDTL",
+   "va": "0x0053eb60",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "n",
+   "role": "input",
+   "type": "int",
+   "init": 3,
+   "min": 0,
+   "max": 16,
+   "doc": "Argument: number of opponent gauges."
+  },
+  {
+   "name": "stored",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Entries of cm_StartingBonusChoices written on exit."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseOpponentsDialog(n)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-ok",
+   "label": "OK list item (text 0x7d)",
+   "doc": "The player presses the OK entry."
+  },
+  {
+   "id": "key-esc",
+   "label": "Esc (scancode 1)",
+   "doc": "The player presses Esc."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "open",
+   "label": "Gauges shown",
+   "doc": "Header text 0x42c5. Gauge labels are g_14b5e38 plus the letters A, B, C and so on."
+  },
+  {
+   "id": "closed",
+   "label": "Values stored",
+   "kind": "final",
+   "doc": "The gauge positions are kept as the opponents' starting bonus."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "open",
+   "calls": [
+    "d2_LoadForm",
+    "d2_AddWindowValueGauge",
+    "d2_SetElementValue",
+    "d2_SetValueGaugeStepLabels"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseOpponentsDialog.c:73"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "click-ok",
+   "actions": [
+    "stored = n"
+   ],
+   "calls": [
+    "d2_GetControlValue",
+    "d2_DestroyForm"
+   ],
+   "doc": "The player confirms the opponent settings.",
+   "src": "d2_RunChooseOpponentsDialog.c:94"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "key-esc",
+   "actions": [
+    "stored = n"
+   ],
+   "calls": [
+    "d2_GetControlValue",
+    "d2_DestroyForm"
+   ],
+   "doc": "The player presses Esc to leave the dialog.",
+   "src": "d2_RunChooseOpponentsDialog.c:93"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "right-click",
+   "actions": [
+    "stored = n"
+   ],
+   "calls": [
+    "d2_GetControlValue",
+    "d2_DestroyForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChooseOpponentsDialog.c:93"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "There is no cancel path: every exit stores the values (lines 98 to 100).",
+  "GOLD has status SIZE_MISMATCH and uses accept action 0; this machine follows the GoldTL and GoldDETL body (RELOC)."
+ ]
+}

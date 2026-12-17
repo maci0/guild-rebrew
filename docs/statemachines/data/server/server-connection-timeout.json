@@ -1,0 +1,180 @@
+{
+  "id": "server-connection-timeout",
+  "title": "Server connection idle deadline",
+  "level": 4,
+  "parent": "server-connection-slot",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed.",
+  "stateVar": "*(unsigned int*)(conn + 0x150)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_AcceptConnections",
+      "module": "SERVER",
+      "va": "0x1000a080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_ReceivePacketHeader",
+      "module": "SERVER",
+      "va": "0x1000a340",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_SendPlayerData",
+      "module": "SERVER",
+      "va": "0x1000a490",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "GetTickCount() in ms."
+    },
+    {
+      "name": "deadline",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Dword at conn + 0x150."
+    },
+    {
+      "name": "closed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_ClosePlayerConnection was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "Connection accepted",
+      "doc": "A client connected and got this slot."
+    },
+    {
+      "id": "recv-data",
+      "label": "Body recv returned data",
+      "doc": "The rest of a packet arrived from the client."
+    },
+    {
+      "id": "send-data",
+      "label": "send returned more than 0",
+      "doc": "The client's socket accepted outgoing bytes."
+    },
+    {
+      "id": "recv-zero",
+      "label": "recv returned 0",
+      "doc": "A read on the client's socket returned nothing."
+    },
+    {
+      "id": "send-zero",
+      "label": "send returned 0",
+      "doc": "A write on the client's socket accepted nothing."
+    }
+  ],
+  "initial": "unarmed",
+  "states": [
+    {
+      "id": "unarmed",
+      "label": "Slot free",
+      "doc": "No client sits in this slot, so nothing is timed."
+    },
+    {
+      "id": "armed",
+      "label": "Deadline armed",
+      "doc": "The client is given five minutes (300000 ms) to show activity."
+    },
+    {
+      "id": "expired",
+      "label": "Timed out",
+      "doc": "Log \"Connection timed out.\", cm_ClosePlayerConnection, return -1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unarmed",
+      "to": "armed",
+      "event": "accept",
+      "actions": [
+        "deadline = now + 0x493e0"
+      ],
+      "src": "server.c:1078",
+      "doc": "A new client starts with a fresh five minute allowance."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "recv-data",
+      "actions": [
+        "deadline = now + 0x493e0"
+      ],
+      "src": "server.c:1216",
+      "doc": "Data from the client proves it is alive and restarts the allowance."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "send-data",
+      "actions": [
+        "deadline = now + 0x493e0"
+      ],
+      "src": "server.c:1267",
+      "doc": "Data accepted by the client's socket restarts the allowance."
+    },
+    {
+      "from": "armed",
+      "to": "expired",
+      "event": "recv-zero",
+      "guard": "deadline < now",
+      "actions": [
+        "closed = 1"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:1165",
+      "doc": "The client was silent for more than five minutes and is dropped."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "recv-zero",
+      "src": "server.c:1165",
+      "doc": "Nothing arrived, but the allowance has not run out."
+    },
+    {
+      "from": "armed",
+      "to": "expired",
+      "event": "send-zero",
+      "guard": "deadline < now",
+      "actions": [
+        "closed = 1"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:1251",
+      "doc": "Nothing could be sent for more than five minutes and the client is dropped."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "send-zero",
+      "src": "server.c:1249",
+      "doc": "Nothing could be sent, but the allowance has not run out."
+    }
+  ],
+  "notes": [
+    "The comparisons are unsigned in the code. The simulator compares signed 32 bit values.",
+    "A recv or send that fails with WSAEWOULDBLOCK does not test the deadline, so an idle but open connection is only closed through a 0 result."
+  ]
+}

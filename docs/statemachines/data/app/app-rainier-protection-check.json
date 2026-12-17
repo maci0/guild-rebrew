@@ -1,0 +1,162 @@
+{
+  "id": "app-rainier-protection-check",
+  "title": "math64.dll copy protection probe",
+  "level": 2,
+  "parent": "app-overview",
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and checks the returned number with a small fixed calculation. main_VerifyMath64Protection ends the process with exit(-1) when the check fails.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c",
+      "function": "main_RunRainierProtectionCheck",
+      "module": "GOLDTL",
+      "va": "0x00544a90",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "dll_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "LoadLibraryA(\"math64.dll\") succeeded."
+    },
+    {
+      "name": "export_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GetProcAddress(\"_Rainier@0\") succeeded."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 2000,
+      "doc": "Number returned by _Rainier@0."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value: 0 passed, -1 failed."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "Next step",
+      "doc": "The next step of the copy protection check runs during program start."
+    }
+  ],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "Not checked",
+      "doc": "The check has not run yet in this process."
+    },
+    {
+      "id": "loaded",
+      "label": "math64.dll loaded",
+      "doc": "The protection library is in memory."
+    },
+    {
+      "id": "called",
+      "label": "Value received",
+      "doc": "_Rainier@0 returned its number."
+    },
+    {
+      "id": "passed",
+      "label": "Check passed",
+      "doc": "The library is released and the game starts normally.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Check failed",
+      "doc": "The caller ends the program. When the DLL is missing the player first sees a German message box asking to close antivirus programs and start Die Gilde Gold-Edition again.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "loaded",
+      "event": "run",
+      "guard": "dll_found",
+      "calls": [
+        "LoadLibraryA"
+      ],
+      "doc": "The library was found next to the game.",
+      "src": "main_RunRainierProtectionCheck.c:23"
+    },
+    {
+      "from": "start",
+      "to": "failed",
+      "event": "run",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The library is missing or blocked; an error box with the title Fehler is shown.",
+      "src": "main_RunRainierProtectionCheck.c:52"
+    },
+    {
+      "from": "loaded",
+      "to": "called",
+      "event": "run",
+      "guard": "export_found",
+      "doc": "The check function is called.",
+      "src": "main_RunRainierProtectionCheck.c:35"
+    },
+    {
+      "from": "loaded",
+      "to": "failed",
+      "event": "run",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "FreeLibrary"
+      ],
+      "doc": "The library has no _Rainier@0 export, so it is not the expected file.",
+      "src": "main_RunRainierProtectionCheck.c:28"
+    },
+    {
+      "from": "called",
+      "to": "passed",
+      "event": "run",
+      "guard": "value * 3 + 0x14 - 0x177d == 10",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "FreeLibrary"
+      ],
+      "doc": "The value matches: three times the value must equal 0x1773, so the expected return is 0x7d1 (2001).",
+      "src": "main_RunRainierProtectionCheck.c:49"
+    },
+    {
+      "from": "called",
+      "to": "failed",
+      "event": "run",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The value is wrong. The library stays loaded on this path.",
+      "src": "main_RunRainierProtectionCheck.c:47"
+    }
+  ],
+  "notes": [
+    "The function is compiled without optimisation (#pragma optimize off), which is why the arithmetic is kept as written: j ends as 0x3e7 + 10 * 100 + 0xf9e + 0x10 = 0x177d.",
+    "The default of the value input (0x7d0) fails the check; 0x7d1 passes.",
+    "Only GoldTL has this function (0x544a90). Where main_VerifyMath64Protection is called from was not searched."
+  ]
+}

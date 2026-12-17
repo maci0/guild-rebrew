@@ -1,0 +1,188 @@
+{
+  "id": "game-server",
+  "title": "The game server from start to exit",
+  "level": 0,
+  "parent": null,
+  "subsystem": "server",
+  "kind": "lifecycle",
+  "summary": "What the server does in a network game: it opens its port, collects players in the lobby, takes the savegame from the host, hands it to the other players and then runs the shared world until it is stopped.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "saved_game",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The host continues a saved network game, so the other players already have the file."
+    },
+    {
+      "name": "players",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of players connected to the server.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "max_players",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Number of players the host asked for. The lobby ends when all of them are there and ready.",
+      "min": 1,
+      "max": 8
+    },
+    {
+      "name": "clients_run",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The server has told all clients to start playing."
+    }
+  ],
+  "events": [
+    {
+      "id": "ready",
+      "label": "step done",
+      "doc": "The work of the current phase is finished."
+    },
+    {
+      "id": "player-joins",
+      "label": "player joins",
+      "doc": "A client connects to the server and introduces itself."
+    },
+    {
+      "id": "all-ready",
+      "label": "all players ready",
+      "doc": "Every connected player has reported ready."
+    },
+    {
+      "id": "shutdown",
+      "label": "server stopped",
+      "doc": "The hosting client asks the server thread to end."
+    }
+  ],
+  "initial": "starting",
+  "states": [
+    {
+      "id": "starting",
+      "label": "Server start",
+      "doc": "The thread reads its settings, sets up its memory and opens the listen port.",
+      "machine": "server-startup-init"
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby",
+      "doc": "The server announces the session on the network and accepts players.",
+      "machine": "server-lobby-loop"
+    },
+    {
+      "id": "receive",
+      "label": "Receive world from host",
+      "doc": "The host uploads the savegame that holds the start of the world.",
+      "machine": "server-save-upload"
+    },
+    {
+      "id": "relay",
+      "label": "Send world to players",
+      "doc": "The server passes the savegame on to the other players.",
+      "machine": "server-save-relay"
+    },
+    {
+      "id": "waiting",
+      "label": "Wait for players",
+      "doc": "Each client loads the world and creates its player character.",
+      "machine": "server-connection-slot"
+    },
+    {
+      "id": "running",
+      "label": "Game running",
+      "doc": "The server advances the clock and checks, applies and distributes the commands of all players.",
+      "machine": "server-game-loop-tick"
+    },
+    {
+      "id": "stopped",
+      "label": "Server stopped",
+      "doc": "The thread has ended and the sockets are gone with the process or the cleanup.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "starting",
+      "to": "lobby",
+      "event": "ready",
+      "doc": "The port is open and players can connect."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "player-joins",
+      "guard": "players < max_players",
+      "actions": [
+        "players = players + 1"
+      ],
+      "doc": "One more player sits in the lobby."
+    },
+    {
+      "from": "lobby",
+      "to": "receive",
+      "event": "all-ready",
+      "guard": "players >= max_players",
+      "doc": "Everybody is there and ready. The host now sends the world."
+    },
+    {
+      "from": "receive",
+      "to": "relay",
+      "event": "ready",
+      "guard": "!saved_game",
+      "doc": "A new game: the other players need the world from the server."
+    },
+    {
+      "from": "receive",
+      "to": "running",
+      "event": "ready",
+      "guard": "saved_game",
+      "actions": [
+        "clients_run = 1"
+      ],
+      "doc": "A saved game: the players and their own copies of the file already exist, so the server gives the start signal at once."
+    },
+    {
+      "from": "relay",
+      "to": "waiting",
+      "event": "ready",
+      "doc": "All players have received the world."
+    },
+    {
+      "from": "waiting",
+      "to": "running",
+      "event": "ready",
+      "actions": [
+        "clients_run = 1"
+      ],
+      "doc": "Every client has created its player character and the server gives the start signal."
+    },
+    {
+      "from": "running",
+      "to": "stopped",
+      "event": "shutdown",
+      "actions": [
+        "clients_run = 0"
+      ],
+      "doc": "The host ends the game."
+    }
+  ],
+  "notes": [
+    "This machine joins the main phases of ServerMainThread. The linked machines contain every branch, including the error paths."
+  ]
+}

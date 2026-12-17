@@ -1,0 +1,269 @@
+{
+  "id": "ai-start-theater",
+  "title": "AI method 0x46 Theater (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x46: stage a play (Theater). It needs an owned category 0x1f building with object 0x27f and no active action 0xa0, caps the play size by building level and the actor's action points (+0x194), and rolls the size.",
+  "sources": [
+    {
+      "function": "ai_StartTheater",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartTheater.c",
+      "module": "GOLDTL",
+      "va": "0x004abbe0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x46."
+    },
+    {
+      "name": "a3",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "stat_level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_CheckStatLevel(entity, 0xe)."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "x194",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Action points of the actor (field +0x194)."
+    },
+    {
+      "name": "best",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "values": {
+        "0": "none",
+        "4": "4",
+        "7": "7"
+      },
+      "doc": "Best building value: 7 for prototype level 2, 4 otherwise, 0 when no building qualifies."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 9,
+      "doc": "gm_RandomMod(cap)."
+    },
+    {
+      "name": "cap",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "best limited by the action points: 10 for 4 or more, 7 for 3, 4 below."
+    },
+    {
+      "name": "size",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to action+0xc."
+    },
+    {
+      "name": "tier",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to action+0x10: 2 for size < 4, 3 for 4..6, 4 for >= 7."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartTheater. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartTheater()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Preconditions",
+      "kind": "choice",
+      "doc": "A play needs skill 0xe, at least 2 action points (+0x194), a top-level or own call, and is not for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+    },
+    {
+      "id": "c-building",
+      "label": "Free theater building?",
+      "kind": "choice",
+      "doc": "The play is staged in an own category 0x1f building with object 0x27f where no play (action 0xa0) is running. A level 2 building allows a bigger play."
+    },
+    {
+      "id": "c-cap",
+      "label": "Cap by action points",
+      "kind": "choice",
+      "doc": "The actor's points limit how big the play may be."
+    },
+    {
+      "id": "c-roll",
+      "label": "Roll size",
+      "kind": "choice",
+      "doc": "The size of the play is rolled below the cap and mapped to a tier."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x46)",
+      "value": "0x46",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartTheater.c:21",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartTheater.c:21",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartTheater.c:21",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "(a1 != 0x46 && a1 != 0) || a3 != 0 || stat_level == 0 || kind3 || x194 < 2",
+      "calls": [
+        "gm_CheckStatLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartTheater.c:34",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-building",
+      "src": "ai_StartTheater.c:34",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "best == 0",
+      "calls": [
+        "gm_QueryEntities",
+        "he_HasActiveAction0xa0"
+      ],
+      "returns": "0",
+      "src": "ai_StartTheater.c:66",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-building",
+      "to": "c-cap",
+      "src": "ai_StartTheater.c:69",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-cap",
+      "to": "c-roll",
+      "guard": "x194 >= 4",
+      "actions": [
+        "cap = min(best, 10)"
+      ],
+      "src": "ai_StartTheater.c:70",
+      "doc": "With 4 or more points the building alone limits the size."
+    },
+    {
+      "from": "c-cap",
+      "to": "c-roll",
+      "guard": "x194 >= 3",
+      "actions": [
+        "cap = min(best, 7)"
+      ],
+      "src": "ai_StartTheater.c:75",
+      "doc": "With 3 points the size is capped at 7."
+    },
+    {
+      "from": "c-cap",
+      "to": "c-roll",
+      "actions": [
+        "cap = min(best, 4)"
+      ],
+      "src": "ai_StartTheater.c:79",
+      "doc": "With 2 points the size is capped at 4."
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "actions": [
+        "size = rnd % cap",
+        "tier = size < 4 ? 2 : (size >= 7 ? 4 : 3)",
+        "ret = 0x46"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0x46",
+      "doc": "The character will stage a play of the rolled size. action = {type 7, +4 building id, +0xc size, +0x10 tier}.",
+      "src": "ai_StartTheater.c:82"
+    }
+  ],
+  "notes": [
+    "best is 4 or 7, so the cap of 10 at line 70 never applies and tier 4 (size >= 7) cannot occur."
+  ]
+}

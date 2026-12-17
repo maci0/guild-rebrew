@@ -1,0 +1,181 @@
+{
+  "id": "becircen-action",
+  "title": "Becircen action",
+  "level": 4,
+  "parent": "privilege-request",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "Becircen (charm) raises a target's favor toward the actor for 1 to 5 points. NPCs apply it from the request. The player opens a target picker whose callback d2_ShowBecircenDialog finishes the action.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleBecircen.c",
+      "function": "gm_HandleBecircen",
+      "module": "GOLDTL",
+      "va": "0x005d70c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity kind byte +2 is 6 or 7 (human player, local or remote)."
+    },
+    {
+      "name": "ap",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 20,
+      "doc": "Entity field +0x194, action points."
+    },
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Request field +4, the action points the AI wants to spend."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(request +0x214) is not null: the person to charm exists."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "gm_HandleBecircen(entity, request)",
+      "doc": "The Becircen privilege handler runs the action."
+    },
+    {
+      "id": "picked",
+      "label": "target picked",
+      "doc": "d2_OpenTargetPicker returns nonzero: the player chose a person."
+    },
+    {
+      "id": "picker-cancelled",
+      "label": "picker cancelled",
+      "doc": "The player left the target picker without a choice."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The action has not been started."
+    },
+    {
+      "id": "branch",
+      "label": "NPC or player",
+      "doc": "AI persons act at once from the request data. The human player is asked through the interface.",
+      "kind": "choice"
+    },
+    {
+      "id": "picker",
+      "label": "Target picker open",
+      "doc": "The player chooses whom to charm. Query kind 6, mask gm_TargetPersonTypeMask, title text 0x1dae."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action function has returned to the privilege handler.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "branch",
+      "event": "start",
+      "doc": "An office holder starts Becircen (charm).",
+      "src": "gm_HandleBecircen.c:25"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_player && (ap < amount || amount < 1 || amount > 5)",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The AI asked for fewer than 1, more than 5, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "src": "gm_HandleBecircen.c:35"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_player && !target_found",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The person the AI wanted to charm no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "src": "gm_HandleBecircen.c:39"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_player",
+      "actions": [
+        "ap -= amount",
+        "ret = 0x10"
+      ],
+      "calls": [
+        "gm_CalcBecircenFavor",
+        "cm_RequestModifyHealth",
+        "cm_RequestCopyEntityData"
+      ],
+      "doc": "The AI person charms the target: the points are spent and the target's favor toward the person rises by the computed amount. Code 0x10 tells the AI caller the action was carried out.",
+      "src": "gm_HandleBecircen.c:43"
+    },
+    {
+      "from": "branch",
+      "to": "picker",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The human player is shown the list of persons to pick a target.",
+      "src": "gm_HandleBecircen.c:62"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picked",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d2_ShowBecircenDialog"
+      ],
+      "doc": "The player chose a target. The picker's callback d2_ShowBecircenDialog asks for the points and applies the favor gain.",
+      "src": "gm_HandleBecircen.c:63"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picker-cancelled",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The player left the picker. Nothing happens.",
+      "src": "gm_HandleBecircen.c:66"
+    }
+  ],
+  "notes": [
+    "d2_ShowBecircenDialog (the player side dialog and favor change) was not read."
+  ]
+}

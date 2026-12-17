@@ -1,0 +1,170 @@
+{
+  "id": "cm-client-command-pipeline",
+  "title": "Client command pipeline",
+  "level": 2,
+  "parent": "commands-overview",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "The client side of the command system. Game code builds a 0x99 byte packet and queues it, then each call of cm_StepCommandQueue sends or loops back outgoing packets, receives incoming ones and executes what is ready.",
+  "sources": [
+    {
+      "function": "cm_StepCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x00535960",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
+    },
+    {
+      "function": "cm_EnqueueClientPacket",
+      "module": "GOLDTL",
+      "va": "0x004c4330",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
+    },
+    {
+      "function": "cm_ResetCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c3d50",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ResetCommandQueue.c"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "reset",
+      "label": "cm_ResetCommandQueue()",
+      "doc": "A session starts: cm_ResetCommandQueue rebuilds the queues."
+    },
+    {
+      "id": "request",
+      "label": "game code queues a command",
+      "doc": "Game code queues a command with cm_EnqueueClientPacket."
+    },
+    {
+      "id": "step",
+      "label": "cm_StepCommandQueue()",
+      "doc": "The game loop performs its regular network step."
+    },
+    {
+      "id": "next",
+      "label": "sub step finished",
+      "doc": "The current step is finished and the loop moves on."
+    }
+  ],
+  "initial": "uninitialized",
+  "states": [
+    {
+      "id": "uninitialized",
+      "label": "Queues not set up",
+      "machine": "cm-command-queue-lifecycle",
+      "doc": "Before a game or lobby session starts. No command can be issued yet."
+    },
+    {
+      "id": "idle",
+      "label": "Idle between steps",
+      "doc": "The game is running between two network steps. Game code may queue new requests at any time."
+    },
+    {
+      "id": "request",
+      "label": "Queue outgoing packet",
+      "doc": "Some game code wants a change to the world (buy, build, hire) and hands it in as a command instead of changing the world itself. Returns the status slot index used later with cm_GetCommandStatus and cm_GetCommandResult.",
+      "machine": "cm-enqueue-client-packet"
+    },
+    {
+      "id": "flush",
+      "label": "1 Flush outgoing",
+      "machine": "cm-flush-command-queue",
+      "doc": "First part of a network step: the player's waiting requests leave for the server, or loop back locally in a single player game."
+    },
+    {
+      "id": "poll",
+      "label": "2 Poll incoming",
+      "machine": "cm-poll-command-queue",
+      "doc": "Second part: commands the server has approved and relayed are collected from the socket."
+    },
+    {
+      "id": "exec",
+      "label": "3 Execute ready commands",
+      "machine": "cm-exec-command",
+      "doc": "Third part: approved commands are applied to the local world, the same ones in the same order on every machine."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "uninitialized",
+      "to": "idle",
+      "event": "reset",
+      "calls": [
+        "cm_ResetCommandQueue"
+      ],
+      "src": "cm_ResetCommandQueue.c:33",
+      "doc": "A session starts. The queues are built and the client introduces itself to the server."
+    },
+    {
+      "from": "idle",
+      "to": "request",
+      "event": "request",
+      "calls": [
+        "cm_EnqueueClientPacket"
+      ],
+      "src": "cm_EnqueueClientPacket.c:24",
+      "doc": "Game code asks for a change to the world. The request is stored and a handle is returned so the caller can ask later whether it worked."
+    },
+    {
+      "from": "request",
+      "to": "idle",
+      "event": "next",
+      "src": "cm_EnqueueClientPacket.c:74",
+      "doc": "The request is stored. The caller continues and the world is still unchanged."
+    },
+    {
+      "from": "idle",
+      "to": "flush",
+      "event": "step",
+      "calls": [
+        "cm_FlushCommandQueue"
+      ],
+      "src": "cm_StepCommandQueue.c:13",
+      "doc": "The game loop runs its regular network step."
+    },
+    {
+      "from": "flush",
+      "to": "poll",
+      "event": "next",
+      "calls": [
+        "cm_PollCommandQueue"
+      ],
+      "src": "cm_StepCommandQueue.c:14",
+      "doc": "Sending is finished or the line is busy. Next the incoming side is read."
+    },
+    {
+      "from": "poll",
+      "to": "exec",
+      "event": "next",
+      "calls": [
+        "cm_ExecCommand"
+      ],
+      "src": "cm_StepCommandQueue.c:15",
+      "doc": "Everything received so far is in the execute queue. Next it is applied."
+    },
+    {
+      "from": "exec",
+      "to": "idle",
+      "event": "next",
+      "src": "cm_StepCommandQueue.c:16",
+      "doc": "The step is over. The world now reflects every command that came back."
+    },
+    {
+      "from": "idle",
+      "to": "uninitialized",
+      "event": "reset",
+      "doc": "A reset rebuilds the pool and repeats the handshake.",
+      "src": "cm_ResetCommandQueue.c:34"
+    }
+  ],
+  "notes": [
+    "Two queues exist. cm_ClientPacketQueueHead holds outgoing packets in a ring of 0x8000 slots indexed by command tick. cm_CommandQueueHead holds packets ready to execute, taken from a pool of 0x2000 nodes.",
+    "Without a server connection (nt_ClientSocket == -1) the flush step moves outgoing packets straight into the execute queue, so the same handlers run locally."
+  ]
+}

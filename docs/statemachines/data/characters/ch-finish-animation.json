@@ -1,0 +1,208 @@
+{
+  "id": "ch-finish-animation",
+  "title": "Finish animation helper",
+  "level": 4,
+  "parent": "ch-animation-event",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "ch_FinishAnimation is polled by animation handlers. On the first call of an entry without a clip it attaches the motion of the entry's kind. Later it returns -1 once the clip ended or the entry was cancelled, and the stage byte (+0x10) while the clip still runs.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_FinishAnimation.c",
+      "function": "ch_FinishAnimation",
+      "module": "GOLDTL",
+      "va": "0x00404f60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_AttachMotion.c",
+      "function": "ch_AttachMotion",
+      "module": "GOLDTL",
+      "va": "0x00404150",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "first_call",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Call counter (+0xc) of the entry is 0."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_AttachMotion returned a clip."
+    },
+    {
+      "name": "ended",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Clip bit 0x20 at +0x6d."
+    },
+    {
+      "name": "cancel",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cancel_requested byte (+0x190)."
+    },
+    {
+      "name": "anim_event",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character flag 0x2: the clip is kept on the model and only the slot is cleared."
+    },
+    {
+      "name": "stage",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Stage byte (+0x10) of the entry."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: -1 finished, otherwise the stage byte."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ch_FinishAnimation()",
+      "doc": "An action handler asks whether its animation is finished."
+    }
+  ],
+  "initial": "no-clip",
+  "states": [
+    {
+      "id": "no-clip",
+      "label": "No clip in +0x70",
+      "doc": "The character plays no clip."
+    },
+    {
+      "id": "playing",
+      "label": "Clip in +0x70",
+      "doc": "The character plays the clip that the calling action waits for."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-clip",
+      "to": "playing",
+      "event": "call",
+      "guard": "first_call && attach_ok",
+      "actions": [
+        "ret = stage"
+      ],
+      "calls": [
+        "ch_AttachMotion"
+      ],
+      "src": "ch_FinishAnimation.c:26",
+      "doc": "First call of the action: the motion that belongs to the action kind is attached and starts to play."
+    },
+    {
+      "from": "no-clip",
+      "to": "no-clip",
+      "event": "call",
+      "guard": "first_call",
+      "actions": [
+        "ret = stage"
+      ],
+      "calls": [
+        "ch_AttachMotion"
+      ],
+      "src": "ch_FinishAnimation.c:28",
+      "doc": "First call of the action, but the motion could not be attached. The caller is told to keep waiting."
+    },
+    {
+      "from": "no-clip",
+      "to": "no-clip",
+      "event": "call",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "ch_FinishAnimation.c:32",
+      "doc": "Nothing plays any more, so the caller is told that the animation is finished."
+    },
+    {
+      "from": "playing",
+      "to": "no-clip",
+      "event": "call",
+      "guard": "ended && anim_event",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "d3_ApplyAnimDelta"
+      ],
+      "src": "ch_FinishAnimation.c:41",
+      "doc": "The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove."
+    },
+    {
+      "from": "playing",
+      "to": "no-clip",
+      "event": "call",
+      "guard": "ended",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "d3_ApplyAnimDelta",
+        "d3_RemoveObjectAnimation"
+      ],
+      "src": "ch_FinishAnimation.c:48",
+      "doc": "The clip ended. The character keeps its end position and the clip is removed."
+    },
+    {
+      "from": "playing",
+      "to": "no-clip",
+      "event": "call",
+      "guard": "cancel && anim_event",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "d3_ApplyAnimDelta"
+      ],
+      "src": "ch_FinishAnimation.c:60",
+      "doc": "The action was cancelled during an animation event, so the animation counts as finished."
+    },
+    {
+      "from": "playing",
+      "to": "no-clip",
+      "event": "call",
+      "guard": "cancel",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "d3_ApplyAnimDelta",
+        "d3_RemoveObjectAnimation"
+      ],
+      "src": "ch_FinishAnimation.c:68",
+      "doc": "The action was cancelled, so the clip is removed and the animation counts as finished."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "call",
+      "actions": [
+        "ret = stage"
+      ],
+      "src": "ch_FinishAnimation.c:74",
+      "doc": "The clip is still playing and the caller gets the current stage."
+    }
+  ],
+  "notes": [
+    "Also used by ch_RunStandUpAnimation (ch-stand-up-animation).",
+    "ch_AttachMotion builds the clip name from the kind's name in ch_ActionDefinitions and the character's model name (+0x130), and loads the stream as looping when it is not loaded yet."
+  ]
+}

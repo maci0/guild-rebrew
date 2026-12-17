@@ -1,0 +1,222 @@
+{
+  "id": "ui-d2-animation-slot",
+  "title": "2D animation slot playback",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlays). A slot steps one frame every two animation ticks, forward or backward, and at the end of the strip loops, stops or frees itself depending on the animation's end mode.",
+  "stateVar": "d2_AnimationSlots[i].frame",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
+      "function": "d2_UpdateAnimations",
+      "module": "GOLDTL",
+      "va": "0x0047a090",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "dir",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot direction byte: 0 forward, 1 backward.",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "name": "end_mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Animation byte +0x14 (+0x42 in GOLD): 0 loop, 1 stop, 3 play once and free the slot.",
+      "values": {
+        "0": "loop",
+        "1": "stop",
+        "3": "once"
+      }
+    },
+    {
+      "name": "frame_count",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Number of frames of the animation.",
+      "min": 1,
+      "max": 64
+    },
+    {
+      "name": "frame",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Current frame index. -1 marks a stopped slot."
+    },
+    {
+      "name": "tick",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Ticks since the last frame change."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "d2_UpdateAnimations()",
+      "doc": "Called every frame; acts when tb_AnimationTicks moved since the last call."
+    },
+    {
+      "id": "assign",
+      "label": "slot assigned",
+      "doc": "Code elsewhere binds an animation to the slot."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Slot empty",
+      "doc": "No animation object is bound to the slot."
+    },
+    {
+      "id": "playing",
+      "label": "Playing",
+      "doc": "The slot shows frame after frame."
+    },
+    {
+      "id": "stopped",
+      "label": "Stopped",
+      "doc": "The frame index is negative. The slot keeps its animation but is skipped."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "playing",
+      "event": "assign",
+      "actions": [
+        "frame = 0",
+        "tick = 0"
+      ],
+      "doc": "An animation starts at its first frame.",
+      "src": "d2_UpdateAnimations.c:117"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick",
+      "guard": "tick + 1 <= 1",
+      "actions": [
+        "tick++"
+      ],
+      "doc": "Less than two ticks have passed since the last frame change, so the picture stays.",
+      "src": "d2_UpdateAnimations.c:122"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick",
+      "guard": "dir == 0 && frame + 1 >= frame_count && end_mode == 0",
+      "actions": [
+        "frame = 0",
+        "tick = 0"
+      ],
+      "doc": "Forward, loop mode: after the last frame the animation starts again at frame 0.",
+      "src": "d2_UpdateAnimations.c:136"
+    },
+    {
+      "from": "playing",
+      "to": "stopped",
+      "event": "tick",
+      "guard": "dir == 0 && frame + 1 >= frame_count && end_mode == 1",
+      "actions": [
+        "frame = -1",
+        "tick = 0"
+      ],
+      "doc": "Forward, stop mode: after the last frame the slot stops.",
+      "src": "d2_UpdateAnimations.c:140"
+    },
+    {
+      "from": "playing",
+      "to": "empty",
+      "event": "tick",
+      "guard": "dir == 0 && frame + 1 >= frame_count && end_mode == 3",
+      "actions": [
+        "frame = 0",
+        "tick = 0"
+      ],
+      "calls": [
+        "d2_ClearAnimationSlot"
+      ],
+      "doc": "Forward, play once mode: after the last frame the slot is freed for reuse.",
+      "src": "d2_UpdateAnimations.c:144"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick",
+      "guard": "dir == 1 && frame - 1 < 0 && end_mode == 0",
+      "actions": [
+        "frame = frame_count - 2",
+        "tick = 0"
+      ],
+      "doc": "Backward, loop mode: before the first frame the animation jumps to frame count minus 2.",
+      "src": "d2_UpdateAnimations.c:152"
+    },
+    {
+      "from": "playing",
+      "to": "stopped",
+      "event": "tick",
+      "guard": "dir == 1 && frame - 1 < 0 && end_mode == 1",
+      "actions": [
+        "frame = -1",
+        "tick = 0"
+      ],
+      "doc": "Backward, stop mode: before the first frame the slot stops.",
+      "src": "d2_UpdateAnimations.c:156"
+    },
+    {
+      "from": "playing",
+      "to": "empty",
+      "event": "tick",
+      "guard": "dir == 1 && frame - 1 < 0 && end_mode == 3",
+      "actions": [
+        "frame = 0",
+        "tick = 0"
+      ],
+      "calls": [
+        "d2_ClearAnimationSlot"
+      ],
+      "doc": "Backward, play once mode: before the first frame the slot is freed.",
+      "src": "d2_UpdateAnimations.c:160"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick",
+      "actions": [
+        "frame = dir == 0 ? frame + 1 : frame - 1",
+        "tick = 0"
+      ],
+      "doc": "The next frame in the slot's direction is shown.",
+      "src": "d2_UpdateAnimations.c:125"
+    },
+    {
+      "from": "stopped",
+      "to": "stopped",
+      "event": "tick",
+      "doc": "The animation has ended and its picture stands still. Stopped slots are skipped by the update.",
+      "src": "d2_UpdateAnimations.c:118"
+    }
+  ],
+  "notes": [
+    "tick adds the elapsed animation ticks, at least 1 per call; the model adds 1.",
+    "End mode 2 has no branch: a forward animation then runs past its last frame, and only the shown frame is clamped to count minus 1.",
+    "GOLD (0x0047cb80) holds a per frame duration table: a frame is shown until the slot tick exceeds that frame's duration, and the shown picture id comes from the table. The loop, stop and free rules are the same.",
+    "An odd no-op in GOLDTL (frame == 0x19 assigns 0x19) is kept in the C and has no effect.",
+    "How slots are bound and restarted is in d2_SetControlAnimationState and related functions (see ui-d2-control-animation-state)."
+  ]
+}

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 714" width="497" height="714" role="img" aria-labelledby="t d" data-machine="action-0x27-geldbote" data-body="0 74 497 640">
+<title id="t">Action 0x27 (HE_GELDBOTE) money messenger</title><desc id="d">Runs kind 0x27, named HE_GELDBOTE (money messenger). The create handler schedules it 24 hours ahead. The single dispatch tells the owner (text 0x190b) and books the amount at +0xb4 for the town at +0xb0 with cm_SendSellObjekt, then frees the record.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="497" height="714" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · actions · 4 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Action 0x27 (HE_GELDBOTE) money messenger</text>
+<line class="fa-rule" x1="24" y1="66" x2="232.5" y2="66"/><line class="fa-rule" x1="264.5" y1="66" x2="473" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="248.5" cy="66.0" r="7"/><circle cx="248.5" cy="66.0" r="2.4"/><line x1="255.5" y1="66.0" x2="258.5" y2="66.0"/><line x1="253.4" y1="70.9" x2="255.6" y2="73.1"/><line x1="248.5" y1="73.0" x2="248.5" y2="76.0"/><line x1="243.6" y1="70.9" x2="241.4" y2="73.1"/><line x1="241.5" y1="66.0" x2="238.5" y2="66.0"/><line x1="243.6" y1="61.1" x2="241.4" y2="58.9"/><line x1="248.5" y1="59.0" x2="248.5" y2="56.0"/><line x1="253.4" y1="61.1" x2="255.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M99.0,40.0 C99.0,40.0 99.0,62.0 99.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M99.0,40.0 C99.0,40.0 99.0,62.0 99.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M124.0,128.0 C156.0,150.0 156.0,161.0 156.0,169.3 C156.0,177.7 156.0,183.3 156.0,189.0 C156.0,194.7 156.0,200.3 156.0,208.7 C156.0,217.0 156.0,228.0 219.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M124.0,128.0 C156.0,150.0 156.0,161.0 156.0,169.3 C156.0,177.7 156.0,183.3 156.0,189.0 C156.0,194.7 156.0,200.3 156.0,208.7 C156.0,217.0 156.0,228.0 219.0,250.0"/>
+<rect class="fa-lbg" x="97.0" y="172.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="155.5" y="186.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="155.5" y="200.0" text-anchor="middle">[building_found]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M74.0,128.0 C74.0,150.0 74.0,169.5 74.0,185.8 C74.0,202.0 74.0,215.0 74.0,237.3 C74.0,259.7 74.0,291.3 74.0,313.1 C74.0,334.8 74.0,346.7 74.0,358.5 C74.0,370.3 74.0,382.2 74.0,403.4 C74.0,424.7 74.0,455.3 74.0,474.2 C74.0,493.0 74.0,500.0 74.0,507.0 C74.0,514.0 74.0,521.0 74.0,530.0 C74.0,539.0 74.0,550.0 297.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M74.0,128.0 C74.0,150.0 74.0,169.5 74.0,185.8 C74.0,202.0 74.0,215.0 74.0,237.3 C74.0,259.7 74.0,291.3 74.0,313.1 C74.0,334.8 74.0,346.7 74.0,358.5 C74.0,370.3 74.0,382.2 74.0,403.4 C74.0,424.7 74.0,455.3 74.0,474.2 C74.0,493.0 74.0,500.0 74.0,507.0 C74.0,514.0 74.0,521.0 74.0,530.0 C74.0,539.0 74.0,550.0 297.0,572.0"/>
+<rect class="fa-lbg" x="46.0" y="352.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="73.5" y="366.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M219.0,294.0 C360.0,323.0 360.0,337.5 360.0,348.3 C360.0,359.0 360.0,366.0 360.0,373.0 C360.0,380.0 360.0,387.0 360.0,405.8 C360.0,424.7 360.0,455.3 360.0,474.2 C360.0,493.0 360.0,500.0 360.0,507.0 C360.0,514.0 360.0,521.0 360.0,530.0 C360.0,539.0 360.0,550.0 338.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M219.0,294.0 C360.0,323.0 360.0,337.5 360.0,348.3 C360.0,359.0 360.0,366.0 360.0,373.0 C360.0,380.0 360.0,387.0 360.0,405.8 C360.0,424.7 360.0,455.3 360.0,474.2 C360.0,493.0 360.0,500.0 360.0,507.0 C360.0,514.0 360.0,521.0 360.0,530.0 C360.0,539.0 360.0,550.0 338.0,572.0"/>
+<rect class="fa-lbg" x="301.0" y="416.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="359.5" y="430.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="359.5" y="444.0" text-anchor="middle">[building_found]</text>
+<text class="fa-ac" x="359.5" y="458.0" text-anchor="middle">/ delivered = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M255.0,294.0 C453.0,323.0 453.0,337.5 453.0,348.3 C453.0,359.0 453.0,366.0 453.0,373.0 C453.0,380.0 453.0,387.0 453.0,405.8 C453.0,424.7 453.0,455.3 453.0,474.2 C453.0,493.0 453.0,500.0 453.0,507.0 C453.0,514.0 453.0,521.0 453.0,530.0 C453.0,539.0 453.0,550.0 359.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M255.0,294.0 C453.0,323.0 453.0,337.5 453.0,348.3 C453.0,359.0 453.0,366.0 453.0,373.0 C453.0,380.0 453.0,387.0 453.0,405.8 C453.0,424.7 453.0,455.3 453.0,474.2 C453.0,493.0 453.0,500.0 453.0,507.0 C453.0,514.0 453.0,521.0 453.0,530.0 C453.0,539.0 453.0,550.0 359.0,572.0"/>
+<rect class="fa-lbg" x="432.0" y="430.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="452.5" y="444.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M184.0,294.0 C184.0,323.0 184.0,340.8 184.0,358.5 C184.0,376.3 184.0,394.0 184.0,418.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M184.0,294.0 C184.0,323.0 184.0,340.8 184.0,358.5 C184.0,376.3 184.0,394.0 184.0,418.0"/>
+<rect class="fa-lbg" x="156.0" y="352.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="183.5" y="366.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M184.0,462.0 C318.0,486.0 318.0,497.0 318.0,506.0 C318.0,515.0 318.0,522.0 318.0,530.7 C318.0,539.5 318.0,550.0 318.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M184.0,462.0 C318.0,486.0 318.0,497.0 318.0,506.0 C318.0,515.0 318.0,522.0 318.0,530.7 C318.0,539.5 318.0,550.0 318.0,572.0"/>
+<rect class="fa-lbg" x="297.0" y="508.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="317.5" y="522.0" text-anchor="middle">tick</text>
+</g>
+<circle class="fa-dot" cx="99" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="24" y="84" width="150" height="44" rx="22"/>
+<text x="99" y="111" text-anchor="middle">Being created</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="148" y="250" width="142" height="44" rx="22"/>
+<text x="219" y="277" text-anchor="middle">0 In transit</text>
+</g>
+<g class="fa-state" data-id="sm2">
+<rect x="97" y="418" width="174" height="44" rx="22"/>
+<text x="184" y="445" text-anchor="middle">-2 Owner invalid</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="276" y="572" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="279.5" y="575.5" width="97" height="37" rx="18.5"/>
+<text x="328" y="599" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

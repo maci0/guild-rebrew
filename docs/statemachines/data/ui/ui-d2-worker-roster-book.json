@@ -1,0 +1,231 @@
+{
+  "id": "ui-d2-worker-roster-book",
+  "title": "Worker roster book (GOLD)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "GOLD: the book in which the player manages the workers of a building, hires and fires them, sets wages and can hire Soeldner (mercenaries). It runs as a modal loop over a 3D book whose pages are turned with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.",
+  "sources": [
+    {
+      "function": "d2_OpenWorkerRosterBook",
+      "file": "src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c",
+      "module": "GOLD",
+      "va": "0x005aacd0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tutorial_allows_close",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CanCloseWindowDuringTutorial() returned 1."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "Close flag at 0x6f22a0 (d2_DialogCloseRequested in GOLD)."
+    },
+    {
+      "name": "wages_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The two gauge values were sent with cm_RequestChangeAttribute on exit."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenWorkerRosterBook(building)",
+      "doc": "The player clicks the roster book in a building."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The right button flag g_14673a0 is nonzero."
+    },
+    {
+      "id": "key-right",
+      "label": "Right arrow key",
+      "doc": "Scancode 0xcd."
+    },
+    {
+      "id": "key-left",
+      "label": "Left arrow key",
+      "doc": "Scancode 0xcb."
+    },
+    {
+      "id": "page-button",
+      "label": "Page corner button",
+      "doc": "A button action handled by d2_HandleBookPageButton."
+    },
+    {
+      "id": "soeldner-button",
+      "label": "Soeldner (mercenary) button",
+      "doc": "The button whose handler calls d2_PromptSoeldnerAmountDialog at 0x005ab4f7."
+    },
+    {
+      "id": "prompt-closed",
+      "label": "Amount prompt returns",
+      "doc": "d2_PromptSoeldnerAmountDialog returned an amount or 0."
+    },
+    {
+      "id": "page-action",
+      "label": "Other button on a page",
+      "doc": "Any other button action of the book pages (hire, fire, assign)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Book closed",
+      "doc": "The roster book lies closed in the room."
+    },
+    {
+      "id": "open",
+      "label": "Book open",
+      "doc": "The player sees two pages of the roster. Each frame the paged panel and the person slots are refreshed."
+    },
+    {
+      "id": "soeldner-prompt",
+      "label": "Mercenary amount prompt",
+      "doc": "The prompt asks how much to spend on mercenaries. The book waits behind it.",
+      "machine": "ui-d2-soeldner-amount-prompt"
+    },
+    {
+      "id": "closed",
+      "label": "Book put away",
+      "doc": "The book is closed and the camera is back in the room.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "calls": [
+        "d2_OpenBook"
+      ],
+      "doc": "The book opens with its page forms. The set up code before the loop was not verified.",
+      "src": "0x005aacd0"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "guard": "tutorial_allows_close",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_CanCloseWindowDuringTutorial"
+      ],
+      "doc": "The player right-clicks to put the book away. During the tutorial this is only accepted when the current lesson allows it.",
+      "src": "0x005ab218"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "doc": "The tutorial does not allow closing the book yet. The click is ignored.",
+      "src": "0x005ab218"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "key-right",
+      "calls": [
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The player turns to the next pages.",
+      "src": "0x005ab218"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "key-left",
+      "calls": [
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The player turns back to the previous pages.",
+      "src": "0x005ab218"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "page-button",
+      "calls": [
+        "d2_HandleBookPageButton",
+        "d2_UpdatePagedPanel"
+      ],
+      "doc": "The player clicks a page corner. The book turns the pages with its animation.",
+      "src": "0x005ab218"
+    },
+    {
+      "from": "open",
+      "to": "soeldner-prompt",
+      "event": "soeldner-button",
+      "calls": [
+        "d2_PromptSoeldnerAmountDialog"
+      ],
+      "doc": "The player wants to hire mercenaries. The amount prompt opens on top of the book.",
+      "src": "0x005ab4f7"
+    },
+    {
+      "from": "soeldner-prompt",
+      "to": "open",
+      "event": "prompt-closed",
+      "calls": [
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "The prompt closed. What the book does with the amount (the code after 0x005ab4f7) was not verified. A credit move call exists in that region.",
+      "src": "0x005ab4f7"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "page-action",
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "cm_SendCopyEntityData",
+        "d2_PopulateBookActionGauge"
+      ],
+      "doc": "The player uses a button on a page. Hire and fire requests are sent to the server and the person slots are refreshed. Which button does what was not verified.",
+      "src": "0x005ab275"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "actions": [
+        "wages_sent = 1"
+      ],
+      "calls": [
+        "d2_ClearRadioGroup",
+        "cm_BeginPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "d2_DispatchTutorialInput",
+        "d2_CloseBook",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The loop ends. The radio group is released, the two gauge values are sent as an attribute change, the tutorial is told, the book closes and the camera returns to the room.",
+      "src": "0x005ac1ba"
+    }
+  ],
+  "notes": [
+    "GOLD only (Europa1400Gold.exe, 5520 bytes). The C body is truncated and has status SIZE_MISMATCH, so this machine is read from native code.",
+    "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d2_CloseBook at 0x005ac247.",
+    "Unverified remainder: the set up code 0x005aacd0 to 0x005ab218 (form and page creation), and the branch conditions of the button handlers between 0x005ab275 and 0x005ac16d. For that range only the call sites named above are known. Which element id triggers which request, the guards on money and worker counts, and the use of the mercenary amount are not established.",
+    "The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218."
+  ]
+}

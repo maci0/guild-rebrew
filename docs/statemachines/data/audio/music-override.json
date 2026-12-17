@@ -1,0 +1,204 @@
+{
+  "id": "music-override",
+  "title": "Music override for cutscenes",
+  "level": 3,
+  "parent": "music-scheduler",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found.",
+  "stateVar": "msx_MusicOverrideActive",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_OverrideMusicTrack.c",
+      "function": "msx_OverrideMusicTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2c50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_RestoreMusicVolume.c",
+      "function": "msx_RestoreMusicVolume",
+      "module": "GOLDTL",
+      "va": "0x004c2d50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_PlayOrFadeTrack.c",
+      "function": "msx_PlayOrFadeTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2ce0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "music_on",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_MusicEnabled != 0 and msx_MusicFrequency != 0.0."
+    },
+    {
+      "name": "has_track",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The snd argument is a file name. 0 means duck only."
+    },
+    {
+      "name": "ambient",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "The 3D ambient sounds of the scene are switched on (d3snd_AmbientEnabled)."
+    },
+    {
+      "name": "saved",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The state of the background music was stored, so it can come back after the override (msx_SavedTrackState)."
+    },
+    {
+      "name": "override_track",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "tp_msx_CurrentTrack == tp_msx_MusicTrack: the override track is the current track."
+    },
+    {
+      "name": "duck",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Last master fade request in percent, 0 for none."
+    }
+  ],
+  "events": [
+    {
+      "id": "override",
+      "label": "msx_OverrideMusicTrack(snd)",
+      "doc": "A cutscene or combat scene starts and wants its own music or quieter music."
+    },
+    {
+      "id": "restore",
+      "label": "msx_RestoreMusicVolume()",
+      "doc": "The cutscene or combat scene is over and the normal music returns."
+    }
+  ],
+  "initial": "normal",
+  "states": [
+    {
+      "id": "normal",
+      "label": "0 Normal",
+      "value": "0",
+      "doc": "Background music follows the scheduler and the 3D ambient sound is as the player configured it."
+    },
+    {
+      "id": "apply",
+      "label": "Apply track or duck",
+      "kind": "choice",
+      "doc": "The override is armed. Now either the given piece is started or the running music is turned down."
+    },
+    {
+      "id": "override",
+      "label": "1 Override active",
+      "value": "1",
+      "doc": "A cutscene or combat scene controls the music. Ambient 3D sound is off."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "apply",
+      "event": "override",
+      "actions": [
+        "saved = ambient",
+        "ambient = 0"
+      ],
+      "src": "msx_OverrideMusicTrack.c:15",
+      "doc": "A scene takes over the music. The ambient sound setting is saved and ambient sound is switched off."
+    },
+    {
+      "from": "override",
+      "to": "apply",
+      "event": "override",
+      "src": "msx_OverrideMusicTrack.c:17",
+      "doc": "A second override request during an override only changes the piece or ducks again. The saved ambient setting is kept."
+    },
+    {
+      "from": "apply",
+      "to": "override",
+      "guard": "music_on && has_track",
+      "actions": [
+        "override_track = 1"
+      ],
+      "calls": [
+        "msx_StopTrack",
+        "msx_StartTrack"
+      ],
+      "doc": "The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack.",
+      "src": "msx_OverrideMusicTrack.c:22"
+    },
+    {
+      "from": "apply",
+      "to": "override",
+      "guard": "music_on",
+      "actions": [
+        "duck = 40"
+      ],
+      "calls": [
+        "msx_FadeMasterVolumeIfTrackActive"
+      ],
+      "src": "msx_OverrideMusicTrack.c:25",
+      "doc": "No piece was named: the running music is turned down to 40 percent over 2 seconds."
+    },
+    {
+      "from": "apply",
+      "to": "override",
+      "src": "msx_OverrideMusicTrack.c:17",
+      "doc": "Music is switched off in the options, so only the ambient sound was silenced."
+    },
+    {
+      "from": "override",
+      "to": "normal",
+      "event": "restore",
+      "guard": "music_on && !override_track",
+      "actions": [
+        "ambient = saved",
+        "duck = 100"
+      ],
+      "calls": [
+        "msx_FadeMasterVolumeIfTrackActive"
+      ],
+      "src": "msx_RestoreMusicVolume.c:15",
+      "doc": "The scene ends without an override piece playing: ambient sound comes back and the music returns to full loudness over 3 seconds."
+    },
+    {
+      "from": "override",
+      "to": "normal",
+      "event": "restore",
+      "actions": [
+        "ambient = saved"
+      ],
+      "src": "msx_RestoreMusicVolume.c:12",
+      "doc": "The scene ends while its own piece is still the current music (or music is off): ambient sound comes back and the loudness is left alone."
+    },
+    {
+      "from": "normal",
+      "to": "normal",
+      "event": "restore",
+      "actions": [
+        "ambient = saved"
+      ],
+      "doc": "A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled.",
+      "src": "msx_RestoreMusicVolume.c:12"
+    }
+  ],
+  "notes": [
+    "msx_RestoreMusicVolume tests only msx_MusicEnabled, not the frequency.",
+    "msx_PlayOrFadeTrack is the same body without the override flag and the ambient switch.",
+    "msx_StartMusicIfAllowed (d2.v1) also calls msx_OverrideMusicTrack. Its condition was not read.",
+    "The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack."
+  ]
+}

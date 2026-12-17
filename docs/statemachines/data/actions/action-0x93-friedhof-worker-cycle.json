@@ -1,0 +1,184 @@
+{
+  "id": "action-0x93-friedhof-worker-cycle",
+  "title": "Action 0x93 cemetery worker script cycle",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by gm_BeginPlayerTurn (which searches for it). It cycles through four phases forever. Phase 0 walks every building of type 0x1d and randomly sets the script flag on idle workers or spawns a kind 0x94 action for them, phase 1 randomly clears the flag again, phases 2 and 3 are 30 minute pauses.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x93.c",
+      "function": "he_RunAction0x93",
+      "module": "GOLDTL",
+      "va": "0x0057b390",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x93.c",
+      "function": "he_StartAction0x93",
+      "module": "GOLDTL",
+      "va": "0x0057b330",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cycles",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Completed 0 to 3 cycles."
+    },
+    {
+      "name": "set_passes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Phase 0 passes (he_SetEntityScriptFlag(worker, 1) or kind 0x94 spawn per worker by random roll)."
+    },
+    {
+      "name": "clear_passes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Phase 1 passes (he_SetEntityScriptFlag(worker, 0) by random roll)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Assign",
+      "value": "0",
+      "doc": "First due at 6:00 (sim_SetSyncParams(due_time, 6, 0, 0) in he_StartAction0x93)."
+    },
+    {
+      "id": "s1",
+      "label": "1 Release",
+      "value": "1",
+      "doc": "Workers flagged in the previous phase are at their scripted task. This phase sends some of them back to normal work."
+    },
+    {
+      "id": "s2",
+      "label": "2 Pause A",
+      "value": "2",
+      "doc": "First half hour of rest before the cycle starts again. Nothing happens to the workers."
+    },
+    {
+      "id": "s3",
+      "label": "3 Pause B",
+      "value": "3",
+      "doc": "Second half hour of rest. The next dispatch starts a new round of assignments."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The record's owner slot is no longer valid, so the cemetery workers get no more tasks from this cycle. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The cemetery worker cycle has stopped. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "actions": [
+        "set_passes++"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_GetBuildingTechEffect",
+        "gm_RandomFloat01",
+        "he_SetEntityScriptFlag",
+        "gm_GetEntityRelation",
+        "cm_SendCopyEntityData",
+        "gm_AddTime"
+      ],
+      "doc": "Per worker of each type 0x1d building: roll r. r > 0.75 + tech effect 0x15 * 0.0025 sets the script flag if it is clear and the assigned action kind (+0x180) is 4, 0x8c or 0x8d. Else r > 0.5 with no assigned action and relation > -gm_RandomMod(0x4a) requests a kind 0x94 action. Next due in 20 + gm_RandomMod(0x14) minutes.",
+      "src": "0x0057b69e"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "actions": [
+        "clear_passes++"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindBuildingOwner",
+        "gm_RandomFloat01",
+        "he_SetEntityScriptFlag",
+        "gm_AddTime"
+      ],
+      "doc": "Per flagged worker (not the owner) with assigned kind 4, 0x8c, 0x8d or 0: clear the flag when a roll exceeds 0.75, or when the owner is flagged and the worker has +0x184 set. Next due in 20 + gm_RandomMod(0x14) minutes.",
+      "src": "0x0057b69e"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The first half hour of rest is over and a second one follows. The cemetery workers are left alone. due_time = now + 30 minutes.",
+      "src": "0x0057b6e9"
+    },
+    {
+      "from": "s3",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "cycles++"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The cycle is complete. In half an hour the cemetery workers are picked for tasks again. due_time = now + 30 minutes.",
+      "src": "0x0057b730"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x93 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0057b743",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "he_RunAction0x93 is NEAR_MATCHING in GOLDTL and GOLDDETL. The jump table at 0x0057b758 (state + 2, six entries: -2 and -1 to 0x57b742, 0 to 0x57b3b7, 1 to 0x57b573, 2 to 0x57b6ac, 3 to 0x57b6f7), every write to +0x70 (0x57b69e inc, 0x57b6e9 inc, 0x57b730 zero), the gm_AddTime arguments and the call order of both loops were checked against the disassembly and agree with the C body.",
+    "Not verified instruction by instruction: the floating point comparisons inside the phase 0 and phase 1 loops (thresholds 0.75, 0.5, 0.0025). They are taken from the C body.",
+    "In phase 0 a building with slot_index 0xffff jumps to 0x57b566 and leaves the search loop without calling gm_FindNextFilteredEntity (the C body at he_RunAction0x93.c:65-101 only advances inside the if). The state still advances.",
+    "The record is created with owner -1 in normal use, so the cancel event is not expected in play; state -1 takes the same free path as -2 (jump table entry 1) but has no writer in this function and is left out of the state list."
+  ]
+}

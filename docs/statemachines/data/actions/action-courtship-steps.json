@@ -1,0 +1,133 @@
+{
+  "id": "action-courtship-steps",
+  "title": "Courtship step counter",
+  "level": 4,
+  "parent": "action-courtship",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Counter pair at +0xb8 (completed) and +0xb9 (required) of the courtship record. Each daily check may add steps; the courtship leaves state 0 once completed >= required. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.",
+  "stateVar": "action_record[0xb8] >= action_record[0xb9]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunCourtship.c",
+      "function": "he_RunCourtship",
+      "module": "GOLDTL",
+      "va": "0x0054ca10",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
+      "function": "he_StartCourtship",
+      "module": "GOLDTL",
+      "va": "0x0054c800",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elig",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanCourtEntity returned 1. Only then is +0xb9 recalculated and +0xb8 incremented."
+    },
+    {
+      "name": "calc_steps",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 127,
+      "doc": "gm_CalcWerbungSteps result."
+    },
+    {
+      "name": "bonus_steps",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Random bonus applied after a failed comparison: 1 or 2 for suitor entity_state 5, 0 or 1 for other states, always 0 for entity_state 6."
+    },
+    {
+      "name": "steps_done",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0xb8 (signed char)."
+    },
+    {
+      "name": "steps_required",
+      "role": "internal",
+      "type": "int",
+      "init": 5,
+      "doc": "+0xb9 (signed char)."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "label": "he_StartCourtship()",
+      "doc": "Create handler: +0xb8 = 0, +0xb9 = gm_CalcWerbungSteps."
+    },
+    {
+      "id": "daily-check",
+      "label": "state 0 dispatch",
+      "doc": "One daily call of he_RunCourtship in action_state 0 that passed the eligibility tests."
+    }
+  ],
+  "initial": "courting",
+  "states": [
+    {
+      "id": "courting",
+      "label": "completed < required",
+      "doc": "The suitor has not yet made enough courtship steps. The daily checks continue."
+    },
+    {
+      "id": "reached",
+      "label": "completed >= required",
+      "doc": "The suitor has done enough to win the other person, and the engagement can follow. he_RunCourtship sends cm_SendSetHE(1).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "courting",
+      "to": "courting",
+      "event": "reset",
+      "actions": [
+        "steps_done = 0",
+        "steps_required = calc_steps"
+      ],
+      "src": "he_StartCourtship.c:63",
+      "doc": "A new courtship starts with zero completed steps and the number of steps the target demands."
+    },
+    {
+      "from": "courting",
+      "to": "reached",
+      "event": "daily-check",
+      "guard": "elig ? steps_done + 1 >= calc_steps : steps_done >= steps_required",
+      "actions": [
+        "steps_required = elig ? calc_steps : steps_required",
+        "steps_done += elig"
+      ],
+      "doc": "Signed byte compare at 0x0054cfe3 (jl).",
+      "src": "0x0054d01e"
+    },
+    {
+      "from": "courting",
+      "to": "courting",
+      "event": "daily-check",
+      "actions": [
+        "steps_required = elig ? calc_steps : steps_required",
+        "steps_done += elig",
+        "steps_done += bonus_steps"
+      ],
+      "doc": "Bonus written at 0x0054d0c5 (entity_state 5) or 0x0054d0dc (1 in 4 chance).",
+      "src": "0x0054d0b1"
+    }
+  ],
+  "notes": [
+    "The bonus is added after the comparison, so it only counts at the next daily check."
+  ]
+}

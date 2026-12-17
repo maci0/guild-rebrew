@@ -1,0 +1,76 @@
+{
+  "id": "d3-spark-particle-respawn",
+  "title": "Continuous spark particle respawn",
+  "level": 4,
+  "parent": "d3-particle-effect-lifecycle",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_UpdateParticleEmitter keeps a continuous effect alive: each particle rises and dims while alive, is marked dead when its brightness reaches 0, and is reseeded on the next call. The callback always returns 1, so the effect lasts until its owner removes it.",
+  "sources": [
+    {
+      "function": "d3_UpdateParticleEmitter",
+      "file": "src/Develop/Units/d3/d3_UpdateParticleEmitter.c",
+      "module": "GOLDTL",
+      "va": "0x00417570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bright",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The particle value at +0x10 is still above 0 after this step."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateParticleEmitter(obj)",
+      "doc": "Per frame callback."
+    }
+  ],
+  "initial": "dead",
+  "states": [
+    {
+      "id": "dead",
+      "label": "Waiting to respawn",
+      "value": "+0x51 bit 0 = 0",
+      "doc": "The particle burned out in an earlier call and is not drawn in this frame."
+    },
+    {
+      "id": "alive",
+      "label": "Glowing",
+      "value": "+0x51 bit 0 = 1",
+      "doc": "The particle is visible and moving while its brightness decays."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "dead",
+      "to": "alive",
+      "event": "update",
+      "doc": "A burned out particle is given a new random start so the effect never thins out.",
+      "src": "d3_UpdateParticleEmitter.c:60"
+    },
+    {
+      "from": "alive",
+      "to": "alive",
+      "event": "update",
+      "guard": "bright",
+      "doc": "The particle still glows: it moves on and loses some brightness.",
+      "src": "d3_UpdateParticleEmitter.c:31"
+    },
+    {
+      "from": "alive",
+      "to": "dead",
+      "event": "update",
+      "doc": "The brightness reached 0. The particle disappears for one frame before it is reseeded.",
+      "src": "d3_UpdateParticleEmitter.c:35"
+    }
+  ],
+  "notes": [
+    "Only a GOLDTL address is listed. Which effect installs this callback was not traced, so the description as sparks is an inference from the rise and decay arithmetic."
+  ]
+}

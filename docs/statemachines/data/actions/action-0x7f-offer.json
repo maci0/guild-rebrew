@@ -1,0 +1,163 @@
+{
+  "id": "action-0x7f-offer",
+  "title": "Action 0x7f: offer of money at the cost of health",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "A character receives an offer and has 8 hours to take it: whoever accepts earns money and loses health. Runs kind 0x7f, which has no name in he_ActionNames. Between 9:00 and 11:45 it creates a kind 0x7e prompt (he_StartMeisterpruefungNotice, he_RunMeisterpruefungNoticePrompt) for the entity at +0xac that carries this record's serial. If the prompt set the accept flag at +0xb0, the owner of the record loses health and the entity at +0xac receives 6 percent of the owner's wealth scaled by skill 3. Otherwise a refusal message is posted. What the offer is about is unknown.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x7f.c",
+      "function": "he_RunAction0x7f",
+      "module": "GOLDTL",
+      "va": "0x0055a5b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocAction0x7f.c",
+      "function": "he_AllocAction0x7f",
+      "module": "GOLDTL",
+      "va": "0x0055a540",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c",
+      "function": "he_RunMeisterpruefungNoticePrompt",
+      "module": "GOLDTL",
+      "va": "0x0055a3d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "accepted",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:61 on the record found by house and serial."
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after the reward was credited to the entity at +0xac with cm_RequestTransferCurrencyNoKill(+0xac, -1, town, amount) and named in message 0x10ba."
+    },
+    {
+      "name": "declined_msg",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after message 0x10bb."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Scheduled",
+      "value": "0",
+      "doc": "due hour = 9 + gm_RandomMod(3), minute = 15 * gm_RandomMod(4), +0xb0 = 0."
+    },
+    {
+      "id": "s1",
+      "label": "1 Prompt open",
+      "value": "1",
+      "doc": "The character has been asked and has 8 hours to accept. due_time = now + 8 hours."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who got the offer no longer exists. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The offer is settled, accepted or not. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "cm_SendCopyEntityData",
+        "gm_AddTime"
+      ],
+      "doc": "Request for a kind 0x7e action: owner +0xac, code 9, due in 2 hours, this serial as link.",
+      "src": "he_RunAction0x7f.c:67"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "accepted",
+      "actions": [
+        "paid = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_CalcPersonWealth",
+        "gm_ApplyEntityHealthDelta",
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage",
+        "he_FreeAction"
+      ],
+      "doc": "The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba.",
+      "src": "he_RunAction0x7f.c:87"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "declined_msg = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x7f.c:93",
+      "doc": "The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid."
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x7f is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "Any state outside 0..1 frees the record.",
+      "src": "he_RunAction0x7f.c:93"
+    }
+  ],
+  "notes": [
+    "Only lines 60-61 of he_RunMeisterpruefungNoticePrompt.c (the write of +0xb0) were read for this machine.",
+    "The game meaning of kind 0x7f is not named in the code. The 0x7e handlers carry Meisterpruefung (master craftsman exam) names, but kinds 0x24 to 0x26 run that exam; the texts here are 0x10ba and 0x10bb."
+  ]
+}

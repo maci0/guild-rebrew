@@ -1,0 +1,212 @@
+{
+  "id": "audio-overview",
+  "title": "Sound and music overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "audio",
+  "kind": "dispatcher",
+  "summary": "Music tracks, the music scheduler, the master fade, the sample voices and the start and stop of the Miles Sound System.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+      "function": "msx_StopOutdoorTrackOnSeason",
+      "module": "GOLDTL",
+      "va": "0x004c2860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_InitAIL.c",
+      "function": "msx_InitAIL",
+      "module": "GOLDTL",
+      "va": "0x0042a080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_thread.c",
+      "function": "msx_InitDrivers",
+      "module": "GOLDTL",
+      "va": "0x0041fad0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/FadeMasterVolume.c",
+      "function": "FadeMasterVolume",
+      "module": "GOLDTL",
+      "va": "0x00420530",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartTrack",
+      "module": "GOLDTL",
+      "va": "0x0041fd70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_AllocVoice.c",
+      "function": "sb_AllocVoice",
+      "module": "GOLDTL",
+      "va": "0x004229b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-music-scheduler",
+      "label": "Background music scheduler",
+      "doc": "The view or the season changes and other music is wanted: Background music scheduler."
+    },
+    {
+      "id": "to-msx-ail-lifecycle",
+      "label": "Miles Sound System startup flag",
+      "doc": "The program starts or ends the sound library: Miles Sound System startup flag."
+    },
+    {
+      "id": "to-music-driver-lifecycle",
+      "label": "Music drivers and update thread",
+      "doc": "The sound options or the program start open the music drivers: Music drivers and update thread."
+    },
+    {
+      "id": "to-music-master-fade",
+      "label": "Music master volume fade",
+      "doc": "The whole music has to fade in or out: Music master volume fade."
+    },
+    {
+      "id": "to-music-track-channel",
+      "label": "Music track channel",
+      "doc": "A music track is started, queued, faded or stopped: Music track channel (msx_Tracks slot)."
+    },
+    {
+      "id": "to-voice-playback",
+      "label": "Sample voice playback",
+      "doc": "A sound effect or a spoken line is played: Sample voice playback."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Sound running",
+      "doc": "Music and sound play without a change of state."
+    },
+    {
+      "id": "music-scheduler",
+      "label": "Background music scheduler",
+      "doc": "Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame.",
+      "machine": "music-scheduler"
+    },
+    {
+      "id": "msx-ail-lifecycle",
+      "label": "Miles Sound System startup flag",
+      "doc": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. Every other wrapper returns -1 while it is 0.",
+      "machine": "msx-ail-lifecycle"
+    },
+    {
+      "id": "music-driver-lifecycle",
+      "label": "Music drivers and update thread",
+      "doc": "msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.",
+      "machine": "music-driver-lifecycle"
+    },
+    {
+      "id": "music-master-fade",
+      "label": "Music master volume fade",
+      "doc": "Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVolume arms a linear ramp toward a target scale and msx_UpdateTracks advances it until the duration has passed. msx_MasterFadeTarget is -1.0 while no ramp runs.",
+      "machine": "music-master-fade"
+    },
+    {
+      "id": "music-track-channel",
+      "label": "Music track channel",
+      "doc": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes.",
+      "machine": "music-track-channel"
+    },
+    {
+      "id": "voice-playback",
+      "label": "Sample voice playback",
+      "doc": "One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices).",
+      "machine": "voice-playback"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "music-scheduler",
+      "event": "to-music-scheduler",
+      "doc": "The view or the season changes and other music is wanted."
+    },
+    {
+      "from": "music-scheduler",
+      "to": "idle",
+      "event": "done",
+      "doc": "Background music scheduler has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "msx-ail-lifecycle",
+      "event": "to-msx-ail-lifecycle",
+      "doc": "The program starts or ends the sound library."
+    },
+    {
+      "from": "msx-ail-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Miles Sound System startup flag has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "music-driver-lifecycle",
+      "event": "to-music-driver-lifecycle",
+      "doc": "The sound options or the program start open the music drivers."
+    },
+    {
+      "from": "music-driver-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Music drivers and update thread has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "music-master-fade",
+      "event": "to-music-master-fade",
+      "doc": "The whole music has to fade in or out."
+    },
+    {
+      "from": "music-master-fade",
+      "to": "idle",
+      "event": "done",
+      "doc": "Music master volume fade has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "music-track-channel",
+      "event": "to-music-track-channel",
+      "doc": "A music track is started, queued, faded or stopped."
+    },
+    {
+      "from": "music-track-channel",
+      "to": "idle",
+      "event": "done",
+      "doc": "Music track channel has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "voice-playback",
+      "event": "to-voice-playback",
+      "doc": "A sound effect or a spoken line is played."
+    },
+    {
+      "from": "voice-playback",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sample voice playback has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

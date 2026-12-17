@@ -1,0 +1,291 @@
+{
+  "id": "ai-law-rate-proposal",
+  "title": "AI proposal for the tax rate laws 9 and 10",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether a tax rate should be changed. A target value is placed at 22, 44 or 66 percent of the law's allowed range depending on how developed the town's buildings are, shifted by the character's class and raised when the town treasury is short of the office salaries. A new value is proposed only when the current one is more than 3 away from the target.",
+  "sources": [
+    {
+      "function": "ai_EvaluateLaw0x09",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c",
+      "module": "GOLDTL",
+      "va": "0x00490c90",
+      "basis": "source"
+    },
+    {
+      "function": "ai_EvaluateLaw0x0a",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c",
+      "module": "GOLDTL",
+      "va": "0x00490e20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "year",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "First field of gm_GameTime (game year or round).",
+      "min": 0,
+      "max": 50
+    },
+    {
+      "name": "buildings",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Law 10 only: how many of the building types 0x17 to 0x1a exist.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "ratio_band",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Band of gm_GetBuildingLevelRatio: 0 below 0.33, 1 below 0.66, 2 above.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "lo",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Minimum of the law.",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "hi",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "doc": "Maximum of the law.",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "Current value of the law.",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "class_special",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_MapEntityStatRange of the character's class byte is 1, 2, 3 or 5."
+    },
+    {
+      "name": "treasury_low",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The town treasury holds less than three times the office salary sum (law 9: three times a quarter of it)."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Random number 0..2 (law 9) or 0..1 (law 10).",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "target",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Value the AI considers right."
+    },
+    {
+      "name": "proposal",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Proposed new value."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a change is proposed."
+    }
+  ],
+  "events": [
+    {
+      "id": "eval-9",
+      "label": "ai_EvaluateLaw0x09()",
+      "doc": "The AI considers law 9."
+    },
+    {
+      "id": "eval-10",
+      "label": "ai_EvaluateLaw0x0a()",
+      "doc": "The AI considers law 10."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "No proposal is pending."
+    },
+    {
+      "id": "keep",
+      "label": "Keep the law",
+      "doc": "The law is close enough to the target, or it is too early in the game."
+    },
+    {
+      "id": "lower",
+      "label": "Propose a lower value",
+      "doc": "The AI proposes to reduce the value by 1 to 3 (law 9) or 1 to 2 (law 10), not below the minimum."
+    },
+    {
+      "id": "raise",
+      "label": "Propose a higher value",
+      "doc": "The AI proposes to raise the value, not above the maximum."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "keep",
+      "event": "eval-9",
+      "guard": "year < 4",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "In the first three years law 9 is left alone.",
+      "src": "ai_EvaluateLaw0x09.c:35"
+    },
+    {
+      "from": "*",
+      "to": "lower",
+      "event": "eval-9",
+      "guard": "value - 3 > lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 0 : 1) + (treasury_low ? 1 + rnd : 0)",
+      "actions": [
+        "target = lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 0 : 1) + (treasury_low ? 1 + rnd : 0)",
+        "proposal = max(lo, value - rnd - 1)",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_GetLawEntry",
+        "gm_GetBuildingLevelRatio",
+        "amt_CalcTotalOfficeSalaries",
+        "gm_RandomMod"
+      ],
+      "returns": "1",
+      "doc": "The current value is well above what the town needs.",
+      "src": "ai_EvaluateLaw0x09.c:58"
+    },
+    {
+      "from": "*",
+      "to": "raise",
+      "event": "eval-9",
+      "guard": "value + 3 < lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 0 : 1) + (treasury_low ? 1 + rnd : 0)",
+      "actions": [
+        "target = lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 0 : 1) + (treasury_low ? 1 + rnd : 0)",
+        "proposal = min(hi, value + rnd + 1)",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_GetLawEntry",
+        "gm_RandomMod"
+      ],
+      "returns": "1",
+      "doc": "The current value is well below what the town needs, for example because the treasury cannot pay the salaries.",
+      "src": "ai_EvaluateLaw0x09.c:63"
+    },
+    {
+      "from": "*",
+      "to": "keep",
+      "event": "eval-9",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Law 9 is within 3 of the target.",
+      "src": "ai_EvaluateLaw0x09.c:69"
+    },
+    {
+      "from": "*",
+      "to": "keep",
+      "event": "eval-10",
+      "guard": "year < 10 || buildings == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Law 10 is not touched before year 10 or while none of the four building types exists.",
+      "src": "ai_EvaluateLaw0x0a.c:36"
+    },
+    {
+      "from": "*",
+      "to": "lower",
+      "event": "eval-10",
+      "guard": "value - 3 > lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 1 : 0) + (treasury_low ? 1 + rnd : 0)",
+      "actions": [
+        "target = lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 1 : 0) + (treasury_low ? 1 + rnd : 0)",
+        "proposal = max(lo, value - rnd - 1)",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_GetLawEntry",
+        "gm_GetBuildingLevelRatio",
+        "amt_CalcTotalOfficeSalaries",
+        "gm_RandomMod"
+      ],
+      "returns": "1",
+      "doc": "The current value is well above the target.",
+      "src": "ai_EvaluateLaw0x0a.c:71"
+    },
+    {
+      "from": "*",
+      "to": "raise",
+      "event": "eval-10",
+      "guard": "value + 3 < lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 1 : 0) + (treasury_low ? 1 + rnd : 0)",
+      "actions": [
+        "target = lo + (hi - lo) * (22 + 22 * ratio_band) / 100 - (class_special ? 1 : 0) + (treasury_low ? 1 + rnd : 0)",
+        "proposal = min(hi, value + rnd + 1)",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_GetLawEntry",
+        "gm_RandomMod"
+      ],
+      "returns": "1",
+      "doc": "The current value is well below the target.",
+      "src": "ai_EvaluateLaw0x0a.c:76"
+    },
+    {
+      "from": "*",
+      "to": "keep",
+      "event": "eval-10",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Law 10 is within 3 of the target.",
+      "src": "ai_EvaluateLaw0x0a.c:83"
+    }
+  ],
+  "notes": [
+    "Both laws are tax rates in percent of field +0x19c of a person: gm_CalcEntityTaxSlots charges law 10 (gm_ApplySteuerLaw0aToSlots, Steuer = tax) when amt_CheckZunftTaxLaw accepts the person's class and law 9 (gm_CollectCityTaxOffers) otherwise, and law 10 pays into the town treasury (object 0x115). The titles of the laws in the game texts were not read.",
+    "The class shift has opposite sign in the two functions: law 9 lowers the target by 1 for classes other than 1, 2, 3, 5; law 10 lowers it by 1 for exactly those classes.",
+    "The random number used in the guard and in the proposal are separate draws in the code; the model uses one input.",
+    "No direct callers were found by name search; the functions are presumably reached through a law evaluation table (see ai_CheckLawActionPredicate in the same directory, not covered by this machine).",
+    "ai_EvaluateLaw0x09 has no GOLD address in the source header (functions.tsv: GOLD 0x004916c0)."
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "alliance-command-dispatch",
+  "title": "Alliance command dispatch",
+  "level": 2,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "gm_HandleAllianceCommand reacts to five commands about a group of up to four persons attached to a building (the repository calls it an alliance). It tells the human players involved and, for 'exec', moves money to the building owner and raises favor among all members.",
+  "stateVar": "cmd",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
+      "function": "gm_HandleAllianceCommand",
+      "module": "GOLDTL",
+      "va": "0x00549c50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 1785686382,
+      "values": {
+        "1818583414": "'leav'",
+        "1785686382": "'join'",
+        "1668048242": "'cler'",
+        "1702389091": "'exec'",
+        "1852143392": "'new '"
+      },
+      "doc": "First argument, a four character code."
+    },
+    {
+      "name": "subject_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The id argument resolves to a person (the one who joins or leaves)."
+    }
+  ],
+  "events": [
+    {
+      "id": "command",
+      "label": "gm_HandleAllianceCommand(cmd, building, group, id, extra)",
+      "doc": "The game reports a change of the group or runs its event."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No group command is being handled."
+    },
+    {
+      "id": "route",
+      "label": "Route by command",
+      "doc": "The four letter command code selects what is announced.",
+      "kind": "choice"
+    },
+    {
+      "id": "leave",
+      "label": "'leav' 0x6c656176",
+      "value": "0x6c656176",
+      "doc": "A member leaves."
+    },
+    {
+      "id": "join",
+      "label": "'join' 0x6a6f696e",
+      "value": "0x6a6f696e",
+      "doc": "A new member joins."
+    },
+    {
+      "id": "clear",
+      "label": "'cler' 0x636c6572",
+      "value": "0x636c6572",
+      "doc": "The group is dissolved."
+    },
+    {
+      "id": "execute",
+      "label": "'exec' 0x65786563",
+      "value": "0x65786563",
+      "doc": "The group's event takes place."
+    },
+    {
+      "id": "new",
+      "label": "'new ' 0x6e657720",
+      "value": "0x6e657720",
+      "doc": "A new group is announced."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "command",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "A command for the group of a building arrives. The up to four member ids are resolved first.",
+      "src": "gm_HandleAllianceCommand.c:46"
+    },
+    {
+      "from": "route",
+      "to": "leave",
+      "guard": "cmd == 0x6c656176",
+      "doc": "A member leaves. Command code 'leav' 0x6c656176.",
+      "src": "gm_HandleAllianceCommand.c:47"
+    },
+    {
+      "from": "leave",
+      "to": "idle",
+      "guard": "!subject_found",
+      "doc": "The person the command is about no longer exists. Nobody is told.",
+      "src": "gm_HandleAllianceCommand.c:51"
+    },
+    {
+      "from": "leave",
+      "to": "idle",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Every other human member is told who left (text 0x189c). The owner, if human, gets text 0x1895, with the extra sentence 0x1897 when this was the last member. If four members were listed, they also get text 0x1899.",
+      "src": "gm_HandleAllianceCommand.c:80"
+    },
+    {
+      "from": "route",
+      "to": "join",
+      "guard": "cmd == 0x6a6f696e",
+      "doc": "A new member joins. Command code 'join' 0x6a6f696e.",
+      "src": "gm_HandleAllianceCommand.c:114"
+    },
+    {
+      "from": "join",
+      "to": "idle",
+      "guard": "!subject_found",
+      "doc": "The person the command is about no longer exists. Nobody is told.",
+      "src": "gm_HandleAllianceCommand.c:118"
+    },
+    {
+      "from": "join",
+      "to": "idle",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Every human member is told who joined (text 0x189b). The owner, if human, gets text 0x1894, with the extra sentence 0x1896 when the group is now full at four.",
+      "src": "gm_HandleAllianceCommand.c:147"
+    },
+    {
+      "from": "route",
+      "to": "clear",
+      "guard": "cmd == 0x636c6572",
+      "doc": "The group is dissolved. Command code 'cler' 0x636c6572.",
+      "src": "gm_HandleAllianceCommand.c:153"
+    },
+    {
+      "from": "clear",
+      "to": "idle",
+      "calls": [
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Every human member gets text 0x189d.",
+      "src": "gm_HandleAllianceCommand.c:157"
+    },
+    {
+      "from": "route",
+      "to": "execute",
+      "guard": "cmd == 0x65786563",
+      "doc": "The group's event takes place. Command code 'exec' 0x65786563.",
+      "src": "gm_HandleAllianceCommand.c:173"
+    },
+    {
+      "from": "execute",
+      "to": "idle",
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestCopyEntityData",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Each member pays the owner the sum of the season prices of goods 0x17a and 0x179 (text 0x189a to human members, text 0x1893 with the total to a human owner). Favor rises by 3 in both directions between the owner and each member and between every pair of members.",
+      "src": "gm_HandleAllianceCommand.c:183"
+    },
+    {
+      "from": "route",
+      "to": "new",
+      "guard": "cmd == 0x6e657720",
+      "doc": "A new group is announced. Command code 'new ' 0x6e657720.",
+      "src": "gm_HandleAllianceCommand.c:205"
+    },
+    {
+      "from": "new",
+      "to": "idle",
+      "calls": [
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Every human player except the owner gets text 0x1898 with a jump to the building.",
+      "src": "gm_HandleAllianceCommand.c:212"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "doc": "Unknown command codes are ignored.",
+      "src": "gm_HandleAllianceCommand.c:219"
+    }
+  ],
+  "notes": [
+    "The function does not change the member list (four ids at +0x1c of the third argument). It only announces changes and applies the 'exec' effects.",
+    "The in-game name of the group was not established: the texts 0x1893 to 0x189d were not read. All messages use kind 0x5ec and a quickjump to the building.",
+    "The owner is the entity whose slot index is in +0x27 of the building.",
+    "The function exists in GoldTL (0x00549c50) and GoldDETL (0x00530130) only."
+  ]
+}

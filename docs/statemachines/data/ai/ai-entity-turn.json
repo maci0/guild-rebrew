@@ -1,0 +1,291 @@
+{
+  "id": "ai-entity-turn",
+  "title": "AI entity decision turn",
+  "level": 3,
+  "parent": "ai-entity-turn-scheduler",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "One decision turn of a computer-run entity. It hires a Meister (workshop manager) for every own workshop that lacks one, updates the feud target, builds the action candidates, selects a method and runs it when the method changed or is flagged as repeatable.",
+  "stateVar": "entity+0x132 (current_method)",
+  "sources": [
+    {
+      "function": "ai_UpdateEntityTurn",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
+      "module": "GOLDTL",
+      "va": "0x0047d810",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_IsEntityTurnActive",
+      "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
+      "module": "GOLDTL",
+      "va": "0x0047d240",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "npc_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_IsNpcEntityState: entity kind is 2, 3, 4 or 5."
+    },
+    {
+      "name": "my_shard",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player (gm_PlayerCount == 0), or entity id % gm_PlayerCount equals this machine's shard or turn index."
+    },
+    {
+      "name": "flags_3000",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bits 0x3000 of entity+0x1cc."
+    },
+    {
+      "name": "unmanned",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Number of own workshops (category in the mask g_5eed78/g_5eed7c, flag 1 at +0x5a clear, building category group not 6) without an employee of role 1 or 2."
+    },
+    {
+      "name": "health",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Entity byte +8."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Entity byte +0x1b1. Nonzero blocks method selection."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "ai_SelectEntityMethod returns nonzero (saved_method)."
+    },
+    {
+      "name": "method_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+0x132 differs from its value before the selection."
+    },
+    {
+      "name": "repeatable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x200 in the flags of the method now at +0x132."
+    },
+    {
+      "name": "hired",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of Meister hiring requests sent this turn."
+    },
+    {
+      "name": "ran",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when ai_RunSelectedMethod was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "turn",
+      "label": "ai_UpdateEntityTurn()",
+      "doc": "The scheduler visits the entity's slot."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not this entity's turn",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "c-active",
+      "label": "Is this entity ours to run?",
+      "doc": "Only computer-run kinds take turns. In multiplayer each machine runs only the entities whose id falls on its shard.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-flags",
+      "label": "Flags 0x3000 clear?",
+      "doc": "Entities with either bit set at +0x1cc take no decisions (the bits' names are not established; the scheduler also uses them for the money correction).",
+      "kind": "choice"
+    },
+    {
+      "id": "c-hire",
+      "label": "Hire missing Meisters",
+      "doc": "All 0x100 building records are scanned for workshops of the entity that have no Meister or acting Meister among the entities.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-alive",
+      "label": "Alive?",
+      "doc": "A dead entity (health 0) manages its workshops no further and takes no action.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-feud",
+      "label": "Update feud target",
+      "doc": "The entity reviews whom it is feuding with. The result is published in g_6f0468 (ai_FeudTargetEntity) for the pick callbacks of this turn.",
+      "kind": "choice",
+      "machine": "ai-entity-feud"
+    },
+    {
+      "id": "c-select",
+      "label": "Select a method",
+      "doc": "Unless the entity is busy, every registered method is scored and its pick callback asked. The best one and its request records are stored on the entity.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-run",
+      "label": "Run it now?",
+      "doc": "A newly chosen method runs at once. The same method as before runs again only when it carries flag 0x200.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-active",
+      "event": "turn",
+      "actions": [
+        "hired = 0",
+        "ran = 0"
+      ],
+      "doc": "The scheduler hands the entity its turn.",
+      "src": "ai_UpdateEntityTurn.c:37"
+    },
+    {
+      "from": "c-active",
+      "to": "idle",
+      "guard": "!npc_kind || !my_shard",
+      "calls": [
+        "ai_IsEntityTurnActive"
+      ],
+      "doc": "A human player's character, or an entity another machine is responsible for.",
+      "src": "ai_UpdateEntityTurn.c:52"
+    },
+    {
+      "from": "c-active",
+      "to": "c-flags",
+      "doc": "This machine runs the entity.",
+      "src": "ai_UpdateEntityTurn.c:54"
+    },
+    {
+      "from": "c-flags",
+      "to": "idle",
+      "guard": "flags_3000",
+      "doc": "The entity is excluded from decisions.",
+      "src": "ai_UpdateEntityTurn.c:55"
+    },
+    {
+      "from": "c-flags",
+      "to": "c-hire",
+      "doc": "Neither of the two bits that exclude a character from decisions is set, so it first looks whether one of its workshops lacks a Meister (workshop manager).",
+      "src": "ai_UpdateEntityTurn.c:57"
+    },
+    {
+      "from": "c-hire",
+      "to": "c-alive",
+      "actions": [
+        "hired = unmanned"
+      ],
+      "calls": [
+        "gm_GetBuildingTypeCategory",
+        "cm_RequestAssignWorker"
+      ],
+      "doc": "For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown.",
+      "src": "ai_UpdateEntityTurn.c:89"
+    },
+    {
+      "from": "c-alive",
+      "to": "idle",
+      "guard": "health <= 0",
+      "doc": "The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test.",
+      "src": "ai_UpdateEntityTurn.c:105"
+    },
+    {
+      "from": "c-alive",
+      "to": "c-feud",
+      "calls": [
+        "ai_UpdateEntityFeud"
+      ],
+      "doc": "The entity lives and reviews its feud.",
+      "src": "ai_UpdateEntityTurn.c:107"
+    },
+    {
+      "from": "c-feud",
+      "to": "c-select",
+      "calls": [
+        "ai_BuildActionCandidates"
+      ],
+      "doc": "With the feud target known the action candidates are rebuilt.",
+      "src": "ai_UpdateEntityTurn.c:108"
+    },
+    {
+      "from": "c-select",
+      "to": "idle",
+      "guard": "busy != 0 || picked == 0",
+      "calls": [
+        "ai_SelectEntityMethod"
+      ],
+      "doc": "The entity is busy with something, or no method is worth doing. The feud global is cleared.",
+      "src": "ai_UpdateEntityTurn.c:110"
+    },
+    {
+      "from": "c-select",
+      "to": "c-run",
+      "calls": [
+        "ai_SelectEntityMethod"
+      ],
+      "doc": "The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before.",
+      "src": "ai_UpdateEntityTurn.c:111"
+    },
+    {
+      "from": "c-run",
+      "to": "idle",
+      "guard": "method_changed || repeatable",
+      "actions": [
+        "ran = 1"
+      ],
+      "calls": [
+        "ai_RunSelectedMethod"
+      ],
+      "doc": "The method is executed and its desire effects are applied. The feud global is cleared afterwards.",
+      "src": "ai_UpdateEntityTurn.c:113"
+    },
+    {
+      "from": "c-run",
+      "to": "idle",
+      "doc": "The same method as last turn and not repeatable: nothing runs. The feud global is cleared.",
+      "src": "ai_UpdateEntityTurn.c:116"
+    }
+  ],
+  "notes": [
+    "ai_SelectEntityMethod and ai_RunSelectedMethod form the decision loop documented by the other part of this slice (ai-decision-cycle).",
+    "ai_IsEntityTurnActive is in gm_IsNpcEntityState.c and exists in GOLDTL and GOLDDETL.",
+    "The scan flagged a state write in this file: g_6f0468 is set to the feud target for the duration of the turn and cleared at the end (lines 107 and 116)."
+  ]
+}

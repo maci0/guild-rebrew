@@ -1,0 +1,249 @@
+{
+  "id": "action-0x9d-zigeuner-visit",
+  "title": "Action 0x9d Zigeuner service",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Runs kind 0x9d, registered by he_RegisterZigeunerHandlers (Zigeuner: the travelling fortune teller of the add-on). Creation records crime 0x1c against the target (+0xb0). The first dispatch delivers the chosen service (+0xac) with he_DispatchZigeunerEvent, the second, next day between 6:05 and 6:50, runs he_ChargeOrCurseZigeuner and ends the action.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9d.c",
+      "function": "he_RunAction0x9d",
+      "module": "GOLDTL",
+      "va": "0x0057bd80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9d.c",
+      "function": "he_StartAction0x9d",
+      "module": "GOLDTL",
+      "va": "0x0057bcb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a replica and does not drive the action."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(pending_command_id) != 0, or no command pending."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb0) != 0 and the owner slot is in use."
+    },
+    {
+      "name": "served",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after he_DispatchZigeunerEvent."
+    },
+    {
+      "name": "settled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after he_ChargeOrCurseZigeuner."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartAction0x9d",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "The request for this action was accepted and its create handler is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Service pending",
+      "value": "0",
+      "doc": "The customer has asked the Zigeuner (fortune teller) for a service and the offence is on record. The service itself has not been delivered yet.",
+      "machine": "action-zigeuner-event-dispatch"
+    },
+    {
+      "id": "s1",
+      "label": "1 Settlement pending",
+      "value": "1",
+      "doc": "The service has been delivered and the customer must settle for it the next morning. due_time = next day, 6:00 plus 5 + 15 * gm_RandomMod(4) minutes."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The visit is settled, or the target was gone. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The customer no longer exists, so the visit ends without settlement. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The visit to the Zigeuner (fortune teller) is over. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "src": "he_StartAction0x9d.c:18",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "!target_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAction0x9d.c:25",
+      "doc": "The person the service is aimed at does not exist. Nothing is delivered."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_TryRecordCrime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAction0x9d.c:35",
+      "doc": "The service is booked. Buying it counts as offence 0x1c by the customer against the target."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica || !cmd_done",
+      "src": "he_RunAction0x9d.c:23",
+      "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "replica || !cmd_done",
+      "src": "he_RunAction0x9d.c:23",
+      "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x9d.c:35",
+      "doc": "The target person no longer exists. The action ends without further effect."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x9d.c:35",
+      "doc": "The target person no longer exists. The action ends without further effect."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "actions": [
+        "served = 1"
+      ],
+      "calls": [
+        "he_DispatchZigeunerEvent",
+        "gm_AddTime",
+        "gm_RandomMod",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x9d.c:45",
+      "doc": "The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "actions": [
+        "settled = 1"
+      ],
+      "calls": [
+        "he_ChargeOrCurseZigeuner",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x9d.c:49",
+      "doc": "The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over."
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9d is not checked for a dead owner."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x9d.c:54",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x9d.c:54",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "he_DispatchZigeunerEvent and he_ChargeOrCurseZigeuner are handled by the parent agent's files; their internals are not part of this machine."
+  ]
+}

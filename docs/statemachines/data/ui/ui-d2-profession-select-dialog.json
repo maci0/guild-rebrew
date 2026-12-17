@@ -1,0 +1,315 @@
+{
+  "id": "ui-d2-profession-select-dialog",
+  "title": "Profession select dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog that lets a character of type 6 pick one of 15 profession buttons (ids 0x5a2 to 0x5b0). A left click on a button is refused while a type 0x26 action of the local player runs. Otherwise the choice is checked against the action point cost (4 for an available profession, 8 for a locked slot), confirmed in a message box and sent as a level change plus an action point charge. It returns 0x10 after a confirmed change, else 0.",
+  "sources": [
+    {
+      "function": "d2_RunProfessionSelectDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d97f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type_is_6",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte actor+2 equals 6."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a running action."
+    },
+    {
+      "name": "is_button",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DialogButtonAction is one of 0x5a2 to 0x5b1 (loop index 0 to 0xf)."
+    },
+    {
+      "name": "slot_has_prof",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckStatLevel(actor, index + 1) is nonzero for the clicked button. Cost is 4 if set, 8 if not."
+    },
+    {
+      "name": "is_current",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked profession equals byte actor+0x164 (the current profession)."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(actor, cost) is nonzero."
+    },
+    {
+      "name": "confirm_yes",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ShowModalMessageBox(text 0x1d37, 1) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "cost",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action points charged through cm_RequestModifyHealth (sent as a negative delta)."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no change",
+        "0x10": "profession changed"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunProfessionSelectDialog(actor)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's usual way to back out of a dialog."
+    },
+    {
+      "id": "left-click",
+      "label": "Left button pressed on an element",
+      "doc": "io_LeftButtonPressed is set and d2_CurrentElementId is not -1."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "precheck",
+      "label": "Type check",
+      "kind": "choice",
+      "doc": "Only a character of type 6 may use this dialog. Which character class type 6 is, is not established here."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The dialog is on screen and waits for the player's choice. Frame mask 0x657c7. Fifteen buttons in a 5 by 3 grid. The button of the current profession is disabled, empty slots show an icon from the icon table."
+    },
+    {
+      "id": "click",
+      "label": "Evaluate click",
+      "kind": "choice",
+      "doc": "The game works out what the player's click means. The form group is hidden with d2_SetGroupVisibility(dialog, 0) while the click is evaluated, and shown again afterwards."
+    },
+    {
+      "id": "confirm",
+      "label": "Confirm message box",
+      "kind": "choice",
+      "doc": "The player is asked to confirm the change and its price. Text 0x1d37 with the cost and the profession name, message box type 1."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller. d2_DestroyForm and d2_DispatchTutorialInput(9, 0, 1, 0)."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The dialog never appeared because a precondition failed. Actor type is not 6. Returns 0 without opening the form."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "result = 0",
+        "cost = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunProfessionSelectDialog.c:76",
+      "doc": "The player asks to change a character's profession."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!type_is_6",
+      "src": "d2_RunProfessionSelectDialog.c:199",
+      "doc": "The character is not of the required type, so no dialog appears."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "d2_RunProfessionSelectDialog.c:79",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_CheckStatLevel",
+        "d2_AddElementToWindow",
+        "d2_SetControlText",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The dialog appears with one button per profession slot. The tutorial is told that dialog 9 opened."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunProfessionSelectDialog.c:139",
+      "doc": "The player backs out with the right mouse button. The profession stays as it is."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "left-click",
+      "guard": "busy",
+      "src": "d2_RunProfessionSelectDialog.c:143",
+      "calls": [
+        "he_StartHandlungSearch",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player's character is in the middle of a profession change already, so the click is refused and a message names the current profession. Message box type 4 with text 0x15bd naming the current profession."
+    },
+    {
+      "from": "open",
+      "to": "click",
+      "event": "left-click",
+      "src": "d2_RunProfessionSelectDialog.c:160",
+      "calls": [
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The player clicked something in the dialog. The buttons are hidden while the click is worked out."
+    },
+    {
+      "from": "click",
+      "to": "open",
+      "guard": "!is_button",
+      "src": "d2_RunProfessionSelectDialog.c:166",
+      "calls": [
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The click was not on a profession button. Nothing happens."
+    },
+    {
+      "from": "click",
+      "to": "open",
+      "guard": "is_current || !can_pay",
+      "src": "d2_RunProfessionSelectDialog.c:170",
+      "calls": [
+        "gm_CheckStatLevel",
+        "d2_CheckActionBlocker",
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The player clicked the profession the character already has, or cannot afford the action points. Nothing happens."
+    },
+    {
+      "from": "click",
+      "to": "confirm",
+      "src": "d2_RunProfessionSelectDialog.c:179",
+      "calls": [
+        "gm_CheckStatLevel",
+        "gm_GetRangeStatId",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player picked a new profession and can afford it. A message box asks for confirmation and shows the price in action points. An empty slot resolves its profession through gm_GetRangeStatId(index + 1, 1)."
+    },
+    {
+      "from": "confirm",
+      "to": "open",
+      "guard": "confirm_yes",
+      "actions": [
+        "cost = slot_has_prof ? 4 : 8",
+        "result = 0x10",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunProfessionSelectDialog.c:181",
+      "calls": [
+        "cm_RequestSetEntityLevel",
+        "cm_RequestModifyHealth",
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The player confirmed. The new profession and the action point cost are sent to the game and the dialog closes."
+    },
+    {
+      "from": "confirm",
+      "to": "open",
+      "src": "d2_RunProfessionSelectDialog.c:186",
+      "calls": [
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The player declined. The dialog stays open for another choice."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunProfessionSelectDialog.c:138",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The choice is made or the player backed out. The form is removed and the tutorial is told that dialog 9 closed."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunProfessionSelectDialog.c:138",
+      "doc": "Nothing was decided this frame. The dialog stays up."
+    }
+  ],
+  "notes": [
+    "The source comment describes the buttons as stat gauges, while the request sent is cm_RequestSetEntityLevel with the value from gm_CheckStatLevel. The function name says profession. The model keeps the function name's reading and records the cost and the sent requests as the code has them.",
+    "The setup loop creates 15 buttons (index 0 to 14), the click loops test index 0 to 0xf, so one more id (0x5b1) is accepted than is created.",
+    "The right click test and the left click test run in the same frame after main_RunFrameLoop returned nonzero. GOLDDETL uses other absolute addresses for the form name, format string and icon table."
+  ]
+}

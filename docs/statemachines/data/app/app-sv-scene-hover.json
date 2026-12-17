@@ -1,0 +1,302 @@
+{
+  "id": "app-sv-scene-hover",
+  "title": "Scene hover target and cursor (sv_UpdateSceneHover)",
+  "level": 3,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "Each frame the object under the mouse in the 3D view is found and classified by its kind byte (+0x4b): 1 Objekt (item or fitting), 2 Gebaeude (building), 3 character. The result fills the hover pointers used by click handling, the tooltip text and the cursor shape (d2_CursorStateId).",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_UpdateSceneHover.c",
+      "function": "sv_UpdateSceneHover",
+      "module": "GOLDTL",
+      "va": "0x0052fde0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cursor_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CursorStateId is 1 to 8 on entry: a fixed cursor is being shown and hover is skipped."
+    },
+    {
+      "name": "in_view",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The mouse is inside the 3D viewport and over no window or scene dialog."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "nothing",
+        "1": "Objekt",
+        "2": "Gebaeude",
+        "3": "character",
+        "4": "other"
+      },
+      "doc": "Kind byte of the object found under the mouse, 0 when nothing was hit."
+    },
+    {
+      "name": "pick_on",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_LoopFlags bit 0x10 is set and sv_HoverHighlightEnabled is 0."
+    },
+    {
+      "name": "usable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GetEntityUiFlags reports that the local player may use the target: bit 0x4000 for an Objekt of prototype class 6 or 2, bit 1 for the selected building, a door or a gate."
+    },
+    {
+      "name": "patrol_target",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character whose byte +0x165 is 0x1c with bit 1 at +0x1b4 and UI flag 0x800, while the global at 0x6b8010 is nonzero (its meaning is not established here)."
+    },
+    {
+      "name": "is_door",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The object name starts with tp_TUER (Tuer, door) or contact_gate_ and it leads to a building or room."
+    },
+    {
+      "name": "cursor",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "default",
+        "11": "0x0b enter or use",
+        "22": "0x16 item",
+        "46": "0x2e character action"
+      },
+      "doc": "d2_CursorStateId."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "sv_UpdateSceneHover()",
+      "doc": "The frame loop updates the hover target once per frame from the current mouse position."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Nothing hovered",
+      "doc": "No scene object is under the mouse. Hover pointers, tooltip text and cursor are reset and a running hover highlight animation is stopped."
+    },
+    {
+      "id": "objekt",
+      "label": "Objekt hovered",
+      "value": "1",
+      "doc": "An item or fitting is under the mouse. The tooltip shows its name."
+    },
+    {
+      "id": "gebaeude",
+      "label": "Gebaeude hovered",
+      "value": "2",
+      "doc": "A building is under the mouse. The tooltip shows the building type and, if it has one, its own name in >...<."
+    },
+    {
+      "id": "character",
+      "label": "Character hovered",
+      "value": "3",
+      "doc": "A person is under the mouse. The tooltip shows title and name."
+    },
+    {
+      "id": "other",
+      "label": "Other scene object hovered",
+      "doc": "A door, gate or named hotspot is under the mouse. Tooltip and cursor come from the door target or from the hotspot table at 0x7e46c0 (32 entries with their own text and cursor id)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "none",
+      "event": "frame",
+      "guard": "!cursor_busy && (!in_view || kind == 0)",
+      "actions": [
+        "cursor = 0"
+      ],
+      "calls": [
+        "d3_FindSceneObjectAtScreenPoint",
+        "d2_ClearAnimationSlot"
+      ],
+      "doc": "The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip.",
+      "src": "0x0052fecd"
+    },
+    {
+      "from": "*",
+      "to": "objekt",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 1 && usable",
+      "actions": [
+        "cursor = 0x0b"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "The item can be entered or used by the player. The tooltip adds the hint text g_14a552c and the cursor changes to the use shape.",
+      "src": "0x00530193"
+    },
+    {
+      "from": "*",
+      "to": "objekt",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 1",
+      "actions": [
+        "cursor = 0x16"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "An item the player can only look at or pick as a target; the cursor takes the item shape.",
+      "src": "0x005301bd"
+    },
+    {
+      "from": "*",
+      "to": "gebaeude",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 2 && usable",
+      "actions": [
+        "cursor = 0x0b"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "The hovered building is the selected one and may be entered, so the cursor shows the enter shape.",
+      "src": "0x00530214"
+    },
+    {
+      "from": "*",
+      "to": "gebaeude",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 2",
+      "actions": [
+        "cursor = 0"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "A building the player can select but not enter right now.",
+      "src": "0x00530073"
+    },
+    {
+      "from": "*",
+      "to": "character",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 3 && patrol_target",
+      "actions": [
+        "cursor = 0x2e"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags",
+        "gm_FormatEntityTitleAndName",
+        "io_FormatTextBuffer"
+      ],
+      "doc": "A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. The role name is not in this function.",
+      "src": "0x00530047"
+    },
+    {
+      "from": "*",
+      "to": "character",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 3",
+      "actions": [
+        "cursor = 0"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags",
+        "gm_FormatEntityTitleAndName"
+      ],
+      "doc": "A person the player can click to select or address.",
+      "src": "0x0052ffd2"
+    },
+    {
+      "from": "*",
+      "to": "other",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 4 && is_door && usable",
+      "actions": [
+        "cursor = 0x0b"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "A door or gate the player may walk through; the tooltip names the building or room behind it.",
+      "src": "0x005303d0"
+    },
+    {
+      "from": "*",
+      "to": "other",
+      "event": "frame",
+      "guard": "!cursor_busy && pick_on && kind == 4",
+      "actions": [
+        "cursor = 0"
+      ],
+      "doc": "A door the player may not use, or a hotspot that brings its own tooltip and cursor.",
+      "src": "0x00530494"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame",
+      "doc": "A fixed cursor is active or picking is off; the hover state is left as it is.",
+      "src": "0x0052fdfd"
+    },
+    {
+      "from": "objekt",
+      "to": "objekt",
+      "event": "frame",
+      "doc": "A fixed cursor is active or picking is off; the hover state is left as it is.",
+      "src": "0x0052ff40"
+    },
+    {
+      "from": "gebaeude",
+      "to": "gebaeude",
+      "event": "frame",
+      "doc": "A fixed cursor is active or picking is off; the hover state is left as it is.",
+      "src": "0x0052ff40"
+    },
+    {
+      "from": "character",
+      "to": "character",
+      "event": "frame",
+      "doc": "A fixed cursor is active or picking is off; the hover state is left as it is.",
+      "src": "0x0052ff40"
+    },
+    {
+      "from": "other",
+      "to": "other",
+      "event": "frame",
+      "doc": "A fixed cursor is active or picking is off; the hover state is left as it is.",
+      "src": "0x0052ff40"
+    }
+  ],
+  "notes": [
+    "Read from the GoldTL bytes at 0x52fde0 (SIZE_MISMATCH in all three client editions). The native control flow agrees with the C source.",
+    "The pick tries object class mask 0x20 first and 0x40 second (d3_FindSceneObjectAtScreenPoint).",
+    "Inside a building a contact_gate_ object is matched by name against the building's fittings (gm_QueryEntities with class 6 inside, 2 when visiting); fitting type 0xfd is the fallback exit.",
+    "With picking switched off the function returns after the pick, so d2_HoveredSceneObject is updated but the typed hover pointers keep their old values. The simulator keeps the state in that case.",
+    "Cursor ids are passed to the cursor code as numbers; their pictures are not defined in this function.",
+    "The door and gate checks run after the kind switch for every hovered object, so they can also change the cursor of an Objekt, Gebaeude or character hover. The gate branch sets cursor 0x0b at 0x530327.",
+    "GoldDETL 0x518760 has the same size (1830 bytes); Gold 0x52a6b0 is 3 bytes longer. Neither was compared."
+  ]
+}

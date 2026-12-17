@@ -1,0 +1,209 @@
+{
+  "id": "ui-d2-graphics-options",
+  "title": "Graphics options screen",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Options page for resolution, detail levels, shadows, fog distance and camera limits. Accept stores the values, saves the ini file and applies them; a changed resolution additionally schedules a display restart. GOLDTL has a third button that opens the advanced graphics dialog.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowGraphicsOptions.c",
+      "function": "d2_ShowGraphicsOptions",
+      "module": "GOLDTL",
+      "va": "0x005e2b60",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "resChanged",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The resolution control differs from main_ResolutionIndex."
+    },
+    {
+      "name": "apply",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local flag set by the accept button."
+    },
+    {
+      "name": "saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Settings were written and d3_ApplyGraphicsOptions ran."
+    },
+    {
+      "name": "restart",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The display reload flags (0x774954 and 0x77495c set to 1, 0x774958 cleared) were raised."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to back out of a dialog."
+    },
+    {
+      "id": "esc",
+      "label": "Escape key",
+      "doc": "io_LastKeyScancode == 1."
+    },
+    {
+      "id": "btn-accept",
+      "label": "Accept button",
+      "doc": "The player presses the first button."
+    },
+    {
+      "id": "btn-cancel",
+      "label": "Cancel button",
+      "doc": "The player presses the second button."
+    },
+    {
+      "id": "btn-advanced",
+      "label": "Third button",
+      "doc": "The player presses the third button (text at 0x6ad2cc), which leads to the advanced graphics settings."
+    },
+    {
+      "id": "returned",
+      "label": "Advanced dialog returns",
+      "doc": "The advanced graphics dialog has closed."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Graphics page open",
+      "doc": "The player sees step controls for resolution (hidden when the resolution is locked), scene detail, texture detail, terrain detail, floor mip mapping, level of detail, shadow quality and camera limits, and a fog slider from 50 to 100. Loop flags are main_LoopFlags without bit 0x2000."
+    },
+    {
+      "id": "advanced",
+      "label": "In d2_RunAdvancedGfxOptionsDialog (page hidden)",
+      "doc": "The player edits the advanced graphics settings in a separate dialog."
+    },
+    {
+      "id": "commit",
+      "label": "Accepted: store settings",
+      "doc": "The page was closed with accept; the eight values are packed into the option words and saved.",
+      "kind": "choice"
+    },
+    {
+      "id": "closed",
+      "label": "Page closed",
+      "doc": "The graphics page is gone and the previous screen continues.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player right clicks; changes on the page are discarded.",
+      "src": "0x005e2fcb"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "esc",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player presses Escape; changes on the page are discarded.",
+      "src": "0x005e2fcb"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-cancel",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player cancels; changes on the page are discarded.",
+      "src": "0x005e2ff2"
+    },
+    {
+      "from": "open",
+      "to": "advanced",
+      "event": "btn-advanced",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunAdvancedGfxOptionsDialog"
+      ],
+      "doc": "The player opens the advanced graphics settings; this page is hidden meanwhile.",
+      "src": "0x005e3016"
+    },
+    {
+      "from": "advanced",
+      "to": "open",
+      "event": "returned",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The page is shown again. The terrain detail control is hidden afterwards, and the resolution control too when the resolution is locked.",
+      "src": "0x005e301e"
+    },
+    {
+      "from": "open",
+      "to": "commit",
+      "event": "btn-accept",
+      "actions": [
+        "apply = 1"
+      ],
+      "doc": "The player accepts the graphics settings.",
+      "src": "0x005e3000"
+    },
+    {
+      "from": "commit",
+      "to": "closed",
+      "guard": "resChanged",
+      "actions": [
+        "saved = 1",
+        "restart = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "io_SaveIniSettings",
+        "d3_ApplyGraphicsOptions",
+        "io_LoadIniSettings",
+        "d2_DestroyForm"
+      ],
+      "doc": "The settings are saved and applied, and because the resolution changed the game is told to rebuild its display with the new resolution.",
+      "src": "0x005e3119"
+    },
+    {
+      "from": "commit",
+      "to": "closed",
+      "actions": [
+        "saved = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "io_SaveIniSettings",
+        "d3_ApplyGraphicsOptions",
+        "d2_DestroyForm"
+      ],
+      "doc": "The settings are saved to the ini file and applied to the renderer.",
+      "src": "0x005e30dc"
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "The fog option is stored as 100 minus the slider value."
+  ],
+  "findings": [
+    "The C body in the repository has no handler for the third button; the native GOLDTL code at 0x005e3011 to 0x005e303e does. GOLD (0x005d6120, 1454 bytes, status RELOC) creates only two buttons according to the C body."
+  ]
+}

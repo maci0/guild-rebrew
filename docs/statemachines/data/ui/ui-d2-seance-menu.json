@@ -1,0 +1,187 @@
+{
+  "id": "ui-d2-seance-menu",
+  "title": "Seance menu loop",
+  "level": 4,
+  "parent": "ui-d2-seance-action",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.",
+  "sources": [
+    {
+      "function": "d2_RunSeanceMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunSeanceMenu.c",
+      "module": "GOLDTL",
+      "va": "0x0058edc0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entry",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Index of the pressed entry, matched against the element ids at s+0x28+i*0xc."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "selected",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Value written to s+0x88."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 when a ritual was chosen."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSeanceMenu(entity, s, resultOut)",
+      "doc": "The seance flow shows the list of rented graves and waits for a choice."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "press-entry",
+      "label": "Button of a grave entry pressed",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId matches one of the 8 entries."
+    },
+    {
+      "id": "ritual-chosen",
+      "label": "d2_OpenSeanceDialog returns nonzero",
+      "doc": "The player chose a ritual in the selection dialog and passed its action point check."
+    },
+    {
+      "id": "ritual-cancelled",
+      "label": "d2_OpenSeanceDialog returns 0",
+      "doc": "The player left the ritual selection without a valid choice."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Entry list loop",
+      "doc": "The player sees up to 8 graves and can press the button of one of them. Frame mask 0x677c7. A right click takes priority over a button press in the same frame."
+    },
+    {
+      "id": "ritual",
+      "label": "Ritual selection",
+      "doc": "For the chosen grave the player selects which ritual to hold. The form is hidden while d2_OpenSeanceDialog runs and shown again after it."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The menu is over. The return value tells the caller whether a ritual was chosen."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "ret = 0",
+        "selected = -1",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunSeanceMenu.c:17",
+      "doc": "The grave list becomes interactive."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSeanceMenu.c:20",
+      "doc": "The player backs out of the seance with the right mouse button."
+    },
+    {
+      "from": "menu",
+      "to": "ritual",
+      "event": "press-entry",
+      "actions": [
+        "selected = entry"
+      ],
+      "src": "d2_RunSeanceMenu.c:25",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_OpenSeanceDialog"
+      ],
+      "doc": "The player picks a grave. The list is hidden and the ritual selection opens for that grave."
+    },
+    {
+      "from": "ritual",
+      "to": "menu",
+      "event": "ritual-chosen",
+      "actions": [
+        "ret = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSeanceMenu.c:33",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "A ritual was chosen and can be afforded, so the menu will close and report success."
+    },
+    {
+      "from": "ritual",
+      "to": "menu",
+      "event": "ritual-cancelled",
+      "src": "d2_RunSeanceMenu.c:29",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player cancelled the ritual selection and sees the grave list again."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSeanceMenu.c:39",
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "frame",
+      "src": "d2_RunSeanceMenu.c:38",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL (0x0058edc0)."
+  ]
+}

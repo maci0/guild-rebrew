@@ -1,0 +1,263 @@
+{
+  "id": "net-download-state",
+  "title": "Server download state (DOWNLOAD_STATE)",
+  "level": 2,
+  "parent": "network-overview",
+  "subsystem": "network",
+  "kind": "lifecycle",
+  "summary": "The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+  "stateVar": "srv_DownloadState (total_size, received, slots[8], buffer)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "function": "srv_RecvGame",
+      "module": "SERVER",
+      "va": "0x10014260",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "size",
+      "role": "input",
+      "type": "int",
+      "init": 384,
+      "doc": "Size announced by the host in command 8."
+    },
+    {
+      "name": "clients_pending",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Slots that still have flag 4."
+    },
+    {
+      "name": "total",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "total_size: the savegame size the host announced."
+    },
+    {
+      "name": "received",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "received: savegame bytes that arrived from the host so far."
+    },
+    {
+      "name": "buffer",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "buffer is not 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "cmd-8",
+      "label": "Command 8 from the host",
+      "doc": "The host announces the savegame size."
+    },
+    {
+      "id": "cmd-9",
+      "label": "Command 9 from the host",
+      "doc": "The host sends 0x80 bytes."
+    },
+    {
+      "id": "parse",
+      "label": "srv_RecvGame()",
+      "doc": "The receive loop ended."
+    },
+    {
+      "id": "relay-pass",
+      "label": "Send loop pass",
+      "doc": "One pass over all slots with flag 4."
+    },
+    {
+      "id": "free",
+      "label": "m_FreeTracked(buffer)",
+      "doc": "The send phase is over or was skipped."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "0",
+      "doc": "No savegame is held. All fields are 0."
+    },
+    {
+      "id": "filling",
+      "label": "Filling",
+      "doc": "The host's savegame arrives piece by piece."
+    },
+    {
+      "id": "complete",
+      "label": "Complete",
+      "doc": "The whole savegame is in memory and the host's upload mark is cleared."
+    },
+    {
+      "id": "parsed",
+      "label": "Parsed",
+      "doc": "The server has built its world from the savegame. The raw bytes are kept for the clients."
+    },
+    {
+      "id": "relaying",
+      "label": "Relaying",
+      "doc": "Clients are being sent the raw savegame, each at its own offset in slots[n]."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "filling",
+      "event": "cmd-8",
+      "actions": [
+        "total = size",
+        "received = 0",
+        "buffer = 1"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The server reserves memory for the announced size and marks every client's relay offset as not started (0xffffffff).",
+      "src": "server.c:1375"
+    },
+    {
+      "from": "filling",
+      "to": "complete",
+      "event": "cmd-9",
+      "guard": "received + 0x80 >= total",
+      "actions": [
+        "received += 0x80"
+      ],
+      "doc": "The last piece of the host's savegame arrived, so the server has the whole world.",
+      "src": "server.c:1395"
+    },
+    {
+      "from": "filling",
+      "to": "filling",
+      "event": "cmd-9",
+      "actions": [
+        "received += 0x80"
+      ],
+      "doc": "One more piece of the host's savegame arrived and is appended.",
+      "src": "server.c:1392"
+    },
+    {
+      "from": "filling",
+      "to": "filling",
+      "event": "cmd-8",
+      "actions": [
+        "total = size",
+        "received = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "A second size announcement restarts the upload with a new buffer. The old buffer is not freed.",
+      "src": "server.c:1375"
+    },
+    {
+      "from": "complete",
+      "to": "parsed",
+      "event": "parse",
+      "calls": [
+        "vfs_OpenStream",
+        "srv_RecvGame"
+      ],
+      "doc": "The server reads the savegame as a gzip stream and loads the world from it.",
+      "src": "loadsave.c:2804"
+    },
+    {
+      "from": "filling",
+      "to": "parsed",
+      "event": "parse",
+      "calls": [
+        "srv_RecvGame"
+      ],
+      "doc": "A shutdown request ended the receive loop early and the server parses the partial data anyway (server.c:440).",
+      "src": "loadsave.c:2804"
+    },
+    {
+      "from": "empty",
+      "to": "parsed",
+      "event": "parse",
+      "calls": [
+        "srv_RecvGame"
+      ],
+      "doc": "Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream.",
+      "src": "loadsave.c:2804"
+    },
+    {
+      "from": "parsed",
+      "to": "relaying",
+      "event": "relay-pass",
+      "guard": "clients_pending > 0",
+      "doc": "The first pass sends each waiting client the total size.",
+      "src": "server.c:496"
+    },
+    {
+      "from": "relaying",
+      "to": "relaying",
+      "event": "relay-pass",
+      "guard": "clients_pending > 0",
+      "doc": "Each waiting client gets its next 0x80 bytes.",
+      "src": "server.c:512"
+    },
+    {
+      "from": "relaying",
+      "to": "empty",
+      "event": "free",
+      "actions": [
+        "total = 0",
+        "received = 0",
+        "buffer = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Every client has the savegame, so the raw copy is released.",
+      "src": "server.c:579"
+    },
+    {
+      "from": "parsed",
+      "to": "empty",
+      "event": "free",
+      "actions": [
+        "total = 0",
+        "received = 0",
+        "buffer = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "The relay was skipped because the clients load a saved network game from their own disk.",
+      "src": "server.c:579"
+    }
+  ],
+  "notes": [
+    "received is not reset by the free at server.c:584. Only total_size and buffer are written there. The model clears it for readability. The next command 8 sets it to 0.",
+    "The failure paths of srv_RecvGame free g_recv_game_buffer (0x101de560), which is a different global from srv_DownloadState.buffer (0x101deac0 + 0x28) (loadsave.c:2816).",
+    "src/Develop/download_state.h defines the struct. Its users are server.c and loadsave.c. spiel.c includes the header and does not use the fields.",
+    "Per packet detail of the upload is in server-save-upload and of the relay in server-save-relay (server slice)."
+  ]
+}

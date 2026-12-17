@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 410" width="665" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-surface-lock" data-body="0 74 665 336">
+<title id="t">UI surface lock state</title><desc id="d">Every 2D surface must be locked before its pixels are read or written and unlocked afterwards. The ready flag in the surface record remembers the lock, so nested lock calls are harmless and an unlock without a lock is refused.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="665" height="410" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · ui · 2 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">UI surface lock state</text>
+<line class="fa-rule" x1="24" y1="66" x2="316.5" y2="66"/><line class="fa-rule" x1="348.5" y1="66" x2="641" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="332.5" cy="66.0" r="7"/><circle cx="332.5" cy="66.0" r="2.4"/><line x1="339.5" y1="66.0" x2="342.5" y2="66.0"/><line x1="337.4" y1="70.9" x2="339.6" y2="73.1"/><line x1="332.5" y1="73.0" x2="332.5" y2="76.0"/><line x1="327.6" y1="70.9" x2="325.4" y2="73.1"/><line x1="325.5" y1="66.0" x2="322.5" y2="66.0"/><line x1="327.6" y1="61.1" x2="325.4" y2="58.9"/><line x1="332.5" y1="59.0" x2="332.5" y2="56.0"/><line x1="337.4" y1="61.1" x2="339.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M493.0,40.0 C493.0,40.0 493.0,62.0 493.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M493.0,40.0 C493.0,40.0 493.0,62.0 493.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M437.0,104.9 C427.0,104.9 424.0,106.4 424.0,108.0 C424.0,109.6 427.0,111.1 437.0,111.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M437.0,104.9 C427.0,104.9 424.0,106.4 424.0,108.0 C424.0,109.6 427.0,111.1 437.0,111.1"/>
+<rect class="fa-lbg" x="349.0" y="84.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="385.0" y="98.0" text-anchor="middle">lock</text>
+<text class="fa-gd" x="385.0" y="112.0" text-anchor="middle">[!open]</text>
+<text class="fa-ac" x="385.0" y="126.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M520.0,130.0 C592.0,154.0 592.0,165.0 592.0,174.5 C592.0,184.0 592.0,192.0 592.0,200.0 C592.0,208.0 592.0,216.0 592.0,225.5 C592.0,235.0 592.0,246.0 519.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M520.0,130.0 C592.0,154.0 592.0,165.0 592.0,174.5 C592.0,184.0 592.0,192.0 592.0,200.0 C592.0,208.0 592.0,216.0 592.0,225.5 C592.0,235.0 592.0,246.0 519.0,268.0"/>
+<rect class="fa-lbg" x="543.0" y="176.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="592.0" y="190.0" text-anchor="middle">lock</text>
+<text class="fa-gd" x="592.0" y="204.0" text-anchor="middle">[has_texture]</text>
+<text class="fa-ac" x="592.0" y="218.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M437.0,98.6 C335.0,98.6 332.0,103.3 332.0,108.0 C332.0,112.7 335.0,117.4 437.0,117.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M437.0,98.6 C335.0,98.6 332.0,103.3 332.0,108.0 C332.0,112.7 335.0,117.4 437.0,117.4"/>
+<rect class="fa-lbg" x="116.0" y="84.0" width="213" height="48" rx="4"/>
+<text class="fa-ev" x="222.5" y="98.0" text-anchor="middle">lock</text>
+<text class="fa-gd" x="222.5" y="112.0" text-anchor="middle">[has_plain_surface &amp;&amp; !lock_ok]</text>
+<text class="fa-ac" x="222.5" y="126.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M493.0,130.0 C493.0,154.0 493.0,177.0 493.0,200.0 C493.0,223.0 493.0,246.0 493.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M493.0,130.0 C493.0,154.0 493.0,177.0 493.0,200.0 C493.0,223.0 493.0,246.0 493.0,268.0"/>
+<rect class="fa-lbg" x="457.0" y="183.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="493.0" y="197.0" text-anchor="middle">lock</text>
+<text class="fa-ac" x="493.0" y="211.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M441.0,282.7 C431.0,282.7 428.0,286.3 428.0,290.0 C428.0,293.7 431.0,297.3 441.0,297.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M441.0,282.7 C431.0,282.7 428.0,286.3 428.0,290.0 C428.0,293.7 431.0,297.3 441.0,297.3"/>
+<rect class="fa-lbg" x="353.0" y="273.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="389.0" y="287.0" text-anchor="middle">lock</text>
+<text class="fa-ac" x="389.0" y="301.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M467.0,268.0 C407.0,246.0 407.0,235.0 407.0,225.5 C407.0,216.0 407.0,208.0 407.0,200.0 C407.0,192.0 407.0,184.0 407.0,174.5 C407.0,165.0 407.0,154.0 465.0,130.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M467.0,268.0 C407.0,246.0 407.0,235.0 407.0,225.5 C407.0,216.0 407.0,208.0 407.0,200.0 C407.0,192.0 407.0,184.0 407.0,174.5 C407.0,165.0 407.0,154.0 465.0,130.0"/>
+<rect class="fa-lbg" x="371.0" y="183.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="407.0" y="197.0" text-anchor="middle">unlock</text>
+<text class="fa-ac" x="407.0" y="211.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M437.0,92.3 C102.0,92.3 99.0,100.1 99.0,108.0 C99.0,115.9 102.0,123.7 437.0,123.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M437.0,92.3 C102.0,92.3 99.0,100.1 99.0,108.0 C99.0,115.9 102.0,123.7 437.0,123.7"/>
+<rect class="fa-lbg" x="24.0" y="91.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="60.0" y="105.0" text-anchor="middle">unlock</text>
+<text class="fa-ac" x="60.0" y="119.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<circle class="fa-dot" cx="493" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="unlocked">
+<rect x="437" y="86" width="111" height="44" rx="22"/>
+<text x="492.5" y="113" text-anchor="middle">Unlocked</text>
+</g>
+<g class="fa-state" data-id="locked">
+<rect x="441" y="268" width="104" height="44" rx="22"/>
+<text x="493" y="295" text-anchor="middle">Locked</text>
+</g>
+</g></svg>

@@ -1,0 +1,164 @@
+{
+  "id": "action-event-0x83-text-queue",
+  "title": "Event 0x83: profession help text queue",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Plays the help event script loaded into he_HelpEvents (16-byte steps: when, dur, arg, msg). Each call posts the text of the current step to the local player when the help option is on, advances the step index at +0xac and schedules itself for the next step's time. When the next step has msg 0 the action parks in state 1.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunEvent0x83TextQueue.c",
+      "function": "he_RunEvent0x83TextQueue",
+      "module": "GOLDTL",
+      "va": "0x005700d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_OpenProfessionHelpEvents.c",
+      "function": "he_OpenProfessionHelpEvents",
+      "module": "GOLDTL",
+      "va": "0x00570000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "help_on",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_OptHelpEvents != 0."
+    },
+    {
+      "name": "msg_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msg of the current step is neither 0 nor -1."
+    },
+    {
+      "name": "next_is_end",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "msg of the following step is 0 (end of script)."
+    },
+    {
+      "name": "step",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "f_ac (+0xac): index into he_HelpEvents."
+    },
+    {
+      "name": "posted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of help texts posted with kind 0x5f9."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunEvent0x83TextQueue(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Playing",
+      "value": "0",
+      "doc": "The help script is running: each call shows the local player the next help text."
+    },
+    {
+      "id": "s1",
+      "label": "1 Script finished",
+      "value": "1",
+      "doc": "No case handles 1. The record stays allocated until -1 or -2 is written from outside."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The player gets no more profession help texts from this queue. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "next_is_end",
+      "actions": [
+        "posted += (help_on && msg_valid)",
+        "step++"
+      ],
+      "calls": [
+        "he_PostEntityMessage"
+      ],
+      "src": "he_RunEvent0x83TextQueue.c:48",
+      "doc": "The last help text of the script was shown (when help is on), so the queue stops and the record idles."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!next_is_end",
+      "actions": [
+        "posted += (help_on && msg_valid)",
+        "step++"
+      ],
+      "doc": "The player gets the current help text, if help is on, and the next one is planned. Copies gm_GameTime to +0x52, then overwrites +0x52, +0x56 and +0x58 with when, dur and arg of the next step.",
+      "calls": [
+        "he_PostEntityMessage"
+      ],
+      "src": "he_RunEvent0x83TextQueue.c:51"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunEvent0x83TextQueue.c:32",
+      "doc": "The cancelled action is released on its next call; nothing else happens."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunEvent0x83TextQueue.c:30",
+      "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunEvent0x83TextQueue.c:30",
+      "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
+    }
+  ],
+  "notes": [
+    "GOLD 0x00567d20, GOLDTL 0x005700d0 and GOLDDETL 0x00556090 are RELOC with the same size.",
+    "he_OpenProfessionHelpEvents picks the script by the local player's profession class (help_events_hw, help_events_alpa, help_events_kirche, help_events_wirt, help_events_dieb) and seeds +0x52, +0x56 and +0x58 from the first step (he_OpenProfessionHelpEvents.c:43).",
+    "The writer of -1 / -2 is outside this function."
+  ]
+}

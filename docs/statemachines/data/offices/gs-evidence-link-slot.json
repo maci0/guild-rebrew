@@ -1,0 +1,151 @@
+{
+  "id": "gs-evidence-link-slot",
+  "title": "Evidence link slot (Beweis)",
+  "level": 4,
+  "parent": "gs-straftat-record-state",
+  "subsystem": "offices",
+  "kind": "lifecycle",
+  "summary": "One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased.",
+  "stateVar": "cm_CrimeEvidenceLinks[i] {owner, key}",
+  "sources": [
+    {
+      "function": "gs_AddBeweis",
+      "file": "src/Develop/DieGildeAddOn/game/gs_AddBeweis.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f5770",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_AllocEvidenceSlot",
+      "file": "src/Develop/DieGildeAddOn/game/gs_AllocEvidenceSlot.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f58b0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_RemoveStraftat",
+      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f5940",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_CollectEvidenceForTarget",
+      "file": "src/Develop/DieGildeAddOn/game/gs_CollectEvidenceForTarget.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f6470",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_CollectEvidenceIndicesForTarget",
+      "file": "src/Develop/DieGildeAddOn/game/gs_CollectEvidenceIndicesForTarget.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f63d0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The same owner already holds evidence for the same crime."
+    },
+    {
+      "name": "table_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "No pair with owner -1 and key -1 exists."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of gs_AddBeweis: 1 evidence stored, 0 not stored."
+    }
+  ],
+  "events": [
+    {
+      "id": "add",
+      "label": "gs_AddBeweis(crime id, owner)",
+      "doc": "A witness of a new crime is given evidence."
+    },
+    {
+      "id": "crime-removed",
+      "label": "gs_RemoveStraftat() erases the crime",
+      "doc": "The crime this evidence belongs to is erased."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "doc": "Owner and key are -1. The slot can take new evidence."
+    },
+    {
+      "id": "linked",
+      "label": "Evidence held",
+      "doc": "The owner can view this crime in the evidence dialog and use it to accuse the culprit."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "add",
+      "guard": "duplicate",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The witness already has this evidence. The scan returns -2 and nothing is stored.",
+      "src": "gs_AllocEvidenceSlot.c:29"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "add",
+      "guard": "table_full",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "All 2048 pairs are in use, so the witness gets no evidence.",
+      "src": "gs_AllocEvidenceSlot.c:35"
+    },
+    {
+      "from": "free",
+      "to": "linked",
+      "event": "add",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The first free pair is filled with the witness and the crime id.",
+      "src": "gs_AddBeweis.c:20"
+    },
+    {
+      "from": "linked",
+      "to": "free",
+      "event": "crime-removed",
+      "calls": [
+        "he_NotifyStraftatExpired"
+      ],
+      "doc": "The evidence is destroyed with its crime. The local player is told when it was his and the removal was not forced.",
+      "src": "gs_RemoveStraftat.c:55"
+    }
+  ],
+  "notes": [
+    "gs_CollectEvidenceForTarget and gs_CollectEvidenceIndicesForTarget list the crimes of one culprit for which a given character holds evidence, as crime ids or record indexes. They clear 32 output entries and stop only when the count exceeds 32, so a 33rd entry can be written past a 32 entry buffer.",
+    "gs_AddBeweis formats the text 'gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i' into a local buffer and does not use it."
+  ]
+}

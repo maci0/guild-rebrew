@@ -1,0 +1,581 @@
+{
+  "id": "action-schutzgeld",
+  "title": "Schutzgeld (protection money) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 98. A collector walks to a target building and demands 6.5 percent of its value. A computer owner decides by a roll, a human owner gets a dialog (action kind 99) and three hours to answer. A paid demand sets the building's protection bit for 0x30 hours. Every state change is sent with cm_SendSetHE and the handler waits for that command before the next step. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) self)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c",
+      "function": "he_RunSchutzgeld",
+      "module": "GOLDTL",
+      "va": "0x00553490",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitSchutzgeld.c",
+      "function": "he_InitSchutzgeld",
+      "module": "GOLDTL",
+      "va": "0x00553420",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
+      "function": "he_RunSchutzgeldDialog",
+      "module": "GOLDTL",
+      "va": "0x00553110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suspended",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Record flag 4 (+0x78). The init and run handlers do nothing while it is set, except for the -1 / -2 cleanup."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id (+0x84) is -1 or cm_GetCommandStatus reports it finished."
+    },
+    {
+      "name": "collector_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the collector."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xb0) found the target building."
+    },
+    {
+      "name": "building_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building's owner slot (+0x27) is not 0xffff."
+    },
+    {
+      "name": "moving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The collector's character instance has +0x128 nonzero (still walking)."
+    },
+    {
+      "name": "target_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The owner's slot kind is 6 or 7."
+    },
+    {
+      "name": "already_protected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building state flag 0x100 (+0x5a) is set."
+    },
+    {
+      "name": "npc_gives_in",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot class is 11 or the chance roll succeeds."
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2)."
+    },
+    {
+      "name": "owns_protection",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Record flag 2 (+0x78). Set outside this function; gates the bit clear on cleanup."
+    },
+    {
+      "name": "answer",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "unset",
+        "0": "refused",
+        "1": "pays",
+        "2": "no answer or already protected"
+      },
+      "doc": "f_b8 (+0xb8)."
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestTransferCurrencyNoKill was requested."
+    },
+    {
+      "name": "protected_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building bit 0x100 as last requested by this action."
+    },
+    {
+      "name": "message",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "6797": "0x1a8d paid",
+        "6798": "0x1a8e refused",
+        "6799": "0x1a8f no deal",
+        "6800": "0x1a90 protection over"
+      },
+      "doc": "Last text id posted to the collector's house."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "he_InitSchutzgeld(action)",
+      "doc": "Start handler registered for action kind 98."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunSchutzgeld(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "dialog-pay",
+      "label": "Dialog button 2 (pay)",
+      "doc": "he_RunSchutzgeldDialog on the owner's side, d2_DialogButtonAction == 2."
+    },
+    {
+      "id": "dialog-refuse",
+      "label": "Dialog button 1 (refuse)",
+      "doc": "he_RunSchutzgeldDialog, d2_DialogButtonAction == 1."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function ends the action."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated. he_InitSchutzgeld sets pending_command_id to -1 and, unless flag 4 is set, starts the action."
+    },
+    {
+      "id": "s1",
+      "label": "1 Send collector",
+      "value": "1",
+      "doc": "The demand has been started. On the next call the collector is bound to the target building and sent there."
+    },
+    {
+      "id": "s2",
+      "label": "2 Walk to building and demand",
+      "value": "2",
+      "doc": "The collector walks to the building. Once he has arrived the demand is made and the owner's answer is requested."
+    },
+    {
+      "id": "s3",
+      "label": "3 Wait for answer",
+      "value": "3",
+      "machine": "action-schutzgeld-answer",
+      "doc": "Runs again when +0x52 is due: 2 to 17 minutes for a computer owner, 3 hours or the dialog answer for a human owner."
+    },
+    {
+      "id": "s4",
+      "label": "4 Protection period or leave",
+      "value": "4",
+      "doc": "Due after 0x30 hours when paid, after 5 minutes otherwise."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 / -2 Cleanup",
+      "value": "-1",
+      "doc": "The demand is over or was aborted. The next call lifts the building's protection bit if this record set it and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The demand is settled or was dropped and the collector's job is over. he_FreeAction released the record."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s1",
+      "event": "init",
+      "guard": "!suspended",
+      "actions": [
+        "answer = -1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "A house sends out a collector to demand Schutzgeld (protection money). f_b8 is set to -1 (no answer yet) and +0x52 two minutes ahead; state 1 is set and sent with cm_SendSetHE.",
+      "src": "he_InitSchutzgeld.c:17"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "protected_bit = (protected_bit && building_found && owns_protection) ? 0 : protected_bit"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "If the building still exists and record flag 2 is set, clears building bit 0x100 at +0x5a. Frees the record.",
+      "src": "0x00553c34"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "suspended || !cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "Record flag 4 is set, or the last cm_SendSetHE command is not finished yet.",
+      "src": "0x005534ff"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!suspended && cmd_done && !(collector_found && building_found && building_owned)",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Collector, building or building owner slot missing: schedules +0x52 two minutes ahead and sends state -1.",
+      "src": "0x00553bf2"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "suspended || !cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "Record flag 4 is set, or the last cm_SendSetHE command is not finished yet.",
+      "src": "0x005534ff"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!suspended && cmd_done && !(collector_found && building_found && building_owned)",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Collector, building or building owner slot missing: schedules +0x52 two minutes ahead and sends state -1.",
+      "src": "0x00553bf2"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "suspended || !cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "Record flag 4 is set, or the last cm_SendSetHE command is not finished yet.",
+      "src": "0x005534ff"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!suspended && cmd_done && !(collector_found && building_found && building_owned)",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Collector, building or building owner slot missing: schedules +0x52 two minutes ahead and sends state -1.",
+      "src": "0x00553bf2"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "suspended || !cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "Record flag 4 is set, or the last cm_SendSetHE command is not finished yet.",
+      "src": "0x005534ff"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!suspended && cmd_done && !(collector_found && building_found && building_owned)",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Collector, building or building owner slot missing: schedules +0x52 two minutes ahead and sends state -1.",
+      "src": "0x00553bf2"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Binds the collector to the building's action slot, cancels his other actions and walks him to the target building. Next run 10 minutes later.",
+      "src": "0x005535a8"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "moving",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Collector still walking (character instance +0x128 nonzero): retry in 4 minutes.",
+      "src": "0x00553610"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "target_is_player",
+      "actions": [
+        "answer = 2"
+      ],
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "cm_SendCopyEntityData",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The collector names his price and a human owner has 3 hours to answer. Demand = 6.5 percent of gm_CalculateGebaeudeValue(building, 100). The owner gets an event record of kind 0x63 (the Schutzgeld dialog, code 9) that carries this action's serial.",
+      "src": "0x005537f1"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "already_protected",
+      "actions": [
+        "answer = 2"
+      ],
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "gm_RandomMod",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Computer owner, building bit 0x100 already set. Next run after 2 + rand(16) minutes.",
+      "src": "0x005536d3"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "npc_gives_in",
+      "actions": [
+        "answer = 1"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Computer owner pays: slot class byte (+0x12e) is 11, or slot float (+0x112) * 0.001 beats gm_RandomFloat01.",
+      "src": "0x00553731"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "actions": [
+        "answer = coin"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Otherwise f_b8 = gm_RandomMod(2).",
+      "src": "0x00553729"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "answer == 1",
+      "actions": [
+        "paid = 1",
+        "protected_bit = 1",
+        "message = 0x1a8d"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "The owner pays and the building is protected for 0x30 hours. Building bit 0x100 is set and the demand goes from the building owner to the collector's house. It is added to the round value of the home building (+0xbc) if set. The collector's house gets text 0x1a8d, voice _NACHRICHTEN_HS_84.",
+      "src": "0x00553904"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "answer == 0",
+      "actions": [
+        "message = 0x1a8e"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "Refused: text 0x1a8e with voice _NACHRICHTEN_HS_85, next run in 5 minutes.",
+      "src": "0x005539b0"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "actions": [
+        "message = 0x1a8f"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "Any other value (2: no answer or already protected): text 0x1a8f, next run in 5 minutes.",
+      "src": "0x00553a45"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "actions": [
+        "message = (answer == 1) ? 0x1a90 : message"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "After a paid demand, posts text 0x1a90 to both houses. Releases the collector's action slot, walks him back to +0xbc / +0xc0 and sends state -1, run again in 2 minutes.",
+      "src": "0x00553b99"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "dialog-pay",
+      "actions": [
+        "answer = 1",
+        "paid = 1",
+        "protected_bit = 1"
+      ],
+      "calls": [
+        "cm_SendSetHE",
+        "cm_RequestChangeBits",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "doc": "The human owner agrees to pay in the dialog. Button 2 of the dialog action (kind 0x63) writes f_b8 = 1 into this record, makes it due now, sets building bit 0x100 and transfers the demand.",
+      "src": "he_RunSchutzgeldDialog.c:87"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "dialog-refuse",
+      "actions": [
+        "answer = 0"
+      ],
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The human owner refuses to pay in the dialog. Button 1 writes f_b8 = 0 and makes this record due now.",
+      "src": "he_RunSchutzgeldDialog.c:104"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x005534d0"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x005534d0"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x005534d0"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x005534d0"
+    }
+  ],
+  "notes": [
+    "he_RunSchutzgeld is NEAR_MATCHING in GOLDTL and GOLDDETL (0x00539840). States, state writes and guards were confirmed in the GOLDTL disassembly (jump table at 0x00553c48 for states 1 to 4) and agree with the C body.",
+    "The run handler never compares +0x52 with the game time. It only sets it, so the waits depend on the scheduler honoring +0x52; that scheduler is outside this slice part.",
+    "With answer 1 from the dialog, both he_RunSchutzgeldDialog (line 90) and state 3 (0x00553875) request the currency transfer and the bit change. Whether the second request has an effect was not checked.",
+    "If the dialog expires unanswered, f_b8 stays 2 and state 3 posts text 0x1a8f.",
+    "The meaning of record flags 2 and 4 (+0x78) is not visible in these functions.",
+    "he_InitSchutzgeld carries only a GOLDDETL ADDRESS annotation in its file; functions.tsv lists GOLD 0x0054b3c0, GOLDTL 0x00553420 and GOLDDETL 0x005397d0, all RELOC. he_RunSchutzgeld has no GOLD entry."
+  ]
+}

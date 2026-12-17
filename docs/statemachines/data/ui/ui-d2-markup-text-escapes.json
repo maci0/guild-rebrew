@@ -1,0 +1,362 @@
+{
+  "id": "ui-d2-markup-text-escapes",
+  "title": "Text markup commands ($ escapes)",
+  "level": 2,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "All longer UI texts go through one layout routine. Plain characters are written as they come. A $ followed by a letter is a command: line breaks, alignment, tab stops, indents, font and color changes, and inline pictures, buttons and edit fields.",
+  "sources": [
+    {
+      "function": "d2_RenderMarkupText",
+      "file": "src/Develop/Units/d2.v1/d2_RenderMarkupText.c",
+      "module": "GOLDTL",
+      "va": "0x0046c5a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 65,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "37": "%",
+        "60": "<",
+        "62": ">",
+        "65": "A",
+        "66": "B",
+        "67": "C",
+        "70": "F",
+        "76": "L",
+        "77": "M",
+        "78": "N",
+        "82": "R",
+        "84": "T",
+        "89": "Y",
+        "90": "Z",
+        "91": "[",
+        "93": "]",
+        "105": "i",
+        "108": "l",
+        "109": "m",
+        "116": "t"
+      },
+      "doc": "Character code of the command letter that follows the $."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "d2_RenderMarkupText(text)",
+      "doc": "Text is appended to the current window, usually through io_AppendText."
+    },
+    {
+      "id": "char",
+      "label": "Ordinary character",
+      "doc": "Any character other than $."
+    },
+    {
+      "id": "dollar",
+      "label": "$ character",
+      "doc": "Start of a command."
+    },
+    {
+      "id": "end",
+      "label": "End of string",
+      "doc": "The terminating zero byte."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No text being laid out",
+      "doc": "No markup string is being processed."
+    },
+    {
+      "id": "text",
+      "label": "Plain text",
+      "doc": "Characters are added to the current line in the current font, color and alignment. Lines wrap at the window width."
+    },
+    {
+      "id": "command",
+      "label": "Which command?",
+      "doc": "A $ was read. The next character selects the command through a jump table.",
+      "kind": "choice"
+    },
+    {
+      "id": "line-break",
+      "label": "Line break ($A, $N, $Y)",
+      "doc": "The pen moves to the start of a new line. $A advances a whole number of font heights, $N one and a half lines (0x0046c80f), $Y half a line (0x0046c88d)."
+    },
+    {
+      "id": "inline-element",
+      "label": "Inline picture or button ($i)",
+      "doc": "A picture or button is placed in the text flow. The second letter picks the variant (ia, in, ic, ii, ib, it). What each variant looks like was not decoded."
+    },
+    {
+      "id": "clear",
+      "label": "Clear and restart ($C)",
+      "doc": "The text collected so far in the window is thrown away and layout starts again at the top."
+    },
+    {
+      "id": "input",
+      "label": "Edit control ($m, $l, $t)",
+      "doc": "An edit control is placed in the text: $m an input field (variant $mt), $l an edit line (0x0046cf4c), $t a text input field (0x0046d066)."
+    },
+    {
+      "id": "cmd-m",
+      "label": "$M command",
+      "doc": "Handler at 0x0046cff3. Its effect on the layout was not decoded."
+    },
+    {
+      "id": "tab",
+      "label": "Tab stop ($T)",
+      "doc": "The pen jumps to a column position, so values line up in tables."
+    },
+    {
+      "id": "indent",
+      "label": "Indent ($> and $<)",
+      "doc": "The left margin ($>) or the right margin ($<, 0x0046d2a2) of the following lines is set."
+    },
+    {
+      "id": "bracket",
+      "label": "Bracket glyph ($[ and $])",
+      "doc": "A special bracket symbol is inserted: the opening one for $[ and the closing one for $] (0x0046d379)."
+    },
+    {
+      "id": "align",
+      "label": "Alignment ($L, $R, $Z, $B)",
+      "doc": "The alignment of the following text changes: left, right, centered or justified.",
+      "machine": "ui-d2-markup-align-mode"
+    },
+    {
+      "id": "font",
+      "label": "Font or color ($F)",
+      "doc": "A following digit selects a font. $FF with a digit selects a text color from the palette, and color 9 switches coloring off again."
+    },
+    {
+      "id": "percent",
+      "label": "Percent ($%)",
+      "doc": "A percent sign in the next word is printed as plain text. Normally a % that is not doubled ends the word there; $% sets skip_percent_delimiter, which turns that off for one word."
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown command",
+      "doc": "The letter is not a known command. An 'unknown command' message is reported and the text continues."
+    },
+    {
+      "id": "done",
+      "label": "Text laid out",
+      "doc": "The whole string was processed. The window holds the resulting lines and controls.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "text",
+      "event": "begin",
+      "doc": "A form or dialog writes a text into the current window.",
+      "src": "0x0046c5a0"
+    },
+    {
+      "from": "text",
+      "to": "text",
+      "event": "char",
+      "doc": "An ordinary character is added to the line.",
+      "src": "0x0046c5a0"
+    },
+    {
+      "from": "text",
+      "to": "command",
+      "event": "dollar",
+      "doc": "A $ starts a layout command. The following letter is looked up.",
+      "src": "0x0046c785"
+    },
+    {
+      "from": "command",
+      "to": "line-break",
+      "guard": "cmd == 65 || cmd == 78 || cmd == 89",
+      "doc": "The command letter selects this handler. Line break ($A, $N, $Y).",
+      "src": "0x0046c785"
+    },
+    {
+      "from": "line-break",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046c785"
+    },
+    {
+      "from": "command",
+      "to": "inline-element",
+      "guard": "cmd == 105",
+      "calls": [
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The command letter selects this handler. Inline picture or button ($i).",
+      "src": "0x0046c8e5"
+    },
+    {
+      "from": "inline-element",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046c8e5"
+    },
+    {
+      "from": "command",
+      "to": "clear",
+      "guard": "cmd == 67",
+      "doc": "The command letter selects this handler. Clear and restart ($C).",
+      "src": "0x0046cd56"
+    },
+    {
+      "from": "clear",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046cd56"
+    },
+    {
+      "from": "command",
+      "to": "input",
+      "guard": "cmd == 109 || cmd == 108 || cmd == 116",
+      "calls": [
+        "d2_OpenInputIcon"
+      ],
+      "doc": "The command letter selects this handler. Edit control ($m, $l, $t).",
+      "src": "0x0046cd99"
+    },
+    {
+      "from": "input",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046cd99"
+    },
+    {
+      "from": "command",
+      "to": "cmd-m",
+      "guard": "cmd == 77",
+      "doc": "The command letter selects this handler. $M command.",
+      "src": "0x0046cff3"
+    },
+    {
+      "from": "cmd-m",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046cff3"
+    },
+    {
+      "from": "command",
+      "to": "tab",
+      "guard": "cmd == 84",
+      "doc": "The command letter selects this handler. Tab stop ($T).",
+      "src": "0x0046d17b"
+    },
+    {
+      "from": "tab",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d17b"
+    },
+    {
+      "from": "command",
+      "to": "indent",
+      "guard": "cmd == 62 || cmd == 60",
+      "doc": "The command letter selects this handler. Indent ($> and $<).",
+      "src": "0x0046d240"
+    },
+    {
+      "from": "indent",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d240"
+    },
+    {
+      "from": "command",
+      "to": "bracket",
+      "guard": "cmd == 91 || cmd == 93",
+      "doc": "The command letter selects this handler. Bracket glyph ($[ and $]).",
+      "src": "0x0046d308"
+    },
+    {
+      "from": "bracket",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d308"
+    },
+    {
+      "from": "command",
+      "to": "align",
+      "guard": "cmd == 76 || cmd == 82 || cmd == 90 || cmd == 66",
+      "doc": "The command letter selects this handler. Alignment ($L, $R, $Z, $B).",
+      "src": "0x0046d3a8"
+    },
+    {
+      "from": "align",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d3a8"
+    },
+    {
+      "from": "command",
+      "to": "font",
+      "guard": "cmd == 70",
+      "calls": [
+        "d2_SelectFont"
+      ],
+      "doc": "The command letter selects this handler. Font or color ($F).",
+      "src": "0x0046d429"
+    },
+    {
+      "from": "font",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d429"
+    },
+    {
+      "from": "command",
+      "to": "percent",
+      "guard": "cmd == 37",
+      "doc": "The command letter selects this handler. Percent ($%).",
+      "src": "0x0046d50a"
+    },
+    {
+      "from": "percent",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d50a"
+    },
+    {
+      "from": "command",
+      "to": "unknown",
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "No other command matches. Unknown command.",
+      "src": "0x0046d516"
+    },
+    {
+      "from": "unknown",
+      "to": "text",
+      "doc": "The command is done and the following characters are plain text again.",
+      "src": "0x0046d516"
+    },
+    {
+      "from": "text",
+      "to": "done",
+      "event": "end",
+      "doc": "The end of the string is reached.",
+      "src": "0x0046c5a0"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status SIZE_MISMATCH). The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25. All case targets were decoded from the tables. The handler bodies were only skimmed, so the descriptions of $i variants, $M and $% are incomplete as marked.",
+    "Handler addresses: A 0x0046c785, N 0x0046c80f, Y 0x0046c88d, i 0x0046c8e5, C 0x0046cd56, m 0x0046cd99, l 0x0046cf4c, M 0x0046cff3, t 0x0046d066, T 0x0046d17b, > 0x0046d240, < 0x0046d2a2, [ 0x0046d308, ] 0x0046d379, Z 0x0046d3a8, R 0x0046d3bb, B 0x0046d3fa, L 0x0046d40d, F 0x0046d429, % 0x0046d50a, default 0x0046d516.",
+    "The plain text path (measuring, wrapping, the address of the $ test) was not read instruction by instruction. The transitions for it cite the function start."
+  ]
+}

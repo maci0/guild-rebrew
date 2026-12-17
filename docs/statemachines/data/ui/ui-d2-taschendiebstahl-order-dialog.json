@@ -1,0 +1,207 @@
+{
+  "id": "ui-d2-taschendiebstahl-order-dialog",
+  "title": "Angriff (attack) order dialog from the city map",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Two button dialog that sends the selected characters of the visited building to attack a target building, packet type 0x49 (HE_ANGRIFF). If such an attack on the same target already exists, the selected characters join it instead. The functions and the form file locations\\diebesgilde\\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.",
+  "sources": [
+    {
+      "function": "d2_OpenTaschendiebstahlDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005add40",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenAngriffDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenAngriffDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005adfa0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "existing_action",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 0x49 action of the visited building already targets this entity."
+    },
+    {
+      "name": "selected_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Context characters with byte +0x188 set, capped at 8."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "d2_DialogCloseRequested. This dialog writes 2 on success and 1 on cancel."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when characters were sent or joined an existing attack."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A new attack order (packet 0x49) was sent to the server."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message box txt_TextEntries[6729] (nobody selected) was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenTaschendiebstahlDialog(unused, target)",
+      "doc": "d2_OpenAngriffDialog passes this function as the callback of d2_RunCityScrollMapDialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "confirm",
+      "label": "First button pressed",
+      "doc": "The player presses the button that confirms the choice."
+    },
+    {
+      "id": "cancel",
+      "label": "Second button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "open",
+      "label": "Dialog open",
+      "doc": "The player sees a scroll with two buttons asking whether the selected characters should attack the target."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player picked a target on the city map for an Angriff (attack) order. The two button scroll appears.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:70"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "existing_action",
+      "actions": [
+        "result = 1",
+        "close_requested = 2"
+      ],
+      "calls": [
+        "he_AssignActionSlot"
+      ],
+      "doc": "The building already has an attack running against this target. The selected characters join that action instead of starting a second one.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:133"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "selected_count == 0",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:123"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "actions": [
+        "result = 1",
+        "sent = 1",
+        "close_requested = 2"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "d3snd_PlayWorkerOrderVoice"
+      ],
+      "doc": "The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:127"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:145"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog without ordering anything.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:79"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested != 0",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed.",
+      "src": "d2_OpenTaschendiebstahlDialog.c:149"
+    }
+  ],
+  "notes": [
+    "d2_OpenAngriffDialog (d2_OpenAngriffDialog.c:31-38) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback."
+  ]
+}

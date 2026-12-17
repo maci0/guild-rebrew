@@ -1,0 +1,214 @@
+{
+  "id": "ch-context-counter-e8",
+  "title": "Context character counter (+8)",
+  "level": 4,
+  "parent": "ch-context-characters-update",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "GOLD only. Byte +8 of a context character counts down from 4 once per 350 game ticks while the local player is the active one. Each step except the last requests a lifespan reduction; at 1 the byte is replaced by 100, which stops the countdown.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
+      "function": "ch_UpdateContextCharacters",
+      "module": "GOLD",
+      "va": "0x004cf000",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "damage",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when cm_RequestReduceLifespan was sent in this step."
+    },
+    {
+      "name": "set_value",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 255,
+      "doc": "Value written by code outside this function."
+    }
+  ],
+  "events": [
+    {
+      "id": "period",
+      "label": "350 tick period",
+      "doc": "Only while cut_ActivePlayerEntity is the local player."
+    },
+    {
+      "id": "set",
+      "label": "counter written elsewhere",
+      "doc": "The writer of the start value was not found."
+    }
+  ],
+  "initial": "v100",
+  "states": [
+    {
+      "id": "v0",
+      "label": "0",
+      "doc": "Skipped by the countdown. Other code treats 0 as not alive.",
+      "value": "0"
+    },
+    {
+      "id": "v1",
+      "label": "1",
+      "doc": "Not produced by this function.",
+      "value": "1"
+    },
+    {
+      "id": "v2",
+      "label": "2",
+      "value": "2",
+      "doc": "The countdown has one more step before it switches itself off."
+    },
+    {
+      "id": "v3",
+      "label": "3",
+      "value": "3",
+      "doc": "The countdown is one step in and has sent one lifespan reduction."
+    },
+    {
+      "id": "v4",
+      "label": "4",
+      "value": "4",
+      "doc": "The countdown was just started by code outside this function."
+    },
+    {
+      "id": "v100",
+      "label": "100 (countdown off)",
+      "doc": "Any value above 4 is left alone.",
+      "value": "100"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "v4",
+      "to": "v3",
+      "event": "period",
+      "actions": [
+        "damage = 1"
+      ],
+      "calls": [
+        "gm_LookupWeaponSpec",
+        "cut_RandMod",
+        "cm_RequestReduceLifespan"
+      ],
+      "src": "0x004cf0a7",
+      "doc": "A period passed, so the character loses lifespan and the countdown steps down."
+    },
+    {
+      "from": "v3",
+      "to": "v2",
+      "event": "period",
+      "actions": [
+        "damage = 1"
+      ],
+      "calls": [
+        "gm_LookupWeaponSpec",
+        "cut_RandMod",
+        "cm_RequestReduceLifespan"
+      ],
+      "src": "0x004cf0a7",
+      "doc": "A period passed, so the character loses lifespan again and the countdown steps down."
+    },
+    {
+      "from": "v2",
+      "to": "v100",
+      "event": "period",
+      "actions": [
+        "damage = 0"
+      ],
+      "doc": "The decremented value 1 is overwritten with 100 and no request is sent.",
+      "src": "0x004cf054"
+    },
+    {
+      "from": "v1",
+      "to": "v0",
+      "event": "period",
+      "actions": [
+        "damage = 1"
+      ],
+      "calls": [
+        "cm_RequestReduceLifespan"
+      ],
+      "doc": "Follows from the code for a start value of 1: stored as 0 and a request with stage 0 is sent.",
+      "src": "0x004cf04f"
+    },
+    {
+      "from": "v100",
+      "to": "v100",
+      "event": "period",
+      "actions": [
+        "damage = 0"
+      ],
+      "src": "0x004cf023",
+      "doc": "The countdown is switched off, so the period passes without effect."
+    },
+    {
+      "from": "v0",
+      "to": "v0",
+      "event": "period",
+      "actions": [
+        "damage = 0"
+      ],
+      "src": "0x004cf023",
+      "doc": "The byte is 0, which the countdown skips, so the period passes without effect."
+    },
+    {
+      "from": "*",
+      "to": "v4",
+      "event": "set",
+      "guard": "set_value == 4",
+      "doc": "External write. The source address is the gate that reads the byte.",
+      "src": "0x004cf023"
+    },
+    {
+      "from": "*",
+      "to": "v3",
+      "event": "set",
+      "guard": "set_value == 3",
+      "src": "0x004cf023",
+      "doc": "Code outside this function stores 3 in the byte."
+    },
+    {
+      "from": "*",
+      "to": "v2",
+      "event": "set",
+      "guard": "set_value == 2",
+      "src": "0x004cf023",
+      "doc": "Code outside this function stores 2 in the byte."
+    },
+    {
+      "from": "*",
+      "to": "v1",
+      "event": "set",
+      "guard": "set_value == 1",
+      "src": "0x004cf023",
+      "doc": "Code outside this function stores 1 in the byte."
+    },
+    {
+      "from": "*",
+      "to": "v0",
+      "event": "set",
+      "guard": "set_value == 0",
+      "src": "0x004cf023",
+      "doc": "Code outside this function stores 0 in the byte."
+    },
+    {
+      "from": "*",
+      "to": "v100",
+      "event": "set",
+      "src": "0x004cf023",
+      "doc": "Code outside this function stores a value above 4, which leaves the countdown off."
+    }
+  ],
+  "notes": [
+    "The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = gm_LookupWeaponSpec(0x16e). The third argument is the new counter value.",
+    "What the counter stands for is not named in the code. Weapon spec 0x16e and the lifespan request suggest a damage over time effect; this reading is unverified.",
+    "The writer of the start value was not found; the set event takes any value from the set_value input."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "he-step-action-timer",
+  "title": "Raubritter (robber knight) event timer, kind 0x51 (HE_EVT_RAUBRITTER)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Run handler of kind 0x51 (81), HE_EVT_RAUBRITTER (robber knight event) in he_ActionNames. he_StartRaubritter makes the first call due 24 hours after creation. While action_state is 0 each call decrements the byte counter at +0xac. The record is freed when the counter is used up or when action_state is -2. The handler does nothing else, so the record only marks how long the event lasts.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StepActionTimer.c",
+      "function": "he_StepActionTimer",
+      "module": "GOLDTL",
+      "va": "0x005504c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "doc": "Unsigned byte at +0xac: calls left. Set by the request, not by the start handler; 3 is a placeholder.",
+      "min": 0,
+      "max": 255
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the call: the new counter value while counting."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "handler call",
+      "doc": "One call of the run handler, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "abort",
+      "label": "abort (-2)",
+      "doc": "action_state is set to -2 from outside."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Counting down",
+      "value": "0",
+      "doc": "The robber knight event is running. Each handler call takes one off the counter that came with the request. What the robber knight does in this time is not visible in this function."
+    },
+    {
+      "id": "abort",
+      "label": "-2 Abort requested",
+      "value": "-2",
+      "doc": "The game asked for the action to be dropped before its counter ran out."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The countdown has ended or was aborted. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "ticks <= 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The time set for this action is over, so it ends. The counter at +0xac is used up.",
+      "src": "he_StepActionTimer.c:18"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "actions": [
+        "ticks--",
+        "ret = ticks"
+      ],
+      "src": "he_StepActionTimer.c:22",
+      "doc": "One more period of the timed action has passed; the counter goes down by one."
+    },
+    {
+      "from": "s0",
+      "to": "abort",
+      "event": "abort",
+      "src": "he_StepActionTimer.c:18",
+      "doc": "The action is aborted from outside, for example because its owner is gone."
+    },
+    {
+      "from": "abort",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StepActionTimer.c:19",
+      "doc": "The aborted action is removed."
+    }
+  ],
+  "notes": [
+    "Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.",
+    "Registered in he_RegisterEventHandlers.c:156 as the run handler of kind 81 with he_StartRaubritter as start handler."
+  ]
+}

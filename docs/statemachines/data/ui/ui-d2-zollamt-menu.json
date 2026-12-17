@@ -1,0 +1,235 @@
+{
+  "id": "ui-d2-zollamt-menu",
+  "title": "Zollamt (customs office) menu",
+  "level": 3,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZollamtMenu.c",
+      "function": "d2_RunZollamtMenu",
+      "module": "GOLDTL",
+      "va": "0x005afd20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "uiFlags",
+      "role": "input",
+      "type": "int",
+      "init": 1536,
+      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+    },
+    {
+      "name": "hasKasse",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x147) or (..., 0x148) is nonzero. The two upgrades register different hotspot strings (0x6ab384, 0x6ab368)."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-personal",
+      "label": "Click staff book (string 0x6aa34c)",
+      "doc": "The player clicks the room object or contact point staff book (string 0x6aa34c)."
+    },
+    {
+      "id": "click-a",
+      "label": "Click hotspot at string 0x6ab3a0",
+      "doc": "The player clicks the room object or contact point hotspot at string 0x6ab3a0."
+    },
+    {
+      "id": "click-b",
+      "label": "Click hotspot at string 0x6ab394",
+      "doc": "The player clicks the room object or contact point hotspot at string 0x6ab394."
+    },
+    {
+      "id": "click-kasse",
+      "label": "Click Zollkasse (customs cash box)",
+      "doc": "The player clicks the room object or contact point Zollkasse (customs cash box)."
+    },
+    {
+      "id": "click-meister",
+      "label": "Click master certificate (string 0x6a9924)",
+      "doc": "The player clicks the room object or contact point master certificate (string 0x6a9924)."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-personal",
+      "label": "In d2_ShowPersonalbuch",
+      "doc": "The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-a",
+      "label": "In d2_ShowProductionSelection",
+      "doc": "The player is inside the screen opened by d2_ShowProductionSelection. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-b",
+      "label": "In d2_SelectPatrolTarget",
+      "doc": "The player is inside the screen opened by d2_SelectPatrolTarget. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-kasse",
+      "label": "In d2_StartZollkasseTargetSelect",
+      "doc": "The player is inside the screen opened by d2_StartZollkasseTargetSelect. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-meister",
+      "label": "In d2_OpenMeisterbriefDialog",
+      "doc": "The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-personal",
+      "event": "click-personal",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_ShowPersonalbuch"
+      ],
+      "doc": "The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
+      "src": "d2_RunZollamtMenu.c:53"
+    },
+    {
+      "from": "in-personal",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunZollamtMenu.c:53"
+    },
+    {
+      "from": "idle",
+      "to": "in-a",
+      "event": "click-a",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 2"
+      ],
+      "calls": [
+        "d2_ShowProductionSelection"
+      ],
+      "doc": "The player clicked hotspot at string 0x6ab3a0 while it is offered, so the game opens d2_ShowProductionSelection on top of the room view.",
+      "src": "d2_RunZollamtMenu.c:56"
+    },
+    {
+      "from": "in-a",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunZollamtMenu.c:56"
+    },
+    {
+      "from": "idle",
+      "to": "in-b",
+      "event": "click-b",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 3"
+      ],
+      "calls": [
+        "d2_SelectPatrolTarget"
+      ],
+      "doc": "The player clicked hotspot at string 0x6ab394 while it is offered, so the game opens d2_SelectPatrolTarget on top of the room view.",
+      "src": "d2_RunZollamtMenu.c:59"
+    },
+    {
+      "from": "in-b",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunZollamtMenu.c:59"
+    },
+    {
+      "from": "idle",
+      "to": "in-kasse",
+      "event": "click-kasse",
+      "guard": "(uiFlags & 0x200) != 0 && hasKasse",
+      "actions": [
+        "opened = 4"
+      ],
+      "calls": [
+        "d2_StartZollkasseTargetSelect"
+      ],
+      "doc": "The player clicked Zollkasse (customs cash box) while it is offered, so the game opens d2_StartZollkasseTargetSelect on top of the room view.",
+      "src": "d2_RunZollamtMenu.c:62"
+    },
+    {
+      "from": "in-kasse",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunZollamtMenu.c:62"
+    },
+    {
+      "from": "idle",
+      "to": "in-meister",
+      "event": "click-meister",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 5"
+      ],
+      "calls": [
+        "d2_OpenMeisterbriefDialog"
+      ],
+      "doc": "The player clicked master certificate (string 0x6a9924) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
+      "src": "d2_RunZollamtMenu.c:65"
+    },
+    {
+      "from": "in-meister",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunZollamtMenu.c:65"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunZollamtMenu.c:37"
+    }
+  ],
+  "notes": [
+    "Hotspot names are referenced through externs s_6ab3a0, s_6ab394, s_6aa34c, s_6a9924, s_6ab384 and s_6ab368; the labels here come from the text ids and handlers, not from the strings."
+  ]
+}

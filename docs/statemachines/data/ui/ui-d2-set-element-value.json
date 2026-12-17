@@ -1,0 +1,197 @@
+{
+  "id": "ui-d2-set-element-value",
+  "title": "Set element value dispatcher",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Routes a variadic value write by control kind and edit flags: text edit, numeric edit with optional step rounding, number control (kind 0x45) or a plain two state element.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetElementValue.c",
+      "function": "d2_SetElementValue",
+      "module": "GOLDTL",
+      "va": "0x00472380",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetElementFont.c",
+      "function": "d2_SetElementFont",
+      "module": "GOLDTL",
+      "va": "0x00472900",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "idOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "id is not -1 and not above the pool limit."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 65,
+      "values": {
+        "0x41": "edit field",
+        "0x45": "number control",
+        "0": "other"
+      },
+      "doc": "Control kind."
+    },
+    {
+      "name": "editFlags",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Flag word at +0x28 of the edit data. 1 text, 2 numeric, 0x40 allow -1, 0x80 stepped."
+    },
+    {
+      "name": "dirty",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the two words at the dirty offset is nonzero."
+    },
+    {
+      "name": "path",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 text, 2 numeric, 3 stepped numeric, 4 number control, 5 state byte."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d2_SetElementValue(id, ...)",
+      "doc": "Dialog code calls d2_SetElementValue for a control."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Classify control",
+      "doc": "A dialog wants to put a value into one of its controls."
+    },
+    {
+      "id": "text",
+      "label": "Edit text copied",
+      "doc": "Rejected when the text is longer than 0xfe."
+    },
+    {
+      "id": "numeric",
+      "label": "Numeric edit: min, max, value stored",
+      "doc": "A number input field received its range and its current value."
+    },
+    {
+      "id": "stepped",
+      "label": "Numeric edit rounded to step",
+      "doc": "Range and value are aligned to d2_GetValueStep; more than 0x19 steps clamps the maximum to step * 25; the value is raised to the minimum unless it is -1 and flag 0x40 is set."
+    },
+    {
+      "id": "number",
+      "label": "Kind 0x45: three values (four with bit 0x10) stored",
+      "doc": "A slider or gauge control received minimum, maximum and current value."
+    },
+    {
+      "id": "state",
+      "label": "State byte written twice",
+      "doc": "A simple on/off style element received its new state."
+    },
+    {
+      "id": "ignored",
+      "label": "Nothing written",
+      "doc": "The control cannot take a value, so nothing changes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "ignored",
+      "event": "set",
+      "guard": "!idOk",
+      "actions": [
+        "path = 0"
+      ],
+      "src": "d2_SetElementValue.c:42",
+      "doc": "The control handle is invalid, so the write is dropped."
+    },
+    {
+      "from": "*",
+      "to": "text",
+      "event": "set",
+      "guard": "kind == 0x41 && (editFlags & 1) != 0",
+      "actions": [
+        "path = 1"
+      ],
+      "src": "d2_SetElementValue.c:49",
+      "doc": "The control is a text field and receives the new string."
+    },
+    {
+      "from": "*",
+      "to": "stepped",
+      "event": "set",
+      "guard": "kind == 0x41 && (editFlags & 2) != 0 && (editFlags & 0x80) != 0",
+      "actions": [
+        "path = 3"
+      ],
+      "calls": [
+        "d2_GetValueStep"
+      ],
+      "src": "d2_SetElementValue.c:68",
+      "doc": "The control is a number field that only allows multiples of a step, so the range and value are rounded to that step."
+    },
+    {
+      "from": "*",
+      "to": "numeric",
+      "event": "set",
+      "guard": "kind == 0x41 && (editFlags & 2) != 0",
+      "actions": [
+        "path = 2"
+      ],
+      "src": "d2_SetElementValue.c:59",
+      "doc": "The control is a plain number field and receives range and value."
+    },
+    {
+      "from": "*",
+      "to": "number",
+      "event": "set",
+      "guard": "kind == 0x45",
+      "actions": [
+        "path = 4"
+      ],
+      "src": "d2_SetElementValue.c:88",
+      "doc": "The control is a slider or gauge and receives range and value."
+    },
+    {
+      "from": "*",
+      "to": "state",
+      "event": "set",
+      "guard": "dirty",
+      "actions": [
+        "path = 5"
+      ],
+      "src": "d2_SetElementValue.c:100",
+      "doc": "Any other element that tracks a state gets that state byte."
+    },
+    {
+      "from": "*",
+      "to": "ignored",
+      "event": "set",
+      "actions": [
+        "path = 0"
+      ],
+      "src": "d2_SetElementValue.c:100",
+      "doc": "The element holds no value at all."
+    }
+  ],
+  "notes": [
+    "d2_SetElementFont is the same kind of write for the font: it stores the font on the control and, for kind 0x40 and 0x41, also in the kind specific side table.",
+    "GOLD is 390 bytes, GOLDTL and GOLDDETL 389."
+  ]
+}

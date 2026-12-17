@@ -1,0 +1,245 @@
+{
+  "id": "action-resource-suchen",
+  "title": "Neue Vorkommen suchen (search for new deposits) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 9 (registered with the name string str_Suchen). The start handler sets the due time 7 hours and 30 to 59 minutes after the request time. When it is due, the run handler looks in the storage object for an item of kind 0x17 with quantity 1, moves it and every recipe that can now be made out of the storage, credits a random amount of that item to the object at +0xb4, tells the building owner and frees the record. Kind 0x09 is HE_NEUE_VORKOMMEN_SUCHEN (search for new deposits) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) obj)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunResourceSuchen.c",
+      "function": "he_RunResourceSuchen",
+      "module": "GOLDTL",
+      "va": "0x00572a50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c",
+      "function": "he_StartResourceSuchen",
+      "module": "GOLDTL",
+      "va": "0x005729e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_workers",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "f_14 (+0x14) or f_18 (+0x18) is nonzero. Their sum multiplies the amount."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(obj+0x52, gm_GameTime) < 0: the due time has passed."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById resolved the building id at +0xac."
+    },
+    {
+      "name": "item_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The storage object at +0xb0 holds a child item of kind 0x17 with quantity 1."
+    },
+    {
+      "name": "found_message",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Text 0x1bb8 was shown to the building owner (he_MessageBoxQuickjump, icon 0x5f1, voice _NACHRICHTEN_HS_08)."
+    },
+    {
+      "name": "slots_released",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_AssignActionSlot was called for every entity slot whose +0x17c points at this record."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartResourceSuchen(action)",
+      "doc": "Start handler registered for action kind 9."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunResourceSuchen(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -2",
+      "doc": "Code outside this function writes -2 (or -1) into action_state."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Start",
+      "value": "0",
+      "doc": "First run call only advances the state."
+    },
+    {
+      "id": "s1",
+      "label": "1 Searching",
+      "value": "1",
+      "doc": "Waits for the due time at +0x52."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 / -2 Aborted",
+      "value": "-1",
+      "doc": "The search has been broken off and nothing is found. State 1 sets this when the building is gone, or it comes from outside. The next call releases the worker slots and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The search is over. he_FreeAction released the record."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "calls": [
+        "gm_RandomMod",
+        "gm_AddTime"
+      ],
+      "doc": "The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
+      "src": "he_StartResourceSuchen.c:21"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "doc": "The first scheduler call does no work; the search only starts counting from the second call.",
+      "src": "he_RunResourceSuchen.c:43"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!has_workers",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "Both worker counts are 0: frees the record at once without releasing slots.",
+      "src": "he_RunResourceSuchen.c:126"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "has_workers && !due",
+      "calls": [
+        "gm_CompareGameTime"
+      ],
+      "doc": "The workers are still searching. The due time is not reached.",
+      "src": "he_RunResourceSuchen.c:47"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "has_workers && due && !building_found",
+      "calls": [
+        "gm_ResolveEntityById"
+      ],
+      "doc": "Building id at +0xac no longer resolves.",
+      "src": "he_RunResourceSuchen.c:52"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "has_workers && due && building_found && item_found",
+      "actions": [
+        "found_message = 1",
+        "slots_released = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_NextEntityQueryMatch",
+        "cm_SendSellObjekt",
+        "gm_CollectTradeItemsByKind",
+        "gm_RandomMod",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8.",
+      "src": "he_RunResourceSuchen.c:64"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "has_workers && due && building_found && !item_found",
+      "actions": [
+        "slots_released = 1"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Nothing to find: releases the slots and frees the record without a message.",
+      "src": "he_RunResourceSuchen.c:117"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "slots_released = 1"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The search was broken off and the workers are free for other work. The action slot of every entity that points at this record is cleared, then the record is freed.",
+      "src": "he_RunResourceSuchen.c:129"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state (not in this file).",
+      "src": "he_RunResourceSuchen.c:127"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state (not in this file).",
+      "src": "he_RunResourceSuchen.c:127"
+    }
+  ],
+  "notes": [
+    "The comment above he_RunResourceSuchen in the C file describes a message action; the body is the search action described here.",
+    "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:55).",
+    "The code that writes -2 into action_state is outside this function; the cancel event stands for it.",
+    "The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.",
+    "he_StartResourceSuchen exists in GOLD (0x0056a600), GOLDTL and GOLDDETL (0x00558970). he_RunResourceSuchen has ADDRESS annotations for GOLDTL and GOLDDETL (0x005589e0); functions.tsv also lists GOLD 0x0056a670, status RELOC in all three."
+  ]
+}

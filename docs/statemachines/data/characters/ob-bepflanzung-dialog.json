@@ -1,0 +1,570 @@
+{
+  "id": "ob-bepflanzung-dialog",
+  "title": "Bepflanzung (planting) placement loop",
+  "level": 2,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body because the C body is NEAR_MATCHING.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
+      "function": "ob_HandleBepflanzung",
+      "module": "GOLDTL",
+      "va": "0x005c5310",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
+      "function": "ob_HandleBepflanzung",
+      "module": "GOLDDETL",
+      "va": "0x005a7590",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CurrentFloor is not null."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found the building's record."
+    },
+    {
+      "name": "form_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_LoadForm loaded Misc\\PlantBar."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 1,
+      "max": 8,
+      "doc": "Number of plant types offered (at most 8 slots in the local arrays)."
+    },
+    {
+      "name": "hit",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_PickFloorPoint returned a floor cell under the cursor."
+    },
+    {
+      "name": "cell_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cell has the PFLANZBAR texture and plt_CheckZoneAvailability accepts it."
+    },
+    {
+      "name": "cmd_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult returned a plant record."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 4000,
+      "min": 0,
+      "doc": "eval_ObjektPreis2Credits of the plant type at 100 percent."
+    },
+    {
+      "name": "preview_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_LoadObjectFile loaded the preview group."
+    },
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Radio group value after a click on a plant button."
+    },
+    {
+      "name": "loop_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_RunFrameLoop returned nonzero."
+    },
+    {
+      "name": "sel",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Selected plant index."
+    },
+    {
+      "name": "has_preview",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A preview object exists."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested was set by this function."
+    },
+    {
+      "name": "fee",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Credits moved for the last planting."
+    },
+    {
+      "name": "planted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Plants placed in this session."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "ob_HandleBepflanzung()",
+      "doc": "The player opens the planting tool for a building plot."
+    },
+    {
+      "id": "pick",
+      "label": "cursor over floor",
+      "doc": "A frame of the dialog finds the ground point under the mouse cursor."
+    },
+    {
+      "id": "left-click",
+      "label": "left click",
+      "doc": "The player clicks to plant the selected plant at the cursor."
+    },
+    {
+      "id": "server-reply",
+      "label": "command status arrives",
+      "doc": "The answer to the plant command arrives."
+    },
+    {
+      "id": "right-release",
+      "label": "right button released",
+      "doc": "The player releases the right mouse button to leave the tool."
+    },
+    {
+      "id": "key-n",
+      "label": "key N",
+      "doc": "The player presses N to select the next plant."
+    },
+    {
+      "id": "key-j",
+      "label": "key J",
+      "doc": "The player presses J to select the previous plant."
+    },
+    {
+      "id": "radio-click",
+      "label": "click on a plant button",
+      "doc": "The player clicks one of the plant buttons in the bar."
+    },
+    {
+      "id": "frame-end",
+      "label": "main_RunFrameLoop()",
+      "doc": "The dialog finished one frame of the game loop."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Not active",
+      "doc": "The planting tool is not open."
+    },
+    {
+      "id": "valid",
+      "label": "Placing, cell allowed",
+      "doc": "Preview in normal color.",
+      "value": "can_plant 1"
+    },
+    {
+      "id": "invalid",
+      "label": "Placing, cell refused",
+      "doc": "Preview tinted (0xc0, 0x40, 0x40).",
+      "value": "can_plant 0"
+    },
+    {
+      "id": "awaiting-server",
+      "label": "Waiting for the plant command",
+      "doc": "Inner loop on cm_GetCommandStatus."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open",
+      "guard": "!has_floor",
+      "src": "0x005c5310",
+      "doc": "The scene has no ground to plant on, so the tool does not open."
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open",
+      "guard": "!building_found",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "src": "0x005c53bb",
+      "doc": "No building belongs to the plot, so the tool does not open."
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open",
+      "guard": "!form_ok",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "0x005c540f",
+      "doc": "The plant bar could not be loaded, so the tool does not open."
+    },
+    {
+      "from": "closed",
+      "to": "valid",
+      "event": "open",
+      "actions": [
+        "sel = 0",
+        "has_preview = preview_ok",
+        "close_requested = !preview_ok",
+        "planted = 0",
+        "fee = 0"
+      ],
+      "calls": [
+        "gm_NextEntityQueryMatch",
+        "d2_SetFormVisibility",
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "plt_FindPlantInfo",
+        "d3_LoadObjectFile"
+      ],
+      "doc": "Hides the info panel, builds one radio button per plant type and loads the first preview in the first loop pass.",
+      "src": "0x005c543e"
+    },
+    {
+      "from": "valid",
+      "to": "invalid",
+      "event": "pick",
+      "guard": "hit && has_preview && !cell_ok",
+      "calls": [
+        "d3_PickFloorPoint",
+        "d3_SetNodePosition",
+        "plt_CheckZoneAvailability",
+        "d3_SetSubtreeColor"
+      ],
+      "src": "0x005c5655",
+      "doc": "The cursor moved to a spot where planting is not allowed and the preview turns red."
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "pick",
+      "calls": [
+        "d3_PickFloorPoint",
+        "d3_SetSubtreeColor"
+      ],
+      "src": "0x005c5506",
+      "doc": "The cursor is still on a spot where planting is allowed, or it points at no ground."
+    },
+    {
+      "from": "invalid",
+      "to": "valid",
+      "event": "pick",
+      "guard": "hit && has_preview && cell_ok",
+      "calls": [
+        "d3_PickFloorPoint",
+        "d3_SetNodePosition",
+        "plt_CheckZoneAvailability",
+        "d3_SetSubtreeColor"
+      ],
+      "src": "0x005c5629",
+      "doc": "The cursor moved back to a spot where planting is allowed and the preview loses its red color."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "pick",
+      "calls": [
+        "d3_PickFloorPoint",
+        "d3_SetSubtreeColor"
+      ],
+      "doc": "Without a hit the last verdict is kept.",
+      "src": "0x005c5655"
+    },
+    {
+      "from": "valid",
+      "to": "awaiting-server",
+      "event": "left-click",
+      "guard": "hit",
+      "calls": [
+        "cm_SendChainRecordLookup",
+        "cm_GetCommandStatus"
+      ],
+      "doc": "Sends building id, cell and plant type.",
+      "src": "0x005c56ac"
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "left-click",
+      "src": "0x005c5664",
+      "doc": "The click cannot plant, for example because no preview plant is loaded."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "left-click",
+      "src": "0x005c5664",
+      "doc": "A click on a spot where planting is not allowed does nothing."
+    },
+    {
+      "from": "awaiting-server",
+      "to": "valid",
+      "event": "server-reply",
+      "guard": "cmd_result",
+      "actions": [
+        "fee = max(price / 2, 0x400)",
+        "planted++"
+      ],
+      "calls": [
+        "cm_GetCommandResult",
+        "eval_ObjektPreis2Credits",
+        "cm_RequestMoveCredits",
+        "init_SetPflanzenMap",
+        "d3_SetNodePosition",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The new plant object starts 60 units below the spot and rises in 0x32 steps.",
+      "src": "0x005c5743"
+    },
+    {
+      "from": "awaiting-server",
+      "to": "valid",
+      "event": "server-reply",
+      "calls": [
+        "cm_GetCommandResult"
+      ],
+      "src": "0x005c56da",
+      "doc": "The plant command was answered and the player can place the next plant."
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "right-release",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c57a5",
+      "doc": "The player asked to leave the tool. It closes at the end of the frame."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "right-release",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c57a5",
+      "doc": "The player asked to leave the tool. It closes at the end of the frame."
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "key-n",
+      "actions": [
+        "sel = sel + 1 > count - 1 ? 0 : sel + 1",
+        "has_preview = preview_ok",
+        "close_requested = close_requested || !preview_ok"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup",
+        "plt_FindPlantInfo",
+        "d3_DestroyObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x005c583e",
+      "doc": "The next plant of the list is selected and its preview model replaces the old one."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "key-n",
+      "actions": [
+        "sel = sel + 1 > count - 1 ? 0 : sel + 1",
+        "has_preview = preview_ok",
+        "close_requested = close_requested || !preview_ok"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup",
+        "plt_FindPlantInfo",
+        "d3_DestroyObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x005c583e",
+      "doc": "The next plant of the list is selected and its preview model replaces the old one."
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "key-j",
+      "actions": [
+        "sel = sel - 1 < 0 ? count - 1 : sel - 1",
+        "has_preview = preview_ok",
+        "close_requested = close_requested || !preview_ok"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup",
+        "plt_FindPlantInfo",
+        "d3_DestroyObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x005c583e",
+      "doc": "The previous plant of the list is selected and its preview model replaces the old one."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "key-j",
+      "actions": [
+        "sel = sel - 1 < 0 ? count - 1 : sel - 1",
+        "has_preview = preview_ok",
+        "close_requested = close_requested || !preview_ok"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup",
+        "plt_FindPlantInfo",
+        "d3_DestroyObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x005c583e",
+      "doc": "The previous plant of the list is selected and its preview model replaces the old one."
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "radio-click",
+      "actions": [
+        "sel = clicked",
+        "has_preview = preview_ok",
+        "close_requested = close_requested || !preview_ok"
+      ],
+      "calls": [
+        "plt_FindPlantInfo",
+        "d3_DestroyObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x005c57ef",
+      "doc": "The clicked plant is selected and its preview model replaces the old one."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "radio-click",
+      "actions": [
+        "sel = clicked",
+        "has_preview = preview_ok",
+        "close_requested = close_requested || !preview_ok"
+      ],
+      "calls": [
+        "plt_FindPlantInfo",
+        "d3_DestroyObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x005c57ef",
+      "doc": "The clicked plant is selected and its preview model replaces the old one."
+    },
+    {
+      "from": "valid",
+      "to": "closed",
+      "event": "frame-end",
+      "guard": "!loop_alive || close_requested",
+      "actions": [
+        "has_preview = 0"
+      ],
+      "calls": [
+        "main_RunFrameLoop",
+        "d3_DestroyObject",
+        "d2_ClearRadioGroup",
+        "d2_SetFormVisibility",
+        "d2_DestroyForm"
+      ],
+      "src": "0x005c5939",
+      "doc": "The tool closes: the preview is removed and the plant bar is destroyed."
+    },
+    {
+      "from": "invalid",
+      "to": "closed",
+      "event": "frame-end",
+      "guard": "!loop_alive || close_requested",
+      "actions": [
+        "has_preview = 0"
+      ],
+      "calls": [
+        "main_RunFrameLoop",
+        "d3_DestroyObject",
+        "d2_ClearRadioGroup",
+        "d2_SetFormVisibility",
+        "d2_DestroyForm"
+      ],
+      "src": "0x005c5939",
+      "doc": "The tool closes: the preview is removed and the plant bar is destroyed."
+    },
+    {
+      "from": "valid",
+      "to": "valid",
+      "event": "frame-end",
+      "calls": [
+        "main_RunFrameLoop"
+      ],
+      "src": "0x005c5939",
+      "doc": "The tool stays open for another frame."
+    },
+    {
+      "from": "invalid",
+      "to": "invalid",
+      "event": "frame-end",
+      "calls": [
+        "main_RunFrameLoop"
+      ],
+      "src": "0x005c5939",
+      "doc": "The tool stays open for another frame."
+    }
+  ],
+  "notes": [
+    "Native evidence: GOLDTL 0x005c5310, 1664 bytes, decompiler output and call list. The C body agrees on every branch.",
+    "The loop only ends when main_RunFrameLoop returns 0. That d2_DialogCloseRequested makes it return 0 is handled inside main_RunFrameLoop and was not traced here; the frame-end guard models it.",
+    "A failed preview load reports \"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup\" and requests the close (0x005c58e3).",
+    "The preview path is <groups>vegetation/*pfl_<name>_04.ogr.",
+    "The plant command wait runs main_RunFrameLoop(0, 0x677c7) until cm_GetCommandStatus is nonzero; there is no timeout.",
+    "GOLD has no row for this function. GOLDDETL 0x005a7590 has the same size and status and was not read separately."
+  ]
+}

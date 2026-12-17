@@ -1,0 +1,808 @@
+{
+  "id": "history-context-dispatch",
+  "title": "Chronicle text placeholder",
+  "level": 3,
+  "parent": "history-text-reader",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseContext picks a fitting person, building or amount from the running game and writes its name into the text. A group remembers up to eight picks so that later placeholders and the command line mean the same person.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ParseContext.c",
+      "function": "hst_ParseContext",
+      "module": "GOLDTL",
+      "va": "0x004b2300",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleBuergermeister",
+      "module": "GOLDTL",
+      "va": "0x004ae2a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleBischof",
+      "module": "GOLDTL",
+      "va": "0x004ae3c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleRndGildenmeister",
+      "module": "GOLDTL",
+      "va": "0x004ae4e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleRndAmtstraegerin",
+      "module": "GOLDTL",
+      "va": "0x004ae740",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleRndAmtstraeger",
+      "module": "GOLDTL",
+      "va": "0x004aea40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleRndAmtsperson",
+      "module": "GOLDTL",
+      "va": "0x004aed40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c",
+      "function": "hst_SelectRichestPerson",
+      "module": "GOLDTL",
+      "va": "0x004af050",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c",
+      "function": "hst_HandleBestesWirtshaus",
+      "module": "GOLDTL",
+      "va": "0x004af1d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleGeld",
+      "module": "GOLDTL",
+      "va": "0x004af2f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c",
+      "function": "hst_HandleStadtkasse",
+      "module": "GOLDTL",
+      "va": "0x004af400",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleRndKirchenberuf",
+      "module": "GOLDTL",
+      "va": "0x004af530",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c",
+      "function": "hst_HandleRndReich",
+      "module": "GOLDTL",
+      "va": "0x004af800",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c",
+      "function": "hst_HandleRndNpcEinwohner",
+      "module": "GOLDTL",
+      "va": "0x004afa10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c",
+      "function": "hst_HandleRndHandelsherr",
+      "module": "GOLDTL",
+      "va": "0x004afb60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleRndSpieler",
+      "module": "GOLDTL",
+      "va": "0x004afd70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sel",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "_NEW: pick and remember",
+        "1": "_USE: take the remembered pick",
+        "2": "_REL: relative to the remembered pick",
+        "4": "no prefix: pick without remembering"
+      },
+      "doc": "Prefix of the placeholder; it says whether a new pick is made or an old one used."
+    },
+    {
+      "name": "group_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The chronicle entry has opened a person group to remember its picks."
+    },
+    {
+      "name": "slot",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "max": 9,
+      "doc": "Place in the group, 0 to 7, that the placeholder names."
+    },
+    {
+      "name": "token",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 15,
+      "values": {
+        "0": "BUERGERMEISTER",
+        "1": "BISCHOF",
+        "2": "RND_GILDENMEISTER",
+        "3": "RND_AMTSTRAEGERIN",
+        "4": "RND_AMTSTRAEGER",
+        "5": "RND_AMTSPERSON",
+        "6": "REICHSTER_EINWOHNER",
+        "7": "BESTES_WIRTSHAUS",
+        "8": "GELD",
+        "9": "STADTKASSE",
+        "10": "RND_KIRCHENBERUF",
+        "11": "RND_REICH",
+        "12": "RND_NPC_EINWOHNER",
+        "13": "RND_HANDELSHERR",
+        "14": "RND_SPIELER",
+        "15": "unknown"
+      },
+      "doc": "Placeholder kind: matched from the text, or the remembered kind of the slot for _USE."
+    },
+    {
+      "name": "handler_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The handler found somebody or something suitable."
+    },
+    {
+      "name": "kind_saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot now remembers the placeholder kind."
+    },
+    {
+      "name": "group_active",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person group is still valid for the rest of the entry."
+    }
+  ],
+  "events": [],
+  "initial": "prefix",
+  "states": [
+    {
+      "id": "prefix",
+      "label": "Check prefix and slot",
+      "doc": "The prefix tells whether a new pick is made or an earlier one is used.",
+      "kind": "choice"
+    },
+    {
+      "id": "route",
+      "label": "Choose the handler",
+      "doc": "The placeholder name selects what is looked for in the town.",
+      "kind": "choice"
+    },
+    {
+      "id": "buergermeister",
+      "label": "BUERGERMEISTER",
+      "value": "0",
+      "doc": "The name of the mayor (office 0xf), the first active person with that office.",
+      "kind": "choice"
+    },
+    {
+      "id": "bischof",
+      "label": "BISCHOF",
+      "value": "1",
+      "doc": "The name of the holder of church office 0x15 or 0x1a.",
+      "kind": "choice"
+    },
+    {
+      "id": "rnd-gildenmeister",
+      "label": "RND_GILDENMEISTER",
+      "value": "2",
+      "doc": "A random guild master (offices 0x1e to 0x21).",
+      "kind": "choice",
+      "machine": "history-random-person"
+    },
+    {
+      "id": "rnd-amtstraegerin",
+      "label": "RND_AMTSTRAEGERIN",
+      "value": "3",
+      "doc": "A random female office holder, without mayor and bishop.",
+      "kind": "choice",
+      "machine": "history-random-person"
+    },
+    {
+      "id": "rnd-amtstraeger",
+      "label": "RND_AMTSTRAEGER",
+      "value": "4",
+      "doc": "A random male office holder, without mayor and bishop.",
+      "kind": "choice",
+      "machine": "history-random-person"
+    },
+    {
+      "id": "rnd-amtsperson",
+      "label": "RND_AMTSPERSON",
+      "value": "5",
+      "doc": "A random office holder of either sex, without mayor and bishop.",
+      "kind": "choice",
+      "machine": "history-random-person"
+    },
+    {
+      "id": "reichster",
+      "label": "REICHSTER_EINWOHNER",
+      "value": "6",
+      "doc": "The richest inhabitant of the town.",
+      "kind": "choice"
+    },
+    {
+      "id": "bestes-wirtshaus",
+      "label": "BESTES_WIRTSHAUS",
+      "value": "7",
+      "doc": "The tavern (Wirtshaus) with the highest building value.",
+      "kind": "choice"
+    },
+    {
+      "id": "geld",
+      "label": "GELD",
+      "value": "8",
+      "doc": "A sum of money: a percentage of the fortune of a person chosen earlier.",
+      "kind": "choice"
+    },
+    {
+      "id": "stadtkasse",
+      "label": "STADTKASSE",
+      "value": "9",
+      "doc": "A sum of money: a percentage of the town treasury.",
+      "kind": "choice"
+    },
+    {
+      "id": "rnd-kirchenberuf",
+      "label": "RND_KIRCHENBERUF",
+      "value": "10",
+      "doc": "A random person with a church profession (classes 0xd to 0x12).",
+      "kind": "choice",
+      "machine": "history-random-person"
+    },
+    {
+      "id": "rnd-reich",
+      "label": "RND_REICH",
+      "value": "11",
+      "doc": "One of the five richest people, chosen at random.",
+      "kind": "choice",
+      "machine": "history-top-five-pick"
+    },
+    {
+      "id": "rnd-npc-einwohner",
+      "label": "RND_NPC_EINWOHNER",
+      "value": "12",
+      "doc": "An inhabitant who is not yet in any group, optionally of a given sex.",
+      "kind": "choice"
+    },
+    {
+      "id": "rnd-handelsherr",
+      "label": "RND_HANDELSHERR",
+      "value": "13",
+      "doc": "One of the five richest merchants and craftsmen, chosen at random.",
+      "kind": "choice",
+      "machine": "history-top-five-pick"
+    },
+    {
+      "id": "rnd-spieler",
+      "label": "RND_SPIELER",
+      "value": "14",
+      "doc": "A random player character who is not yet in any group.",
+      "kind": "choice"
+    },
+    {
+      "id": "filled",
+      "label": "Placeholder filled",
+      "doc": "The name or amount has been written into the chronicle text.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Placeholder failed",
+      "doc": "No text was written. The whole chronicle entry is then dropped.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "prefix",
+      "to": "failed",
+      "guard": "sel != 4 && !group_ok",
+      "returns": "0",
+      "doc": "A remembered pick was asked for, but the entry opened no group (message: Wrong group reference).",
+      "src": "0x004b23dc"
+    },
+    {
+      "from": "prefix",
+      "to": "failed",
+      "guard": "sel != 4 && (slot < 0 || slot > 7)",
+      "returns": "0",
+      "doc": "Only eight picks fit in a group (message: Wrong slot reference).",
+      "src": "0x004b23be"
+    },
+    {
+      "from": "prefix",
+      "to": "route",
+      "actions": [
+        "kind_saved = sel == 0 && token < 15"
+      ],
+      "doc": "Prefix and slot are valid. A _NEW placeholder stores its kind in the slot; _USE takes the kind from there.",
+      "src": "0x004b23f9"
+    },
+    {
+      "from": "route",
+      "to": "failed",
+      "guard": "token >= 15",
+      "returns": "0",
+      "doc": "The placeholder name is not one of the fifteen known ones (message: Unknown Replacement).",
+      "src": "0x004b2470"
+    },
+    {
+      "from": "route",
+      "to": "buergermeister",
+      "guard": "token == 0",
+      "calls": [
+        "hst_HandleBuergermeister"
+      ],
+      "doc": "The placeholder BUERGERMEISTER asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:98"
+    },
+    {
+      "from": "route",
+      "to": "bischof",
+      "guard": "token == 1",
+      "calls": [
+        "hst_HandleBischof"
+      ],
+      "doc": "The placeholder BISCHOF asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:158"
+    },
+    {
+      "from": "route",
+      "to": "rnd-gildenmeister",
+      "guard": "token == 2",
+      "calls": [
+        "hst_HandleRndGildenmeister"
+      ],
+      "doc": "The placeholder RND_GILDENMEISTER asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:219"
+    },
+    {
+      "from": "route",
+      "to": "rnd-amtstraegerin",
+      "guard": "token == 3",
+      "calls": [
+        "hst_HandleRndAmtstraegerin"
+      ],
+      "doc": "The placeholder RND_AMTSTRAEGERIN asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:332"
+    },
+    {
+      "from": "route",
+      "to": "rnd-amtstraeger",
+      "guard": "token == 4",
+      "calls": [
+        "hst_HandleRndAmtstraeger"
+      ],
+      "doc": "The placeholder RND_AMTSTRAEGER asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:460"
+    },
+    {
+      "from": "route",
+      "to": "rnd-amtsperson",
+      "guard": "token == 5",
+      "calls": [
+        "hst_HandleRndAmtsperson"
+      ],
+      "doc": "The placeholder RND_AMTSPERSON asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:588"
+    },
+    {
+      "from": "route",
+      "to": "reichster",
+      "guard": "token == 6",
+      "calls": [
+        "hst_SelectRichestPerson"
+      ],
+      "doc": "The placeholder REICHSTER_EINWOHNER asks its handler for a pick.",
+      "src": "hst_SelectRichestPerson.c:30"
+    },
+    {
+      "from": "route",
+      "to": "bestes-wirtshaus",
+      "guard": "token == 7",
+      "calls": [
+        "hst_HandleBestesWirtshaus"
+      ],
+      "doc": "The placeholder BESTES_WIRTSHAUS asks its handler for a pick.",
+      "src": "hst_HandleBestesWirtshaus.c:18"
+    },
+    {
+      "from": "route",
+      "to": "geld",
+      "guard": "token == 8",
+      "calls": [
+        "hst_HandleGeld"
+      ],
+      "doc": "The placeholder GELD asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:720"
+    },
+    {
+      "from": "route",
+      "to": "stadtkasse",
+      "guard": "token == 9",
+      "calls": [
+        "hst_HandleStadtkasse"
+      ],
+      "doc": "The placeholder STADTKASSE asks its handler for a pick.",
+      "src": "hst_HandleStadtkasse.c:33"
+    },
+    {
+      "from": "route",
+      "to": "rnd-kirchenberuf",
+      "guard": "token == 10",
+      "calls": [
+        "hst_HandleRndKirchenberuf"
+      ],
+      "doc": "The placeholder RND_KIRCHENBERUF asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:779"
+    },
+    {
+      "from": "route",
+      "to": "rnd-reich",
+      "guard": "token == 11",
+      "calls": [
+        "hst_HandleRndReich"
+      ],
+      "doc": "The placeholder RND_REICH asks its handler for a pick.",
+      "src": "hst_HandleRndReich.c:30"
+    },
+    {
+      "from": "route",
+      "to": "rnd-npc-einwohner",
+      "guard": "token == 12",
+      "calls": [
+        "hst_HandleRndNpcEinwohner"
+      ],
+      "doc": "The placeholder RND_NPC_EINWOHNER asks its handler for a pick.",
+      "src": "hst_HandleRndNpcEinwohner.c:16"
+    },
+    {
+      "from": "route",
+      "to": "rnd-handelsherr",
+      "guard": "token == 13",
+      "calls": [
+        "hst_HandleRndHandelsherr"
+      ],
+      "doc": "The placeholder RND_HANDELSHERR asks its handler for a pick.",
+      "src": "hst_HandleRndHandelsherr.c:31"
+    },
+    {
+      "from": "route",
+      "to": "rnd-spieler",
+      "guard": "token == 14",
+      "calls": [
+        "hst_HandleRndSpieler"
+      ],
+      "doc": "The placeholder RND_SPIELER asks its handler for a pick.",
+      "src": "hst_person_token_handlers.c:901"
+    },
+    {
+      "from": "buergermeister",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "BUERGERMEISTER found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "buergermeister",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "BUERGERMEISTER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "bischof",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "BISCHOF found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "bischof",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "BISCHOF found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-gildenmeister",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_GILDENMEISTER found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-gildenmeister",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_GILDENMEISTER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-amtstraegerin",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_AMTSTRAEGERIN found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-amtstraegerin",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_AMTSTRAEGERIN found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-amtstraeger",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_AMTSTRAEGER found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-amtstraeger",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_AMTSTRAEGER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-amtsperson",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_AMTSPERSON found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-amtsperson",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_AMTSPERSON found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "reichster",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "REICHSTER_EINWOHNER found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "reichster",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "REICHSTER_EINWOHNER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "bestes-wirtshaus",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "BESTES_WIRTSHAUS found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "bestes-wirtshaus",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "BESTES_WIRTSHAUS found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "geld",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "GELD found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "geld",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "GELD found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "stadtkasse",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "STADTKASSE found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "stadtkasse",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "STADTKASSE found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-kirchenberuf",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_KIRCHENBERUF found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-kirchenberuf",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_KIRCHENBERUF found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-reich",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_REICH found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-reich",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_REICH found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-npc-einwohner",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_NPC_EINWOHNER found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-npc-einwohner",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_NPC_EINWOHNER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-handelsherr",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_HANDELSHERR found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-handelsherr",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_HANDELSHERR found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    },
+    {
+      "from": "rnd-spieler",
+      "to": "filled",
+      "guard": "handler_ok",
+      "returns": "1",
+      "doc": "RND_SPIELER found a match and wrote it into the text.",
+      "src": "0x004b249c"
+    },
+    {
+      "from": "rnd-spieler",
+      "to": "failed",
+      "actions": [
+        "group_active = 0"
+      ],
+      "returns": "0",
+      "doc": "RND_SPIELER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too.",
+      "src": "0x004b24a4"
+    }
+  ],
+  "notes": [
+    "The handler table (GOLDTL 0x00680758, 15 pointers) and the prefix table (0x00680738: _NEW, _USE, _REL) were read from the binary.",
+    "GELD only works with _REL; RND_AMTSPERSON, RND_SPIELER, REICHSTER_EINWOHNER, RND_REICH, RND_HANDELSHERR and BESTES_WIRTSHAUS refuse _REL. STADTKASSE ignores the prefix. The remaining handlers treat _REL like a pick that is not remembered.",
+    "REICHSTER_EINWOHNER and RND_NPC_EINWOHNER need an option digit: 0 any, 1 and 2 select the value 0 or 1 of the gender byte.",
+    "RND_AMTSTRAEGER and RND_AMTSTRAEGERIN share one code; RND_AMTSTRAEGERIN stands first in the table, so the longer name is found.",
+    "The BISCHOF search accepts a person with office 0x15 without testing that he is active, because the active test only belongs to office 0x1a. With _USE only office 0x15 is accepted.",
+    "hst_ResetHistoryGroup clears only the first four of the eight slots, while hst_IsCandidateUnlisted checks all eight. Slots 4 to 7 can keep people from an earlier entry.",
+    "hst_SplitFormatPrefix takes the text between the dashes as format string; one character after the second dash is the handler's option digit."
+  ]
+}

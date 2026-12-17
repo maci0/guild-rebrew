@@ -1,0 +1,192 @@
+{
+  "id": "ui-d2-rathaus-menu",
+  "title": "Rathaus menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu in the Rathaus (town hall) main room. Tutorial permission bits 0x200, 0x400 and 0x800 gate the three entries. Clicks open the building purchase info, the Tagesordnung (agenda) dialog or the office candidates menu. A debug key opens the tax statistics.",
+  "sources": [
+    {
+      "function": "d2_RunRathausMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunRathausMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005a91b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tut_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(0x200) == 1. Enables contact_GEB_KAUFEN."
+    },
+    {
+      "name": "tut_400",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(0x400) == 1. Enables contact_TAGESORDNUNG."
+    },
+    {
+      "name": "tut_800",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(0x800) == 1. Enables contact_AMT_INFO."
+    },
+    {
+      "name": "cheat",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable is nonzero."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_OpenRathausGebInfo",
+        "2": "d2_OpenTagesordnungDialog",
+        "3": "d2_RunAmtCandidatesMenu",
+        "4": "d2_ShowTaxStatistics"
+      },
+      "doc": "Last dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRathausMenu()",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "click-geb-kaufen",
+      "label": "Click contact_GEB_KAUFEN",
+      "doc": "The player clicks Gebaeude kaufen (buy a building)."
+    },
+    {
+      "id": "click-tagesordnung",
+      "label": "Click contact_TAGESORDNUNG",
+      "doc": "The player clicks Tagesordnung (agenda)."
+    },
+    {
+      "id": "click-amt-info",
+      "label": "Click contact_AMT_INFO",
+      "doc": "The player clicks Amt Info (office information)."
+    },
+    {
+      "id": "key-14",
+      "label": "Key scancode 0x14",
+      "doc": "io_LastKeyScancode is 0x14. Tested before the click, independent of sv_ClickedObjekt."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunRathausMenu.c:21",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player enters the main hall of the Rathaus (town hall)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "key-14",
+      "guard": "cheat",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunRathausMenu.c:42",
+      "calls": [
+        "d2_ShowTaxStatistics"
+      ],
+      "doc": "Developer shortcut: with the all entities controllable cheat on, the key with scancode 0x14 opens the tax statistics."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-geb-kaufen",
+      "guard": "tut_200",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRathausMenu.c:46",
+      "calls": [
+        "d2_OpenRathausGebInfo"
+      ],
+      "doc": "Opens the list of buildings the town has for sale."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-tagesordnung",
+      "guard": "tut_400",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRathausMenu.c:49",
+      "calls": [
+        "d2_OpenTagesordnungDialog"
+      ],
+      "doc": "Opens the agenda of the next council session."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-amt-info",
+      "guard": "tut_800",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunRathausMenu.c:52",
+      "calls": [
+        "d2_RunAmtCandidatesMenu"
+      ],
+      "doc": "Opens the menu that shows the town offices and their candidates."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunRathausMenu.c:22",
+      "doc": "The player leaves the town hall."
+    }
+  ]
+}

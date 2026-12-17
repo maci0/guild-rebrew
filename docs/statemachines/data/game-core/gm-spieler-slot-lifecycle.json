@@ -1,0 +1,310 @@
+{
+  "id": "gm-spieler-slot-lifecycle",
+  "title": "Spieler (character) slot lifecycle",
+  "level": 2,
+  "parent": "game-core-overview",
+  "subsystem": "game-core",
+  "kind": "lifecycle",
+  "summary": "Life of one of the 0x300 character slots of 0x21c bytes. Spieler here means every person in the game, not only human players. The id word at +0 is 0xffff while the slot is free. The state byte at +2 is the character's role and becomes 0xf when the character is dead but its data is kept for family trees.",
+  "stateVar": "slot id word (+0) and role byte (+2)",
+  "sources": [
+    {
+      "function": "gm_AllocSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10018850",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocClientSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c",
+      "module": "GOLDTL",
+      "va": "0x0050a7e0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "gm_KillSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00506ab0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_KillSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10017fb0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_KillAllSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00506cd0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ChangePlayerIdentityImpl",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10018530",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "keep the data (dead, held)",
+        "1": "remove permanently",
+        "2": "remove silently (used by gm_KillAllSpieler)"
+      },
+      "doc": "removeMode argument of gm_KillSpieler."
+    },
+    {
+      "name": "family_overflow",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A new human dynasty is needed but all 16 dynasty records are taken."
+    },
+    {
+      "name": "alive",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Health byte at +8: 100 for a new character, 0 once dead."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "This slot's share of gm_ActiveCharacterCount."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot index returned by the allocator (shown as 1), or 0xffff on failure."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "gm_AllocSpieler(...)",
+      "doc": "A person enters the world: at game setup, by birth, or as a hired or generated citizen."
+    },
+    {
+      "id": "kill",
+      "label": "gm_KillSpieler(slot, mode)",
+      "doc": "A person dies or is deleted."
+    },
+    {
+      "id": "kill-all",
+      "label": "gm_KillAllSpieler()",
+      "doc": "The whole population is wiped when a world is opened."
+    },
+    {
+      "id": "swap-identity",
+      "label": "gm_ChangePlayerIdentityImpl(from, to)",
+      "doc": "A dynasty head is replaced by the heir, who takes over the head's slot."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "0xffff",
+      "doc": "Nobody uses the slot. Its id word is 0xffff and its eight relation ids are -1."
+    },
+    {
+      "id": "allocating",
+      "label": "Being created",
+      "doc": "The slot was claimed and the new person's traits, family and looks are being rolled.",
+      "kind": "choice",
+      "machine": "gm-alloc-spieler-sequence"
+    },
+    {
+      "id": "alive",
+      "label": "Alive",
+      "doc": "A living person with a role in +2: dynasty member, worker, citizen and so on.",
+      "machine": "gm-spieler-residence-link"
+    },
+    {
+      "id": "swapped",
+      "label": "Handing over identity",
+      "value": "9",
+      "doc": "The old dynasty head's data sits in the heir's former slot with role 9 for the moment of the swap.",
+      "kind": "choice",
+      "machine": "gm-change-player-identity"
+    },
+    {
+      "id": "dead-held",
+      "label": "Dead, data kept",
+      "value": "0xf",
+      "doc": "The person is dead. Name, parents and children stay readable so family trees and inheritance still work. The slot can be reused when no free slot is left.",
+      "machine": "gm-kill-spieler"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "allocating",
+      "event": "alloc",
+      "actions": [
+        "count++",
+        "alive = 100"
+      ],
+      "doc": "The first slot with id 0xffff is taken for the new person.",
+      "src": "spiel.c:5462"
+    },
+    {
+      "from": "dead-held",
+      "to": "allocating",
+      "event": "alloc",
+      "actions": [
+        "alive = 100"
+      ],
+      "doc": "No free slot is left, so the first dead person's slot is recycled. The population counter is lowered and raised again.",
+      "src": "spiel.c:5468"
+    },
+    {
+      "from": "allocating",
+      "to": "alive",
+      "guard": "family_overflow",
+      "actions": [
+        "ret = 0xffff"
+      ],
+      "doc": "A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code.",
+      "src": "spiel.c:5806"
+    },
+    {
+      "from": "allocating",
+      "to": "alive",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The person is complete and the caller gets the slot index.",
+      "src": "spiel.c:6054"
+    },
+    {
+      "from": "alive",
+      "to": "dead-held",
+      "event": "kill",
+      "guard": "mode == 0",
+      "actions": [
+        "alive = 0"
+      ],
+      "calls": [
+        "gm_InitEntityIfValid",
+        "gm_FreeObjectListRecursive"
+      ],
+      "doc": "The person dies. Offices are cleared, the year of death is stored, belongings are dropped, and the record stays for the family tree.",
+      "src": "spiel.c:3964"
+    },
+    {
+      "from": "alive",
+      "to": "free",
+      "event": "kill",
+      "guard": "mode != 0",
+      "actions": [
+        "alive = 0",
+        "count--"
+      ],
+      "calls": [
+        "gm_FreeObjectListRecursive"
+      ],
+      "doc": "The person is deleted outright. Every other slot forgets it as parent, spouse or child.",
+      "src": "spiel.c:3971"
+    },
+    {
+      "from": "dead-held",
+      "to": "free",
+      "event": "kill",
+      "guard": "mode != 0",
+      "actions": [
+        "count--"
+      ],
+      "doc": "A dead person's record is finally erased.",
+      "src": "spiel.c:3971"
+    },
+    {
+      "from": "dead-held",
+      "to": "dead-held",
+      "event": "kill",
+      "doc": "Killing a dead person again with mode 0 only drops belongings once more.",
+      "src": "spiel.c:3970"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "kill",
+      "doc": "Killing an empty slot just rewrites it as empty. The population counter is not touched because the id is already 0xffff.",
+      "src": "spiel.c:3972"
+    },
+    {
+      "from": "alive",
+      "to": "swapped",
+      "event": "swap-identity",
+      "doc": "This slot belongs to the heir. The dying head's record is moved in here with role 9.",
+      "src": "spiel.c:5353"
+    },
+    {
+      "from": "swapped",
+      "to": "dead-held",
+      "actions": [
+        "alive = 0"
+      ],
+      "calls": [
+        "gm_KillSpieler"
+      ],
+      "doc": "The old head, now in the heir's former slot, is killed with its data kept.",
+      "src": "spiel.c:5416"
+    },
+    {
+      "from": "alive",
+      "to": "free",
+      "event": "kill-all",
+      "actions": [
+        "alive = 0",
+        "count = 0"
+      ],
+      "doc": "Opening a world removes everybody and resets the dynasty counters.",
+      "src": "spiel.c:4155"
+    },
+    {
+      "from": "dead-held",
+      "to": "free",
+      "event": "kill-all",
+      "actions": [
+        "count = 0"
+      ],
+      "doc": "Opening a world removes the dead as well.",
+      "src": "spiel.c:4155"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "kill-all",
+      "actions": [
+        "count = 0"
+      ],
+      "doc": "Empty slots are rewritten as empty and the population counter is zeroed.",
+      "src": "spiel.c:4165"
+    }
+  ],
+  "notes": [
+    "Role byte values seen in this file: 5, 6 and 7 are dynasty members that own a dynasty record (6 is the role the client treats as the local player for production settings, 7 is paired with it in ownership tests), 9 is the temporary role during the identity swap, 0xf is dead, 0x10, 0x15 and 0x16 are creation requests that are rewritten during allocation. Names for the remaining values are not visible here.",
+    "gm_KillSpieler mode 1 and mode 0 only differ from mode 2 by a formatted log line that is never printed in the shipped code.",
+    "The clients allocate through gm_AllocClientSpieler (SIZE_MISMATCH). Its GOLDTL bytes show the same slot search, reuse of role 0xf slots and counter handling (0x0050a7f5..0x0050a89c)."
+  ]
+}

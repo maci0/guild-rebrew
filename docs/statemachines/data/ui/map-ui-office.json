@@ -1,0 +1,154 @@
+{
+  "id": "map-ui-office",
+  "title": "Office, title and council screens",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Office, title and council screens: the 4 machines of this part of the game and what activates them. The player uses an office or takes part in a session, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_RunAmtsbewerbungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a96a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "cut_RunOfficeSessions",
+      "file": "src/Develop/Units/d2.v1/cut_RunOfficeSessions.c",
+      "module": "GOLDTL",
+      "va": "0x004da690",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RunHighOfficePrivilegeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005aac20",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowTitleAward.c",
+      "function": "d2_ShowTitleAward",
+      "module": "GOLDTL",
+      "va": "0x0055b020",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-amtsbewerbung-dialog",
+      "label": "Amtsbewerbung dialog",
+      "doc": "The player uses an office or takes part in a session: Amtsbewerbung (office application) dialog."
+    },
+    {
+      "id": "to-ui-cut-office-sessions",
+      "label": "Council session cutscene sequence",
+      "doc": "The player uses an office or takes part in a session: Council session cutscene sequence."
+    },
+    {
+      "id": "to-ui-d2-high-office-privilege-dialog",
+      "label": "High office privilege entry",
+      "doc": "The player uses an office or takes part in a session: High office privilege entry."
+    },
+    {
+      "id": "to-ui-d2-title-award-popup",
+      "label": "Title award popup",
+      "doc": "The player uses an office or takes part in a session: Title award popup."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-amtsbewerbung-dialog",
+      "label": "Amtsbewerbung dialog",
+      "doc": "Shows the applicants for one office as up to four person cards and polls them every frame. The form is created on the first frame with an office record and redrawn when the number of applicants changes.",
+      "machine": "ui-d2-amtsbewerbung-dialog"
+    },
+    {
+      "id": "ui-cut-office-sessions",
+      "label": "Council session cutscene sequence",
+      "doc": "Plays the yearly council sessions (Sitzungen) for the six office groups in the fixed order 6, 5, 4, 3, 2, 1 with the scenes Wohnsitz, Kirche, Rat, Diebe, Wache and Zunft. A group without human office holders is resolved silently.",
+      "machine": "ui-cut-office-sessions"
+    },
+    {
+      "id": "ui-d2-high-office-privilege-dialog",
+      "label": "High office privilege entry",
+      "doc": "Entry for the special privilege of the four guild master titles (grade 0x1e to 0x21). After an eligibility check it routes to the dialog that belongs to the player's title.",
+      "machine": "ui-d2-high-office-privilege-dialog"
+    },
+    {
+      "id": "ui-d2-title-award-popup",
+      "label": "Title award popup",
+      "doc": "Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address is created, and the record is freed once the player confirms it.",
+      "machine": "ui-d2-title-award-popup"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-amtsbewerbung-dialog",
+      "event": "to-ui-d2-amtsbewerbung-dialog",
+      "doc": "The player uses an office or takes part in a session."
+    },
+    {
+      "from": "ui-d2-amtsbewerbung-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Amtsbewerbung dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-cut-office-sessions",
+      "event": "to-ui-cut-office-sessions",
+      "doc": "The player uses an office or takes part in a session."
+    },
+    {
+      "from": "ui-cut-office-sessions",
+      "to": "idle",
+      "event": "done",
+      "doc": "Council session cutscene sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-high-office-privilege-dialog",
+      "event": "to-ui-d2-high-office-privilege-dialog",
+      "doc": "The player uses an office or takes part in a session."
+    },
+    {
+      "from": "ui-d2-high-office-privilege-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "High office privilege entry has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-title-award-popup",
+      "event": "to-ui-d2-title-award-popup",
+      "doc": "The player uses an office or takes part in a session."
+    },
+    {
+      "from": "ui-d2-title-award-popup",
+      "to": "idle",
+      "event": "done",
+      "doc": "Title award popup has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

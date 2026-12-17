@@ -1,0 +1,225 @@
+{
+  "id": "ui-d2-active-history-mission-dialog",
+  "title": "History mission end dialog",
+  "level": 3,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or leave to the game loop. Each choice sends system message 10 and waits for the command.",
+  "sources": [
+    {
+      "function": "d2_RunActiveHistoryMissionDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004b5b40",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "changed",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A follow up mission job was allocated."
+    },
+    {
+      "name": "arena_done",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player took the third choice and leaves to the game loop."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "d2_ShowMissionSpecDialog",
+        "2": "main_ExitToGameLoop"
+      },
+      "doc": "What the game does after the choice dialog is gone."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunActiveHistoryMissionDialog(mode)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "choice-1",
+      "label": "First entry pressed",
+      "doc": "Text 0x1b98."
+    },
+    {
+      "id": "choice-2",
+      "label": "Second entry pressed",
+      "doc": "Text 0x1b99."
+    },
+    {
+      "id": "choice-3",
+      "label": "Third entry pressed",
+      "doc": "Text 0x1b9a."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "briefing",
+      "label": "Mission briefing dialog",
+      "doc": "d2_RunMissionBriefingDialog(spec, (mode & ~9) | 0x100) runs first.",
+      "kind": "choice"
+    },
+    {
+      "id": "open",
+      "label": "Choice dialog open",
+      "doc": "The player sees three choices after a finished history mission: take a new random mission, play on without one, or leave the game."
+    },
+    {
+      "id": "after",
+      "label": "Tear down and continue",
+      "kind": "choice",
+      "doc": "The choice dialog is gone. What happens next depends on the choice the player made."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "doc": "The voice bank d2_HistoryMissionVoiceBank is released.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "briefing",
+      "event": "enter",
+      "calls": [
+        "gm_LookupMissionSpec",
+        "d2_RunMissionBriefingDialog"
+      ],
+      "doc": "A history mission ended. All pending mission jobs are cleared and the mission's closing briefing is shown first.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:64"
+    },
+    {
+      "from": "briefing",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The briefing text was read and closed. The three choice dialog appears.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:70"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "choice-1",
+      "actions": [
+        "changed = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "gm_AllocRandomMissionJob",
+        "cm_RequestSysMessage",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player takes a follow up mission. A random mission job is created, the server is told and the game waits for the reply.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:81"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "choice-2",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player continues without a mission. The selected mission is cleared, the server is told and the game waits for the reply.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:93"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "choice-3",
+      "actions": [
+        "arena_done = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player ends the session. The selected mission is cleared, the server is told with the end flag set and the game waits for the reply.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:104"
+    },
+    {
+      "from": "open",
+      "to": "after",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "A choice was made, so the choice dialog is removed from the screen.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:117"
+    },
+    {
+      "from": "after",
+      "to": "closed",
+      "guard": "changed",
+      "actions": [
+        "outcome = 1"
+      ],
+      "calls": [
+        "d2_ShowMissionSpecDialog",
+        "sb_ReleaseSampleBank"
+      ],
+      "doc": "A follow up mission was taken. Its mission description dialog is shown next, then the mission voice samples are freed.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:119"
+    },
+    {
+      "from": "after",
+      "to": "closed",
+      "guard": "arena_done",
+      "actions": [
+        "outcome = 2"
+      ],
+      "calls": [
+        "main_ExitToGameLoop",
+        "sb_ReleaseSampleBank"
+      ],
+      "doc": "The player chose to leave. The game exits to the main game loop and the mission voice samples are freed.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:122"
+    },
+    {
+      "from": "after",
+      "to": "closed",
+      "calls": [
+        "sb_ReleaseSampleBank"
+      ],
+      "doc": "The player plays on without a mission. Only the mission voice samples are freed.",
+      "src": "d2_RunActiveHistoryMissionDialog.c:125"
+    }
+  ],
+  "notes": [
+    "The dialog has no right click exit. The frame loop runs with flags | 0x80."
+  ]
+}

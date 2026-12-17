@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 790" width="890" height="790" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-sichten-dialog" data-body="0 74 890 716">
+<title id="t">Beweise sichten (review evidence) dialog</title><desc id="d">Privilege handler that lists every person the actor holds evidence against as a card with counts. A click on a card opens the evidence details, from where a court trial can be started. Non player actors skip the UI and start the trial directly.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="890" height="790" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 6 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Beweise sichten (review evidence) dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="429" y2="66"/><line class="fa-rule" x1="461" y1="66" x2="866" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="445.0" cy="66.0" r="7"/><circle cx="445.0" cy="66.0" r="2.4"/><line x1="452.0" y1="66.0" x2="455.0" y2="66.0"/><line x1="449.9" y1="70.9" x2="452.1" y2="73.1"/><line x1="445.0" y1="73.0" x2="445.0" y2="76.0"/><line x1="440.1" y1="70.9" x2="437.9" y2="73.1"/><line x1="438.0" y1="66.0" x2="435.0" y2="66.0"/><line x1="440.1" y1="61.1" x2="437.9" y2="58.9"/><line x1="445.0" y1="59.0" x2="445.0" y2="56.0"/><line x1="449.9" y1="61.1" x2="452.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M458.0,40.0 C458.0,40.0 458.0,62.0 458.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M458.0,40.0 C458.0,40.0 458.0,62.0 458.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M458.0,128.0 C458.0,150.0 458.0,176.5 458.0,203.0 C458.0,229.5 458.0,256.0 458.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M458.0,128.0 C458.0,150.0 458.0,176.5 458.0,203.0 C458.0,229.5 458.0,256.0 458.0,278.0"/>
+<rect class="fa-lbg" x="434.0" y="193.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="458.0" y="207.0" text-anchor="middle">enter</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M482.0,322.0 C482.0,344.0 482.0,366.0 482.0,388.0 C482.0,410.0 482.0,432.0 482.0,454.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M482.0,322.0 C482.0,344.0 482.0,366.0 482.0,388.0 C482.0,410.0 482.0,432.0 482.0,454.0"/>
+<rect class="fa-lbg" x="436.0" y="378.0" width="91" height="20" rx="4"/>
+<text class="fa-gd" x="481.5" y="392.0" text-anchor="middle">[!is_player]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M434.0,322.0 C434.0,322.0 421.4,344.0 308.0,366.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M434.0,322.0 C434.0,322.0 421.4,344.0 308.0,366.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M451.0,498.0 C347.0,527.0 347.0,541.5 347.0,551.6 C347.0,561.7 347.0,567.3 347.0,573.0 C347.0,578.7 347.0,584.3 347.0,594.4 C347.0,604.5 347.0,619.0 453.0,648.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M451.0,498.0 C347.0,527.0 347.0,541.5 347.0,551.6 C347.0,561.7 347.0,567.3 347.0,573.0 C347.0,578.7 347.0,584.3 347.0,594.4 C347.0,604.5 347.0,619.0 453.0,648.0"/>
+<rect class="fa-lbg" x="291.0" y="556.0" width="111" height="34" rx="4"/>
+<text class="fa-gd" x="346.5" y="570.0" text-anchor="middle">[!actor_ok]</text>
+<text class="fa-ac" x="346.5" y="584.0" text-anchor="middle">/ result = 0x60</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M472.0,498.0 C472.0,527.0 472.0,550.0 472.0,573.0 C472.0,596.0 472.0,619.0 472.0,648.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M472.0,498.0 C472.0,527.0 472.0,550.0 472.0,573.0 C472.0,596.0 472.0,619.0 472.0,648.0"/>
+<rect class="fa-lbg" x="416.0" y="556.0" width="111" height="34" rx="4"/>
+<text class="fa-gd" x="471.5" y="570.0" text-anchor="middle">[!target_ok]</text>
+<text class="fa-ac" x="471.5" y="584.0" text-anchor="middle">/ result = 0x60</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M492.0,498.0 C616.0,527.0 616.0,541.5 616.0,551.6 C616.0,561.7 616.0,567.3 616.0,573.0 C616.0,578.7 616.0,584.3 616.0,594.4 C616.0,604.5 616.0,619.0 490.0,648.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M492.0,498.0 C616.0,527.0 616.0,541.5 616.0,551.6 C616.0,561.7 616.0,567.3 616.0,573.0 C616.0,578.7 616.0,584.3 616.0,594.4 C616.0,604.5 616.0,619.0 490.0,648.0"/>
+<rect class="fa-lbg" x="541.0" y="556.0" width="149" height="34" rx="4"/>
+<text class="fa-gd" x="615.5" y="570.0" text-anchor="middle">[evidence_count == 0]</text>
+<text class="fa-ac" x="615.5" y="584.0" text-anchor="middle">/ result = 0x60</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M513.0,498.0 C785.0,527.0 785.0,541.5 785.0,551.6 C785.0,561.7 785.0,567.3 785.0,573.0 C785.0,578.7 785.0,584.3 785.0,594.4 C785.0,604.5 785.0,619.0 509.0,648.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M513.0,498.0 C785.0,527.0 785.0,541.5 785.0,551.6 C785.0,561.7 785.0,567.3 785.0,573.0 C785.0,578.7 785.0,584.3 785.0,594.4 C785.0,604.5 785.0,619.0 509.0,648.0"/>
+<rect class="fa-lbg" x="704.0" y="563.0" width="162" height="20" rx="4"/>
+<text class="fa-ac" x="785.0" y="577.0" text-anchor="middle">/ result = trial_result</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M268.0,366.0 C268.0,344.0 268.0,327.5 268.0,313.7 C268.0,300.0 268.0,289.0 268.0,278.0 C268.0,267.0 268.0,256.0 190.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,366.0 C268.0,344.0 268.0,327.5 268.0,313.7 C268.0,300.0 268.0,289.0 268.0,278.0 C268.0,267.0 268.0,256.0 190.0,234.0"/>
+<rect class="fa-lbg" x="227.0" y="290.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="267.5" y="304.0" text-anchor="middle">card-click</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M132.0,234.0 C132.0,256.0 132.0,272.5 132.0,286.3 C132.0,300.0 132.0,311.0 132.0,322.0 C132.0,333.0 132.0,344.0 229.0,366.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M132.0,234.0 C132.0,256.0 132.0,272.5 132.0,286.3 C132.0,300.0 132.0,311.0 132.0,322.0 C132.0,333.0 132.0,344.0 229.0,366.0"/>
+<rect class="fa-lbg" x="51.0" y="283.0" width="162" height="34" rx="4"/>
+<text class="fa-ev" x="132.0" y="297.0" text-anchor="middle">details-closed</text>
+<text class="fa-ac" x="132.0" y="311.0" text-anchor="middle">/ result = trial_result</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M189.0,380.7 C179.0,380.7 176.0,384.3 176.0,388.0 C176.0,391.7 179.0,395.3 189.0,395.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M189.0,380.7 C179.0,380.7 176.0,384.3 176.0,388.0 C176.0,391.7 179.0,395.3 189.0,395.3"/>
+<rect class="fa-lbg" x="24.0" y="371.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="98.5" y="385.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="98.5" y="399.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M268.0,410.0 C268.0,432.0 268.0,455.8 268.0,475.5 C268.0,495.3 268.0,511.2 268.0,529.6 C268.0,548.0 268.0,569.0 268.0,586.8 C268.0,604.5 268.0,619.0 435.0,648.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,410.0 C268.0,432.0 268.0,455.8 268.0,475.5 C268.0,495.3 268.0,511.2 268.0,529.6 C268.0,548.0 268.0,569.0 268.0,586.8 C268.0,604.5 268.0,619.0 435.0,648.0"/>
+<rect class="fa-lbg" x="206.0" y="466.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="267.5" y="480.0" text-anchor="middle">[close_requested]</text>
+</g>
+<circle class="fa-dot" cx="458" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="390" y="84" width="135" height="44" rx="22"/>
+<text x="457.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="387" y="278" width="142" height="44" rx="22"/>
+<text x="458" y="305" text-anchor="middle">Player or AI</text>
+</g>
+<g class="fa-state fa-choice" data-id="ai">
+<rect x="430" y="454" width="104" height="44" rx="22"/>
+<text x="482" y="481" text-anchor="middle">AI path</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="189" y="366" width="158" height="44" rx="22"/>
+<text x="268" y="393" text-anchor="middle">Card list open</text>
+</g>
+<g class="fa-state fa-sub" data-id="details" data-child="ui-d2-beweise-details-trial-dialog">
+<rect x="74" y="172" width="174" height="62" rx="31"/>
+<text x="161" y="199" text-anchor="middle">Evidence details</text>
+<text class="fa-child" x="161" y="217" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="416" y="648" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="419.5" y="651.5" width="104" height="37" rx="18.5"/>
+<text x="471.5" y="675" text-anchor="middle">Returned</text>
+</g>
+</g></svg>

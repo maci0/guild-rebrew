@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 340" width="821" height="340" role="img" aria-labelledby="t d" data-machine="graveyard-plot-lifecycle" data-body="0 74 821 266">
+<title id="t">Grave plot tenancy and condition</title><desc id="d">A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holder id (+4, -1 for none), a paid-until time (+0xa) and a condition byte (+0xc, 0 to 255). The three slot command handlers in friedhof_logic.c change them: set holder, extend time and update condition.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="821" height="340" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · crafts · 2 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Grave plot tenancy and condition</text>
+<line class="fa-rule" x1="24" y1="66" x2="394.5" y2="66"/><line class="fa-rule" x1="426.5" y1="66" x2="797" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="410.5" cy="66.0" r="7"/><circle cx="410.5" cy="66.0" r="2.4"/><line x1="417.5" y1="66.0" x2="420.5" y2="66.0"/><line x1="415.4" y1="70.9" x2="417.6" y2="73.1"/><line x1="410.5" y1="73.0" x2="410.5" y2="76.0"/><line x1="405.6" y1="70.9" x2="403.4" y2="73.1"/><line x1="403.5" y1="66.0" x2="400.5" y2="66.0"/><line x1="405.6" y1="61.1" x2="403.4" y2="58.9"/><line x1="410.5" y1="59.0" x2="410.5" y2="56.0"/><line x1="415.4" y1="61.1" x2="417.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M789.0,150.0 C789.0,150.0 784.8,172.0 747.0,196.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M789.0,150.0 C789.0,150.0 784.8,172.0 747.0,196.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M711.0,196.0 C711.0,172.0 711.0,158.0 711.0,146.3 C711.0,134.7 711.0,125.3 711.0,115.2 C711.0,105.0 711.0,94.0 643.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M711.0,196.0 C711.0,172.0 711.0,158.0 711.0,146.3 C711.0,134.7 711.0,125.3 711.0,115.2 C711.0,105.0 711.0,94.0 643.0,70.0"/>
+<rect class="fa-lbg" x="670.0" y="116.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="710.5" y="130.0" text-anchor="middle">set-holder</text>
+<text class="fa-gd" x="710.5" y="144.0" text-anchor="middle">[valid]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M574.0,44.9 C564.0,44.9 561.0,46.4 561.0,48.0 C561.0,49.6 564.0,51.1 574.0,51.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M574.0,44.9 C564.0,44.9 561.0,46.4 561.0,48.0 C561.0,49.6 564.0,51.1 574.0,51.1"/>
+<rect class="fa-lbg" x="477.0" y="31.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="517.5" y="45.0" text-anchor="middle">set-holder</text>
+<text class="fa-gd" x="517.5" y="59.0" text-anchor="middle">[valid]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M609.0,70.0 C609.0,94.0 609.0,108.0 609.0,119.7 C609.0,131.3 609.0,140.7 609.0,150.8 C609.0,161.0 609.0,172.0 676.0,196.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M609.0,70.0 C609.0,94.0 609.0,108.0 609.0,119.7 C609.0,131.3 609.0,140.7 609.0,150.8 C609.0,161.0 609.0,172.0 676.0,196.0"/>
+<rect class="fa-lbg" x="561.0" y="116.0" width="95" height="34" rx="4"/>
+<text class="fa-ev" x="608.5" y="130.0" text-anchor="middle">clear-holder</text>
+<text class="fa-gd" x="608.5" y="144.0" text-anchor="middle">[valid]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M640.0,214.9 C630.0,214.9 627.0,216.4 627.0,218.0 C627.0,219.6 630.0,221.1 640.0,221.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M640.0,214.9 C630.0,214.9 627.0,216.4 627.0,218.0 C627.0,219.6 630.0,221.1 640.0,221.1"/>
+<rect class="fa-lbg" x="529.0" y="201.0" width="95" height="34" rx="4"/>
+<text class="fa-ev" x="576.5" y="215.0" text-anchor="middle">clear-holder</text>
+<text class="fa-gd" x="576.5" y="229.0" text-anchor="middle">[valid]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M574.0,38.6 C463.0,38.6 460.0,43.3 460.0,48.0 C460.0,52.7 463.0,57.4 574.0,57.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M574.0,38.6 C463.0,38.6 460.0,43.3 460.0,48.0 C460.0,52.7 463.0,57.4 574.0,57.4"/>
+<rect class="fa-lbg" x="276.0" y="24.0" width="181" height="48" rx="4"/>
+<text class="fa-ev" x="366.5" y="38.0" text-anchor="middle">extend</text>
+<text class="fa-gd" x="366.5" y="52.0" text-anchor="middle">[valid]</text>
+<text class="fa-ac" x="366.5" y="66.0" text-anchor="middle">/ paid_until += duration …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M640.0,208.6 C515.0,208.6 512.0,213.3 512.0,218.0 C512.0,222.7 515.0,227.4 640.0,227.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M640.0,208.6 C515.0,208.6 512.0,213.3 512.0,218.0 C512.0,222.7 515.0,227.4 640.0,227.4"/>
+<rect class="fa-lbg" x="328.0" y="194.0" width="181" height="48" rx="4"/>
+<text class="fa-ev" x="418.5" y="208.0" text-anchor="middle">extend</text>
+<text class="fa-gd" x="418.5" y="222.0" text-anchor="middle">[valid]</text>
+<text class="fa-ac" x="418.5" y="236.0" text-anchor="middle">/ paid_until += duration …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M574.0,32.3 C262.0,32.3 259.0,40.1 259.0,48.0 C259.0,55.9 262.0,63.7 574.0,63.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M574.0,32.3 C262.0,32.3 259.0,40.1 259.0,48.0 C259.0,55.9 262.0,63.7 574.0,63.7"/>
+<rect class="fa-lbg" x="24.0" y="24.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="140.0" y="38.0" text-anchor="middle">condition</text>
+<text class="fa-gd" x="140.0" y="52.0" text-anchor="middle">[valid]</text>
+<text class="fa-ac" x="140.0" y="66.0" text-anchor="middle">/ condition = min(255, max(0, con…</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M640.0,202.3 C314.0,202.3 311.0,210.1 311.0,218.0 C311.0,225.9 314.0,233.7 640.0,233.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M640.0,202.3 C314.0,202.3 311.0,210.1 311.0,218.0 C311.0,225.9 314.0,233.7 640.0,233.7"/>
+<rect class="fa-lbg" x="76.0" y="194.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="192.0" y="208.0" text-anchor="middle">condition</text>
+<text class="fa-gd" x="192.0" y="222.0" text-anchor="middle">[valid]</text>
+<text class="fa-ac" x="192.0" y="236.0" text-anchor="middle">/ condition = min(255, max(0, con…</text>
+</g>
+<circle class="fa-dot" cx="789" cy="142" r="6"/>
+<g class="fa-state fa-initial" data-id="free">
+<rect x="640" y="196" width="142" height="44" rx="22"/>
+<text x="711" y="223" text-anchor="middle">-1 No holder</text>
+</g>
+<g class="fa-state" data-id="held">
+<rect x="574" y="26" width="104" height="44" rx="22"/>
+<text x="626" y="53" text-anchor="middle">Held</text>
+</g>
+</g></svg>

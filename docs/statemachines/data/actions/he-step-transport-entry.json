@@ -1,0 +1,128 @@
+{
+  "id": "he-step-transport-entry",
+  "title": "Transport stepper, entry into a Gebaeude (type 4)",
+  "level": 4,
+  "parent": "he-run-transport-travel-step",
+  "kind": "fsm",
+  "summary": "Travel stepper that walks the transporter to the destination door, moves it into the building interior scene and requests state 3. While under way it restarts a stalled walk after more than 0x10 ticks.",
+  "stateVar": "ev[0xd0]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c",
+      "function": "he_StepTransportEntry",
+      "module": "GOLDTL",
+      "va": "0x0055e4a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "transport_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+    },
+    {
+      "name": "near_door",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_IsEntityNearBuildingDoor(transporter, destination)."
+    },
+    {
+      "name": "stalled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "+0xd4 > 0x10 and the scene object has no running character action (+0x128 == 0)."
+    },
+    {
+      "name": "restarts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of movement restarts."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_StepTransportEntry()",
+      "doc": "One call from state 1 of he_RunTransport."
+    }
+  ],
+  "initial": "d0",
+  "states": [
+    {
+      "id": "d0",
+      "label": "0 Not departed",
+      "value": "0",
+      "doc": "The transporter is still at the origin building."
+    },
+    {
+      "id": "d1",
+      "label": "1 Under way",
+      "value": "1",
+      "doc": "The transporter is walking toward the door of the destination building."
+    },
+    {
+      "id": "arrived",
+      "label": "Inside, state 3 requested",
+      "kind": "final",
+      "doc": "The transporter went inside the destination building and the transport action is told to continue with its arrival state."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "d0",
+      "to": "d1",
+      "event": "step",
+      "guard": "transport_found",
+      "calls": [
+        "he_ApplyTransportSpeedModifiers",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "cm_RequestMoveObjekt"
+      ],
+      "src": "he_StepTransportEntry.c:86",
+      "doc": "The transporter sets off toward the destination and is booked out of the origin building."
+    },
+    {
+      "from": "d1",
+      "to": "arrived",
+      "event": "step",
+      "guard": "transport_found && near_door",
+      "calls": [
+        "cm_RequestMoveObjekt",
+        "cm_RequestChrMoveToUniverse",
+        "init_AllocateGebaeudeSceneSlot",
+        "he_PickRandomTransporterDummy",
+        "cm_RequestWalkOnPath",
+        "cm_RequestChangeBits",
+        "he_MessageBoxQuickjump",
+        "cm_SendSetHE"
+      ],
+      "doc": "The transporter reached the door: it steps into the building interior and the owner gets an arrival message. Moves the object into the destination, sends the character into the building universe, optionally walks it to a path cell of the interior, clears bit 0x40 of +0x13, posts the arrival message (code 0x609) and calls cm_SendSetHE(3).",
+      "src": "he_StepTransportEntry.c:92"
+    },
+    {
+      "from": "d1",
+      "to": "d1",
+      "event": "step",
+      "guard": "transport_found && stalled",
+      "actions": [
+        "restarts++"
+      ],
+      "calls": [
+        "ch_StartMovement"
+      ],
+      "doc": "The transporter stopped walking without reaching the door, so it is sent on its way again. Restarts the walk and sets +0xd4 = 0.",
+      "src": "he_StepTransportEntry.c:222"
+    }
+  ],
+  "notes": [
+    "GOLD 0x005562d0 is 3 bytes shorter than GOLDTL and GOLDDETL (1408 against 1411); the difference was not examined."
+  ],
+  "subsystem": "actions"
+}

@@ -1,0 +1,74 @@
+# Scene editor free camera input
+
+Generated from [`data/engine3d/d3-free-camera-input.json`](../../data/engine3d/d3-free-camera-input.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [Player camera controller](d3-camera-controller.md)
+
+d3_UpdateFreeCameraInput lets the built-in scene editor move the selected debug node with the mouse. A left drag rotates it, a right drag moves it and the wheel pushes it along its view axis. During a drag the cursor is captured, and it is released when the buttons are up.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-free-camera-input)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 3 (Component) | 3 | 4 |  |
+
+![Scene editor free camera input](../../svg/engine3d/d3-free-camera-input.svg)
+
+```mermaid
+stateDiagram-v2
+    state "No drag" as s0
+    state "Rotating node" as s1
+    state "Moving node" as s2
+    state "any state" as any_state
+    [*] --> s0
+    any_state --> s0: frame [!has_node]
+    any_state --> s1: frame [left && rotatable]
+    any_state --> s2: frame [right]
+    any_state --> s0: frame
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| No drag |  | initial | No button is held or nothing is selected. The cursor is free and only the wheel can move the node. |  |
+| Rotating node |  | normal | Left drag: mouse movement turns the selected camera or model about its own axes. |  |
+| Moving node |  | normal | Right drag: mouse movement shifts the selected node in the plane of the view. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | any state | frame | `!has_node` | No drag | Nothing is selected in the editor, which is always the case in normal play, so the routine does nothing. | `cursor_bypass = 1` |  | `0x00449455` |
+| 1 | any state | frame | `left && rotatable` | Rotating node | The left button is held on a node that may be turned. The cursor is captured and the node rotates with the mouse. | `cursor_bypass = 0` | `d3_StepObjectBasisTransform` | `0x0044923f` |
+| 2 | any state | frame | `right` | Moving node | The right button is held. The cursor is captured and the node is dragged. | `cursor_bypass = 0` | `d3_StepObjectBasisTransform` | `0x00449311` |
+| 3 | any state | frame |  | No drag | Both buttons are up: the cursor is released again. | `cursor_bypass = 1` |  | `0x00449455` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `frame` | d3_UpdateFreeCameraInput() | Per frame call while the editor is active. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `has_node` | input | bool | 1 |  | d3_DebugSelectedNode is not null. |
+| `left` | input | bool | 0 |  | Left button held. |
+| `right` | input | bool | 0 |  | Right button held. |
+| `rotatable` | input | bool | 1 |  | The node kind is 1 to 4 and the node is not one of the fixed top, front or side editor cameras. |
+| `cursor_bypass` | output | bool | 1 |  | CursorOsBypass. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d3_UpdateFreeCameraInput` | native disassembly | NEAR_MATCHING | GOLDTL `0x00449130` | [`d3_UpdateFreeCameraInput.c`](../../../../src/Develop/Units/d3/d3_UpdateFreeCameraInput.c) |
+| `d3_StepObjectBasisTransform` | C source | SIZE_MISMATCH | GOLDTL `0x00448cc0` | [`d3_StepObjectBasisTransform.c`](../../../../src/Develop/Units/d3/d3_StepObjectBasisTransform.c) |
+
+## Notes
+
+- C status NEAR_MATCHING; only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.
+- Unverified remainder: the wheel branch and the delta scaling were read from the C text only. d3_StepObjectBasisTransform (SIZE_MISMATCH, 1111 bytes) applies one rotation or translation step along the node's basis vectors and keeps no state; its bytes were not read.
+- The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras.

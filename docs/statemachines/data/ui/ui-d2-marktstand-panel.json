@@ -1,0 +1,130 @@
+{
+  "id": "ui-d2-marktstand-panel",
+  "title": "Marktstand (market stall) trade panel loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel is run again and again until the selection is cleared, then the info panel comes back.",
+  "sources": [
+    {
+      "function": "d2_OpenMarktstandPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenMarktstandPanel.c",
+      "module": "GOLDTL",
+      "va": "0x005a3a40",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stall_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found a stall of the requested type in the market."
+    },
+    {
+      "name": "still_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedBuilding is still nonzero after the trade panel returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenMarktstandPanel(building, typeId)",
+      "doc": "The player clicks a market stall."
+    },
+    {
+      "id": "panel-returned",
+      "label": "d2_RunTradeInventoryPanel returns",
+      "doc": "The trade panel loop ended for one pass."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not trading",
+      "doc": "The player is on the market without a stall panel."
+    },
+    {
+      "id": "lookup",
+      "label": "Find the stall",
+      "doc": "The old selection and its panel are dropped and the info panel is hidden before the stall is looked up.",
+      "kind": "choice"
+    },
+    {
+      "id": "trading",
+      "label": "Trade panel running",
+      "doc": "The player sees the stall's goods and can buy and sell. Mode 9 is passed to the trade panel."
+    },
+    {
+      "id": "closed",
+      "label": "Left the stall",
+      "doc": "The tutorial was told, the selection is cleared and the info panel is visible again.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lookup",
+      "event": "enter",
+      "calls": [
+        "d2_DestroySelectionPanel",
+        "sv_ClearObjectSelection",
+        "d2_SetFormVisibility",
+        "gm_QueryEntities"
+      ],
+      "doc": "The player clicked a stall. Any selected building or person is deselected first.",
+      "src": "d2_OpenMarktstandPanel.c:18"
+    },
+    {
+      "from": "lookup",
+      "to": "closed",
+      "guard": "!stall_found",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The market has no stall of this type. Nothing opens and the info panel comes back.",
+      "src": "d2_OpenMarktstandPanel.c:34"
+    },
+    {
+      "from": "lookup",
+      "to": "trading",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_RunTradeInventoryPanel"
+      ],
+      "doc": "The stall exists. The tutorial is told that a stall was opened (input 0x17) and the trade panel starts.",
+      "src": "d2_OpenMarktstandPanel.c:28"
+    },
+    {
+      "from": "trading",
+      "to": "trading",
+      "event": "panel-returned",
+      "guard": "still_selected",
+      "calls": [
+        "d2_RunTradeInventoryPanel"
+      ],
+      "doc": "The trade panel returned but the stall is still selected, for example after a refresh. The panel is opened again.",
+      "src": "d2_OpenMarktstandPanel.c:31"
+    },
+    {
+      "from": "trading",
+      "to": "closed",
+      "event": "panel-returned",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player closed the panel, which cleared the selection. The tutorial is told (inputs 0x18 and 0x17) and the info panel comes back.",
+      "src": "d2_OpenMarktstandPanel.c:34"
+    }
+  ]
+}

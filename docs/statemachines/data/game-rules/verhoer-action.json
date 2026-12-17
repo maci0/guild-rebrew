@@ -1,0 +1,399 @@
+{
+  "id": "verhoer-action",
+  "title": "Verhoer (interrogation) action",
+  "level": 3,
+  "parent": "privilege-dispatch",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_HandleVerhoer lets an office holder summon another office holder for a Verhoer (interrogation). It costs 8 action points (entity value +0x194), sends an office command for the target office and marks the privilege as used for this round.",
+  "stateVar": "entity + 0x1cc & 0x40000",
+  "sources": [
+    {
+      "function": "gm_HandleVerhoer",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c",
+      "module": "GOLDTL",
+      "va": "0x005dafd0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity state byte +2 equals 6: the local player acts."
+    },
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x40000 of entity +0x1cc: an interrogation was already ordered this round."
+    },
+    {
+      "name": "x194",
+      "role": "internal",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 64,
+      "doc": "Action points of the character (+0x194)."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AI: the chosen target exists and holds an office (class +0x166 nonzero)."
+    },
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_FindOfficeSlotByType found the office seat of the target."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_GameTimeHour, the hour of the game day."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(entity, 8) allows the action (the player can afford 8 points)."
+    },
+    {
+      "name": "slot_arg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Fourth argument of amt_SendOfficeCommand: 3 during the day, 0xff after hour 13. Its meaning is not established here."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "2": "cancelled",
+        "16": "0x10 AI done",
+        "32": "0x20 refused",
+        "64": "0x40 office not found",
+        "96": "0x60 target missing",
+        "129": "0x81 already used",
+        "145": "0x91 player done"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "gm_HandleVerhoer(entity, request)",
+      "doc": "The interrogation privilege is activated."
+    },
+    {
+      "id": "pick-target",
+      "label": "Target picker returns a person",
+      "doc": "The player chose whom to interrogate."
+    },
+    {
+      "id": "pick-cancel",
+      "label": "Target picker returns null",
+      "doc": "The player closed the target picker without a choice."
+    },
+    {
+      "id": "click-ok",
+      "label": "Confirm button",
+      "doc": "The player confirms the interrogation."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Cancel button",
+      "doc": "The player backs out of the confirmation."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The usual shortcut that closes a dialog."
+    },
+    {
+      "id": "round-update",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "The yearly round update clears the once per round flag."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No interrogation is being ordered."
+    },
+    {
+      "id": "entry",
+      "label": "AI or player?",
+      "kind": "choice",
+      "doc": "AI persons are checked and act at once; the local player goes through target picker and confirmation."
+    },
+    {
+      "id": "picker",
+      "label": "Target picker open",
+      "doc": "The player chooses a person to interrogate from the picker (persons only, gm_TargetPersonTypeMask)."
+    },
+    {
+      "id": "picked",
+      "label": "Office lookup",
+      "kind": "choice",
+      "doc": "The office seat of the chosen person is looked up before the confirmation is shown."
+    },
+    {
+      "id": "dialog",
+      "label": "Confirm dialog open",
+      "doc": "A confirmation form names the target (text 0x1e0f) and waits for confirm or cancel while the game loop runs."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action ended; the return code tells the caller whether an interrogation was ordered."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "entry",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "An office holder invokes the interrogation privilege.",
+      "src": "gm_HandleVerhoer.c:55"
+    },
+    {
+      "from": "done",
+      "to": "entry",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The interrogation privilege is invoked again.",
+      "src": "gm_HandleVerhoer.c:55"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "round-update",
+      "actions": [
+        "used = 0"
+      ],
+      "doc": "A new round begins: the mask 0x3d31ffc7 on +0x1cc drops bit 0x40000, so the person may interrogate again.",
+      "src": "gm_RunRoundUpdate.c:111"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "!is_player && used",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "returns": "0x20",
+      "doc": "The AI person already interrogated someone this round; the request is refused.",
+      "src": "gm_HandleVerhoer.c:70"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "!is_player && x194 < 8",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "returns": "0x20",
+      "doc": "The AI person has fewer than 8 points and cannot afford it.",
+      "src": "gm_HandleVerhoer.c:73"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "!is_player && !target_ok",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "returns": "0x60",
+      "doc": "The AI target does not exist or holds no office; 0x60 reports a bad target.",
+      "src": "gm_HandleVerhoer.c:77"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "!is_player && !slot_found",
+      "actions": [
+        "ret = 0x40"
+      ],
+      "returns": "0x40",
+      "doc": "No office seat matches the target office class; 0x40 reports the failure.",
+      "src": "gm_HandleVerhoer.c:83"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "!is_player",
+      "actions": [
+        "slot_arg = hour > 0xd ? 0xff : 3",
+        "x194 -= 8",
+        "used = 1",
+        "ret = 0x10"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "gm_ModifyHealth",
+        "cm_RequestChangeBits",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0x10",
+      "doc": "The AI person orders the interrogation: the office command is sent, 8 points are paid and the round flag is set. A human target is told by message 0x1e10.",
+      "src": "gm_HandleVerhoer.c:92"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "used",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "returns": "0x81",
+      "doc": "The player already interrogated someone this round; a message box says so.",
+      "src": "gm_HandleVerhoer.c:98"
+    },
+    {
+      "from": "entry",
+      "to": "picker",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The player is asked to choose whom to interrogate.",
+      "src": "gm_HandleVerhoer.c:103"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "pick-cancel",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "doc": "No target was chosen; the privilege stays available.",
+      "src": "gm_HandleVerhoer.c:105"
+    },
+    {
+      "from": "picker",
+      "to": "picked",
+      "event": "pick-target",
+      "doc": "A person was chosen; the game looks up the office seat.",
+      "src": "gm_HandleVerhoer.c:107"
+    },
+    {
+      "from": "picked",
+      "to": "done",
+      "guard": "!slot_found",
+      "actions": [
+        "ret = 0x40"
+      ],
+      "returns": "0x40",
+      "doc": "The chosen person holds no office that can be summoned.",
+      "src": "gm_HandleVerhoer.c:108"
+    },
+    {
+      "from": "picked",
+      "to": "dialog",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The confirmation form opens with the name of the target.",
+      "src": "gm_HandleVerhoer.c:110"
+    },
+    {
+      "from": "dialog",
+      "to": "done",
+      "event": "click-ok",
+      "guard": "blocker_ok",
+      "actions": [
+        "slot_arg = hour > 0xd ? 0xff : 3",
+        "x194 -= 8",
+        "used = 1",
+        "ret = 0x91"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "amt_SendOfficeCommand",
+        "gm_ModifyHealth",
+        "cm_RequestChangeBits",
+        "cm_StepCommandQueue",
+        "he_PostEntityMessage",
+        "d2_DestroyForm"
+      ],
+      "returns": "0x91",
+      "doc": "The player confirms and can afford it: the office command is sent, 8 points are paid, the round flag is set and the dialog closes once the flag change is acknowledged.",
+      "src": "gm_HandleVerhoer.c:128"
+    },
+    {
+      "from": "dialog",
+      "to": "dialog",
+      "event": "click-ok",
+      "doc": "The player confirms but cannot afford 8 points; the dialog stays open.",
+      "src": "gm_HandleVerhoer.c:120"
+    },
+    {
+      "from": "dialog",
+      "to": "done",
+      "event": "click-cancel",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "returns": "2",
+      "doc": "The player cancels; nothing is spent.",
+      "src": "gm_HandleVerhoer.c:134"
+    },
+    {
+      "from": "dialog",
+      "to": "done",
+      "event": "right-click",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "returns": "2",
+      "doc": "A right click dismisses the confirmation without ordering anything.",
+      "src": "gm_HandleVerhoer.c:138"
+    }
+  ],
+  "notes": [
+    "The caller is the wrapper gm_DispatchVerhoerAction (privilege table index 50), which is documented with privilege-dispatch.",
+    "The player branch looks the office up from the picked person without testing that the person holds an office.",
+    "The source names the cost call gm_ModifyHealth, but the command changes the action points at +0x194, the field the AI branch tests against 8 first.",
+    "gm_HandleVerhoerPrivilege tests flag 0x40000 at +0x1c8, while this function sets 0x40000 at +0x1cc. Both offsets are as written in the source.",
+    "What the interrogation does to the target is decided by the office command handler, which was not read here."
+  ]
+}

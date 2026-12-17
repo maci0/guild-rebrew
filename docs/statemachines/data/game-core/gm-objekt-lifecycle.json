@@ -1,0 +1,397 @@
+{
+  "id": "gm-objekt-lifecycle",
+  "title": "Objekt (object) record lifecycle",
+  "level": 2,
+  "parent": "game-core-overview",
+  "subsystem": "game-core",
+  "kind": "lifecycle",
+  "summary": "Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are goods, rooms, storage areas, carts and other things that hang in a tree below a building, a character slot or another object. The record's type word is 0 while free. Amount changes go through gm_AddObjekt, gm_SubObjekt and gm_SubObjectNoKill.",
+  "stateVar": "*(unsigned short*) record (type id, 0 = free)",
+  "sources": [
+    {
+      "function": "gm_AllocObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10016760",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502fe0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "gm_AllocateObjectSlot",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502e00",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AddObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x005037c0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_SubObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10016de0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_SubObjectNoKill",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00503930",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RemoveObjectByType",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502e30",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RemoveLinkedNodeById",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502f00",
+      "basis": "source"
+    },
+    {
+      "function": "gm_FreeObjectListRecursive",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502f80",
+      "basis": "source"
+    },
+    {
+      "function": "gm_CleanupObjectEntities",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x005012f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "parent_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById finds the parent id as building, object or character slot."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_AllocateObjectSlot finds a record with type 0."
+    },
+    {
+      "name": "req",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Amount argument of the call."
+    },
+    {
+      "name": "amount",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Record field +0xe."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_ActiveObjectCount contribution of this record."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 success, 0 failure (pointer results shown as 1)."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "gm_AllocObjekt(parent, type, amount)",
+      "doc": "A new object is created inside a building, character or other object."
+    },
+    {
+      "id": "add",
+      "label": "gm_AddObjekt(parent, type, amount)",
+      "doc": "Goods are added to a store or inventory, for example after production or a purchase."
+    },
+    {
+      "id": "sub",
+      "label": "gm_SubObjekt(parent, type, amount)",
+      "doc": "Goods are taken from a store or inventory, for example on a sale or when used up."
+    },
+    {
+      "id": "sub-no-kill",
+      "label": "gm_SubObjectNoKill(parent, type, amount)",
+      "doc": "Goods are taken without checking the stock first, the client side variant."
+    },
+    {
+      "id": "remove",
+      "label": "gm_RemoveObjectByType / gm_RemoveLinkedNodeById",
+      "doc": "One object is deleted from its parent."
+    },
+    {
+      "id": "free-list",
+      "label": "gm_FreeObjectListRecursive(parent list)",
+      "doc": "A whole list of objects is dropped, for example when its building or character goes away."
+    },
+    {
+      "id": "wipe",
+      "label": "gm_CleanupObjectEntities()",
+      "doc": "All objects are removed, for example before a new game is loaded."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "0",
+      "doc": "Type word is 0."
+    },
+    {
+      "id": "initializing",
+      "label": "Type specific init",
+      "kind": "choice",
+      "machine": "gm-alloc-objekt-type-init",
+      "doc": "The object exists and receives the data only its type needs."
+    },
+    {
+      "id": "live",
+      "label": "Linked",
+      "doc": "Type word set, record linked at the tail of the parent's child list. Fields: +2 object id, +6 parent id, +0xa owner entity id, +0xe amount, +0x12 = 0x64, +0x14 child list head, +0x1c 0x1f bytes of type data, +0x3f next sibling."
+    },
+    {
+      "id": "orphaned",
+      "label": "Unlinked, type kept",
+      "doc": "The object no longer lies in any building, cart or pocket, but its record was not given back. gm_FreeObjectListRecursive unlinks the record and its children but leaves the type word set and does not lower gm_ActiveObjectCount."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "alloc",
+      "guard": "!parent_found",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Also when the parent id is -1 or lpObjektePROT is null. Servers log the reason.",
+      "src": "spiel.c:2198"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "alloc",
+      "guard": "!slot_free",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Servers log 'Kein Platz mehr'.",
+      "src": "spiel.c:2224"
+    },
+    {
+      "from": "free",
+      "to": "initializing",
+      "event": "alloc",
+      "actions": [
+        "amount = req",
+        "count++",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_ResolveEntityById",
+        "gm_AllocateObjectSlot"
+      ],
+      "doc": "List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextObjectId, which is then incremented.",
+      "src": "spiel.c:2255"
+    },
+    {
+      "from": "free",
+      "to": "live",
+      "event": "add",
+      "guard": "parent_found && slot_free",
+      "actions": [
+        "amount = req",
+        "count++",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected.",
+      "src": "spiel.c:2503"
+    },
+    {
+      "from": "free",
+      "to": "live",
+      "event": "sub-no-kill",
+      "guard": "parent_found && slot_free && req != 0",
+      "actions": [
+        "amount = 0 - req",
+        "count++",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "A missing entry is created with amount 0 and then lowered, so the amount goes negative.",
+      "src": "spiel.c:2648"
+    },
+    {
+      "from": "initializing",
+      "to": "live",
+      "doc": "The object is fully set up and usable.",
+      "src": "spiel.c:2460"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "add",
+      "actions": [
+        "amount += req",
+        "ret = 1"
+      ],
+      "doc": "The stock of an existing entry grows by the given amount.",
+      "src": "spiel.c:2505"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "sub",
+      "guard": "amount < req",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Not enough stock: nothing is taken and the caller is told so.",
+      "src": "spiel.c:2594"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "sub",
+      "guard": "amount - req > 0",
+      "actions": [
+        "amount -= req",
+        "ret = 1"
+      ],
+      "doc": "The stock shrinks and some is left.",
+      "src": "spiel.c:2597"
+    },
+    {
+      "from": "live",
+      "to": "free",
+      "event": "sub",
+      "actions": [
+        "amount = 0",
+        "count--",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "doc": "The last units are taken and the entry disappears from the store.",
+      "src": "spiel.c:2599"
+    },
+    {
+      "from": "live",
+      "to": "free",
+      "event": "sub-no-kill",
+      "guard": "amount - req == 0",
+      "actions": [
+        "amount = 0",
+        "count--",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "doc": "The stock reaches exactly zero and the entry disappears.",
+      "src": "spiel.c:2653"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "sub-no-kill",
+      "actions": [
+        "amount -= req",
+        "ret = 1"
+      ],
+      "doc": "No lower bound test. The entry survives with a negative amount.",
+      "src": "spiel.c:2651"
+    },
+    {
+      "from": "live",
+      "to": "free",
+      "event": "remove",
+      "actions": [
+        "amount = 0",
+        "count--"
+      ],
+      "calls": [
+        "gm_FreeObjectListRecursive",
+        "gm_ClearObjektResources"
+      ],
+      "doc": "Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list.",
+      "src": "spiel.c:2018"
+    },
+    {
+      "from": "live",
+      "to": "orphaned",
+      "event": "free-list",
+      "calls": [
+        "gm_ClearObjektResources"
+      ],
+      "doc": "The parent's whole inventory is dropped. The record is unlinked but not yet marked free.",
+      "src": "spiel.c:2098"
+    },
+    {
+      "from": "live",
+      "to": "free",
+      "event": "wipe",
+      "actions": [
+        "amount = 0",
+        "count--"
+      ],
+      "doc": "The world reset deletes the object.",
+      "src": "spiel.c:1087"
+    },
+    {
+      "from": "orphaned",
+      "to": "free",
+      "event": "wipe",
+      "actions": [
+        "amount = 0",
+        "count--"
+      ],
+      "doc": "A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case.",
+      "src": "spiel.c:1090"
+    }
+  ],
+  "notes": [
+    "gm_AllocObjekt is EXACT on SERVER and NEAR_MATCHING on GOLDTL. The GOLDTL bytes at 0x00502fe0 were read: early exits, list append, field stores and both jump tables agree with the C body. The client only cart spawn block is covered in gm-alloc-karren-spawn.",
+    "gm_ClearObjektResources frees the route points at +0x29 of kind 0x1d objects on the clients (rt_FreeRoutePoints). On the servers the body is empty.",
+    "gm_SubObjekt exists only in the servers in functions.tsv. Clients use gm_SubObjectNoKill.",
+    "gm_RemoveObjectByType matches on the type word, gm_RemoveLinkedNodeById on the object id at +2. Both set the type to 0 and decrement gm_ActiveObjectCount."
+  ]
+}

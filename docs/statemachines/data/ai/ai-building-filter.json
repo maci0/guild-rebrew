@@ -1,0 +1,329 @@
+{
+  "id": "ai-building-filter",
+  "title": "Building filter for AI searches",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "ai_MatchesBuildingFilter decides whether a building suits an AI search. The filter holds a 64 bit set of building categories, an ownership rule (0 to 7) and an optional list of four excluded owners. ai_CollectMatchingBuildings and ai_FindEntityInFavorRange build such a filter and probe the 256 building slots from a random start with a random step.",
+  "sources": [
+    {
+      "function": "ai_MatchesBuildingFilter",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c",
+      "module": "GOLDTL",
+      "va": "0x005cfb00",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectMatchingBuildings",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectMatchingBuildings.c",
+      "module": "GOLDTL",
+      "va": "0x004a5fe0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_FindEntityInFavorRange",
+      "file": "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c",
+      "module": "GOLDTL",
+      "va": "0x004a5e60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_filter",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A filter record was passed."
+    },
+    {
+      "name": "has_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building and requester pointers are present."
+    },
+    {
+      "name": "mask_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Both category mask words are zero."
+    },
+    {
+      "name": "usable_only",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The high mask word is negative (bit 0x80000000). Both search helpers always set it."
+    },
+    {
+      "name": "usable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building is not disabled and has a scene object."
+    },
+    {
+      "name": "category_hit",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bit of the building type's category is set in the mask."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Ownership rule, filter word 4.",
+      "min": 0,
+      "max": 8,
+      "values": {
+        "0": "0 any",
+        "1": "1 ownerless",
+        "2": "2 owned",
+        "3": "3 mine or ownerless",
+        "4": "4 mine",
+        "5": "5 not mine",
+        "6": "6 foreign",
+        "7": "7 private rival"
+      }
+    },
+    {
+      "name": "owner_rule_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building's owner slot (+0x27, 0xffff for none) satisfies the selected rule."
+    },
+    {
+      "name": "owner_excluded",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Filter flag bit 1 at +0x14 is set and the owner is one of the four ids at +0x1c."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the building matches."
+    }
+  ],
+  "events": [
+    {
+      "id": "test",
+      "label": "ai_MatchesBuildingFilter(requester, filter, building)",
+      "doc": "One building is tested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not tested",
+      "doc": "No building has been tested yet."
+    },
+    {
+      "id": "match",
+      "label": "Building matches",
+      "doc": "The search helper takes the building (after its own favor window test)."
+    },
+    {
+      "id": "no-match",
+      "label": "Building rejected",
+      "doc": "The search helper moves on to the next slot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "!has_filter",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "No filter at all means every building is acceptable.",
+      "src": "0x005cfb0b"
+    },
+    {
+      "from": "*",
+      "to": "no-match",
+      "event": "test",
+      "guard": "!has_building",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A filter without a building or requester matches nothing.",
+      "src": "0x005cfb1e"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mask_empty && mode == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "An empty filter (no category mask, no ownership mode) accepts every building.",
+      "src": "0x005cfb30"
+    },
+    {
+      "from": "*",
+      "to": "no-match",
+      "event": "test",
+      "guard": "usable_only && !usable",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The filter asks for usable buildings only (top bit of the high mask) and this one is disabled (flag bit 1 at +0x5a) or has no scene object.",
+      "src": "0x005cfb92"
+    },
+    {
+      "from": "*",
+      "to": "no-match",
+      "event": "test",
+      "guard": "!category_hit",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The building's category is not in the wanted set.",
+      "src": "0x005cfbbd"
+    },
+    {
+      "from": "*",
+      "to": "no-match",
+      "event": "test",
+      "guard": "owner_excluded",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The owner is one of the four excluded owners listed in the filter.",
+      "src": "0x005cfc89"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "No ownership rule is set, so the category match decides.",
+      "src": "0x005cfbd5"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 1 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 1 wants: the building has no owner. This building qualifies.",
+      "src": "0x005cfbf9"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 2 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 2 wants: the building has an owner. This building qualifies.",
+      "src": "0x005cfc09"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 3 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 3 wants: the building belongs to the requester or to nobody. This building qualifies.",
+      "src": "0x005cfc16"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 4 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 4 wants: the building belongs to the requester. This building qualifies.",
+      "src": "0x005cfc2f"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 5 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 5 wants: the building does not belong to the requester. This building qualifies.",
+      "src": "0x005cfc44"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 6 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 6 wants: the building belongs to somebody else (owned, and not by the requester). This building qualifies.",
+      "src": "0x005cfc59"
+    },
+    {
+      "from": "*",
+      "to": "match",
+      "event": "test",
+      "guard": "mode == 7 && owner_rule_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Ownership rule 7 wants: the building belongs to a private rival (not the requester, not the town, not ownerless). This building qualifies.",
+      "src": "0x005cfc63"
+    },
+    {
+      "from": "*",
+      "to": "no-match",
+      "event": "test",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The ownership rule is not met, or the mode number is above 7 (then nothing is accepted).",
+      "src": "0x005cfcc1"
+    }
+  ],
+  "notes": [
+    "ai_MatchesBuildingFilter is SIZE_MISMATCH in all editions (GOLD 0x005c38f0, GOLDTL 0x005cfb00, GOLDDETL 0x005b1520). The whole GOLDTL body (512 bytes, jump table at 0x005cfce0) was read and agrees with the C reconstruction.",
+    "Natively the three results (category, ownership, exclusion) are computed in that order and combined at the end; the model tests them in an order that gives the same result.",
+    "Rule 7 compares against the owner of gm_CityEntity (the town).",
+    "Both search helpers compare the favor against the same filter float for the lower and upper bound (ai_CollectMatchingBuildings.c:60, ai_FindEntityInFavorRange.c:48), so with a favor window active only an exact match passes. Both are RELOC matched.",
+    "ai_CollectMatchingBuildings returns up to maxCount building ids; ai_FindEntityInFavorRange stops at the first. Seen callers: he_StartDeathPact and the secret room run routines."
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "d3-object-spawn",
+  "title": "Scene object spawn and node kind",
+  "level": 2,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8.",
+  "sources": [
+    {
+      "function": "d3_SpawnObject",
+      "file": "src/Develop/Units/d3/d3_SpawnObject.c",
+      "module": "GOLDTL",
+      "va": "0x00439750",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SpawnModelObject",
+      "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
+      "module": "GOLD",
+      "va": "0x00446e10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 8,
+      "doc": "Requested kind."
+    },
+    {
+      "name": "letter",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "other",
+        "1": "p",
+        "2": "r",
+        "3": "s"
+      },
+      "min": 0,
+      "max": 3,
+      "doc": "First character of the name."
+    },
+    {
+      "name": "editor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_EditorModeEnabled."
+    },
+    {
+      "name": "node_kind",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Value stored at +0x218 and copied to +0x21c."
+    },
+    {
+      "name": "has_ext",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Extension block at +0x1e8 allocated."
+    }
+  ],
+  "events": [
+    {
+      "id": "spawn",
+      "label": "d3_SpawnObject(kind, name)",
+      "doc": "Scene loading or game code creates a new scene node with a requested kind and a name."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No object",
+      "doc": "Before the call: no scene node exists for the requested name."
+    },
+    {
+      "id": "classify",
+      "label": "Requested kind?",
+      "kind": "choice",
+      "doc": "The fresh node is sorted into a node kind. Callers ask for a generic kind 5 and the first letter of the object name refines it."
+    },
+    {
+      "id": "plain",
+      "label": "Kind as requested",
+      "value": "0..4",
+      "doc": "No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_SpawnModelObject requests kind 4 for models.",
+      "machine": "d3-spawn-model-object"
+    },
+    {
+      "id": "k5",
+      "label": "Kind 5",
+      "value": "5",
+      "doc": "Default for requested kinds 5 and above. Also used for r objects while the editor is on.",
+      "machine": "d3-object-highlight-mode"
+    },
+    {
+      "id": "k6",
+      "label": "Kind 6 (name r...)",
+      "value": "6",
+      "doc": "The int at +0x194 of the extension block is cleared.",
+      "machine": "d3-object-highlight-mode"
+    },
+    {
+      "id": "k7",
+      "label": "Kind 7 (name p...)",
+      "value": "7",
+      "doc": "Node kind 7, chosen for names starting with p. The editor status line shows angles and intensity for it; what it draws is not established in this part."
+    },
+    {
+      "id": "k8",
+      "label": "Kind 8 (name s...)",
+      "value": "8",
+      "doc": "A light source that matters for shadows, chosen for names starting with s. Sets bit 0 of the byte at +0x215 (GOLD: bit 2 of +0x211), which the shadow code tests."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "classify",
+      "event": "spawn",
+      "actions": [
+        "has_ext = kind >= 5"
+      ],
+      "calls": [
+        "m_alloc",
+        "d3_InitSceneObject"
+      ],
+      "src": "d3_SpawnObject.c:77",
+      "doc": "A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters."
+    },
+    {
+      "from": "classify",
+      "to": "plain",
+      "guard": "kind < 5",
+      "actions": [
+        "node_kind = kind"
+      ],
+      "src": "d3_SpawnObject.c:103",
+      "doc": "Plain nodes, cameras and models keep the kind the caller asked for."
+    },
+    {
+      "from": "classify",
+      "to": "k7",
+      "guard": "letter == 1",
+      "actions": [
+        "node_kind = 7"
+      ],
+      "src": "d3_SpawnObject.c:86",
+      "doc": "The name starts with p: the node becomes kind 7."
+    },
+    {
+      "from": "classify",
+      "to": "k6",
+      "guard": "letter == 2 && !editor",
+      "actions": [
+        "node_kind = 6"
+      ],
+      "src": "d3_SpawnObject.c:89",
+      "doc": "The name starts with r and the game is not in editor mode: the node becomes kind 6, the variant that d3_SetHighlightMode can switch."
+    },
+    {
+      "from": "classify",
+      "to": "k5",
+      "guard": "letter == 2",
+      "actions": [
+        "node_kind = 5"
+      ],
+      "doc": "Editor mode turns kind 6 back into 5.",
+      "src": "d3_SpawnObject.c:99"
+    },
+    {
+      "from": "classify",
+      "to": "k8",
+      "guard": "letter == 3",
+      "actions": [
+        "node_kind = 8"
+      ],
+      "src": "d3_SpawnObject.c:92",
+      "doc": "The name starts with s: the node becomes kind 8 and is marked as a shadow relevant light source (bit 0 of +0x215 is the bit the shadow code tests)."
+    },
+    {
+      "from": "classify",
+      "to": "k5",
+      "actions": [
+        "node_kind = 5"
+      ],
+      "src": "d3_SpawnObject.c:95",
+      "doc": "Any other name: the node stays the generic kind 5."
+    }
+  ],
+  "notes": [
+    "After the kind is set the name is copied (0x40 bytes) and the node records d3_ActiveScene at +0x20c (GOLD +0x208).",
+    "GOLDTL and GOLDDETL (0x00432660) additionally store 1.0 at +0x1a0 of the extension block. GOLD (0x0043c570) does not.",
+    "The debug status line in d3-render-scene-cameras prints Radius, Intensity and FallOff for kinds 5 and 6 and angles plus intensity for 7 and 8; what each kind draws is decided not covered by this machine."
+  ]
+}

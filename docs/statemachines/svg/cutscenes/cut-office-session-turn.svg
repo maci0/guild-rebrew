@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1532 560" width="1532" height="560" role="img" aria-labelledby="t d" data-machine="cut-office-session-turn" data-body="0 74 1532 486">
+<title id="t">Vote of one council member</title><desc id="d">Asks one council member for his vote during an Aemtersitzung (office session). Human members see a dialog, computer characters follow their sympathies. A session first votes on motions to remove an office holder and then fills vacant offices.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1532" height="560" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · cutscenes · 7 states · 13 transitions</text>
+<text class="fa-title" x="24" y="53">Vote of one council member</text>
+<line class="fa-rule" x1="24" y1="66" x2="750" y2="66"/><line class="fa-rule" x1="782" y1="66" x2="1508" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="766.0" cy="66.0" r="7"/><circle cx="766.0" cy="66.0" r="2.4"/><line x1="773.0" y1="66.0" x2="776.0" y2="66.0"/><line x1="770.9" y1="70.9" x2="773.1" y2="73.1"/><line x1="766.0" y1="73.0" x2="766.0" y2="76.0"/><line x1="761.1" y1="70.9" x2="758.9" y2="73.1"/><line x1="759.0" y1="66.0" x2="756.0" y2="66.0"/><line x1="761.1" y1="61.1" x2="758.9" y2="58.9"/><line x1="766.0" y1="59.0" x2="766.0" y2="56.0"/><line x1="770.9" y1="61.1" x2="773.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,181.0 C40.0,181.0 62.0,181.0 84.0,181.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,181.0 C40.0,181.0 62.0,181.0 84.0,181.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M211.0,181.0 C233.0,181.0 265.3,181.0 297.5,181.0 C329.8,181.0 362.0,181.0 384.0,181.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M211.0,181.0 C233.0,181.0 265.3,181.0 297.5,181.0 C329.8,181.0 362.0,181.0 384.0,181.0"/>
+<rect class="fa-lbg" x="255.0" y="163.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="297.5" y="177.0" text-anchor="middle">ask</text>
+<text class="fa-ac" x="297.5" y="191.0" text-anchor="middle">/ vote = -1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M566.0,169.0 C609.0,109.0 630.5,109.0 657.2,109.0 C683.8,109.0 715.7,109.0 747.5,109.0 C779.3,109.0 811.2,109.0 878.9,109.0 C946.7,109.0 1050.3,109.0 1113.3,109.0 C1176.2,109.0 1198.3,109.0 1220.5,109.0 C1242.7,109.0 1264.8,109.0 1286.7,109.0 C1308.5,109.0 1330.0,109.0 1373.0,169.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,169.0 C609.0,109.0 630.5,109.0 657.2,109.0 C683.8,109.0 715.7,109.0 747.5,109.0 C779.3,109.0 811.2,109.0 878.9,109.0 C946.7,109.0 1050.3,109.0 1113.3,109.0 C1176.2,109.0 1198.3,109.0 1220.5,109.0 C1242.7,109.0 1264.8,109.0 1286.7,109.0 C1308.5,109.0 1330.0,109.0 1373.0,169.0"/>
+<rect class="fa-lbg" x="879.5" y="98.0" width="245" height="20" rx="4"/>
+<text class="fa-gd" x="1002.0" y="112.0" text-anchor="middle">[guest || holds_office == 0 || blo…]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M566.0,174.0 C609.0,144.0 630.5,144.0 657.2,144.0 C683.8,144.0 715.7,144.0 747.5,144.0 C779.3,144.0 811.2,144.0 878.9,144.0 C946.7,144.0 1050.3,144.0 1113.3,144.0 C1176.2,144.0 1198.3,144.0 1220.5,144.0 C1242.7,144.0 1264.8,144.0 1286.7,144.0 C1308.5,144.0 1330.0,144.0 1373.0,174.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,174.0 C609.0,144.0 630.5,144.0 657.2,144.0 C683.8,144.0 715.7,144.0 747.5,144.0 C779.3,144.0 811.2,144.0 878.9,144.0 C946.7,144.0 1050.3,144.0 1113.3,144.0 C1176.2,144.0 1198.3,144.0 1220.5,144.0 C1242.7,144.0 1264.8,144.0 1286.7,144.0 C1308.5,144.0 1330.0,144.0 1373.0,174.0"/>
+<rect class="fa-lbg" x="879.5" y="133.0" width="245" height="20" rx="4"/>
+<text class="fa-gd" x="1002.0" y="147.0" text-anchor="middle">[request == 1 &amp;&amp; parties_exist == 0]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M566.0,188.0 C609.0,245.0 630.5,245.0 654.8,245.0 C679.0,245.0 706.0,245.0 733.0,245.0 C760.0,245.0 787.0,245.0 807.8,245.0 C828.5,245.0 843.0,245.0 923.0,265.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,188.0 C609.0,245.0 630.5,245.0 654.8,245.0 C679.0,245.0 706.0,245.0 733.0,245.0 C760.0,245.0 787.0,245.0 807.8,245.0 C828.5,245.0 843.0,245.0 923.0,265.0"/>
+<rect class="fa-lbg" x="652.0" y="234.0" width="162" height="20" rx="4"/>
+<text class="fa-gd" x="733.0" y="248.0" text-anchor="middle">[request == 1 &amp;&amp; human]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M566.0,193.0 C609.0,280.0 630.5,280.0 654.8,280.0 C679.0,280.0 706.0,280.0 733.0,280.0 C760.0,280.0 787.0,280.0 807.8,280.0 C828.5,280.0 843.0,280.0 872.0,348.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,193.0 C609.0,280.0 630.5,280.0 654.8,280.0 C679.0,280.0 706.0,280.0 733.0,280.0 C760.0,280.0 787.0,280.0 807.8,280.0 C828.5,280.0 843.0,280.0 872.0,348.0"/>
+<rect class="fa-lbg" x="681.0" y="269.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="733.0" y="283.0" text-anchor="middle">[request == 1]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M566.0,179.0 C609.0,179.0 667.5,179.0 716.3,179.0 C765.0,179.0 804.0,179.0 875.3,179.0 C946.7,179.0 1050.3,179.0 1116.8,179.0 C1183.3,179.0 1212.7,179.0 1249.3,179.0 C1286.0,179.0 1330.0,179.0 1373.0,179.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,179.0 C609.0,179.0 667.5,179.0 716.3,179.0 C765.0,179.0 804.0,179.0 875.3,179.0 C946.7,179.0 1050.3,179.0 1116.8,179.0 C1183.3,179.0 1212.7,179.0 1249.3,179.0 C1286.0,179.0 1330.0,179.0 1373.0,179.0"/>
+<rect class="fa-lbg" x="895.5" y="168.0" width="213" height="20" rx="4"/>
+<text class="fa-gd" x="1002.0" y="182.0" text-anchor="middle">[request == 2 &amp;&amp; may_vote == 0]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M566.0,198.0 C609.0,315.0 630.5,315.0 654.8,315.0 C679.0,315.0 706.0,315.0 733.0,315.0 C760.0,315.0 787.0,315.0 807.8,315.0 C828.5,315.0 843.0,315.0 919.0,431.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,198.0 C609.0,315.0 630.5,315.0 654.8,315.0 C679.0,315.0 706.0,315.0 733.0,315.0 C760.0,315.0 787.0,315.0 807.8,315.0 C828.5,315.0 843.0,315.0 919.0,431.0"/>
+<rect class="fa-lbg" x="652.0" y="304.0" width="162" height="20" rx="4"/>
+<text class="fa-gd" x="733.0" y="318.0" text-anchor="middle">[request == 2 &amp;&amp; human]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M566.0,164.0 C609.0,77.0 630.5,77.0 654.8,77.0 C679.0,77.0 706.0,77.0 733.0,77.0 C760.0,77.0 787.0,77.0 807.8,77.0 C828.5,77.0 843.0,77.0 919.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,164.0 C609.0,77.0 630.5,77.0 654.8,77.0 C679.0,77.0 706.0,77.0 733.0,77.0 C760.0,77.0 787.0,77.0 807.8,77.0 C828.5,77.0 843.0,77.0 919.0,46.0"/>
+<rect class="fa-lbg" x="681.0" y="66.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="733.0" y="80.0" text-anchor="middle">[request == 2]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M566.0,183.0 C609.0,211.0 630.5,211.0 657.2,211.0 C683.8,211.0 715.7,211.0 747.5,211.0 C779.3,211.0 811.2,211.0 878.9,211.0 C946.7,211.0 1050.3,211.0 1113.3,211.0 C1176.2,211.0 1198.3,211.0 1220.5,211.0 C1242.7,211.0 1264.8,211.0 1286.7,211.0 C1308.5,211.0 1330.0,211.0 1373.0,183.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,183.0 C609.0,211.0 630.5,211.0 657.2,211.0 C683.8,211.0 715.7,211.0 747.5,211.0 C779.3,211.0 811.2,211.0 878.9,211.0 C946.7,211.0 1050.3,211.0 1113.3,211.0 C1176.2,211.0 1198.3,211.0 1220.5,211.0 C1242.7,211.0 1264.8,211.0 1286.7,211.0 C1308.5,211.0 1330.0,211.0 1373.0,183.0"/>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1081.0,265.0 C1154.0,252.0 1165.0,252.0 1179.8,252.0 C1194.5,252.0 1213.0,252.0 1231.5,252.0 C1250.0,252.0 1268.5,252.0 1288.5,252.0 C1308.5,252.0 1330.0,252.0 1373.0,188.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1081.0,265.0 C1154.0,252.0 1165.0,252.0 1179.8,252.0 C1194.5,252.0 1213.0,252.0 1231.5,252.0 C1250.0,252.0 1268.5,252.0 1288.5,252.0 C1308.5,252.0 1330.0,252.0 1373.0,188.0"/>
+<rect class="fa-lbg" x="1176.0" y="234.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="1231.5" y="248.0" text-anchor="middle">voted</text>
+<text class="fa-ac" x="1231.5" y="262.0" text-anchor="middle">/ vote = choice</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1132.0,348.0 C1154.0,301.0 1165.0,301.0 1179.8,301.0 C1194.5,301.0 1213.0,301.0 1231.5,301.0 C1250.0,301.0 1268.5,301.0 1288.5,301.0 C1308.5,301.0 1330.0,301.0 1373.0,193.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1132.0,348.0 C1154.0,301.0 1165.0,301.0 1179.8,301.0 C1194.5,301.0 1213.0,301.0 1231.5,301.0 C1250.0,301.0 1268.5,301.0 1288.5,301.0 C1308.5,301.0 1330.0,301.0 1373.0,193.0"/>
+<rect class="fa-lbg" x="1176.0" y="283.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="1231.5" y="297.0" text-anchor="middle">voted</text>
+<text class="fa-ac" x="1231.5" y="311.0" text-anchor="middle">/ vote = choice</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M1085.0,431.0 C1154.0,350.0 1165.0,350.0 1179.8,350.0 C1194.5,350.0 1213.0,350.0 1231.5,350.0 C1250.0,350.0 1268.5,350.0 1288.5,350.0 C1308.5,350.0 1330.0,350.0 1373.0,198.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1085.0,431.0 C1154.0,350.0 1165.0,350.0 1179.8,350.0 C1194.5,350.0 1213.0,350.0 1231.5,350.0 C1250.0,350.0 1268.5,350.0 1288.5,350.0 C1308.5,350.0 1330.0,350.0 1373.0,198.0"/>
+<rect class="fa-lbg" x="1176.0" y="332.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="1231.5" y="346.0" text-anchor="middle">voted</text>
+<text class="fa-ac" x="1231.5" y="360.0" text-anchor="middle">/ vote = choice</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M1085.0,46.0 C1154.0,70.0 1165.0,70.0 1179.8,70.0 C1194.5,70.0 1213.0,70.0 1231.5,70.0 C1250.0,70.0 1268.5,70.0 1288.5,70.0 C1308.5,70.0 1330.0,70.0 1373.0,164.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1085.0,46.0 C1154.0,70.0 1165.0,70.0 1179.8,70.0 C1194.5,70.0 1213.0,70.0 1231.5,70.0 C1250.0,70.0 1268.5,70.0 1288.5,70.0 C1308.5,70.0 1330.0,70.0 1373.0,164.0"/>
+<rect class="fa-lbg" x="1176.0" y="52.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="1231.5" y="66.0" text-anchor="middle">voted</text>
+<text class="fa-ac" x="1231.5" y="80.0" text-anchor="middle">/ vote = choice</text>
+</g>
+<circle class="fa-dot" cx="32" cy="181" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="159" width="127" height="44" rx="22"/>
+<text x="147.5" y="186" text-anchor="middle">In session</text>
+</g>
+<g class="fa-state fa-choice" data-id="entitled">
+<rect x="384" y="159" width="182" height="44" rx="22"/>
+<text x="475" y="186" text-anchor="middle">Entitled to vote?</text>
+</g>
+<g class="fa-state fa-sub" data-id="removal-human" data-child="ui-d2-council-vote-dialog">
+<rect x="923" y="234" width="158" height="62" rx="31"/>
+<text x="1002" y="261" text-anchor="middle">Removal dialog</text>
+<text class="fa-child" x="1002" y="279" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="removal-ai">
+<rect x="872" y="326" width="260" height="44" rx="22"/>
+<text x="1002" y="353" text-anchor="middle">Computer votes on a removal</text>
+</g>
+<g class="fa-state fa-sub" data-id="election-human" data-child="ui-d2-office-candidate-election">
+<rect x="919" y="400" width="166" height="62" rx="31"/>
+<text x="1002" y="427" text-anchor="middle">Election dialog</text>
+<text class="fa-child" x="1002" y="445" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="election-ai">
+<rect x="919" y="24" width="166" height="44" rx="22"/>
+<text x="1002" y="51" text-anchor="middle">Computer elects</text>
+</g>
+<g class="fa-state fa-final" data-id="done">
+<rect x="1373" y="159" width="135" height="44" rx="22"/>
+<rect class="fa-inner" x="1376.5" y="162.5" width="128" height="37" rx="18.5"/>
+<text x="1440.5" y="186" text-anchor="middle">Vote stored</text>
+</g>
+</g></svg>

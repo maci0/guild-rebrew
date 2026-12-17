@@ -1,0 +1,725 @@
+{
+  "id": "map-ui-hud",
+  "title": "Town view and HUD",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Town view and HUD: the 23 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
+      "function": "d2_UpdateActionPopupFocus",
+      "module": "GOLDTL",
+      "va": "0x00545aa0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_EnterBuildingObjekt",
+      "file": "src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c",
+      "module": "GOLDTL",
+      "va": "0x00526920",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c",
+      "function": "d2_UpdateBuildingGroundplan",
+      "module": "GOLDTL",
+      "va": "0x005279f0",
+      "basis": "native"
+    },
+    {
+      "function": "d2_EnterGebaeudeInterior",
+      "file": "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c",
+      "module": "GOLDTL",
+      "va": "0x005a80d0",
+      "basis": "native"
+    },
+    {
+      "function": "d2_HandleEntityChooser",
+      "file": "src/Develop/Units/d2.v1/d2_HandleEntityChooser.c",
+      "module": "GOLDTL",
+      "va": "0x00599f90",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenEntityStatusPopup",
+      "file": "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c",
+      "module": "GOLDTL",
+      "va": "0x004cfab0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",
+      "function": "d2_UpdateFloatingStatTexts",
+      "module": "GOLDTL",
+      "va": "0x004cfca0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c",
+      "function": "d2_UpdateHudVisibility",
+      "module": "GOLDTL",
+      "va": "0x005270c0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenBuildingInfoPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c",
+      "module": "GOLDTL",
+      "va": "0x0052e5a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c",
+      "function": "d2_UpdateActiveItemSlots",
+      "module": "GOLDTL",
+      "va": "0x005c5e70",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c",
+      "function": "d2_UpdateProgressOverlay",
+      "module": "GOLDTL",
+      "va": "0x00526bf0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_HandleMarketSquareObjects",
+      "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
+      "module": "GOLDTL",
+      "va": "0x005a3b30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c",
+      "function": "d2_UpdateMarktplatzInteractions",
+      "module": "GOLD",
+      "va": "0x0059a950",
+      "basis": "source"
+    },
+    {
+      "function": "d2_InitPlayerBar",
+      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
+      "module": "GOLDTL",
+      "va": "0x0052a0c0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenPlayerBar",
+      "file": "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c",
+      "module": "GOLD",
+      "va": "0x00525260",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c",
+      "function": "d2_UpdateQuickChatOverlay",
+      "module": "GOLDTL",
+      "va": "0x00536b10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c",
+      "function": "d2_UpdateBuildingCameraAndUi",
+      "module": "GOLDTL",
+      "va": "0x00533090",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c",
+      "function": "d2_UpdateSceneTooltip",
+      "module": "GOLDTL",
+      "va": "0x00590670",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c",
+      "function": "d2_UpdateSelectionPanels",
+      "module": "GOLDTL",
+      "va": "0x0052f7b0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowStatusBanner.c",
+      "function": "d2_ShowStatusBanner",
+      "module": "GOLDTL",
+      "va": "0x00533a40",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunTownViewFadeIn",
+      "file": "src/Develop/Unassigned/d2_RunTownViewFadeIn.c",
+      "module": "GOLD",
+      "va": "0x005d70f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c",
+      "function": "d2_UpdateHoverTooltip",
+      "module": "GOLDTL",
+      "va": "0x00531d20",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
+      "function": "d2_RunWorldHudLoop",
+      "module": "GOLDTL",
+      "va": "0x0059a340",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-action-popup-focus",
+      "label": "Action popup focus",
+      "doc": "The player is in the town view or uses the HUD: Action popup focus."
+    },
+    {
+      "id": "to-ui-d2-enter-building-objekt",
+      "label": "Building entry request",
+      "doc": "The player is in the town view or uses the HUD: Building entry request."
+    },
+    {
+      "id": "to-ui-d2-building-groundplan",
+      "label": "Building floor plan widget",
+      "doc": "The player is in the town view or uses the HUD: Building floor plan widget."
+    },
+    {
+      "id": "to-ui-d2-enter-gebaeude-interior",
+      "label": "Building interior visit",
+      "doc": "The player is in the town view or uses the HUD: Building interior visit."
+    },
+    {
+      "id": "to-ui-d2-entity-chooser",
+      "label": "City map building chooser",
+      "doc": "The player is in the town view or uses the HUD: City map building chooser."
+    },
+    {
+      "id": "to-ui-d2-entity-status-popup-open",
+      "label": "Entity status popup slot",
+      "doc": "The player is in the town view or uses the HUD: Entity status popup slot."
+    },
+    {
+      "id": "to-ui-floating-stat-text",
+      "label": "Floating stat text over a character",
+      "doc": "The player is in the town view or uses the HUD: Floating stat text over a character."
+    },
+    {
+      "id": "to-ui-d2-hud-visible-flag",
+      "label": "HUD visibility switch",
+      "doc": "The player is in the town view or uses the HUD: HUD visibility switch."
+    },
+    {
+      "id": "to-ui-d2-info-panel-open",
+      "label": "Info panel slot",
+      "doc": "The player is in the town view or uses the HUD: Info panel slot (right side panel)."
+    },
+    {
+      "id": "to-ui-d2-inventory-item-slot",
+      "label": "Inventory panel item slot",
+      "doc": "The player is in the town view or uses the HUD: Inventory panel item slot."
+    },
+    {
+      "id": "to-ui-d2-progress-overlay",
+      "label": "Loading progress overlay",
+      "doc": "The player is in the town view or uses the HUD: Loading progress overlay."
+    },
+    {
+      "id": "to-ui-d2-market-square-objects",
+      "label": "Market square object clicks",
+      "doc": "The player is in the town view or uses the HUD: Market square object clicks."
+    },
+    {
+      "id": "to-ui-d2-marktplatz-click-dispatch",
+      "label": "Market square object clicks",
+      "doc": "The player is in the town view or uses the HUD: Market square object clicks."
+    },
+    {
+      "id": "to-ui-d2-player-bar-form",
+      "label": "Player bar form for person pick dialogs",
+      "doc": "The player is in the town view or uses the HUD: Player bar form for person pick dialogs."
+    },
+    {
+      "id": "to-ui-d2-player-bar-open",
+      "label": "Player bar open",
+      "doc": "The player is in the town view or uses the HUD: Player bar open (GOLD)."
+    },
+    {
+      "id": "to-ui-d2-quick-chat-overlay",
+      "label": "Quick chat line overlay",
+      "doc": "The player is in the town view or uses the HUD: Quick chat line overlay."
+    },
+    {
+      "id": "to-ui-d2-building-view-right-click",
+      "label": "Right click and Enter handling in the",
+      "doc": "The player is in the town view or uses the HUD: Right click and Enter handling in the world and building views."
+    },
+    {
+      "id": "to-ui-d2-scene-tooltip",
+      "label": "Scene and element tooltip",
+      "doc": "The player is in the town view or uses the HUD: Scene and element tooltip."
+    },
+    {
+      "id": "to-ui-d2-selection-info-panel",
+      "label": "Selection info panel",
+      "doc": "The player is in the town view or uses the HUD: Selection info panel."
+    },
+    {
+      "id": "to-ui-d2-status-banner",
+      "label": "Status banner text",
+      "doc": "The player is in the town view or uses the HUD: Status banner text."
+    },
+    {
+      "id": "to-ui-d2-town-view-fade",
+      "label": "Town overview fade transition",
+      "doc": "The player is in the town view or uses the HUD: Town overview fade transition."
+    },
+    {
+      "id": "to-ui-d2-person-speech-click",
+      "label": "What a clicked person says",
+      "doc": "The player is in the town view or uses the HUD: What a clicked person says."
+    },
+    {
+      "id": "to-ui-d2-world-hud-loop",
+      "label": "World HUD loop",
+      "doc": "The player is in the town view or uses the HUD: World HUD loop (town view)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-action-popup-focus",
+      "label": "Action popup focus",
+      "doc": "Up to 16 action popups (event notices, tutorial pages and similar) sit as buttons on the HUD. At most one is open at a time. Selecting a popup button opens its form and closes the previous one.",
+      "machine": "ui-d2-action-popup-focus"
+    },
+    {
+      "id": "ui-d2-enter-building-objekt",
+      "label": "Building entry request",
+      "doc": "Requests that the view moves into a building or into one of its rooms (Objekt, a room or object record inside a Gebaeude).",
+      "machine": "ui-d2-enter-building-objekt"
+    },
+    {
+      "id": "ui-d2-building-groundplan",
+      "label": "Building floor plan widget",
+      "doc": "The small picture at the top right of the HUD. In the town it shows the city's coat of arms. Inside a building it shows the floor plan; each room has its own colour in a hidden mask image, so hovering names the room and clicking walks there.",
+      "machine": "ui-d2-building-groundplan"
+    },
+    {
+      "id": "ui-d2-enter-gebaeude-interior",
+      "label": "Building interior visit",
+      "doc": "Takes the player from the town view into a building (Gebaeude) and back. It checks that entry is allowed, loads or reuses the interior scene, runs the interior screen that fits the building type and restores the town scene and camera when that screen returns.",
+      "machine": "ui-d2-enter-gebaeude-interior"
+    },
+    {
+      "id": "ui-d2-entity-chooser",
+      "label": "City map building chooser",
+      "doc": "HUD handler for the city map button, the compass button and key scancode 0x32. It opens the scrollable city map, lets the player pick a building and then either moves the camera to it or requests entry into it.",
+      "machine": "ui-d2-entity-chooser"
+    },
+    {
+      "id": "ui-d2-entity-status-popup-open",
+      "label": "Entity status popup slot",
+      "doc": "Shows a small floating window over a character in the 3D view with a skill bar and a health gauge. Up to 32 popups exist at once. The first free slot of d2_EntityStatusPopupWinIds is used.",
+      "machine": "ui-d2-entity-status-popup-open"
+    },
+    {
+      "id": "ui-floating-stat-text",
+      "label": "Floating stat text over a character",
+      "doc": "Sixteen slots hold numbers that float up over a character during fights and cutscenes.",
+      "machine": "ui-floating-stat-text"
+    },
+    {
+      "id": "ui-d2-hud-visible-flag",
+      "label": "HUD visibility switch",
+      "doc": "Shows or hides the whole world HUD at once: info panel, event bar, the row of HUD buttons, treasury label, top bar and the floor plan elements.",
+      "machine": "ui-d2-hud-visible-flag"
+    },
+    {
+      "id": "ui-d2-info-panel-open",
+      "label": "Info panel slot",
+      "doc": "The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions fill the slot only while it is empty, and d2_DestroySelectionPanel empties it.",
+      "machine": "ui-d2-info-panel-open"
+    },
+    {
+      "id": "ui-d2-inventory-item-slot",
+      "label": "Inventory panel item slot",
+      "doc": "One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.",
+      "machine": "ui-d2-inventory-item-slot"
+    },
+    {
+      "id": "ui-d2-progress-overlay",
+      "label": "Loading progress overlay",
+      "doc": "The loading bar shown while a scene is built. The first call hides the HUD, clears the screen and creates a 400 unit gauge near the bottom. Phase 0 fills the first half, phase 1 the second.",
+      "machine": "ui-d2-progress-overlay"
+    },
+    {
+      "id": "ui-d2-market-square-objects",
+      "label": "Market square object clicks",
+      "doc": "Per frame handler of the market square (Marktplatz) scene.",
+      "machine": "ui-d2-market-square-objects"
+    },
+    {
+      "id": "ui-d2-marktplatz-click-dispatch",
+      "label": "Market square object clicks",
+      "doc": "Per frame handler of the Marktplatz (market square) scene. It registers hover texts for the stalls, the notice board and the stand, and opens the matching panel or dialog when the player clicks one of them.",
+      "machine": "ui-d2-marktplatz-click-dispatch"
+    },
+    {
+      "id": "ui-d2-player-bar-form",
+      "label": "Player bar form for person pick dialogs",
+      "doc": "Dialogs that let the player pick one of their own people (training, healing, attack, Razzia, grave care and others) show the player bar, a side panel with up to 32 worker slots, in place of the info panel. d2_InitPlayerBar creates it once and d2_RestoreHudAfterDialog removes it and brings the info panel back.",
+      "machine": "ui-d2-player-bar-form"
+    },
+    {
+      "id": "ui-d2-player-bar-open",
+      "label": "Player bar open",
+      "doc": "GOLD: opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.",
+      "machine": "ui-d2-player-bar-open"
+    },
+    {
+      "id": "ui-d2-quick-chat-overlay",
+      "label": "Quick chat line overlay",
+      "doc": "Shows the most recent chat line in a small box for 0x23a ticks after it arrived, unless the full chat console is open.",
+      "machine": "ui-d2-quick-chat-overlay"
+    },
+    {
+      "id": "ui-d2-building-view-right-click",
+      "label": "Right click and Enter handling in the",
+      "doc": "Per frame input handler shared by the world HUD and building interiors.",
+      "machine": "ui-d2-building-view-right-click"
+    },
+    {
+      "id": "ui-d2-scene-tooltip",
+      "label": "Scene and element tooltip",
+      "doc": "The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person.",
+      "machine": "ui-d2-scene-tooltip"
+    },
+    {
+      "id": "ui-d2-selection-info-panel",
+      "label": "Selection info panel",
+      "doc": "Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots.",
+      "machine": "ui-d2-selection-info-panel"
+    },
+    {
+      "id": "ui-d2-status-banner",
+      "label": "Status banner text",
+      "doc": "One line of announcement text near the bottom of the screen. Any code can set it; it is drawn every frame and erases itself after 0x15e game ticks. The tutorial uses it for lesson completion messages.",
+      "machine": "ui-d2-status-banner"
+    },
+    {
+      "id": "ui-d2-town-view-fade",
+      "label": "Town overview fade transition",
+      "doc": "Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition.",
+      "machine": "ui-d2-town-view-fade"
+    },
+    {
+      "id": "ui-d2-person-speech-click",
+      "label": "What a clicked person says",
+      "doc": "When the player clicks a person in the street, that person says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event.",
+      "machine": "ui-d2-person-speech-click"
+    },
+    {
+      "id": "ui-d2-world-hud-loop",
+      "label": "World HUD loop",
+      "doc": "Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience; each frame handles jail, camera, chimney smoke, the build button, entering the selected building and the pending building entry flag; teardown restores cursor and bounds.",
+      "machine": "ui-d2-world-hud-loop"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-action-popup-focus",
+      "event": "to-ui-d2-action-popup-focus",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-action-popup-focus",
+      "to": "idle",
+      "event": "done",
+      "doc": "Action popup focus has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-enter-building-objekt",
+      "event": "to-ui-d2-enter-building-objekt",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-enter-building-objekt",
+      "to": "idle",
+      "event": "done",
+      "doc": "Building entry request has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-building-groundplan",
+      "event": "to-ui-d2-building-groundplan",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-building-groundplan",
+      "to": "idle",
+      "event": "done",
+      "doc": "Building floor plan widget has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-enter-gebaeude-interior",
+      "event": "to-ui-d2-enter-gebaeude-interior",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-enter-gebaeude-interior",
+      "to": "idle",
+      "event": "done",
+      "doc": "Building interior visit has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-entity-chooser",
+      "event": "to-ui-d2-entity-chooser",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-entity-chooser",
+      "to": "idle",
+      "event": "done",
+      "doc": "City map building chooser has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-entity-status-popup-open",
+      "event": "to-ui-d2-entity-status-popup-open",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-entity-status-popup-open",
+      "to": "idle",
+      "event": "done",
+      "doc": "Entity status popup slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-floating-stat-text",
+      "event": "to-ui-floating-stat-text",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-floating-stat-text",
+      "to": "idle",
+      "event": "done",
+      "doc": "Floating stat text over a character has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-hud-visible-flag",
+      "event": "to-ui-d2-hud-visible-flag",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-hud-visible-flag",
+      "to": "idle",
+      "event": "done",
+      "doc": "HUD visibility switch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-info-panel-open",
+      "event": "to-ui-d2-info-panel-open",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-info-panel-open",
+      "to": "idle",
+      "event": "done",
+      "doc": "Info panel slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-inventory-item-slot",
+      "event": "to-ui-d2-inventory-item-slot",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-inventory-item-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Inventory panel item slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-progress-overlay",
+      "event": "to-ui-d2-progress-overlay",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-progress-overlay",
+      "to": "idle",
+      "event": "done",
+      "doc": "Loading progress overlay has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-market-square-objects",
+      "event": "to-ui-d2-market-square-objects",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-market-square-objects",
+      "to": "idle",
+      "event": "done",
+      "doc": "Market square object clicks has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-marktplatz-click-dispatch",
+      "event": "to-ui-d2-marktplatz-click-dispatch",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-marktplatz-click-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Market square object clicks has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-player-bar-form",
+      "event": "to-ui-d2-player-bar-form",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-player-bar-form",
+      "to": "idle",
+      "event": "done",
+      "doc": "Player bar form for person pick dialogs has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-player-bar-open",
+      "event": "to-ui-d2-player-bar-open",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-player-bar-open",
+      "to": "idle",
+      "event": "done",
+      "doc": "Player bar open has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-quick-chat-overlay",
+      "event": "to-ui-d2-quick-chat-overlay",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-quick-chat-overlay",
+      "to": "idle",
+      "event": "done",
+      "doc": "Quick chat line overlay has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-building-view-right-click",
+      "event": "to-ui-d2-building-view-right-click",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-building-view-right-click",
+      "to": "idle",
+      "event": "done",
+      "doc": "Right click and Enter handling in the has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-scene-tooltip",
+      "event": "to-ui-d2-scene-tooltip",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-scene-tooltip",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene and element tooltip has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-selection-info-panel",
+      "event": "to-ui-d2-selection-info-panel",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-selection-info-panel",
+      "to": "idle",
+      "event": "done",
+      "doc": "Selection info panel has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-status-banner",
+      "event": "to-ui-d2-status-banner",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-status-banner",
+      "to": "idle",
+      "event": "done",
+      "doc": "Status banner text has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-town-view-fade",
+      "event": "to-ui-d2-town-view-fade",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-town-view-fade",
+      "to": "idle",
+      "event": "done",
+      "doc": "Town overview fade transition has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-person-speech-click",
+      "event": "to-ui-d2-person-speech-click",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-person-speech-click",
+      "to": "idle",
+      "event": "done",
+      "doc": "What a clicked person says has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-world-hud-loop",
+      "event": "to-ui-d2-world-hud-loop",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-world-hud-loop",
+      "to": "idle",
+      "event": "done",
+      "doc": "World HUD loop has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

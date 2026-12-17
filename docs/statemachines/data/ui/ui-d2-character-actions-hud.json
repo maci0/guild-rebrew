@@ -1,0 +1,298 @@
+{
+  "id": "ui-d2-character-actions-hud",
+  "title": "Character actions HUD",
+  "level": 2,
+  "parent": "map-ui-residence",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Menu loop for the own character's action contacts. The tutorial state decides which contacts are registered each frame; a click opens the matching dialog.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "function": "d2_RunCharacterActionsHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunCharacterActionsHud.c",
+      "module": "GOLDTL",
+      "va": "0x005a07c0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tutorial_action8",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(8) == 1."
+    },
+    {
+      "name": "tutorial_inactive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialInactive() == 1."
+    },
+    {
+      "name": "debug_keys",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_DebugHotkeysEnabled."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunCharacterActionsHud()",
+      "doc": "The menu function is called."
+    },
+    {
+      "id": "click-verhandeln",
+      "label": "Click contact_VERHANDELN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-handwerk",
+      "label": "Click contact_HANDWERKSKUNST",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-beweisbuch",
+      "label": "Click contact_BEWEISBUCH",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-spionage",
+      "label": "Click contact_SPIONAGE",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-meisterpruefung",
+      "label": "Click contact_MEISTERPRUEFUNG",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-selbstmord",
+      "label": "Click contact_SELBSTMORD",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "key-x",
+      "label": "Key scancode 0x2d",
+      "doc": "A debug key is pressed. Scancode 0x2d is the X key on a PC keyboard."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "Each frame registers the contact texts, then tests sv_ClickedObjekt."
+    },
+    {
+      "id": "in-verhandeln",
+      "label": "d2_RunTalenteDialog(e, mode, 0)",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-handwerk",
+      "label": "d2_RunTalenteDialog(e, mode, 1)",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-beweisbuch",
+      "label": "d2_RunOwnBeweiseSichtenDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-spionage",
+      "label": "d2_RunMeisterpruefungDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-meisterpruefung",
+      "label": "d2_OpenSpionageTargetPicker",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-selbstmord",
+      "label": "d2_ShowWeinkellerDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-debug",
+      "label": "d2_ShowGeliebteDialog",
+      "doc": "Debug hotkey path."
+    },
+    {
+      "id": "left",
+      "label": "Loop ended",
+      "kind": "final",
+      "doc": "The player has left the menu of actions for the own character. main_RunFrameLoop returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "open",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "menu",
+      "to": "in-verhandeln",
+      "event": "click-verhandeln",
+      "guard": "tutorial_action8",
+      "calls": [
+        "d2_RunTalenteDialog(e, mode, 0)"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCharacterActionsHud.c:56"
+    },
+    {
+      "from": "menu",
+      "to": "in-handwerk",
+      "event": "click-handwerk",
+      "guard": "tutorial_action8",
+      "calls": [
+        "d2_RunTalenteDialog(e, mode, 1)"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCharacterActionsHud.c:59"
+    },
+    {
+      "from": "menu",
+      "to": "in-beweisbuch",
+      "event": "click-beweisbuch",
+      "guard": "tutorial_inactive",
+      "calls": [
+        "d2_RunOwnBeweiseSichtenDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCharacterActionsHud.c:62"
+    },
+    {
+      "from": "menu",
+      "to": "in-spionage",
+      "event": "click-spionage",
+      "guard": "tutorial_inactive",
+      "calls": [
+        "d2_RunMeisterpruefungDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCharacterActionsHud.c:65"
+    },
+    {
+      "from": "menu",
+      "to": "in-meisterpruefung",
+      "event": "click-meisterpruefung",
+      "guard": "tutorial_inactive",
+      "calls": [
+        "d2_OpenSpionageTargetPicker"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCharacterActionsHud.c:68"
+    },
+    {
+      "from": "menu",
+      "to": "in-selbstmord",
+      "event": "click-selbstmord",
+      "guard": "tutorial_inactive",
+      "calls": [
+        "d2_ShowWeinkellerDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCharacterActionsHud.c:71"
+    },
+    {
+      "from": "menu",
+      "to": "in-debug",
+      "event": "key-x",
+      "guard": "debug_keys",
+      "calls": [
+        "d2_ShowGeliebteDialog"
+      ],
+      "doc": "Only tested in a frame without a clicked object.",
+      "src": "d2_RunCharacterActionsHud.c:74"
+    },
+    {
+      "from": "in-verhandeln",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "in-handwerk",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "in-beweisbuch",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "in-spionage",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "in-meisterpruefung",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "in-selbstmord",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "in-debug",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    },
+    {
+      "from": "menu",
+      "to": "left",
+      "event": "leave",
+      "doc": "The frame loop ends, for example because the player left the room.",
+      "src": "d2_RunCharacterActionsHud.c:34"
+    }
+  ],
+  "notes": [
+    "The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (lines 64 to 69); either the handle variables or the callee names are swapped in the reconstruction.",
+    "The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value."
+  ]
+}

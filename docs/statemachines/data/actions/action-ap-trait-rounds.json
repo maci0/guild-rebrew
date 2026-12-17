@@ -1,0 +1,127 @@
+{
+  "id": "action-ap-trait-rounds",
+  "title": "Studium (university study): day counter (+0xba)",
+  "level": 4,
+  "parent": "action-ap-trait",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Counts the days of study of action kind 0x5f (HE_UNI, university) in the byte at +0xba. he_AllocApTraitAction clears it, each state 0 dispatch increments it, and the fifth increment moves the action to state 1.",
+  "stateVar": "action[0xba]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c",
+      "function": "he_RunApTraitAction",
+      "module": "GOLDTL",
+      "va": "0x00551a20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c",
+      "function": "he_AllocApTraitAction",
+      "module": "GOLDTL",
+      "va": "0x005519a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "payer_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the person who pays for the study."
+    }
+  ],
+  "events": [
+    {
+      "id": "round",
+      "label": "state 0 dispatch",
+      "doc": "One dispatch of he_RunApTraitAction in action_state 0 that passes the replica and pending command checks."
+    }
+  ],
+  "initial": "r0",
+  "states": [
+    {
+      "id": "r0",
+      "label": "0 rounds",
+      "value": "0",
+      "doc": "0 daily skill gains have been applied so far."
+    },
+    {
+      "id": "r1",
+      "label": "1 round",
+      "value": "1",
+      "doc": "1 daily skill gains have been applied so far."
+    },
+    {
+      "id": "r2",
+      "label": "2 rounds",
+      "value": "2",
+      "doc": "2 daily skill gains have been applied so far."
+    },
+    {
+      "id": "r3",
+      "label": "3 rounds",
+      "value": "3",
+      "doc": "3 daily skill gains have been applied so far."
+    },
+    {
+      "id": "r4",
+      "label": "4 rounds",
+      "value": "4",
+      "doc": "4 daily skill gains have been applied so far."
+    },
+    {
+      "id": "r5",
+      "label": "5 rounds, action_state = 1",
+      "value": "5",
+      "kind": "final",
+      "doc": "All five daily gains are done. The action moves on to its closing message."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "r0",
+      "to": "r1",
+      "event": "round",
+      "guard": "payer_found",
+      "src": "he_RunApTraitAction.c:57",
+      "doc": "One more day has passed: the student's two skills are raised and the round is counted."
+    },
+    {
+      "from": "r1",
+      "to": "r2",
+      "event": "round",
+      "guard": "payer_found",
+      "src": "he_RunApTraitAction.c:57",
+      "doc": "One more day has passed: the student's two skills are raised and the round is counted."
+    },
+    {
+      "from": "r2",
+      "to": "r3",
+      "event": "round",
+      "guard": "payer_found",
+      "src": "he_RunApTraitAction.c:57",
+      "doc": "One more day has passed: the student's two skills are raised and the round is counted."
+    },
+    {
+      "from": "r3",
+      "to": "r4",
+      "event": "round",
+      "guard": "payer_found",
+      "src": "he_RunApTraitAction.c:57",
+      "doc": "One more day has passed: the student's two skills are raised and the round is counted."
+    },
+    {
+      "from": "r4",
+      "to": "r5",
+      "event": "round",
+      "guard": "payer_found",
+      "src": "he_RunApTraitAction.c:57",
+      "doc": "One more day has passed: the student's two skills are raised and the round is counted."
+    }
+  ],
+  "notes": [
+    "When the payer is missing the counter is not touched and the action cancels itself."
+  ]
+}

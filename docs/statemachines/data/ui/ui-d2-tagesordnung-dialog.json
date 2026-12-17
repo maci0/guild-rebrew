@@ -1,0 +1,135 @@
+{
+  "id": "ui-d2-tagesordnung-dialog",
+  "title": "Tagesordnung (council agenda) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, for office level 8 and above, the holders of the special office. Only a right click closes it.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c",
+      "function": "d2_RunTagesordnungDialog",
+      "module": "GOLDTL",
+      "va": "0x005ce110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slots",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "amt_FindOfficeSlotsByKind(a0, 6, rec)."
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "First argument a0, the office level."
+    },
+    {
+      "name": "page",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the vacancy list was written, 2 when the special office list was written."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Count office slots",
+      "doc": "The player asks to see the agenda of the next council meeting."
+    },
+    {
+      "id": "none",
+      "label": "Returned: no slots",
+      "kind": "final",
+      "doc": "This office level has no seats, so there is no agenda to show."
+    },
+    {
+      "id": "open",
+      "label": "Form special\\tagesordnung open",
+      "doc": "Loop flags 0x657c7. The loop is registered under d2_OpenTagesordnungDialog."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The Tagesordnung (council agenda) is put away and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "none",
+      "event": "call",
+      "guard": "slots <= 0",
+      "src": "d2_RunTagesordnungDialog.c:38",
+      "doc": "No office seats exist for this level."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "guard": "level < 8",
+      "actions": [
+        "page = 1"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText"
+      ],
+      "doc": "Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id.",
+      "src": "d2_RunTagesordnungDialog.c:76"
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "actions": [
+        "page = 2"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "amt_GetSpecialOfficeId",
+        "io_AppendText"
+      ],
+      "doc": "Special office id 0x24 selects flag 0x8000, 0x25 selects 0x10000, any other nonzero id 0x4000 in entity field +0x1cc.",
+      "src": "d2_RunTagesordnungDialog.c:104"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTagesordnungDialog.c:151",
+      "doc": "The player right clicks to put the agenda away."
+    }
+  ],
+  "notes": [
+    "Text 0x139d is appended when a list is empty."
+  ]
+}

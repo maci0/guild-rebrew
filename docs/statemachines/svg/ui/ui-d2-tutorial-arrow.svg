@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 593 664" width="593" height="664" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-arrow" data-body="0 74 593 590">
+<title id="t">Tutorial pointer arrow animation</title><desc id="d">Moves the arrow image that shows the player where to click during an interactive lesson. The arrow rests at a start point, glides along a cubic Bezier path to the target, rests there and jumps back. A lesson callback can pick which path is used.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="593" height="664" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · ui · 4 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Tutorial pointer arrow animation</text>
+<line class="fa-rule" x1="24" y1="66" x2="280.5" y2="66"/><line class="fa-rule" x1="312.5" y1="66" x2="569" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="296.5" cy="66.0" r="7"/><circle cx="296.5" cy="66.0" r="2.4"/><line x1="303.5" y1="66.0" x2="306.5" y2="66.0"/><line x1="301.4" y1="70.9" x2="303.6" y2="73.1"/><line x1="296.5" y1="73.0" x2="296.5" y2="76.0"/><line x1="291.6" y1="70.9" x2="289.4" y2="73.1"/><line x1="289.5" y1="66.0" x2="286.5" y2="66.0"/><line x1="291.6" y1="61.1" x2="289.4" y2="58.9"/><line x1="296.5" y1="59.0" x2="296.5" y2="56.0"/><line x1="301.4" y1="61.1" x2="303.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M221.0,146.0 C221.0,146.0 215.1,168.0 162.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M221.0,146.0 C221.0,146.0 215.1,168.0 162.0,190.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M131.0,54.0 C131.0,83.0 131.0,104.3 131.0,125.5 C131.0,146.8 131.0,168.0 131.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M131.0,54.0 C131.0,83.0 131.0,104.3 131.0,125.5 C131.0,146.8 131.0,168.0 131.0,190.0"/>
+<rect class="fa-lbg" x="79.0" y="112.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="131.0" y="126.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="131.0" y="140.0" text-anchor="middle">[path_invalid]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M114.0,54.0 C45.0,83.0 45.0,97.5 45.0,107.6 C45.0,117.7 45.0,123.3 45.0,129.0 C45.0,134.7 45.0,140.3 45.0,148.7 C45.0,157.0 45.0,168.0 99.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M114.0,54.0 C45.0,83.0 45.0,97.5 45.0,107.6 C45.0,117.7 45.0,123.3 45.0,129.0 C45.0,134.7 45.0,140.3 45.0,148.7 C45.0,157.0 45.0,168.0 99.0,190.0"/>
+<rect class="fa-lbg" x="24.0" y="119.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="133.0" text-anchor="middle">hide</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M164.0,54.0 C398.0,83.0 398.0,97.5 398.0,107.6 C398.0,117.7 398.0,123.3 398.0,129.0 C398.0,134.7 398.0,140.3 398.0,148.7 C398.0,157.0 398.0,168.0 374.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M164.0,54.0 C398.0,83.0 398.0,97.5 398.0,107.6 C398.0,117.7 398.0,123.3 398.0,129.0 C398.0,134.7 398.0,140.3 398.0,148.7 C398.0,157.0 398.0,168.0 374.0,190.0"/>
+<rect class="fa-lbg" x="377.0" y="119.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="397.5" y="133.0" text-anchor="middle">show</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M147.0,54.0 C311.0,83.0 311.0,97.5 311.0,109.4 C311.0,121.3 311.0,130.7 311.0,142.3 C311.0,154.0 311.0,168.0 311.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M147.0,54.0 C311.0,83.0 311.0,97.5 311.0,109.4 C311.0,121.3 311.0,130.7 311.0,142.3 C311.0,154.0 311.0,168.0 311.0,190.0"/>
+<rect class="fa-lbg" x="259.0" y="112.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="311.0" y="126.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="311.0" y="140.0" text-anchor="middle">[path_changed]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M374.0,234.0 C386.0,256.0 386.0,267.0 386.0,275.3 C386.0,283.7 386.0,289.3 386.0,295.0 C386.0,300.7 386.0,306.3 386.0,314.7 C386.0,323.0 386.0,334.0 510.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M374.0,234.0 C386.0,256.0 386.0,267.0 386.0,275.3 C386.0,283.7 386.0,289.3 386.0,295.0 C386.0,300.7 386.0,306.3 386.0,314.7 C386.0,323.0 386.0,334.0 510.0,356.0"/>
+<rect class="fa-lbg" x="334.0" y="278.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="386.0" y="292.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="386.0" y="306.0" text-anchor="middle">[rest_elapsed]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M510.0,400.0 C390.0,422.0 390.0,433.0 390.0,441.3 C390.0,449.7 390.0,455.3 390.0,461.0 C390.0,466.7 390.0,472.3 390.0,480.7 C390.0,489.0 390.0,500.0 376.0,522.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M510.0,400.0 C390.0,422.0 390.0,433.0 390.0,441.3 C390.0,449.7 390.0,455.3 390.0,461.0 C390.0,466.7 390.0,472.3 390.0,480.7 C390.0,489.0 390.0,500.0 376.0,522.0"/>
+<rect class="fa-lbg" x="334.0" y="444.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="389.5" y="458.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="389.5" y="472.0" text-anchor="middle">[glide_elapsed]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M450.0,370.7 C440.0,370.7 437.0,374.3 437.0,378.0 C437.0,381.7 440.0,385.3 450.0,385.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M450.0,370.7 C440.0,370.7 437.0,374.3 437.0,378.0 C437.0,381.7 440.0,385.3 450.0,385.3"/>
+<rect class="fa-lbg" x="393.0" y="368.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="413.5" y="382.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M311.0,522.0 C311.0,500.0 311.0,480.5 311.0,464.3 C311.0,448.0 311.0,435.0 311.0,413.8 C311.0,392.7 311.0,363.3 311.0,342.2 C311.0,321.0 311.0,308.0 311.0,291.8 C311.0,275.5 311.0,256.0 311.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M311.0,522.0 C311.0,500.0 311.0,480.5 311.0,464.3 C311.0,448.0 311.0,435.0 311.0,413.8 C311.0,392.7 311.0,363.3 311.0,342.2 C311.0,321.0 311.0,308.0 311.0,291.8 C311.0,275.5 311.0,256.0 311.0,234.0"/>
+<rect class="fa-lbg" x="259.0" y="361.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="311.0" y="375.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="311.0" y="389.0" text-anchor="middle">[rest_elapsed]</text>
+</g>
+<circle class="fa-dot" cx="221" cy="138" r="6"/>
+<g class="fa-any"><rect x="97" y="24" width="84" height="30" rx="15"/><text x="139" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="hidden">
+<rect x="67" y="190" width="127" height="44" rx="22"/>
+<text x="130.5" y="217" text-anchor="middle">1 No arrow</text>
+</g>
+<g class="fa-state" data-id="at-start">
+<rect x="248" y="190" width="189" height="44" rx="22"/>
+<text x="342.5" y="217" text-anchor="middle">2 Resting at start</text>
+</g>
+<g class="fa-state" data-id="gliding">
+<rect x="450" y="356" width="119" height="44" rx="22"/>
+<text x="509.5" y="383" text-anchor="middle">3 Gliding</text>
+</g>
+<g class="fa-state" data-id="at-target">
+<rect x="245" y="522" width="197" height="44" rx="22"/>
+<text x="343.5" y="549" text-anchor="middle">4 Resting at target</text>
+</g>
+</g></svg>

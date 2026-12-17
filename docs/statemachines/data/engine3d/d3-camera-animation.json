@@ -1,0 +1,241 @@
+{
+  "id": "d3-camera-animation",
+  "title": "Scripted camera animation",
+  "level": 3,
+  "parent": "d3-camera-controller",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "A cutscene or script can take the camera away from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the animation and returns control when it has finished.",
+  "sources": [
+    {
+      "function": "d3_StartCameraAnimation",
+      "file": "src/Develop/Units/d3/d3_StartCameraAnimation.c",
+      "module": "GOLDTL",
+      "va": "0x00412900",
+      "basis": "source"
+    },
+    {
+      "function": "d3_StartCameraFlight",
+      "file": "src/Develop/Units/d3/d3_StartCameraFlight.c",
+      "module": "GOLDTL",
+      "va": "0x00414d20",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateCameraAnimAndSunRays",
+      "file": "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c",
+      "module": "GOLDTL",
+      "va": "0x00413380",
+      "basis": "source"
+    },
+    {
+      "function": "d3_StopCameraFlight",
+      "file": "src/Develop/Units/d3/d3_StopCameraFlight.c",
+      "module": "GOLD",
+      "va": "0x0040eea0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_RemoveCameraAnim",
+      "file": "src/Develop/Units/d3/d3_RemoveCameraAnim.c",
+      "module": "GOLDTL",
+      "va": "0x0040fdb0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateCameraAtScreenEdges",
+      "file": "src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c",
+      "module": "GOLDTL",
+      "va": "0x0052ae80",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "waypoints_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_StartCameraFlight found the named waypoint objects in the scene."
+    },
+    {
+      "name": "finished",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of byte +0x2d of the animation record: the animation reached its end."
+    },
+    {
+      "name": "animating",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_CameraAnimating."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of d3_StartCameraFlight."
+    }
+  ],
+  "events": [
+    {
+      "id": "start-anim",
+      "label": "d3_StartCameraAnimation()",
+      "doc": "Game code moves the camera to a target pose over time."
+    },
+    {
+      "id": "start-flight",
+      "label": "d3_StartCameraFlight()",
+      "doc": "Script commands CameraFlight, NewCameraFlight and CameraFlightEnhanced fly the camera between named waypoints."
+    },
+    {
+      "id": "frame",
+      "label": "d3_UpdateCameraAnimAndSunRays()",
+      "doc": "Per frame check of the running animation."
+    },
+    {
+      "id": "stop",
+      "label": "d3_RemoveCameraAnim() / d3_StopCameraFlight()",
+      "doc": "The animation is cancelled, for example when a cutscene is skipped."
+    },
+    {
+      "id": "preset",
+      "label": "Edge view change",
+      "doc": "d3_UpdateCameraAtScreenEdges replaces any running animation by its own short move."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Player control",
+      "value": "0",
+      "doc": "No scripted animation owns the camera. The player can move it."
+    },
+    {
+      "id": "animating",
+      "label": "Animation playing",
+      "value": "1",
+      "doc": "The camera follows a scripted path. Mouse dragging and the wheel are ignored until it ends."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "animating",
+      "event": "start-anim",
+      "actions": [
+        "animating = 1"
+      ],
+      "doc": "A timed move to a target pose begins. Bit 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced.",
+      "src": "d3_StartCameraAnimation.c:68"
+    },
+    {
+      "from": "animating",
+      "to": "animating",
+      "event": "start-anim",
+      "actions": [
+        "animating = 1"
+      ],
+      "doc": "A new move replaces the one that was playing.",
+      "src": "d3_StartCameraAnimation.c:68"
+    },
+    {
+      "from": "idle",
+      "to": "animating",
+      "event": "start-flight",
+      "guard": "waypoints_found",
+      "actions": [
+        "animating = 1",
+        "ret = 1"
+      ],
+      "doc": "A script starts a camera flight between two waypoints, used for cutscenes and establishing shots.",
+      "src": "0x00414f93"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "start-flight",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A waypoint name does not exist in this scene, so the flight is refused and the script is told.",
+      "src": "0x00414e38"
+    },
+    {
+      "from": "animating",
+      "to": "animating",
+      "event": "start-flight",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A flight is refused while another camera animation is still playing.",
+      "src": "0x00414d41"
+    },
+    {
+      "from": "animating",
+      "to": "idle",
+      "event": "frame",
+      "guard": "finished",
+      "actions": [
+        "animating = 0"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation"
+      ],
+      "doc": "The animation reached its last key. It is freed and the player gets the camera back.",
+      "src": "d3_UpdateCameraAnimAndSunRays.c:22"
+    },
+    {
+      "from": "animating",
+      "to": "animating",
+      "event": "frame",
+      "actions": [
+        "animating = 1"
+      ],
+      "doc": "The animation is still running; the flag is refreshed every frame.",
+      "src": "d3_UpdateCameraAnimAndSunRays.c:21"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "frame",
+      "doc": "No animation is registered, so there is nothing to check.",
+      "src": "d3_UpdateCameraAnimAndSunRays.c:20"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "stop",
+      "actions": [
+        "animating = 0"
+      ],
+      "doc": "The animation is cancelled and the player regains control at once.",
+      "src": "d3_RemoveCameraAnim.c:14"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "preset",
+      "actions": [
+        "animating = 0"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "An edge view change frees any running animation and clears the flag. Its own short move is not registered as the active camera animation, so the mouse is not blocked by it.",
+      "src": "0x0052b1e3"
+    }
+  ],
+  "notes": [
+    "d3_StartCameraFlight is SIZE_MISMATCH (GOLDDETL twin 0x004132d0). Read from GOLDTL bytes: the already animating return at 0x00414d41, the waypoint lookup failure return at 0x00414e38 and the two writes that register the animation and set the flag at 0x00414f86 and 0x00414f93. The spline setup between them was not checked.",
+    "d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.",
+    "d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (line 28); see d3-sun-rays-window."
+  ]
+}

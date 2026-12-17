@@ -1,0 +1,530 @@
+{
+  "id": "ui-d2-player-editor-dialog",
+  "title": "Player editor wizard",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Network player setup wizard (form Menu\\CHOOSEPLAYER). The local step counter sel walks first name, family name, gender, faith and coat of arms, revealing one more form window per step. Enter or a button advances, back steps down and closes at step 0. Step 5 commits the crest and closes. On close the values are written to the Network section of the game ini file.",
+  "stateVar": "sel",
+  "sources": [
+    {
+      "function": "d2_RunPlayerEditorDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005936f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scene_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The lobby signalled that its player list changed (tp_d3_SceneState[1])."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The wizard was asked to close (d2_DialogCloseRequested)."
+    },
+    {
+      "name": "redraw",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "The set of visible wizard windows must be refreshed because the step changed: steps up to the current one are shown, later ones hidden."
+    },
+    {
+      "name": "gender",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "The character's gender choice (d2_PlayerGender, ini key Geschlecht). Which value is male and which female is not established here."
+    },
+    {
+      "name": "faith",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "The character's faith choice (d2_PlayerFaith, ini key Glauben). Which value is which confession is not established here."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 if the player completed the wizard, 0 if the player backed out."
+    },
+    {
+      "name": "ini_written",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The five settings were saved to the Network section of the ini file."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunPlayerEditorDialog(msg, param)",
+      "doc": "The player opens the character setup for a network game."
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "doc": "The player steps back: right mouse button, the back button (text 0x7e) or Escape."
+    },
+    {
+      "id": "key-enter",
+      "label": "Scancode 0x1c",
+      "doc": "The player presses Enter to confirm the current text field or crest."
+    },
+    {
+      "id": "click-sex0",
+      "label": "Button sex0 (gender 0)",
+      "doc": "The player clicks the first gender button."
+    },
+    {
+      "id": "click-sex1",
+      "label": "Button sex1 (gender 1)",
+      "doc": "The player clicks the second gender button."
+    },
+    {
+      "id": "click-faith0",
+      "label": "Button faith0 (faith 0)",
+      "doc": "The player clicks the first faith button."
+    },
+    {
+      "id": "click-faith1",
+      "label": "Button faith1 (faith 1)",
+      "doc": "The player clicks the second faith button."
+    },
+    {
+      "id": "click-crest",
+      "label": "Crest button",
+      "doc": "The player clicks one of the eight coats of arms (resources 0x59a to 0x5a1)."
+    },
+    {
+      "id": "lobby-update",
+      "label": "Lobby list changed",
+      "doc": "The network lobby reports a change in its player list."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One rendered frame has passed. The frame handler is d2_RunChoosePlayerDialog with the caller's mask."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The character setup is not on screen."
+    },
+    {
+      "id": "s0",
+      "label": "0 First name",
+      "value": "0",
+      "doc": "The player types the character's first name (ini key Name)."
+    },
+    {
+      "id": "s1",
+      "label": "1 Family name",
+      "value": "1",
+      "doc": "The player types the family name of the dynasty (ini key Familienname)."
+    },
+    {
+      "id": "s2",
+      "label": "2 Gender",
+      "value": "2",
+      "doc": "The player chooses the character's gender with one of two buttons."
+    },
+    {
+      "id": "s3",
+      "label": "3 Faith",
+      "value": "3",
+      "doc": "The player chooses the character's faith (Glauben) with one of two buttons."
+    },
+    {
+      "id": "s4",
+      "label": "4 Coat of arms",
+      "value": "4",
+      "doc": "The player chooses a coat of arms (Wappen) from eight. Crests held by other lobby players cannot be chosen."
+    },
+    {
+      "id": "s5",
+      "label": "5 Commit",
+      "value": "5",
+      "doc": "All choices are made. The crest is taken over as the player's coat of arms and the wizard finishes with result 1. It also clears d2_MenuPlayerSetup[0] and sets g_7e23e1 = 0 and g_7e23e2 = 0x12, whose meaning is unknown."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The wizard is gone and the settings are saved to the ini file for the next session."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "s0",
+      "event": "enter",
+      "actions": [
+        "redraw = 1",
+        "result = 0",
+        "close_requested = 0",
+        "ini_written = 0"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:127",
+      "calls": [
+        "GetPrivateProfileStringA",
+        "GetPrivateProfileIntA",
+        "d2_LoadForm",
+        "txt_GetCitySelectInfo",
+        "d2_CreateButtonRow",
+        "d2_CreateRadioGroup",
+        "d2_AddElementToWindow",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_ResetSelectionAndInput",
+        "d3_GetSceneEntry"
+      ],
+      "doc": "The wizard opens with the values last saved in the ini file (name, family name, crest, gender, faith) and starts at the first name field. Crests already taken by other lobby players are greyed out."
+    },
+    {
+      "from": "*",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "ini_written = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:334",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "D2_DESTROY_FORM",
+        "WritePrivateProfileStringA"
+      ],
+      "doc": "The wizard closes. The current name, family name, crest, gender and faith are saved to the ini file whether the player finished or backed out."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "back",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:230",
+      "doc": "Back at the first step leaves the wizard without completing the character (result stays 0)."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "back",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:233",
+      "doc": "The player goes back from the family name to the first name; the family name window is hidden again."
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "back",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:233",
+      "doc": "The player goes back from the gender choice to the family name."
+    },
+    {
+      "from": "s3",
+      "to": "s2",
+      "event": "back",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:233",
+      "doc": "The player goes back from the faith choice to the gender choice."
+    },
+    {
+      "from": "s4",
+      "to": "s3",
+      "event": "back",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:233",
+      "doc": "The player goes back from the crest choice to the faith choice."
+    },
+    {
+      "from": "s5",
+      "to": "s4",
+      "event": "back",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:233",
+      "doc": "A back input in the very frame after the crest was confirmed undoes the confirmation before it is committed."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "key-enter",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:256",
+      "calls": [
+        "d2_GetControlValue",
+        "strcpy"
+      ],
+      "doc": "The player confirms the first name with Enter. It is stored as the player's first name and the family name field appears."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "key-enter",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:265",
+      "calls": [
+        "d2_GetControlValue",
+        "strcpy"
+      ],
+      "doc": "The player confirms the family name (the dynasty name) with Enter and the gender buttons appear."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "click-sex0",
+      "actions": [
+        "gender = 0",
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:276",
+      "doc": "The player picks the first gender button (value 0, button text g_14abe74) and the faith buttons appear."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "click-sex1",
+      "actions": [
+        "gender = 1",
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:281",
+      "doc": "The player picks the second gender button (value 1, button text g_14abe78) and the faith buttons appear."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "click-faith1",
+      "actions": [
+        "faith = 1",
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:291",
+      "doc": "The player picks the second faith button (value 1) and the crest grid appears."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "click-faith0",
+      "actions": [
+        "faith = 0",
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:296",
+      "doc": "The player picks the first faith button (value 0) and the crest grid appears."
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "key-enter",
+      "actions": [
+        "redraw = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:305",
+      "doc": "The player keeps the crest that is currently highlighted and confirms with Enter."
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "click-crest",
+      "src": "d2_RunPlayerEditorDialog.c:309",
+      "doc": "The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is taken as final."
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "frame",
+      "actions": [
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:320",
+      "doc": "The finished character is committed: the selected crest becomes the player's coat of arms, the setup is marked complete (result 1) and the wizard asks to close."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "frame",
+      "actions": [
+        "redraw = 0"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:237",
+      "calls": [
+        "d2_GetWindowListItem",
+        "D2_SET_SLOT_VISIBILITY",
+        "d2_SelectControl"
+      ],
+      "doc": "An idle frame at the first name: only the first window is visible and the first name field has the text cursor."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "frame",
+      "actions": [
+        "redraw = 0"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:237",
+      "calls": [
+        "D2_SET_SLOT_VISIBILITY",
+        "d2_SelectControl"
+      ],
+      "doc": "An idle frame at the family name: two windows are visible and the family name field has the text cursor."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "frame",
+      "actions": [
+        "redraw = 0"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:274",
+      "calls": [
+        "d2_UpdateRadioGroup"
+      ],
+      "doc": "An idle frame at the gender choice: the two gender buttons are live."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "frame",
+      "actions": [
+        "redraw = 0"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:289",
+      "calls": [
+        "d2_UpdateRadioGroup"
+      ],
+      "doc": "An idle frame at the faith choice: the two faith buttons are live."
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "frame",
+      "actions": [
+        "redraw = 0"
+      ],
+      "src": "d2_RunPlayerEditorDialog.c:304",
+      "calls": [
+        "d2_UpdateRadioGroup"
+      ],
+      "doc": "An idle frame at the crest choice: the crest grid is live."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "lobby-update",
+      "guard": "scene_changed",
+      "src": "d2_RunPlayerEditorDialog.c:204",
+      "calls": [
+        "cm_RequestClearSceneEntries",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "lb_GetPlayerList",
+        "d3_GetSceneEntry"
+      ],
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "lobby-update",
+      "guard": "scene_changed",
+      "src": "d2_RunPlayerEditorDialog.c:204",
+      "calls": [
+        "cm_RequestClearSceneEntries",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "lb_GetPlayerList",
+        "d3_GetSceneEntry"
+      ],
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "lobby-update",
+      "guard": "scene_changed",
+      "src": "d2_RunPlayerEditorDialog.c:204",
+      "calls": [
+        "cm_RequestClearSceneEntries",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "lb_GetPlayerList",
+        "d3_GetSceneEntry"
+      ],
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "lobby-update",
+      "guard": "scene_changed",
+      "src": "d2_RunPlayerEditorDialog.c:204",
+      "calls": [
+        "cm_RequestClearSceneEntries",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "lb_GetPlayerList",
+        "d3_GetSceneEntry"
+      ],
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "lobby-update",
+      "guard": "scene_changed",
+      "src": "d2_RunPlayerEditorDialog.c:204",
+      "calls": [
+        "cm_RequestClearSceneEntries",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "lb_GetPlayerList",
+        "d3_GetSceneEntry"
+      ],
+      "doc": "Another player joined, left or changed crest in the lobby. The wizard waits for the refreshed player list and greys out the crests that other players hold."
+    }
+  ],
+  "notes": [
+    "If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog then stays open with nothing active until back is used. This is in the code at lines 305 to 318 and is not modeled as a state.",
+    "At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.",
+    "GOLD compiles the same body with d2_CenterTopLevelWindows, d2_ApplyElementEnabled and d2_FreeWindowSlot and the GOLD control layout (macros at the top of the file). functions.tsv has no GOLD entry for this function; GOLDTL and GOLDDETL are RELOC.",
+    "The mapping of gender and faith values 0 and 1 to their labels depends on the button texts g_14abe74 to g_14abe84, which were not resolved."
+  ]
+}

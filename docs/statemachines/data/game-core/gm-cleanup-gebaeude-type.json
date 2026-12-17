@@ -1,0 +1,202 @@
+{
+  "id": "gm-cleanup-gebaeude-type",
+  "title": "gm_CleanupBuildingEntity type dispatcher",
+  "level": 4,
+  "parent": "gm-gebaeude-lifecycle",
+  "subsystem": "game-core",
+  "kind": "dispatcher",
+  "summary": "Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.",
+  "sources": [
+    {
+      "function": "gm_CleanupBuildingEntity",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10017240",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_null",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building pointer is null."
+    },
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 87,
+      "doc": "Building prototype index (byte 0)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value: 0, -1 or -2. 1 means not returned yet."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "gm_CleanupBuildingEntity(building)",
+      "doc": "A building is torn down or the world is reset."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry",
+      "doc": "The game is asked to release a building record."
+    },
+    {
+      "id": "c-1e",
+      "label": "0x1e free PlantMap",
+      "value": "0x1e",
+      "doc": "The planting plots disappear with the building. m_FreeTracked(+0x71) when non-null, then +0x71 = 0."
+    },
+    {
+      "id": "c-48",
+      "label": "0x48..0x4a free graveyard data",
+      "value": "0x48",
+      "doc": "The graves disappear with the graveyard. Calls gv_Free3Fields(+0x65)."
+    },
+    {
+      "id": "c-4b",
+      "label": "0x4b..0x4d free AHM_INFO",
+      "value": "0x4b",
+      "doc": "The laboratory record disappears with the alchemist's building. Calls m_FreeTracked(+0x65)."
+    },
+    {
+      "id": "clear-f65",
+      "label": "Clear +0x65",
+      "doc": "The pointer to the freed kind specific data is zeroed so nothing uses it again."
+    },
+    {
+      "id": "unlink",
+      "label": "Unlink from slots and free objects",
+      "doc": "For each of the 0x300 character slots: the two building pointers at g_entity_records[0] and [1] are zeroed when they point at this building. Then gm_FreeObjectListRecursive(+0x5d) when the list is non-empty."
+    },
+    {
+      "id": "freed",
+      "label": "Record free",
+      "kind": "final",
+      "doc": "The record is free again and can hold a new building."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "Nothing was released: no building was given or the record was already free."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "dispatch",
+      "guard": "is_null",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "No building was named, so there is nothing to remove.",
+      "src": "spiel.c:2934"
+    },
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "dispatch",
+      "guard": "type == 0",
+      "actions": [
+        "ret = -2"
+      ],
+      "doc": "The building was already removed; its record is free.",
+      "src": "spiel.c:2937"
+    },
+    {
+      "from": "entry",
+      "to": "c-1e",
+      "event": "dispatch",
+      "guard": "type == 0x1e",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "A prototype 0x1e building gives back its plant map.",
+      "src": "spiel.c:2941"
+    },
+    {
+      "from": "entry",
+      "to": "c-48",
+      "event": "dispatch",
+      "guard": "type >= 0x48 && type <= 0x4a",
+      "calls": [
+        "gv_Free3Fields"
+      ],
+      "doc": "A graveyard gives back its grave field data.",
+      "src": "spiel.c:2948"
+    },
+    {
+      "from": "entry",
+      "to": "c-4b",
+      "event": "dispatch",
+      "guard": "type >= 0x4b && type <= 0x4d",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "A prototype 0x4b to 0x4d building gives back its alchemist data block.",
+      "src": "spiel.c:2953"
+    },
+    {
+      "from": "entry",
+      "to": "unlink",
+      "event": "dispatch",
+      "doc": "Other buildings own no extra heap data.",
+      "src": "spiel.c:2958"
+    },
+    {
+      "from": "c-1e",
+      "to": "unlink",
+      "doc": "The plant map is gone, continue with the common part.",
+      "src": "spiel.c:2947"
+    },
+    {
+      "from": "c-48",
+      "to": "clear-f65",
+      "doc": "The graves of the removed graveyard are released.",
+      "src": "spiel.c:2952"
+    },
+    {
+      "from": "c-4b",
+      "to": "clear-f65",
+      "doc": "The laboratory record of the removed building is released.",
+      "src": "spiel.c:2957"
+    },
+    {
+      "from": "clear-f65",
+      "to": "unlink",
+      "doc": "Continue with the common part.",
+      "src": "spiel.c:2961"
+    },
+    {
+      "from": "unlink",
+      "to": "freed",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_FreeObjectListRecursive"
+      ],
+      "doc": "No character lives or works here any more, everything stored in the building is discarded and the record is marked free.",
+      "src": "spiel.c:2963"
+    }
+  ],
+  "notes": [
+    "The two slot fields compared in the unlink loop are g_entity_records[0] and [1] with a stride of 0x21c. They are taken to be the workplace pointer (+0x16c) and the home pointer (+0x170) of each slot. The base offset of g_entity_records inside the slot was not checked against the binary.",
+    "Object records unlinked here keep their type word, see the orphaned state of gm-objekt-lifecycle."
+  ]
+}

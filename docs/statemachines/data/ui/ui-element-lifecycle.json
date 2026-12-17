@@ -1,0 +1,326 @@
+{
+  "id": "ui-element-lifecycle",
+  "title": "GUI control slot lifecycle by kind",
+  "level": 3,
+  "parent": "ui-window-lifecycle",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Controls live in the d2_Controls table. Creation resolves a resource id to its data and kind and fills kind specific fields. Destruction releases what the kind owns, removes the control from its parent list and from the z order, marks its rectangle dirty and clears the slot.",
+  "stateVar": "d2_Controls[i].used",
+  "sources": [
+    {
+      "function": "d2_CreateElementCore",
+      "file": "src/Develop/Units/d2.v1/d2_CreateElementCore.c",
+      "module": "GOLDTL",
+      "va": "0x004699c0",
+      "basis": "native"
+    },
+    {
+      "function": "d2_DestroyGuiElement",
+      "file": "src/Develop/Units/d2.v1/d2_DestroyGuiElement.c",
+      "module": "GOLD",
+      "va": "0x0046e700",
+      "basis": "source"
+    },
+    {
+      "function": "d2_AssignElementFont",
+      "file": "src/Develop/Units/d2.v1/d2_AssignElementFont.c",
+      "module": "GOLD",
+      "va": "0x004760a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "resource_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The resource id is not above d2_ResourceCount."
+    },
+    {
+      "name": "slot_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_AllocateElement returned an index below the table limit (0x400, 0x300 in GOLDDETL and GOLD)."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Control kind.",
+      "values": {
+        "1": "1 picture",
+        "4": "4 animation",
+        "5": "5 shape bank",
+        "8": "8 shape bank button",
+        "9": "9",
+        "17": "17",
+        "64": "0x40 window",
+        "65": "0x41 input field",
+        "67": "0x43",
+        "69": "0x45 slider",
+        "71": "0x47"
+      }
+    },
+    {
+      "name": "released",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind specific release path taken on destroy (the kind value, 0 for none)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the create call (1 stands for a slot index)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "d2_CreateElementCore(x, y, resource)",
+      "doc": "A screen adds a picture, button, animation or other control from a resource."
+    },
+    {
+      "id": "set-font",
+      "label": "d2_AssignElementFont(id, font)",
+      "doc": "A screen changes the font of a text carrying control."
+    },
+    {
+      "id": "destroy",
+      "label": "d2_DestroyGuiElement(slot)",
+      "doc": "A screen removes one control, or a window being closed removes its controls."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Slot unused",
+      "doc": "The control slot holds only its own index. Nothing is drawn."
+    },
+    {
+      "id": "create-route",
+      "label": "Initialise by kind",
+      "kind": "choice",
+      "doc": "The resource kind decides how size and extra fields are filled."
+    },
+    {
+      "id": "live",
+      "label": "Control in use",
+      "doc": "The control is drawn and hit tested each frame until it is destroyed."
+    },
+    {
+      "id": "destroy-route",
+      "label": "Release by kind",
+      "kind": "choice",
+      "doc": "The control kind decides which owned resource is released first."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "create",
+      "guard": "!resource_valid || !slot_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "d2_AllocateElement"
+      ],
+      "doc": "Unknown resource or no free slot: the caller gets -1.",
+      "src": "0x004699e3"
+    },
+    {
+      "from": "free",
+      "to": "create-route",
+      "event": "create",
+      "actions": [
+        "ret = 1",
+        "released = 0"
+      ],
+      "calls": [
+        "d2_ResolveResourceEntry",
+        "d2_AddRefcount"
+      ],
+      "doc": "Position, clip rectangle and default font are stored and the resource reference count is raised. Kind 8 controls are marked clickable.",
+      "src": "0x00469a0e"
+    },
+    {
+      "from": "create-route",
+      "to": "live",
+      "guard": "kind == 1",
+      "doc": "A picture takes its width and height from the resource header.",
+      "src": "0x00469ad0"
+    },
+    {
+      "from": "create-route",
+      "to": "live",
+      "guard": "kind == 4",
+      "calls": [
+        "d2_AllocAnimationSlot"
+      ],
+      "doc": "An animation gets a playback slot and takes its size from the resource header.",
+      "src": "0x00469af3"
+    },
+    {
+      "from": "create-route",
+      "to": "live",
+      "guard": "kind == 5 || kind == 8",
+      "calls": [
+        "d2_GetBankEntry"
+      ],
+      "doc": "A shape bank control starts at frame d2_ResourceOffset and takes its size from that frame. Its hover fields are reset.",
+      "src": "0x00469b7e"
+    },
+    {
+      "from": "create-route",
+      "to": "live",
+      "guard": "kind == 17",
+      "doc": "Kind 17 takes its size from the resource at +0xc and +0xe. What kind 17 displays was not established.",
+      "src": "0x00469b45"
+    },
+    {
+      "from": "create-route",
+      "to": "live",
+      "doc": "Other kinds need no extra setup here.",
+      "src": "0x00469bf2"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "set-font",
+      "doc": "The font is stored in the control and, for a window (0x40) or an input field (0x41), also in the window or field record it stands for.",
+      "src": "d2_AssignElementFont.c:15"
+    },
+    {
+      "from": "live",
+      "to": "destroy-route",
+      "event": "destroy",
+      "doc": "A used control is being removed from the screen.",
+      "src": "d2_DestroyGuiElement.c:65"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "destroy",
+      "doc": "Destroying an unused slot does nothing.",
+      "src": "d2_DestroyGuiElement.c:62"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 0x43",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Kind 0x43 owns a heap block in its data field, which is freed.",
+      "src": "d2_DestroyGuiElement.c:66"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 4",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "d2_FreeAnimationSlot",
+        "d2_DecrementRefcount"
+      ],
+      "doc": "The animation playback slot is given back.",
+      "src": "d2_DestroyGuiElement.c:71"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 0x40",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "d2_DestroyElementWindow"
+      ],
+      "doc": "The window record this control stands for is released.",
+      "src": "d2_DestroyGuiElement.c:74"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 0x41",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "d2_DecrementRefcount"
+      ],
+      "doc": "The input field record is cleared. If it had the keyboard focus the focus is dropped.",
+      "src": "d2_DestroyGuiElement.c:77"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 0x45",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "d2_DestroySurface"
+      ],
+      "doc": "The slider's own surface is destroyed.",
+      "src": "d2_DestroyGuiElement.c:88"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 9",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "d2_DecrementRefcount"
+      ],
+      "doc": "Kind 9 clears the back pointer its parent keeps to it.",
+      "src": "d2_DestroyGuiElement.c:91"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "guard": "kind == 0x47",
+      "actions": [
+        "released = kind"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Kind 0x47 owns a buffer, which is freed.",
+      "src": "d2_DestroyGuiElement.c:96"
+    },
+    {
+      "from": "destroy-route",
+      "to": "free",
+      "calls": [
+        "d2_DecrementRefcount",
+        "d2_QueueDirtyRect",
+        "d2_AddDirtyRect"
+      ],
+      "doc": "Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw.",
+      "src": "d2_DestroyGuiElement.c:103"
+    }
+  ],
+  "notes": [
+    "d2_CreateElementCore is SIZE_MISMATCH in GOLDTL and GOLDDETL. The kind switch was read from the GOLDTL jump table at 0x00469bfc: kind 1 to 0x469ad0, 4 to 0x469af3, 5 and 8 to 0x469b7e, 17 to 0x469b45, all others to 0x469bf2. Field writes inside each case were taken from the C body.",
+    "GOLD twin of the create path is d2_CreateGuiElement (0x0046cb10, status STUB, 608 bytes). Its C body shows the same kind switch with 0x2ec byte controls; it was not checked against the GOLD binary.",
+    "In d2_DestroyGuiElement every kind case continues into the common tail (lines 103 to 148). The model shows the tail only on the default row.",
+    "d2_DestroyGuiElement is the GOLD destructor (RELOC). The add-on editions call d2_DestroyElement, which was not read in this part."
+  ]
+}

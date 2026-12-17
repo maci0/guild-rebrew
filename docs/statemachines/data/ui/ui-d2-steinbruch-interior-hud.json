@@ -1,0 +1,305 @@
+{
+  "id": "ui-d2-steinbruch-interior-hud",
+  "title": "Steinbruch (quarry) interior HUD",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one of them to the matching dialog.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunSteinbruchInteriorHud.c",
+      "function": "d2_RunSteinbruchInteriorHud",
+      "module": "GOLDTL",
+      "va": "0x0059cb40",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "uiFlags",
+      "role": "input",
+      "type": "int",
+      "init": 1536,
+      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+    },
+    {
+      "name": "hasZielscheibe",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x34) != 0."
+    },
+    {
+      "name": "hasStrohpuppe",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(building, 2, 6, 0, 0x35) != 0."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER (storage)",
+      "doc": "The player clicks the room object or contact point contact_LAGER (storage)."
+    },
+    {
+      "id": "click-gelage",
+      "label": "Click contact_GELAGE (feast)",
+      "doc": "The player clicks the room object or contact point contact_GELAGE (feast)."
+    },
+    {
+      "id": "click-abbau",
+      "label": "Click contact_ABBAU (mining)",
+      "doc": "The player clicks the room object or contact point contact_ABBAU (mining)."
+    },
+    {
+      "id": "click-suchen",
+      "label": "Click contact_SUCHEN_STEIN (search stone)",
+      "doc": "The player clicks the room object or contact point contact_SUCHEN_STEIN (search stone)."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the room object or contact point contact_TRANSPORT."
+    },
+    {
+      "id": "click-prod",
+      "label": "Click contact_PRODUKTION",
+      "doc": "The player clicks the room object or contact point contact_PRODUKTION."
+    },
+    {
+      "id": "click-training",
+      "label": "Click ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy)",
+      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy). The hotspots exist only when gm_QueryEntities finds upgrade 0x34 (target) or 0x35 (straw dummy) in the building."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-lager",
+      "label": "In d2_ShowLagerOptions",
+      "doc": "The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-gelage",
+      "label": "In d2_RunGelageDialog",
+      "doc": "The player is inside the screen opened by d2_RunGelageDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-abbau",
+      "label": "In d2_RunProductionTradeDialog",
+      "doc": "The player is inside the screen opened by d2_RunProductionTradeDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-suchen",
+      "label": "In d2_ShowProductionDialog",
+      "doc": "The player is inside the screen opened by d2_ShowProductionDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-transport",
+      "label": "In d2_OpenTransportPanel",
+      "doc": "The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-prod",
+      "label": "In d2_RunMetalProduktionDialog",
+      "doc": "The player is inside the screen opened by d2_RunMetalProduktionDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-training",
+      "label": "In d2_RunWorkerTrainingDialog",
+      "doc": "The player is inside the screen opened by d2_RunWorkerTrainingDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-lager",
+      "event": "click-lager",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:63"
+    },
+    {
+      "from": "in-lager",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:63"
+    },
+    {
+      "from": "idle",
+      "to": "in-gelage",
+      "event": "click-gelage",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 2"
+      ],
+      "calls": [
+        "d2_RunGelageDialog"
+      ],
+      "doc": "The player clicked contact_GELAGE (feast) while it is offered, so the game opens d2_RunGelageDialog on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:66"
+    },
+    {
+      "from": "in-gelage",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:66"
+    },
+    {
+      "from": "idle",
+      "to": "in-abbau",
+      "event": "click-abbau",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 3"
+      ],
+      "calls": [
+        "d2_RunProductionTradeDialog"
+      ],
+      "doc": "The player clicked contact_ABBAU (mining) while it is offered, so the game opens d2_RunProductionTradeDialog on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:69"
+    },
+    {
+      "from": "in-abbau",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:69"
+    },
+    {
+      "from": "idle",
+      "to": "in-suchen",
+      "event": "click-suchen",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 4"
+      ],
+      "calls": [
+        "d2_ShowProductionDialog"
+      ],
+      "doc": "The player clicked contact_SUCHEN_STEIN (search stone) while it is offered, so the game opens d2_ShowProductionDialog on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:72"
+    },
+    {
+      "from": "in-suchen",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:72"
+    },
+    {
+      "from": "idle",
+      "to": "in-transport",
+      "event": "click-transport",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 5"
+      ],
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:75"
+    },
+    {
+      "from": "in-transport",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:75"
+    },
+    {
+      "from": "idle",
+      "to": "in-prod",
+      "event": "click-prod",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 6"
+      ],
+      "calls": [
+        "d2_RunMetalProduktionDialog"
+      ],
+      "doc": "The player clicked contact_PRODUKTION while it is offered, so the game opens d2_RunMetalProduktionDialog on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:78"
+    },
+    {
+      "from": "in-prod",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:78"
+    },
+    {
+      "from": "idle",
+      "to": "in-training",
+      "event": "click-training",
+      "guard": "(uiFlags & 0x200) != 0 && (hasZielscheibe || hasStrohpuppe)",
+      "actions": [
+        "opened = 7"
+      ],
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
+      "src": "d2_RunSteinbruchInteriorHud.c:81"
+    },
+    {
+      "from": "in-training",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunSteinbruchInteriorHud.c:81"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunSteinbruchInteriorHud.c:45"
+    }
+  ],
+  "notes": [
+    "The locals that hold hotspot handles start at 0 and keep the last registered handle. A click only matches a handle that was registered in this or an earlier frame, so the guards here use the flag test of the registering frame.",
+    "d3_UpdateBuildingInteriorState runs every frame before the click test."
+  ]
+}

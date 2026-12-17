@@ -1,0 +1,658 @@
+{
+  "id": "app-io-append-text-directives",
+  "title": "Dialog text directives (io_AppendText)",
+  "level": 2,
+  "parent": "app-overview",
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window. It knows the same directives plus four that act on the window: W, X, l or t, and m.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
+      "function": "io_AppendText",
+      "module": "GOLDTL",
+      "va": "0x00519190",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ch",
+      "role": "input",
+      "type": "int",
+      "init": 83,
+      "values": {
+        "37": "'%'",
+        "66": "'B'",
+        "67": "'C'",
+        "68": "'D'",
+        "69": "'E'",
+        "70": "'F'",
+        "71": "'G'",
+        "73": "'I'",
+        "78": "'N'",
+        "83": "'S'",
+        "115": "'s'",
+        "84": "'T'",
+        "85": "'U'",
+        "87": "'W'",
+        "88": "'X'",
+        "97": "'a'",
+        "98": "'b'",
+        "101": "'e'",
+        "102": "'f'",
+        "105": "'i'",
+        "108": "'l'",
+        "116": "'t'",
+        "109": "'m'",
+        "114": "'r'",
+        "117": "'u'",
+        "118": "'v'",
+        "119": "'w'"
+      },
+      "doc": "Directive letter after the marker and an optional digit 0 to 9."
+    },
+    {
+      "name": "digit",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 9,
+      "doc": "Digit between marker and letter, -1 when absent."
+    }
+  ],
+  "events": [
+    {
+      "id": "directive",
+      "label": "Marker found",
+      "doc": "The scan reached a percent, dollar or brace marker followed by a directive letter."
+    },
+    {
+      "id": "done",
+      "label": "Handler done",
+      "doc": "The handler for the directive letter has finished its replacement."
+    },
+    {
+      "id": "end-of-text",
+      "label": "End of text",
+      "doc": "The scan position passed the last character of the text."
+    }
+  ],
+  "initial": "scan",
+  "states": [
+    {
+      "id": "scan",
+      "label": "Copy plain text",
+      "doc": "Ordinary characters are kept as they are until a directive marker (percent, dollar or opening brace) is found."
+    },
+    {
+      "id": "pct",
+      "label": "Literal percent",
+      "value": "'%'",
+      "doc": "A doubled percent sign. It is replaced by control character 0x16 so the later printf-style passes do not treat it as a directive."
+    },
+    {
+      "id": "upper-b",
+      "label": "Article case 4",
+      "value": "'B'",
+      "doc": "Asks for an article of table B with a capital first letter before the next noun. Only honoured when written with a percent sign."
+    },
+    {
+      "id": "clear",
+      "label": "Clear",
+      "value": "'C'",
+      "doc": "Clear command: the first 0x80 bytes of the output buffer are zeroed."
+    },
+    {
+      "id": "date",
+      "label": "Season of a date",
+      "value": "'D'",
+      "doc": "Inserts the name of the season that belongs to a game time argument."
+    },
+    {
+      "id": "upper-e",
+      "label": "Article case 6",
+      "value": "'E'",
+      "doc": "Asks for an article of table E with a capital first letter before the next noun."
+    },
+    {
+      "id": "font",
+      "label": "Render directive F",
+      "value": "'F'",
+      "doc": "Left in the text for the text renderer. Its meaning is decided there, not here."
+    },
+    {
+      "id": "building",
+      "label": "Gebaeude name",
+      "value": "'G'",
+      "doc": "Inserts the type name of a Gebaeude (building) argument, followed by the building's own name if it has one, with the pending article in front."
+    },
+    {
+      "id": "grouped-int",
+      "label": "Number with thousands dots",
+      "value": "'I'",
+      "doc": "Inserts an integer argument with a dot after every three digits, as money amounts are shown."
+    },
+    {
+      "id": "name",
+      "label": "Person name",
+      "value": "'N'",
+      "doc": "Inserts the title and name of a character argument through gm_FormatEntityTitleAndName. It needs a digit before N (grammatical variant) and one after it (name layout)."
+    },
+    {
+      "id": "string",
+      "label": "Text or noun",
+      "value": "'S'/'s'",
+      "doc": "Inserts a text argument (text number or string). For a noun with variants the digit picks the grammatical form, s uses the short variant list unless a number that is 0 or above 1 was printed before, and a pending article is put in front."
+    },
+    {
+      "id": "money",
+      "label": "Money amount",
+      "value": "'T'",
+      "doc": "Inserts an amount of money in the currency format of the active town (d2_FormatCurrencyString). Only honoured directly after a percent sign."
+    },
+    {
+      "id": "upper-u",
+      "label": "Article case 2",
+      "value": "'U'",
+      "doc": "Asks for an article of table U with a capital first letter before the next noun."
+    },
+    {
+      "id": "window-break",
+      "label": "Window directive W",
+      "value": "'W'",
+      "doc": "The text collected so far is written to the dialog window and d2_SetForm is called with the digit after W. What the player sees depends on the window code; unknown here."
+    },
+    {
+      "id": "present",
+      "label": "Present now",
+      "value": "'X'",
+      "doc": "Marks the text so the window is drawn and shown at once after this call instead of with the next frame."
+    },
+    {
+      "id": "counter",
+      "label": "Value with symbol 0x14",
+      "value": "'a'",
+      "doc": "Inserts an integer followed by control character 0x14, or the character alone. The glyph behind 0x14 is defined by the font, not by this code."
+    },
+    {
+      "id": "lower-b",
+      "label": "Article case 3",
+      "value": "'b'",
+      "doc": "Asks for an article of table B before the next noun."
+    },
+    {
+      "id": "lower-e",
+      "label": "Article case 5",
+      "value": "'e'",
+      "doc": "Asks for an article of table E before the next noun."
+    },
+    {
+      "id": "float",
+      "label": "Decimal number",
+      "value": "'f'",
+      "doc": "Inserts a floating point argument; the digit after f gives the number of decimals."
+    },
+    {
+      "id": "int",
+      "label": "Integer",
+      "value": "'i'",
+      "doc": "Inserts an integer argument, zero padded to the given width if a digit precedes it. A value of 0 or above 1 switches following s nouns to the plural. The two-letter codes ii, ic, ib, ia and in are render directives and are skipped."
+    },
+    {
+      "id": "param",
+      "label": "Window parameter",
+      "value": "'l'/'t'",
+      "doc": "Stores one argument in the parameter list of the dialog window. What the renderer does with l and t parameters is not established here."
+    },
+    {
+      "id": "menu",
+      "label": "Render directive m",
+      "value": "'m'",
+      "doc": "mt uses up two arguments and mb none; both are kept in the text for the renderer."
+    },
+    {
+      "id": "random",
+      "label": "Random text",
+      "value": "'r'",
+      "doc": "Replaces the directive by one of several alternative texts chosen at random, so the same event does not always read the same."
+    },
+    {
+      "id": "lower-u",
+      "label": "Article case 1",
+      "value": "'u'",
+      "doc": "Asks for an article of table U before the next noun."
+    },
+    {
+      "id": "skip-v",
+      "label": "Render directive v",
+      "value": "'v'",
+      "doc": "A vv pair uses up one argument without printing anything here; the renderer handles it."
+    },
+    {
+      "id": "item",
+      "label": "Objekt name",
+      "value": "'w'",
+      "doc": "Inserts the name of the Objekt (item) type of an entity argument."
+    },
+    {
+      "id": "other",
+      "label": "Unknown letter",
+      "doc": "A marker followed by a letter that is no directive, such as the dollar codes the text renderer handles later. The text is left unchanged."
+    },
+    {
+      "id": "finished",
+      "label": "Text finished",
+      "doc": "The end of the text was reached and the result is handed to the caller.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scan",
+      "to": "pct",
+      "event": "directive",
+      "guard": "ch == 0x25",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051ac98"
+    },
+    {
+      "from": "pct",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051ac98"
+    },
+    {
+      "from": "scan",
+      "to": "upper-b",
+      "event": "directive",
+      "guard": "ch == 0x42",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a464"
+    },
+    {
+      "from": "upper-b",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a464"
+    },
+    {
+      "from": "scan",
+      "to": "clear",
+      "event": "directive",
+      "guard": "ch == 0x43",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x005192fd"
+    },
+    {
+      "from": "clear",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x005192fd"
+    },
+    {
+      "from": "scan",
+      "to": "date",
+      "event": "directive",
+      "guard": "ch == 0x44",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a86d"
+    },
+    {
+      "from": "date",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a86d"
+    },
+    {
+      "from": "scan",
+      "to": "upper-e",
+      "event": "directive",
+      "guard": "ch == 0x45",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a4ce"
+    },
+    {
+      "from": "upper-e",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a4ce"
+    },
+    {
+      "from": "scan",
+      "to": "font",
+      "event": "directive",
+      "guard": "ch == 0x46",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051939d"
+    },
+    {
+      "from": "font",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051939d"
+    },
+    {
+      "from": "scan",
+      "to": "building",
+      "event": "directive",
+      "guard": "ch == 0x47",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a930"
+    },
+    {
+      "from": "building",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a930"
+    },
+    {
+      "from": "scan",
+      "to": "grouped-int",
+      "event": "directive",
+      "guard": "ch == 0x49",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x00519df1"
+    },
+    {
+      "from": "grouped-int",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x00519df1"
+    },
+    {
+      "from": "scan",
+      "to": "name",
+      "event": "directive",
+      "guard": "ch == 0x4e",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a54a"
+    },
+    {
+      "from": "name",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a54a"
+    },
+    {
+      "from": "scan",
+      "to": "string",
+      "event": "directive",
+      "guard": "ch == 0x53 || ch == 0x73",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x00519335"
+    },
+    {
+      "from": "string",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x00519335"
+    },
+    {
+      "from": "scan",
+      "to": "money",
+      "event": "directive",
+      "guard": "ch == 0x54",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051985e"
+    },
+    {
+      "from": "money",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051985e"
+    },
+    {
+      "from": "scan",
+      "to": "upper-u",
+      "event": "directive",
+      "guard": "ch == 0x55",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a3fa"
+    },
+    {
+      "from": "upper-u",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a3fa"
+    },
+    {
+      "from": "scan",
+      "to": "window-break",
+      "event": "directive",
+      "guard": "ch == 0x57",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a27d"
+    },
+    {
+      "from": "window-break",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a27d"
+    },
+    {
+      "from": "scan",
+      "to": "present",
+      "event": "directive",
+      "guard": "ch == 0x58",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a264"
+    },
+    {
+      "from": "present",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a264"
+    },
+    {
+      "from": "scan",
+      "to": "counter",
+      "event": "directive",
+      "guard": "ch == 0x61",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a5fe"
+    },
+    {
+      "from": "counter",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a5fe"
+    },
+    {
+      "from": "scan",
+      "to": "lower-b",
+      "event": "directive",
+      "guard": "ch == 0x62",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a404"
+    },
+    {
+      "from": "lower-b",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a404"
+    },
+    {
+      "from": "scan",
+      "to": "lower-e",
+      "event": "directive",
+      "guard": "ch == 0x65",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a4c4"
+    },
+    {
+      "from": "lower-e",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a4c4"
+    },
+    {
+      "from": "scan",
+      "to": "float",
+      "event": "directive",
+      "guard": "ch == 0x66",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x00519eca"
+    },
+    {
+      "from": "float",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x00519eca"
+    },
+    {
+      "from": "scan",
+      "to": "int",
+      "event": "directive",
+      "guard": "ch == 0x69",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x005199cb"
+    },
+    {
+      "from": "int",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x005199cb"
+    },
+    {
+      "from": "scan",
+      "to": "param",
+      "event": "directive",
+      "guard": "ch == 0x6c || ch == 0x74",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x00519828"
+    },
+    {
+      "from": "param",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x00519828"
+    },
+    {
+      "from": "scan",
+      "to": "menu",
+      "event": "directive",
+      "guard": "ch == 0x6d",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a1bb"
+    },
+    {
+      "from": "menu",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a1bb"
+    },
+    {
+      "from": "scan",
+      "to": "random",
+      "event": "directive",
+      "guard": "ch == 0x72",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a705"
+    },
+    {
+      "from": "random",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a705"
+    },
+    {
+      "from": "scan",
+      "to": "lower-u",
+      "event": "directive",
+      "guard": "ch == 0x75",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a3a6"
+    },
+    {
+      "from": "lower-u",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a3a6"
+    },
+    {
+      "from": "scan",
+      "to": "skip-v",
+      "event": "directive",
+      "guard": "ch == 0x76",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051a1a1"
+    },
+    {
+      "from": "skip-v",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051a1a1"
+    },
+    {
+      "from": "scan",
+      "to": "item",
+      "event": "directive",
+      "guard": "ch == 0x77",
+      "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "src": "0x0051990c"
+    },
+    {
+      "from": "item",
+      "to": "scan",
+      "event": "done",
+      "doc": "The directive was replaced or skipped and scanning goes on behind it.",
+      "src": "0x0051990c"
+    },
+    {
+      "from": "scan",
+      "to": "other",
+      "event": "directive",
+      "doc": "No handler exists for this letter.",
+      "src": "0x00519299"
+    },
+    {
+      "from": "other",
+      "to": "scan",
+      "event": "done",
+      "doc": "Scanning goes on with the next character.",
+      "src": "0x00519299"
+    },
+    {
+      "from": "scan",
+      "to": "finished",
+      "event": "end-of-text",
+      "doc": "The whole text has been expanded; no characters are left.",
+      "src": "0x0051acd1"
+    }
+  ],
+  "notes": [
+    "The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source, which is SIZE_MISMATCH: the handler bodies were not compared with the native code instruction by instruction, so details inside a handler are unverified.",
+    "Returns -1 when no text engine is loaded (0x1052de0), when the window has no text buffer, or when the text entry is missing or too long.",
+    "The C handler for C also clears the window's parameter list and child controls.",
+    "After the loop the expanded text is appended to the window text, the window is marked for redraw (value 2 at +0x10161b8) and d2_DrawWindow is called; with an X directive the frame is presented at once. This tail is described from the C source only.",
+    "The article states used by u, U, b, B, e and E follow the same scheme as app-io-format-text-article; io_AppendText keeps its own local copy of that state.",
+    "GoldDETL 0x503c00 has the same size (7527 bytes); Gold 0x515990 is 9 bytes longer."
+  ]
+}

@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1317 766" width="1317" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-taufe-dialog" data-body="0 74 1317 692">
+<title id="t">Taufe (baptism, change of confession) dialog</title><desc id="d">Church dialog that changes the confession byte (+0xc) of the local player. In the player's own church it flips the confession of the player and family for 15 percent of wealth; in another owner's church it adopts that owner's confession for 1 percent of wealth.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1317" height="766" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 7 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Taufe (baptism, change of confession) dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="642.5" y2="66"/><line class="fa-rule" x1="674.5" y1="66" x2="1293" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="658.5" cy="66.0" r="7"/><circle cx="658.5" cy="66.0" r="2.4"/><line x1="665.5" y1="66.0" x2="668.5" y2="66.0"/><line x1="663.4" y1="70.9" x2="665.6" y2="73.1"/><line x1="658.5" y1="73.0" x2="658.5" y2="76.0"/><line x1="653.6" y1="70.9" x2="651.4" y2="73.1"/><line x1="651.5" y1="66.0" x2="648.5" y2="66.0"/><line x1="653.6" y1="61.1" x2="651.4" y2="58.9"/><line x1="658.5" y1="59.0" x2="658.5" y2="56.0"/><line x1="663.4" y1="61.1" x2="665.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M635.0,40.0 C635.0,40.0 635.0,62.0 635.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M635.0,40.0 C635.0,40.0 635.0,62.0 635.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M678.0,128.0 C1217.0,157.0 1217.0,171.5 1217.0,184.6 C1217.0,197.7 1217.0,209.3 1217.0,221.0 C1217.0,232.7 1217.0,244.3 1217.0,264.8 C1217.0,285.3 1217.0,314.7 1217.0,337.0 C1217.0,359.3 1217.0,374.7 1217.0,393.8 C1217.0,413.0 1217.0,436.0 1217.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M678.0,128.0 C1217.0,157.0 1217.0,171.5 1217.0,184.6 C1217.0,197.7 1217.0,209.3 1217.0,221.0 C1217.0,232.7 1217.0,244.3 1217.0,264.8 C1217.0,285.3 1217.0,314.7 1217.0,337.0 C1217.0,359.3 1217.0,374.7 1217.0,393.8 C1217.0,413.0 1217.0,436.0 1217.0,458.0"/>
+<rect class="fa-lbg" x="1184.0" y="283.0" width="66" height="34" rx="4"/>
+<text class="fa-ev" x="1217.0" y="297.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="1217.0" y="311.0" text-anchor="middle">[!valid]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M592.0,128.0 C474.0,157.0 474.0,171.5 474.0,182.8 C474.0,194.0 474.0,202.0 474.0,210.0 C474.0,218.0 474.0,226.0 474.0,235.5 C474.0,245.0 474.0,256.0 189.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M592.0,128.0 C474.0,157.0 474.0,171.5 474.0,182.8 C474.0,194.0 474.0,202.0 474.0,210.0 C474.0,218.0 474.0,226.0 474.0,235.5 C474.0,245.0 474.0,256.0 189.0,278.0"/>
+<rect class="fa-lbg" x="406.0" y="186.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="474.0" y="200.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="474.0" y="214.0" text-anchor="middle">[own]</text>
+<text class="fa-ac" x="474.0" y="228.0" text-anchor="middle">/ pricePercent = 15</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M649.0,128.0 C977.0,157.0 977.0,171.5 977.0,184.6 C977.0,197.7 977.0,209.3 977.0,223.9 C977.0,238.5 977.0,256.0 977.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M649.0,128.0 C977.0,157.0 977.0,171.5 977.0,184.6 C977.0,197.7 977.0,209.3 977.0,223.9 C977.0,238.5 977.0,256.0 977.0,278.0"/>
+<rect class="fa-lbg" x="915.0" y="186.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="976.5" y="200.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="976.5" y="214.0" text-anchor="middle">[same]</text>
+<text class="fa-ac" x="976.5" y="228.0" text-anchor="middle">/ textId = 0x1970</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M621.0,128.0 C621.0,157.0 621.0,181.8 621.0,206.5 C621.0,231.3 621.0,256.0 621.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M621.0,128.0 C621.0,157.0 621.0,181.8 621.0,206.5 C621.0,231.3 621.0,256.0 621.0,278.0"/>
+<rect class="fa-lbg" x="556.0" y="193.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="621.0" y="207.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="621.0" y="221.0" text-anchor="middle">/ pricePercent = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M977.0,322.0 C1140.0,344.0 1140.0,355.0 1140.0,366.3 C1140.0,377.7 1140.0,389.3 1140.0,403.9 C1140.0,418.5 1140.0,436.0 1140.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M977.0,322.0 C1140.0,344.0 1140.0,355.0 1140.0,366.3 C1140.0,377.7 1140.0,389.3 1140.0,403.9 C1140.0,418.5 1140.0,436.0 1140.0,458.0"/>
+<rect class="fa-lbg" x="1126.0" y="380.0" width="28" height="20" rx="4"/>
+<text class="fa-ev" x="1140.0" y="394.0" text-anchor="middle">ok</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M272.0,322.0 C272.0,344.0 272.0,361.5 272.0,376.1 C272.0,390.7 272.0,402.3 272.0,413.7 C272.0,425.0 272.0,436.0 415.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M272.0,322.0 C272.0,344.0 272.0,361.5 272.0,376.1 C272.0,390.7 272.0,402.3 272.0,413.7 C272.0,425.0 272.0,436.0 415.0,458.0"/>
+<rect class="fa-lbg" x="165.0" y="366.0" width="213" height="48" rx="4"/>
+<text class="fa-ev" x="271.5" y="380.0" text-anchor="middle">pick-yes</text>
+<text class="fa-gd" x="271.5" y="394.0" text-anchor="middle">[canPay]</text>
+<text class="fa-ac" x="271.5" y="408.0" text-anchor="middle">/ confession = 1 - confession …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M546.0,322.0 C502.0,344.0 502.0,355.0 502.0,364.5 C502.0,374.0 502.0,382.0 502.0,390.0 C502.0,398.0 502.0,406.0 502.0,415.5 C502.0,425.0 502.0,436.0 493.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M546.0,322.0 C502.0,344.0 502.0,355.0 502.0,364.5 C502.0,374.0 502.0,382.0 502.0,390.0 C502.0,398.0 502.0,406.0 502.0,415.5 C502.0,425.0 502.0,436.0 493.0,458.0"/>
+<rect class="fa-lbg" x="392.0" y="366.0" width="219" height="48" rx="4"/>
+<text class="fa-ev" x="501.5" y="380.0" text-anchor="middle">pick-yes</text>
+<text class="fa-gd" x="501.5" y="394.0" text-anchor="middle">[canPay]</text>
+<text class="fa-ac" x="501.5" y="408.0" text-anchor="middle">/ confession = ownerConfession …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M107.0,322.0 C80.0,344.0 80.0,355.0 80.0,366.3 C80.0,377.7 80.0,389.3 80.0,401.0 C80.0,412.7 80.0,424.3 80.0,444.8 C80.0,465.3 80.0,494.7 80.0,512.8 C80.0,531.0 80.0,538.0 80.0,545.0 C80.0,552.0 80.0,559.0 80.0,569.8 C80.0,580.5 80.0,595.0 401.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M107.0,322.0 C80.0,344.0 80.0,355.0 80.0,366.3 C80.0,377.7 80.0,389.3 80.0,401.0 C80.0,412.7 80.0,424.3 80.0,444.8 C80.0,465.3 80.0,494.7 80.0,512.8 C80.0,531.0 80.0,538.0 80.0,545.0 C80.0,552.0 80.0,559.0 80.0,569.8 C80.0,580.5 80.0,595.0 401.0,624.0"/>
+<rect class="fa-lbg" x="49.0" y="470.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="79.5" y="484.0" text-anchor="middle">pick-no</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M621.0,322.0 C633.0,344.0 633.0,355.0 633.0,366.3 C633.0,377.7 633.0,389.3 633.0,401.0 C633.0,412.7 633.0,424.3 633.0,444.8 C633.0,465.3 633.0,494.7 633.0,512.8 C633.0,531.0 633.0,538.0 633.0,545.0 C633.0,552.0 633.0,559.0 633.0,569.8 C633.0,580.5 633.0,595.0 480.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M621.0,322.0 C633.0,344.0 633.0,355.0 633.0,366.3 C633.0,377.7 633.0,389.3 633.0,401.0 C633.0,412.7 633.0,424.3 633.0,444.8 C633.0,465.3 633.0,494.7 633.0,512.8 C633.0,531.0 633.0,538.0 633.0,545.0 C633.0,552.0 633.0,559.0 633.0,569.8 C633.0,580.5 633.0,595.0 480.0,624.0"/>
+<rect class="fa-lbg" x="602.0" y="470.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="632.5" y="484.0" text-anchor="middle">pick-no</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M189.0,322.0 C142.0,344.0 142.0,355.0 142.0,366.3 C142.0,377.7 142.0,389.3 142.0,401.0 C142.0,412.7 142.0,424.3 142.0,444.8 C142.0,465.3 142.0,494.7 142.0,512.8 C142.0,531.0 142.0,538.0 142.0,545.0 C142.0,552.0 142.0,559.0 142.0,569.8 C142.0,580.5 142.0,595.0 428.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M189.0,322.0 C142.0,344.0 142.0,355.0 142.0,366.3 C142.0,377.7 142.0,389.3 142.0,401.0 C142.0,412.7 142.0,424.3 142.0,444.8 C142.0,465.3 142.0,494.7 142.0,512.8 C142.0,531.0 142.0,538.0 142.0,545.0 C142.0,552.0 142.0,559.0 142.0,569.8 C142.0,580.5 142.0,595.0 428.0,624.0"/>
+<rect class="fa-lbg" x="124.0" y="470.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="141.5" y="484.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M695.0,322.0 C695.0,344.0 695.0,367.0 695.0,386.2 C695.0,405.3 695.0,420.7 695.0,443.0 C695.0,465.3 695.0,494.7 695.0,512.8 C695.0,531.0 695.0,538.0 695.0,545.0 C695.0,552.0 695.0,559.0 695.0,569.8 C695.0,580.5 695.0,595.0 507.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M695.0,322.0 C695.0,344.0 695.0,367.0 695.0,386.2 C695.0,405.3 695.0,420.7 695.0,443.0 C695.0,465.3 695.0,494.7 695.0,512.8 C695.0,531.0 695.0,538.0 695.0,545.0 C695.0,552.0 695.0,559.0 695.0,569.8 C695.0,580.5 695.0,595.0 507.0,624.0"/>
+<rect class="fa-lbg" x="677.0" y="470.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="694.5" y="484.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M454.0,502.0 C454.0,524.0 454.0,541.8 454.0,559.5 C454.0,577.3 454.0,595.0 454.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M454.0,502.0 C454.0,524.0 454.0,541.8 454.0,559.5 C454.0,577.3 454.0,595.0 454.0,624.0"/>
+<rect class="fa-lbg" x="440.0" y="546.0" width="28" height="20" rx="4"/>
+<text class="fa-ev" x="454.0" y="560.0" text-anchor="middle">ok</text>
+</g>
+<circle class="fa-dot" cx="635" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="entry">
+<rect x="564" y="84" width="142" height="44" rx="22"/>
+<text x="635" y="111" text-anchor="middle">Entry checks</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="1064" y="458" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="1067.5" y="461.5" width="222" height="37" rx="18.5"/>
+<text x="1178.5" y="485" text-anchor="middle">Returned without a form</text>
+</g>
+<g class="fa-state" data-id="msg-same">
+<rect x="800" y="278" width="354" height="44" rx="22"/>
+<text x="977" y="305" text-anchor="middle">Message 0x1970: same confession already</text>
+</g>
+<g class="fa-state" data-id="open-own">
+<rect x="24" y="278" width="330" height="44" rx="22"/>
+<text x="189" y="305" text-anchor="middle">Own church: offer to flip confession</text>
+</g>
+<g class="fa-state" data-id="open-other">
+<rect x="471" y="278" width="299" height="44" rx="22"/>
+<text x="620.5" y="305" text-anchor="middle">Foreign church: offer to convert</text>
+</g>
+<g class="fa-state" data-id="msg-done">
+<rect x="336" y="458" width="236" height="44" rx="22"/>
+<text x="454" y="485" text-anchor="middle">Confirmation message box</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="375" y="624" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="378.5" y="627.5" width="151" height="37" rx="18.5"/>
+<text x="454" y="651" text-anchor="middle">Form destroyed</text>
+</g>
+</g></svg>

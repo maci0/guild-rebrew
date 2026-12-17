@@ -1,0 +1,93 @@
+{
+  "id": "ui-d2-upgrade-tech-tree-hud",
+  "title": "Upgrade tech tree HUD",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop that waits for a click on the object named UPGRADE and opens the tech tree dialog with argument 0x2c.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunUpgradeTechTreeHud.c",
+      "function": "d2_RunUpgradeTechTreeHud",
+      "module": "GOLDTL",
+      "va": "0x0059b050",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-upgrade",
+      "label": "Click object \"UPGRADE\"",
+      "doc": "The player clicks the room object or contact point object \"UPGRADE\". sv_ClickedObjekt is nonzero and strcmpi(\"UPGRADE\", sv_ClickedObjekt) returns 0."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-upgrade",
+      "label": "In d2_RunTechTreeDialog",
+      "doc": "The player is inside the screen opened by d2_RunTechTreeDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-upgrade",
+      "event": "click-upgrade",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_RunTechTreeDialog"
+      ],
+      "doc": "The player clicked object \"UPGRADE\" while it is offered, so the game opens d2_RunTechTreeDialog on top of the room view.",
+      "src": "d2_RunUpgradeTechTreeHud.c:12"
+    },
+    {
+      "from": "in-upgrade",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunUpgradeTechTreeHud.c:12"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunUpgradeTechTreeHud.c:10"
+    }
+  ]
+}

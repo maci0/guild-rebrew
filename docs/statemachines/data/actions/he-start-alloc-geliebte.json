@@ -1,0 +1,148 @@
+{
+  "id": "he-start-alloc-geliebte",
+  "title": "Geliebte: create decision (kind 0x6f)",
+  "level": 4,
+  "parent": "action-0x6f-geliebte",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the Geliebte (lover) action. It rejects a missing or already taken target, otherwise marks the target and requests state 2. Kind 0x6f is HE_GELIEBTE (lover) in he_ActionNames. Create step of the parent machine action-0x6f-geliebte.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
+      "function": "he_StartAllocGeliebte",
+      "module": "GOLDTL",
+      "va": "0x00556a20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(f_b0) returned a record."
+    },
+    {
+      "name": "target_taken",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Target field +0x1c8 has bit 0x800000."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "value": "0",
+      "doc": "The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game."
+    },
+    {
+      "id": "rejected",
+      "label": "-1 Cancel requested",
+      "kind": "final",
+      "doc": "The chosen character cannot become a Geliebte (lover); the action cancels itself a minute later. Due time now + 1 minute.",
+      "value": "-1"
+    },
+    {
+      "id": "requested-2",
+      "label": "2 Requested",
+      "kind": "final",
+      "doc": "The target is now marked as someone's lover and likes the owner more; the action continues in state 2 of its per-step handler. Target gets bit 0x800000, relation value 0x32 is applied from owner to target, f_b4 = 0, f_b8 = 2, f_bc = -1.",
+      "value": "2"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "he_StartAllocGeliebte.c:22",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "!target_found",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAllocGeliebte.c:29",
+      "doc": "The chosen character no longer exists."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "target_taken",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAllocGeliebte.c:33",
+      "doc": "The chosen character is already somebody's lover."
+    },
+    {
+      "from": "created",
+      "to": "requested-2",
+      "event": "create",
+      "actions": [
+        "requested_state = 2"
+      ],
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestChangeBits",
+        "cm_RequestCopyEntityData",
+        "cm_SendTraceEnd",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAllocGeliebte.c:37",
+      "doc": "The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x6f; the per-step handler is he_RunAction0x6f, which owns the states after this decision.",
+    "The owner record (f_ac) is used at line 39 without a null check.",
+    "Not present in the GOLD edition function table; GOLDDETL 0x0053cdd0 is the German twin."
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "id": "action-trade-cart-route-step",
+  "title": "Trade cart route step",
+  "level": 4,
+  "parent": "action-route-supervisor",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Decides what one routed trade cart does on each supervisor sweep. The cart's route index (+0x2d) walks the route points in a ring. At point 0 the cart first dwells for a number of sweeps set by its step pattern. A cart at the door of its target building advances to the next point; otherwise it is sent a Transport action toward the target. A worn cart is sent to repair first.",
+  "stateVar": "rec->transport_route_index (+0x2d), rec->transport_step_progress (+0x32)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c",
+      "function": "he_ProcessTradeCartRoute",
+      "module": "GOLDTL",
+      "va": "0x005705a0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cart field +0x24 is nonzero. The cart is skipped."
+    },
+    {
+      "name": "condition",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Cart field +0x12 (unsigned byte, 0 to 100).",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "threshold",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "doc": "gm_RandomMod(0x20) + 0x28, rolled on every visit.",
+      "min": 40,
+      "max": 71
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The route point at route_index exists and gm_SearchTable67 found its building."
+    },
+    {
+      "name": "need",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Dwell length from the table {12, 8, 4, 2, 0} indexed by the cart's step pattern (+0x31).",
+      "min": 0,
+      "max": 12,
+      "values": {
+        "12": "pattern 0",
+        "8": "pattern 1",
+        "4": "pattern 2",
+        "2": "pattern 3",
+        "0": "pattern 4"
+      }
+    },
+    {
+      "name": "near_door",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_IsEntityNearBuildingDoor(cart, target building)."
+    },
+    {
+      "name": "warehouse_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target is not a warehouse, or the cart's parent entity is the one in he_TradeCartSearchList."
+    },
+    {
+      "name": "source_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_EntityAccumulate(cart) returned a building: the one that holds the cart and from which it can be sent off. It is not cargo."
+    },
+    {
+      "name": "route_len",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "rt_CountRoutePoints(route).",
+      "min": 1,
+      "max": 16
+    },
+    {
+      "name": "route_index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Cart field +0x2d, the current route point."
+    },
+    {
+      "name": "progress",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Cart field +0x32, visits counted at route point 0."
+    },
+    {
+      "name": "repair_orders",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action 0x10 (Reparatur) requests sent."
+    },
+    {
+      "name": "transport_orders",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action 0x0f (Transport) requests sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "visit",
+      "label": "he_ProcessTradeCartRoute(action, cart)",
+      "doc": "One visit from the supervisor sweep."
+    }
+  ],
+  "initial": "dwell",
+  "states": [
+    {
+      "id": "dwell",
+      "label": "Route point 0",
+      "doc": "The cart is due at the first point of its route and pauses before it may go on. transport_route_index == 0; visits are counted in +0x32."
+    },
+    {
+      "id": "leg",
+      "label": "Route point 1..n-1",
+      "doc": "The cart is due at one of the later points of its route and does not pause. transport_route_index != 0, no dwell counter."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "busy",
+      "doc": "The cart is already busy with another job, so its route waits. +0x24 != 0.",
+      "src": "he_ProcessTradeCartRoute.c:70"
+    },
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "condition < threshold",
+      "actions": [
+        "repair_orders++"
+      ],
+      "calls": [
+        "gm_ResolveParentEntity",
+        "gm_RandomMod",
+        "gm_AddTime",
+        "eval_ObjektPreis2Credits",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Worn cart: pays price * 0.008 * (100 - condition) from the owner (cm_RequestMoveCredits to -1) and requests action kind 0x10 for the cart, due 10 seconds later, with amount 100 - condition.",
+      "src": "he_ProcessTradeCartRoute.c:76"
+    },
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "!target_found",
+      "doc": "No route point or no building for it.",
+      "src": "he_ProcessTradeCartRoute.c:103"
+    },
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "progress + 1 < need",
+      "actions": [
+        "progress++"
+      ],
+      "doc": "Dwell counter not yet at the pattern's value.",
+      "src": "0x0057073d"
+    },
+    {
+      "from": "dwell",
+      "to": "leg",
+      "event": "visit",
+      "guard": "near_door && warehouse_ok && route_len > 1",
+      "actions": [
+        "progress = 0",
+        "route_index = 1"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "rt_CountRoutePoints"
+      ],
+      "doc": "Arrived: sends the new index by attribute command and stores the command id in the supervisor record (+0x84).",
+      "src": "0x00570785"
+    },
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "near_door && warehouse_ok",
+      "actions": [
+        "progress = 0",
+        "route_index = 0"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "rt_CountRoutePoints"
+      ],
+      "doc": "One-point route: the index wraps to 0.",
+      "src": "0x00570787"
+    },
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "source_found",
+      "actions": [
+        "progress = 0",
+        "transport_orders++"
+      ],
+      "calls": [
+        "gm_EntityAccumulate",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The cart is sent from the building where it stands toward the first point of its route. Action kind 0x0f is requested from the source object found by gm_EntityAccumulate, the building that holds the cart (+0x5c), to the target building (+0x60), flag byte +0x9e = 1.",
+      "src": "0x0057085b"
+    },
+    {
+      "from": "dwell",
+      "to": "dwell",
+      "event": "visit",
+      "actions": [
+        "progress = 0"
+      ],
+      "calls": [
+        "gm_EntityAccumulate"
+      ],
+      "doc": "The cart stands in no building it could be sent off from, so nothing is ordered on this visit. gm_EntityAccumulate, which looks for the building that holds the cart, returns 0.",
+      "src": "0x005707dc"
+    },
+    {
+      "from": "leg",
+      "to": "leg",
+      "event": "visit",
+      "guard": "busy",
+      "doc": "The cart is already busy with another job, so its route waits. +0x24 != 0.",
+      "src": "he_ProcessTradeCartRoute.c:70"
+    },
+    {
+      "from": "leg",
+      "to": "leg",
+      "event": "visit",
+      "guard": "condition < threshold",
+      "actions": [
+        "repair_orders++"
+      ],
+      "calls": [
+        "gm_ResolveParentEntity",
+        "gm_RandomMod",
+        "gm_AddTime",
+        "eval_ObjektPreis2Credits",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Worn cart: pays price * 0.008 * (100 - condition) from the owner (cm_RequestMoveCredits to -1) and requests action kind 0x10 for the cart, due 10 seconds later, with amount 100 - condition.",
+      "src": "he_ProcessTradeCartRoute.c:76"
+    },
+    {
+      "from": "leg",
+      "to": "leg",
+      "event": "visit",
+      "guard": "!target_found",
+      "doc": "No route point or no building for it.",
+      "src": "he_ProcessTradeCartRoute.c:103"
+    },
+    {
+      "from": "leg",
+      "to": "dwell",
+      "event": "visit",
+      "guard": "near_door && warehouse_ok && route_index + 1 >= route_len",
+      "actions": [
+        "route_index = 0"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "rt_CountRoutePoints"
+      ],
+      "doc": "Last point reached: the index wraps to 0.",
+      "src": "0x00570787"
+    },
+    {
+      "from": "leg",
+      "to": "leg",
+      "event": "visit",
+      "guard": "near_door && warehouse_ok",
+      "actions": [
+        "route_index++"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "rt_CountRoutePoints"
+      ],
+      "doc": "Advance to the next route point.",
+      "src": "0x00570785"
+    },
+    {
+      "from": "leg",
+      "to": "leg",
+      "event": "visit",
+      "guard": "source_found",
+      "actions": [
+        "transport_orders++"
+      ],
+      "calls": [
+        "gm_EntityAccumulate",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The cart is sent on from the building where it stands toward the next point of its route. Action kind 0x0f is requested from that building, found by gm_EntityAccumulate, to the target building.",
+      "src": "0x0057085b"
+    },
+    {
+      "from": "leg",
+      "to": "leg",
+      "event": "visit",
+      "calls": [
+        "gm_EntityAccumulate"
+      ],
+      "doc": "The cart stands in no building it could be sent on from, so nothing is ordered on this visit. gm_EntityAccumulate, which looks for the building that holds the cart, returns 0.",
+      "src": "0x005707dc"
+    }
+  ],
+  "notes": [
+    "he_ProcessTradeCartRoute is NEAR_MATCHING in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The GOLDTL native code at 0x005705a0 (718 bytes) was read in full; its branches, constants and calls agree with the C body. The GOLD build (0x005681f0, 960 bytes) was not read and may differ.",
+    "The new route index is not written locally. It is sent with cm_SendSetAttribute and applied by the command; the machine applies it at once.",
+    "The dwell counter is incremented and stored before the comparison, and reset to 0 when it reaches the pattern value. After a reset without arrival the next visit counts from 0 again.",
+    "The repair path runs before the route lookup, so a worn cart gets a repair request on every sweep until its condition is at or above the rolled threshold (40 to 71)."
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "id": "ai-blackjack-action",
+  "title": "AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (tavern) dice game, where the dice sum should come close to 17. Its current stage selects the rule: before the start it opens, after a roll it rolls again while far from 17 and otherwise gambles or stands, and once standing it stands or gives up.",
+  "sources": [
+    {
+      "function": "ai_EvalBlackjackAction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c",
+      "module": "GOLDTL",
+      "va": "0x00492e50",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_npc",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player's kind byte is 0x0a."
+    },
+    {
+      "name": "seat",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Which seat the player holds: 1 first, 2 second, 0 not in this game.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Current dice stage of the seat (+0x28 or +0x4c of the game state), the value gm_AdvanceDiceStage writes.",
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "0 not started",
+        "1": "1 opened",
+        "2": "2 raised",
+        "3": "3 standing",
+        "4": "4 gave up"
+      }
+    },
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "doc": "Sum of the player's dice.",
+      "min": 0,
+      "max": 30
+    },
+    {
+      "name": "lucky",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "After a roll: the random draw fell below the threshold."
+    },
+    {
+      "name": "mode3_stand",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Standing: the float comparison chose answer 3."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Stage the NPC asks for, passed on to gm_ExecuteDiceStage.",
+      "values": {
+        "0": "0 no decision",
+        "1": "1 open",
+        "2": "2 raise and roll",
+        "3": "3 stand",
+        "4": "4 give up"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "eval",
+      "label": "ai_EvalBlackjackAction(state, player)",
+      "doc": "The game asks the NPC for its move."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not asked",
+      "doc": "The NPC has not been asked in this round."
+    },
+    {
+      "id": "none",
+      "label": "No decision",
+      "doc": "The player is not an NPC of this game or has already given up."
+    },
+    {
+      "id": "a1",
+      "label": "Open the game",
+      "doc": "The NPC pays the opening stake and rolls three dice."
+    },
+    {
+      "id": "a2",
+      "label": "Raise and roll",
+      "doc": "The NPC pays the second stake and rolls one more die."
+    },
+    {
+      "id": "a3",
+      "label": "Stand",
+      "doc": "The NPC pays the second stake but keeps its dice as they are."
+    },
+    {
+      "id": "a4",
+      "label": "Give up",
+      "doc": "The NPC pays nothing more and loses the game to the other side."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "none",
+      "event": "eval",
+      "guard": "!is_npc || seat == 0 || mode > 3",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Only tavern NPCs (kind 0x0a) seated in this game are played by this routine.",
+      "src": "0x00492e5c"
+    },
+    {
+      "from": "*",
+      "to": "a1",
+      "event": "eval",
+      "guard": "mode == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The game has not started for this seat: the NPC opens.",
+      "src": "0x00492ee9"
+    },
+    {
+      "from": "*",
+      "to": "a2",
+      "event": "eval",
+      "guard": "(mode == 1 || mode == 2) && 17 - total >= 6",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "doc": "After a roll: with 11 or less one more die cannot push the sum above 17.",
+      "src": "0x00492f05"
+    },
+    {
+      "from": "*",
+      "to": "a3",
+      "event": "eval",
+      "guard": "(mode == 1 || mode == 2) && total == 17",
+      "actions": [
+        "ret = 3"
+      ],
+      "returns": "3",
+      "doc": "After a roll: exactly 17, the best sum.",
+      "src": "0x00492f15"
+    },
+    {
+      "from": "*",
+      "to": "a2",
+      "event": "eval",
+      "guard": "(mode == 1 || mode == 2) && lucky",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "returns": "2",
+      "doc": "After a roll: close to 17, the NPC gambles. The chance is (17 - total) / 6, raised by up to a quarter by the counter byte at +0x14 or +0x38 of the seat.",
+      "src": "0x00492f5d"
+    },
+    {
+      "from": "*",
+      "to": "a3",
+      "event": "eval",
+      "guard": "mode == 1 || mode == 2",
+      "actions": [
+        "ret = 3"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "returns": "3",
+      "doc": "After a roll: the NPC does not gamble and stands.",
+      "src": "0x00492fce"
+    },
+    {
+      "from": "*",
+      "to": "a3",
+      "event": "eval",
+      "guard": "mode3_stand",
+      "actions": [
+        "ret = 3"
+      ],
+      "returns": "3",
+      "doc": "Already standing: the sum is at 17 or the comparison with the number of opposing dice favours staying in.",
+      "src": "0x00492f8e"
+    },
+    {
+      "from": "*",
+      "to": "a4",
+      "event": "eval",
+      "actions": [
+        "ret = 4"
+      ],
+      "returns": "4",
+      "doc": "Already standing: the comparison with the opponent is unfavourable and the NPC gives up.",
+      "src": "0x00492fda"
+    }
+  ],
+  "notes": [
+    "NEAR_MATCHING in all editions (GOLD 0x00493880, GOLDTL 0x00492e50, GOLDDETL 0x00481d00). Confirmed natively: kind test 0x0a, the two seat tests (+0x0c, +0x30), the field offsets per seat, the jump table at 0x00492ff0 (stage 0, stages 1 and 2 shared, stage 3) and the constants returned.",
+    "The float formulas (threshold in stages 1 and 2, the stage 3 comparison with 1/17 and 3.5) were taken from the C body; the native compare senses were not decoded instruction by instruction.",
+    "The reconstruction calls this blackjack, cards and strategy. It is the dice game: the callers d2_ShowWirtshausDialog.c:359 and 465 pass the answer to gm_ExecuteDiceStage as the next stage, and the 'strategy mode' is the stage field of the seat. See dice-game-player-stage and dice-game-state.",
+    "What the counter byte at +0x14 and +0x38 counts was not established.",
+    "A negative difference (total above 17) also reaches the gamble branch after a roll."
+  ]
+}

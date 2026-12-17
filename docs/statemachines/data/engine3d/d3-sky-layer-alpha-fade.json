@@ -1,0 +1,182 @@
+{
+  "id": "d3-sky-layer-alpha-fade",
+  "title": "Sky layer alpha fade",
+  "level": 3,
+  "parent": "d3-sky-dome-update",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Each sky layer blends its alpha from a start value to a target value. d3_SetSkyLayerTransition starts or cancels a fade, the per frame sky update advances it and stops it at progress 1.",
+  "sources": [
+    {
+      "function": "d3_UpdateAndRenderSky",
+      "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+      "module": "GOLDTL",
+      "va": "0x00459530",
+      "basis": "source"
+    },
+    {
+      "function": "d3_RenderSky",
+      "file": "src/Develop/Units/d3/d3_RenderSky.c",
+      "module": "GOLD",
+      "va": "0x0045d4f0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetSkyLayerTransition",
+      "file": "src/Develop/Units/d3/d3_SetSkyLayerTransition.c",
+      "module": "GOLDTL",
+      "va": "0x00459980",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "progress",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Alpha progress at +0xc in percent."
+    },
+    {
+      "name": "rate",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 1,
+      "max": 100,
+      "doc": "Progress gained per frame in percent; stands for elapsed ticks times the rate at +0x10."
+    },
+    {
+      "name": "from_alpha",
+      "role": "internal",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "Start alpha at +0x28."
+    },
+    {
+      "name": "to_alpha",
+      "role": "internal",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "Target alpha at +0x29."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Target alpha passed to d3_SetSkyLayerTransition."
+    },
+    {
+      "name": "alpha",
+      "role": "output",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "Current alpha at +0x2a."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d3_SetSkyLayerTransition(target, duration != 0)",
+      "doc": "The weather or daylight code asks a sky layer (clouds, night sky) to fade to a new opacity over a given time."
+    },
+    {
+      "id": "snap",
+      "label": "d3_SetSkyLayerTransition(target, duration 0)",
+      "doc": "The same call with duration 0, used to stop a running fade at once."
+    },
+    {
+      "id": "frame",
+      "label": "Sky update",
+      "doc": "The per frame sky update advances every layer."
+    }
+  ],
+  "initial": "steady",
+  "states": [
+    {
+      "id": "steady",
+      "label": "Steady",
+      "doc": "Rate 0, progress 1. Alpha stays at the target."
+    },
+    {
+      "id": "fading",
+      "label": "Fading",
+      "doc": "Rate 1 / duration. Alpha = from + (to - from) * progress, capped at 0xff."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "fading",
+      "event": "start",
+      "actions": [
+        "from_alpha = alpha",
+        "to_alpha = target",
+        "progress = 0"
+      ],
+      "src": "d3_SetSkyLayerTransition.c:14",
+      "doc": "A new fade begins from whatever opacity the layer shows right now, so a fade interrupted halfway does not jump."
+    },
+    {
+      "from": "*",
+      "to": "steady",
+      "event": "snap",
+      "actions": [
+        "from_alpha = alpha",
+        "to_alpha = alpha",
+        "progress = 100"
+      ],
+      "doc": "The target argument is ignored; both ends are set to the current alpha.",
+      "src": "d3_SetSkyLayerTransition.c:20"
+    },
+    {
+      "from": "fading",
+      "to": "steady",
+      "event": "frame",
+      "guard": "progress + rate > 100",
+      "actions": [
+        "progress = 100",
+        "alpha = to_alpha"
+      ],
+      "src": "d3_UpdateAndRenderSky.c:85",
+      "doc": "The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in."
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "frame",
+      "actions": [
+        "progress = progress + rate",
+        "alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)"
+      ],
+      "src": "d3_UpdateAndRenderSky.c:90",
+      "doc": "The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing."
+    },
+    {
+      "from": "steady",
+      "to": "steady",
+      "event": "frame",
+      "actions": [
+        "alpha = to_alpha"
+      ],
+      "src": "d3_UpdateAndRenderSky.c:94",
+      "doc": "No fade is running: the layer keeps its opacity."
+    }
+  ],
+  "notes": [
+    "The same frame step also scrolls the layer: U offset at +4 advances by the scroll rate at +8 times elapsed ticks, modulo 1.",
+    "GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see the struct in d3_RenderSky.c.",
+    "d3_UpdateDaylightPhase reads the current alpha of d3_CloudSkyLayer as the cloud cover factor."
+  ]
+}

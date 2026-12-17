@@ -1,0 +1,618 @@
+{
+  "id": "ai-master-production",
+  "title": "Meister production planning pass",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister. The pass rebuilds the goods plan table, chooses a product, plans its ingredients, removes marks that cannot run, counts workers and tasks, dispatches worker actions and ends with the trade pass. Graveyards use ai_PlanMasterProduction, raw material buildings use ai_RunResourceMaster; the other workshops run one of three functions with their own machines.",
+  "stateVar": "ai_ProductionGoodsPlans[i].flags",
+  "sources": [
+    {
+      "function": "ai_EvaluateMeister",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c",
+      "module": "GOLDTL",
+      "va": "0x0047de50",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_PlanMasterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x00483480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectBuildingGoodsPlan",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+      "module": "GOLDTL",
+      "va": "0x004849b0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_PlanGoodIngredients",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
+      "module": "GOLDTL",
+      "va": "0x004868d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectGoodsResources",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c",
+      "module": "GOLDTL",
+      "va": "0x00485650",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_CalcMeisterWache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
+      "module": "GOLDTL",
+      "va": "0x00480330",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 1 of his flag word +0x1b4 is set."
+    },
+    {
+      "name": "building_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "graveyard, category 0x1d",
+        "1": "raw material building, type category 2",
+        "2": "guard house, thieves or robbers",
+        "3": "bank, warehouse or none",
+        "4": "ordinary workshop",
+        "5": "workshop of category 0xe, 8 or 0x20",
+        "6": "category 0x1f"
+      },
+      "doc": "Which planning function ai_EvaluateMeister selects for the home building."
+    },
+    {
+      "name": "stores_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found the production list and the store records of the building."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The choice phase found a good to produce."
+    },
+    {
+      "name": "flagged_plans",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Number of flag 8 and flag 0x10 marks left in ai_ProductionGoodsPlans after pruning."
+    },
+    {
+      "name": "free_workers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Workers of the building that the pass may reassign."
+    },
+    {
+      "name": "ctx_want",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action context [5]: tasks to hand out, never more than the workers."
+    },
+    {
+      "name": "ctx_avail",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action context [6]: free workers."
+    },
+    {
+      "name": "dispatch_ran",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_DispatchMeisterAction was called in this pass."
+    },
+    {
+      "name": "trade_ran",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_MeisterTrade was called in this pass."
+    }
+  ],
+  "events": [
+    {
+      "id": "evaluate",
+      "label": "ai_EvaluateMeister(meister)",
+      "doc": "The AI evaluates one Meister."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The pass moves on to its next phase inside the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for evaluation",
+      "doc": "No production pass is running for this Meister (workshop master). The next ai_EvaluateMeister call may start one."
+    },
+    {
+      "id": "route",
+      "label": "Pick pass by building",
+      "kind": "choice",
+      "doc": "The evaluation looks at the Meister's home building and chooses which planning function handles it."
+    },
+    {
+      "id": "stores",
+      "label": "Find the building's stores",
+      "kind": "choice",
+      "doc": "The pass looks up the production list and the craft store of the building. Without them nothing can be planned."
+    },
+    {
+      "id": "collect",
+      "label": "Build goods plan table",
+      "machine": "ai-collect-building-goods-plan",
+      "doc": "The Meister (workshop master) takes stock of what the building can make and what it needs for that. ai_CollectBuildingGoodsPlan fills ai_ProductionGoodsPlans (one row per producible good) and ai_ResourceRequests (one row per ingredient) with stock, incoming amounts and a profit ranking."
+    },
+    {
+      "id": "housekeeping",
+      "label": "Staff and upgrade upkeep",
+      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and buys goods for the sales stall."
+    },
+    {
+      "id": "pick-graveyard",
+      "label": "Graveyard Meister chooses product",
+      "machine": "ai-plan-master-production",
+      "doc": "The master of a graveyard (building category 0x1d) decides which good his workers make next. ai_PlanMasterProduction marks its plan row with flag 8."
+    },
+    {
+      "id": "pick-resource",
+      "label": "Resource Meister chooses product",
+      "machine": "ai-run-resource-master",
+      "doc": "The master of a raw material building (type category 2) decides what his workers mine, harvest or make next. ai_RunResourceMaster marks the plan rows with flag 8 or 0x10."
+    },
+    {
+      "id": "ingredients",
+      "label": "Plan ingredient supply",
+      "machine": "ai-plan-good-ingredients",
+      "doc": "The master makes sure the chosen good will not lack ingredients. ai_PlanGoodIngredients walks its four ingredients and decides for each whether to make it here, buy it or flag it as urgent."
+    },
+    {
+      "id": "prune",
+      "label": "Drop marks that cannot run",
+      "machine": "ai-master-production-flag-produce",
+      "doc": "Plan rows keep flag 8 (produce now) only when every ingredient is in the store. Rows that need a fetch job get flag 0x10 instead."
+    },
+    {
+      "id": "count",
+      "label": "Count workers and tasks",
+      "machine": "ai-master-production-task-count",
+      "doc": "Blocked worker actions are cancelled, free workers are counted and the marked plan rows are counted as tasks."
+    },
+    {
+      "id": "gate",
+      "label": "Anything to dispatch",
+      "kind": "choice",
+      "doc": "With no free worker or no task the pass goes straight to trading."
+    },
+    {
+      "id": "dispatch",
+      "label": "Dispatch worker actions",
+      "machine": "ai-meister-action-dispatch",
+      "doc": "Each marked plan row is handed to ai_DispatchMeisterAction with an action kind: 4 produce, 3 or 0x28 for crops, 8 fetch a missing crop, 0x8c for the graveyard's special goods."
+    },
+    {
+      "id": "trade",
+      "label": "Trade pass",
+      "machine": "ai-meister-trade",
+      "doc": "The master sends his carts to buy the requested ingredients and sell finished goods. ai_MeisterCollectTrans and ai_MeisterTrade do this, and every pass ends here."
+    },
+    {
+      "id": "workshop",
+      "label": "Ordinary workshop pass",
+      "machine": "ai-meister-building-update",
+      "doc": "An ordinary workshop gets its orders for goods, workers and carts. ai_UpdateMeisterBuilding runs the whole pass: product choice, ingredients, jobs and trade."
+    },
+    {
+      "id": "workshop-special",
+      "label": "Pass for categories 0xe, 8, 0x20",
+      "machine": "ai-meister-start-production",
+      "doc": "A workshop that needs special goods, which its own workers must fetch, gets its orders. ai_StartMeisterProduction runs the whole pass for categories 0xe, 8 and 0x20."
+    },
+    {
+      "id": "workshop-1f",
+      "label": "Pass for category 0x1f",
+      "machine": "ai-run-workshop-master",
+      "doc": "A building of category 0x1f gets its orders for goods, workers and carts. ai_RunWorkshopMaster runs the whole pass."
+    },
+    {
+      "id": "security-requests",
+      "label": "Weapon and armor requests",
+      "machine": "ai-collect-goods-resources",
+      "doc": "Guard, thief and robber Meister do not produce goods. ai_CollectGoodsResources lists weapons and armor as wanted goods so the trade pass can buy them."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "evaluate",
+      "guard": "eligible",
+      "actions": [
+        "ctx_want = 0",
+        "ctx_avail = 0",
+        "dispatch_ran = 0",
+        "trade_ran = 0"
+      ],
+      "src": "ai_EvaluateMeister.c:77",
+      "doc": "The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 1 of his flag word +0x1b4 is set."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "evaluate",
+      "src": "ai_EvaluateMeister.c:84",
+      "doc": "The Meister is not evaluated this tick: too early in the day, not allowed, or not AI controlled."
+    },
+    {
+      "from": "route",
+      "to": "stores",
+      "guard": "building_kind == 0",
+      "calls": [
+        "ai_PlanMasterProduction"
+      ],
+      "src": "ai_EvaluateMeister.c:117",
+      "doc": "A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction."
+    },
+    {
+      "from": "route",
+      "to": "stores",
+      "guard": "building_kind == 1",
+      "calls": [
+        "ai_RunResourceMaster"
+      ],
+      "src": "ai_EvaluateMeister.c:127",
+      "doc": "A raw material building (type category 2) is planned by ai_RunResourceMaster."
+    },
+    {
+      "from": "route",
+      "to": "security-requests",
+      "guard": "building_kind == 2",
+      "calls": [
+        "ai_CalcMeisterWache",
+        "ai_CalcMeisterDiebe",
+        "ai_CalcMeisterRaeuber"
+      ],
+      "src": "ai_EvaluateMeister.c:132",
+      "doc": "Guard house (category 0x13), thieves (4) and robbers (0x10) run their own ai_CalcMeister function, which calls ai_CollectGoodsResources before trading."
+    },
+    {
+      "from": "route",
+      "to": "workshop-special",
+      "guard": "building_kind == 5",
+      "calls": [
+        "ai_StartMeisterProduction"
+      ],
+      "src": "ai_EvaluateMeister.c:114",
+      "doc": "The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20."
+    },
+    {
+      "from": "route",
+      "to": "workshop-1f",
+      "guard": "building_kind == 6",
+      "calls": [
+        "ai_RunWorkshopMaster"
+      ],
+      "src": "ai_EvaluateMeister.c:120",
+      "doc": "The building is a workshop of category 0x1f."
+    },
+    {
+      "from": "route",
+      "to": "workshop",
+      "guard": "building_kind == 4",
+      "calls": [
+        "ai_UpdateMeisterBuilding"
+      ],
+      "src": "ai_EvaluateMeister.c:123",
+      "doc": "Any other workshop of type category 1 or 4."
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "calls": [
+        "ai_CalcMeisterBank",
+        "ai_CalcMeisterLager"
+      ],
+      "src": "ai_EvaluateMeister.c:140",
+      "doc": "Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none."
+    },
+    {
+      "from": "workshop",
+      "to": "idle",
+      "event": "step",
+      "src": "ai_EvaluateMeister.c:123",
+      "doc": "The workshop's pass is complete."
+    },
+    {
+      "from": "workshop-special",
+      "to": "idle",
+      "event": "step",
+      "src": "ai_EvaluateMeister.c:114",
+      "doc": "The workshop's pass is complete."
+    },
+    {
+      "from": "workshop-1f",
+      "to": "idle",
+      "event": "step",
+      "src": "ai_EvaluateMeister.c:120",
+      "doc": "The building's pass is complete."
+    },
+    {
+      "from": "stores",
+      "to": "collect",
+      "guard": "stores_found && building_kind == 0",
+      "calls": [
+        "gm_QueryEntities",
+        "ai_CollectBuildingGoodsPlan"
+      ],
+      "src": "0x004834e3",
+      "doc": "The graveyard has a production list (query type 0xff) and a craft store (0x2a), so the plan table is built."
+    },
+    {
+      "from": "stores",
+      "to": "collect",
+      "guard": "stores_found",
+      "calls": [
+        "gm_QueryEntities",
+        "ai_CollectBuildingGoodsPlan"
+      ],
+      "src": "0x0047f73e",
+      "doc": "The raw material building has its production list, craft store and third store (query type 0xfe), so the plan table is built."
+    },
+    {
+      "from": "stores",
+      "to": "idle",
+      "src": "0x004834b3",
+      "doc": "A store record is missing. The function returns without planning or trading."
+    },
+    {
+      "from": "collect",
+      "to": "housekeeping",
+      "event": "step",
+      "guard": "building_kind == 0",
+      "calls": [
+        "ai_TryHireWorker",
+        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_RequestAusbauUpgrade",
+        "ai_BuyStallGoods",
+        "ai_FlagWorkerTrainingNeeded",
+        "ai_SendAction0x8f",
+        "gm_UpdateWorkerArrival"
+      ],
+      "src": "0x004834e9",
+      "doc": "Graveyard upkeep: hire a worker, request slot and extension upgrades, restock the stall, flag workers for training, send action 0x8f and update arriving workers."
+    },
+    {
+      "from": "collect",
+      "to": "housekeeping",
+      "event": "step",
+      "calls": [
+        "ai_ManageMeisterWorkers",
+        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_RequestAusbauUpgrade",
+        "ai_BuyStallGoods"
+      ],
+      "src": "0x0047f7fd",
+      "doc": "Raw material building upkeep: goods that are ingredients of another local good get flag 4, then workers are managed, upgrades requested and the stall restocked."
+    },
+    {
+      "from": "housekeeping",
+      "to": "pick-graveyard",
+      "event": "step",
+      "guard": "building_kind == 0",
+      "src": "0x00483518",
+      "doc": "The graveyard Meister reads the hour and starts choosing a product."
+    },
+    {
+      "from": "housekeeping",
+      "to": "pick-resource",
+      "event": "step",
+      "src": "0x0047f81e",
+      "doc": "The resource Meister runs his one time setup, takes over an existing kind 9 action and starts choosing a product."
+    },
+    {
+      "from": "pick-graveyard",
+      "to": "ingredients",
+      "event": "step",
+      "guard": "picked",
+      "calls": [
+        "ai_PlanGoodIngredients"
+      ],
+      "src": "0x004835b5",
+      "doc": "A good was chosen. Its ingredient requests are planned and the good is remembered in f_1bc."
+    },
+    {
+      "from": "pick-graveyard",
+      "to": "prune",
+      "event": "step",
+      "src": "0x00483b49",
+      "doc": "No good qualifies. f_1bc is set to 0 and the pass continues with restocking only."
+    },
+    {
+      "from": "pick-resource",
+      "to": "ingredients",
+      "event": "step",
+      "guard": "picked",
+      "calls": [
+        "ai_PlanGoodIngredients"
+      ],
+      "src": "0x0047fc59",
+      "doc": "A good was chosen by the owner's wish, the ranked scan or the fallback scan. Its ingredient requests are planned."
+    },
+    {
+      "from": "pick-resource",
+      "to": "prune",
+      "event": "step",
+      "src": "0x0047fd32",
+      "doc": "No good qualifies in any of the three scans."
+    },
+    {
+      "from": "ingredients",
+      "to": "prune",
+      "event": "step",
+      "guard": "building_kind == 0",
+      "calls": [
+        "ai_RequestProductionGoods",
+        "ai_PlanResourceRestock"
+      ],
+      "src": "0x00483b79",
+      "doc": "Graveyard: empty storage slots of goods not in production are cleared, cheap ingredients are restocked, then flag 8 is removed from rows with a missing ingredient or with class flag 0x400."
+    },
+    {
+      "from": "ingredients",
+      "to": "prune",
+      "event": "step",
+      "src": "0x0047fd6f",
+      "doc": "Resource building: flag 8 is removed from rows with a missing ingredient. A crop (object kind 0x17) that is not in the store trades flag 8 for flag 0x10."
+    },
+    {
+      "from": "prune",
+      "to": "count",
+      "event": "step",
+      "guard": "building_kind == 0",
+      "actions": [
+        "ctx_avail = free_workers",
+        "ctx_want = min(flagged_plans, free_workers)"
+      ],
+      "calls": [
+        "ai_CancelBlockedActions",
+        "he_AssignActionSlot",
+        "ai_StartGrabpflege"
+      ],
+      "src": "0x00483cf1",
+      "doc": "Graveyard: blocked actions of kind 4 are cancelled, workers that are idle or on a kind 4 action are counted, grave care (Grabpflege) is started."
+    },
+    {
+      "from": "prune",
+      "to": "count",
+      "event": "step",
+      "actions": [
+        "ctx_avail = free_workers",
+        "ctx_want = min(flagged_plans, free_workers)"
+      ],
+      "calls": [
+        "ai_CancelBlockedActions",
+        "he_AssignActionSlot"
+      ],
+      "src": "0x0047fe45",
+      "doc": "Resource building: blocked actions of kinds 4, 8 and 3 are cancelled and workers not on a kind 0x28 action are counted."
+    },
+    {
+      "from": "count",
+      "to": "gate",
+      "event": "step",
+      "src": "0x00483dd0",
+      "doc": "The task count is clamped to the worker count and both are stored in the action context."
+    },
+    {
+      "from": "gate",
+      "to": "trade",
+      "guard": "ctx_avail == 0 || ctx_want == 0",
+      "src": "0x00483ddc",
+      "doc": "No free worker or no marked plan row: nothing is dispatched."
+    },
+    {
+      "from": "gate",
+      "to": "dispatch",
+      "actions": [
+        "dispatch_ran = 1"
+      ],
+      "src": "0x00483dea",
+      "doc": "Workers and tasks exist, so the action context is filled in and the plan table is walked."
+    },
+    {
+      "from": "dispatch",
+      "to": "trade",
+      "event": "step",
+      "calls": [
+        "ai_DispatchMeisterAction",
+        "ai_RequestProductionGoods"
+      ],
+      "src": "0x00483e13",
+      "doc": "Every marked row was passed to ai_DispatchMeisterAction. The resource pass also clears empty storage slots here."
+    },
+    {
+      "from": "security-requests",
+      "to": "trade",
+      "event": "step",
+      "calls": [
+        "ai_PlanMeisterSupplies",
+        "ai_ArmMeisterWorkers",
+        "ai_MeisterCollectTrans",
+        "ai_MeisterTrade"
+      ],
+      "src": "0x00480395",
+      "doc": "The weapon and armor requests are sized, workers are armed and the trade pass buys what is missing."
+    },
+    {
+      "from": "trade",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "trade_ran = 1"
+      ],
+      "calls": [
+        "ai_MeisterCollectTrans",
+        "ai_MeisterTrade"
+      ],
+      "src": "0x00483eda",
+      "doc": "Transports are collected and goods bought and sold. The pass is over until the next evaluation."
+    }
+  ],
+  "notes": [
+    "Goods plan flags (ai_ProductionGoodsPlans[i].flags, +0x54) written by this pass: 8 produce now, 0x10 fetch job, 2 wanted as ingredient, 4 not a direct product, class bits 0x20, 0x40, 0x200, 0x400. Counters: ai_ProductionGoodsCount (0x100b0ac), ai_ResourceCount (0x100b0a8).",
+    "Actions dispatched: graveyard pass 4 and 0x8c. Resource pass 8, 3, 4 and 0x28. Kinds 0x14 and 0x15 are not dispatched by the five functions covered here. ai_CollectBuildingGoodsPlan only counts running actions of kinds 0x14, 0x15 and 0x8c.",
+    "Action context passed to ai_DispatchMeisterAction, nine ints: [0] action kind, [1] Meister entity, [2] goods plan row, [3] craft store record, [4] 0 in the graveyard pass and the third store record in the resource pass, [5] task count clamped to the worker count, [6] free worker count, [7] and [8] counters started at 0 for the dispatcher.",
+    "ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.",
+    "ai_PlanMasterProduction, ai_RunResourceMaster and ai_PlanGoodIngredients are SIZE_MISMATCH. Their control flow was read from GOLDTL native code and agrees with the C source except for one jump in ai_RunResourceMaster (see ai-run-resource-master).",
+    "The trade state links to ai-meister-trade. ai_CancelBlockedActions is listed in calls only.",
+    "The resource pass can leave without trading when the scene record of a category 0xb building is missing (0x00480024). The top machine does not model that exit, ai-run-resource-master does.",
+    "ai_CollectBuildingGoodsPlan is also called by ai_StartMeisterProduction, ai_RunWorkshopMaster and ai_UpdateMeisterBuilding (C call sites, not covered here).",
+    "The call from ai_CalcMeisterWache was confirmed natively at 0x00480370. The calls from ai_CalcMeisterDiebe (0x0048144b) and ai_CalcMeisterRaeuber (0x00482407) are documented in ai-collect-goods-resources."
+  ]
+}

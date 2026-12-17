@@ -1,0 +1,158 @@
+{
+  "id": "alchemy-essence-component",
+  "title": "Alchemy essence setter",
+  "level": 4,
+  "parent": "alchemy-command-dispatch",
+  "subsystem": "crafts",
+  "kind": "dispatcher",
+  "summary": "ahm_ApplyColorComponent stores one of the four essence values of a laboratory. The command carries a component index 0 to 3 and a fraction; the byte written is the fraction times gm_CharacterStatScale.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_ApplyColorComponent",
+      "module": "GOLDTL",
+      "va": "0x004ee790",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c",
+      "function": "ahm_RequestApplyColorComponent",
+      "module": "GOLDTL",
+      "va": "0x004ee6d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "component",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Which of the four essences of the laboratory is set (0 to 3, command field +8)."
+    },
+    {
+      "name": "written",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "8": "essence 0",
+        "9": "essence 1",
+        "10": "essence 2",
+        "11": "essence 3"
+      },
+      "doc": "Record offset of the byte written, -1 for none."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether the laboratory was changed: 1 an essence value was stored, 0 nothing."
+    }
+  ],
+  "events": [
+    {
+      "id": "apply",
+      "label": "ahm_ApplyColorComponent(cmd, record)",
+      "doc": "The dispatcher hands over an ahm_APPLY_COLOR_COMPONENT command."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No essence command is being applied."
+    },
+    {
+      "id": "sw",
+      "label": "switch (component)",
+      "doc": "The component index selects which of the four essence bytes is replaced.",
+      "kind": "choice"
+    },
+    {
+      "id": "set",
+      "label": "Essence stored",
+      "doc": "One essence byte of the laboratory was replaced. Essence 0 shortens research, essence 1 scales the recipe bonus and essence 2 limits the number of recipes and speeds research; the role of essence 3 was not found in the files read."
+    },
+    {
+      "id": "bad",
+      "label": "Unknown component",
+      "doc": "The index is not 0 to 3. Nothing is written and the command is reported as failed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "sw",
+      "event": "apply",
+      "actions": [
+        "written = -1",
+        "ret = 0"
+      ],
+      "doc": "An essence command reaches its handler.",
+      "src": "alchemistry_logic.c:612"
+    },
+    {
+      "from": "sw",
+      "to": "set",
+      "guard": "component == 0",
+      "actions": [
+        "written = 8",
+        "ret = 1"
+      ],
+      "doc": "Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half.",
+      "src": "alchemistry_logic.c:615"
+    },
+    {
+      "from": "sw",
+      "to": "set",
+      "guard": "component == 1",
+      "actions": [
+        "written = 9",
+        "ret = 1"
+      ],
+      "doc": "Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress.",
+      "src": "alchemistry_logic.c:619"
+    },
+    {
+      "from": "sw",
+      "to": "set",
+      "guard": "component == 2",
+      "actions": [
+        "written = 10",
+        "ret = 1"
+      ],
+      "doc": "Essence 2 is set. It decides how many of the six recipe slots may be used.",
+      "src": "alchemistry_logic.c:623"
+    },
+    {
+      "from": "sw",
+      "to": "set",
+      "guard": "component == 3",
+      "actions": [
+        "written = 11",
+        "ret = 1"
+      ],
+      "doc": "Essence 3 is set. Its use was not found in the files read.",
+      "src": "alchemistry_logic.c:627"
+    },
+    {
+      "from": "sw",
+      "to": "bad",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "An index outside 0 to 3 is ignored.",
+      "src": "alchemistry_logic.c:630"
+    }
+  ],
+  "notes": [
+    "ahm_RequestApplyColorComponent clamps the fraction to 0.0..1.0 before sending.",
+    "Readers divide the byte by 252 (ahm_GetRecipeQuality, 1/252 = 0.003968254).",
+    "The code calls these values colour components; the load and score code calls them essences."
+  ]
+}

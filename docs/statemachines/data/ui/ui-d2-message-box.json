@@ -1,0 +1,246 @@
+{
+  "id": "ui-d2-message-box",
+  "title": "Modal message box",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Generic modal message box. The flag word picks the form, the frame mask, an optional progress gauge and an optional timeout. Button action 2 returns 1, button action 1 returns 0, a right click closes with the current result. A global lock stops a second box from opening while one runs.",
+  "sources": [
+    {
+      "function": "d2_RunMessageBox",
+      "file": "src/Develop/Units/d2.v1/d2_RunMessageBox.c",
+      "module": "GOLDTL",
+      "va": "0x00526660",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_RunMsgBoxActiveLock is already set by an outer call."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Second argument. 2 autosize, 0x10 big, 0x20 very big, 8 wait mask 0x717c6, 0x80 gauge, 4 timeout, 0x40 bring to front each frame."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "layout",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "misc\\Messagebox",
+        "2": "misc\\Messagebox_Autosize",
+        "3": "misc\\Messagebox_BIG",
+        "4": "misc\\Messagebox_VERY_BIG"
+      },
+      "doc": "Form loaded."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value n."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunMessageBox(text, flags)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "button-yes",
+      "label": "Button action 2",
+      "doc": "The player presses the confirming button."
+    },
+    {
+      "id": "button-no",
+      "label": "Button action 1",
+      "doc": "The player presses the rejecting button."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "timeout",
+      "label": "gm_GameTicks passes start + 0x1f4",
+      "doc": "Only acts with flag 4."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "check-lock",
+      "label": "Lock check",
+      "kind": "choice",
+      "machine": "ui-d2-message-box-active-lock",
+      "doc": "The game makes sure no other message box is already on screen."
+    },
+    {
+      "id": "open",
+      "label": "Box loop",
+      "doc": "The player sees the message and its buttons. Game input behind it is blocked. All controls of the window except type 0x40 are in one radio group, updated every frame. With flag 0x80 a gauge shows elapsed ticks out of 0x1f4."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The box is gone and the caller receives the answer: 1 for yes or OK, 0 otherwise. Lock cleared, radio group cleared, form destroyed, returns n."
+    },
+    {
+      "id": "refused",
+      "label": "Refused, returns 0",
+      "kind": "final",
+      "doc": "Another message box was already open, so this one was dropped and counts as answered with 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check-lock",
+      "event": "enter",
+      "actions": [
+        "result = 0",
+        "layout = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunMessageBox.c:56",
+      "doc": "Some part of the game wants to show a message or ask a yes or no question."
+    },
+    {
+      "from": "check-lock",
+      "to": "refused",
+      "guard": "locked",
+      "src": "d2_RunMessageBox.c:59",
+      "doc": "A message box is already running. The new request is ignored."
+    },
+    {
+      "from": "check-lock",
+      "to": "open",
+      "actions": [
+        "layout = (flags & 2) ? 2 : (flags & 0x10) ? 3 : (flags & 0x20) ? 4 : 1"
+      ],
+      "src": "d2_RunMessageBox.c:63",
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CenterDialogWindows",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "The box opens in the size the caller asked for and takes the lock."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "button-yes",
+      "actions": [
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMessageBox.c:114",
+      "doc": "The player presses the yes or OK button."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "button-no",
+      "actions": [
+        "result = 0",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMessageBox.c:109",
+      "doc": "The player presses the no or cancel button."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMessageBox.c:118",
+      "doc": "The player right clicks. The box closes with whatever answer was set so far, normally 0."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "timeout",
+      "guard": "flags & 4",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMessageBox.c:124",
+      "doc": "A timed box has been up for 0x1f4 game ticks and closes by itself."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "timeout",
+      "src": "d2_RunMessageBox.c:123",
+      "doc": "Time passes on a box without the timeout flag. It stays open. Without flag 4 the elapsed time only moves the gauge."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunMessageBox.c:129",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunMessageBox.c:102",
+      "calls": [
+        "d2_UpdateRadioGroup",
+        "d2_BringFormToFront",
+        "d2_SetElementValue"
+      ],
+      "doc": "A frame passes. The button highlight is updated and a timed box advances its progress bar."
+    }
+  ],
+  "notes": [
+    "The frame mask is main_LoopFlags without bits 0x38, or 0x717c6 with flag 8.",
+    "Only GOLDTL and GOLDDETL addresses exist for this function."
+  ]
+}

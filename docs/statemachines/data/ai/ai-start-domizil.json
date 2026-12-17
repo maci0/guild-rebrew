@@ -1,0 +1,341 @@
+{
+  "id": "ai-start-domizil",
+  "title": "AI method 0x40 Domizil (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x40: build or enlarge the country seat (Domizil). With an existing building it orders the next level (below level 3), otherwise it prepares a site for a new one. When 95% of the actor's stock value falls short by less than a quarter of the price, the callback asks the loan method for the difference.",
+  "sources": [
+    {
+      "function": "ai_StartDomizil",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartDomizil.c",
+      "module": "GOLDTL",
+      "va": "0x0048d6c0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckDomizilActionState returns nonzero. It also yields the existing building, if any."
+    },
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x40."
+    },
+    {
+      "name": "build_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An active action 0xd (building in progress) of the actor exists."
+    },
+    {
+      "name": "has_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The eligibility check returned an existing building."
+    },
+    {
+      "name": "upgradable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Prototype level of the building is at most 2 and flag bits 0x41 at +0x5a are clear."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite returns nonzero."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "Upgrade: 0.3 * gm_GetTypeProductValue(next type). New: gm_CalcBuildingCost(actor, 0x4b)."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "0.95 * gm_SumQueryEntryValues(actor+0x178, active town)."
+    },
+    {
+      "name": "loan_ret",
+      "role": "input",
+      "type": "int",
+      "init": 51,
+      "doc": "Return value of ai_StartKreditNehmen(0x40, actor, 0, ...)."
+    },
+    {
+      "name": "shortfall",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount written to the loan request (type 0x12)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartDomizil. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartDomizil()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Eligible, top-level, nothing under construction?",
+      "doc": "The actor must qualify for this building, the call must be its own or top-level, and no building project (action 0xd) may be running for the actor.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-have",
+      "label": "Building exists?",
+      "doc": "An existing building is upgraded. Without one a new building of type 0x4b is planned.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-up-site",
+      "label": "Upgrade: site and funds?",
+      "doc": "The build site must be prepared and the price is compared with 95% of the actor's stock value.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-new-site",
+      "label": "New building: site and funds?",
+      "doc": "The build site must be prepared and the price is compared with 95% of the actor's stock value.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-loan",
+      "label": "Ask for a loan",
+      "doc": "The loan method is called directly with a shortfall request. Its answer becomes the answer of this callback.",
+      "kind": "choice",
+      "machine": "ai-start-kredit-nehmen"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x40 or 0x33)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0048d6c0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0048d6c0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0048d6c0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "!eligible || phase != 0 || (action != 0x40 && action != 0) || build_active",
+      "calls": [
+        "gm_CheckDomizilActionState",
+        "he_StartHandlungSearch"
+      ],
+      "returns": "0",
+      "src": "0x0048d6c0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-have",
+      "src": "0x0048d6c0",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-have",
+      "to": "c-up-site",
+      "guard": "has_building && upgradable",
+      "calls": [
+        "gm_GetTypeProductValue",
+        "ai_PrepareBuildSite"
+      ],
+      "doc": "The building can grow one level. The upgrade costs 30% of the next type's value.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-have",
+      "to": "rejected",
+      "guard": "has_building",
+      "returns": "0",
+      "doc": "The building is already at level 3, or it is burning or under construction.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-have",
+      "to": "c-new-site",
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
+      "doc": "The actor has no such building and looks for a place to build one.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-up-site",
+      "to": "rejected",
+      "guard": "!site_ok",
+      "returns": "0",
+      "doc": "The country seat cannot be enlarged, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-up-site",
+      "to": "selected",
+      "guard": "price <= funds",
+      "actions": [
+        "ret = 0x40"
+      ],
+      "calls": [
+        "gm_SumQueryEntryValues"
+      ],
+      "returns": "0x40",
+      "doc": "The actor can pay. The build order and the site record are returned.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-up-site",
+      "to": "c-loan",
+      "guard": "(price - funds) * 4 < price",
+      "actions": [
+        "shortfall = price - funds"
+      ],
+      "doc": "Less than a quarter of the price is missing, so the actor tries to borrow the difference.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-up-site",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Too much money is missing for a loan to make sense.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-new-site",
+      "to": "rejected",
+      "guard": "!site_ok",
+      "returns": "0",
+      "doc": "The country seat cannot be built, because ai_PrepareBuildSite finds no usable site. The plan is dropped for this turn.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-new-site",
+      "to": "selected",
+      "guard": "price <= funds",
+      "actions": [
+        "ret = 0x40"
+      ],
+      "calls": [
+        "gm_SumQueryEntryValues"
+      ],
+      "returns": "0x40",
+      "doc": "The actor can pay. The build order and the site record are returned.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-new-site",
+      "to": "c-loan",
+      "guard": "(price - funds) * 4 < price",
+      "actions": [
+        "shortfall = price - funds"
+      ],
+      "doc": "Less than a quarter of the price is missing, so the actor tries to borrow the difference.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-new-site",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Too much money is missing for a loan to make sense.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-loan",
+      "to": "selected",
+      "guard": "loan_ret != 0",
+      "actions": [
+        "ret = loan_ret"
+      ],
+      "calls": [
+        "ai_StartKreditNehmen"
+      ],
+      "doc": "A lender offers enough. The actor will take the loan (method 0x33) this turn and build later.",
+      "src": "0x0048d6c0"
+    },
+    {
+      "from": "c-loan",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No lender covers the shortfall.",
+      "src": "0x0048d6c0"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil.c (lines 30..90) shows the same control flow."
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "id": "game-client",
+  "title": "The game from start to exit",
+  "level": 0,
+  "parent": null,
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "What a player goes through: the program starts, the main menu offers a game, a network game meets in the lobby, a world is set up, rounds are played until the session ends, and the program returns to the menu or closes. Each state opens the detailed machine behind it.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
+      "function": "WinMain",
+      "module": "GOLDTL",
+      "va": "0x00544c50",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+      "function": "main_RunGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005438c0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "startup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Window, runtime, display device and engine could all be started."
+    },
+    {
+      "name": "network_game",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player chose a game over the network in the main menu (mode bit 0x04 or 0x40)."
+    },
+    {
+      "name": "world_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The city file, savegame or network data could be loaded."
+    },
+    {
+      "name": "leave_game",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player asked to leave the session, or the session was stopped (main_ExitGameLoopFlag)."
+    },
+    {
+      "name": "rounds",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of rounds played in this session. The session ends at 800 (0x320).",
+      "min": 0,
+      "max": 800
+    },
+    {
+      "name": "exit_code",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Value the program returns to Windows: 1 after a normal end, 0 after a failed start, -1 while it runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "ready",
+      "label": "step done",
+      "doc": "The work of the current state is finished and its function returned."
+    },
+    {
+      "id": "choose-game",
+      "label": "player picks a game",
+      "doc": "The player starts a new game, loads one or joins a network game in the main menu."
+    },
+    {
+      "id": "quit",
+      "label": "player quits",
+      "doc": "The player chooses to leave the program in the main menu."
+    },
+    {
+      "id": "cancel",
+      "label": "lobby left",
+      "doc": "The player leaves the lobby before the game starts, or the connection is lost."
+    },
+    {
+      "id": "end-round",
+      "label": "round end requested",
+      "doc": "The day is over and the round end is requested, by the clock or by the player."
+    }
+  ],
+  "initial": "starting",
+  "states": [
+    {
+      "id": "starting",
+      "label": "Program start",
+      "doc": "Windows started the game. Settings are read, then window, sound, texts and 3D engine come up.",
+      "machine": "app-winmain-program-flow"
+    },
+    {
+      "id": "menu",
+      "label": "Main menu",
+      "doc": "The player chooses between a new game, a savegame, a network game, options and leaving.",
+      "machine": "map-ui-session"
+    },
+    {
+      "id": "lobby",
+      "label": "Network lobby",
+      "doc": "The players of a network game meet, pick their dynasty data and report that they are ready.",
+      "machine": "lobby-overview"
+    },
+    {
+      "id": "setup",
+      "label": "World setup",
+      "doc": "The town, its people, buildings and goods are loaded or created behind the loading screen.",
+      "machine": "app-game-session"
+    },
+    {
+      "id": "playing",
+      "label": "Playing a round",
+      "doc": "One round of the game. The player walks through the town, trades, builds and plots while the clock runs.",
+      "machine": "app-round-loop"
+    },
+    {
+      "id": "round-end",
+      "label": "Round end",
+      "doc": "The round summary is shown. Elections, upkeep, ageing and all other effects of a finished round are applied.",
+      "machine": "round-update"
+    },
+    {
+      "id": "closing",
+      "label": "Session teardown",
+      "doc": "The world is removed from memory and the player returns to the menu.",
+      "machine": "gm-world-tables-lifecycle"
+    },
+    {
+      "id": "closed",
+      "label": "Program closed",
+      "doc": "The program has ended normally.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Start failed",
+      "doc": "The program ended because a part of it could not be started.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "starting",
+      "to": "menu",
+      "event": "ready",
+      "guard": "startup_ok",
+      "calls": [
+        "main_Menue"
+      ],
+      "doc": "Everything is running, so the main menu appears."
+    },
+    {
+      "from": "starting",
+      "to": "failed",
+      "event": "ready",
+      "guard": "!startup_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "A part of the program could not start. The game shuts down again."
+    },
+    {
+      "from": "menu",
+      "to": "lobby",
+      "event": "choose-game",
+      "guard": "network_game",
+      "doc": "A network game first gathers its players."
+    },
+    {
+      "from": "menu",
+      "to": "setup",
+      "event": "choose-game",
+      "guard": "!network_game",
+      "calls": [
+        "main_RunGameLoop"
+      ],
+      "doc": "A local game goes straight to the loading screen."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "quit",
+      "actions": [
+        "exit_code = 1"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "The player leaves the game and the program shuts down."
+    },
+    {
+      "from": "lobby",
+      "to": "setup",
+      "event": "ready",
+      "doc": "All players are ready and the server starts the game."
+    },
+    {
+      "from": "lobby",
+      "to": "menu",
+      "event": "cancel",
+      "doc": "The player gives up waiting or loses the connection and is back in the menu."
+    },
+    {
+      "from": "setup",
+      "to": "playing",
+      "event": "ready",
+      "guard": "world_ok",
+      "actions": [
+        "rounds = 0"
+      ],
+      "calls": [
+        "gm_BeginPlayerTurn",
+        "d2_RunWorldHudLoop"
+      ],
+      "doc": "The world is complete and the first round begins."
+    },
+    {
+      "from": "setup",
+      "to": "failed",
+      "event": "ready",
+      "guard": "!world_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "The world could not be loaded. The game shuts its engine down."
+    },
+    {
+      "from": "playing",
+      "to": "round-end",
+      "event": "end-round",
+      "actions": [
+        "rounds = rounds + 1"
+      ],
+      "calls": [
+        "gm_RunRoundUpdate"
+      ],
+      "doc": "The day is over. The world stops and the round is settled."
+    },
+    {
+      "from": "round-end",
+      "to": "playing",
+      "event": "ready",
+      "guard": "!leave_game && rounds < 800",
+      "calls": [
+        "gm_BeginPlayerTurn"
+      ],
+      "doc": "The next round begins for the player."
+    },
+    {
+      "from": "round-end",
+      "to": "closing",
+      "event": "ready",
+      "guard": "leave_game || rounds >= 800",
+      "calls": [
+        "gm_ShutdownGameRuntime"
+      ],
+      "doc": "The player left the game, or the last possible round is over."
+    },
+    {
+      "from": "closing",
+      "to": "menu",
+      "event": "ready",
+      "doc": "The session is gone and the main menu is shown again."
+    }
+  ],
+  "notes": [
+    "This machine joins the main steps of WinMain, main_RunGameLoop and the round loop and leaves out the error paths between them. The linked machines contain every branch."
+  ]
+}

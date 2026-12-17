@@ -1,0 +1,498 @@
+{
+  "id": "cm-sell-objekt",
+  "title": "Object sale and transfer (command 0x11)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Command 0x11 moves a number of objects of one prototype from a source owner to a target owner and, when a unit price is given, moves credits the other way. Either side may be -1 for 'none'. The handler validates the source, then the target, then the sale limit and capacity, and only then changes anything.",
+  "sources": [
+    {
+      "function": "cm_ExSellObjekt",
+      "module": "SERVER",
+      "va": "0x1000d930",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ChkSellObjekt",
+      "module": "SERVER",
+      "va": "0x1000cbd0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_src",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Source id at +0x14 is not -1."
+    },
+    {
+      "name": "has_dst",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Target id at +0x10 is not -1."
+    },
+    {
+      "name": "src_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The giver id resolves to a record."
+    },
+    {
+      "name": "src_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A dynamic source object has a parent owner."
+    },
+    {
+      "name": "obj_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The prototype is in the source's object list."
+    },
+    {
+      "name": "enough",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The source holds at least the requested amount."
+    },
+    {
+      "name": "dst_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The receiver id resolves to a record."
+    },
+    {
+      "name": "storage_room",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_eval_SlotVoll leaves room for the amount."
+    },
+    {
+      "name": "dst_credits",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Target owner can pay amount times unit price."
+    },
+    {
+      "name": "limit_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sale limit test for storage sources passes."
+    },
+    {
+      "name": "inv_room",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckInventoryCapacity for a character target."
+    },
+    {
+      "name": "src_emptied",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The source count drops to 0."
+    },
+    {
+      "name": "room_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Prototype category 2 or 6, an object that lives in a building."
+    },
+    {
+      "name": "src_is_geb",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The giver is a Gebaeude (building)."
+    },
+    {
+      "name": "dst_is_geb",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The receiver is a Gebaeude (building)."
+    },
+    {
+      "name": "dst_has_obj",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The target already holds the prototype."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Creating the room or the new stack of wares succeeded."
+    },
+    {
+      "name": "reason",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "source owner id invalid (log 0x2c05)",
+        "2": "source object has no owner (log 0x2c2f)",
+        "3": "object not at source (log 0x2c53)",
+        "4": "not enough objects at source",
+        "5": "target owner id invalid (log 0x2cdd)",
+        "6": "Lager voll, storage full (log 0x2d1b)",
+        "7": "not enough credits at target (log 0x2d4f)",
+        "8": "Verkaufslimit, sale limit exceeded (log 0x2d79)",
+        "9": "target inventory has no room",
+        "10": "source is not a building (log 0x2def)",
+        "11": "room allocation failed (log 0x2e39)",
+        "12": "target is not a building (log 0x2e45)",
+        "13": "object allocation failed (log 0x2e5d)"
+      },
+      "doc": "Why the command was rejected. Numbers are for this page only."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No trade is being handled."
+    },
+    {
+      "id": "src",
+      "label": "Validate source",
+      "kind": "choice",
+      "doc": "Checks the seller's side: does the giver exist and hold enough of the ware."
+    },
+    {
+      "id": "dst",
+      "label": "Validate target",
+      "kind": "choice",
+      "doc": "Checks the buyer's side: does the receiver exist, has room, and can pay."
+    },
+    {
+      "id": "limits",
+      "label": "Sale limit and capacity",
+      "kind": "choice",
+      "doc": "Checks rules that concern both sides: how much a storage may sell and how much a character can carry."
+    },
+    {
+      "id": "take",
+      "label": "Take from source",
+      "doc": "The wares leave the seller and the seller is paid. Decrements the source count. A count of 0 removes the object. With a price, credits are added to the source owner and its sales statistics are updated.",
+      "kind": "choice"
+    },
+    {
+      "id": "give",
+      "label": "Give to target",
+      "doc": "The wares arrive at the buyer and the buyer pays. Adds to the existing object or allocates one. With a price, credits are taken from the target owner.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Done, status 1",
+      "doc": "The trade is complete. With a target, the result kind is 3 and the pointer is the target object."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns 1",
+      "doc": "The trade does not happen. On the server the reason is logged; the player's request ends as failed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "src",
+      "event": "exec",
+      "actions": [
+        "reason = 0"
+      ],
+      "src": "command.c:3633",
+      "doc": "A trade or hand-over command arrives."
+    },
+    {
+      "from": "src",
+      "to": "dst",
+      "guard": "!has_src",
+      "src": "command.c:3725",
+      "doc": "There is no giver: the wares come from nowhere, as when goods are granted."
+    },
+    {
+      "from": "src",
+      "to": "rejected",
+      "guard": "!src_found",
+      "actions": [
+        "reason = 1",
+        "ret = 1"
+      ],
+      "src": "command.c:3649",
+      "doc": "The seller does not exist, so there is no trade."
+    },
+    {
+      "from": "src",
+      "to": "rejected",
+      "guard": "!src_owner",
+      "actions": [
+        "reason = 2",
+        "ret = 1"
+      ],
+      "src": "command.c:3676",
+      "doc": "The ware to sell belongs to nobody."
+    },
+    {
+      "from": "src",
+      "to": "rejected",
+      "guard": "!obj_found",
+      "actions": [
+        "reason = 3",
+        "ret = 1"
+      ],
+      "src": "command.c:3693",
+      "doc": "The giver does not have this ware."
+    },
+    {
+      "from": "src",
+      "to": "rejected",
+      "guard": "!enough",
+      "actions": [
+        "reason = 4",
+        "ret = 1"
+      ],
+      "doc": "The giver has fewer than asked for. Also command.c:3707 for storage sources, which count through gm_GetMsgField.",
+      "src": "command.c:3719"
+    },
+    {
+      "from": "src",
+      "to": "dst",
+      "src": "command.c:3725",
+      "doc": "The seller exists and has enough of the ware. Now the buyer is checked."
+    },
+    {
+      "from": "dst",
+      "to": "limits",
+      "guard": "!has_dst",
+      "src": "command.c:3797",
+      "doc": "There is no receiver: the wares are simply removed, as when goods are consumed."
+    },
+    {
+      "from": "dst",
+      "to": "rejected",
+      "guard": "!dst_found",
+      "actions": [
+        "reason = 5",
+        "ret = 1"
+      ],
+      "src": "command.c:3741",
+      "doc": "The receiver does not exist."
+    },
+    {
+      "from": "dst",
+      "to": "rejected",
+      "guard": "!storage_room",
+      "actions": [
+        "reason = 6",
+        "ret = 1"
+      ],
+      "src": "command.c:3767",
+      "doc": "The receiver's Lager (storage) is full."
+    },
+    {
+      "from": "dst",
+      "to": "rejected",
+      "guard": "!dst_credits",
+      "actions": [
+        "reason = 7",
+        "ret = 1"
+      ],
+      "src": "command.c:3793",
+      "doc": "The receiver cannot afford the price."
+    },
+    {
+      "from": "dst",
+      "to": "limits",
+      "src": "command.c:3797",
+      "doc": "The receiver's side is fine."
+    },
+    {
+      "from": "limits",
+      "to": "rejected",
+      "guard": "!limit_ok",
+      "actions": [
+        "reason = 8",
+        "ret = 1"
+      ],
+      "src": "command.c:3812",
+      "doc": "The storage would sell more than its Verkaufslimit (sale limit) allows."
+    },
+    {
+      "from": "limits",
+      "to": "rejected",
+      "guard": "!inv_room",
+      "actions": [
+        "reason = 9",
+        "ret = 1"
+      ],
+      "src": "command.c:3829",
+      "doc": "The receiving character cannot carry that much."
+    },
+    {
+      "from": "limits",
+      "to": "take",
+      "src": "command.c:3847",
+      "doc": "All checks passed. From here on the world changes."
+    },
+    {
+      "from": "take",
+      "to": "give",
+      "guard": "!has_src",
+      "src": "command.c:3896",
+      "doc": "Nothing to take, there is no giver."
+    },
+    {
+      "from": "take",
+      "to": "rejected",
+      "guard": "src_emptied && room_kind && !src_is_geb",
+      "actions": [
+        "reason = 10",
+        "ret = 1"
+      ],
+      "src": "command.c:3863",
+      "doc": "The last piece of a room-bound item left a giver that is not a building. This is an inconsistent state and the command stops."
+    },
+    {
+      "from": "take",
+      "to": "give",
+      "calls": [
+        "gm_RemoveObjectWrapper",
+        "gm_RemoveObjectByType",
+        "gm_AddObjekt"
+      ],
+      "src": "command.c:3870",
+      "doc": "The giver's stock is reduced and the proceeds are credited."
+    },
+    {
+      "from": "give",
+      "to": "done",
+      "guard": "!has_dst",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "command.c:3973",
+      "doc": "Nothing to give, there is no receiver."
+    },
+    {
+      "from": "give",
+      "to": "done",
+      "guard": "dst_has_obj",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_SubObjekt"
+      ],
+      "src": "command.c:3897",
+      "doc": "The receiver already has a stack of this ware, which grows."
+    },
+    {
+      "from": "give",
+      "to": "rejected",
+      "guard": "room_kind && !dst_is_geb",
+      "actions": [
+        "reason = 12",
+        "ret = 1"
+      ],
+      "src": "command.c:3922",
+      "doc": "A room-bound item cannot go to a receiver that is not a building."
+    },
+    {
+      "from": "give",
+      "to": "rejected",
+      "guard": "room_kind && !alloc_ok",
+      "actions": [
+        "reason = 11",
+        "ret = 1"
+      ],
+      "src": "command.c:3912",
+      "doc": "The room for the item could not be created."
+    },
+    {
+      "from": "give",
+      "to": "rejected",
+      "guard": "!alloc_ok",
+      "actions": [
+        "reason = 13",
+        "ret = 1"
+      ],
+      "src": "command.c:3935",
+      "doc": "The new stack could not be created."
+    },
+    {
+      "from": "give",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_AllocRaum",
+        "gm_AllocObjekt",
+        "gm_SubObjekt"
+      ],
+      "src": "command.c:3951",
+      "doc": "The receiver gets a new stack and pays."
+    },
+    {
+      "from": "done",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:3981",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:3649",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "The transitions follow the server body, which is EXACT in SERVER. The client twin in the same function (command.c:3982-4320) is NEAR_MATCHING in GOLDTL, GOLD and GOLDDETL and was not verified against the binary. Its C has the same tests without log calls and adds a status banner and a voice line for the local seller (command.c:4297-4312). Treat that client branch as unverified.",
+    "Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.",
+    "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source of these types the sale limit test compares the stock minus a reserve from compute_size with the amount (command.c:3797-3813). The reserve formula was not decoded.",
+    "The group check cm_ChkSellObjekt (command.c:2477) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.",
+    "Sales into or out of the market types 0x1db and 0x1dc update separate statistics; those lines were not modelled."
+  ]
+}

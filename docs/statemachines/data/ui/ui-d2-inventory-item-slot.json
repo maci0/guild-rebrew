@@ -1,0 +1,183 @@
+{
+  "id": "ui-d2-inventory-item-slot",
+  "title": "Inventory panel item slot",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.",
+  "stateVar": "d2_InventoryItemButtons[i]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c",
+      "function": "d2_UpdateActiveItemSlots",
+      "module": "GOLDTL",
+      "va": "0x005c5e70",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "item_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bound item is still found in the person's container."
+    },
+    {
+      "name": "new_item",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The container holds an item of a kind other than 9 that no slot shows yet."
+    },
+    {
+      "name": "is_special",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_LookupSpecialObject knows the item type."
+    },
+    {
+      "name": "in_use",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The item's field +0x21 is nonzero: its effect is running."
+    },
+    {
+      "name": "clicked_amount",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "The button's control value: nonzero when the player picked an amount this frame."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when any slot reported a picked amount."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateActiveItemSlots()",
+      "doc": "Per frame update while the inventory panel is open."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Slot free",
+      "doc": "The slot holds no item pointer and no button (handle -1)."
+    },
+    {
+      "id": "ready",
+      "label": "Item shown, usable",
+      "doc": "The button shows the item picture with a tooltip of name and count."
+    },
+    {
+      "id": "cooling",
+      "label": "Item shown, in use",
+      "doc": "The button is disabled and its fill shows how much of the special item's duration is left."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "cooling",
+      "event": "update",
+      "guard": "new_item && is_special && in_use",
+      "calls": [
+        "d2_AddWindowField",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "A new special item that is already in use gets a disabled button with a progress fill.",
+      "src": "0x005c6164"
+    },
+    {
+      "from": "free",
+      "to": "ready",
+      "event": "update",
+      "guard": "new_item",
+      "calls": [
+        "d2_AddWindowField"
+      ],
+      "doc": "A new item gets a button at column slot % 3, row slot / 3 of the panel.",
+      "src": "0x005c60ae"
+    },
+    {
+      "from": "ready",
+      "to": "free",
+      "event": "update",
+      "guard": "!item_exists",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "The item left the container. The button is destroyed.",
+      "src": "0x005c5ec9"
+    },
+    {
+      "from": "cooling",
+      "to": "free",
+      "event": "update",
+      "guard": "!item_exists",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "The item left the container. The button is destroyed.",
+      "src": "0x005c5ec9"
+    },
+    {
+      "from": "ready",
+      "to": "cooling",
+      "event": "update",
+      "guard": "is_special && in_use",
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The special item was activated, so its button is disabled.",
+      "src": "0x005c5f5a"
+    },
+    {
+      "from": "cooling",
+      "to": "ready",
+      "event": "update",
+      "guard": "!in_use",
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The effect ended. The button is enabled again and its fill cleared.",
+      "src": "0x005c5f91"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "update",
+      "actions": [
+        "result = clicked_amount != 0"
+      ],
+      "calls": [
+        "d2_SetElementValue",
+        "d2_SetDisplayCounter"
+      ],
+      "doc": "Count and tooltip are refreshed. A picked amount is passed to the display counter of the item's picture.",
+      "src": "0x005c5fdc"
+    },
+    {
+      "from": "cooling",
+      "to": "cooling",
+      "event": "update",
+      "doc": "The fill is updated to 1 minus elapsed over total duration.",
+      "src": "0x005c5f5a"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005c5e70 and GOLDDETL 0x005a80f0 are SIZE_MISMATCH. The call sequence, the slot table bounds (0x776c64 to 0x776c94), the kind 9 exclusion and the six slot limit were read from the native body and agree with the C.",
+    "Item prototype kind 9 is excluded from the buttons; its meaning is not named.",
+    "The tooltip strings are \"%s~ %li %s\" on refresh and \"%s~ %li St\" on creation."
+  ]
+}

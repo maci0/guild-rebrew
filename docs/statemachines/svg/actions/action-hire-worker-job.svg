@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1765 1038" width="1765" height="1038" role="img" aria-labelledby="t d" data-machine="action-hire-worker-job" data-body="0 74 1765 964">
+<title id="t">Hire worker (kind 6) action</title><desc id="d">Runs action kind 6, which hires workers into the building at +0x10. Twelve counters at +0xb0 hold how many hires are still wanted. The action loops through wait and request (1), wait for the new character and send it into the building (2), pay the wage and report (3), then back to 1 until all counters are zero. Kind 0x06 is HE_ARBEITER_EINSTELLEN (hire workers) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1765" height="1038" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 6 states · 20 transitions</text>
+<text class="fa-title" x="24" y="53">Hire worker (kind 6) action</text>
+<line class="fa-rule" x1="24" y1="66" x2="866.5" y2="66"/><line class="fa-rule" x1="898.5" y1="66" x2="1741" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="882.5" cy="66.0" r="7"/><circle cx="882.5" cy="66.0" r="2.4"/><line x1="889.5" y1="66.0" x2="892.5" y2="66.0"/><line x1="887.4" y1="70.9" x2="889.6" y2="73.1"/><line x1="882.5" y1="73.0" x2="882.5" y2="76.0"/><line x1="877.6" y1="70.9" x2="875.4" y2="73.1"/><line x1="875.5" y1="66.0" x2="872.5" y2="66.0"/><line x1="877.6" y1="61.1" x2="875.4" y2="58.9"/><line x1="882.5" y1="59.0" x2="882.5" y2="56.0"/><line x1="887.4" y1="61.1" x2="889.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M455.0,40.0 C455.0,40.0 455.0,62.0 455.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.0,40.0 C455.0,40.0 455.0,62.0 455.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M472.0,128.0 C472.0,171.0 472.0,193.8 472.0,212.7 C472.0,231.7 472.0,246.8 472.0,259.9 C472.0,273.0 472.0,284.0 581.0,306.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M472.0,128.0 C472.0,171.0 472.0,193.8 472.0,212.7 C472.0,231.7 472.0,246.8 472.0,259.9 C472.0,273.0 472.0,284.0 581.0,306.0"/>
+<rect class="fa-lbg" x="451.0" y="228.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="471.5" y="242.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M534.0,320.7 C524.0,320.7 521.0,324.3 521.0,328.0 C521.0,331.7 524.0,335.3 534.0,335.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M534.0,320.7 C524.0,320.7 521.0,324.3 521.0,328.0 C521.0,331.7 524.0,335.3 534.0,335.3"/>
+<rect class="fa-lbg" x="465.0" y="311.0" width="53" height="34" rx="4"/>
+<text class="fa-ev" x="491.5" y="325.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="491.5" y="339.0" text-anchor="middle">[!due]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M629.0,350.0 C603.0,379.0 603.0,393.5 603.0,405.4 C603.0,417.3 603.0,426.7 603.0,436.0 C603.0,445.3 603.0,454.7 603.0,475.8 C603.0,497.0 603.0,530.0 603.0,552.9 C603.0,575.8 603.0,588.7 603.0,601.5 C603.0,614.3 603.0,627.2 603.0,637.2 C603.0,647.3 603.0,654.7 622.0,658.3 C641.0,662.0 679.0,662.0 698.0,668.0 C717.0,674.0 717.0,686.0 717.0,703.7 C717.0,721.3 717.0,744.7 717.0,759.8 C717.0,775.0 717.0,782.0 717.0,789.0 C717.0,796.0 717.0,803.0 717.0,817.3 C717.0,831.5 717.0,853.0 811.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M629.0,350.0 C603.0,379.0 603.0,393.5 603.0,405.4 C603.0,417.3 603.0,426.7 603.0,436.0 C603.0,445.3 603.0,454.7 603.0,475.8 C603.0,497.0 603.0,530.0 603.0,552.9 C603.0,575.8 603.0,588.7 603.0,601.5 C603.0,614.3 603.0,627.2 603.0,637.2 C603.0,647.3 603.0,654.7 622.0,658.3 C641.0,662.0 679.0,662.0 698.0,668.0 C717.0,674.0 717.0,686.0 717.0,703.7 C717.0,721.3 717.0,744.7 717.0,759.8 C717.0,775.0 717.0,782.0 717.0,789.0 C717.0,796.0 717.0,803.0 717.0,817.3 C717.0,831.5 717.0,853.0 811.0,896.0"/>
+<rect class="fa-lbg" x="519.0" y="599.0" width="168" height="34" rx="4"/>
+<text class="fa-ev" x="603.0" y="613.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="603.0" y="627.0" text-anchor="middle">[due &amp;&amp; !building_found]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M660.0,350.0 C821.0,379.0 821.0,393.5 821.0,405.4 C821.0,417.3 821.0,426.7 821.0,436.0 C821.0,445.3 821.0,454.7 821.0,475.8 C821.0,497.0 821.0,530.0 821.0,555.3 C821.0,580.7 821.0,598.3 821.0,616.0 C821.0,633.7 821.0,651.3 821.0,676.7 C821.0,702.0 821.0,735.0 821.0,758.6 C821.0,782.2 821.0,796.3 821.0,814.0 C821.0,831.8 821.0,853.0 821.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M660.0,350.0 C821.0,379.0 821.0,393.5 821.0,405.4 C821.0,417.3 821.0,426.7 821.0,436.0 C821.0,445.3 821.0,454.7 821.0,475.8 C821.0,497.0 821.0,530.0 821.0,555.3 C821.0,580.7 821.0,598.3 821.0,616.0 C821.0,633.7 821.0,651.3 821.0,676.7 C821.0,702.0 821.0,735.0 821.0,758.6 C821.0,782.2 821.0,796.3 821.0,814.0 C821.0,831.8 821.0,853.0 821.0,896.0"/>
+<rect class="fa-lbg" x="701.0" y="592.0" width="239" height="48" rx="4"/>
+<text class="fa-ev" x="820.5" y="606.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="820.5" y="620.0" text-anchor="middle">[due &amp;&amp; building_found &amp;&amp; !can_pay]</text>
+<text class="fa-ac" x="820.5" y="634.0" text-anchor="middle">/ error = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M692.0,350.0 C1077.0,379.0 1077.0,393.5 1077.0,405.4 C1077.0,417.3 1077.0,426.7 1077.0,436.0 C1077.0,445.3 1077.0,454.7 1077.0,475.8 C1077.0,497.0 1077.0,530.0 1077.0,555.3 C1077.0,580.7 1077.0,598.3 1077.0,616.0 C1077.0,633.7 1077.0,651.3 1077.0,676.7 C1077.0,702.0 1077.0,735.0 1077.0,755.0 C1077.0,775.0 1077.0,782.0 1077.0,789.0 C1077.0,796.0 1077.0,803.0 1077.0,817.2 C1077.0,831.5 1077.0,853.0 831.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M692.0,350.0 C1077.0,379.0 1077.0,393.5 1077.0,405.4 C1077.0,417.3 1077.0,426.7 1077.0,436.0 C1077.0,445.3 1077.0,454.7 1077.0,475.8 C1077.0,497.0 1077.0,530.0 1077.0,555.3 C1077.0,580.7 1077.0,598.3 1077.0,616.0 C1077.0,633.7 1077.0,651.3 1077.0,676.7 C1077.0,702.0 1077.0,735.0 1077.0,755.0 C1077.0,775.0 1077.0,782.0 1077.0,789.0 C1077.0,796.0 1077.0,803.0 1077.0,817.2 C1077.0,831.5 1077.0,853.0 831.0,896.0"/>
+<rect class="fa-lbg" x="954.0" y="599.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="1076.5" y="613.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1076.5" y="627.0" text-anchor="middle">[due &amp;&amp; building_found &amp;&amp; can_pay …]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M597.0,350.0 C459.0,379.0 459.0,393.5 459.0,405.4 C459.0,417.3 459.0,426.7 459.0,438.3 C459.0,450.0 459.0,464.0 459.0,488.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,350.0 C459.0,379.0 459.0,393.5 459.0,405.4 C459.0,417.3 459.0,426.7 459.0,438.3 C459.0,450.0 459.0,464.0 459.0,488.4"/>
+<rect class="fa-lbg" x="336.0" y="408.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="458.5" y="422.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="458.5" y="436.0" text-anchor="middle">[due &amp;&amp; building_found &amp;&amp; can_pay …]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M338.0,503.1 C328.0,503.1 325.0,506.7 325.0,510.4 C325.0,514.1 328.0,517.7 338.0,517.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M338.0,503.1 C328.0,503.1 325.0,506.7 325.0,510.4 C325.0,514.1 328.0,517.7 338.0,517.7"/>
+<rect class="fa-lbg" x="237.0" y="493.4" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="279.5" y="507.4" text-anchor="middle">tick</text>
+<text class="fa-gd" x="279.5" y="521.4" text-anchor="middle">[!cmd_done]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M429.0,532.4 C336.0,563.0 336.0,577.5 336.0,591.2 C336.0,604.8 336.0,617.7 336.0,630.5 C336.0,643.3 336.0,656.2 336.0,679.1 C336.0,702.0 336.0,735.0 336.0,755.0 C336.0,775.0 336.0,782.0 336.0,789.0 C336.0,796.0 336.0,803.0 336.0,817.2 C336.0,831.5 336.0,853.0 790.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M429.0,532.4 C336.0,563.0 336.0,577.5 336.0,591.2 C336.0,604.8 336.0,617.7 336.0,630.5 C336.0,643.3 336.0,656.2 336.0,679.1 C336.0,702.0 336.0,735.0 336.0,755.0 C336.0,775.0 336.0,782.0 336.0,789.0 C336.0,796.0 336.0,803.0 336.0,817.2 C336.0,831.5 336.0,853.0 790.0,896.0"/>
+<rect class="fa-lbg" x="236.0" y="698.0" width="200" height="48" rx="4"/>
+<text class="fa-ev" x="336.0" y="712.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="336.0" y="726.0" text-anchor="middle">[cmd_done &amp;&amp; !worker_created]</text>
+<text class="fa-ac" x="336.0" y="740.0" text-anchor="middle">/ error = 2</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M475.0,532.4 C496.0,563.0 496.0,577.5 496.0,588.8 C496.0,600.0 496.0,608.0 496.0,616.0 C496.0,624.0 496.0,632.0 496.0,639.7 C496.0,647.3 496.0,654.7 508.8,658.3 C521.7,662.0 547.3,662.0 560.2,668.0 C573.0,674.0 573.0,686.0 573.0,703.7 C573.0,721.3 573.0,744.7 573.0,759.8 C573.0,775.0 573.0,782.0 573.0,789.0 C573.0,796.0 573.0,803.0 573.0,817.2 C573.0,831.5 573.0,853.0 800.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M475.0,532.4 C496.0,563.0 496.0,577.5 496.0,588.8 C496.0,600.0 496.0,608.0 496.0,616.0 C496.0,624.0 496.0,632.0 496.0,639.7 C496.0,647.3 496.0,654.7 508.8,658.3 C521.7,662.0 547.3,662.0 560.2,668.0 C573.0,674.0 573.0,686.0 573.0,703.7 C573.0,721.3 573.0,744.7 573.0,759.8 C573.0,775.0 573.0,782.0 573.0,789.0 C573.0,796.0 573.0,803.0 573.0,817.2 C573.0,831.5 573.0,853.0 800.0,896.0"/>
+<rect class="fa-lbg" x="450.0" y="705.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="572.5" y="719.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="572.5" y="733.0" text-anchor="middle">[cmd_done &amp;&amp; worker_created &amp;&amp; !bu…]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M399.0,488.4 C313.0,464.0 313.0,453.0 313.0,442.2 C313.0,431.5 313.0,421.0 313.0,410.5 C313.0,400.0 313.0,389.5 313.0,368.4 C313.0,347.3 313.0,315.7 313.0,294.0 C313.0,272.3 313.0,260.7 313.0,249.0 C313.0,237.3 313.0,225.7 313.0,209.1 C313.0,192.5 313.0,171.0 845.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M399.0,488.4 C313.0,464.0 313.0,453.0 313.0,442.2 C313.0,431.5 313.0,421.0 313.0,410.5 C313.0,400.0 313.0,389.5 313.0,368.4 C313.0,347.3 313.0,315.7 313.0,294.0 C313.0,272.3 313.0,260.7 313.0,249.0 C313.0,237.3 313.0,225.7 313.0,209.1 C313.0,192.5 313.0,171.0 845.0,128.0"/>
+<rect class="fa-lbg" x="190.0" y="311.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="312.5" y="325.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="312.5" y="339.0" text-anchor="middle">[cmd_done &amp;&amp; worker_created &amp;&amp; bui…]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M910.0,128.0 C1162.0,171.0 1162.0,192.5 1162.0,209.1 C1162.0,225.7 1162.0,237.3 1162.0,249.0 C1162.0,260.7 1162.0,272.3 1162.0,294.0 C1162.0,315.7 1162.0,347.3 1162.0,370.3 C1162.0,393.2 1162.0,407.3 1162.0,421.5 C1162.0,435.7 1162.0,449.8 1162.0,468.6 C1162.0,487.3 1162.0,510.7 1162.0,526.0 C1162.0,541.3 1162.0,548.7 1171.8,552.3 C1181.7,556.0 1201.3,556.0 1211.2,562.0 C1221.0,568.0 1221.0,580.0 1221.0,592.4 C1221.0,604.8 1221.0,617.7 1221.0,630.5 C1221.0,643.3 1221.0,656.2 1221.0,679.1 C1221.0,702.0 1221.0,735.0 1221.0,755.0 C1221.0,775.0 1221.0,782.0 1221.0,789.0 C1221.0,796.0 1221.0,803.0 1221.0,817.3 C1221.0,831.5 1221.0,853.0 842.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M910.0,128.0 C1162.0,171.0 1162.0,192.5 1162.0,209.1 C1162.0,225.7 1162.0,237.3 1162.0,249.0 C1162.0,260.7 1162.0,272.3 1162.0,294.0 C1162.0,315.7 1162.0,347.3 1162.0,370.3 C1162.0,393.2 1162.0,407.3 1162.0,421.5 C1162.0,435.7 1162.0,449.8 1162.0,468.6 C1162.0,487.3 1162.0,510.7 1162.0,526.0 C1162.0,541.3 1162.0,548.7 1171.8,552.3 C1181.7,556.0 1201.3,556.0 1211.2,562.0 C1221.0,568.0 1221.0,580.0 1221.0,592.4 C1221.0,604.8 1221.0,617.7 1221.0,630.5 C1221.0,643.3 1221.0,656.2 1221.0,679.1 C1221.0,702.0 1221.0,735.0 1221.0,755.0 C1221.0,775.0 1221.0,782.0 1221.0,789.0 C1221.0,796.0 1221.0,803.0 1221.0,817.3 C1221.0,831.5 1221.0,853.0 842.0,896.0"/>
+<rect class="fa-lbg" x="1100.0" y="493.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="1161.5" y="507.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1161.5" y="521.0" text-anchor="middle">[!building_found]</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M888.0,128.0 C888.0,171.0 888.0,193.8 888.0,212.7 C888.0,231.7 888.0,246.8 888.0,259.9 C888.0,273.0 888.0,284.0 676.0,306.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M888.0,128.0 C888.0,171.0 888.0,193.8 888.0,212.7 C888.0,231.7 888.0,246.8 888.0,259.9 C888.0,273.0 888.0,284.0 676.0,306.0"/>
+<rect class="fa-lbg" x="765.0" y="214.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="887.5" y="228.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="887.5" y="242.0" text-anchor="middle">[building_found &amp;&amp; worker_found &amp;&amp;…]</text>
+<text class="fa-ac" x="887.5" y="256.0" text-anchor="middle">/ to_hire-- …</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M932.0,128.0 C1360.0,171.0 1360.0,192.5 1360.0,209.1 C1360.0,225.7 1360.0,237.3 1360.0,249.0 C1360.0,260.7 1360.0,272.3 1360.0,294.0 C1360.0,315.7 1360.0,347.3 1360.0,370.3 C1360.0,393.2 1360.0,407.3 1360.0,421.5 C1360.0,435.7 1360.0,449.8 1360.0,473.4 C1360.0,497.0 1360.0,530.0 1360.0,555.3 C1360.0,580.7 1360.0,598.3 1360.0,616.0 C1360.0,633.7 1360.0,651.3 1360.0,676.7 C1360.0,702.0 1360.0,735.0 1360.0,755.0 C1360.0,775.0 1360.0,782.0 1360.0,789.0 C1360.0,796.0 1360.0,803.0 1360.0,817.3 C1360.0,831.5 1360.0,853.0 852.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M932.0,128.0 C1360.0,171.0 1360.0,192.5 1360.0,209.1 C1360.0,225.7 1360.0,237.3 1360.0,249.0 C1360.0,260.7 1360.0,272.3 1360.0,294.0 C1360.0,315.7 1360.0,347.3 1360.0,370.3 C1360.0,393.2 1360.0,407.3 1360.0,421.5 C1360.0,435.7 1360.0,449.8 1360.0,473.4 C1360.0,497.0 1360.0,530.0 1360.0,555.3 C1360.0,580.7 1360.0,598.3 1360.0,616.0 C1360.0,633.7 1360.0,651.3 1360.0,676.7 C1360.0,702.0 1360.0,735.0 1360.0,755.0 C1360.0,775.0 1360.0,782.0 1360.0,789.0 C1360.0,796.0 1360.0,803.0 1360.0,817.3 C1360.0,831.5 1360.0,853.0 852.0,896.0"/>
+<rect class="fa-lbg" x="1237.0" y="486.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1359.5" y="500.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1359.5" y="514.0" text-anchor="middle">[building_found &amp;&amp; worker_found &amp;&amp;…]</text>
+<text class="fa-ac" x="1359.5" y="528.0" text-anchor="middle">/ hired += to_hire &gt; 0 …</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M866.0,128.0 C629.0,171.0 629.0,192.5 629.0,209.1 C629.0,225.7 629.0,237.3 629.0,251.9 C629.0,266.5 629.0,284.0 629.0,306.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M866.0,128.0 C629.0,171.0 629.0,192.5 629.0,209.1 C629.0,225.7 629.0,237.3 629.0,251.9 C629.0,266.5 629.0,284.0 629.0,306.0"/>
+<rect class="fa-lbg" x="506.0" y="221.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="628.5" y="235.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="628.5" y="249.0" text-anchor="middle">[building_found &amp;&amp; !worker_found &amp;…]</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M953.0,128.0 C1619.0,171.0 1619.0,192.5 1619.0,209.1 C1619.0,225.7 1619.0,237.3 1619.0,249.0 C1619.0,260.7 1619.0,272.3 1619.0,294.0 C1619.0,315.7 1619.0,347.3 1619.0,370.3 C1619.0,393.2 1619.0,407.3 1619.0,421.5 C1619.0,435.7 1619.0,449.8 1619.0,473.4 C1619.0,497.0 1619.0,530.0 1619.0,555.3 C1619.0,580.7 1619.0,598.3 1619.0,616.0 C1619.0,633.7 1619.0,651.3 1619.0,676.7 C1619.0,702.0 1619.0,735.0 1619.0,755.0 C1619.0,775.0 1619.0,782.0 1619.0,789.0 C1619.0,796.0 1619.0,803.0 1619.0,817.3 C1619.0,831.5 1619.0,853.0 863.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M953.0,128.0 C1619.0,171.0 1619.0,192.5 1619.0,209.1 C1619.0,225.7 1619.0,237.3 1619.0,249.0 C1619.0,260.7 1619.0,272.3 1619.0,294.0 C1619.0,315.7 1619.0,347.3 1619.0,370.3 C1619.0,393.2 1619.0,407.3 1619.0,421.5 C1619.0,435.7 1619.0,449.8 1619.0,473.4 C1619.0,497.0 1619.0,530.0 1619.0,555.3 C1619.0,580.7 1619.0,598.3 1619.0,616.0 C1619.0,633.7 1619.0,651.3 1619.0,676.7 C1619.0,702.0 1619.0,735.0 1619.0,755.0 C1619.0,775.0 1619.0,782.0 1619.0,789.0 C1619.0,796.0 1619.0,803.0 1619.0,817.3 C1619.0,831.5 1619.0,853.0 863.0,896.0"/>
+<rect class="fa-lbg" x="1496.0" y="493.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="1618.5" y="507.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1618.5" y="521.0" text-anchor="middle">[building_found &amp;&amp; !worker_found &amp;…]</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M115.0,742.8 C294.0,768.0 294.0,779.0 294.0,786.2 C294.0,793.3 294.0,796.7 294.0,800.0 C294.0,803.3 294.0,806.7 294.0,819.1 C294.0,831.5 294.0,853.0 779.0,896.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M115.0,742.8 C294.0,768.0 294.0,779.0 294.0,786.2 C294.0,793.3 294.0,796.7 294.0,800.0 C294.0,803.3 294.0,806.7 294.0,819.1 C294.0,831.5 294.0,853.0 779.0,896.0"/>
+<rect class="fa-lbg" x="273.0" y="790.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="293.5" y="804.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M438.0,128.0 C60.0,171.0 60.0,192.5 60.0,209.1 C60.0,225.7 60.0,237.3 60.0,249.0 C60.0,260.7 60.0,272.3 60.0,294.0 C60.0,315.7 60.0,347.3 60.0,370.3 C60.0,393.2 60.0,407.3 60.0,421.5 C60.0,435.7 60.0,449.8 60.0,473.4 C60.0,497.0 60.0,530.0 60.0,555.3 C60.0,580.7 60.0,598.3 60.0,620.4 C60.0,642.5 60.0,669.0 60.0,698.8" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M438.0,128.0 C60.0,171.0 60.0,192.5 60.0,209.1 C60.0,225.7 60.0,237.3 60.0,249.0 C60.0,260.7 60.0,272.3 60.0,294.0 C60.0,315.7 60.0,347.3 60.0,370.3 C60.0,393.2 60.0,407.3 60.0,421.5 C60.0,435.7 60.0,449.8 60.0,473.4 C60.0,497.0 60.0,530.0 60.0,555.3 C60.0,580.7 60.0,598.3 60.0,620.4 C60.0,642.5 60.0,669.0 60.0,698.8"/>
+<rect class="fa-lbg" x="32.0" y="415.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="59.5" y="429.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M566.0,350.0 C180.0,379.0 180.0,393.5 180.0,405.4 C180.0,417.3 180.0,426.7 180.0,436.0 C180.0,445.3 180.0,454.7 180.0,475.8 C180.0,497.0 180.0,530.0 180.0,552.9 C180.0,575.8 180.0,588.7 180.0,601.5 C180.0,614.3 180.0,627.2 180.0,640.8 C180.0,654.5 180.0,669.0 133.0,698.8" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,350.0 C180.0,379.0 180.0,393.5 180.0,405.4 C180.0,417.3 180.0,426.7 180.0,436.0 C180.0,445.3 180.0,454.7 180.0,475.8 C180.0,497.0 180.0,530.0 180.0,552.9 C180.0,575.8 180.0,588.7 180.0,601.5 C180.0,614.3 180.0,627.2 180.0,640.8 C180.0,654.5 180.0,669.0 133.0,698.8"/>
+<rect class="fa-lbg" x="152.0" y="500.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="179.5" y="514.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="18">
+<path class="fa-line" d="M384.0,532.4 C231.0,563.0 231.0,577.5 231.0,588.8 C231.0,600.0 231.0,608.0 231.0,616.0 C231.0,624.0 231.0,632.0 231.0,643.3 C231.0,654.5 231.0,669.0 170.0,698.8" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M384.0,532.4 C231.0,563.0 231.0,577.5 231.0,588.8 C231.0,600.0 231.0,608.0 231.0,616.0 C231.0,624.0 231.0,632.0 231.0,643.3 C231.0,654.5 231.0,669.0 170.0,698.8"/>
+<rect class="fa-lbg" x="203.0" y="606.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="230.5" y="620.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="19">
+<path class="fa-line" d="M823.0,128.0 C129.0,171.0 129.0,192.5 129.0,209.1 C129.0,225.7 129.0,237.3 129.0,249.0 C129.0,260.7 129.0,272.3 129.0,294.0 C129.0,315.7 129.0,347.3 129.0,370.3 C129.0,393.2 129.0,407.3 129.0,421.5 C129.0,435.7 129.0,449.8 129.0,473.4 C129.0,497.0 129.0,530.0 129.0,552.9 C129.0,575.8 129.0,588.7 129.0,601.5 C129.0,614.3 129.0,627.2 129.0,640.8 C129.0,654.5 129.0,669.0 97.0,698.8" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M823.0,128.0 C129.0,171.0 129.0,192.5 129.0,209.1 C129.0,225.7 129.0,237.3 129.0,249.0 C129.0,260.7 129.0,272.3 129.0,294.0 C129.0,315.7 129.0,347.3 129.0,370.3 C129.0,393.2 129.0,407.3 129.0,421.5 C129.0,435.7 129.0,449.8 129.0,473.4 C129.0,497.0 129.0,530.0 129.0,552.9 C129.0,575.8 129.0,588.7 129.0,601.5 C129.0,614.3 129.0,627.2 129.0,640.8 C129.0,654.5 129.0,669.0 97.0,698.8"/>
+<rect class="fa-lbg" x="101.0" y="415.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="128.5" y="429.0" text-anchor="middle">cancel</text>
+</g>
+<circle class="fa-dot" cx="455" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="s0">
+<rect x="403" y="84" width="104" height="44" rx="22"/>
+<text x="455" y="111" text-anchor="middle">0 Start</text>
+</g>
+<g class="fa-state" data-id="s1">
+<rect x="534" y="306" width="189" height="44" rx="22"/>
+<text x="628.5" y="333" text-anchor="middle">1 Wait and request</text>
+</g>
+<g class="fa-state" data-id="s2">
+<rect x="338" y="488.4" width="182" height="44" rx="22"/>
+<text x="429" y="515.4" text-anchor="middle">2 Wait for worker</text>
+</g>
+<g class="fa-state" data-id="s3">
+<rect x="801" y="84" width="174" height="44" rx="22"/>
+<text x="888" y="111" text-anchor="middle">3 Pay and report</text>
+</g>
+<g class="fa-state" data-id="ending">
+<rect x="24" y="698.8" width="182" height="44" rx="22"/>
+<text x="115" y="725.8" text-anchor="middle">-1 / -2 Cancelled</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="769" y="896" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="772.5" y="899.5" width="97" height="37" rx="18.5"/>
+<text x="821" y="923" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

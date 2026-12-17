@@ -1,0 +1,326 @@
+{
+  "id": "gm-alloc-objekt-type-init",
+  "title": "gm_AllocObjekt type specific init",
+  "level": 3,
+  "parent": "gm-objekt-lifecycle",
+  "subsystem": "game-core",
+  "kind": "dispatcher",
+  "summary": "After the common fields are written and the 0x1f data bytes at +0x1c are zeroed, gm_AllocObjekt switches on the object type id to preset the type data. A final test on the prototype kind zeroes the first data dword for kinds 0x17, 0x20 and 0x25.",
+  "sources": [
+    {
+      "function": "gm_AllocObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10016760",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502fe0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "doc": "Object type id (index into lpObjektePROT)."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Prototype kind byte lpObjektePROT[type].kind."
+    },
+    {
+      "name": "year",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_CurrentYear."
+    },
+    {
+      "name": "building_id",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "Id of the building found by walking up the parent chain, or -1."
+    },
+    {
+      "name": "f1c",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Data dword at +0x1c."
+    },
+    {
+      "name": "f20",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Data dword at +0x20."
+    },
+    {
+      "name": "f24",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Data dword at +0x24."
+    },
+    {
+      "name": "f28",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Data dword at +0x28."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "switch (type)",
+      "doc": "gm_AllocObjekt reaches its switch on the object type id."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Common fields written",
+      "doc": "extra = record + 0x1c, 0x1f bytes zeroed."
+    },
+    {
+      "id": "c-12c",
+      "label": "0x12c",
+      "value": "0x12c",
+      "doc": "Object 0x12c: three empty selections (-1) and a year stamp of last year. What the object is cannot be told from this file."
+    },
+    {
+      "id": "c-12d",
+      "label": "0x12d",
+      "value": "0x12d",
+      "doc": "Object 0x12d: four empty selections (-1). What the object is cannot be told from this file."
+    },
+    {
+      "id": "c-b8",
+      "label": "0xb8",
+      "value": "0xb8",
+      "doc": "Object 0xb8 starts with the value 6 in its first data byte. The meaning of the 6 is unknown here."
+    },
+    {
+      "id": "c-cart",
+      "label": "0x134..0x136 Karren (cart)",
+      "value": "0x134",
+      "doc": "Small, medium and large cart.",
+      "machine": "gm-alloc-karren-spawn"
+    },
+    {
+      "id": "c-15e",
+      "label": "0x15e, 0x160",
+      "value": "0x15e",
+      "doc": "Objects 0x15e and 0x160 start with 15 in their second data field. Both are market products in gm_MarketDefaults, the meaning of the 15 is unknown here."
+    },
+    {
+      "id": "c-174",
+      "label": "0x174, 0x176",
+      "value": "0x174",
+      "doc": "Objects 0x174 and 0x176 start with 6 in their second data field. Both are market products in gm_MarketDefaults, the meaning of the 6 is unknown here."
+    },
+    {
+      "id": "c-24b",
+      "label": "0x24b, 0x256, 0x266",
+      "value": "0x24b",
+      "doc": "Objects 0x24b, 0x256 and 0x266 have their first two data fields cleared explicitly."
+    },
+    {
+      "id": "c-default",
+      "label": "default",
+      "doc": "All other objects keep zeroed type data."
+    },
+    {
+      "id": "kind-check",
+      "label": "Kind fix-up",
+      "kind": "choice",
+      "doc": "A last rule that depends on the prototype kind, not the type id."
+    },
+    {
+      "id": "done",
+      "label": "Return record",
+      "kind": "final",
+      "doc": "The object is ready and its record is returned to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "c-12c",
+      "event": "dispatch",
+      "guard": "type == 0x12c",
+      "actions": [
+        "f1c = -1",
+        "f20 = -1",
+        "f24 = -1",
+        "f28 = year - 1"
+      ],
+      "doc": "The object is of type 0x12c and gets its empty selections and year stamp.",
+      "src": "spiel.c:2282"
+    },
+    {
+      "from": "entry",
+      "to": "c-12d",
+      "event": "dispatch",
+      "guard": "type == 0x12d",
+      "actions": [
+        "f1c = -1",
+        "f20 = -1",
+        "f24 = -1",
+        "f28 = -1"
+      ],
+      "doc": "The object is of type 0x12d and gets its empty selections.",
+      "src": "spiel.c:2288"
+    },
+    {
+      "from": "entry",
+      "to": "c-b8",
+      "event": "dispatch",
+      "guard": "type == 0xb8",
+      "actions": [
+        "f1c = 6"
+      ],
+      "doc": "The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown.",
+      "src": "spiel.c:2294"
+    },
+    {
+      "from": "entry",
+      "to": "c-cart",
+      "event": "dispatch",
+      "guard": "type >= 0x134 && type <= 0x136",
+      "actions": [
+        "f1c = building_id",
+        "f24 = 0"
+      ],
+      "calls": [
+        "gm_ResolveParentEntity",
+        "gm_ResolveEntityById",
+        "gm_AllocObjekt"
+      ],
+      "doc": "The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model.",
+      "src": "spiel.c:2297"
+    },
+    {
+      "from": "entry",
+      "to": "c-15e",
+      "event": "dispatch",
+      "guard": "type == 0x15e || type == 0x160",
+      "actions": [
+        "f20 = 0xf"
+      ],
+      "doc": "The object is of type 0x15e or 0x160.",
+      "src": "spiel.c:2439"
+    },
+    {
+      "from": "entry",
+      "to": "c-174",
+      "event": "dispatch",
+      "guard": "type == 0x174 || type == 0x176",
+      "actions": [
+        "f20 = 6"
+      ],
+      "doc": "The object is of type 0x174 or 0x176.",
+      "src": "spiel.c:2443"
+    },
+    {
+      "from": "entry",
+      "to": "c-24b",
+      "event": "dispatch",
+      "guard": "type == 0x24b || type == 0x256 || type == 0x266",
+      "actions": [
+        "f1c = 0",
+        "f20 = 0"
+      ],
+      "doc": "The object is of type 0x24b, 0x256 or 0x266.",
+      "src": "spiel.c:2447"
+    },
+    {
+      "from": "entry",
+      "to": "c-default",
+      "event": "dispatch",
+      "doc": "No special setup for this type.",
+      "src": "spiel.c:2453"
+    },
+    {
+      "from": "c-12c",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2287"
+    },
+    {
+      "from": "c-12d",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2293"
+    },
+    {
+      "from": "c-b8",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2296"
+    },
+    {
+      "from": "c-cart",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2438"
+    },
+    {
+      "from": "c-15e",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2442"
+    },
+    {
+      "from": "c-174",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2446"
+    },
+    {
+      "from": "c-24b",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2452"
+    },
+    {
+      "from": "c-default",
+      "to": "kind-check",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:2454"
+    },
+    {
+      "from": "kind-check",
+      "to": "done",
+      "guard": "kind == 0x17 || kind == 0x20 || kind == 0x25",
+      "actions": [
+        "f1c = 0"
+      ],
+      "doc": "Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products.",
+      "src": "spiel.c:2457"
+    },
+    {
+      "from": "kind-check",
+      "to": "done",
+      "doc": "Other kinds keep what the switch set.",
+      "src": "spiel.c:2460"
+    }
+  ],
+  "notes": [
+    "Native check on GOLDTL: type 0x160 is tested directly at 0x00503183. Types 0xb8..0x15e go through the byte map at 0x0050360c and the jump table at 0x005035f4, types 0x174..0x266 through the byte map at 0x005036c0 and the jump table at 0x005036b4. The case sets and stores equal the C switch. The kind fix-up is at 0x005035c1.",
+    "The meaning of the individual type ids other than the carts is not visible in this file, so states are labelled by value."
+  ]
+}

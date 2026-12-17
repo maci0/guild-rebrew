@@ -1,0 +1,401 @@
+{
+  "id": "gm-alloc-gebaeude-type-init",
+  "title": "gm_AllocGebaeude per type init",
+  "level": 4,
+  "parent": "gm-alloc-gebaeude-sequence",
+  "subsystem": "game-core",
+  "kind": "dispatcher",
+  "summary": "Switch on the building prototype index inside gm_AllocGebaeude. It presets the type specific fields at +0x65..+0x71 and for some types allocates extra data. Prototype index 0x26 is patched after the switch.",
+  "sources": [
+    {
+      "function": "gm_AllocGebaeude",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x100174d0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocGebaeude",
+      "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c",
+      "module": "GOLDTL",
+      "va": "0x005043d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 1,
+      "max": 87,
+      "doc": "Building prototype index."
+    },
+    {
+      "name": "owner_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Owner argument is not 0xffff."
+    },
+    {
+      "name": "owner_id",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Entity id of the owner slot."
+    },
+    {
+      "name": "f30",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x30."
+    },
+    {
+      "name": "f49",
+      "role": "output",
+      "type": "int",
+      "init": 1065353216,
+      "doc": "Field +0x49, a float bit pattern (1.0f by default)."
+    },
+    {
+      "name": "f65",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x65."
+    },
+    {
+      "name": "f69",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x69."
+    },
+    {
+      "name": "f6d",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x6d."
+    },
+    {
+      "name": "f29",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x29, interior object id."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "switch (type)",
+      "doc": "gm_AllocGebaeude reaches its switch on the building prototype index."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Before switch",
+      "doc": "The common building fields are set and the kind specific part is about to be chosen."
+    },
+    {
+      "id": "c-04",
+      "label": "4..7 timestamp and owner id",
+      "value": "4",
+      "doc": "The building remembers when it was founded and for whom. +0x69 gets a copy of the 14-byte game clock, +0x65 the owner's entity id or -1."
+    },
+    {
+      "id": "c-0b",
+      "label": "0xb..0xd",
+      "value": "0xb",
+      "doc": "Prototypes 0xb to 0xd: field +0x65 is set to -1, meaning nothing is assigned there yet. What is assigned later is not visible in this file."
+    },
+    {
+      "id": "c-0e",
+      "label": "0xe..0x10",
+      "value": "0xe",
+      "doc": "Prototypes 0xe to 0x10: three start values 10, 3 and 5 at +0x65, +0x69 and +0x6d. Their game meaning is not visible in this file."
+    },
+    {
+      "id": "c-14",
+      "label": "0x14..0x16 object 0x1b5",
+      "value": "0x14",
+      "doc": "Creates object 0x1b5 and sets its bytes +0x1c and +0x1d to -1, dword +0x1e to -1 and byte +0x22 to 0."
+    },
+    {
+      "id": "c-1e",
+      "label": "0x1e PlantMap",
+      "value": "0x1e",
+      "doc": "The building gets 64 empty planting plots, owned by nobody. m_alloc(0x600, 'f3_gm:PlantMap') is stored at +0x71: 0x40 entries of 0x18 bytes with byte +0xd = 0xff and dword +0x14 = 0. Falls through to the next case."
+    },
+    {
+      "id": "c-1f",
+      "label": "0x1f, 0x20",
+      "value": "0x1f",
+      "doc": "Prototypes 0x1f and 0x20 (and 0x1e by fall through): field +0x30 starts at 100 and the trade price multiplier at 0.8."
+    },
+    {
+      "id": "c-35",
+      "label": "0x35..0x37",
+      "value": "0x35",
+      "doc": "Prototypes 0x35 to 0x37: the type data at +0x65 to +0x70 is cleared. Its use is not visible in this file."
+    },
+    {
+      "id": "c-47",
+      "label": "0x47",
+      "value": "0x47",
+      "doc": "Prototype 0x47: field +0x30 starts at 80000. gm_FindKind47ByOwner treats this prototype as the per town building looked up by owner town."
+    },
+    {
+      "id": "c-48",
+      "label": "0x48..0x4a graveyard",
+      "value": "0x48",
+      "doc": "The graveyard gets its plots, and up to three free graves are filled with invented people at once. +0x65 = gv_AllocGraveyardField(geb). Then gv_SpawnEntities(geb, 3) on the servers, gm_AssignBuildingResidents(geb, 3) on the clients."
+    },
+    {
+      "id": "c-4b",
+      "label": "0x4b..0x4d AHM_INFO",
+      "value": "0x4b",
+      "doc": "The alchemist's building gets an empty laboratory record without an alchemist. m_alloc(0x3c, 'AHM_INFO') is stored at +0x65, first dword -1."
+    },
+    {
+      "id": "c-default",
+      "label": "default",
+      "doc": "All other prototypes need no kind specific data."
+    },
+    {
+      "id": "post",
+      "label": "Prototype 0x26 patch",
+      "kind": "choice",
+      "doc": "One last fix after the switch for prototype index 0x26."
+    },
+    {
+      "id": "done",
+      "label": "After switch",
+      "kind": "final",
+      "doc": "Kind specific setup is complete."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "c-04",
+      "event": "dispatch",
+      "guard": "type >= 4 && type <= 7",
+      "actions": [
+        "f65 = owner_valid ? owner_id : -1"
+      ],
+      "doc": "Prototypes 4 to 7 remember when they were founded and for whom: the current game time and the owner's entity id.",
+      "src": "spiel.c:3217"
+    },
+    {
+      "from": "entry",
+      "to": "c-0b",
+      "event": "dispatch",
+      "guard": "type >= 0xb && type <= 0xd",
+      "actions": [
+        "f65 = -1"
+      ],
+      "doc": "Prototypes 0xb to 0xd start with an empty assignment.",
+      "src": "spiel.c:3277"
+    },
+    {
+      "from": "entry",
+      "to": "c-0e",
+      "event": "dispatch",
+      "guard": "type >= 0xe && type <= 0x10",
+      "actions": [
+        "f65 = 0xa",
+        "f69 = 3",
+        "f6d = 5"
+      ],
+      "doc": "Prototypes 0xe to 0x10 get their three start values.",
+      "src": "spiel.c:3282"
+    },
+    {
+      "from": "entry",
+      "to": "c-14",
+      "event": "dispatch",
+      "guard": "type >= 0x14 && type <= 0x16",
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "Prototypes 0x14 to 0x16 get an extra object 0x1b5 with all its selections empty.",
+      "src": "spiel.c:3229"
+    },
+    {
+      "from": "entry",
+      "to": "c-1e",
+      "event": "dispatch",
+      "guard": "type == 0x1e",
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "Prototype 0x1e gets a plant map of 64 plots, each without an owner and with value 0.",
+      "src": "spiel.c:3249"
+    },
+    {
+      "from": "entry",
+      "to": "c-1f",
+      "event": "dispatch",
+      "guard": "type == 0x1f || type == 0x20",
+      "actions": [
+        "f30 = 0x64",
+        "f49 = 0x3f4ccccd"
+      ],
+      "doc": "Prototypes 0x1f and 0x20 start with the lowered price multiplier.",
+      "src": "spiel.c:3264"
+    },
+    {
+      "from": "entry",
+      "to": "c-35",
+      "event": "dispatch",
+      "guard": "type >= 0x35 && type <= 0x37",
+      "actions": [
+        "f65 = 0",
+        "f69 = 0",
+        "f6d = 0"
+      ],
+      "doc": "Prototypes 0x35 to 0x37 start with cleared type data; its use is unknown. +0x69 and +0x6b are written as two words.",
+      "src": "spiel.c:3269"
+    },
+    {
+      "from": "entry",
+      "to": "c-47",
+      "event": "dispatch",
+      "guard": "type == 0x47",
+      "actions": [
+        "f30 = 0x13880"
+      ],
+      "doc": "Prototype 0x47 gets its large start value.",
+      "src": "spiel.c:3246"
+    },
+    {
+      "from": "entry",
+      "to": "c-48",
+      "event": "dispatch",
+      "guard": "type >= 0x48 && type <= 0x4a",
+      "calls": [
+        "gv_AllocGraveyardField",
+        "gv_SpawnEntities"
+      ],
+      "doc": "Graveyard prototypes get their grave field, and up to three free graves are filled with invented dead people at once. gv_SpawnEntities does it on the servers, gm_AssignBuildingResidents on the clients.",
+      "src": "spiel.c:3289"
+    },
+    {
+      "from": "entry",
+      "to": "c-4b",
+      "event": "dispatch",
+      "guard": "type >= 0x4b && type <= 0x4d",
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "Prototypes 0x4b to 0x4d get an AHM_INFO block, the alchemist workshop data, marked as empty.",
+      "src": "spiel.c:3295"
+    },
+    {
+      "from": "entry",
+      "to": "c-default",
+      "event": "dispatch",
+      "doc": "Nothing kind specific to do.",
+      "src": "spiel.c:3302"
+    },
+    {
+      "from": "c-1e",
+      "to": "c-1f",
+      "actions": [
+        "f30 = 0x64",
+        "f49 = 0x3f4ccccd"
+      ],
+      "doc": "The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through.",
+      "src": "spiel.c:3263"
+    },
+    {
+      "from": "c-04",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3228"
+    },
+    {
+      "from": "c-0b",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3281"
+    },
+    {
+      "from": "c-0e",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3288"
+    },
+    {
+      "from": "c-14",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3245"
+    },
+    {
+      "from": "c-1f",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3268"
+    },
+    {
+      "from": "c-35",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3276"
+    },
+    {
+      "from": "c-47",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3248"
+    },
+    {
+      "from": "c-48",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3294"
+    },
+    {
+      "from": "c-4b",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3301"
+    },
+    {
+      "from": "c-default",
+      "to": "post",
+      "doc": "The case is finished and control leaves the switch.",
+      "src": "spiel.c:3302"
+    },
+    {
+      "from": "post",
+      "to": "done",
+      "guard": "type == 0x26",
+      "actions": [
+        "f29 = 0x10e"
+      ],
+      "doc": "Prototype 0x26 always uses object 0x10e as its interior object, whatever the component walk found.",
+      "src": "spiel.c:3303"
+    },
+    {
+      "from": "post",
+      "to": "done",
+      "doc": "The building is not prototype 0x26, so the interior object found earlier stays.",
+      "src": "spiel.c:3306"
+    }
+  ],
+  "notes": [
+    "Native check on GOLDTL: the switch subtracts 4, tests against 0x49 at 0x005047b5 and uses the byte map at 0x00504954 with the jump table at 0x00504928. The ten case groups and their stores equal the C switch. The 0x26 patch is at 0x005048f8.",
+    "0x3f4ccccd is 0.8f. The 14-byte clock block is gm_CurrentYear on the servers and gm_GameTime (0x007f4c00) on GOLDTL.",
+    "The cleanup switch in gm-cleanup-gebaeude-type frees the data of cases 0x1e, 0x48..0x4a and 0x4b..0x4d."
+  ]
+}

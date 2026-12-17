@@ -1,0 +1,248 @@
+{
+  "id": "ui-d2-tutorial-main-dialog",
+  "title": "Tutorial main dialog: open and wait for continue",
+  "level": 3,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "protocol",
+  "summary": "The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once, d2_PollTutorialVoiceDone is polled every frame and reports when the player pressed continue or Enter, stopping the voice.",
+  "sources": [
+    {
+      "function": "d2_OpenTutorialMainDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTutorialMainDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0057ffd0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_PollTutorialVoiceDone",
+      "file": "src/Develop/Units/d2.v1/d2_PollTutorialVoiceDone.c",
+      "module": "GOLDTL",
+      "va": "0x00580290",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_tutor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialState[7], the tutorial's popup owner object, is not null."
+    },
+    {
+      "name": "popup_created",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot filled the owner's popup field +0x74."
+    },
+    {
+      "name": "tutorial_hud",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The active HUD slot exists and its first byte is 0x87, the tutorial HUD id."
+    },
+    {
+      "name": "voice_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_TutorialState[5] holds a voice handle."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-4": "wrong state for this call",
+        "-1": "popup could not be created",
+        "0": "opened, or still waiting",
+        "1": "player continued"
+      },
+      "doc": "Return value of the last call."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_OpenTutorialMainDialog()",
+      "doc": "The tutorial script wants to show the next explanation."
+    },
+    {
+      "id": "poll",
+      "label": "d2_PollTutorialVoiceDone() without input",
+      "doc": "Frame poll while nothing was pressed."
+    },
+    {
+      "id": "continue-button",
+      "label": "Continue button pressed",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is the stored continue button (d2_TutorialState[8])."
+    },
+    {
+      "id": "enter-key",
+      "label": "Enter key",
+      "doc": "No button action this frame and io_LastKeyScancode is 0x1c."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No tutorial popup",
+      "doc": "The tutorial shows no explanation. The popup field of the owner object is 0."
+    },
+    {
+      "id": "create",
+      "label": "Create the popup",
+      "doc": "The popup is created from form tutorial\\main with element id 0x5ec.",
+      "kind": "choice"
+    },
+    {
+      "id": "waiting",
+      "label": "Popup shown, waiting",
+      "doc": "The player reads or hears the explanation. A continue button (text 0x7d) sits at the bottom."
+    },
+    {
+      "id": "done",
+      "label": "Player continued",
+      "doc": "The poll returned 1. The tutorial script moves to its next step and removes the popup itself.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open",
+      "guard": "!has_tutor",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "The tutorial is not running, so there is nothing to attach a popup to.",
+      "src": "d2_OpenTutorialMainDialog.c:24"
+    },
+    {
+      "from": "closed",
+      "to": "create",
+      "event": "open",
+      "calls": [
+        "d2_CreateActionPopupSlot"
+      ],
+      "doc": "The tutorial asks for its explanation popup.",
+      "src": "d2_OpenTutorialMainDialog.c:29"
+    },
+    {
+      "from": "create",
+      "to": "closed",
+      "guard": "!popup_created",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The popup could not be created. The script gets -1.",
+      "src": "d2_OpenTutorialMainDialog.c:32"
+    },
+    {
+      "from": "create",
+      "to": "waiting",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_CenterForm",
+        "d2_CenterDialogWindows",
+        "d2_InitWindowBounds",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The popup is centered on screen and the continue button is added and remembered.",
+      "src": "d2_OpenTutorialMainDialog.c:41"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "open",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "A popup is already shown. A second one is refused.",
+      "src": "d2_OpenTutorialMainDialog.c:27"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "poll",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "There is no popup to wait for.",
+      "src": "d2_PollTutorialVoiceDone.c:21"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "poll",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Nothing was pressed, or another HUD than the tutorial HUD is active. The script keeps waiting.",
+      "src": "d2_PollTutorialVoiceDone.c:46"
+    },
+    {
+      "from": "waiting",
+      "to": "done",
+      "event": "continue-button",
+      "guard": "tutorial_hud",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice"
+      ],
+      "doc": "The player clicked continue. A voice line that is still playing is cut off.",
+      "src": "d2_PollTutorialVoiceDone.c:33"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "continue-button",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The click came while another HUD is active and is ignored.",
+      "src": "d2_PollTutorialVoiceDone.c:46"
+    },
+    {
+      "from": "waiting",
+      "to": "done",
+      "event": "enter-key",
+      "guard": "tutorial_hud",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice"
+      ],
+      "doc": "The player pressed Enter instead of clicking. A voice line that is still playing is cut off.",
+      "src": "d2_PollTutorialVoiceDone.c:43"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "enter-key",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Enter was pressed while another HUD is active and is ignored.",
+      "src": "d2_PollTutorialVoiceDone.c:46"
+    }
+  ],
+  "notes": [
+    "A button action on another element than the continue button returns 0, also when Enter is down in the same frame (the key is only read when there is no button action, line 36)."
+  ]
+}

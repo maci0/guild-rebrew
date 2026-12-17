@@ -1,0 +1,116 @@
+{
+  "id": "ai-run-cannon-tower",
+  "title": "Run: Kanonenturm (fire cannon tower)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x42: the character fires its cannon tower at a building.",
+  "sources": [
+    {
+      "function": "ai_RunCannonTower",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunCannonTower.c",
+      "module": "GOLDTL",
+      "va": "0x0048e780",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Kind of the first order: must be 4, the cannon tower.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Kind of the second order: must be 4, the target building.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "both_exist",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Tower and target resolve."
+    },
+    {
+      "name": "fired",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FireCannonVolley succeeded."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunCannonTower()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "fired",
+      "label": "Volley fired",
+      "doc": "The tower shot at the target."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "fired",
+      "event": "run",
+      "guard": "o1_kind == 4 && o2_kind == 4 && both_exist && fired",
+      "actions": [
+        "ret = 0x42"
+      ],
+      "calls": [
+        "ai_FireCannonVolley"
+      ],
+      "returns": "0x42",
+      "doc": "The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired.",
+      "src": "ai_RunCannonTower.c:24"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Tower or target missing, or the tower could not fire.",
+      "src": "ai_RunCannonTower.c:13"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "ai_FireCannonVolley is called with the tower only; the resolved target is not passed on (ai_RunCannonTower.c:24)."
+  ]
+}

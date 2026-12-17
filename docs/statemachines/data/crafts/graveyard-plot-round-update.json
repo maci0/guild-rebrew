@@ -1,0 +1,386 @@
+{
+  "id": "graveyard-plot-round-update",
+  "title": "Grave plot upkeep decision",
+  "level": 3,
+  "parent": "graveyard-round-update",
+  "subsystem": "crafts",
+  "kind": "sequence",
+  "summary": "The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
+      "function": "gv_UpdateGraveyardPlots",
+      "module": "GOLDTL",
+      "va": "0x004f3ef0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c",
+      "function": "gv_SendSetGraveOwner",
+      "module": "GOLDTL",
+      "va": "0x004f2a10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c",
+      "function": "gv_SendExtendProductionTime",
+      "module": "GOLDTL",
+      "va": "0x004f2810",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "holder",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(entry[1]) finds the plot holder."
+    },
+    {
+      "name": "bodies",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One of the plot's burial places is used (not -1). A plot of type t has gm_PowerOfTwoMasks[t] places."
+    },
+    {
+      "name": "decay",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Computed decay: condition / 255 * gv_GravePlotProgressDecayByType[type] * random(0.5..1.0), as an integer."
+    },
+    {
+      "name": "even_turn",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "(plot index XOR gm_GameTime) & 1 == 0. Each plot decays only every second update."
+    },
+    {
+      "name": "graveyard_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The graveyard has an owner other than the city (home != 0)."
+    },
+    {
+      "name": "holder_is_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The plot holder is the graveyard owner."
+    },
+    {
+      "name": "neglected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTime % 4 == holder id % 4 and condition / 255 < 0.66."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The plot's paid-until word (+0xa) equals gm_GameTime."
+    },
+    {
+      "name": "holder_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The tenant of the plot is a player (person type 6 or 7) and not a computer character."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "44 percent of the holder's season treasury exceeds the price from gv_CalcGravePrice."
+    },
+    {
+      "name": "decayed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The plot became a little more run down in this round."
+    },
+    {
+      "name": "penalty",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The graveyard owner lost standing because the plot is in poor condition."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "unchanged",
+        "1": "plot released",
+        "2": "extended free for the owner",
+        "3": "extended and paid",
+        "4": "human holder asked to pay"
+      },
+      "doc": "What happened to the tenancy of the plot in this round."
+    }
+  ],
+  "events": [
+    {
+      "id": "plot",
+      "label": "loop body for one plot",
+      "doc": "The upkeep pass of the round reaches this grave plot."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The plot is not being handled."
+    },
+    {
+      "id": "who",
+      "label": "Holder alive?",
+      "doc": "The plot names its holder by entity id. The holder may have died or left the game.",
+      "kind": "choice"
+    },
+    {
+      "id": "orphan",
+      "label": "No living holder",
+      "doc": "Nobody holds the plot any more. What happens depends on whether bodies are buried in it.",
+      "kind": "choice"
+    },
+    {
+      "id": "held",
+      "label": "Held plot decays",
+      "doc": "A living holder exists. The plot's condition wears down a little.",
+      "kind": "choice"
+    },
+    {
+      "id": "standing",
+      "label": "Check neglect",
+      "doc": "A foreign holder of a badly kept plot blames the graveyard owner.",
+      "kind": "choice"
+    },
+    {
+      "id": "rent",
+      "label": "Rent due today?",
+      "doc": "Each plot is paid up to a certain game time.",
+      "kind": "choice"
+    },
+    {
+      "id": "renew",
+      "label": "Renew tenancy",
+      "doc": "The tenancy ends today. Who the holder is decides how it continues.",
+      "kind": "choice"
+    },
+    {
+      "id": "kept",
+      "label": "Tenancy unchanged",
+      "doc": "Nothing changes for the holder in this pass."
+    },
+    {
+      "id": "released",
+      "label": "Plot released",
+      "doc": "A set owner command with owner -1 was sent. gv_SetGraveHolder clears the holder so the plot can be rented again."
+    },
+    {
+      "id": "extended",
+      "label": "Tenancy extended",
+      "doc": "An extend command adds 10 to the plot's paid-until time. With a price, gv_ExtendProductionTime takes the money from the holder and gives the graveyard owner his share."
+    },
+    {
+      "id": "asked",
+      "label": "Human holder asked",
+      "doc": "The human holder receives message 0x92 (sub type 9) carrying the plot, the price and the 10 unit duration, and decides himself."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "who",
+      "event": "plot",
+      "actions": [
+        "decayed = 0",
+        "penalty = 0",
+        "outcome = 0"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The pass looks up who holds this plot.",
+      "src": "0x004f3fa4"
+    },
+    {
+      "from": "who",
+      "to": "orphan",
+      "guard": "!holder",
+      "doc": "The tenant of the plot no longer exists, so the plot has no living holder.",
+      "src": "0x004f3fb0"
+    },
+    {
+      "from": "who",
+      "to": "held",
+      "doc": "The tenant is alive and the plot stays under contract for now.",
+      "src": "0x004f406e"
+    },
+    {
+      "from": "orphan",
+      "to": "kept",
+      "guard": "bodies && decay > 0 && even_turn",
+      "actions": [
+        "decayed = 1"
+      ],
+      "calls": [
+        "gv_RequestUpdateProductionProgress"
+      ],
+      "doc": "Bodies lie in the abandoned plot, so it stays and only decays.",
+      "src": "0x004f4061"
+    },
+    {
+      "from": "orphan",
+      "to": "kept",
+      "guard": "bodies",
+      "doc": "Bodies lie in the abandoned plot, and this is not its turn to decay (or the decay rounds to 0).",
+      "src": "0x004f4029"
+    },
+    {
+      "from": "orphan",
+      "to": "released",
+      "actions": [
+        "outcome = 1"
+      ],
+      "calls": [
+        "gv_SendSetGraveOwner"
+      ],
+      "doc": "The abandoned plot is empty, so it is given back to the graveyard.",
+      "src": "0x004f3fe2"
+    },
+    {
+      "from": "held",
+      "to": "standing",
+      "guard": "decay > 0 && even_turn",
+      "actions": [
+        "decayed = 1"
+      ],
+      "calls": [
+        "gv_RequestUpdateProductionProgress"
+      ],
+      "doc": "The plot's condition is lowered by the decay amount through an update command.",
+      "src": "0x004f40e9"
+    },
+    {
+      "from": "held",
+      "to": "standing",
+      "doc": "No decay this time: it is the plot's off turn or the amount rounds to 0.",
+      "src": "0x004f40ae"
+    },
+    {
+      "from": "standing",
+      "to": "kept",
+      "guard": "!graveyard_owned",
+      "doc": "The graveyard belongs to the city. Rent and standing are not handled.",
+      "src": "0x004f4102"
+    },
+    {
+      "from": "standing",
+      "to": "rent",
+      "guard": "!holder_is_owner && neglected",
+      "actions": [
+        "penalty = 1"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "cm_RequestCopyEntityData"
+      ],
+      "doc": "The plot is below two thirds condition. A value of -5 to -20 is sent from the holder toward the graveyard owner with cm_RequestCopyEntityData mode 1, which the pass counts as a neglect hit; the exact field changed was not traced.",
+      "src": "0x004f416e"
+    },
+    {
+      "from": "standing",
+      "to": "rent",
+      "doc": "The plot is well kept, belongs to the owner himself, or it is not this holder's turn.",
+      "src": "0x004f418a"
+    },
+    {
+      "from": "rent",
+      "to": "kept",
+      "guard": "!due",
+      "doc": "The rent is paid beyond today.",
+      "src": "0x004f4197"
+    },
+    {
+      "from": "rent",
+      "to": "renew",
+      "calls": [
+        "gv_CalcGravePrice"
+      ],
+      "doc": "The rent runs out today. The price of another period is calculated.",
+      "src": "0x004f41ac"
+    },
+    {
+      "from": "renew",
+      "to": "extended",
+      "guard": "holder_is_owner",
+      "actions": [
+        "outcome = 2"
+      ],
+      "calls": [
+        "gv_SendExtendProductionTime"
+      ],
+      "doc": "The graveyard owner's own plot is extended by 10 at no cost.",
+      "src": "0x004f41d9"
+    },
+    {
+      "from": "renew",
+      "to": "asked",
+      "guard": "holder_human",
+      "actions": [
+        "outcome = 4"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "A human holder is not charged automatically. He gets a message with the price.",
+      "src": "0x004f430b"
+    },
+    {
+      "from": "renew",
+      "to": "extended",
+      "guard": "can_pay",
+      "actions": [
+        "outcome = 3"
+      ],
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gv_SendExtendProductionTime"
+      ],
+      "doc": "A computer controlled holder who can afford it pays the price and keeps the plot for another 10. The payment is added to the owner's summary.",
+      "src": "0x004f4236"
+    },
+    {
+      "from": "renew",
+      "to": "released",
+      "actions": [
+        "outcome = 1"
+      ],
+      "calls": [
+        "gv_SendSetGraveOwner"
+      ],
+      "doc": "A computer controlled holder who cannot afford the price loses the plot.",
+      "src": "0x004f4273"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL 0x004f3ef0 (NEAR_MATCHING C). The native branch order equals the C body.",
+    "The unit of the paid-until word and of the duration 10 is the unit of gm_GameTime (game rounds, inferred).",
+    "gv_SendExtendProductionTime and gv_RequestUpdateProductionProgress have production names, but here they act on grave plots: the handlers are gv_ExtendProductionTime and gv_UpdateGraveCondition in friedhof_logic.c."
+  ]
+}

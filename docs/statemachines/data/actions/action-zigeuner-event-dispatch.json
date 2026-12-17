@@ -1,0 +1,207 @@
+{
+  "id": "action-zigeuner-event-dispatch",
+  "title": "Zigeuner effect dispatch (he_DispatchZigeunerEvent)",
+  "level": 4,
+  "parent": "action-0x9d-zigeuner-visit",
+  "subsystem": "actions",
+  "kind": "dispatcher",
+  "summary": "Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_DispatchZigeunerEvent.c",
+      "function": "he_DispatchZigeunerEvent",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x0057bed0"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9d.c",
+      "function": "he_RunAction0x9d",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ChargeOrCurseZigeuner.c",
+      "function": "he_ChargeOrCurseZigeuner",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "effect",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument: the effect number. he_RunAction0x9d passes record field +0xac, he_ChargeOrCurseZigeuner passes its level argument.",
+      "min": 0,
+      "max": 7
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "he_DispatchZigeunerEvent(actor, target, effect)",
+      "doc": "Called from he_RunAction0x9d.c:41 or he_ChargeOrCurseZigeuner.c:40."
+    },
+    {
+      "id": "done",
+      "label": "effect function returns",
+      "doc": "The selected effect function has finished."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No Zigeuner effect is being applied."
+    },
+    {
+      "id": "show-message",
+      "label": "0 he_ShowZigeunerMessage",
+      "doc": "Effect 0: the Zigeuner (gypsy) only delivers a message to the target. Details are in he_ShowZigeunerMessage, not read here.",
+      "value": "0"
+    },
+    {
+      "id": "favor-penalty",
+      "label": "1 he_ApplyZigeunerFavorPenalty",
+      "doc": "Effect 1: the target loses favor. Named after the callee; amounts not read.",
+      "value": "1"
+    },
+    {
+      "id": "betrothal",
+      "label": "2 he_ApplyZigeunerBetrothal",
+      "doc": "Effect 2: a betrothal effect is applied between actor and target. Named after the callee; details not read.",
+      "value": "2"
+    },
+    {
+      "id": "swap-moods",
+      "label": "3 he_SwapZigeunerMoods",
+      "doc": "Effect 3: moods of actor and target are swapped. Named after the callee; details not read.",
+      "value": "3"
+    },
+    {
+      "id": "msg-9e",
+      "label": "4 he_SendZigeunerMsg9e",
+      "doc": "Effect 4: sends the message variant 9e, which belongs to event kind 0x9e. Meaning of that event not established here.",
+      "value": "4"
+    },
+    {
+      "id": "msg-9f",
+      "label": "other: 5 he_SendZigeunerMsg9f",
+      "doc": "Any other effect number: sends the message variant 9f, which belongs to kind 0x9f, the Zigeuner cooldown.",
+      "value": ">= 5"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "show-message",
+      "event": "dispatch",
+      "guard": "effect == 0",
+      "calls": [
+        "he_ShowZigeunerMessage"
+      ],
+      "doc": "Effect 0: the Zigeuner (gypsy) only delivers a message to the target. Details are in he_ShowZigeunerMessage, not read here.",
+      "src": "he_DispatchZigeunerEvent.c:12"
+    },
+    {
+      "from": "idle",
+      "to": "favor-penalty",
+      "event": "dispatch",
+      "guard": "effect == 1",
+      "calls": [
+        "he_ApplyZigeunerFavorPenalty"
+      ],
+      "doc": "Effect 1: the target loses favor. Named after the callee; amounts not read.",
+      "src": "he_DispatchZigeunerEvent.c:15"
+    },
+    {
+      "from": "idle",
+      "to": "betrothal",
+      "event": "dispatch",
+      "guard": "effect == 2",
+      "calls": [
+        "he_ApplyZigeunerBetrothal"
+      ],
+      "doc": "Effect 2: a betrothal effect is applied between actor and target. Named after the callee; details not read.",
+      "src": "he_DispatchZigeunerEvent.c:18"
+    },
+    {
+      "from": "idle",
+      "to": "swap-moods",
+      "event": "dispatch",
+      "guard": "effect == 3",
+      "calls": [
+        "he_SwapZigeunerMoods"
+      ],
+      "doc": "Effect 3: moods of actor and target are swapped. Named after the callee; details not read.",
+      "src": "he_DispatchZigeunerEvent.c:21"
+    },
+    {
+      "from": "idle",
+      "to": "msg-9e",
+      "event": "dispatch",
+      "guard": "effect == 4",
+      "calls": [
+        "he_SendZigeunerMsg9e"
+      ],
+      "doc": "Effect 4: sends the message variant 9e, which belongs to event kind 0x9e. Meaning of that event not established here.",
+      "src": "he_DispatchZigeunerEvent.c:24"
+    },
+    {
+      "from": "idle",
+      "to": "msg-9f",
+      "event": "dispatch",
+      "calls": [
+        "he_SendZigeunerMsg9f"
+      ],
+      "doc": "Any other effect number: sends the message variant 9f, which belongs to kind 0x9f, the Zigeuner cooldown.",
+      "src": "he_DispatchZigeunerEvent.c:27"
+    },
+    {
+      "from": "show-message",
+      "to": "idle",
+      "event": "done",
+      "doc": "The effect has been applied and control returns to the caller.",
+      "src": "he_DispatchZigeunerEvent.c:30"
+    },
+    {
+      "from": "favor-penalty",
+      "to": "idle",
+      "event": "done",
+      "doc": "The effect has been applied and control returns to the caller.",
+      "src": "he_DispatchZigeunerEvent.c:30"
+    },
+    {
+      "from": "betrothal",
+      "to": "idle",
+      "event": "done",
+      "doc": "The effect has been applied and control returns to the caller.",
+      "src": "he_DispatchZigeunerEvent.c:30"
+    },
+    {
+      "from": "swap-moods",
+      "to": "idle",
+      "event": "done",
+      "doc": "The effect has been applied and control returns to the caller.",
+      "src": "he_DispatchZigeunerEvent.c:30"
+    },
+    {
+      "from": "msg-9e",
+      "to": "idle",
+      "event": "done",
+      "doc": "The effect has been applied and control returns to the caller.",
+      "src": "he_DispatchZigeunerEvent.c:30"
+    },
+    {
+      "from": "msg-9f",
+      "to": "idle",
+      "event": "done",
+      "doc": "The effect has been applied and control returns to the caller.",
+      "src": "he_DispatchZigeunerEvent.c:30"
+    }
+  ],
+  "notes": [
+    "The six effect functions were not read for this machine; their descriptions come from their names only."
+  ]
+}

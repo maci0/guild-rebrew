@@ -1,0 +1,304 @@
+{
+  "id": "ai-meister-action-dispatch",
+  "title": "Meister action dispatch (ai_DispatchMeisterAction)",
+  "level": 3,
+  "parent": "ai-master-production",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "A workshop master (Meister) hands out one planned job to its idle workers. The action context names the job kind, the goods and how many workers the job should get. Four kinds build a group message themselves; mining, production and search jobs (3 Abbau, 4 Produktion, 8 Suchen) first look for an already running action of that kind for the same goods and either start a new one or attach free workers to the running one. Every call counts in ctx[7]; assigned workers count in ctx[8].",
+  "stateVar": "actionCtx[7], actionCtx[8]",
+  "sources": [
+    {
+      "function": "ai_DispatchMeisterAction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c",
+      "module": "GOLDTL",
+      "va": "0x00487f90",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CancelBlockedActions",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c",
+      "module": "GOLDTL",
+      "va": "0x00487e60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "ctx[0], the action kind.",
+      "min": 0,
+      "max": 140,
+      "values": {
+        "3": "3 Abbau (mining)",
+        "4": "4 Produktion",
+        "8": "8 Vorkommen suchen (search a deposit)",
+        "20": "0x14 gather herbs",
+        "21": "0x15 catch vermin",
+        "40": "0x28 harvest a plant",
+        "140": "0x8c search raw materials"
+      }
+    },
+    {
+      "name": "running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Kinds 3, 4, 8: an action of this kind for the same goods is already running at the workshop."
+    },
+    {
+      "name": "free_workers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Idle workers of the workshop that are at home.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind 0x28: a free record exists in the workshop's 64 entry table."
+    },
+    {
+      "name": "goods",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The goods id in the context is nonzero."
+    },
+    {
+      "name": "quota",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Workers this call may assign: total / divisor, plus the remainder on the first call.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "calls",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "ctx[7], number of dispatch calls for this plan."
+    },
+    {
+      "name": "assigned",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "ctx[8], workers assigned so far."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Messages sent in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "ai_DispatchMeisterAction(ctx)",
+      "doc": "The production planner dispatches one planned job."
+    },
+    {
+      "id": "cancel",
+      "label": "ai_CancelBlockedActions(meister, kind)",
+      "doc": "The planner withdraws workers from running jobs whose goods plan no longer wants them."
+    }
+  ],
+  "initial": "planned",
+  "states": [
+    {
+      "id": "planned",
+      "label": "Job planned",
+      "doc": "The context describes a job that has not been handed out in this call."
+    },
+    {
+      "id": "slot-jobs",
+      "label": "Harvest jobs sent (0x28)",
+      "doc": "One message per free worker, each bound to a free workshop record."
+    },
+    {
+      "id": "group-sent",
+      "label": "Group job sent",
+      "doc": "One message listing the chosen workers was sent (kinds 0x14, 0x15, 0x8c)."
+    },
+    {
+      "id": "skipped",
+      "label": "Nothing sent",
+      "doc": "No worker was free, the goods id was 0, or no free record existed."
+    },
+    {
+      "id": "started",
+      "label": "New action started",
+      "doc": "Kinds 3, 4, 8: no running action existed, a new one was requested without workers; they are attached on a later call."
+    },
+    {
+      "id": "attached",
+      "label": "Workers attached",
+      "doc": "Kinds 3, 4, 8: free workers were put on the running action with he_AssignActionSlot."
+    },
+    {
+      "id": "withdrawn",
+      "label": "Workers withdrawn",
+      "doc": "Workers were taken off actions whose goods are no longer wanted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "skipped",
+      "event": "dispatch",
+      "guard": "kind == 0x28 && free_workers > 0 && quota > 0 && !free_slot",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "Harvest job but the workshop has no free plant record: the dispatch ends early and the call counter is not increased.",
+      "src": "0x00488030"
+    },
+    {
+      "from": "*",
+      "to": "slot-jobs",
+      "event": "dispatch",
+      "guard": "kind == 0x28",
+      "actions": [
+        "sent = min(free_workers, quota)",
+        "assigned += sent",
+        "calls++"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "plt_FindRecordById",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Each idle worker gets its own message of kind 0x28 until the quota is reached. Running 0x28 actions for the same goods reduce the quota.",
+      "src": "0x00488165"
+    },
+    {
+      "from": "*",
+      "to": "skipped",
+      "event": "dispatch",
+      "guard": "(kind == 0x14 || kind == 0x15 || kind == 0x8c) && (free_workers == 0 || quota == 0 || !goods)",
+      "actions": [
+        "sent = 0",
+        "calls++"
+      ],
+      "doc": "A group job with nobody free or without goods is not sent.",
+      "src": "0x004882c6"
+    },
+    {
+      "from": "*",
+      "to": "group-sent",
+      "event": "dispatch",
+      "guard": "kind == 0x14",
+      "actions": [
+        "sent = 1",
+        "assigned += min(free_workers, quota)",
+        "calls++"
+      ],
+      "calls": [
+        "gm_FindBuildingPrimarySlot",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Herb gathering (Kraeuter, 0x14): the workers are sent out together, the message names the goods and the workshop's main room.",
+      "src": "0x0048819b"
+    },
+    {
+      "from": "*",
+      "to": "group-sent",
+      "event": "dispatch",
+      "guard": "kind == 0x15",
+      "actions": [
+        "sent = 1",
+        "assigned += min(free_workers, quota)",
+        "calls++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_FindBuildingPrimarySlot",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Catching vermin (Getier, 0x15): like 0x14 but the message also names the workshop's object 0xdd, or the main room when it has none.",
+      "src": "0x004882f0"
+    },
+    {
+      "from": "*",
+      "to": "group-sent",
+      "event": "dispatch",
+      "guard": "kind == 0x8c",
+      "actions": [
+        "sent = 1",
+        "assigned += min(free_workers, quota)",
+        "calls++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Raw material search (Rohstoffsuchen, 0x8c): a group message with the goods id only.",
+      "src": "0x004884a7"
+    },
+    {
+      "from": "*",
+      "to": "started",
+      "event": "dispatch",
+      "guard": "!running",
+      "actions": [
+        "sent = 1",
+        "calls++"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "No action for these goods is running, so a new one is requested. Kind 4 names the workshop and a source, kind 8 the workshop and a store, kind 3 both stores.",
+      "src": "0x004886a8"
+    },
+    {
+      "from": "*",
+      "to": "attached",
+      "event": "dispatch",
+      "actions": [
+        "sent = 0",
+        "assigned += min(free_workers, quota)",
+        "calls++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_FindBuildingPrimarySlot",
+        "he_AssignActionSlot"
+      ],
+      "doc": "The action is running; idle workers are assigned to it up to the quota.",
+      "src": "0x0048886b"
+    },
+    {
+      "from": "*",
+      "to": "withdrawn",
+      "event": "cancel",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "he_AssignActionSlot"
+      ],
+      "doc": "For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released.",
+      "src": "ai_CancelBlockedActions.c:31"
+    }
+  ],
+  "notes": [
+    "ai_DispatchMeisterAction is SIZE_MISMATCH in all editions (GOLD 0x004889e0, GOLDTL 0x00487f90, GOLDDETL 0x00476e60). Confirmed in the GOLDTL disassembly: the kind tests (0x28, 0x14, 0x15, 0x8c, then 4, 8, 3), the callee order in each branch, the writes to ctx[7] (+0x1c) and ctx[8] (+0x20), and the he_AssignActionSlot loop at the end.",
+    "Read from the C body only: the quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0), the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) and the message field offsets.",
+    "In ai_CancelBlockedActions the C sets 'found' when the plan flag is NOT set (ai_CancelBlockedActions.c:38). The function is RELOC in GOLDTL and GOLDDETL. The in game meaning of plan bits 8 and 0x10 is described in the ai-master-production machines.",
+    "The job names come from the handlers of the action kinds, documented in the actions slice.",
+    "Callers by source search: ai_PlanMasterProduction, ai_RunResourceMaster, ai_RunWorkshopMaster, ai_StartMeisterProduction, ai_UpdateMeisterBuilding."
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "id": "he-run-title-grant-event",
+  "title": "Title grant announcement (Titel = title)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with fanfare and speech, applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code because the C body is SIZE_MISMATCH. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c",
+      "function": "he_RunTitleGrantEvent",
+      "module": "GOLDTL",
+      "va": "0x00554f00",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_local",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LocalPlayerSlot equals the record's house."
+    },
+    {
+      "name": "in_world",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud is nonzero."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(due at +0x52, now) is not 1."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The house slot has a valid index and character f_b0 resolves."
+    },
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot pointer at +0x74 is set after d2_CreateActionPopupSlot."
+    },
+    {
+      "name": "popup_lost",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "In state 1 the slot pointer at +0x74 is zero."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup id."
+    },
+    {
+      "name": "modal",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_UiActionModalActive."
+    },
+    {
+      "name": "hud_is_popup",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tp_d2_ActiveHudSlot equals the slot pointer."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction.",
+      "values": {
+        "-1": "none",
+        "2": "confirm"
+      }
+    },
+    {
+      "name": "own_character",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character f_b0 is the house's own record."
+    },
+    {
+      "name": "applied",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_b4: the title byte was written to the character."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunTitleGrantEvent()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 or -2",
+      "doc": "A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Show announcement",
+      "value": "0",
+      "machine": "he-run-title-grant-event-applied",
+      "doc": "A title or citizenship was granted and the receiving player's client still has to show the announcement."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for confirmation",
+      "value": "1",
+      "doc": "The announcement popup is on screen and the fanfare and speech play. The player has to confirm."
+    },
+    {
+      "id": "cx",
+      "label": "-1/-2 Cancel requested",
+      "value": "-1, -2",
+      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Closes an open popup and frees."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "cx",
+      "event": "cancel",
+      "src": "0x00554f6b",
+      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "!is_local || !in_world || !due",
+      "doc": "Not this client's house, not in the world view, or not due: return.",
+      "src": "0x00554f2a"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!is_local || !in_world || !due",
+      "src": "0x00554f2a",
+      "doc": "The popup stays as it is while the client is not in the world view or the due time has not come."
+    },
+    {
+      "from": "cx",
+      "to": "cx",
+      "event": "step",
+      "guard": "!is_local || !in_world || !due",
+      "doc": "The three gates come before the cancel test.",
+      "src": "0x00554f2a"
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x00555419",
+      "doc": "Cancelled: an open announcement is closed and the record released."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00554f7d",
+      "doc": "The house or the honoured character no longer exists, so there is nothing to announce."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "!valid",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x00554f7d",
+      "doc": "The house or the honoured character vanished while the popup was open: it is closed."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x00555046",
+      "doc": "The popup could not be created; the announcement is dropped."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "own_character",
+      "actions": [
+        "applied = 1"
+      ],
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The player learns that his own character has a new title or citizenship, and the title takes effect. Popup SPECIAL\\TITEL (0x5fd). If f_b4 is 0 the title byte f_ac is written to character field 0xd and f_b4 becomes 1. Text by title: 9 = 0x42a3, 8 = 0x42a1, 7 = 0x429f, 2 = 0x1618 (citizenship), else 0x1617. Fanfare short for titles up to 3, medium for 4 and 5, long from 6.",
+      "src": "0x0055540d"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The player learns that another character has a new title or citizenship. Popup SPECIAL\\TITEL_ANDERE (0x5fe). Text by title: 9 = 0x42a4, 8 = 0x42a2, 7 = 0x42a0, 2 = 0x161b, else 0x161a.",
+      "src": "0x0055540d"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "step",
+      "guard": "popup_lost",
+      "doc": "The announcement disappeared before the player confirmed it, so it is shown again. The slot pointer is 0: action_state = 0.",
+      "src": "0x00554fa4"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!prompt_active && !modal",
+      "src": "0x00554fbf",
+      "doc": "The popup is not the active prompt and no modal action is running: keep waiting."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "button == 2",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x00554fd1",
+      "doc": "The player pressed the confirm button: the popup closes and the event is over."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "modal && hud_is_popup",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The player did something else in the interface, which closes the announcement. d2_UiActionModalActive is cleared first.",
+      "src": "0x00554ff9"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "src": "0x00554fe6",
+      "doc": "A button other than confirm, or a modal action on another HUD slot: keep waiting."
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 are SIZE_MISMATCH (1335 bytes). The control flow of the GoldTL bytes was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent.c. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared against the C body by string references only.",
+    "In state 0 an existing popup (slot pointer set) is reused instead of created.",
+    "The create handler he_InitAction0x69 is not covered by this machine."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "id": "ai-meister-upkeep",
+  "title": "Upkeep pass of a service master (Wache, Diebe, Raeuber)",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade. The order was read from the native call sequence of ai_CalcMeisterWache.",
+  "sources": [
+    {
+      "function": "ai_CalcMeisterWache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
+      "module": "GOLDTL",
+      "va": "0x00480330",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_store",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building holds a goods store object (type 0x2a)."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "ai_CalcMeisterWache(meister)",
+      "doc": "ai_EvaluateMeister routes the building to its master routine."
+    },
+    {
+      "id": "next",
+      "label": "next call",
+      "doc": "The routine proceeds to its next call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for the next pass",
+      "doc": "The master is not being evaluated."
+    },
+    {
+      "id": "goods",
+      "label": "Collect goods and resources",
+      "doc": "The master lists what its workshop makes and needs (ai_ProductionGoodsPlans and the resource table are rebuilt from zero).",
+      "machine": "ai-collect-goods-resources"
+    },
+    {
+      "id": "supplies",
+      "label": "Plan supplies and arm workers",
+      "doc": "The master makes sure his men get weapons and armor. ai_PlanMeisterSupplies decides what to stock, ai_ArmMeisterWorkers equips the men, and ai_MeisterCollectTrans gathers the carts. These three helpers are not covered by this machine and only their call order is recorded."
+    },
+    {
+      "id": "trade",
+      "label": "Trade pass",
+      "doc": "Carts are loaded with surplus and sent to buy what is missing.",
+      "machine": "ai-meister-trade"
+    },
+    {
+      "id": "staff",
+      "label": "Promote and hire",
+      "doc": "At 07:00, 12:00 and 18:00 the master reviews its staff.",
+      "machine": "ai-meister-worker-hiring"
+    },
+    {
+      "id": "upgrade",
+      "label": "Capacity upgrade",
+      "doc": "The master tries to get more storage space for his building. gm_TryAutoUpgradeBuildingSlots runs first, then the master's own paid upgrade request for the store.",
+      "machine": "ai-ausbau-upgrade-request"
+    },
+    {
+      "id": "stall",
+      "label": "Buy stall goods",
+      "doc": "Upkeep goods for the building are bought once per hour slot.",
+      "machine": "ai-buy-stall-goods"
+    },
+    {
+      "id": "training",
+      "label": "Train workers",
+      "doc": "Poorly trained idle workers are chosen once per round and up to two at a time are sent to train.",
+      "machine": "ai-worker-training"
+    },
+    {
+      "id": "duty",
+      "label": "Trade specific duty",
+      "doc": "What the workshop exists for. For the guard house (Wache) this is the patrol and attack choice; the thief and robber masters have their own duty code not covered by this machine.",
+      "machine": "ai-wache-duty"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "goods",
+      "event": "pass",
+      "guard": "has_store",
+      "calls": [
+        "gm_QueryEntities",
+        "ai_CollectGoodsResources"
+      ],
+      "doc": "The building has a goods store (object 0x2a), so the economic part runs.",
+      "src": "0x00480354"
+    },
+    {
+      "from": "idle",
+      "to": "staff",
+      "event": "pass",
+      "calls": [
+        "ai_ManageMeisterWorkers"
+      ],
+      "doc": "Without a goods store the economic part is skipped and the pass starts at the staff review.",
+      "src": "0x0048039e"
+    },
+    {
+      "from": "goods",
+      "to": "supplies",
+      "event": "next",
+      "calls": [
+        "ai_PlanMeisterSupplies",
+        "ai_ArmMeisterWorkers",
+        "ai_MeisterCollectTrans"
+      ],
+      "doc": "The pass moves on: plan supplies and arm workers.",
+      "src": "0x00480381"
+    },
+    {
+      "from": "supplies",
+      "to": "trade",
+      "event": "next",
+      "calls": [
+        "ai_MeisterTrade"
+      ],
+      "doc": "The pass moves on: trade pass.",
+      "src": "0x00480395"
+    },
+    {
+      "from": "trade",
+      "to": "staff",
+      "event": "next",
+      "calls": [
+        "ai_ManageMeisterWorkers"
+      ],
+      "doc": "The pass moves on: promote and hire.",
+      "src": "0x0048039e"
+    },
+    {
+      "from": "staff",
+      "to": "upgrade",
+      "event": "next",
+      "calls": [
+        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_RequestAusbauUpgrade"
+      ],
+      "doc": "The pass moves on: capacity upgrade.",
+      "src": "0x004803ab"
+    },
+    {
+      "from": "upgrade",
+      "to": "stall",
+      "event": "next",
+      "calls": [
+        "ai_BuyStallGoods"
+      ],
+      "doc": "The pass moves on: buy stall goods.",
+      "src": "0x004803b9"
+    },
+    {
+      "from": "stall",
+      "to": "training",
+      "event": "next",
+      "calls": [
+        "ai_FlagIdleWorkersForRecovery",
+        "ai_DispatchWorkerRecovery"
+      ],
+      "doc": "The pass moves on: train workers.",
+      "src": "0x004803bf"
+    },
+    {
+      "from": "training",
+      "to": "duty",
+      "event": "next",
+      "doc": "The pass moves on: trade specific duty.",
+      "src": "0x004803f9"
+    },
+    {
+      "from": "duty",
+      "to": "idle",
+      "event": "next",
+      "doc": "The pass is over until the Meister evaluation visits the building again.",
+      "src": "0x00480c53"
+    }
+  ],
+  "notes": [
+    "ai_CalcMeisterWache is SIZE_MISMATCH in GOLDTL (0x00480330). The call order 0x00480354 to 0x004803c5 was confirmed in the disassembly.",
+    "ai_CalcMeisterDiebe (GOLDTL 0x004813b0, SIZE_MISMATCH) and ai_CalcMeisterRaeuber (0x004823c0, NEAR_MATCHING) show the same chain in their C bodies (ai_CalcMeisterDiebe.c:139 to 169, ai_CalcMeisterRaeuber.c:93 to 104). Their native bodies were only checked for the ai_CollectGoodsResources call site (see ai-collect-goods-resources). The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe.c:166).",
+    "Workshop masters of producing trades use ai-master-production instead; the warehouse master (Lager) uses the choice described in ai-meister-trade."
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "id": "ui-d2-thief-rescue-attempt",
+  "title": "Breakout attempt of the captive player",
+  "level": 4,
+  "parent": "ui-d2-abduction-dialog",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Runs when the local player's own character is held captive and the player clicks the breakout text in the cell. After a confirmation box and an action point check it rolls once against a chance built from three skills. Success frees the character and ends the kidnapping action, failure only posts messages. Both ends leave the interior UI mode.",
+  "sources": [
+    {
+      "function": "d2_AttemptThiefRescue",
+      "file": "src/Develop/Units/d2.v1/d2_AttemptThiefRescue.c",
+      "module": "GOLDTL",
+      "va": "0x005aee90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "points_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, cost) is nonzero. cost is byte +0x1b1 times 2."
+    },
+    {
+      "name": "roll_wins",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() < (skill 4 + skill 3 + skill 2) * 0.2 + 0.15."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How the breakout ended: the captive was freed, the attempt failed, or it was not tried at all.",
+      "values": {
+        "0": "none",
+        "1": "freed",
+        "2": "failed",
+        "3": "not attempted"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "attempt",
+      "label": "d2_AttemptThiefRescue(record)",
+      "doc": "The player clicked the rescue text in the abduction cell."
+    },
+    {
+      "id": "yes",
+      "label": "Message box confirmed",
+      "doc": "The player confirmed that the rescue should be tried."
+    },
+    {
+      "id": "no",
+      "label": "Message box declined",
+      "doc": "The player declined, so no rescue is tried."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "confirm",
+      "label": "Confirmation box",
+      "doc": "Text 0x3fea with the cost, d2_ShowModalMessageBox flags 0x11."
+    },
+    {
+      "id": "check",
+      "label": "Action point check",
+      "kind": "choice",
+      "doc": "The game checks whether the player can afford the action point cost of the attempt."
+    },
+    {
+      "id": "roll",
+      "label": "Skill roll",
+      "kind": "choice",
+      "doc": "One random roll against the skill based chance decides the attempt."
+    },
+    {
+      "id": "freed",
+      "label": "Captive freed",
+      "kind": "final",
+      "doc": "The captive is free and walks home. Both sides receive a message and the interior view closes."
+    },
+    {
+      "id": "failed",
+      "label": "Attempt failed",
+      "kind": "final",
+      "doc": "The attempt failed. Both sides receive a message, the cost is spent, and the interior view closes."
+    },
+    {
+      "id": "aborted",
+      "label": "Not attempted",
+      "kind": "final",
+      "doc": "The player declined or cannot afford the attempt. Nothing changed and the interior view closes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "confirm",
+      "event": "attempt",
+      "actions": [
+        "outcome = 0"
+      ],
+      "calls": [
+        "d2_SetOverlayAnimation",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player asks to break out. A yes/no box states the cost of the attempt.",
+      "src": "d2_AttemptThiefRescue.c:41"
+    },
+    {
+      "from": "confirm",
+      "to": "aborted",
+      "event": "no",
+      "actions": [
+        "outcome = 3"
+      ],
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player answers no, so nothing is attempted.",
+      "src": "d2_AttemptThiefRescue.c:43"
+    },
+    {
+      "from": "confirm",
+      "to": "check",
+      "event": "yes",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player answers yes and the cost check follows.",
+      "src": "d2_AttemptThiefRescue.c:46"
+    },
+    {
+      "from": "check",
+      "to": "aborted",
+      "guard": "!points_ok",
+      "actions": [
+        "outcome = 3"
+      ],
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player lacks the action points for the attempt, so it is dropped without a roll.",
+      "src": "d2_AttemptThiefRescue.c:46"
+    },
+    {
+      "from": "check",
+      "to": "roll",
+      "calls": [
+        "gm_GetEntitySkill",
+        "cm_RequestModifyHealth",
+        "gm_RandomFloat01"
+      ],
+      "doc": "The player can pay, so the action points are taken and the breakout is rolled. cm_RequestModifyHealth(player, -cost) is sent before the roll, so the cost is paid on failure too.",
+      "src": "d2_AttemptThiefRescue.c:53"
+    },
+    {
+      "from": "roll",
+      "to": "freed",
+      "guard": "roll_wins",
+      "actions": [
+        "outcome = 1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "cm_SendBlockCharacter",
+        "ch_StartMovement",
+        "he_StartHandlungSearch",
+        "cm_SendSetHE",
+        "he_PostEntityMessage",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The breakout works: the player's character is free and walks home. Field +0x65 of the building (the prisoner) is set to -1, the character is unblocked and the type 0x3d action (kidnapping) ends. The player gets message 0x3feb, the owner of the building 0x3fed.",
+      "src": "d2_AttemptThiefRescue.c:54"
+    },
+    {
+      "from": "roll",
+      "to": "failed",
+      "actions": [
+        "outcome = 2"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee.",
+      "src": "d2_AttemptThiefRescue.c:83"
+    }
+  ],
+  "notes": [
+    "The function name says thief rescue, but the code frees the local player's own captured character; the menu text is contact_AUSBRECHEN (break out). Entity byte +0x1b1 is the remaining captivity count. The meaning of that byte is inferred from its use as cost and block length."
+  ]
+}

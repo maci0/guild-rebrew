@@ -1,0 +1,200 @@
+{
+  "id": "ui-d2-seance-treasure-dialog",
+  "title": "Seance result dialog: treasure",
+  "level": 4,
+  "parent": "ui-d2-seance-action",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Result of seance kind 3. After the formula playback the player either receives a quarter of the own wealth, clamped to 0x27100..0xc3500, together with a type 0x8e event message, or the spirit does not come.",
+  "sources": [
+    {
+      "function": "d2_RunSeanceTreasureDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSeanceTreasureDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058e790",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "roll_fail",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() + gv_CalcSeanceBonus(building) - 0.4 < 1.0. The spirit does not come."
+    },
+    {
+      "name": "script_running",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunSeance returned a script handle."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "pending",
+        "0": "treasure paid, text 0x40f1",
+        "2": "spirit absent, text 0x40d3"
+      },
+      "doc": "What the spirit did, shown to the player as text and voice. Held in local mode."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSeanceTreasureDialog(building, result)",
+      "doc": "The seance flow runs ritual 3, the request for treasure."
+    },
+    {
+      "id": "ritual-done",
+      "label": "d2_RunSeance returns",
+      "doc": "The incantation has finished."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "ritual",
+      "label": "Formula playback",
+      "machine": "ui-d2-seance",
+      "doc": "The incantation is shown before the result."
+    },
+    {
+      "id": "resolve",
+      "label": "Outcome roll",
+      "kind": "choice",
+      "doc": "The game decides whether the spirit appears."
+    },
+    {
+      "id": "shown",
+      "label": "Result shown",
+      "doc": "The player reads what the spirit did and hears the matching voice line. Form Locations\\Friedhof\\Friedhof, frame mask 0x777c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ritual",
+      "event": "enter",
+      "actions": [
+        "outcome = -1",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunSeanceTreasureDialog.c:61",
+      "calls": [
+        "d3snd_SelectVoiceCode",
+        "d2_RunSeance"
+      ],
+      "doc": "The spirit's voice is selected and the incantation starts."
+    },
+    {
+      "from": "ritual",
+      "to": "resolve",
+      "event": "ritual-done",
+      "src": "d2_RunSeanceTreasureDialog.c:63",
+      "calls": [
+        "gv_CalcSeanceBonus",
+        "gm_RandomFloat01"
+      ],
+      "doc": "The game rolls for the spirit's appearance. This ritual has the hardest roll of the three."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "guard": "roll_fail",
+      "actions": [
+        "outcome = 2"
+      ],
+      "src": "d2_RunSeanceTreasureDialog.c:65",
+      "calls": [
+        "d2_LoadForm",
+        "d3snd_QueueSound",
+        "io_AppendText"
+      ],
+      "doc": "The spirit does not come. The player gets nothing."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "actions": [
+        "outcome = 0"
+      ],
+      "src": "d2_RunSeanceTreasureDialog.c:70",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "gm_IncreaseEntityStat",
+        "d2_LoadForm",
+        "d3snd_QueueSound",
+        "io_AppendText"
+      ],
+      "doc": "The spirit reveals a treasure worth a quarter of the player's wealth within fixed limits. The purpose of the 0x8e event message is not established here. gm_IncreaseEntityStat(local slot, 3). The money and the message are sent before the form is loaded."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSeanceTreasureDialog.c:106",
+      "doc": "The player dismisses the result with the right mouse button."
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSeanceTreasureDialog.c:110",
+      "calls": [
+        "d2_DestroyForm",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "frame",
+      "src": "d2_RunSeanceTreasureDialog.c:109",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL (0x0058e790)."
+  ]
+}

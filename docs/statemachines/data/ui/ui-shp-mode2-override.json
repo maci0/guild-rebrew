@@ -1,0 +1,144 @@
+{
+  "id": "ui-shp-mode2-override",
+  "title": "Shape draw with forced mode 2",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Draws one shape of a bank with its mode byte temporarily forced to 2. The original mode byte is saved before the blit and written back after it.",
+  "stateVar": "shape->mode (shape +0x0d)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/shp_ShowShapeFromBankMode2.c",
+      "function": "shp_ShowShapeFromBankMode2",
+      "module": "GOLDTL",
+      "va": "0x00479d70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hasBank",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bank pointer is not null."
+    },
+    {
+      "name": "indexValid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "idx <= bank shape count (word at bank +0x2a)."
+    },
+    {
+      "name": "origMode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Mode byte of the shape before the call."
+    },
+    {
+      "name": "saved",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Local copy of the mode byte."
+    },
+    {
+      "name": "mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Mode byte at shape +0x0d."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "shp_ShowShapeFromBankMode2(x, y, surface, bank, idx)",
+      "doc": "The game draws a sprite that must use draw mode 2 this one time."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Shape has its own mode",
+      "doc": "The shape's mode byte holds its own value."
+    },
+    {
+      "id": "forced",
+      "label": "2 Mode forced",
+      "value": "2",
+      "kind": "choice",
+      "doc": "d2_BlitShape runs with mode byte 2."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "show",
+      "guard": "!hasBank",
+      "actions": [
+        "ret = 0",
+        "mode = origMode"
+      ],
+      "src": "shp_ShowShapeFromBankMode2.c:42",
+      "doc": "There is no shape bank, so nothing is drawn. Returns 0."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "show",
+      "guard": "!indexValid",
+      "actions": [
+        "ret = 0",
+        "mode = origMode"
+      ],
+      "calls": [
+        "sprintf"
+      ],
+      "doc": "An error text with the bank name is formatted and dropped.",
+      "src": "shp_ShowShapeFromBankMode2.c:45"
+    },
+    {
+      "from": "idle",
+      "to": "forced",
+      "event": "show",
+      "actions": [
+        "saved = origMode",
+        "mode = 2"
+      ],
+      "calls": [
+        "d2_BlitShape"
+      ],
+      "doc": "The shape is found through the offset table at bank +0x45 + idx * 4.",
+      "src": "shp_ShowShapeFromBankMode2.c:59"
+    },
+    {
+      "from": "forced",
+      "to": "idle",
+      "actions": [
+        "mode = saved",
+        "ret = 1"
+      ],
+      "src": "shp_ShowShapeFromBankMode2.c:63",
+      "doc": "The shape is drawn and gets its own mode back, so later draws look normal. The saved mode byte is written back and the call returns 1."
+    }
+  ],
+  "notes": [
+    "The override does not persist between calls. What mode 2 selects inside d2_BlitShape was not read for this machine.",
+    "GOLD (0x0047c960) truncates the index to one byte for both the range check and the table lookup."
+  ]
+}

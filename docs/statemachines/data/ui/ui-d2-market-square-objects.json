@@ -1,0 +1,330 @@
+{
+  "id": "ui-d2-market-square-objects",
+  "title": "Market square object clicks",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Per frame handler of the market square (Marktplatz) scene. It registers the hover names of the clickable objects and opens the screen that belongs to the clicked one: seven market stall panels, the notice board, the bard poem, and in Nuernberg three contact stalls.",
+  "sources": [
+    {
+      "function": "d2_HandleMarketSquareObjects",
+      "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
+      "module": "GOLDTL",
+      "va": "0x005a3b30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Model index of sv_ClickedObjekt.",
+      "values": {
+        "0": "0 nothing",
+        "1": "stall 0x92",
+        "2": "stall 0x93",
+        "3": "stall 0x94",
+        "4": "stall 0x95",
+        "5": "stall 0x96",
+        "6": "stall 0x97",
+        "7": "stall 0x2db",
+        "8": "notice board",
+        "9": "stage",
+        "10": "Nuernberg contact",
+        "11": "other"
+      }
+    },
+    {
+      "name": "contact_entity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clicked contact's record (+0x1fc) holds a nonzero value at +0x204."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "d2_HandleMarketSquareObjects(arg)",
+      "doc": "The market square scene calls the handler once per frame."
+    },
+    {
+      "id": "closed",
+      "label": "Opened screen returns",
+      "doc": "The panel or dialog opened by the click has ended and the market square is shown again."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Market square shown",
+      "doc": "The hover names of the stalls, the notice board and the stage are registered every call. In Nuernberg three extra contact spots are registered too."
+    },
+    {
+      "id": "route",
+      "label": "Which object was clicked?",
+      "kind": "choice",
+      "doc": "The clicked scene object is compared by name."
+    },
+    {
+      "id": "s92",
+      "label": "Marktstand panel 0x92",
+      "value": "0x92",
+      "doc": "The trade panel of the market stall (Marktstand) for joiner and smith goods is open. Object name ob_MARKTSTAND_TISCHLER_SCHMIEDE."
+    },
+    {
+      "id": "s93",
+      "label": "Marktstand panel 0x93",
+      "value": "0x93",
+      "doc": "The trade panel of the market stall (Marktstand) for stonemason and innkeeper goods is open. Object name ob_MARKTSTAND_STEINMETZ_WIRT."
+    },
+    {
+      "id": "s94",
+      "label": "Marktstand panel 0x94",
+      "value": "0x94",
+      "doc": "The trade panel of the market stall (Marktstand) for perfume and herbs is open. Object name ob_MARKTSTAND_PARFUM_KRAEUTER."
+    },
+    {
+      "id": "s95",
+      "label": "Marktstand panel 0x95",
+      "value": "0x95",
+      "doc": "The trade panel of the market stall (Marktstand) for raw materials is open. Object name ob_MARKTSTAND_ROHSTOFFE."
+    },
+    {
+      "id": "s96",
+      "label": "Marktstand panel 0x96",
+      "value": "0x96",
+      "doc": "The trade panel of the market stall (Marktstand) for imported goods is open. Object name ob_MARKTSTAND_IMPORTEUR."
+    },
+    {
+      "id": "s97",
+      "label": "Marktstand panel 0x97",
+      "value": "0x97",
+      "doc": "The trade panel of the market stall (Marktstand) for church goods is open. Object name ob_MARKTSTAND_KIRCHE."
+    },
+    {
+      "id": "s2db",
+      "label": "Marktstand panel 0x2db",
+      "value": "0x2db",
+      "doc": "The trade panel of the market stall (Marktstand) for occult goods is open. Object name ob_MARKTSTAND_OKKULT."
+    },
+    {
+      "id": "brett",
+      "label": "Schwarzes Brett (notice board)",
+      "doc": "The notice board dialog is open.",
+      "machine": "ui-d2-schwarzes-brett-dialog"
+    },
+    {
+      "id": "poem",
+      "label": "Bard poem",
+      "doc": "The stage (Tribuene) was clicked and the bard poem dialog is shown."
+    },
+    {
+      "id": "contact",
+      "label": "Nuernberg contact stall",
+      "doc": "One of the three Marktflecken contact spots was clicked. It opens the raw materials panel 0x95 for the entity stored with the contact."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "tick",
+      "guard": "clicked == 0",
+      "doc": "Nothing was clicked. Only the hover names are refreshed.",
+      "src": "d2_HandleMarketSquareObjects.c:46"
+    },
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "tick",
+      "doc": "The player clicked a scene object.",
+      "src": "d2_HandleMarketSquareObjects.c:49"
+    },
+    {
+      "from": "route",
+      "to": "s92",
+      "guard": "clicked == 1",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for joiner and smith goods.",
+      "src": "d2_HandleMarketSquareObjects.c:50"
+    },
+    {
+      "from": "s92",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the joiner and smith stall and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "s93",
+      "guard": "clicked == 2",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for stonemason and innkeeper goods.",
+      "src": "d2_HandleMarketSquareObjects.c:53"
+    },
+    {
+      "from": "s93",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the stonemason and innkeeper stall and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "s94",
+      "guard": "clicked == 3",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for perfume and herbs.",
+      "src": "d2_HandleMarketSquareObjects.c:56"
+    },
+    {
+      "from": "s94",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the perfume and herb stall and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "s95",
+      "guard": "clicked == 4",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for raw materials.",
+      "src": "d2_HandleMarketSquareObjects.c:59"
+    },
+    {
+      "from": "s95",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the raw materials stall and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "s96",
+      "guard": "clicked == 5",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for imported goods.",
+      "src": "d2_HandleMarketSquareObjects.c:62"
+    },
+    {
+      "from": "s96",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the stall for imported goods and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "s97",
+      "guard": "clicked == 6",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for church goods.",
+      "src": "d2_HandleMarketSquareObjects.c:65"
+    },
+    {
+      "from": "s97",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the stall for church goods and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "s2db",
+      "guard": "clicked == 7",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stall for occult goods.",
+      "src": "d2_HandleMarketSquareObjects.c:68"
+    },
+    {
+      "from": "s2db",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player leaves the stall for occult goods and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "brett",
+      "guard": "clicked == 8",
+      "calls": [
+        "d2_RunSchwarzesBrettDialog"
+      ],
+      "doc": "The notice board or its contact spot was clicked.",
+      "src": "d2_HandleMarketSquareObjects.c:74"
+    },
+    {
+      "from": "brett",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The notice board was closed.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "poem",
+      "guard": "clicked == 9",
+      "calls": [
+        "d2_ShowBardPoemDialog"
+      ],
+      "doc": "The player clicked the Tribuene (stage), so the bard recites a poem.",
+      "src": "d2_HandleMarketSquareObjects.c:77"
+    },
+    {
+      "from": "poem",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The bard's poem is closed and the player is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "contact",
+      "guard": "clicked == 10 && contact_entity",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "A Nuernberg contact spot with a stored entity was clicked.",
+      "src": "d2_HandleMarketSquareObjects.c:82"
+    },
+    {
+      "from": "contact",
+      "to": "idle",
+      "event": "closed",
+      "doc": "The player closes the raw materials panel of the Nuernberg contact and is back on the market square.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "doc": "Any other object, or a contact spot without an entity, is ignored here.",
+      "src": "d2_HandleMarketSquareObjects.c:85"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.",
+    "The opened panels run inside the call. The states for them stand for the time the callee is on screen.",
+    "The glosses of the stall names are translations of the object names. The goods actually offered by panels 0x92 to 0x97 and 0x2db were not read."
+  ]
+}

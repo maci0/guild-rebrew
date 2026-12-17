@@ -1,0 +1,315 @@
+{
+ "id": "ui-d2-lager-options",
+ "title": "Lageroptionen (storage options) dialog",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Storage dialog of a business. It shows the stock grid and offers two upgrades: more storage slots (8000 per step, action 0x12, chosen per axis in a room plan dialog) and a larger capacity (0x3200 after a confirmation, action 0x13). Running upgrade actions are counted so the limits of the building type are respected.",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c",
+   "function": "d2_ShowLagerOptions",
+   "module": "GOLDTL",
+   "va": "0x005be140",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "ownerBlocked",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "d2_CheckOwnerBlocked(building) != 0."
+  },
+  {
+   "name": "haveStorage",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "A storage object (type 0x2a or 0x116) was found for the building."
+  },
+  {
+   "name": "axis",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "values": {
+    "0": "cancelled",
+    "1": "first axis",
+    "2": "second axis"
+   },
+   "min": 0,
+   "max": 2,
+   "doc": "Result of d2_RunRoomSlotDialog."
+  },
+  {
+   "name": "money8000",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_CheckEntityStock(player, 8000, town) != 0."
+  },
+  {
+   "name": "money12800",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_CheckEntityStock(player, 0x3200, town) != 0."
+  },
+  {
+   "name": "paid",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "The payment command finished with status 1."
+  },
+  {
+   "name": "yes",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "The yes/no box (text 0x113) returned nonzero."
+  },
+  {
+   "name": "slotsMax",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "Built plus pending slots have reached the prototype limits on both axes."
+  },
+  {
+   "name": "capLevel",
+   "role": "internal",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 3,
+   "doc": "Storage capacity level (object quantity field), 0 to 3."
+  },
+  {
+   "name": "capPending",
+   "role": "internal",
+   "type": "bool",
+   "init": 0,
+   "doc": "A capacity upgrade action 0x13 is running."
+  },
+  {
+   "name": "multi",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "Sign bit of the game flag byte at 0x7747b0 is set; the capacity button is then disabled."
+  },
+  {
+   "name": "tutClose",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_CanCloseWindowDuringTutorial() == 1."
+  },
+  {
+   "name": "slotOrders",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Slot upgrades ordered in this visit."
+  },
+  {
+   "name": "capOrders",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Capacity upgrades ordered in this visit."
+  }
+ ],
+ "events": [
+  {
+   "id": "call",
+   "label": "Dialog function called",
+   "doc": "Game code opens this dialog."
+  },
+  {
+   "id": "btn-slots",
+   "label": "First button: more slots",
+   "doc": "The player presses the slot expansion button; it is greyed out when both axes are at the limit."
+  },
+  {
+   "id": "btn-capacity",
+   "label": "Second button: more capacity",
+   "doc": "The player presses the capacity button; it is greyed out at level 3 or while an upgrade runs."
+  },
+  {
+   "id": "returned",
+   "label": "Room plan dialog returns",
+   "doc": "The player has chosen an axis or cancelled."
+  },
+  {
+   "id": "answer",
+   "label": "Yes/no box answered",
+   "doc": "The player answers the capacity upgrade question."
+  },
+  {
+   "id": "rmb",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to back out of a dialog."
+  }
+ ],
+ "initial": "entry",
+ "states": [
+  {
+   "id": "entry",
+   "label": "Entry checks",
+   "doc": "The player clicks the storage of a business."
+  },
+  {
+   "id": "rejected",
+   "label": "Returned without a form",
+   "doc": "The player may not manage this building or it has no storage, so nothing opens.",
+   "kind": "final"
+  },
+  {
+   "id": "open",
+   "label": "Storage options open",
+   "doc": "Form Handel\\Handel_Lageroptionen. Texts 0xfe to 0x107 show the slot counts per axis against the limits, the price 8000 and any pending expansion; text 0x103 shows the capacity level and price 0x3200. The stock grid is refreshed every frame. Loop flags 0x657c7."
+  },
+  {
+   "id": "room-plan",
+   "label": "In d2_RunRoomSlotDialog",
+   "doc": "The player sees the storage room plan and chooses in which direction to add slots."
+  },
+  {
+   "id": "confirm",
+   "label": "Yes/no box 0x113",
+   "doc": "The player is asked to confirm the capacity upgrade for 0x3200."
+  },
+  {
+   "id": "closed",
+   "label": "Dialog closed",
+   "doc": "The camera returns to normal, the form is destroyed and the tutorial is told the storage dialog closed (input 0x1d, phase 1).",
+   "kind": "final"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "entry",
+   "to": "rejected",
+   "event": "call",
+   "guard": "ownerBlocked || !haveStorage",
+   "calls": [
+    "d2_CheckOwnerBlocked",
+    "gm_QueryEntities"
+   ],
+   "doc": "The owner check fails or no storage object exists.",
+   "src": "0x005be151"
+  },
+  {
+   "from": "entry",
+   "to": "open",
+   "event": "call",
+   "calls": [
+    "d2_DispatchTutorialInput",
+    "d2_LoadForm",
+    "d2_CreateButtonRow",
+    "d2_ResetBuildingUiSlots"
+   ],
+   "doc": "The storage dialog opens and the tutorial is told so (input 0x1d).",
+   "src": "0x005be20b"
+  },
+  {
+   "from": "open",
+   "to": "room-plan",
+   "event": "btn-slots",
+   "guard": "!slotsMax",
+   "calls": [
+    "d2_RunRoomSlotDialog"
+   ],
+   "doc": "The player wants more storage slots and is shown the room plan with built and pending slots.",
+   "src": "0x005be4a5"
+  },
+  {
+   "from": "room-plan",
+   "to": "open",
+   "event": "returned",
+   "guard": "axis != 0 && money8000 && paid",
+   "actions": [
+    "slotOrders++"
+   ],
+   "calls": [
+    "gm_CheckEntityStock",
+    "cm_RequestMoveCredits",
+    "gm_GetEntityTableEntry",
+    "cm_SendCopyEntityData"
+   ],
+   "doc": "The player chose a direction and paid 8000. If an expansion order for that direction is already running its count is raised, otherwise a new building action 0x12 with one extra slot in that direction is sent.",
+   "src": "0x005be539"
+  },
+  {
+   "from": "room-plan",
+   "to": "open",
+   "event": "returned",
+   "doc": "The player cancelled, lacks 8000 or the payment failed, so nothing is ordered.",
+   "src": "0x005be4cc"
+  },
+  {
+   "from": "open",
+   "to": "confirm",
+   "event": "btn-capacity",
+   "guard": "!multi && capLevel < 3 && !capPending && money12800",
+   "calls": [
+    "gm_CheckEntityStock",
+    "io_FormatTextBuffer",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The player wants a larger storage and can afford it, so the price is put to a yes/no question.",
+   "src": "0x005be82b"
+  },
+  {
+   "from": "confirm",
+   "to": "open",
+   "event": "answer",
+   "guard": "yes && paid",
+   "actions": [
+    "capOrders++",
+    "capPending = 1"
+   ],
+   "calls": [
+    "cm_RequestMoveCredits",
+    "gm_GetEntityTableEntry",
+    "cm_SendCopyEntityData"
+   ],
+   "doc": "The player pays 0x3200 and the capacity upgrade (building action 0x13) is ordered. The button then shows the in progress text.",
+   "src": "0x005be862"
+  },
+  {
+   "from": "confirm",
+   "to": "open",
+   "event": "answer",
+   "doc": "The player declined or the payment failed.",
+   "src": "0x005be82b"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "rmb",
+   "guard": "tutClose",
+   "calls": [
+    "d2_CanCloseWindowDuringTutorial",
+    "d3_EndCameraAndUiMode",
+    "d2_DestroyForm",
+    "d2_DispatchTutorialInput"
+   ],
+   "doc": "The player right clicks to leave the storage, unless the tutorial currently forbids closing windows.",
+   "src": "0x005beb6c"
+  }
+ ],
+ "notes": [
+  "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+  "Storage objects of type 0x116 have a single slot axis and use texts 0x104 to 0x107 and the plain production slot grid; type 0x2a has two axes (limits at prototype bytes +0x240 and +0x241, single axis limit at +0x242).",
+  "When capacity is at level 3 and both axes are full, both buttons are removed and text 0x112 is shown instead.",
+  "Each payment waits in a cm_StepCommandQueue loop for the command status; the paid amount is also added to player table entry field +0x50.",
+  "The C body in the repository mirrors the native code and carries GOLDDETL addresses (0x005a05a0) beside the GOLDTL ones. GOLD has no entry in functions.tsv.",
+  "capLevel is not advanced here; it rises when the building action completes."
+ ]
+}

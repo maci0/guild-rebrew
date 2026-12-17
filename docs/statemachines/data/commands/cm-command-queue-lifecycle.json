@@ -1,0 +1,214 @@
+{
+  "id": "cm-command-queue-lifecycle",
+  "title": "Command queue setup and handshake",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "lifecycle",
+  "summary": "Builds the command node pool, clears the status slots, sends the type 3 init packet and waits for the server's type 3 reply before commands flow. A missing or wrong reply closes the connection.",
+  "sources": [
+    {
+      "function": "cm_InitCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c3e30",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+    },
+    {
+      "function": "cm_ResetCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c3d50",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ResetCommandQueue.c"
+    },
+    {
+      "function": "cm_SendCommandQueueInit",
+      "module": "GOLDTL",
+      "va": "0x004c3f70",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_SendCommandQueueInit.c"
+    },
+    {
+      "function": "cm_RecvSceneInitPacket",
+      "module": "GOLDTL",
+      "va": "0x004c3fa0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_RecvSceneInitPacket.c"
+    },
+    {
+      "function": "cm_WaitForQueuedCommand",
+      "module": "GOLDTL",
+      "va": "0x004c49a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_WaitForQueuedCommand.c"
+    },
+    {
+      "function": "cm_EnqueueCommand",
+      "module": "GOLDTL",
+      "va": "0x004c49f0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "reply",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "no type 3 packet within 0x165 ticks",
+        "1": "type 3 with magic 0xa03ef57c",
+        "2": "type 3, wrong magic"
+      },
+      "doc": "Outcome of the wait for the server's init reply."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "cm_InitCommandQueue()",
+      "doc": "Program start prepares the command memory."
+    },
+    {
+      "id": "reset",
+      "label": "cm_ResetCommandQueue()",
+      "doc": "A session starts: cm_ResetCommandQueue rebuilds the queues."
+    },
+    {
+      "id": "wait",
+      "label": "cm_RecvSceneInitPacket()",
+      "doc": "Scene setup waits for the server's answer to the introduction."
+    },
+    {
+      "id": "pool-exhausted",
+      "label": "no free command node",
+      "doc": "A command had to be stored and all 0x2000 nodes were in use."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "Not initialized",
+      "doc": "The command system has not been set up in this process yet."
+    },
+    {
+      "id": "pooled",
+      "label": "Pool linked, slots cleared",
+      "doc": "The memory for commands is prepared and every request handle reads as finished. 0x2000 nodes chained into the free list, both queue heads 0, tick 0, all 0x8000 status slots set to status 1 and sequence -1."
+    },
+    {
+      "id": "handshake-sent",
+      "label": "Init packet queued",
+      "doc": "The client has introduced itself to the server with a magic number and waits to learn its player id and whether it is the host. Type 3 packet with 0xa03ef57c at +0x10 and 0 at +0x14. nt_RecvBuffer points at cm_RecvCommandSlot."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for type 3 reply",
+      "kind": "choice",
+      "doc": "The client blocks until the server answers the introduction or the wait runs out."
+    },
+    {
+      "id": "running",
+      "label": "Running",
+      "doc": "The client is accepted. Commands flow in both directions. cm_NextLocalTickDeadline is set to gm_GameTicks."
+    },
+    {
+      "id": "closed",
+      "label": "Connection closed",
+      "doc": "The server did not answer correctly or the client ran out of command memory. The session is over for this client."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "pooled",
+      "event": "init",
+      "src": "cm_InitCommandQueue.c:14",
+      "doc": "Program start prepares the command memory once."
+    },
+    {
+      "from": "unset",
+      "to": "handshake-sent",
+      "event": "reset",
+      "calls": [
+        "cm_SendCommandQueueInit"
+      ],
+      "doc": "A session starts without the separate init call. Reset repeats the pool setup itself.",
+      "src": "cm_ResetCommandQueue.c:33"
+    },
+    {
+      "from": "pooled",
+      "to": "handshake-sent",
+      "event": "reset",
+      "calls": [
+        "cm_SendCommandQueueInit"
+      ],
+      "src": "cm_ResetCommandQueue.c:59",
+      "doc": "A session starts: the client introduces itself to the server."
+    },
+    {
+      "from": "handshake-sent",
+      "to": "waiting",
+      "event": "wait",
+      "calls": [
+        "cm_WaitForQueuedCommand"
+      ],
+      "src": "cm_RecvSceneInitPacket.c:15",
+      "doc": "The scene setup asks for the server's answer and waits for it."
+    },
+    {
+      "from": "waiting",
+      "to": "running",
+      "guard": "reply == 1",
+      "calls": [
+        "d3_InitSceneState",
+        "cm_RecycleCommandQueueNode"
+      ],
+      "src": "cm_RecvSceneInitPacket.c:22",
+      "doc": "The server answered with the right magic number. The scene state is initialised from the reply and play can begin."
+    },
+    {
+      "from": "waiting",
+      "to": "closed",
+      "guard": "reply != 1",
+      "calls": [
+        "nt_CloseClientConnection"
+      ],
+      "doc": "No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:16 and :19).",
+      "src": "cm_ResetCommandQueue.c:61"
+    },
+    {
+      "from": "running",
+      "to": "handshake-sent",
+      "event": "reset",
+      "src": "cm_ResetCommandQueue.c:33",
+      "doc": "A new session starts while one is running, for example when a new game is joined."
+    },
+    {
+      "from": "closed",
+      "to": "handshake-sent",
+      "event": "reset",
+      "src": "cm_ResetCommandQueue.c:33",
+      "doc": "After a lost connection a new session starts from the introduction again."
+    },
+    {
+      "from": "running",
+      "to": "closed",
+      "event": "pool-exhausted",
+      "calls": [
+        "nt_CloseClientConnection"
+      ],
+      "doc": "So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open.",
+      "src": "cm_EnqueueCommand.c:23"
+    }
+  ],
+  "notes": [
+    "cm_ResetCommandQueue also sets cm_SessionQuitEntityId to -1 (cm_ResetCommandQueue.c:33).",
+    "cm_WaitForQueuedCommand only flushes and polls while it waits. It scans the execute queue for the first node of the wanted type and does not run handlers.",
+    "The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1325-1341)."
+  ]
+}

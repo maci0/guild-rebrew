@@ -1,0 +1,239 @@
+{
+  "id": "d3-display-adapter-enumeration",
+  "title": "Display mode filter per adapter",
+  "level": 2,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "At start the TL builds list every graphics adapter and its display modes through Direct3D 8. Each mode runs through a filter: duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format are dropped. For the rest a depth buffer format is chosen. An adapter that ends with no modes, or cannot render in a window when windowed play is wanted, is removed.",
+  "stateVar": "mode list membership, mode[2] depth format",
+  "sources": [
+    {
+      "function": "d3_EnumerateDisplayAdapters",
+      "file": "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c",
+      "module": "GOLDTL",
+      "va": "0x0041a380",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An earlier mode has the same width, height and format."
+    },
+    {
+      "name": "big_enough",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Width and height reach the minimum passed in."
+    },
+    {
+      "name": "type_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "CheckDeviceType for the hardware device succeeds with this format."
+    },
+    {
+      "name": "windowed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Third argument: the game will run in a window."
+    },
+    {
+      "name": "desktop_fmt",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The mode has the format of the current desktop mode."
+    },
+    {
+      "name": "checks",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Caps bit 15 at adapter +0x450 is clear, so depth formats are tested."
+    },
+    {
+      "name": "d47",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Depth format 0x47 passes CheckDeviceFormat and CheckDepthStencilMatch."
+    },
+    {
+      "name": "d4d",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Depth format 0x4d passes both checks."
+    },
+    {
+      "name": "d50_fmt",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Depth format 0x50 passes CheckDeviceFormat."
+    },
+    {
+      "name": "d50_match",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Depth format 0x50 passes CheckDepthStencilMatch."
+    },
+    {
+      "name": "depth",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none chosen",
+        "71": "0x47 D3DFMT_D24X8",
+        "77": "0x4d D3DFMT_D24S8",
+        "80": "0x50 D3DFMT_D16"
+      },
+      "doc": "Depth format stored in the mode record."
+    }
+  ],
+  "events": [
+    {
+      "id": "mode",
+      "label": "next display mode",
+      "doc": "One mode of one adapter enters the filter."
+    }
+  ],
+  "initial": "pending",
+  "states": [
+    {
+      "id": "pending",
+      "label": "Unfiltered",
+      "doc": "The mode was reported by the driver and not judged yet."
+    },
+    {
+      "id": "usable",
+      "label": "Usable?",
+      "doc": "Size, device support and the windowed rule are tested.",
+      "kind": "choice"
+    },
+    {
+      "id": "depth",
+      "label": "Depth format",
+      "doc": "The best depth buffer the card offers with this mode is looked for.",
+      "kind": "choice"
+    },
+    {
+      "id": "kept",
+      "label": "Kept",
+      "doc": "The mode stays in the list the player can choose from."
+    },
+    {
+      "id": "dropped",
+      "label": "Dropped",
+      "doc": "The mode is removed from the list."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "dropped",
+      "event": "mode",
+      "guard": "duplicate",
+      "doc": "The same resolution and format with another refresh rate is listed only once.",
+      "src": "d3_EnumerateDisplayAdapters.c:93"
+    },
+    {
+      "from": "*",
+      "to": "usable",
+      "event": "mode",
+      "doc": "The graphics card reports another display mode, and the game checks whether it can use it.",
+      "src": "d3_EnumerateDisplayAdapters.c:100"
+    },
+    {
+      "from": "usable",
+      "to": "dropped",
+      "guard": "!big_enough || !type_ok || (windowed && !desktop_fmt)",
+      "doc": "Too small, not usable by the 3D hardware, or in windowed play not the desktop's colour format.",
+      "src": "d3_EnumerateDisplayAdapters.c:103"
+    },
+    {
+      "from": "usable",
+      "to": "kept",
+      "guard": "!checks",
+      "actions": [
+        "depth = 0"
+      ],
+      "doc": "The adapter is flagged so that depth formats are not tested. The mode is kept without one.",
+      "src": "d3_EnumerateDisplayAdapters.c:108"
+    },
+    {
+      "from": "usable",
+      "to": "depth",
+      "doc": "The depth formats are tried from best to worst.",
+      "src": "d3_EnumerateDisplayAdapters.c:109"
+    },
+    {
+      "from": "depth",
+      "to": "kept",
+      "guard": "d47",
+      "actions": [
+        "depth = 0x47"
+      ],
+      "doc": "A 24 bit depth buffer without stencil is available.",
+      "src": "0x0041a677"
+    },
+    {
+      "from": "depth",
+      "to": "kept",
+      "guard": "d4d",
+      "actions": [
+        "depth = 0x4d"
+      ],
+      "doc": "A 24 bit depth buffer with 8 bit stencil is available.",
+      "src": "0x0041a6e2"
+    },
+    {
+      "from": "depth",
+      "to": "kept",
+      "guard": "d50_fmt",
+      "actions": [
+        "depth = 0x50"
+      ],
+      "doc": "A 16 bit depth buffer exists for this format. The native code keeps the mode without asking for the match check.",
+      "src": "0x0041a717"
+    },
+    {
+      "from": "depth",
+      "to": "dropped",
+      "guard": "d50_match",
+      "doc": "Native code as read: the format check failed and the match check succeeded, and the mode is removed.",
+      "src": "0x0041a75a"
+    },
+    {
+      "from": "depth",
+      "to": "kept",
+      "actions": [
+        "depth = 0x50"
+      ],
+      "doc": "Native code as read: both checks failed and the mode is still kept with a 16 bit depth buffer.",
+      "src": "0x0041a75a"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x0041a380 (C status SIZE_MISMATCH). The 0x47 and 0x4d branches agree with the C text.",
+    "Format names follow the Direct3D 8 enum: 0x47 D3DFMT_D24X8, 0x4d D3DFMT_D24S8, 0x50 D3DFMT_D16.",
+    "After all modes of an adapter are filtered the list is sorted with d3_CompareDisplayModes.",
+    "Adapter removal (0x0041a895): windowed play wanted and caps bit 0x80000 at +0x438 clear (D3DCAPS2_CANRENDERWINDOWED), or no modes left.",
+    "The function creates the Direct3D 8 object on first use and returns the adapter count, 0 when creation fails.",
+    "GOLDDETL 0x004180c0 has the same C status and was not read. Gold uses DirectDraw, see dd-select-device-dialog."
+  ],
+  "findings": [
+    "The 0x50 branch differs from the C text. C lines 121 to 131 remove the mode when the format check fails or the match check succeeds, and keep it otherwise. The native code keeps the mode when the format check succeeds (jge at 0x0041a717 to 0x0041a741), and otherwise removes it when the match check succeeds and keeps it when the match check fails. The last two outcomes look inverted against the intent, so this reading should be checked again before it is relied on."
+  ]
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+    "verdict": "machine",
+    "machine": "d3-rock-debris-particles"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateScene.c",
+    "verdict": "machine",
+    "machine": "d3-scene-update-cycle"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c",
+    "verdict": "machine",
+    "machine": "d3-floor-detail-level"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
+    "verdict": "machine",
+    "machine": "d3-anim-slot-playback"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
+    "verdict": "machine",
+    "machine": "d3-object-lod-bounds-refresh"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSceneOverlayObjects.c",
+    "verdict": "stateless",
+    "reason": "Gold 0x00452e00 only runs two fixed scene walks with callbacks. No state variable, no branch."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSeasonTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-terrain-season-textures"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c",
+    "verdict": "machine",
+    "machine": "d3-selection-box-character-flag"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSmokeParticles.c",
+    "verdict": "machine",
+    "machine": "d3-smoke-particle-window"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSnowFlakes.c",
+    "verdict": "part-of",
+    "machine": "d3-snow-effect"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSoundSourceVolume.c",
+    "verdict": "part-of",
+    "machine": "d3snd-positional-source-voice"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
+    "verdict": "machine",
+    "machine": "d3-sun-rays-fade"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateTerrainSeasonTextures.c",
+    "verdict": "machine",
+    "machine": "d3-terrain-season-textures"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateTextureScrollOffsets.c",
+    "verdict": "machine",
+    "machine": "d3-texture-scroll-offsets"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c",
+    "verdict": "machine",
+    "machine": "d3-weather-sky-blend"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_WriteRegistrySettings.c",
+    "verdict": "lookup",
+    "reason": "Writes the 3D settings to the registry. The only switch maps the LOD mode value 1, 2 or 4 to a string. No state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_anim_frames.c",
+    "verdict": "part-of",
+    "machine": "d3-anim-slot-playback"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_debug_object_input.c",
+    "verdict": "machine",
+    "machine": "d3-debug-object-drag"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_object.c",
+    "verdict": "machine",
+    "machine": "d3-object-teardown"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_particle_emitters.c",
+    "verdict": "machine",
+    "machine": "d3-emitter-particle-life"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
+    "verdict": "machine",
+    "machine": "d3-scene-slot-scan"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_shadow_textures.c",
+    "verdict": "machine",
+    "machine": "d3-shadow-texture-cache-slot"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3d_BeginScene.c",
+    "verdict": "machine",
+    "machine": "d3d-begin-scene-flags"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3d_LogResultError.c",
+    "verdict": "lookup",
+    "reason": "Maps a DirectX HRESULT to its name and message text for the log (native Gold 0x00418e90 read, the C body is a STUB). Pure value to string table."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
+    "verdict": "machine",
+    "machine": "d3sm-mesh-draw-gate"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_AcquireAmbientVoice.c",
+    "verdict": "machine",
+    "machine": "d3snd-ambient-voice-slot"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
+    "verdict": "machine",
+    "machine": "d3snd-ambient-water-sources"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c",
+    "verdict": "machine",
+    "machine": "d3snd-rain-sound-tier"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_UpdateSoundSources.c",
+    "verdict": "machine",
+    "machine": "d3snd-positional-source-voice"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c",
+    "verdict": "machine",
+    "machine": "d3snd-voice-queue"
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c",
+    "verdict": "machine",
+    "machine": "dd-display-mode-release"
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c",
+    "verdict": "machine",
+    "machine": "dd-select-device-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
+    "verdict": "part-of",
+    "machine": "plant-slot-command"
+  },
+  {
+    "file": "src/Develop/Units/d3/plt_UpdatePlantStages.c",
+    "verdict": "part-of",
+    "machine": "plant-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/d3/wr_object.c",
+    "verdict": "part-of",
+    "machine": "d3-scene-node-tree-writer"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/GOLD.d3_SetRainEffectOptions.c",
+    "verdict": "part-of",
+    "machine": "d3-rain-effect-options"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/GOLD.d3_SetSnowEffectOptions.c",
+    "verdict": "part-of",
+    "machine": "d3-snow-effect-options"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c",
+    "verdict": "machine",
+    "machine": "d3-particle-emitter-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3_CreateSnowEffect.c",
+    "verdict": "machine",
+    "machine": "d3-snow-effect"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c",
+    "verdict": "machine",
+    "machine": "d3-display-adapter-enumeration"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c",
+    "verdict": "machine",
+    "machine": "d3-rain-effect-options"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c",
+    "verdict": "machine",
+    "machine": "d3-snow-effect-options"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3_UpdateParticleTimeAndAlpha.c",
+    "verdict": "part-of",
+    "machine": "d3-emitter-particle-life"
+  },
+  {
+    "file": "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
+    "verdict": "machine",
+    "machine": "d3-scene-node-tree-writer"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
+    "verdict": "part-of",
+    "machine": "d3-sun-rays-fade"
+  }
+]

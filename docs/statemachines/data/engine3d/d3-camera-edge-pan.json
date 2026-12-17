@@ -1,0 +1,275 @@
+{
+  "id": "d3-camera-edge-pan",
+  "title": "Camera edge scrolling and scroll cursor",
+  "level": 3,
+  "parent": "d3-camera-control",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_PanCameraFromInput runs every world frame. The mouse at a screen edge or corner, or an arrow key, picks a scroll direction, sets the matching scroll cursor (d2_CursorStateId 1 to 8) and accelerates the pan velocity; without input the velocity decays to 0.",
+  "stateVar": "d2_CursorStateId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_PanCameraFromInput.c",
+      "function": "d3_PanCameraFromInput",
+      "module": "GOLDTL",
+      "va": "0x0052b720",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ActiveCameraAnimation or d3_CameraAnimating is nonzero."
+    },
+    {
+      "name": "zone",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "bottom edge or down key",
+        "2": "top edge or up key",
+        "3": "right edge or right key",
+        "4": "left edge or left key",
+        "5": "top left corner",
+        "6": "top right corner",
+        "7": "bottom left corner",
+        "8": "bottom right corner"
+      },
+      "doc": "Scroll input found this frame, in the code's priority order."
+    },
+    {
+      "name": "step",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 1,
+      "max": 20,
+      "doc": "Acceleration per frame: 5 times the frame factor, which is 0.4 per elapsed tick and at most 4."
+    },
+    {
+      "name": "vel_x",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": -70,
+      "max": 70,
+      "doc": "d3_CameraPanVelX, sideways speed (negative is left)."
+    },
+    {
+      "name": "vel_y",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": -70,
+      "max": 70,
+      "doc": "d3_CameraPanVelY, forward speed (positive is up the screen)."
+    }
+  ],
+  "events": [
+    {
+      "id": "poll",
+      "label": "d3_PanCameraFromInput()",
+      "doc": "Once per world frame the mouse position and arrow keys are checked for scrolling."
+    }
+  ],
+  "initial": "c0",
+  "states": [
+    {
+      "id": "c0",
+      "label": "0 No scroll cursor",
+      "value": "0",
+      "doc": "The normal cursor is shown. Remaining pan speed fades out on both axes."
+    },
+    {
+      "id": "c1",
+      "label": "1 Scrolling down",
+      "value": "1",
+      "doc": "Down arrow cursor; the camera moves toward the viewer."
+    },
+    {
+      "id": "c2",
+      "label": "2 Scrolling up",
+      "value": "2",
+      "doc": "Up arrow cursor; the camera moves away from the viewer."
+    },
+    {
+      "id": "c3",
+      "label": "3 Scrolling right",
+      "value": "3",
+      "doc": "Right arrow cursor; the camera moves right."
+    },
+    {
+      "id": "c4",
+      "label": "4 Scrolling left",
+      "value": "4",
+      "doc": "Left arrow cursor; the camera moves left."
+    },
+    {
+      "id": "c5",
+      "label": "5 Scrolling up and left",
+      "value": "5",
+      "doc": "Diagonal cursor for the top left corner."
+    },
+    {
+      "id": "c6",
+      "label": "6 Scrolling up and right",
+      "value": "6",
+      "doc": "Diagonal cursor for the top right corner."
+    },
+    {
+      "id": "c7",
+      "label": "7 Scrolling down and left",
+      "value": "7",
+      "doc": "Diagonal cursor for the bottom left corner."
+    },
+    {
+      "id": "c8",
+      "label": "8 Scrolling down and right",
+      "value": "8",
+      "doc": "Diagonal cursor for the bottom right corner."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "c0",
+      "event": "poll",
+      "guard": "blocked",
+      "doc": "A camera flight is running: the scroll cursor is reset and the function returns 0 without touching the speed.",
+      "src": "0x0052b749"
+    },
+    {
+      "from": "*",
+      "to": "c5",
+      "event": "poll",
+      "guard": "zone == 5",
+      "actions": [
+        "vel_y = vel_y == 0 ? 10 : vel_y",
+        "vel_y = vel_y < 50 ? vel_y + step : vel_y",
+        "vel_x = vel_x == 0 ? -10 : vel_x",
+        "vel_x = vel_x > -50 ? vel_x - step : vel_x"
+      ],
+      "doc": "The mouse is in the top left corner (within 0x40 pixels of the corner along either edge): speed builds up and left at once.",
+      "src": "0x0052b87b"
+    },
+    {
+      "from": "*",
+      "to": "c6",
+      "event": "poll",
+      "guard": "zone == 6",
+      "actions": [
+        "vel_y = vel_y == 0 ? 10 : vel_y",
+        "vel_y = vel_y < 50 ? vel_y + step : vel_y",
+        "vel_x = vel_x == 0 ? 10 : vel_x",
+        "vel_x = vel_x < 50 ? vel_x + step : vel_x"
+      ],
+      "doc": "Top right corner: speed builds up and right.",
+      "src": "0x0052b930"
+    },
+    {
+      "from": "*",
+      "to": "c8",
+      "event": "poll",
+      "guard": "zone == 8",
+      "actions": [
+        "vel_y = vel_y == 0 ? -10 : vel_y",
+        "vel_y = vel_y > -50 ? vel_y - step : vel_y",
+        "vel_x = vel_x == 0 ? 10 : vel_x",
+        "vel_x = vel_x < 50 ? vel_x + step : vel_x"
+      ],
+      "doc": "Bottom right corner: speed builds down and right.",
+      "src": "0x0052b9ea"
+    },
+    {
+      "from": "*",
+      "to": "c7",
+      "event": "poll",
+      "guard": "zone == 7",
+      "actions": [
+        "vel_y = vel_y == 0 ? -10 : vel_y",
+        "vel_y = vel_y > -50 ? vel_y - step : vel_y",
+        "vel_x = vel_x == 0 ? -10 : vel_x",
+        "vel_x = vel_x > -50 ? vel_x - step : vel_x"
+      ],
+      "doc": "Bottom left corner: speed builds down and left.",
+      "src": "0x0052baa3"
+    },
+    {
+      "from": "*",
+      "to": "c4",
+      "event": "poll",
+      "guard": "zone == 4",
+      "actions": [
+        "vel_x = vel_x == 0 ? -10 : vel_x",
+        "vel_x = vel_x > -50 ? vel_x - step : vel_x",
+        "vel_y = vel_y > 0 ? (vel_y - step < 0 ? 0 : vel_y - step) : (vel_y + step > 0 ? 0 : vel_y + step)"
+      ],
+      "doc": "Mouse on the left edge or left key held: sideways speed starts at 10 and grows to 50, while forward speed fades.",
+      "src": "0x0052bc39"
+    },
+    {
+      "from": "*",
+      "to": "c3",
+      "event": "poll",
+      "guard": "zone == 3",
+      "actions": [
+        "vel_x = vel_x == 0 ? 10 : vel_x",
+        "vel_x = vel_x < 50 ? vel_x + step : vel_x",
+        "vel_y = vel_y > 0 ? (vel_y - step < 0 ? 0 : vel_y - step) : (vel_y + step > 0 ? 0 : vel_y + step)"
+      ],
+      "doc": "Mouse on the right edge or right key held; forward speed fades.",
+      "src": "0x0052bbe9"
+    },
+    {
+      "from": "*",
+      "to": "c1",
+      "event": "poll",
+      "guard": "zone == 1",
+      "actions": [
+        "vel_y = vel_y == 0 ? -10 : vel_y",
+        "vel_y = vel_y > -50 ? vel_y - step : vel_y",
+        "vel_x = vel_x > 0 ? (vel_x - step < 0 ? 0 : vel_x - step) : (vel_x + step > 0 ? 0 : vel_x + step)"
+      ],
+      "doc": "Mouse on the bottom edge or down key held; sideways speed fades.",
+      "src": "0x0052bb9d"
+    },
+    {
+      "from": "*",
+      "to": "c2",
+      "event": "poll",
+      "guard": "zone == 2",
+      "actions": [
+        "vel_y = vel_y == 0 ? 10 : vel_y",
+        "vel_y = vel_y < 50 ? vel_y + step : vel_y",
+        "vel_x = vel_x > 0 ? (vel_x - step < 0 ? 0 : vel_x - step) : (vel_x + step > 0 ? 0 : vel_x + step)"
+      ],
+      "doc": "Mouse on the top edge or up key held; sideways speed fades.",
+      "src": "0x0052bb48"
+    },
+    {
+      "from": "*",
+      "to": "c0",
+      "event": "poll",
+      "actions": [
+        "vel_x = vel_x > 0 ? (vel_x - step < 0 ? 0 : vel_x - step) : (vel_x + step > 0 ? 0 : vel_x + step)",
+        "vel_y = vel_y > 0 ? (vel_y - step < 0 ? 0 : vel_y - step) : (vel_y + step > 0 ? 0 : vel_y + step)"
+      ],
+      "doc": "No scroll input: a cursor id of 1 to 8 is reset to 0 and both speeds move toward 0 by one step.",
+      "src": "0x0052b742"
+    }
+  ],
+  "notes": [
+    "The cursor id is reset at 0x0052b742 only when it is 1 to 8, so other cursor shapes survive. The simulator treats every other id as state 0.",
+    "After the speed update the camera moves by speed * step * 1.1 in its own ground plane, scaled by 0.6 + 1.5 * height fraction, halved inside a building interior and quartered in a visited building, and clamped 20 cells inside the terrain border. That float part was read in C only (lines 221 to 290) and is not natively verified.",
+    "The simulator uses integer speeds; the game uses floats and a float step."
+  ],
+  "findings": [
+    "Read from GOLDTL 0x0052b720 (SIZE_MISMATCH in all three editions). C and native disagree on damping: the native left and right branches jump to 0x0052bcb6 and damp only the forward speed, up and down jump to 0x0052bc48 and damp only the sideways speed. d3_PanCameraFromInput.c:160 and :170 send left and right to the sideways damping instead. The native reading is used."
+  ]
+}

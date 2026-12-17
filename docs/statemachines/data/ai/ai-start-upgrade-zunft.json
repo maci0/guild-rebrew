@@ -1,0 +1,476 @@
+{
+  "id": "ai-start-upgrade-zunft",
+  "title": "AI method 0x39 Upgrade Zunft (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay first; when they fall short the master donates from his treasury above a reserve of 80000.",
+  "sources": [
+    {
+      "function": "ai_StartUpgradeZunft",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c",
+      "module": "GOLDTL",
+      "va": "0x004a04b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "item_id",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "order1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the incoming first record. Must be 0."
+    },
+    {
+      "name": "container_id",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "guild_type",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "values": {
+        "30": "0x1e",
+        "31": "0x1f",
+        "32": "0x20",
+        "33": "0x21"
+      },
+      "doc": "Office code at entity+0x169: 0x1e..0x21 select guild house category 0x17..0x1a."
+    },
+    {
+      "name": "hall_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A building of the guild's category exists."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 50000,
+      "doc": "Value of the guild fund object 0x142 in the building."
+    },
+    {
+      "name": "needs_repair",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Condition is below gm_RandomMod(0x10)+0x32 percent and flag 4 at +0x5a is clear."
+    },
+    {
+      "name": "repair_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_SelectBestMethod(0xf, entity, 0, ...)."
+    },
+    {
+      "name": "repair_cost",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "gm_CalcBuildingRepairCost(building, percent)."
+    },
+    {
+      "name": "upgrade_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+    },
+    {
+      "name": "item_price",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "gm_GetSeasonPrice(missing item, active town)."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(0x39, entity, 1, ...)."
+    },
+    {
+      "name": "flags_45",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building flag bits 0x45 at +0x5a."
+    },
+    {
+      "name": "at_max_level",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Prototype level >= level limit."
+    },
+    {
+      "name": "extend_price",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "0.4 * gm_GetTypeProductValue(next building type)."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 200000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "need",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount the guild fund lacks."
+    },
+    {
+      "name": "donation",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount written to order2.b on the donation paths (need + 0x20)."
+    },
+    {
+      "name": "action",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "repair through sub-method",
+        "2": "buy furnishing through sub-method",
+        "3": "extend building",
+        "4": "donate to the guild fund"
+      },
+      "doc": "What the returned request does."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUpgradeZunft. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUpgradeZunft()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level call with empty request?",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-hall",
+      "label": "Guild house found?",
+      "doc": "The office code picks one of four guild house categories (0x17 to 0x1a). The guild names are not established.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-repair",
+      "label": "Repair needed?",
+      "doc": "A guild house in poor condition is repaired first: 50% for condition below 0x21, 30% below 0x42, else 10%.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-upgrade",
+      "label": "Missing furnishing?",
+      "doc": "The guild house is searched for an upgrade it still lacks.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-extend",
+      "label": "Enlarge the guild house?",
+      "doc": "The building can grow to the next type when it is not blocked and not at its level limit. The extension costs 40% of the next type's value.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-donate",
+      "label": "Donate for repair or furnishing?",
+      "doc": "The master donates only from what his treasury holds above 80000, and at most a quarter of that.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x39 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUpgradeZunft.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUpgradeZunft.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUpgradeZunft.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "item_id != 0 || order1_kind != 0 || container_id != 0",
+      "returns": "0",
+      "src": "ai_StartUpgradeZunft.c:61",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-hall",
+      "src": "ai_StartUpgradeZunft.c:61",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-hall",
+      "to": "rejected",
+      "guard": "!hall_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "returns": "0",
+      "src": "ai_StartUpgradeZunft.c:81",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-hall",
+      "to": "c-repair",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_SumQueryEntryValues"
+      ],
+      "src": "ai_StartUpgradeZunft.c:84",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-repair",
+      "to": "selected",
+      "guard": "needs_repair && repair_ret != 0",
+      "actions": [
+        "action = 1",
+        "ret = repair_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The repair method accepts the job, paid from the guild fund.",
+      "src": "ai_StartUpgradeZunft.c:102"
+    },
+    {
+      "from": "c-repair",
+      "to": "c-donate",
+      "guard": "needs_repair && repair_cost > funds",
+      "actions": [
+        "need = repair_cost"
+      ],
+      "calls": [
+        "gm_CalcBuildingRepairCost"
+      ],
+      "doc": "The guild fund cannot pay the repair, so the master considers donating the amount.",
+      "src": "ai_StartUpgradeZunft.c:109"
+    },
+    {
+      "from": "c-repair",
+      "to": "c-upgrade",
+      "calls": [
+        "ai_FindMissingBuildingUpgrade"
+      ],
+      "doc": "No repair is needed, or it could not be arranged. The master looks at the furnishings.",
+      "src": "ai_StartUpgradeZunft.c:129"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-extend",
+      "guard": "!upgrade_found",
+      "doc": "Nothing is missing, so the master considers enlarging the guild house.",
+      "src": "ai_StartUpgradeZunft.c:161"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-donate",
+      "guard": "item_price < funds",
+      "actions": [
+        "need = item_price"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice"
+      ],
+      "doc": "The code donates when the item price is below the fund value (comparison t >= price at line 150 fails). This is the branch as matched; the intent looks inverted.",
+      "src": "ai_StartUpgradeZunft.c:159"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "action = 2",
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A purchase method takes the request for the missing furnishing.",
+      "src": "ai_StartUpgradeZunft.c:151"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No method can buy the furnishing now.",
+      "src": "ai_StartUpgradeZunft.c:153"
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "flags_45",
+      "returns": "0",
+      "doc": "The building is burning, under construction or otherwise blocked.",
+      "src": "ai_StartUpgradeZunft.c:164"
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "at_max_level",
+      "returns": "0",
+      "doc": "The guild house is already at its largest size.",
+      "src": "ai_StartUpgradeZunft.c:167"
+    },
+    {
+      "from": "c-extend",
+      "to": "selected",
+      "guard": "extend_price < funds",
+      "actions": [
+        "action = 3",
+        "ret = 0x39"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "returns": "0x39",
+      "doc": "The guild fund covers the extension, so it is ordered.",
+      "src": "ai_StartUpgradeZunft.c:172"
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "treasury < 80000",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "doc": "The master keeps a personal reserve of 80000 and will not donate below it.",
+      "src": "ai_StartUpgradeZunft.c:183"
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "(treasury - 80000) / 2 < extend_price + 0x20",
+      "returns": "0",
+      "doc": "Half of what exceeds the reserve does not cover the extension.",
+      "src": "ai_StartUpgradeZunft.c:186"
+    },
+    {
+      "from": "c-extend",
+      "to": "selected",
+      "actions": [
+        "donation = extend_price + 0x20",
+        "action = 4",
+        "ret = 0x39"
+      ],
+      "returns": "0x39",
+      "doc": "The master donates the extension price to the guild fund.",
+      "src": "ai_StartUpgradeZunft.c:188"
+    },
+    {
+      "from": "c-donate",
+      "to": "rejected",
+      "guard": "treasury < 80000",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "doc": "The master's treasury is below his reserve.",
+      "src": "ai_StartUpgradeZunft.c:115"
+    },
+    {
+      "from": "c-donate",
+      "to": "rejected",
+      "guard": "(treasury - 80000) / 4 < need + 0x20",
+      "returns": "0",
+      "doc": "A quarter of the surplus does not cover the amount.",
+      "src": "ai_StartUpgradeZunft.c:119"
+    },
+    {
+      "from": "c-donate",
+      "to": "selected",
+      "actions": [
+        "donation = need + 0x20",
+        "action = 4",
+        "ret = 0x39"
+      ],
+      "returns": "0x39",
+      "doc": "The master donates the missing amount to the guild fund (order {type 1, fund object}, {type 0x12, amount}).",
+      "src": "ai_StartUpgradeZunft.c:121"
+    }
+  ],
+  "notes": [
+    "GOLD status is NEAR_MATCHING; GOLDTL and GOLDDETL match the C body used here.",
+    "The range test at line 66 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
+    "On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag)."
+  ]
+}

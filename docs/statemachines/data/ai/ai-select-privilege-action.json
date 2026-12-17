@@ -1,0 +1,596 @@
+{
+  "id": "ai-select-privilege-action",
+  "title": "Privilege action selection",
+  "level": 4,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Chooses one of 19 privilege actions for the computer player and routes it to a predicate that validates the action and fills the request. Same structure as ai_SelectPrivTarget with a larger id table.",
+  "sources": [
+    {
+      "function": "ai_SelectPrivilegeAction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectPrivilegeAction.c",
+      "module": "GOLDTL",
+      "va": "0x004a9b20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "req_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "choose",
+        "16": "preset"
+      },
+      "doc": "First byte of the request record: 0 = choose a privilege, 0x10 = privilege id already set."
+    },
+    {
+      "name": "has_witness",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The record of the victim (rec.ptr) is available."
+    },
+    {
+      "name": "n1",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 19,
+      "doc": "Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1."
+    },
+    {
+      "name": "n2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 19,
+      "doc": "Same count in mode 2 (only evaluated with the second entity record)."
+    },
+    {
+      "name": "rnd2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2), read when both lists are non-empty."
+    },
+    {
+      "name": "recheck_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The repeated gm_CheckPrivilege on the drawn id still has bit 2."
+    },
+    {
+      "name": "preset_mode1_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Preset id passes gm_CheckPrivilege in mode 1."
+    },
+    {
+      "name": "preset_mode2_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Preset id passes gm_CheckPrivilege in mode 2."
+    },
+    {
+      "name": "id",
+      "role": "input",
+      "type": "int",
+      "init": 18,
+      "doc": "Privilege id drawn from the list or preset in the request."
+    },
+    {
+      "name": "handler_ret",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value of the per-privilege handler."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "rec.type: 1 or 2."
+    },
+    {
+      "name": "sel",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "3": "mode 1",
+        "4": "mode 2"
+      },
+      "doc": "Value written to request+8."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_SelectPrivilegeAction."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_SelectPrivilegeAction()",
+      "doc": "The routine is called by its caller in the AI turn."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The routine has returned to its caller."
+    },
+    {
+      "id": "c-type",
+      "label": "Request type",
+      "kind": "choice",
+      "doc": "The caller either leaves the choice of privilege action open or names one in advance."
+    },
+    {
+      "id": "c-lists",
+      "label": "Build candidate lists",
+      "doc": "Walks the id table 0x67fa58..0x67faa4 (19 ids) once in mode 1 and, with a second entity record, once in mode 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-draw1",
+      "label": "Draw from mode 1 list",
+      "kind": "choice",
+      "doc": "One privilege action is drawn at random from those the actor may use on its own (mode 1)."
+    },
+    {
+      "id": "c-draw2",
+      "label": "Draw from mode 2 list",
+      "kind": "choice",
+      "doc": "One privilege action is drawn at random from those of the person the actor is blackmailing (action 0x45, HE_ERPRESSUNG; mode 2)."
+    },
+    {
+      "id": "c-preset",
+      "label": "Check preset id",
+      "kind": "choice",
+      "doc": "The privilege action named by the caller is checked: first as the actor's own, then as one of the person it is blackmailing."
+    },
+    {
+      "id": "dispatch",
+      "label": "switch (id)",
+      "kind": "choice",
+      "doc": "The chosen id is routed to the routine that validates this privilege action and picks its target."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-type",
+      "event": "call",
+      "actions": [
+        "ret = 0",
+        "sel = 0",
+        "mode = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
+      "src": "ai_SelectPrivilegeAction.c:50"
+    },
+    {
+      "from": "done",
+      "to": "c-type",
+      "event": "call",
+      "actions": [
+        "ret = 0",
+        "sel = 0",
+        "mode = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
+      "src": "ai_SelectPrivilegeAction.c:50"
+    },
+    {
+      "from": "c-type",
+      "to": "c-lists",
+      "guard": "req_type == 0",
+      "src": "ai_SelectPrivilegeAction.c:76",
+      "doc": "Nothing is preset, so the routine builds the lists of usable ids."
+    },
+    {
+      "from": "c-type",
+      "to": "c-preset",
+      "guard": "req_type == 0x10",
+      "src": "ai_SelectPrivilegeAction.c:126",
+      "doc": "The caller named an id, so only that one is checked."
+    },
+    {
+      "from": "c-type",
+      "to": "done",
+      "returns": "0",
+      "src": "ai_SelectPrivilegeAction.c:141",
+      "doc": "The request record has an unknown type. The routine gives up."
+    },
+    {
+      "from": "c-lists",
+      "to": "done",
+      "guard": "n1 == 0 && (!has_witness || n2 == 0)",
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_SelectPrivilegeAction.c:102",
+      "doc": "The actor may not use any id from the table right now."
+    },
+    {
+      "from": "c-lists",
+      "to": "c-draw1",
+      "guard": "n1 != 0 && (!has_witness || n2 == 0 || rnd2 == 0)",
+      "actions": [
+        "mode = 1"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:95",
+      "doc": "An id usable by the actor alone exists. With both lists filled a coin flip chose this one."
+    },
+    {
+      "from": "c-lists",
+      "to": "c-draw2",
+      "actions": [
+        "mode = 2"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:104",
+      "doc": "Only ids of the blackmailed person are usable, or the coin flip chose them."
+    },
+    {
+      "from": "c-draw1",
+      "to": "done",
+      "guard": "!recheck_ok",
+      "calls": [
+        "gm_RandomMod",
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_SelectPrivilegeAction.c:111",
+      "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
+    },
+    {
+      "from": "c-draw1",
+      "to": "dispatch",
+      "actions": [
+        "sel = 3"
+      ],
+      "doc": "The character will use a power of its own office, if the routine for that power finds a use for it. request = {0x10, id, 3}.",
+      "src": "ai_SelectPrivilegeAction.c:122"
+    },
+    {
+      "from": "c-draw2",
+      "to": "done",
+      "guard": "!recheck_ok",
+      "calls": [
+        "gm_RandomMod",
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_SelectPrivilegeAction.c:119",
+      "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
+    },
+    {
+      "from": "c-draw2",
+      "to": "dispatch",
+      "actions": [
+        "sel = 4"
+      ],
+      "doc": "The character will use an office power of the person it is blackmailing, if the routine for that power finds a use for it. request = {0x10, id, 4}.",
+      "src": "ai_SelectPrivilegeAction.c:122"
+    },
+    {
+      "from": "c-preset",
+      "to": "dispatch",
+      "guard": "preset_mode1_ok",
+      "actions": [
+        "mode = 1",
+        "sel = 3"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:130",
+      "doc": "The named id is usable by the actor alone."
+    },
+    {
+      "from": "c-preset",
+      "to": "dispatch",
+      "guard": "preset_mode2_ok",
+      "actions": [
+        "mode = 2",
+        "sel = 4"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:137",
+      "doc": "The named id is usable only through the blackmailed person."
+    },
+    {
+      "from": "c-preset",
+      "to": "done",
+      "returns": "0",
+      "src": "ai_SelectPrivilegeAction.c:135",
+      "doc": "The named id is not usable in either mode."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x12",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction012Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:146",
+      "doc": "Privilege action 0x12 (Absetzen, removing an office holder; handler gm_HandleAbsetzenPrivilege; also the Amtsbewerbung fallback): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x13 || id == 0x14",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckLawActionPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:150",
+      "doc": "Privilege action 0x13 or 0x14 (proposing a law; handlers gm_HandlePrimaryLawPrivilege and gm_HandleSecondaryLawPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x1c",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction01cPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:153",
+      "doc": "Privilege action 0x1c (Becircen, charming somebody; handler gm_HandleBecircenPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x1d",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction01dPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:156",
+      "doc": "Privilege action 0x1d (Gegenspionage, counter espionage; handler gm_HandleGegenspionagePrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x21",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_PrivilegeAction33AlwaysAllowed"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:162",
+      "doc": "Privilege action 0x21 (Unterschlagung, embezzlement; handler gm_HandleUnterschlagungPrivilege; always allowed in GOLD and GOLDTL): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x24",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckUseTrankPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:166",
+      "doc": "Privilege action 0x24 (Gegenspionage of the senior offices; handler gm_HandleSeniorGegenspionagePrivilege; the predicate name ai_CheckUseTrankPredicate speaks of a potion): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x25",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction025Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:169",
+      "doc": "Privilege action 0x25: its predicate decides whether the actor may do it now and fills the request. The game meaning of ids without a name here is not established."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x27",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction027Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:172",
+      "doc": "Privilege action 0x27 (taking action points from a person; handler gm_HandleDrainTargetApPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x28",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction028Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:175",
+      "doc": "Privilege action 0x28: its predicate decides whether the actor may do it now and fills the request. The game meaning of ids without a name here is not established."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x29",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction029Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:178",
+      "doc": "Privilege action 0x29 (Bekehren, converting people; handler gm_DispatchBekehrenAction): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x2a",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction02aPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:181",
+      "doc": "Privilege action 0x2a (Frieden stiften, making peace; handler gm_HandleFriedenStiftenPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x2b",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction02bPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:184",
+      "doc": "Privilege action 0x2b (Abbitte, apology; handler gm_HandleAbbittePrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x2c",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction02cPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:187",
+      "doc": "Privilege action 0x2c (viewing evidence for a trial; handler gm_DispatchCourtTrialAction): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x2d",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction02dPredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:190",
+      "doc": "Privilege action 0x2d (Wunder, miracle; handler gm_HandleWunderPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x31",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction031Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:193",
+      "doc": "Privilege action 0x31 (office support; handler gm_HandleOfficeSupportPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x32",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckDunkleEckePredicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:196",
+      "doc": "Privilege action 0x32 (Verhoer, interrogation; handler gm_DispatchVerhoerAction; the predicate name ai_CheckDunkleEckePredicate speaks of the dark corner): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x35",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_CheckAction035Predicate"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:199",
+      "doc": "Privilege action 0x35 (Verhoer, interrogation dialog; handler gm_HandleVerhoerPrivilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x37",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_SelectAction037Target"
+      ],
+      "src": "ai_SelectPrivilegeAction.c:202",
+      "doc": "Privilege action 0x37 (Verhoer, second variant; handler gm_HandleVerhoerMode2Privilege): its predicate decides whether the actor may do it now and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No case for this id: returns 0.",
+      "src": "ai_SelectPrivilegeAction.c:205"
+    }
+  ],
+  "notes": [
+    "The id table has 19 entries (GOLDTL 0x67fa58..0x67faa4, GOLD 0x600df0..0x600e3c, GOLDDETL 0x62a0a8..0x62a0f4).",
+    "GOLDDETL calls CheckGameDisc for id 0x21 where GOLD and GOLDTL call ai_PrivilegeAction33AlwaysAllowed (ai_SelectPrivilegeAction.c:159)."
+  ]
+}

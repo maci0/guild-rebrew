@@ -1,0 +1,184 @@
+{
+  "id": "map-ui-books",
+  "title": "Books and lists",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Books and lists: the 5 machines of this part of the game and what activates them. The player opens a book or a list, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_OpenBook",
+      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "module": "GOLD",
+      "va": "0x0052f390",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_OpenJournalBook.c",
+      "function": "d2_OpenJournalBook",
+      "module": "GOLDTL",
+      "va": "0x00534c40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c",
+      "function": "d2_UpdatePagedPanel",
+      "module": "GOLDTL",
+      "va": "0x005350d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c",
+      "function": "d2_UpdateDependencyDiagram",
+      "module": "GOLDTL",
+      "va": "0x0050ee80",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RunMeisterListeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c89a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-book-lifecycle",
+      "label": "3D book open and close",
+      "doc": "The player opens a book or a list: 3D book open and close (GOLD)."
+    },
+    {
+      "id": "to-ui-journal-book-open",
+      "label": "3D book open sequence",
+      "doc": "The player opens a book or a list: 3D book open sequence."
+    },
+    {
+      "id": "to-ui-d2-paged-panel",
+      "label": "Book style paged panel",
+      "doc": "The player opens a book or a list: Book style paged panel."
+    },
+    {
+      "id": "to-ui-d2-dependency-node-state",
+      "label": "Dependency diagram node state",
+      "doc": "The player opens a book or a list: Dependency diagram node state."
+    },
+    {
+      "id": "to-ui-d2-meister-liste-dialog",
+      "label": "Meisterliste form builder",
+      "doc": "The player opens a book or a list: Meisterliste form builder."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-book-lifecycle",
+      "label": "3D book open and close",
+      "doc": "GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenBook builds the book record and its pages and plays the opening sound. d2_CloseBook restores the room object, frees the pages and plays the closing sound.",
+      "machine": "ui-d2-book-lifecycle"
+    },
+    {
+      "id": "ui-journal-book-open",
+      "label": "3D book open sequence",
+      "doc": "Creates the state record for a 3D book whose pages are GUI forms rendered to textures.",
+      "machine": "ui-journal-book-open"
+    },
+    {
+      "id": "ui-d2-paged-panel",
+      "label": "Book style paged panel",
+      "doc": "A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating.",
+      "machine": "ui-d2-paged-panel"
+    },
+    {
+      "id": "ui-d2-dependency-node-state",
+      "label": "Dependency diagram node state",
+      "doc": "Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records.",
+      "machine": "ui-d2-dependency-node-state"
+    },
+    {
+      "id": "ui-d2-meister-liste-dialog",
+      "label": "Meisterliste form builder",
+      "doc": "Builds the Meisterliste (list of masters) panel: one row with a wage slider per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built.",
+      "machine": "ui-d2-meister-liste-dialog"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-book-lifecycle",
+      "event": "to-ui-d2-book-lifecycle",
+      "doc": "The player opens a book or a list."
+    },
+    {
+      "from": "ui-d2-book-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "3D book open and close has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-journal-book-open",
+      "event": "to-ui-journal-book-open",
+      "doc": "The player opens a book or a list."
+    },
+    {
+      "from": "ui-journal-book-open",
+      "to": "idle",
+      "event": "done",
+      "doc": "3D book open sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-paged-panel",
+      "event": "to-ui-d2-paged-panel",
+      "doc": "The player opens a book or a list."
+    },
+    {
+      "from": "ui-d2-paged-panel",
+      "to": "idle",
+      "event": "done",
+      "doc": "Book style paged panel has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-dependency-node-state",
+      "event": "to-ui-d2-dependency-node-state",
+      "doc": "The player opens a book or a list."
+    },
+    {
+      "from": "ui-d2-dependency-node-state",
+      "to": "idle",
+      "event": "done",
+      "doc": "Dependency diagram node state has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-meister-liste-dialog",
+      "event": "to-ui-d2-meister-liste-dialog",
+      "doc": "The player opens a book or a list."
+    },
+    {
+      "from": "ui-d2-meister-liste-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Meisterliste form builder has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

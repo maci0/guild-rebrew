@@ -1,0 +1,195 @@
+{
+  "id": "ui-d2-fire-extinguish-dialog",
+  "title": "Fire extinguish dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action points and put the fire out with a chance of 20, 50 or 80 percent. The dialog closes by itself when the fire ends or the building is gone.",
+  "sources": [
+    {
+      "function": "d2_RunFireExtinguishDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c3cc0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "effort",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "1 point, 20 percent",
+        "2": "2 points, 50 percent",
+        "4": "4 points, 80 percent"
+      },
+      "doc": "Chosen list item: points to spend."
+    },
+    {
+      "name": "can_act",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(local player, effort) is nonzero."
+    },
+    {
+      "name": "roll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() is below the chance of the effort."
+    },
+    {
+      "name": "spent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action points spent in this dialog."
+    },
+    {
+      "name": "out",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The fire Handlung was ended."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunFireExtinguishDialog(building)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-effort",
+      "label": "Accept on one of the three list items",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Cancel (action 1)",
+      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "fire-gone",
+      "label": "Building flag 0x400 set or gm_SearchTable67 fails",
+      "doc": "The building stops being a valid burning building, for example because it burnt down or the fire ended."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "ask",
+      "label": "Efforts offered",
+      "doc": "Form Panel\\Gebaeude_Brand_loeschen with text 0x17e4 and the three options of text 0x17e5."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The form is destroyed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ask",
+      "event": "open",
+      "actions": [
+        "spent = 0",
+        "out = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The player clicks a burning building.",
+      "src": "d2_RunFireExtinguishDialog.c:52"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-effort",
+      "guard": "!can_act",
+      "doc": "Not enough action points for this effort.",
+      "src": "d2_RunFireExtinguishDialog.c:87"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-effort",
+      "guard": "roll_ok",
+      "actions": [
+        "spent += effort",
+        "out = 1"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "gm_RandomFloat01",
+        "he_StartHandlungSearch",
+        "cm_SendSetHE",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The attempt succeeds: the fire Handlung (type 0x4f) of this building is ended and a success box is shown.",
+      "src": "d2_RunFireExtinguishDialog.c:90"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-effort",
+      "actions": [
+        "spent += effort"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The attempt fails; text 0x17f8 says so and the player may try again.",
+      "src": "d2_RunFireExtinguishDialog.c:106"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-cancel",
+      "doc": "The player presses the cancel button.",
+      "src": "d2_RunFireExtinguishDialog.c:111"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunFireExtinguishDialog.c:69"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "fire-gone",
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "doc": "The fire has ended or the building is gone, so there is nothing left to put out. The dialog closes itself.",
+      "src": "d2_RunFireExtinguishDialog.c:65"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The scan listed this file for a state write; it is the Handlung field pending_command_id (line 96), not dialog state.",
+    "One frame is pumped with main_RunFrameLoop(0, 0x677c7) before the loop starts (line 62). GoldTL and GoldDETL only."
+  ]
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 618" width="980" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-panel" data-body="0 74 980 544">
+<title id="t">Produktion panel elements</title><desc id="d">Lifetime of one product panel in the Produktion (production) dialog. The refresh creates the panel window on first use, adds or removes the progress overlay depending on a running production Handlung (action) and destroys the panels behind the requested count.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="980" height="618" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · ui · 3 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Produktion panel elements</text>
+<line class="fa-rule" x1="24" y1="66" x2="474" y2="66"/><line class="fa-rule" x1="506" y1="66" x2="956" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="490.0" cy="66.0" r="7"/><circle cx="490.0" cy="66.0" r="2.4"/><line x1="497.0" y1="66.0" x2="500.0" y2="66.0"/><line x1="494.9" y1="70.9" x2="497.1" y2="73.1"/><line x1="490.0" y1="73.0" x2="490.0" y2="76.0"/><line x1="485.1" y1="70.9" x2="482.9" y2="73.1"/><line x1="483.0" y1="66.0" x2="480.0" y2="66.0"/><line x1="485.1" y1="61.1" x2="482.9" y2="58.9"/><line x1="490.0" y1="59.0" x2="490.0" y2="56.0"/><line x1="494.9" y1="61.1" x2="497.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M589.0,40.0 C589.0,40.0 589.0,62.0 589.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M589.0,40.0 C589.0,40.0 589.0,62.0 589.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M566.0,128.0 C566.0,157.0 566.0,176.3 566.0,192.3 C566.0,208.3 566.0,221.2 566.0,233.1 C566.0,245.0 566.0,256.0 636.0,280.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,128.0 C566.0,157.0 566.0,176.3 566.0,192.3 C566.0,208.3 566.0,221.2 566.0,233.1 C566.0,245.0 566.0,256.0 636.0,280.0"/>
+<rect class="fa-lbg" x="450.0" y="186.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="566.0" y="200.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="566.0" y="214.0" text-anchor="middle">[in_range &amp;&amp; active]</text>
+<text class="fa-ac" x="566.0" y="228.0" text-anchor="middle">/ badge = 0x750 + (missing ? 2 : …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M522.0,128.0 C140.0,157.0 140.0,171.5 140.0,184.6 C140.0,197.7 140.0,209.3 140.0,221.0 C140.0,232.7 140.0,244.3 140.0,265.5 C140.0,286.7 140.0,317.3 140.0,338.5 C140.0,359.7 140.0,371.3 140.0,383.0 C140.0,394.7 140.0,406.3 140.0,419.4 C140.0,432.5 140.0,447.0 442.0,476.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M522.0,128.0 C140.0,157.0 140.0,171.5 140.0,184.6 C140.0,197.7 140.0,209.3 140.0,221.0 C140.0,232.7 140.0,244.3 140.0,265.5 C140.0,286.7 140.0,317.3 140.0,338.5 C140.0,359.7 140.0,371.3 140.0,383.0 C140.0,394.7 140.0,406.3 140.0,419.4 C140.0,432.5 140.0,447.0 442.0,476.0"/>
+<rect class="fa-lbg" x="24.0" y="278.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="140.0" y="292.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="140.0" y="306.0" text-anchor="middle">[in_range]</text>
+<text class="fa-ac" x="140.0" y="320.0" text-anchor="middle">/ badge = 0x750 + (missing ? 2 : …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M594.0,476.0 C914.0,447.0 914.0,432.5 914.0,419.4 C914.0,406.3 914.0,394.7 914.0,383.0 C914.0,371.3 914.0,359.7 914.0,338.5 C914.0,317.3 914.0,286.7 914.0,265.5 C914.0,244.3 914.0,232.7 914.0,221.0 C914.0,209.3 914.0,197.7 914.0,184.6 C914.0,171.5 914.0,157.0 655.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M594.0,476.0 C914.0,447.0 914.0,432.5 914.0,419.4 C914.0,406.3 914.0,394.7 914.0,383.0 C914.0,371.3 914.0,359.7 914.0,338.5 C914.0,317.3 914.0,286.7 914.0,265.5 C914.0,244.3 914.0,232.7 914.0,221.0 C914.0,209.3 914.0,197.7 914.0,184.6 C914.0,171.5 914.0,157.0 655.0,128.0"/>
+<rect class="fa-lbg" x="871.0" y="278.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="913.5" y="292.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="913.5" y="306.0" text-anchor="middle">[!in_range]</text>
+<text class="fa-ac" x="913.5" y="320.0" text-anchor="middle">/ badge = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M493.0,476.0 C493.0,447.0 493.0,427.7 493.0,411.7 C493.0,395.7 493.0,382.8 493.0,370.9 C493.0,359.0 493.0,348.0 636.0,324.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M493.0,476.0 C493.0,447.0 493.0,427.7 493.0,411.7 C493.0,395.7 493.0,382.8 493.0,370.9 C493.0,359.0 493.0,348.0 636.0,324.0"/>
+<rect class="fa-lbg" x="377.0" y="370.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="493.0" y="384.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="493.0" y="398.0" text-anchor="middle">[active]</text>
+<text class="fa-ac" x="493.0" y="412.0" text-anchor="middle">/ badge = 0x750 + (missing ? 2 : …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M392.0,490.7 C382.0,490.7 379.0,494.3 379.0,498.0 C379.0,501.7 382.0,505.3 392.0,505.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M392.0,490.7 C382.0,490.7 379.0,494.3 379.0,498.0 C379.0,501.7 382.0,505.3 392.0,505.3"/>
+<rect class="fa-lbg" x="144.0" y="481.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="260.0" y="495.0" text-anchor="middle">refresh</text>
+<text class="fa-ac" x="260.0" y="509.0" text-anchor="middle">/ badge = 0x750 + (missing ? 2 : …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M739.0,280.0 C739.0,256.0 739.0,238.5 739.0,223.9 C739.0,209.3 739.0,197.7 739.0,184.6 C739.0,171.5 739.0,157.0 611.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M739.0,280.0 C739.0,256.0 739.0,238.5 739.0,223.9 C739.0,209.3 739.0,197.7 739.0,184.6 C739.0,171.5 739.0,157.0 611.0,128.0"/>
+<rect class="fa-lbg" x="696.0" y="186.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="738.5" y="200.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="738.5" y="214.0" text-anchor="middle">[!in_range]</text>
+<text class="fa-ac" x="738.5" y="228.0" text-anchor="middle">/ badge = 0</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M739.0,324.0 C739.0,348.0 739.0,365.5 739.0,380.1 C739.0,394.7 739.0,406.3 739.0,419.4 C739.0,432.5 739.0,447.0 543.0,476.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M739.0,324.0 C739.0,348.0 739.0,365.5 739.0,380.1 C739.0,394.7 739.0,406.3 739.0,419.4 C739.0,432.5 739.0,447.0 543.0,476.0"/>
+<rect class="fa-lbg" x="623.0" y="370.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="739.0" y="384.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="739.0" y="398.0" text-anchor="middle">[!active]</text>
+<text class="fa-ac" x="739.0" y="412.0" text-anchor="middle">/ badge = 0x750 + (missing ? 2 : …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M534.0,294.7 C524.0,294.7 521.0,298.3 521.0,302.0 C521.0,305.7 524.0,309.3 534.0,309.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M534.0,294.7 C524.0,294.7 521.0,298.3 521.0,302.0 C521.0,305.7 524.0,309.3 534.0,309.3"/>
+<rect class="fa-lbg" x="286.0" y="285.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="402.0" y="299.0" text-anchor="middle">refresh</text>
+<text class="fa-ac" x="402.0" y="313.0" text-anchor="middle">/ badge = 0x750 + (missing ? 2 : …</text>
+</g>
+<circle class="fa-dot" cx="589" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="absent">
+<rect x="478" y="84" width="221" height="44" rx="22"/>
+<text x="588.5" y="111" text-anchor="middle">No window (id below 0)</text>
+</g>
+<g class="fa-state" data-id="idle">
+<rect x="392" y="476" width="252" height="44" rx="22"/>
+<text x="518" y="503" text-anchor="middle">Panel shown, no production</text>
+</g>
+<g class="fa-state" data-id="producing">
+<rect x="534" y="280" width="307" height="44" rx="22"/>
+<text x="687.5" y="307" text-anchor="middle">Panel shown with progress overlay</text>
+</g>
+</g></svg>

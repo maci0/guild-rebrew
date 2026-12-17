@@ -1,0 +1,487 @@
+{
+  "id": "map-ui-places",
+  "title": "Public places and guild houses",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_OpenContactEinkaufPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
+      "module": "GOLDTL",
+      "va": "0x00597ec0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunCurseContactDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c",
+      "module": "GOLD",
+      "va": "0x005d9c70",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunFortuneTellerHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c",
+      "module": "GOLDTL",
+      "va": "0x005e68e0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunGildeInfoHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunGildeInfoHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059cd20",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c",
+      "function": "d2_StartZunftLevel2Action",
+      "module": "GOLDTL",
+      "va": "0x005aa390",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDiceStep.c",
+      "function": "d2_ShowWirtshausDiceStep",
+      "module": "GOLDTL",
+      "va": "0x005a0cd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTheaterInteriorHud.c",
+      "function": "d2_RunTheaterInteriorHud",
+      "module": "GOLDTL",
+      "va": "0x005e6950",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWirtshausContactMenu.c",
+      "function": "d2_RunWirtshausContactMenu",
+      "module": "GOLDTL",
+      "va": "0x005a2db0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWirtshausTableMenu.c",
+      "function": "d2_RunWirtshausTableMenu",
+      "module": "GOLDTL",
+      "va": "0x005a3820",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZigeunerInteriorHud.c",
+      "function": "d2_RunZigeunerInteriorHud",
+      "module": "GOLDTL",
+      "va": "0x005e69f0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunContactMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunContactMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005e6840",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZollamtMenu.c",
+      "function": "d2_RunZollamtMenu",
+      "module": "GOLDTL",
+      "va": "0x005afd20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Menu.c",
+      "function": "d2_RunZunftLevel2Menu",
+      "module": "GOLDTL",
+      "va": "0x005aad40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZunftMenu.c",
+      "function": "d2_RunZunftMenu",
+      "module": "GOLDTL",
+      "va": "0x005aadd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipMenu.c",
+      "function": "d2_RunZunftPreismanipMenu",
+      "module": "GOLDTL",
+      "va": "0x005aaed0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-contact-einkauf-hotspot",
+      "label": "Einkauf hotspot of foreign buildings",
+      "doc": "The player enters a public building: Einkauf (purchase) hotspot of foreign buildings."
+    },
+    {
+      "id": "to-ui-d2-curse-contact-dialog",
+      "label": "Fluch contact menu",
+      "doc": "The player enters a public building: Fluch (curse) contact menu."
+    },
+    {
+      "id": "to-ui-d2-fortune-teller-hud",
+      "label": "Fortune teller menu",
+      "doc": "The player enters a public building: Fortune teller menu."
+    },
+    {
+      "id": "to-ui-d2-gilde-info-hud",
+      "label": "Gilde info room HUD",
+      "doc": "The player enters a public building: Gilde info room HUD."
+    },
+    {
+      "id": "to-ui-d2-zunft-level2-start",
+      "label": "Guild level 2 action start",
+      "doc": "The player enters a public building: Guild level 2 action start."
+    },
+    {
+      "id": "to-ui-d2-wirtshaus-dice-step",
+      "label": "Tavern dice game display step",
+      "doc": "The player enters a public building: Tavern dice game display step."
+    },
+    {
+      "id": "to-ui-d2-theater-interior-hud",
+      "label": "Theater interior HUD",
+      "doc": "The player enters a public building: Theater interior HUD."
+    },
+    {
+      "id": "to-ui-d2-wirtshaus-contact-menu",
+      "label": "Wirtshaus contact menu",
+      "doc": "The player enters a public building: Wirtshaus (tavern) contact menu."
+    },
+    {
+      "id": "to-ui-d2-wirtshaus-table-menu",
+      "label": "Wirtshaus table menu",
+      "doc": "The player enters a public building: Wirtshaus (tavern) table menu."
+    },
+    {
+      "id": "to-ui-d2-zigeuner-interior-hud",
+      "label": "Zigeuner interior HUD",
+      "doc": "The player enters a public building: Zigeuner (gypsy camp) interior HUD."
+    },
+    {
+      "id": "to-ui-d2-contact-menu",
+      "label": "Zigeuner contact menu",
+      "doc": "The player enters a public building: Zigeuner contact menu."
+    },
+    {
+      "id": "to-ui-d2-zollamt-menu",
+      "label": "Zollamt menu",
+      "doc": "The player enters a public building: Zollamt (customs office) menu."
+    },
+    {
+      "id": "to-ui-d2-zunft-level2-menu",
+      "label": "Zunft level 2 menu",
+      "doc": "The player enters a public building: Zunft (guild) level 2 menu."
+    },
+    {
+      "id": "to-ui-d2-zunft-menu",
+      "label": "Zunft menu",
+      "doc": "The player enters a public building: Zunft (guild) menu."
+    },
+    {
+      "id": "to-ui-d2-zunft-preismanip-menu",
+      "label": "Zunft price manipulation menu",
+      "doc": "The player enters a public building: Zunft (guild) price manipulation menu."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-contact-einkauf-hotspot",
+      "label": "Einkauf hotspot of foreign buildings",
+      "doc": "Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.",
+      "machine": "ui-d2-contact-einkauf-hotspot"
+    },
+    {
+      "id": "ui-d2-curse-contact-dialog",
+      "label": "Fluch contact menu",
+      "doc": "Menu loop with a single contact that casts a curse on the selected character.",
+      "machine": "ui-d2-curse-contact-dialog"
+    },
+    {
+      "id": "ui-d2-fortune-teller-hud",
+      "label": "Fortune teller menu",
+      "doc": "Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse).",
+      "machine": "ui-d2-fortune-teller-hud"
+    },
+    {
+      "id": "ui-d2-gilde-info-hud",
+      "label": "Gilde info room HUD",
+      "doc": "Room HUD of the Diebesgilde (thieves guild) office with three hotspots: information, Meisterbrief (master craftsman certificate) and Personalbuch (staff book).",
+      "machine": "ui-d2-gilde-info-hud"
+    },
+    {
+      "id": "ui-d2-zunft-level2-start",
+      "label": "Guild level 2 action start",
+      "doc": "Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
+      "machine": "ui-d2-zunft-level2-start"
+    },
+    {
+      "id": "ui-d2-wirtshaus-dice-step",
+      "label": "Tavern dice game display step",
+      "doc": "Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The mode picks the text and how the dice are drawn: rolling animations that slow down for modes 1 and 2, a still result for modes 3 and 4. The fast flag skips the animation.",
+      "machine": "ui-d2-wirtshaus-dice-step"
+    },
+    {
+      "id": "ui-d2-theater-interior-hud",
+      "label": "Theater interior HUD",
+      "doc": "Frame loop of the theatre interior. The play hotspot needs UI flag 0x200, the card game hotspot is always registered.",
+      "machine": "ui-d2-theater-interior-hud"
+    },
+    {
+      "id": "ui-d2-wirtshaus-contact-menu",
+      "label": "Wirtshaus contact menu",
+      "doc": "Frame loop of the tavern guest view. Offers dice game, regulars table and dark corner, and has two debug hotkeys.",
+      "machine": "ui-d2-wirtshaus-contact-menu"
+    },
+    {
+      "id": "ui-d2-wirtshaus-table-menu",
+      "label": "Wirtshaus table menu",
+      "doc": "Frame loop of the owner view of the tavern. Before the loop it shows the language specific card table object. With UI flag 0x200 it offers transport, storage, master certificate and the card table.",
+      "machine": "ui-d2-wirtshaus-table-menu"
+    },
+    {
+      "id": "ui-d2-zigeuner-interior-hud",
+      "label": "Zigeuner interior HUD",
+      "doc": "Frame loop of the gypsy camp. Flag 0x200 registers ingredient search, transport, production, storage and begging; flag 0x400 registers staff book and master certificate. All clicks except the staff book are tested only while flag 0x200 is set.",
+      "machine": "ui-d2-zigeuner-interior-hud"
+    },
+    {
+      "id": "ui-d2-contact-menu",
+      "label": "Zigeuner contact menu",
+      "doc": "Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when bit 0x200 of d2_SelectedEntityUiFlags is set.",
+      "machine": "ui-d2-contact-menu"
+    },
+    {
+      "id": "ui-d2-zollamt-menu",
+      "label": "Zollamt menu",
+      "doc": "Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148.",
+      "machine": "ui-d2-zollamt-menu"
+    },
+    {
+      "id": "ui-d2-zunft-level2-menu",
+      "label": "Zunft level 2 menu",
+      "doc": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.",
+      "machine": "ui-d2-zunft-level2-menu"
+    },
+    {
+      "id": "ui-d2-zunft-menu",
+      "label": "Zunft menu",
+      "doc": "Frame loop of the guild hall. The guild cash box is always offered. contact_ZUNFTLEVEL3 needs amt_CheckHighOfficeEligibility and a text id chosen once from the player byte +0x169.",
+      "machine": "ui-d2-zunft-menu"
+    },
+    {
+      "id": "ui-d2-zunft-preismanip-menu",
+      "label": "Zunft price manipulation menu",
+      "doc": "Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.",
+      "machine": "ui-d2-zunft-preismanip-menu"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-contact-einkauf-hotspot",
+      "event": "to-ui-d2-contact-einkauf-hotspot",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-contact-einkauf-hotspot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Einkauf hotspot of foreign buildings has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-curse-contact-dialog",
+      "event": "to-ui-d2-curse-contact-dialog",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-curse-contact-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Fluch contact menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-fortune-teller-hud",
+      "event": "to-ui-d2-fortune-teller-hud",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-fortune-teller-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Fortune teller menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-gilde-info-hud",
+      "event": "to-ui-d2-gilde-info-hud",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-gilde-info-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Gilde info room HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-zunft-level2-start",
+      "event": "to-ui-d2-zunft-level2-start",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-zunft-level2-start",
+      "to": "idle",
+      "event": "done",
+      "doc": "Guild level 2 action start has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wirtshaus-dice-step",
+      "event": "to-ui-d2-wirtshaus-dice-step",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-wirtshaus-dice-step",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tavern dice game display step has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-theater-interior-hud",
+      "event": "to-ui-d2-theater-interior-hud",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-theater-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Theater interior HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wirtshaus-contact-menu",
+      "event": "to-ui-d2-wirtshaus-contact-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-wirtshaus-contact-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Wirtshaus contact menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wirtshaus-table-menu",
+      "event": "to-ui-d2-wirtshaus-table-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-wirtshaus-table-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Wirtshaus table menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-zigeuner-interior-hud",
+      "event": "to-ui-d2-zigeuner-interior-hud",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-zigeuner-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zigeuner interior HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-contact-menu",
+      "event": "to-ui-d2-contact-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-contact-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zigeuner contact menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-zollamt-menu",
+      "event": "to-ui-d2-zollamt-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-zollamt-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zollamt menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-zunft-level2-menu",
+      "event": "to-ui-d2-zunft-level2-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-zunft-level2-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zunft level 2 menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-zunft-menu",
+      "event": "to-ui-d2-zunft-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-zunft-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zunft menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-zunft-preismanip-menu",
+      "event": "to-ui-d2-zunft-preismanip-menu",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-zunft-preismanip-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zunft price manipulation menu has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

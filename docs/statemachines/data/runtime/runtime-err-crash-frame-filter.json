@@ -1,0 +1,208 @@
+{
+  "id": "runtime-err-crash-frame-filter",
+  "title": "Crash dump frame line filter",
+  "level": 4,
+  "parent": "runtime-err-crash-dump",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "EmitCrashModuleLine decides for each stack walk candidate whether a symbol line is written. It keeps the start address of the function printed last (st[4]) and compares it with the call target decoded in front of the next candidate (st[3]). A candidate that does not call the previous function is printed with a marker or dropped.",
+  "stateVar": "st[4]",
+  "sources": [
+    {
+      "function": "EmitCrashModuleLine",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041d350",
+      "basis": "source"
+    },
+    {
+      "function": "GetDebugRecordByIndex",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041d4d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_symbols",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The address lies inside a function record of the symbol blob."
+    },
+    {
+      "name": "calls_previous",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "st[4] == st[3]: the call in front of this return address targets the function printed last."
+    },
+    {
+      "name": "all_frames",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "g_crash_dump_all_frames, flag bit 0x10 of the handler. Set in the client."
+    },
+    {
+      "name": "budget",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "st[5]. The exception filter starts it at 0 and nothing in this function raises it."
+    },
+    {
+      "name": "chain",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "st[6]. Counts confirmed caller links."
+    },
+    {
+      "name": "emitted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "plain",
+        "2": "with \"--> \" prefix",
+        "3": "with \"??? \" prefix"
+      },
+      "doc": "Line written for this candidate."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when a line was written. The caller then lowers its remaining line count."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "EmitCrashModuleLine(st)",
+      "doc": "One candidate address from the stack walk."
+    }
+  ],
+  "initial": "first",
+  "states": [
+    {
+      "id": "first",
+      "label": "No function printed yet",
+      "value": "st[4] == 0",
+      "doc": "The crash listing is still empty. The first address with a known function name is the function that crashed."
+    },
+    {
+      "id": "tracking",
+      "label": "Expecting a caller of st[4]",
+      "value": "st[4] != 0",
+      "doc": "At least one function was listed. Each further stack value is only believed to be a caller if it calls the function listed before it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "first",
+      "to": "first",
+      "event": "frame",
+      "guard": "!in_symbols",
+      "actions": [
+        "emitted = 0",
+        "ret = 0"
+      ],
+      "src": "Error.c:1109",
+      "doc": "The crash address belongs to no known game function (for example it lies in a Windows DLL), so nothing can be listed yet."
+    },
+    {
+      "from": "first",
+      "to": "tracking",
+      "event": "frame",
+      "actions": [
+        "emitted = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "GetDebugRecordByIndex",
+        "WriteFile"
+      ],
+      "doc": "st[4] = start address of the matched function. Line format: function name, a space and the module record name when present, CR LF.",
+      "src": "Error.c:1122"
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "frame",
+      "guard": "!in_symbols",
+      "actions": [
+        "emitted = 0",
+        "ret = 0"
+      ],
+      "src": "Error.c:1109",
+      "doc": "The stack value points outside all known game functions and is skipped."
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "frame",
+      "guard": "calls_previous",
+      "actions": [
+        "chain++",
+        "emitted = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "WriteFile"
+      ],
+      "doc": "Confirmed link: st[4] moves to this function and st[6] is incremented.",
+      "src": "Error.c:1125"
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "frame",
+      "guard": "budget > 0 && chain <= 1",
+      "actions": [
+        "budget--",
+        "emitted = 2",
+        "ret = 1"
+      ],
+      "calls": [
+        "WriteFile"
+      ],
+      "doc": "Unconfirmed link accepted against the budget: st[4] moves to this function.",
+      "src": "Error.c:1131"
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "frame",
+      "guard": "all_frames",
+      "actions": [
+        "emitted = 3",
+        "ret = 1"
+      ],
+      "calls": [
+        "WriteFile"
+      ],
+      "doc": "Printed as uncertain. st[4] keeps its value.",
+      "src": "Error.c:1129"
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "frame",
+      "actions": [
+        "emitted = 0",
+        "ret = 0"
+      ],
+      "src": "Error.c:1137",
+      "doc": "The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log."
+    }
+  ],
+  "notes": [
+    "st[5] is 0 when the exception filter builds the record (Error.c frameInfo[5] = 0) and this function only decrements it, so the \"--> \" branch is not reachable from the code read here.",
+    "st[3] is written by AnalyzeInstruction: the call target for a direct E8 call, 0 for indirect calls. An indirect call therefore never confirms a link."
+  ]
+}

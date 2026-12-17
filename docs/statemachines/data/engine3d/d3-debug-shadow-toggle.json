@@ -1,0 +1,100 @@
+{
+  "id": "d3-debug-shadow-toggle",
+  "title": "Debug shadow switch cycle",
+  "level": 4,
+  "parent": "d3-debug-camera-hotkeys",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The S hotkey steps through three combinations of d3_ShadowRenderEnabled and the 3 bit field 0x1c of the render quality flags.",
+  "stateVar": "d3_ShadowRenderEnabled, quality flags & 0x1c",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c",
+      "function": "d3_HandleDebugCameraHotkeys",
+      "module": "GOLDTL",
+      "va": "0x00448b10",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "field",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 7,
+      "doc": "Bits 0x1c of the quality flag byte, shifted down."
+    },
+    {
+      "name": "enabled",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ShadowRenderEnabled (0x1040600)."
+    }
+  ],
+  "events": [
+    {
+      "id": "press-s",
+      "label": "scancode 0x1f handled",
+      "doc": "The developer pressed the S hotkey once."
+    }
+  ],
+  "initial": "field-on",
+  "states": [
+    {
+      "id": "field-on",
+      "label": "Field set, shadows enabled",
+      "doc": "Shadows are drawn with the quality field nonzero. Assumed start state after graphics options were applied."
+    },
+    {
+      "id": "field-clear",
+      "label": "Field cleared, enabled flag still set",
+      "doc": "The quality field is 0 while d3_ShadowRenderEnabled stays 1. What is drawn in this combination was not established."
+    },
+    {
+      "id": "field-off",
+      "label": "Field 1, shadows disabled",
+      "doc": "d3_ShadowRenderEnabled is 0 and the field holds 1 (bit 0x04), so no object shadows are drawn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "field-on",
+      "to": "field-clear",
+      "event": "press-s",
+      "actions": [
+        "field = 0"
+      ],
+      "doc": "First press of S: the shadow quality is set to nothing while shadows stay switched on. What the picture then shows was not established. The field bits are cleared (and with 0xe3).",
+      "src": "0x00448c04"
+    },
+    {
+      "from": "field-clear",
+      "to": "field-off",
+      "event": "press-s",
+      "actions": [
+        "enabled = 0",
+        "field = 1"
+      ],
+      "doc": "Second press of S: object shadows are switched off. The quality field was zero and is set to bit 0x04.",
+      "src": "0x00448c04"
+    },
+    {
+      "from": "field-off",
+      "to": "field-on",
+      "event": "press-s",
+      "actions": [
+        "enabled = 1"
+      ],
+      "doc": "Third press of S: object shadows are drawn again. The quality field is nonzero and only the switch changes.",
+      "src": "0x00448c04"
+    }
+  ],
+  "notes": [
+    "The three branches lie between 0x00448c04 and 0x00448c4e; their individual addresses were not recorded, so all transitions cite the case entry.",
+    "The start combination depends on d3_ConfigureSceneRenderQuality and on the initial value of d3_ShadowRenderEnabled, neither of which was read."
+  ]
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 731 332" width="731" height="332" role="img" aria-labelledby="t d" data-machine="gm-head-icon-table" data-body="0 74 731 258">
+<title id="t">Character name table lifecycle</title><desc id="d">Client only. gm_HeadIconEntries is a heap table of 48-byte name entries with gm_HeadIconCount entries. init_LoadCharacterNames builds it in two passes over the character names file, gm_FreeHeadIconTable releases it.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="731" height="332" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · game-core · 2 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Character name table lifecycle</text>
+<line class="fa-rule" x1="24" y1="66" x2="349.5" y2="66"/><line class="fa-rule" x1="381.5" y1="66" x2="707" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="365.5" cy="66.0" r="7"/><circle cx="365.5" cy="66.0" r="2.4"/><line x1="372.5" y1="66.0" x2="375.5" y2="66.0"/><line x1="370.4" y1="70.9" x2="372.6" y2="73.1"/><line x1="365.5" y1="73.0" x2="365.5" y2="76.0"/><line x1="360.6" y1="70.9" x2="358.4" y2="73.1"/><line x1="358.5" y1="66.0" x2="355.5" y2="66.0"/><line x1="360.6" y1="61.1" x2="358.4" y2="58.9"/><line x1="365.5" y1="59.0" x2="365.5" y2="56.0"/><line x1="370.4" y1="61.1" x2="372.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M699.0,146.0 C699.0,146.0 687.3,168.0 582.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M699.0,146.0 C699.0,146.0 687.3,168.0 582.0,190.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M555.0,190.0 C555.0,168.0 555.0,154.0 555.0,142.3 C555.0,130.7 555.0,121.3 555.0,111.2 C555.0,101.0 555.0,90.0 440.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M555.0,190.0 C555.0,168.0 555.0,154.0 555.0,142.3 C555.0,130.7 555.0,121.3 555.0,111.2 C555.0,101.0 555.0,90.0 440.0,68.0"/>
+<rect class="fa-lbg" x="448.0" y="112.0" width="213" height="34" rx="4"/>
+<text class="fa-ev" x="554.5" y="126.0" text-anchor="middle">load</text>
+<text class="fa-ac" x="554.5" y="140.0" text-anchor="middle">/ count = file_ok ? records : 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M345.0,41.6 C335.0,41.6 332.0,43.8 332.0,46.0 C332.0,48.2 335.0,50.4 345.0,50.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M345.0,41.6 C335.0,41.6 332.0,43.8 332.0,46.0 C332.0,48.2 335.0,50.4 345.0,50.4"/>
+<rect class="fa-lbg" x="116.0" y="29.0" width="213" height="34" rx="4"/>
+<text class="fa-ev" x="222.5" y="43.0" text-anchor="middle">load</text>
+<text class="fa-ac" x="222.5" y="57.0" text-anchor="middle">/ count = file_ok ? records : 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M345.0,32.8 C102.0,32.8 99.0,39.4 99.0,46.0 C99.0,52.6 102.0,59.2 345.0,59.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M345.0,32.8 C102.0,32.8 99.0,39.4 99.0,46.0 C99.0,52.6 102.0,59.2 345.0,59.2"/>
+<rect class="fa-lbg" x="24.0" y="29.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="60.0" y="43.0" text-anchor="middle">append</text>
+<text class="fa-ac" x="60.0" y="57.0" text-anchor="middle">/ count++</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M392.0,68.0 C392.0,90.0 392.0,104.0 392.0,115.7 C392.0,127.3 392.0,136.7 392.0,146.8 C392.0,157.0 392.0,168.0 527.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M392.0,68.0 C392.0,90.0 392.0,104.0 392.0,115.7 C392.0,127.3 392.0,136.7 392.0,146.8 C392.0,157.0 392.0,168.0 527.0,190.0"/>
+<rect class="fa-lbg" x="349.0" y="112.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="391.5" y="126.0" text-anchor="middle">free</text>
+<text class="fa-ac" x="391.5" y="140.0" text-anchor="middle">/ count = 0</text>
+</g>
+<circle class="fa-dot" cx="699" cy="138" r="6"/>
+<g class="fa-state fa-initial" data-id="unloaded">
+<rect x="499" y="190" width="111" height="44" rx="22"/>
+<text x="554.5" y="217" text-anchor="middle">No table</text>
+</g>
+<g class="fa-state" data-id="loaded">
+<rect x="345" y="24" width="142" height="44" rx="22"/>
+<text x="416" y="51" text-anchor="middle">Table loaded</text>
+</g>
+</g></svg>

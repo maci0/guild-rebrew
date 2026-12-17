@@ -1,0 +1,601 @@
+{
+  "id": "ai-run-use-special-object",
+  "title": "Run: use a special object (six methods)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call gm_UseSpecialObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when the use backfires.",
+  "sources": [
+    {
+      "function": "ai_RunEducationObject",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunEducationObject.c",
+      "module": "GOLDTL",
+      "va": "0x0049aa80",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunSecurityObject",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunSecurityObject.c",
+      "module": "GOLDTL",
+      "va": "0x0049ba30",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseDynastyObject",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseDynastyObject.c",
+      "module": "GOLDTL",
+      "va": "0x0049b120",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseObjectAnsehen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectAnsehen.c",
+      "module": "GOLDTL",
+      "va": "0x0049a4b0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseObjectGemeinheit",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectGemeinheit.c",
+      "module": "GOLDTL",
+      "va": "0x0049b680",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseObjectMilitary",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectMilitary.c",
+      "module": "GOLDTL",
+      "va": "0x00499fe0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The object is in the inventory (list at entity +0x178) and has a special object definition."
+    },
+    {
+      "name": "use_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_UseSpecialObject returned 1."
+    },
+    {
+      "name": "direction",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "effect_direction set by the use: 1 success, -1 backfire, 0 neither.",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "name": "scale",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How the stored method effect was rescaled: 2 by strength, -1 negative, 0 untouched."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Executed method id or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "use-education",
+      "label": "ai_RunEducationObject()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "use-security",
+      "label": "ai_RunSecurityObject()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "use-dynasty",
+      "label": "ai_RunUseDynastyObject()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "use-ansehen",
+      "label": "ai_RunUseObjectAnsehen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "use-gemeinheit",
+      "label": "ai_RunUseObjectGemeinheit()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "use-military",
+      "label": "ai_RunUseObjectMilitary()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "used",
+      "label": "Object used",
+      "doc": "The object took effect. The player may see its result on the target."
+    },
+    {
+      "id": "backfired",
+      "label": "Object backfired",
+      "doc": "The object was used up but harmed its user's aims."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The object is gone or could not be used."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-education",
+      "guard": "!owned",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character no longer owns the object, or it is not a special object.",
+      "src": "ai_RunEducationObject.c:27"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-education",
+      "guard": "use_ok && direction == 1",
+      "actions": [
+        "ret = 0x1e",
+        "scale = 2"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1e",
+      "doc": "The character uses an education object (Bildung) and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "src": "ai_RunEducationObject.c:38"
+    },
+    {
+      "from": "*",
+      "to": "backfired",
+      "event": "use-education",
+      "guard": "use_ok && direction == -1",
+      "actions": [
+        "ret = 0x1e",
+        "scale = -1"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1e",
+      "doc": "The use backfires. The stored effect is multiplied by -1, so the character's drives react the opposite way.",
+      "src": "ai_RunEducationObject.c:42"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-education",
+      "guard": "use_ok",
+      "actions": [
+        "ret = 0x1e",
+        "scale = 0"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1e",
+      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "src": "ai_RunEducationObject.c:45"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-education",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character keeps its education object, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
+      "src": "ai_RunEducationObject.c:48"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-security",
+      "guard": "!owned",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character no longer owns the object, or it is not a special object.",
+      "src": "ai_RunSecurityObject.c:27"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-security",
+      "guard": "use_ok && direction == 1",
+      "actions": [
+        "ret = 0x22",
+        "scale = 2"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x22",
+      "doc": "The character uses a security object (Sicherheit) and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "src": "ai_RunSecurityObject.c:38"
+    },
+    {
+      "from": "*",
+      "to": "backfired",
+      "event": "use-security",
+      "guard": "use_ok && direction == -1",
+      "actions": [
+        "ret = 0x22",
+        "scale = -1"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x22",
+      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "src": "ai_RunSecurityObject.c:42"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-security",
+      "guard": "use_ok",
+      "actions": [
+        "ret = 0x22",
+        "scale = 0"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x22",
+      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "src": "ai_RunSecurityObject.c:45"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-security",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character gains no safety, because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
+      "src": "ai_RunSecurityObject.c:48"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-dynasty",
+      "guard": "!owned",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character no longer owns the object, or it is not a special object.",
+      "src": "ai_RunUseDynastyObject.c:27"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-dynasty",
+      "guard": "use_ok && direction == 1",
+      "actions": [
+        "ret = 0x20",
+        "scale = 2"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x20",
+      "doc": "The character uses a dynasty object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "src": "ai_RunUseDynastyObject.c:38"
+    },
+    {
+      "from": "*",
+      "to": "backfired",
+      "event": "use-dynasty",
+      "guard": "use_ok && direction == -1",
+      "actions": [
+        "ret = 0x20",
+        "scale = -1"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x20",
+      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "src": "ai_RunUseDynastyObject.c:42"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-dynasty",
+      "guard": "use_ok",
+      "actions": [
+        "ret = 0x20",
+        "scale = 0"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x20",
+      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "src": "ai_RunUseDynastyObject.c:45"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-dynasty",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The dynasty object has no effect on the chosen person, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
+      "src": "ai_RunUseDynastyObject.c:48"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-ansehen",
+      "guard": "!owned",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character no longer owns the object, or it is not a special object.",
+      "src": "ai_RunUseObjectAnsehen.c:27"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-ansehen",
+      "guard": "use_ok && direction == 1",
+      "actions": [
+        "ret = 0x1c",
+        "scale = 2"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1c",
+      "doc": "The character uses a reputation object (Ansehen), applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "src": "ai_RunUseObjectAnsehen.c:38"
+    },
+    {
+      "from": "*",
+      "to": "backfired",
+      "event": "use-ansehen",
+      "guard": "use_ok && direction == -1",
+      "actions": [
+        "ret = 0x1c",
+        "scale = -1"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1c",
+      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "src": "ai_RunUseObjectAnsehen.c:42"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-ansehen",
+      "guard": "use_ok",
+      "actions": [
+        "ret = 0x1c",
+        "scale = 0"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1c",
+      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "src": "ai_RunUseObjectAnsehen.c:45"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-ansehen",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character gains no reputation (Ansehen), because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
+      "src": "ai_RunUseObjectAnsehen.c:48"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-gemeinheit",
+      "guard": "!owned",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character no longer owns the object, or it is not a special object.",
+      "src": "ai_RunUseObjectGemeinheit.c:26"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-gemeinheit",
+      "guard": "use_ok && direction == 1",
+      "actions": [
+        "ret = 0x21",
+        "scale = 2"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x21",
+      "doc": "The character uses a dirty trick object (Gemeinheit), applied to a victim and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "src": "ai_RunUseObjectGemeinheit.c:37"
+    },
+    {
+      "from": "*",
+      "to": "backfired",
+      "event": "use-gemeinheit",
+      "guard": "use_ok && direction == -1",
+      "actions": [
+        "ret = 0x21",
+        "scale = -1"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x21",
+      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "src": "ai_RunUseObjectGemeinheit.c:41"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-gemeinheit",
+      "guard": "use_ok",
+      "actions": [
+        "ret = 0x21",
+        "scale = 0"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x21",
+      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "src": "ai_RunUseObjectGemeinheit.c:44"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-gemeinheit",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The victim is spared the mean trick (Gemeinheit), because the object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
+      "src": "ai_RunUseObjectGemeinheit.c:47"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-military",
+      "guard": "!owned",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The character no longer owns the object, or it is not a special object.",
+      "src": "ai_RunUseObjectMilitary.c:27"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-military",
+      "guard": "use_ok && direction == 1",
+      "actions": [
+        "ret = 0x1b",
+        "scale = 2"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1b",
+      "doc": "The character uses a military object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
+      "src": "ai_RunUseObjectMilitary.c:38"
+    },
+    {
+      "from": "*",
+      "to": "backfired",
+      "event": "use-military",
+      "guard": "use_ok && direction == -1",
+      "actions": [
+        "ret = 0x1b",
+        "scale = -1"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1b",
+      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "src": "ai_RunUseObjectMilitary.c:42"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-military",
+      "guard": "use_ok",
+      "actions": [
+        "ret = 0x1b",
+        "scale = 0"
+      ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1b",
+      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "src": "ai_RunUseObjectMilitary.c:45"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "use-military",
+      "actions": [
+        "ret = 0",
+        "scale = 0"
+      ],
+      "returns": "0",
+      "doc": "The military object does not help the building, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
+      "src": "ai_RunUseObjectMilitary.c:48"
+    }
+  ],
+  "notes": [
+    "Method ids: 0x1e education, 0x22 security, 0x20 dynasty, 0x1c Ansehen, 0x21 Gemeinheit, 0x1b military.",
+    "Targets: education and security pass no target (-1, -1); dynasty and military pass the id from the second order; Ansehen and Gemeinheit pass two ids from the second order.",
+    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear effect_direction before the call (ai_RunUseDynastyObject.c:32, ai_RunUseObjectGemeinheit.c:31); the other four do.",
+    "ai_RunUseObjectGemeinheit scales four effect slots, the others one.",
+    "ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.",
+    "ai_RunUseObjectGemeinheit has no GOLD address in the source header (functions.tsv: GOLD 0x0049bc40)."
+  ]
+}

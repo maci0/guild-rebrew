@@ -1,0 +1,651 @@
+{
+  "id": "owner-building-round-pass",
+  "title": "Round pass over the buildings of one owner",
+  "level": 3,
+  "parent": "round-update",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.",
+  "sources": [
+    {
+      "function": "gm_UpdateOwnerBuildings",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c",
+      "module": "GOLDTL",
+      "va": "0x005422c0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "category",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "4": "object protection decays",
+        "16": "object protection decays",
+        "19": "object protection decays",
+        "5": "owner credit top up",
+        "11": "city service building",
+        "12": "city service building",
+        "13": "city service building",
+        "29": "graveyard",
+        "30": "rented workshop"
+      },
+      "min": 0,
+      "max": 40,
+      "doc": "Category of the building type, first byte of the Gebaeude prototype."
+    },
+    {
+      "name": "npc_poor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The owner is not a player (kind byte is neither 6 nor 7) and gm_AccumulateTyped2 values him below 160000."
+    },
+    {
+      "name": "city_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The owner of the building is the city."
+    },
+    {
+      "name": "keeper",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "none assigned",
+        "1": "assigned, flag 1 of +0x1b4 clear",
+        "2": "assigned and flagged"
+      },
+      "min": 0,
+      "max": 2,
+      "doc": "Manager of a city service building."
+    },
+    {
+      "name": "city_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building field +0x25 names the city, status bits 1 and 2 are clear and the category is one that can be sold."
+    },
+    {
+      "name": "owner_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The owner record has kind 0xd or 0, or its id is -1."
+    },
+    {
+      "name": "can_wear",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The category can decay (not 0xa, 0xb, 0xc, 0xd or 0x10) and status bit 1 at +0x5a is clear."
+    },
+    {
+      "name": "wear_roll",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "gm_RandomMod(100). Above 30 the building decays."
+    },
+    {
+      "name": "wage",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 300,
+      "doc": "Wage setting of the building in percent (+0x3d)."
+    },
+    {
+      "name": "intensity",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 300,
+      "doc": "Work intensity setting of the building in percent (+0x41)."
+    },
+    {
+      "name": "relation",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -128,
+      "max": 127,
+      "doc": "Relation between owner and worker before this round, gm_GetEntityRelation."
+    },
+    {
+      "name": "leave_roll",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "min": 0,
+      "max": 73,
+      "doc": "gm_RandomMod(0x4a)."
+    },
+    {
+      "name": "quit_roll",
+      "role": "input",
+      "type": "int",
+      "init": 60,
+      "min": 0,
+      "max": 99,
+      "doc": "gm_RandomMod(100). Above 50 the worker quits, else he steals."
+    },
+    {
+      "name": "skilled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The role byte +0x165 of the worker is 1, 2, 0xf, 0x10, 0x13 or 0x14."
+    },
+    {
+      "name": "box_money",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000000,
+      "doc": "Money in the cash objects 0xe8 and 0xf0 of the building."
+    },
+    {
+      "name": "mood",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Change of the relation worked out for the current worker."
+    },
+    {
+      "name": "condition_loss",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Condition points lost by the current building, 2 to 4."
+    },
+    {
+      "name": "sent_action",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "27": "0x1b building for sale",
+        "49": "0x31 dismissal",
+        "51": "0x33 worker quits",
+        "52": "0x34 worker steals"
+      },
+      "doc": "Kind of the last action queued."
+    },
+    {
+      "name": "collected",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Money moved from cash boxes to the owner."
+    }
+  ],
+  "events": [
+    {
+      "id": "owner",
+      "label": "gm_UpdateOwnerBuildings(slot)",
+      "doc": "The round update reaches a living character."
+    },
+    {
+      "id": "building",
+      "label": "Next building of the owner",
+      "doc": "The scan over the 256 building records finds one that belongs to him."
+    },
+    {
+      "id": "business",
+      "label": "Next business of the owner",
+      "doc": "The scan for buildings with workers (search type 6) finds one that belongs to him."
+    },
+    {
+      "id": "worker",
+      "label": "Next worker slot filled",
+      "doc": "One of the two groups of 12 worker slots holds a person."
+    },
+    {
+      "id": "helper",
+      "label": "Next helper slot filled",
+      "doc": "One of the 12 slots of the third group holds a person."
+    },
+    {
+      "id": "cash-box",
+      "label": "Next building with a balance",
+      "doc": "The scan of the buildings of the owner finds one with a round balance."
+    },
+    {
+      "id": "scan-end",
+      "label": "Scan finished",
+      "doc": "The current loop has no further entry."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for an owner",
+      "doc": "The pass for this character has not started."
+    },
+    {
+      "id": "upkeep-scan",
+      "label": "Going through the buildings",
+      "doc": "Every building of the owner is visited once. Its three round counters and its status bits 0x3800 are cleared."
+    },
+    {
+      "id": "upkeep",
+      "label": "Yearly upkeep by category",
+      "kind": "choice",
+      "doc": "What a building needs at the turn of the year depends on its category."
+    },
+    {
+      "id": "ownership",
+      "label": "Who owns it now?",
+      "kind": "choice",
+      "doc": "City property is put up for sale, and the estate of a vanished owner falls to the city."
+    },
+    {
+      "id": "wear",
+      "label": "Does it decay?",
+      "kind": "choice",
+      "doc": "Most buildings lose some condition in about two of three years."
+    },
+    {
+      "id": "business-scan",
+      "label": "Going through the businesses",
+      "doc": "The buildings with workers are visited to settle wages."
+    },
+    {
+      "id": "business-kind",
+      "label": "Rented workshop or own staff?",
+      "kind": "choice",
+      "doc": "A rented workshop (category 0x1e) settles with its workshop owner, all others pay workers."
+    },
+    {
+      "id": "staff",
+      "label": "Paying the workers",
+      "doc": "The worker slots of one business are paid one after the other. Workers without a figure in the scene get one again."
+    },
+    {
+      "id": "reaction",
+      "label": "Is the worker fed up?",
+      "kind": "choice",
+      "doc": "A worker whose relation to the owner falls below -26 may quit or steal."
+    },
+    {
+      "id": "skill-loss",
+      "label": "Does the skill suffer?",
+      "kind": "choice",
+      "doc": "An unhappy worker in a skilled role lets his skills slip."
+    },
+    {
+      "id": "cash-scan",
+      "label": "Emptying cash boxes",
+      "doc": "Money that customers left in the buildings is collected for the owner."
+    },
+    {
+      "id": "done",
+      "label": "Owner settled",
+      "doc": "All commands of this owner are queued; the round update goes on with the next character."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "upkeep-scan",
+      "event": "owner",
+      "doc": "The yearly pass for this character starts.",
+      "src": "0x005422c0"
+    },
+    {
+      "from": "done",
+      "to": "upkeep-scan",
+      "event": "owner",
+      "doc": "The yearly pass for the next character starts.",
+      "src": "0x005422c0"
+    },
+    {
+      "from": "upkeep-scan",
+      "to": "upkeep",
+      "event": "building",
+      "actions": [
+        "condition_loss = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The round counters of the building are cleared and the category decides what comes next.",
+      "src": "0x0054233b"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "guard": "category == 4 || category == 0x10 || category == 0x13",
+      "calls": [
+        "gm_QueryEntities",
+        "cm_SendRemoveLinkedObject",
+        "gm_SearchTable67",
+        "gm_GetBuildingProtLevel",
+        "cm_RequestFreeEntity"
+      ],
+      "doc": "Each stored object 0xca loses twice the protection level of its linked building from byte +0x37. At 5 or less it is removed; without a linked building it is freed.",
+      "src": "0x00542515"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "guard": "category == 5 && npc_poor",
+      "calls": [
+        "cm_SendSetAttribute",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "Three counters of the house are cleared and a poor computer owner receives prototype byte +0x247 times 16000 from the bank, so his house can go on.",
+      "src": "0x0054241b"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "guard": "category == 5",
+      "calls": [
+        "cm_SendSetAttribute"
+      ],
+      "doc": "Three counters of the house are cleared; players and wealthy owners get no money.",
+      "src": "0x005423a3"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "guard": "(category == 0xb || category == 0xc || category == 0xd) && city_owned && keeper == 0",
+      "calls": [
+        "gm_FindBuildingOwner",
+        "cm_RequestAssignWorker"
+      ],
+      "doc": "A city service building without a manager gets one assigned.",
+      "src": "0x00542491"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "guard": "(category == 0xb || category == 0xc || category == 0xd) && city_owned && keeper == 1",
+      "calls": [
+        "gm_FindBuildingOwner",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The manager of a city service building has flag 1 of +0x1b4 set again. The meaning of the flag is not established.",
+      "src": "0x005424f7"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "guard": "category == 0x1d",
+      "calls": [
+        "gv_UpdateGraveyardPlots"
+      ],
+      "doc": "The plots of the graveyard are brought up to date.",
+      "src": "0x0054243d"
+    },
+    {
+      "from": "upkeep",
+      "to": "ownership",
+      "doc": "This kind of building needs no yearly upkeep.",
+      "src": "0x005425bc"
+    },
+    {
+      "from": "ownership",
+      "to": "wear",
+      "guard": "owner_gone && category != 0xb && category != 0xc && category != 0xd",
+      "actions": [
+        "sent_action = 0x31"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer",
+        "gm_CalculateGebaeudeValue",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The owner no longer exists: the city takes the building, offers it for sale at its value (action 0x1b, HE_GEB_VERKAUFEN) and dismisses everyone who works there (action 0x31, HE_ENTLASSEN).",
+      "src": "0x005426b3"
+    },
+    {
+      "from": "ownership",
+      "to": "wear",
+      "guard": "owner_gone",
+      "calls": [
+        "cm_SendSetGebBesitzer"
+      ],
+      "doc": "A service building of a vanished owner goes to the city without a sale.",
+      "src": "0x005426b3"
+    },
+    {
+      "from": "ownership",
+      "to": "wear",
+      "guard": "city_slot",
+      "actions": [
+        "sent_action = 0x1b"
+      ],
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "A building that belongs to the city is offered for sale at its value.",
+      "src": "0x00542668"
+    },
+    {
+      "from": "ownership",
+      "to": "wear",
+      "doc": "The building stays with its owner.",
+      "src": "0x005427b5"
+    },
+    {
+      "from": "wear",
+      "to": "upkeep-scan",
+      "guard": "wear_roll > 30 && can_wear",
+      "actions": [
+        "condition_loss = 2"
+      ],
+      "calls": [
+        "gm_AdjustGebaeudeCondition"
+      ],
+      "doc": "The building loses 2 to 4 points of condition (the machine uses 2).",
+      "src": "0x005427f8"
+    },
+    {
+      "from": "wear",
+      "to": "upkeep-scan",
+      "doc": "The building came through the year undamaged.",
+      "src": "0x00542801"
+    },
+    {
+      "from": "upkeep-scan",
+      "to": "business-scan",
+      "event": "scan-end",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "All buildings are maintained; next come the wages.",
+      "src": "0x00542862"
+    },
+    {
+      "from": "business-scan",
+      "to": "business-kind",
+      "event": "business",
+      "doc": "The next business is settled.",
+      "src": "0x005428b6"
+    },
+    {
+      "from": "business-kind",
+      "to": "business-scan",
+      "guard": "category == 0x1e",
+      "calls": [
+        "ahm_GetWorkshopOwner",
+        "ahm_CalcWorkshopOutputScore",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "doc": "The holder of a rented workshop pays the workshop owner according to its output.",
+      "src": "0x005428e9"
+    },
+    {
+      "from": "business-kind",
+      "to": "staff",
+      "calls": [
+        "gm_CollectBuildingObjectSlots"
+      ],
+      "doc": "The worker slots of the business are collected for the pay round.",
+      "src": "0x00542905"
+    },
+    {
+      "from": "staff",
+      "to": "reaction",
+      "event": "worker",
+      "actions": [
+        "mood = wage < 100 && relation > -120 ? -max((100 - wage) / 3, 1) : (wage > 100 && relation < 100 ? max((wage - 100) / 3, 1) : 0)",
+        "mood += intensity < 100 && relation > -120 ? 1 : (intensity > 100 && relation < 100 ? -1 : 0)"
+      ],
+      "calls": [
+        "gm_GetTypeWageBase",
+        "init_SpawnBuildingCharacter",
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_GetEntityRelation",
+        "cm_RequestCopyEntityData",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The worker gets his base wage times the wage setting. Pay below 100 percent lowers his opinion of the owner by a third of the gap, pay above raises it; an easy work pace adds one point and a hard pace costs one.",
+      "src": "0x00542a3e"
+    },
+    {
+      "from": "reaction",
+      "to": "skill-loss",
+      "guard": "relation + mood < -26 && -leave_roll < relation + mood && quit_roll > 50",
+      "actions": [
+        "sent_action = 0x33"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The worker has had enough and will quit in 4 to 9 hours.",
+      "src": "0x00542c88"
+    },
+    {
+      "from": "reaction",
+      "to": "skill-loss",
+      "guard": "relation + mood < -26 && -leave_roll < relation + mood",
+      "actions": [
+        "sent_action = 0x34"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The worker will steal from the business in 4 to 9 hours.",
+      "src": "0x00542d28"
+    },
+    {
+      "from": "reaction",
+      "to": "skill-loss",
+      "guard": "relation + mood < -26",
+      "doc": "The worker is angry but does nothing this round.",
+      "src": "0x00542bd5"
+    },
+    {
+      "from": "reaction",
+      "to": "staff",
+      "doc": "The worker is content enough to carry on.",
+      "src": "0x00542bbc"
+    },
+    {
+      "from": "skill-loss",
+      "to": "staff",
+      "guard": "skilled",
+      "calls": [
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "Skills +0x82 and +0x83 of the angry worker drop by a tenth, each only if it is above 42.",
+      "src": "0x00542d6d"
+    },
+    {
+      "from": "skill-loss",
+      "to": "staff",
+      "doc": "The role of the worker has no skill to lose.",
+      "src": "0x00542d62"
+    },
+    {
+      "from": "staff",
+      "to": "staff",
+      "event": "helper",
+      "calls": [
+        "gm_GetTypeWageBase",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "A person in the third slot group is paid the same way, but his mood does not change.",
+      "src": "0x00542edc"
+    },
+    {
+      "from": "staff",
+      "to": "business-scan",
+      "event": "scan-end",
+      "doc": "Everyone in this business is paid.",
+      "src": "0x00542f17"
+    },
+    {
+      "from": "business-scan",
+      "to": "cash-scan",
+      "event": "scan-end",
+      "calls": [
+        "cm_StepCommandQueue",
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "All wages are paid; now the takings are collected.",
+      "src": "0x00542f49"
+    },
+    {
+      "from": "cash-scan",
+      "to": "cash-scan",
+      "event": "cash-box",
+      "guard": "box_money > 0",
+      "actions": [
+        "collected += box_money"
+      ],
+      "calls": [
+        "gm_CalcBuildingRoundBalance",
+        "gm_SumQueryEntryValues",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "The money lying in the cash objects of the building goes to the owner.",
+      "src": "0x00542fdb"
+    },
+    {
+      "from": "cash-scan",
+      "to": "cash-scan",
+      "event": "cash-box",
+      "calls": [
+        "gm_CalcBuildingRoundBalance"
+      ],
+      "doc": "The cash objects of this building are empty.",
+      "src": "0x0054304c"
+    },
+    {
+      "from": "cash-scan",
+      "to": "done",
+      "event": "scan-end",
+      "doc": "The owner has the takings of all his buildings in his purse. His pass is finished.",
+      "src": "0x00543075"
+    }
+  ],
+  "notes": [
+    "gm_UpdateOwnerBuildings is SIZE_MISMATCH in every edition. The GoldTL native code (0x005422c0, 3510 bytes) was read in full and agrees with the C body. The skill limit 42 is the float at 0x00665368.",
+    "Quirk in native and C: the intensity term divides the gap by 5 with the sign reversed, so the limit to at least 1 always applies and the term is never larger than one point.",
+    "Quirk in native and C: the quit test is -rand(74) < relation, so the chance to quit or steal falls as the relation gets worse and is zero at -73 or below.",
+    "An ownerless building of the city can get both steps of the ownership test; the machine shows the stronger one.",
+    "Workers of kind 0x14 in the first two slot groups are not paid, but their wage is still stored at +0x19c and their mood still changes.",
+    "The meaning of the third slot group and of the roles at +0x165 is not established. The command queue is stepped with a 20 ms pause whenever more than 32 commands have piled up."
+  ]
+}

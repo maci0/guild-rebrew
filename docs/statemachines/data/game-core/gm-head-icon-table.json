@@ -1,0 +1,148 @@
+{
+  "id": "gm-head-icon-table",
+  "title": "Character name table lifecycle",
+  "level": 4,
+  "parent": "gm-world-tables-lifecycle",
+  "subsystem": "game-core",
+  "kind": "lifecycle",
+  "summary": "Client only. gm_HeadIconEntries is a heap table of 48-byte name entries with gm_HeadIconCount entries. init_LoadCharacterNames builds it in two passes over the character names file, gm_FreeHeadIconTable releases it.",
+  "stateVar": "gm_HeadIconEntries, gm_HeadIconCount",
+  "sources": [
+    {
+      "function": "init_LoadCharacterNames",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500900",
+      "basis": "source"
+    },
+    {
+      "function": "gm_FreeHeadIconTable",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500a20",
+      "basis": "source"
+    },
+    {
+      "function": "sim_LoadBmpShape",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500830",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "file_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The names file opens."
+    },
+    {
+      "name": "records",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "doc": "Number of 0x80-byte records the file yields."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_HeadIconCount."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "init_LoadCharacterNames()",
+      "doc": "The client starts up and reads the list of character names."
+    },
+    {
+      "id": "append",
+      "label": "sim_LoadBmpShape(path)",
+      "doc": "Directory walk callback that appends one entry named after a BMP file."
+    },
+    {
+      "id": "free",
+      "label": "gm_FreeHeadIconTable()",
+      "doc": "The client shuts the game down and gives the table back."
+    }
+  ],
+  "initial": "unloaded",
+  "states": [
+    {
+      "id": "unloaded",
+      "label": "No table",
+      "doc": "No character names are loaded. gm_HeadIconEntries is null."
+    },
+    {
+      "id": "loaded",
+      "label": "Table loaded",
+      "doc": "The name entries are in memory and can be looked up by index."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unloaded",
+      "to": "loaded",
+      "event": "load",
+      "actions": [
+        "count = file_ok ? records : 0"
+      ],
+      "calls": [
+        "fopen",
+        "fread",
+        "m_alloc"
+      ],
+      "doc": "Pass 1 counts 0x80-byte records until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry.",
+      "src": "sim.c:975"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "load",
+      "actions": [
+        "count = file_ok ? records : 0"
+      ],
+      "doc": "The old table is not freed first.",
+      "src": "sim.c:994"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "append",
+      "actions": [
+        "count++"
+      ],
+      "calls": [
+        "d2_ReadBmp24Dimensions",
+        "d2_LoadBmp24Surface",
+        "shp_CreateSpriteFromSurface",
+        "d2_AppendShapeToBank"
+      ],
+      "doc": "Only when the BMP loads and a sprite is created. The entry name is the file name without extension.",
+      "src": "sim.c:960"
+    },
+    {
+      "from": "loaded",
+      "to": "unloaded",
+      "event": "free",
+      "actions": [
+        "count = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "The count global is not reset by this function, the model zeroes it for display.",
+      "src": "sim.c:1012"
+    }
+  ],
+  "notes": [
+    "With a missing file the first pass leaves the count at 0 and m_alloc(0) is still called.",
+    "GOLD frees through a raw address (0x6f1b94) instead of the named global (sim.c:1021).",
+    "sim_CountBmpFiles (sim.c:933) only increments gm_HeadIconCount for .BMP/.bmp paths. Its caller is outside this file."
+  ]
+}

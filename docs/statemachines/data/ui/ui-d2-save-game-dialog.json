@@ -1,0 +1,263 @@
+{
+  "id": "ui-d2-save-game-dialog",
+  "title": "Save game dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal save game dialog. A left click on one of the save slots 2 to 15 opens an inline name editor. A confirmed name leads to an overwrite question when the slot file exists, then to ls_SaveGame, which closes the dialog. A right click closes without saving.",
+  "sources": [
+    {
+      "function": "d2_RunSaveGameDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSaveGameDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e0c50",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 2,
+      "max": 15,
+      "doc": "Index of the clicked slot row. Rows 0 and 1 are disabled on entry."
+    },
+    {
+      "name": "list_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Window state field of the slot list window is nonzero (scrollbar interaction). Blocks slot clicks."
+    },
+    {
+      "name": "file_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "vfs_LookupPath found the save file for the slot name."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "saved_slot",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "ls_SaveSlotIndex written by the save, -1 when nothing was saved."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSaveGameDialog(src)",
+      "doc": "The game opens the save game screen and passes the screenshot preview that will be stored with the save."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "click-slot",
+      "label": "Left button pressed on a slot row",
+      "doc": "d2_CurrentElementId or d2_HoveredWindow, or the parent of the hovered window, belongs to slots[i]."
+    },
+    {
+      "id": "name-entered",
+      "label": "d2_EditSlotTextInput returns nonzero",
+      "doc": "The player finished typing the save name and confirmed it."
+    },
+    {
+      "id": "name-cancelled",
+      "label": "d2_EditSlotTextInput returns 0",
+      "doc": "The player aborted the name entry."
+    },
+    {
+      "id": "overwrite-yes",
+      "label": "d2_ConfirmTextIdMessageBox returns nonzero",
+      "doc": "The player agrees to overwrite the existing save in this slot."
+    },
+    {
+      "id": "overwrite-no",
+      "label": "d2_ConfirmTextIdMessageBox returns 0",
+      "doc": "The player declines to overwrite the existing save."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "Returns 0 once d2_DialogCloseRequested is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "list",
+      "label": "Slot list loop",
+      "doc": "The player sees the list of save slots and can pick one to save into. Frame mask is the saved main_LoopFlags. Header text 0x1c58, scrollbar on window 1, rows filled by d2_PopulateSaveSlotList."
+    },
+    {
+      "id": "edit-name",
+      "label": "Editing slot name",
+      "doc": "The player types the name of the save directly in the chosen row. The slot row is hidden and d2_EditSlotTextInput runs at the row position."
+    },
+    {
+      "id": "confirm-overwrite",
+      "label": "Overwrite question",
+      "doc": "The chosen slot already holds a save, so the game asks whether to replace it. Message box with text g_14ac64c and flags 0x101."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The save screen is gone. The function always returns 0, whether or not a save was written. d2_DestroyForm, returns 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "list",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "saved_slot = -1"
+      ],
+      "src": "d2_RunSaveGameDialog.c:127",
+      "calls": [
+        "d2_LoadForm",
+        "d2_PositionFormWindows",
+        "d2_CenterForm",
+        "d2_SetForm",
+        "d2_InitWindowBounds",
+        "io_AppendText",
+        "d2_PopulateSaveSlotList",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The save screen is built: title, scrollable slot list and the existing saves. The first two rows are greyed out, so the player cannot save into them. Why these two are reserved is not visible here."
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSaveGameDialog.c:152",
+      "doc": "The player dismisses the dialog with the right mouse button. Nothing is sent."
+    },
+    {
+      "from": "list",
+      "to": "edit-name",
+      "event": "click-slot",
+      "guard": "!list_busy",
+      "src": "d2_RunSaveGameDialog.c:155",
+      "calls": [
+        "vfs_LookupPath",
+        "d2_SetSlotVisibility",
+        "d2_EditSlotTextInput"
+      ],
+      "doc": "The player clicks a free or used slot row. The row text is replaced by an input field for the save name. Clicks are ignored while the list is being scrolled."
+    },
+    {
+      "from": "edit-name",
+      "to": "list",
+      "event": "name-cancelled",
+      "src": "d2_RunSaveGameDialog.c:176",
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The player aborts typing; the row gets its old text back and nothing is saved. The row is shown again and the slot scan stops."
+    },
+    {
+      "from": "edit-name",
+      "to": "confirm-overwrite",
+      "event": "name-entered",
+      "guard": "file_exists",
+      "src": "d2_RunSaveGameDialog.c:179",
+      "calls": [
+        "d2_ConfirmTextIdMessageBox"
+      ],
+      "doc": "A save file for this slot already exists, so the player must confirm before it is replaced."
+    },
+    {
+      "from": "edit-name",
+      "to": "list",
+      "event": "name-entered",
+      "actions": [
+        "saved_slot = slot",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSaveGameDialog.c:180",
+      "calls": [
+        "d2_OpenMessageBox",
+        "ls_SaveGame",
+        "d2_DestroyForm",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The slot was empty: a wait box appears, the game is written to the slot with the typed name, and the screen is marked to close."
+    },
+    {
+      "from": "confirm-overwrite",
+      "to": "list",
+      "event": "overwrite-yes",
+      "actions": [
+        "saved_slot = slot",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSaveGameDialog.c:180",
+      "calls": [
+        "d2_OpenMessageBox",
+        "ls_SaveGame",
+        "d2_DestroyForm",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The player accepted the overwrite: a wait box appears, the old save is replaced, and the screen is marked to close."
+    },
+    {
+      "from": "confirm-overwrite",
+      "to": "list",
+      "event": "overwrite-no",
+      "src": "d2_RunSaveGameDialog.c:188",
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The player kept the old save. The row is shown again and the list stays open."
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSaveGameDialog.c:192",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "frame",
+      "src": "d2_RunSaveGameDialog.c:151",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "After a save or a declined overwrite the for loop over slots 2 to 15 continues with the next index instead of breaking. Only a cancelled name edit breaks out.",
+    "The save copies the 0x9600 byte preview blob from the argument to ls_SavePreviewPixels and names the file with format s_6ad004 and the slot index.",
+    "GOLD uses d2_FreeWindowSlot and d2_ApplyElementEnabled in place of d2_DestroyForm and d2_SetSlotVisibility, and its own window and control table layout, according to the REBREW_GOLD macros in the C file. GOLD is 839 bytes, GOLDTL and GOLDDETL 823 bytes, all RELOC."
+  ]
+}

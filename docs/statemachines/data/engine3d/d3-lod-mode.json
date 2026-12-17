@@ -1,0 +1,190 @@
+{
+  "id": "d3-lod-mode",
+  "title": "Model LOD mode",
+  "level": 3,
+  "parent": "d3-graphics-options-apply",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_LODMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.",
+  "stateVar": "d3_LODMode",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_ReadRegistryConfig.c",
+      "function": "d3_ReadRegistryConfig",
+      "module": "GOLDTL",
+      "va": "0x0044c940",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
+      "function": "d3_ApplyGraphicsOptions",
+      "module": "GOLDTL",
+      "va": "0x005e22a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "reg_mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "missing or unknown",
+        "1": "d3io_LOD_SWITCH",
+        "2": "d3io_LOD_LOW",
+        "4": "d3io_LOD_HIGH"
+      },
+      "doc": "Registry string d3io_LODMode."
+    },
+    {
+      "name": "opt_lod",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "doc": "d3_OptLodHandling."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 2,
+      "doc": "Current d3_LODMode value."
+    },
+    {
+      "name": "reloads",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of scene reloads caused by option changes."
+    }
+  ],
+  "events": [
+    {
+      "id": "registry",
+      "label": "d3_ReadRegistryConfig reads the key",
+      "doc": "At engine setup the registry settings are read and may name a LOD mode."
+    },
+    {
+      "id": "options",
+      "label": "d3_ApplyGraphicsOptions",
+      "doc": "The graphics options are applied with the player's model detail choice."
+    }
+  ],
+  "initial": "m2",
+  "states": [
+    {
+      "id": "m0",
+      "label": "0 No LOD selection",
+      "value": "0",
+      "doc": "Models are loaded without a low detail or switching variant. Set when the LOD option is neither 0 nor 1. None of the readers found matches 0."
+    },
+    {
+      "id": "m1",
+      "label": "1 d3io_LOD_SWITCH",
+      "value": "1",
+      "doc": "Models are loaded with all detail levels so that the engine can switch by distance (readers test (mode & 0x7f) == 1 in d3_AcquireModel, d3_LoadModel and d3_AttachCachedModelParts)."
+    },
+    {
+      "id": "m2",
+      "label": "2 d3io_LOD_LOW",
+      "value": "2",
+      "doc": "Only the low detail model variants are used (d3_FormatModelVariantName tests (mode & 0x7f) == 2)."
+    },
+    {
+      "id": "m4",
+      "label": "4 d3io_LOD_HIGH",
+      "value": "4",
+      "doc": "Only the high detail model variants are used."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "m1",
+      "event": "registry",
+      "guard": "reg_mode == 1",
+      "actions": [
+        "mode = 1"
+      ],
+      "doc": "The registry asks for distance based switching.",
+      "src": "d3_ReadRegistryConfig.c:96"
+    },
+    {
+      "from": "*",
+      "to": "m2",
+      "event": "registry",
+      "guard": "reg_mode == 2",
+      "actions": [
+        "mode = 2"
+      ],
+      "doc": "The registry asks for low detail models.",
+      "src": "d3_ReadRegistryConfig.c:99"
+    },
+    {
+      "from": "*",
+      "to": "m4",
+      "event": "registry",
+      "guard": "reg_mode == 4",
+      "actions": [
+        "mode = 4"
+      ],
+      "doc": "The registry asks for high detail models.",
+      "src": "d3_ReadRegistryConfig.c:102"
+    },
+    {
+      "from": "*",
+      "to": "m2",
+      "event": "options",
+      "guard": "opt_lod == 0",
+      "actions": [
+        "reloads += mode != 2",
+        "mode = 2"
+      ],
+      "calls": [
+        "d3_ReloadSceneResources"
+      ],
+      "doc": "The player chose the low model detail option. If that is a change, the world scene reloads its models.",
+      "src": "d3_ApplyGraphicsOptions.c:82"
+    },
+    {
+      "from": "*",
+      "to": "m4",
+      "event": "options",
+      "guard": "opt_lod == 1",
+      "actions": [
+        "reloads += mode != 4",
+        "mode = 4"
+      ],
+      "calls": [
+        "d3_ReloadSceneResources"
+      ],
+      "doc": "The player chose the high model detail option. If that is a change, the world scene reloads its models.",
+      "src": "d3_ApplyGraphicsOptions.c:85"
+    },
+    {
+      "from": "*",
+      "to": "m0",
+      "event": "options",
+      "actions": [
+        "reloads += mode != 0",
+        "mode = 0"
+      ],
+      "calls": [
+        "d3_ReloadSceneResources"
+      ],
+      "doc": "Any other option value leaves the local default 0, which is stored like the others.",
+      "src": "d3_ApplyGraphicsOptions.c:87"
+    }
+  ],
+  "notes": [
+    "The start value 2 comes from main_CreateGameWindowAndDevice.c:148 (seen by grep only; that file is not part of this slice part).",
+    "A missing or unrecognized registry string leaves the mode unchanged. The registry values are only read when 'd3_registry_version' is 3.",
+    "Bit 0x80 of the mode is tested by d3_FormatModelVariantName.c:18; no writer of that bit was found in the files read here.",
+    "d3_ReadRegistryConfig has only a GOLDTL address."
+  ]
+}

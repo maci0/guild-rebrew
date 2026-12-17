@@ -1,0 +1,233 @@
+{
+  "id": "ui-d2-beweise-details-trial-dialog",
+  "title": "Beweise details and accuse dialog",
+  "level": 4,
+  "parent": "ui-d2-beweise-sichten-dialog",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Lists the evidence against one person, one line per crime with severity icons, and offers a button that starts the court trial. The button is missing when the person is immune through privilege 0x16 and disabled when no record is flagged usable.",
+  "sources": [
+    {
+      "function": "d2_RunBeweiseDetailsTrialDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsTrialDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d9f70",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBeweiseDetailsAltTrialDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsAltTrialDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005da560",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "subject_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The subject's slot is not 0xffff."
+    },
+    {
+      "name": "evidence_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "gs_CollectEvidenceIndicesForTarget result."
+    },
+    {
+      "name": "immune",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckPrivilege(0x16, subject, query) & 2."
+    },
+    {
+      "name": "has_usable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A crime record has byte x25 equal to 1 and viewer and subject differ."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "d2_DialogCloseRequested. The accuse button writes 3."
+    },
+    {
+      "name": "trial_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The accuse button exists and is enabled."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The court trial against the person was started."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0, or 0x60 without evidence."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunBeweiseDetailsTrialDialog(actor, target)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "accuse",
+      "label": "Accuse button pressed",
+      "doc": "List item made from text 0x1745."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The details are only shown for a real person against whom the actor holds at least one piece of evidence."
+    },
+    {
+      "id": "open",
+      "label": "Evidence list open",
+      "doc": "The player reads one line per known crime with severity icons. A button offers to accuse the person in court."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "doc": "The player clicked a person in the evidence overview.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:177"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!subject_valid",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The person has no dynasty slot, so there is nobody to accuse. Nothing is shown.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:177"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "evidence_count < 1",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The actor holds no evidence against this person. The caller is told there is no case.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:181"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "guard": "immune",
+      "actions": [
+        "trial_enabled = 0"
+      ],
+      "calls": [
+        "d2_SortCrimeRecordsByKind",
+        "d2_LoadForm",
+        "d2_ShowWrappedText",
+        "gm_GetLawEntry"
+      ],
+      "doc": "The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:213"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "actions": [
+        "trial_enabled = has_usable"
+      ],
+      "calls": [
+        "d2_SortCrimeRecordsByKind",
+        "d2_LoadForm",
+        "d2_ShowWrappedText",
+        "gm_GetLawEntry",
+        "d2_GetWindowListItem",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:217"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accuse",
+      "guard": "trial_enabled",
+      "actions": [
+        "started = 1",
+        "close_requested = 3"
+      ],
+      "calls": [
+        "gs_StartCourtTrial"
+      ],
+      "doc": "The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:228"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to go back to the evidence overview without accusing.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:224"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested != 0",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The evidence list is removed from the screen.",
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:233"
+    }
+  ],
+  "notes": [
+    "d2_RunBeweiseDetailsAltTrialDialog (d2_RunBeweiseDetailsAltTrialDialog.c:70-126) differs: it returns 0 without evidence, always creates the button and disables it when immune or nothing is usable (line 110), calls gs_StartCourtTrial with mode 1 and returns its result, 0x20 otherwise.",
+    "GOLD body: 0x005cdce0, lines 39-116 of the same file, with d2_CenterTopLevelWindows and d2_FreeWindowSlot.",
+    "The accuse guard models the disabled element. The C code itself only compares the element id."
+  ]
+}

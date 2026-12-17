@@ -1,0 +1,172 @@
+{
+  "id": "ui-d2-surface-lock",
+  "title": "UI surface lock state",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Every 2D surface must be locked before its pixels are read or written and unlocked afterwards. The ready flag in the surface record remembers the lock, so nested lock calls are harmless and an unlock without a lock is refused.",
+  "stateVar": "surface->ready",
+  "sources": [
+    {
+      "function": "d2_LockSurface",
+      "file": "src/Develop/Units/d2.v1/d2_LockSurface.c",
+      "module": "GOLDTL",
+      "va": "0x00475fd0",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "d2_UnlockSurface",
+      "file": "src/Develop/Units/d2.v1/d2_UnlockSurface.c",
+      "module": "GOLDTL",
+      "va": "0x00476060",
+      "status": "EXACT",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The surface pointer is not null and its open field is nonzero."
+    },
+    {
+      "name": "has_texture",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The surface is backed by a texture object (field a). Its lock result is not checked."
+    },
+    {
+      "name": "has_plain_surface",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The surface is backed by a plain surface object (field b)."
+    },
+    {
+      "name": "lock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The plain surface lock call returned 0 or more."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "Return value of the last call. 1 means the pixels may be used (lock) or were released (unlock)."
+    }
+  ],
+  "events": [
+    {
+      "id": "lock",
+      "label": "d2_LockSurface(surface)",
+      "doc": "Drawing code asks for direct access to the pixels."
+    },
+    {
+      "id": "unlock",
+      "label": "d2_UnlockSurface(surface)",
+      "doc": "Drawing code is done with the pixels."
+    }
+  ],
+  "initial": "unlocked",
+  "states": [
+    {
+      "id": "unlocked",
+      "label": "Unlocked",
+      "value": "0",
+      "doc": "The pixel pointer is not valid. The graphics device owns the memory."
+    },
+    {
+      "id": "locked",
+      "label": "Locked",
+      "value": "1",
+      "doc": "The surface record holds the pixel pointer, the byte length and the pixel count. Code may read and write pixels."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unlocked",
+      "to": "unlocked",
+      "event": "lock",
+      "guard": "!open",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The surface does not exist or was never created. The caller must not draw.",
+      "src": "d2_LockSurface.c:120"
+    },
+    {
+      "from": "unlocked",
+      "to": "locked",
+      "event": "lock",
+      "guard": "has_texture",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A texture backed surface is locked and its pixel pointer and size are stored.",
+      "src": "d2_LockSurface.c:126"
+    },
+    {
+      "from": "unlocked",
+      "to": "unlocked",
+      "event": "lock",
+      "guard": "has_plain_surface && !lock_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw.",
+      "src": "d2_LockSurface.c:133"
+    },
+    {
+      "from": "unlocked",
+      "to": "locked",
+      "event": "lock",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A plain surface is locked, or the surface has no device object at all and is only marked ready.",
+      "src": "d2_LockSurface.c:139"
+    },
+    {
+      "from": "locked",
+      "to": "locked",
+      "event": "lock",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The surface is already locked. The call succeeds without locking twice, so one unlock is enough.",
+      "src": "d2_LockSurface.c:123"
+    },
+    {
+      "from": "locked",
+      "to": "unlocked",
+      "event": "unlock",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The device object is unlocked and the pixel pointer and sizes are cleared.",
+      "src": "d2_UnlockSurface.c:44"
+    },
+    {
+      "from": "unlocked",
+      "to": "unlocked",
+      "event": "unlock",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Nothing is locked, so there is nothing to release.",
+      "src": "d2_UnlockSurface.c:30"
+    }
+  ],
+  "notes": [
+    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report."
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "ui-d2-brauen-menu",
+  "title": "Brauerei contact menu",
+  "level": 2,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Menu loop inside the Brauerei (brewery). Registers the contact texts allowed by d2_SelectedEntityUiFlags each frame and opens the dialog of the clicked contact.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "function": "d2_RunBrauenMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunBrauenMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005a2f70",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flags",
+      "role": "input",
+      "type": "int",
+      "init": 1536,
+      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 registers the production contact, bit 0x400 the four owner contacts."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunBrauenMenu()",
+      "doc": "The menu function is called."
+    },
+    {
+      "id": "click-personalbuch",
+      "label": "Click ob_PERSONALBUCH",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-meisterbrief",
+      "label": "Click ob_MEISTERBRIEF",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-produktion",
+      "label": "Click contact_PRODUKTION_BRAUEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "Each frame registers the contact texts, then tests sv_ClickedObjekt."
+    },
+    {
+      "id": "in-personalbuch",
+      "label": "d2_ShowPersonalbuch",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-lager",
+      "label": "d2_ShowLagerOptions",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-meisterbrief",
+      "label": "d2_OpenMeisterbriefDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-produktion",
+      "label": "d2_RunProduktionDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-transport",
+      "label": "d2_OpenTransportPanel",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "left",
+      "label": "Loop ended",
+      "kind": "final",
+      "doc": "The player is out of the Brauerei (brewery) and its contacts can no longer be clicked. main_RunFrameLoop returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "open",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunBrauenMenu.c:132"
+    },
+    {
+      "from": "menu",
+      "to": "in-personalbuch",
+      "event": "click-personalbuch",
+      "guard": "ui_flags & 0x400",
+      "calls": [
+        "d2_ShowPersonalbuch"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunBrauenMenu.c:145"
+    },
+    {
+      "from": "menu",
+      "to": "in-lager",
+      "event": "click-lager",
+      "guard": "ui_flags & 0x400",
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunBrauenMenu.c:148"
+    },
+    {
+      "from": "menu",
+      "to": "in-meisterbrief",
+      "event": "click-meisterbrief",
+      "guard": "ui_flags & 0x400",
+      "calls": [
+        "d2_OpenMeisterbriefDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunBrauenMenu.c:151"
+    },
+    {
+      "from": "menu",
+      "to": "in-produktion",
+      "event": "click-produktion",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunProduktionDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunBrauenMenu.c:154"
+    },
+    {
+      "from": "menu",
+      "to": "in-transport",
+      "event": "click-transport",
+      "guard": "ui_flags & 0x400",
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunBrauenMenu.c:157"
+    },
+    {
+      "from": "in-personalbuch",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunBrauenMenu.c:132"
+    },
+    {
+      "from": "in-lager",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunBrauenMenu.c:132"
+    },
+    {
+      "from": "in-meisterbrief",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunBrauenMenu.c:132"
+    },
+    {
+      "from": "in-produktion",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunBrauenMenu.c:132"
+    },
+    {
+      "from": "in-transport",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunBrauenMenu.c:132"
+    },
+    {
+      "from": "menu",
+      "to": "left",
+      "event": "leave",
+      "doc": "The frame loop ends, for example because the player left the room.",
+      "src": "d2_RunBrauenMenu.c:132"
+    }
+  ],
+  "notes": [
+    "d2_OpenContactEinkaufPanel runs every frame before the click test (line 142).",
+    "A contact that is not registered keeps handle 0, so a click cannot match it."
+  ]
+}

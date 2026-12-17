@@ -1,0 +1,233 @@
+{
+  "id": "gm-alloc-karren-spawn",
+  "title": "Karren (cart) object setup",
+  "level": 4,
+  "parent": "gm-alloc-objekt-type-init",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Case 0x134, 0x135, 0x136 of gm_AllocObjekt. Fixes the owner id, finds the building the cart stands in, allocates the cart's load object and, on the clients, creates the puller character and the cart model in the building's scene.",
+  "sources": [
+    {
+      "function": "gm_AllocObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10016760",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502fe0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 308,
+      "min": 308,
+      "max": 310,
+      "doc": "0x134 small, 0x135 medium, 0x136 large."
+    },
+    {
+      "name": "is_client",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Client build (not REBREW_SERVER)."
+    },
+    {
+      "name": "in_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The parent chain reaches a building record."
+    },
+    {
+      "name": "indoor_type",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckEntityType(building) is true."
+    },
+    {
+      "name": "load_amount",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount of the 0x1dd child object."
+    },
+    {
+      "name": "visible",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Puller character visible."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "owner-id",
+  "states": [
+    {
+      "id": "owner-id",
+      "label": "Set owner id",
+      "doc": "The cart is given to its owner. +0xa becomes the entity id of the building's slot (+0x27), of the parent object's resolved owner, or of the character slot."
+    },
+    {
+      "id": "find-building",
+      "label": "Walk up to building",
+      "doc": "Follows parent ids (+6) through objects until a building record resolves. A character slot as ancestor logs 'Karren in Spieler erzeugt?!?' on the servers."
+    },
+    {
+      "id": "load-object",
+      "label": "Alloc load object 0x1dd",
+      "doc": "The cart gets its load space, larger for larger carts. Child object 0x1dd gets amount type - 0x133 (1, 2, 3 for the small, medium and large cart) and the same value in its byte +0x1c. On the cart itself byte +0x28 = 0, +0x31 = 2 and +0x1c = building id or -1."
+    },
+    {
+      "id": "scene-context",
+      "label": "Select building scene",
+      "doc": "Client. Scene slot from init_AllocateGebaeudeSceneSlot when the building passes gm_CheckEntityType, else 0."
+    },
+    {
+      "id": "puller",
+      "label": "Create puller character",
+      "doc": "Client. Position from the scene node 'dummy_TRANSPORTER' or the building node. Types 0x134 and 0x135 pick one of arbeiter_KARREN, holzfaeller_KARREN, handwerker_KARREN by gm_RandomMod(3). Type 0x136 uses pferd_PFERD. Motion 'bewegung/karren_ziehen' is preloaded and the scene node is named sp_<object id>."
+    },
+    {
+      "id": "cart-model",
+      "label": "Create cart model",
+      "doc": "Client. ob_KARREN_klein, ob_KARREN_mittel or ob_KARREN_GROSS, attached with ch_AttachTransport. For an owner slot in state 5, 6 or 7 with a colour index at +0x54 the texture set index is that byte + 0x67."
+    },
+    {
+      "id": "placement",
+      "label": "Set visibility and location",
+      "doc": "Client. Inside a non indoor type building the puller is hidden. Model +0x2c is the building id for indoor types, else -1. +0x30 is -1."
+    },
+    {
+      "id": "done",
+      "label": "Break",
+      "kind": "final",
+      "doc": "The cart exists as an object and, on the clients, as a visible puller with a cart in the scene."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "owner-id",
+      "to": "find-building",
+      "event": "step",
+      "calls": [
+        "gm_ResolveParentEntity"
+      ],
+      "doc": "The cart is credited to the dynasty that owns the building or object it was created in.",
+      "src": "spiel.c:2300"
+    },
+    {
+      "from": "find-building",
+      "to": "load-object",
+      "event": "step",
+      "calls": [
+        "gm_ResolveEntityById"
+      ],
+      "doc": "The game finds the building the cart stands in, so the cart knows its home.",
+      "src": "spiel.c:2311"
+    },
+    {
+      "from": "load-object",
+      "to": "scene-context",
+      "event": "step",
+      "guard": "is_client",
+      "actions": [
+        "load_amount = type - 0x133"
+      ],
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart.",
+      "src": "spiel.c:2337"
+    },
+    {
+      "from": "load-object",
+      "to": "done",
+      "event": "step",
+      "guard": "!is_client",
+      "actions": [
+        "load_amount = type - 0x133"
+      ],
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "The cart gets its load space. Servers have no scene, so they are done.",
+      "src": "spiel.c:2337"
+    },
+    {
+      "from": "scene-context",
+      "to": "puller",
+      "event": "step",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_CheckEntityType",
+        "init_AllocateGebaeudeSceneSlot",
+        "d3_SelectSceneContext"
+      ],
+      "doc": "The client switches to the scene the cart will appear in: the building's interior or the town.",
+      "src": "0x005032db"
+    },
+    {
+      "from": "puller",
+      "to": "cart-model",
+      "event": "step",
+      "calls": [
+        "d3_FindSceneObject",
+        "d3_TransformPoint",
+        "gm_RandomMod",
+        "ch_CreateAtPosition",
+        "ch_PreloadCharacterMotions",
+        "d3_BindEntitySceneObject"
+      ],
+      "doc": "The puller appears at the building's transporter spot: a random worker type for hand carts, a horse for the large cart.",
+      "src": "0x00503337"
+    },
+    {
+      "from": "cart-model",
+      "to": "placement",
+      "event": "step",
+      "calls": [
+        "d3_CreateSceneModelObject",
+        "ch_AttachTransport",
+        "SelectTextureSet",
+        "d3_BindEntitySceneObject"
+      ],
+      "doc": "The cart model matching the size is attached to the puller and coloured in the owner's dynasty colour.",
+      "src": "0x0050341a"
+    },
+    {
+      "from": "placement",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "visible = !in_building || indoor_type"
+      ],
+      "calls": [
+        "gm_CheckEntityType",
+        "ch_SetVisible",
+        "d3_SelectSceneContext"
+      ],
+      "doc": "A cart inside a normal building is hidden until it leaves. The previous scene is restored.",
+      "src": "0x00503532"
+    }
+  ],
+  "notes": [
+    "The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at spiel.c:2344..2436. The exact flag bits set on the cart model (spiel.c:2399..2405, different for GOLD) were not rechecked against the bytes.",
+    "GOLD uses d3_FindSceneObjectGold and d3_SpawnModelObject and binds through a raw function address (spiel.c:2122..2129). GOLD is SIZE_MISMATCH for this function."
+  ]
+}

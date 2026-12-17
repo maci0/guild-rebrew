@@ -1,0 +1,214 @@
+{
+  "id": "ui-d2-character-debug-dialog",
+  "title": "Character debug dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Debug message box for one character with four text buttons: kill, show, marry and get child. Each button runs its action; only kill and a right click close the box.",
+  "sources": [
+    {
+      "function": "d2_RunCharacterDebugDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCharacterDebugDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005b4660",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "married",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "e->spouse_entity_id != -1."
+    },
+    {
+      "name": "target_picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker returned a character."
+    },
+    {
+      "name": "child_slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the relation slots 3 to 7 holds -1."
+    },
+    {
+      "name": "last_action",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "kill",
+        "2": "marriage",
+        "3": "child"
+      },
+      "doc": "Last request sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunCharacterDebugDialog(e)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-kill",
+      "label": "[Kill player]",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-show",
+      "label": "[Show He]",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-marriage",
+      "label": "[Marriage]",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-child",
+      "label": "[Get Child]",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Buttons shown",
+      "doc": "Form misc\\Messagebox_BIG. Header shows the entity index and its state name."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The debug box is gone."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "last_action = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem",
+        "d2_CenterDialogWindows"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunCharacterDebugDialog.c:57"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "click-kill",
+      "actions": [
+        "last_action = 1"
+      ],
+      "calls": [
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "The kill button takes 2000 health from the character, which is meant to kill it, and closes the box.",
+      "src": "d2_RunCharacterDebugDialog.c:68"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-show",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "Hides and shows the form. No other call remains in the body.",
+      "src": "d2_RunCharacterDebugDialog.c:72"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-marriage",
+      "guard": "!married && target_picked",
+      "actions": [
+        "last_action = 2"
+      ],
+      "calls": [
+        "d2_OpenTargetPicker",
+        "cm_SendLogAction",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "Picker filter 0x5409 for a male character, 0x540a otherwise. Writes each partner's id into the other's field 0x5c.",
+      "src": "d2_RunCharacterDebugDialog.c:80"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-marriage",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The character is already married or no partner was picked, so nothing is sent.",
+      "src": "d2_RunCharacterDebugDialog.c:77"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-child",
+      "guard": "married && child_slot_free",
+      "actions": [
+        "last_action = 3"
+      ],
+      "calls": [
+        "cm_RequestAllocSpieler"
+      ],
+      "doc": "The married character gets a child request.",
+      "src": "d2_RunCharacterDebugDialog.c:108"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-child",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "No spouse or no free child slot, so nothing is sent.",
+      "src": "d2_RunCharacterDebugDialog.c:96"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "right-click",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunCharacterDebugDialog.c:116"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "GOLD has the same function at 0x0043bc20 with status SIZE_MISMATCH; this machine follows the GoldTL body (RELOC).",
+    "The loop flags are main_LoopFlags with bits 0x38 cleared (line 56)."
+  ]
+}

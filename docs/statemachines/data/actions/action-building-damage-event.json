@@ -1,0 +1,189 @@
+{
+  "id": "action-building-damage-event",
+  "title": "Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Mercenaries maraud and damage a building of a house. One-shot event, kind 0x58, HE_EVT_SOELDNER_MARODIEREN (marauding mercenaries) in he_ActionNames. The create handler drops the event with probability 1/2. Otherwise, when due, it picks one random building of category 6 owned by the house, lowers its condition by 50 and tells the owner if the owner slot has entity state 6.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunBuildingDamageEvent.c",
+      "function": "he_RunBuildingDamageEvent",
+      "module": "GOLDTL",
+      "va": "0x00551050",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocBuildingDamageEvent.c",
+      "function": "he_AllocBuildingDamageEvent",
+      "module": "GOLDTL",
+      "va": "0x00551010",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "roll_drop",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(2) != 0 in the create handler."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Number of category 6 buildings of the house found (at most 16).",
+      "min": 0,
+      "max": 16
+    },
+    {
+      "name": "damaged",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AdjustGebaeudeCondition(building, -0x32) ran."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Waiting for due time",
+      "value": "0",
+      "doc": "The damage event is scheduled and waits for its start time."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled (not handled)",
+      "value": "-1",
+      "doc": "Any state other than 0 and -2 returns without freeing."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "roll_drop",
+      "calls": [
+        "gm_RandomMod",
+        "he_FreeAction"
+      ],
+      "src": "he_AllocBuildingDamageEvent.c:13",
+      "doc": "A coin flip at creation: half of these events are discarded before anything happens."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "doc": "Due time = start time (+0x44).",
+      "src": "he_AllocBuildingDamageEvent.c:11"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x58 is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunBuildingDamageEvent.c:56",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "doc": "The called-off event does no damage, but its record is never removed. The handler returns without freeing.",
+      "src": "he_RunBuildingDamageEvent.c:27"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "candidates > 0",
+      "actions": [
+        "damaged = 1"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_GetBuildingTypeCategory",
+        "gm_RandomMod",
+        "gm_AdjustGebaeudeCondition",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "doc": "Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6.",
+      "src": "he_RunBuildingDamageEvent.c:38"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "No category 6 building: nothing happens.",
+      "src": "he_RunBuildingDamageEvent.c:56"
+    }
+  ],
+  "notes": [
+    "A record left in state -1 is never freed by this handler (he_RunBuildingDamageEvent.c:26)."
+  ]
+}

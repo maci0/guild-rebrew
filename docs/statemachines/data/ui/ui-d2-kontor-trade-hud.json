@@ -1,0 +1,122 @@
+{
+  "id": "ui-d2-kontor-trade-hud",
+  "title": "Kontor trade HUD loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu inside a Kontor (trading office). Each frame it registers FERNEINKAUF and VERKAUF, updates the interior state, and routes a click to the shop trade panel or the storage trade mode 2.",
+  "sources": [
+    {
+      "function": "d2_RunKontorTradeHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunKontorTradeHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059e390",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_OpenShopTradePanel",
+        "2": "d2_OpenLagerTradeMode2"
+      },
+      "doc": "Last panel opened."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKontorTradeHud(a)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "click-ferneinkauf",
+      "label": "Click FERNEINKAUF",
+      "doc": "The player clicks the FERNEINKAUF hotspot."
+    },
+    {
+      "id": "click-verkauf",
+      "label": "Click VERKAUF",
+      "doc": "The player clicks the VERKAUF hotspot."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The player is not in this room view. The menu function has not been called."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The player is inside the Kontor (trading office) and can choose long distance buying or selling. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player has left the Kontor."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunKontorTradeHud.c:22",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player enters the Kontor and the hotspot list is cleared."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ferneinkauf",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunKontorTradeHud.c:29",
+      "calls": [
+        "d2_OpenShopTradePanel"
+      ],
+      "doc": "The player clicks Ferneinkauf (remote purchase) and the shop trade panel opens."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-verkauf",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunKontorTradeHud.c:32",
+      "calls": [
+        "d2_OpenLagerTradeMode2"
+      ],
+      "doc": "The player clicks Verkauf (sale) and the storage trade panel opens in mode 2."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunKontorTradeHud.c:23",
+      "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
+    }
+  ]
+}

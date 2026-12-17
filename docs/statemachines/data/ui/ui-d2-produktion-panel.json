@@ -1,0 +1,213 @@
+{
+  "id": "ui-d2-produktion-panel",
+  "title": "Produktion panel elements",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Lifetime of one product panel in the Produktion (production) dialog. The refresh creates the panel window on first use, adds or removes the progress overlay depending on a running production Handlung (action) and destroys the panels behind the requested count.",
+  "stateVar": "d2_ProductionPanels[i].element_ids[1]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c",
+      "function": "d2_UpdateProduktionPanels",
+      "module": "GOLDTL",
+      "va": "0x00594de0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_range",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Panel index is below the panel count argument."
+    },
+    {
+      "name": "active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A Handlung record was found (kind 9 for panel 0, kind 8 with f_ac == product id for the others) and its f_14 or f_18 is nonzero."
+    },
+    {
+      "name": "missing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At least one ingredient id is absent from the building stock list."
+    },
+    {
+      "name": "low",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At least one ingredient is in stock below the amount the Objekt prototype asks for."
+    },
+    {
+      "name": "badge",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no panel",
+        "1872": "0x750 all ingredients",
+        "1873": "0x751 too little",
+        "1874": "0x752 ingredient missing"
+      },
+      "doc": "Overlay sprite of the product icon."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateProduktionPanels()",
+      "doc": "Called each frame by d2_ShowProductionDialog."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No window (id below 0)",
+      "value": "-1",
+      "doc": "The entry's window id is negative: nothing is drawn for this panel."
+    },
+    {
+      "id": "idle",
+      "label": "Panel shown, no production",
+      "doc": "Window 0xcd by 0x57 with background 0x749, product icon (0x74a for panel 0, product + 0xdf otherwise), up to four ingredient images and a detail text window."
+    },
+    {
+      "id": "producing",
+      "label": "Panel shown with progress overlay",
+      "doc": "Element 0x4fd at (0xd, 5). The product icon's progress field +0x1f4 is elapsed minutes over total minutes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "producing",
+      "event": "refresh",
+      "guard": "in_range && active",
+      "actions": [
+        "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
+      ],
+      "calls": [
+        "d2_CreateChildWindow",
+        "d2_AddElementToWindow",
+        "d2_AddWindowImage",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "First refresh with a running production: build the panel and add the progress overlay.",
+      "src": "0x00594e84"
+    },
+    {
+      "from": "absent",
+      "to": "idle",
+      "event": "refresh",
+      "guard": "in_range",
+      "actions": [
+        "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
+      ],
+      "calls": [
+        "d2_CreateChildWindow",
+        "d2_AddElementToWindow",
+        "d2_AddWindowImage"
+      ],
+      "doc": "First refresh: build the panel window, product icon, ingredient images and detail window.",
+      "src": "0x00594e84"
+    },
+    {
+      "from": "idle",
+      "to": "absent",
+      "event": "refresh",
+      "guard": "!in_range",
+      "actions": [
+        "badge = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Panel index is past the count: destroy the window and reset all element ids to -1.",
+      "src": "0x005952f2"
+    },
+    {
+      "from": "idle",
+      "to": "producing",
+      "event": "refresh",
+      "guard": "active",
+      "actions": [
+        "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
+      ],
+      "calls": [
+        "d2_AddElementToWindow",
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "Production started: add the progress overlay 0x4fd and write the progress ratio.",
+      "src": "0x00595165"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "refresh",
+      "actions": [
+        "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
+      ],
+      "doc": "No production: refresh the ingredient overlays, the badge and the text.",
+      "src": "0x0059510d"
+    },
+    {
+      "from": "producing",
+      "to": "absent",
+      "event": "refresh",
+      "guard": "!in_range",
+      "actions": [
+        "badge = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Panel index is past the count: destroy the window and reset all element ids to -1.",
+      "src": "0x005952f2"
+    },
+    {
+      "from": "producing",
+      "to": "idle",
+      "event": "refresh",
+      "guard": "!active",
+      "actions": [
+        "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Overlay destroyed, progress field written 0.",
+      "src": "0x0059521c"
+    },
+    {
+      "from": "producing",
+      "to": "producing",
+      "event": "refresh",
+      "actions": [
+        "badge = 0x750 + (missing ? 2 : (low ? 1 : 0))"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "Production continues: update the progress ratio, the badge and the text.",
+      "src": "0x005951c8"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH on GOLDTL and GOLDDETL. All transitions were read from the GOLDTL bytes.",
+    "Teardown writes -1 to the fields +0x2c, +0x30, +0x34, +0x38, +0x3c to +0x48 and +0x4c of each remaining entry whose window id is not negative (0x005952ef to 0x00595312).",
+    "Each ingredient image gets overlay 0x74f (not in stock), 0x74e (too little) or 0x74d (enough). The product badge is 0x750 plus the worst ingredient status.",
+    "The building is d2_VisitedBuilding when set, otherwise d2_InteriorBuilding (0x00594de6). The fourth argument that d2_ShowProductionDialog passes is not read.",
+    "GOLD has no row for this function in functions.tsv."
+  ],
+  "findings": [
+    "d2_UpdateProduktionPanels.c:217-229: the teardown loop of the C body never advances its entry pointer; the native loop adds 0x58 per entry at 0x00595315 and stops at 0x779710 (16 entries from 0x779160)."
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "script-attach-anim-wait",
+  "title": "Script command AttachAnim wait",
+  "level": 4,
+  "parent": "map-game-rules-missions",
+  "subsystem": "game-rules",
+  "kind": "protocol",
+  "summary": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is called again as a poll until none of the character's three animation slots is busy.",
+  "stateVar": "evt_CurrentScript + 0xc60 (wait function pointer)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/AttachAnim.c",
+      "function": "AttachAnim",
+      "module": "GOLDTL",
+      "va": "0x0040ed40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/AttachAnimLooped.c",
+      "function": "AttachAnimLooped",
+      "module": "GOLDTL",
+      "va": "0x0040eff0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "blocking",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Dword +0xc84 of evt_CurrentScript is 1: script commands wait for their animation."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The animation name is not empty and the character has an animation context (+0x1cc)."
+    },
+    {
+      "name": "slots_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 3 animation slot pointers of the character's draw data is set (offset 0x484, 0x178 in Gold, stride 0x7c)."
+    },
+    {
+      "name": "attached",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_AttachAnimationToContext was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "command",
+      "label": "AttachAnim(character, animation, kind)",
+      "doc": "The script reaches the command."
+    },
+    {
+      "id": "poll",
+      "label": "script task polls",
+      "doc": "The script scheduler calls the function again because it is registered as the wait function of the sleeping task."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Script running",
+      "doc": "The script executes commands. No AttachAnim wait is pending."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for animation",
+      "doc": "The script sleeps until the character has finished the animation. +0xc60 of the script holds AttachAnim as wait function."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "waiting",
+      "event": "command",
+      "guard": "blocking",
+      "actions": [
+        "attached = valid"
+      ],
+      "calls": [
+        "d3_FindAnimByName",
+        "d3_LoadAnimStream",
+        "d3_AttachAnimationToContext"
+      ],
+      "doc": "The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends.",
+      "src": "AttachAnim.c:64"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "command",
+      "actions": [
+        "attached = valid"
+      ],
+      "calls": [
+        "d3_FindAnimByName",
+        "d3_LoadAnimStream",
+        "d3_AttachAnimationToContext"
+      ],
+      "doc": "The animation is queued on the character and the script carries on at once.",
+      "src": "AttachAnim.c:61"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "poll",
+      "guard": "slots_busy",
+      "doc": "The character is still animating, so the wait function is registered again and the script stays asleep.",
+      "src": "AttachAnim.c:34"
+    },
+    {
+      "from": "waiting",
+      "to": "running",
+      "event": "poll",
+      "doc": "All three animation slots are empty. The wait is not renewed and the script resumes with its next command.",
+      "src": "AttachAnim.c:38"
+    }
+  ],
+  "notes": [
+    "AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:72).",
+    "The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim.c:28).",
+    "AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:42)."
+  ]
+}

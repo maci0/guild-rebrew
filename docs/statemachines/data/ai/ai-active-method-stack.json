@@ -1,0 +1,157 @@
+{
+  "id": "ai-active-method-stack",
+  "title": "Active method stack",
+  "level": 4,
+  "parent": "ai-sub-method-selection",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "A small global stack of method ids (ai_ActiveMethodStack with ai_ActiveMethodCount). A method is on the stack while ai_SelectBestMethod asks it for a prerequisite plan. ai_IsMethodActive scans it linearly.",
+  "stateVar": "ai_ActiveMethodCount",
+  "sources": [
+    {
+      "function": "ai_PushActiveMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495120",
+      "basis": "source"
+    },
+    {
+      "function": "ai_PopActiveMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495140",
+      "basis": "source"
+    },
+    {
+      "function": "ai_IsMethodActive",
+      "file": "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c",
+      "module": "GOLDTL",
+      "va": "0x00495150",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_ActiveMethodCount.",
+      "min": 0,
+      "max": 16
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The queried id is among the first count entries."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Last answer of ai_IsMethodActive."
+    }
+  ],
+  "events": [
+    {
+      "id": "push",
+      "label": "ai_PushActiveMethod(type)",
+      "doc": "A helper method is about to be rated and asked for a plan."
+    },
+    {
+      "id": "pop",
+      "label": "ai_PopActiveMethod()",
+      "doc": "The helper has answered."
+    },
+    {
+      "id": "query",
+      "label": "ai_IsMethodActive(type)",
+      "doc": "A caller asks whether a method is currently being consulted."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "doc": "No method is being consulted; every method may be asked."
+    },
+    {
+      "id": "nested",
+      "label": "Methods being consulted",
+      "doc": "One entry per nesting level of prerequisite planning."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "nested",
+      "event": "push",
+      "actions": [
+        "count++"
+      ],
+      "doc": "The id is written at index count and the count grows.",
+      "src": "ai_PushActiveMethod.c:21"
+    },
+    {
+      "from": "nested",
+      "to": "nested",
+      "event": "push",
+      "actions": [
+        "count++"
+      ],
+      "doc": "A helper asks for its own prerequisite: one level deeper.",
+      "src": "ai_PushActiveMethod.c:21"
+    },
+    {
+      "from": "nested",
+      "to": "nested",
+      "event": "pop",
+      "guard": "count > 1",
+      "actions": [
+        "count--"
+      ],
+      "doc": "A nested helper has answered; the outer one is still active.",
+      "src": "ai_PopActiveMethod.c:7"
+    },
+    {
+      "from": "nested",
+      "to": "empty",
+      "event": "pop",
+      "actions": [
+        "count--"
+      ],
+      "doc": "The outermost helper has answered.",
+      "src": "ai_PopActiveMethod.c:7"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "query",
+      "actions": [
+        "active = 0"
+      ],
+      "returns": "0",
+      "doc": "Nothing is active, the answer is always no.",
+      "src": "ai_IsMethodActive.c:15"
+    },
+    {
+      "from": "nested",
+      "to": "nested",
+      "event": "query",
+      "actions": [
+        "active = found"
+      ],
+      "returns": "found",
+      "doc": "The answer is yes when the id is on the stack.",
+      "src": "ai_IsMethodActive.c:16"
+    }
+  ],
+  "notes": [
+    "Push and pop have no bounds check. Pop on an empty stack would make the count negative; the only caller pairs every push with a pop.",
+    "The stack address differs per edition: GOLD 0xf86900, GOLDTL 0x100af80, GOLDDETL 0xfb2ac0."
+  ]
+}

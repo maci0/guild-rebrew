@@ -1,0 +1,266 @@
+{
+  "id": "gs-straftat-text-format",
+  "title": "Charge text by crime kind",
+  "level": 3,
+  "parent": "gs-straftat-record-state",
+  "subsystem": "offices",
+  "kind": "dispatcher",
+  "summary": "Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and inside it one text id. Text ids come in pairs: the id as listed is used for a repeated offence and the next id for a single one.",
+  "sources": [
+    {
+      "function": "gs_FormatStraftatText",
+      "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatText.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f56b0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_FormatStraftatTextLow",
+      "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextLow.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f51d0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_FormatStraftatTextMid",
+      "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextMid.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f5300",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_FormatStraftatTextHigh",
+      "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextHigh.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f53a0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 32,
+      "doc": "Crime kind byte of the record (+0x1c)."
+    },
+    {
+      "name": "times",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 20,
+      "doc": "Third argument: how often the crime was committed."
+    },
+    {
+      "name": "text_id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Text id used for the sentence. 0 when the fallback text or nothing is written."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 when a low or middle handler knew the kind, otherwise 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "format",
+      "label": "gs_FormatStraftatText(out, record, times)",
+      "doc": "cut_RunProzess asks for the wording of one charge."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No charge text is being built."
+    },
+    {
+      "id": "route",
+      "label": "Range of the crime kind",
+      "doc": "Kinds below 9, below 0x11 and below 0x1d go to three separate handlers.",
+      "kind": "choice"
+    },
+    {
+      "id": "low",
+      "label": "Kinds 0 to 8",
+      "doc": "Minor offences. Only kinds 2, 3, 4 and 8 have a text.",
+      "kind": "choice"
+    },
+    {
+      "id": "mid",
+      "label": "Kinds 9 to 0x10",
+      "doc": "Only kinds 0xe and 0x10 have a text.",
+      "kind": "choice"
+    },
+    {
+      "id": "high",
+      "label": "Kinds 0x11 to 0x1c",
+      "doc": "Serious crimes. Every kind in the range has a text.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Text written",
+      "doc": "The output buffer holds the charge sentence or the fallback sentence.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "format",
+      "actions": [
+        "text_id = 0",
+        "ret = 0"
+      ],
+      "doc": "The charge is routed by its kind.",
+      "src": "gs_FormatStraftatText.c:13"
+    },
+    {
+      "from": "route",
+      "to": "low",
+      "guard": "kind < 9",
+      "doc": "The charge is a minor offence (kinds 0 to 8).",
+      "src": "gs_FormatStraftatText.c:13"
+    },
+    {
+      "from": "route",
+      "to": "mid",
+      "guard": "kind < 0x11",
+      "doc": "An offence of the middle range.",
+      "src": "gs_FormatStraftatText.c:16"
+    },
+    {
+      "from": "route",
+      "to": "high",
+      "guard": "kind < 0x1d",
+      "doc": "The charge is a serious crime (kinds 0x11 to 0x1c).",
+      "src": "gs_FormatStraftatText.c:19"
+    },
+    {
+      "from": "route",
+      "to": "done",
+      "returns": "0",
+      "doc": "An unknown kind writes nothing and returns 0.",
+      "src": "gs_FormatStraftatText.c:22"
+    },
+    {
+      "from": "low",
+      "to": "done",
+      "guard": "kind == 2",
+      "actions": [
+        "text_id = 0x140a + (times <= 1)",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Kind 2. The sentence takes the culprit and a second text chosen from the record value at +0x1d, with base 0x13f9 when the dword at +4 is below 0x75 and 0x13fb otherwise.",
+      "src": "gs_FormatStraftatTextLow.c:36"
+    },
+    {
+      "from": "low",
+      "to": "done",
+      "guard": "kind == 3",
+      "actions": [
+        "text_id = 0x140f + (times <= 1)",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Kind 3. The sentence names only the culprit.",
+      "src": "gs_FormatStraftatTextLow.c:44"
+    },
+    {
+      "from": "low",
+      "to": "done",
+      "guard": "kind == 4",
+      "actions": [
+        "text_id = 0x1414 + (times <= 1)",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Kind 4. The sentence names culprit and victim.",
+      "src": "gs_FormatStraftatTextLow.c:47"
+    },
+    {
+      "from": "low",
+      "to": "done",
+      "guard": "kind == 8",
+      "actions": [
+        "text_id = 0x1428 + (times <= 1)",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Kind 8. The sentence names only the culprit.",
+      "src": "gs_FormatStraftatTextLow.c:50"
+    },
+    {
+      "from": "low",
+      "to": "done",
+      "returns": "0",
+      "doc": "No charge exists for this kind. The buffer gets the German sentence 'Hm, das ist doch nicht verboten' (that is not forbidden).",
+      "src": "gs_FormatStraftatTextLow.c:53"
+    },
+    {
+      "from": "mid",
+      "to": "done",
+      "guard": "kind == 0xe",
+      "actions": [
+        "text_id = 0x1446 + (times <= 1)",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Kind 0xe. The sentence names culprit, then victim.",
+      "src": "gs_FormatStraftatTextMid.c:34"
+    },
+    {
+      "from": "mid",
+      "to": "done",
+      "guard": "kind == 0x10",
+      "actions": [
+        "text_id = 0x1450 + (times <= 1)",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Kind 0x10. The sentence names victim, then culprit.",
+      "src": "gs_FormatStraftatTextMid.c:37"
+    },
+    {
+      "from": "mid",
+      "to": "done",
+      "returns": "0",
+      "doc": "No charge exists for this kind. The same fallback sentence is written.",
+      "src": "gs_FormatStraftatTextMid.c:40"
+    },
+    {
+      "from": "high",
+      "to": "done",
+      "actions": [
+        "text_id = 0x1455 + (kind - 0x11) * 5 + (times <= 1)"
+      ],
+      "returns": "0",
+      "doc": "Each kind from 0x11 to 0x1c has its own sentence, five text ids apart. Kinds 0x11, 0x12 and 0x1b name only the culprit, 0x13, 0x16 and 0x19 name the victim first, the others the culprit first. Kind 0x18 also names a building and orders its arguments by game language.",
+      "src": "gs_FormatStraftatTextHigh.c:39"
+    }
+  ],
+  "notes": [
+    "gs_FormatStraftatTextHigh returns 0 on every path, also after writing a text. The low and middle handlers return 1 for a known kind.",
+    "The victim is looked up from the record id at +0x12. If the record is gone the index 0xfffe is passed to the text formatter.",
+    "For kind 0x18 the building name comes from the id at +0x21 through the format '%1G', with the default word 'Gebaeude' (written with a-umlaut in the binary). Languages 0 and 1 pass culprit, victim, building. Language 2 passes culprit, building, victim.",
+    "The names of the crime kinds are not in these files. The text ids 0x140a to 0x148c identify them in the string table.",
+    "The three range handlers are pure mappings from kind to text id and argument order. They are listed as part of this dispatcher in the ledger."
+  ]
+}

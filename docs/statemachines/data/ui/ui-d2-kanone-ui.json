@@ -1,0 +1,375 @@
+{
+  "id": "ui-d2-kanone-ui",
+  "title": "Kanone (cannon) aiming screen",
+  "level": 2,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Full screen aiming mode of a town cannon. The screen fades out, the view switches to a letterboxed cannon camera with its own controls, the player aims, picks one of three ammunition types and fires, and on leaving the normal view is restored behind a second fade.",
+  "stateVar": "position in d2_RunKanoneUI and slot field +4",
+  "sources": [
+    {
+      "function": "d2_RunKanoneUI",
+      "file": "src/Develop/Units/d2.v1/d2_RunKanoneUI.c",
+      "module": "GOLDTL",
+      "va": "0x00586c10",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_scene_object",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cannon building has a 3D scene object."
+    },
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupSlot170ByKey finds the cannon's slot record at the first try."
+    },
+    {
+      "name": "slot_after_cmd",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot record exists after the add command was processed."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +4 of the cannon slot record is nonzero. While set the player can neither leave, switch ammunition nor fire; its exact meaning is not established."
+    },
+    {
+      "name": "ammo",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Selected ammunition model, state field +0xa0, 0..2."
+    },
+    {
+      "name": "shots",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Shots fired in this session."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunKanoneUI(building)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus nonzero",
+      "doc": "The command that creates the cannon slot record was processed."
+    },
+    {
+      "id": "fade-done",
+      "label": "Fade sprite reports bit 4",
+      "doc": "The screen fade reached its end."
+    },
+    {
+      "id": "click-ammo-0",
+      "label": "First ammunition button (+0xc8)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-ammo-1",
+      "label": "Second ammunition button (+0xcc)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-ammo-2",
+      "label": "Third ammunition button (+0xd0)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "fire",
+      "label": "d2_CheckKanoneFireInput nonzero",
+      "doc": "The fire button or key was used and the cannon is ready."
+    },
+    {
+      "id": "click-exit",
+      "label": "Exit button (+0xbc)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "busy-start",
+      "label": "Slot field +4 becomes nonzero",
+      "doc": "The cannon slot record reports the cannon as busy."
+    },
+    {
+      "id": "busy-end",
+      "label": "Slot field +4 returns to 0",
+      "doc": "The cannon slot record reports the cannon as free."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-scene",
+      "label": "Cannon usable?",
+      "kind": "choice",
+      "doc": "The cannon needs a scene object and a slot record."
+    },
+    {
+      "id": "wait-slot",
+      "label": "Creating slot record",
+      "doc": "The game does not know the cannon yet, so it asks for a slot record and waits. cm_SendSlotAddNCta was sent; a nested frame loop with flags 0x20007 waits for it."
+    },
+    {
+      "id": "c-slot",
+      "label": "Slot record there now?",
+      "kind": "choice",
+      "doc": "Second lookup after the command."
+    },
+    {
+      "id": "fade-out",
+      "label": "Fading out",
+      "doc": "The normal view fades to black over 0x5a steps."
+    },
+    {
+      "id": "aiming",
+      "label": "Aiming",
+      "doc": "Camera, aim matrices, control states and the hit log are updated each frame from the elapsed game ticks (factor 0.0135 per tick)."
+    },
+    {
+      "id": "locked",
+      "label": "Aiming, input locked",
+      "doc": "The view still follows the camera but exit, ammunition switch and fire are ignored."
+    },
+    {
+      "id": "fade-back",
+      "label": "Fading back",
+      "doc": "The cannon view fades out before the normal view is restored."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "Controls and helper models are destroyed, viewport, dirty rectangle, HUD, scene context and camera are restored and the slot callback is removed."
+    },
+    {
+      "id": "refused",
+      "label": "Not opened",
+      "kind": "final",
+      "doc": "The cannon has no scene object or no slot record."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-scene",
+      "event": "open",
+      "actions": [
+        "shots = 0"
+      ],
+      "doc": "The player opens the aiming screen of a cannon.",
+      "src": "d2_RunKanoneUI.c:145"
+    },
+    {
+      "from": "c-scene",
+      "to": "refused",
+      "guard": "!has_scene_object",
+      "doc": "The cannon has no scene object, so there is nothing to aim with and the screen does not open.",
+      "src": "d2_RunKanoneUI.c:151"
+    },
+    {
+      "from": "c-scene",
+      "to": "fade-out",
+      "guard": "slot_found",
+      "calls": [
+        "gm_SetSlotCallback",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The cannon is known; a slot callback is installed and the fade starts.",
+      "src": "d2_RunKanoneUI.c:171"
+    },
+    {
+      "from": "c-scene",
+      "to": "wait-slot",
+      "calls": [
+        "cm_SendSlotAddNCta"
+      ],
+      "doc": "The cannon has no slot record yet, so one is requested.",
+      "src": "d2_RunKanoneUI.c:156"
+    },
+    {
+      "from": "wait-slot",
+      "to": "c-slot",
+      "event": "command-done",
+      "calls": [
+        "gm_LookupSlot170ByKey"
+      ],
+      "doc": "The command finished; the slot record is looked up again.",
+      "src": "d2_RunKanoneUI.c:165"
+    },
+    {
+      "from": "c-slot",
+      "to": "fade-out",
+      "guard": "slot_after_cmd",
+      "calls": [
+        "gm_SetSlotCallback",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The record was created; the fade starts.",
+      "src": "d2_RunKanoneUI.c:171"
+    },
+    {
+      "from": "c-slot",
+      "to": "refused",
+      "doc": "The record could not be created.",
+      "src": "d2_RunKanoneUI.c:167"
+    },
+    {
+      "from": "fade-out",
+      "to": "aiming",
+      "event": "fade-done",
+      "actions": [
+        "ammo = 0"
+      ],
+      "calls": [
+        "d3_SetViewport",
+        "d3_SelectSceneContext",
+        "d3_CreateSceneModelObject",
+        "d2_CreateCannonControls",
+        "d2_UpdateKanoneDialog",
+        "d3_UpdateCannonAimMatrices"
+      ],
+      "doc": "The view becomes a band with 75 pixel bars above and below, three ammunition models and the barrel are created, the real cannon is hidden and the controls appear. The model starts at ammunition 0; the game restores the last choice for the same cannon.",
+      "src": "d2_RunKanoneUI.c:220"
+    },
+    {
+      "from": "aiming",
+      "to": "locked",
+      "event": "busy-start",
+      "doc": "The cannon is marked busy, so the player can look around but not fire, change ammunition or leave. The mark is the dword at +4 of its slot record; what sets it is unknown here.",
+      "src": "d2_RunKanoneUI.c:326"
+    },
+    {
+      "from": "locked",
+      "to": "aiming",
+      "event": "busy-end",
+      "doc": "The cannon is free again, so the player can fire, change ammunition and leave.",
+      "src": "d2_RunKanoneUI.c:335"
+    },
+    {
+      "from": "aiming",
+      "to": "aiming",
+      "event": "click-ammo-0",
+      "actions": [
+        "ammo = 0"
+      ],
+      "calls": [
+        "d2_SwitchKanoneMode"
+      ],
+      "doc": "The first ammunition type is loaded.",
+      "src": "d2_RunKanoneUI.c:338"
+    },
+    {
+      "from": "aiming",
+      "to": "aiming",
+      "event": "click-ammo-1",
+      "actions": [
+        "ammo = 1"
+      ],
+      "calls": [
+        "d2_SwitchKanoneMode"
+      ],
+      "doc": "The second ammunition type is loaded.",
+      "src": "d2_RunKanoneUI.c:341"
+    },
+    {
+      "from": "aiming",
+      "to": "aiming",
+      "event": "click-ammo-2",
+      "actions": [
+        "ammo = 2"
+      ],
+      "calls": [
+        "d2_SwitchKanoneMode"
+      ],
+      "doc": "The third ammunition type is loaded.",
+      "src": "d2_RunKanoneUI.c:344"
+    },
+    {
+      "from": "aiming",
+      "to": "aiming",
+      "event": "fire",
+      "actions": [
+        "shots++"
+      ],
+      "calls": [
+        "d2_CheckKanoneFireInput",
+        "d2_FireKanone"
+      ],
+      "doc": "The cannon fires and the three hit table entries are reset to -1.",
+      "src": "d2_RunKanoneUI.c:348"
+    },
+    {
+      "from": "aiming",
+      "to": "fade-back",
+      "event": "click-exit",
+      "calls": [
+        "d2_ShowStatusBanner",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The player leaves with the exit button.",
+      "src": "d2_RunKanoneUI.c:328"
+    },
+    {
+      "from": "aiming",
+      "to": "fade-back",
+      "event": "right-click",
+      "calls": [
+        "d2_ShowStatusBanner",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunKanoneUI.c:328"
+    },
+    {
+      "from": "fade-back",
+      "to": "closed",
+      "event": "fade-done",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_DestroyObject",
+        "d3_SetViewport",
+        "d2_RestoreHudPanels",
+        "d3_SelectSceneContext",
+        "gm_SetSlotCallback"
+      ],
+      "doc": "Everything created for the cannon view is removed and the town view returns with a fade in.",
+      "src": "d2_RunKanoneUI.c:363"
+    }
+  ],
+  "notes": [
+    "Status RELOC in GOLD, GoldTL and GoldDETL. The GOLD body is 25 bytes longer (2501 against 2476); line numbers follow the GoldTL body and the GOLD difference was not examined.",
+    "Per frame details are separate machines by another author: ui-d2-kanone-camera-drag, ui-d2-kanone-shift-ramp and ui-d2-kanone-dialog-controls.",
+    "The names of the three ammunition types are not in this file. That ammo follows the clicked button is assumed from d2_SwitchKanoneMode(obj, S, res, 0/1/2, flags); the callee was not read here.",
+    "d2_ActiveCannonUiState remembers aim rotation and ammunition per cannon id and is reset when another cannon is opened (lines 250 to 258). The selected ammunition is clamped to the control maximum f_dc (line 307).",
+    "Main loop flags 0x2656c7. The loop can also end through any other close request; that path is not modelled as an extra event."
+  ]
+}

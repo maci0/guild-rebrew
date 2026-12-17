@@ -1,0 +1,208 @@
+{
+  "id": "ui-d2-geliebte-detail-dialog",
+  "title": "Geliebte (lover) detail dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Card of one lover of the player with two buttons: end the affair, or send the lover to charm a chosen person. The dialog closes by itself when the affair Handlung or the lover no longer exists.",
+  "sources": [
+    {
+      "function": "d2_RunGeliebteDetailDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0059fa80",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "affair_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The lover's entity record exists and the affair Handlung is still found."
+    },
+    {
+      "name": "cooldown_over",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The action record's time stamp f_bc is earlier than the current game time; enables the second button."
+    },
+    {
+      "name": "confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The modal yes/no box returned nonzero."
+    },
+    {
+      "name": "target_picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker returned a person."
+    },
+    {
+      "name": "can_act",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, 2) is nonzero: 2 action points are available."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunGeliebteDetailDialog(player, partner, action)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-end",
+      "label": "First button",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-send",
+      "label": "Second button",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "affair-gone",
+      "label": "Affair no longer exists",
+      "doc": "Checked every frame."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "shown",
+      "label": "Lover card shown",
+      "doc": "Form locations\\wohnsitz\\geliebte2 with the lover's name, person card and two buttons."
+    },
+    {
+      "id": "c-end",
+      "label": "End affair confirmed?",
+      "kind": "choice",
+      "doc": "A yes/no box asked whether to leave the lover. Text 0x1a58 is used when a player flag at offset 0xa9 is set, else 0x1a57; the flag's meaning is not established."
+    },
+    {
+      "id": "c-send",
+      "label": "Target and confirmation?",
+      "kind": "choice",
+      "doc": "The player picked a person and was asked with text 0x1a5b whether to send the lover."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The form is destroyed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "shown",
+      "event": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonCard"
+      ],
+      "doc": "The player clicks a lover in the lover list.",
+      "src": "d2_RunGeliebteDetailDialog.c:73"
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "affair-gone",
+      "guard": "!affair_exists",
+      "doc": "The lover died or the affair ended elsewhere, so there is nothing to show.",
+      "src": "d2_RunGeliebteDetailDialog.c:154"
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunGeliebteDetailDialog.c:154"
+    },
+    {
+      "from": "shown",
+      "to": "c-end",
+      "event": "click-end",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player wants to end the affair.",
+      "src": "d2_RunGeliebteDetailDialog.c:103"
+    },
+    {
+      "from": "c-end",
+      "to": "closed",
+      "guard": "confirmed",
+      "calls": [
+        "cm_SendSetHE",
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing.",
+      "src": "d2_RunGeliebteDetailDialog.c:111"
+    },
+    {
+      "from": "c-end",
+      "to": "shown",
+      "doc": "The player answers no and keeps the lover. The card stays open.",
+      "src": "d2_RunGeliebteDetailDialog.c:110"
+    },
+    {
+      "from": "shown",
+      "to": "c-send",
+      "event": "click-send",
+      "guard": "cooldown_over",
+      "calls": [
+        "d2_OpenTargetPicker",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player picks whom the lover should approach. Picker texts 0x1a53 and 0x1a54.",
+      "src": "d2_RunGeliebteDetailDialog.c:121"
+    },
+    {
+      "from": "c-send",
+      "to": "closed",
+      "guard": "target_picked && confirmed && can_act",
+      "calls": [
+        "cm_SendSetHE",
+        "gm_ModifyHealth",
+        "cm_RequestCopyEntityData"
+      ],
+      "doc": "The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player.",
+      "src": "d2_RunGeliebteDetailDialog.c:138"
+    },
+    {
+      "from": "c-send",
+      "to": "shown",
+      "doc": "No target, no confirmation or too few action points.",
+      "src": "d2_RunGeliebteDetailDialog.c:130"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The second button is disabled while the action record's f_bc is not in the past (lines 95 to 100); a click on a disabled button is assumed not to reach the loop.",
+    "gm_ModifyHealth(-2) takes 2 action points (+0x194) from the player. What cm_RequestCopyEntityData(target, lover, 0xffffffdf, 1) transfers was not traced.",
+    "Loop flags 0x677c7."
+  ]
+}

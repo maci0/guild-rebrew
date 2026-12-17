@@ -1,0 +1,245 @@
+{
+  "id": "ui-d2-stadtwache-dispatch-dialog",
+  "title": "Stadtwache dispatch dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal confirm dialog that sends the selected Stadtwache (town guard) units to a target. It needs a target and at least one selected entity slot. Confirm sends a type 0x44 packet with up to 6 selected ids and returns 1. Cancel or a right click returns 0.",
+  "sources": [
+    {
+      "function": "d2_RunStadtwacheDispatchDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunStadtwacheDispatchDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005af550",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_target",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The param pointer is not 0."
+    },
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 12,
+      "doc": "Number of the 768 entity slots whose selected flag is set."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "open",
+        "1": "cancel",
+        "2": "confirmed"
+      },
+      "doc": "d2_DialogCloseRequested. Confirm writes 2, cancel and right click write 1."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: the dispatch packet was sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "g_14abc98 text, nothing selected",
+        "2": "text 0x19ef, more than 6 selected"
+      },
+      "doc": "Message box shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunStadtwacheDispatchDialog(unused, param)",
+      "doc": "The player orders selected Stadtwache (town guard) units to a target."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "confirm",
+      "label": "Button btn1 pressed",
+      "doc": "The player confirms the dispatch. d2_DialogButtonAction is not -1 and d2_CurrentElementId is the first list item."
+    },
+    {
+      "id": "cancel",
+      "label": "Button btn2 pressed",
+      "doc": "The player presses the cancel button. d2_DialogButtonAction is not -1 and d2_CurrentElementId is the second list item."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "Returns 0 once d2_DialogCloseRequested is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks that there is a target and that the player has selected at least one unit."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player is asked whether to send the selected guards to the named target. Form s_6ab348, text 0x1a6d with the target name, frame mask 0x677c7. d2_DialogButtonAction is reset to -1 before the loop."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The question is answered; the caller learns whether guards were sent. d2_DestroyForm, returns the sent flag."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "No question was asked because there was nothing to send or no target. Returns 0 without loading the form."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "sent = 0",
+        "msgbox = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunStadtwacheDispatchDialog.c:68",
+      "doc": "The order starts with nothing sent yet."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!has_target",
+      "src": "d2_RunStadtwacheDispatchDialog.c:69",
+      "doc": "There is no target, so the order is dropped silently."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "selected == 0",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "d2_RunStadtwacheDispatchDialog.c:77",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No unit is selected; the player is told so in a message box."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "d2_RunStadtwacheDispatchDialog.c:81",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The confirmation question with the target's name appears."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunStadtwacheDispatchDialog.c:91",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "selected > 0",
+      "actions": [
+        "sent = 1",
+        "msgbox = selected > 6 ? 2 : msgbox",
+        "close_requested = 2"
+      ],
+      "src": "d2_RunStadtwacheDispatchDialog.c:106",
+      "calls": [
+        "cm_SendCopyEntityData",
+        "d3snd_PlayWorkerOrderVoice",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The guards are sent: up to six selected units get the order, a worker voice confirms it, and the player is warned when more than six were selected. Packet type 0x44, x36 = 2, x8 = local player entity id, x58 = param+1, x5c = d2_VisitedBuilding+1, ids = first 6 selected entity ids."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "actions": [
+        "close_requested = 2"
+      ],
+      "src": "d2_RunStadtwacheDispatchDialog.c:126",
+      "doc": "The selection became empty while the question was open, so nothing is sent. No slot is selected any more. Nothing is sent but the dialog still closes with 2."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunStadtwacheDispatchDialog.c:129",
+      "doc": "The player cancels the dispatch."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested != 0",
+      "src": "d2_RunStadtwacheDispatchDialog.c:133",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The question closes after confirm, cancel or right click."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunStadtwacheDispatchDialog.c:132",
+      "doc": "Nothing was decided this frame; the dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "When a right click and the confirm button arrive in the same frame, confirm runs second and overwrites d2_DialogCloseRequested with 2.",
+    "Addresses exist for GOLDTL and GOLDDETL only."
+  ]
+}

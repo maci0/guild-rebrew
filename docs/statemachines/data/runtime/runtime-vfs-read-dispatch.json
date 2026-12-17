@@ -1,0 +1,265 @@
+{
+  "id": "runtime-vfs-read-dispatch",
+  "title": "Stream read dispatch",
+  "level": 4,
+  "parent": "runtime-vfs-stream-lifecycle",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "vfs_ReadData checks the stream and the request and then reads through the back end named by the stream mode byte: zlib inflate, memory copy, zip member, gzip file or C file. The return value is the number of bytes or items read, or -1 for a bad call.",
+  "sources": [
+    {
+      "function": "vfs_ReadData",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x004306b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stream_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The stream pointer is not null."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "values": {
+        "1": "read",
+        "2": "binary",
+        "4": "first read pending",
+        "8": "compressed",
+        "16": "zip member",
+        "32": "memory"
+      },
+      "doc": "Mode byte at stream + 0x13c."
+    },
+    {
+      "name": "has_source",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The handle or buffer pointer at stream + 0x100 is set."
+    },
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "min": 0,
+      "doc": "size * count, the number of bytes asked for."
+    },
+    {
+      "name": "avail",
+      "role": "input",
+      "type": "int",
+      "init": 64,
+      "min": 0,
+      "doc": "Bytes left in a raw memory stream."
+    },
+    {
+      "name": "buf_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The destination pointer is not null."
+    },
+    {
+      "name": "backend",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "inflate from memory",
+        "2": "copy from memory",
+        "3": "zip member",
+        "4": "gzip file",
+        "5": "C file"
+      },
+      "doc": "Back end that served the read."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result. The model returns the requested byte count for file back ends, the real call returns what the back end delivered."
+    },
+    {
+      "name": "probed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first read of a zip member checked the data for a gzip header."
+    }
+  ],
+  "events": [
+    {
+      "id": "read",
+      "label": "vfs_ReadData(buf, size, count, stream)",
+      "doc": "Game code reads size * count bytes from a stream."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No read is in progress."
+    },
+    {
+      "id": "select",
+      "label": "Select back end",
+      "doc": "The request passed the checks. The mode byte picks the back end.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "read",
+      "guard": "!stream_ok",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "No file was given, so nothing can be read (null stream).",
+      "src": "vfs.c:2179"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "read",
+      "guard": "(mode & 1) == 0",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "The stream was opened for writing and cannot be read.",
+      "src": "vfs.c:2183"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "read",
+      "guard": "!has_source && (mode & 0x20) == 0",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "A file stream without a handle is rejected.",
+      "src": "vfs.c:2188"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "read",
+      "guard": "total == 0 || ((mode & 0x28) == 0x20 && avail == 0)",
+      "actions": [
+        "ret = 0",
+        "backend = 0"
+      ],
+      "doc": "Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data.",
+      "src": "vfs.c:2201"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "read",
+      "guard": "!buf_ok",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "A null destination is rejected.",
+      "src": "vfs.c:2205"
+    },
+    {
+      "from": "idle",
+      "to": "select",
+      "event": "read",
+      "actions": [
+        "probed = 0"
+      ],
+      "doc": "The request is in order; next the kind of file decides how it is read.",
+      "src": "vfs.c:2208"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "(mode & 0x28) == 0x28",
+      "actions": [
+        "backend = 1",
+        "ret = total"
+      ],
+      "calls": [
+        "inflate"
+      ],
+      "doc": "Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced.",
+      "src": "vfs.c:2212"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "mode & 0x20",
+      "actions": [
+        "backend = 2",
+        "ret = min(total, avail)"
+      ],
+      "doc": "Raw memory stream: bytes are copied out of the buffer, at most as many as are left.",
+      "src": "vfs.c:2217"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "mode & 0x10",
+      "actions": [
+        "backend = 3",
+        "ret = total",
+        "probed = (mode & 4) != 0"
+      ],
+      "calls": [
+        "unzReadCurrentFile"
+      ],
+      "doc": "Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text \"vfs: gz-compressed file ... in zip found!\" is formatted when it matches. The first-read bit is cleared.",
+      "src": "vfs.c:2248"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "mode & 8",
+      "actions": [
+        "backend = 4",
+        "ret = total"
+      ],
+      "calls": [
+        "gzread"
+      ],
+      "doc": "A file on disk is read and unpacked by the gzip layer.",
+      "src": "vfs.c:2265"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "actions": [
+        "backend = 5",
+        "ret = total"
+      ],
+      "calls": [
+        "fread"
+      ],
+      "doc": "Plain C file. The result is the item count returned by fread.",
+      "src": "vfs.c:2268"
+    }
+  ],
+  "notes": [
+    "The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.",
+    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2197)."
+  ]
+}

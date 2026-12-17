@@ -1,0 +1,115 @@
+{
+  "id": "ui-d2-tutorial-office-step",
+  "title": "Tutorial office step",
+  "level": 4,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Tutorial helper with two actions. Action 0 triggers office action type 1. Action 1 finds the first entity slot of type 5 and applies it for the first office candidate.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c",
+      "function": "d2_RunTutorialOfficeStep",
+      "module": "GOLDTL",
+      "va": "0x0057fea0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "haveType5",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An entity slot with type byte 5 exists."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "amt_SelectOfficeCandidates(slot, 1, out)."
+    },
+    {
+      "name": "applied",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "amt_ApplyForOffice was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "action0",
+      "label": "d2_RunTutorialOfficeStep(0)",
+      "doc": "The tutorial script requests step 0."
+    },
+    {
+      "id": "action1",
+      "label": "d2_RunTutorialOfficeStep(1)",
+      "doc": "The tutorial script requests step 1."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The tutorial has not asked for an office step yet."
+    },
+    {
+      "id": "triggered",
+      "label": "Office action type 1 triggered",
+      "doc": "The tutorial forced the election or office event of type 1 to happen."
+    },
+    {
+      "id": "applied",
+      "label": "Applied for office",
+      "doc": "The tutorial made the tutorial character apply for the first office open to it."
+    },
+    {
+      "id": "skipped",
+      "label": "Nothing applied",
+      "doc": "No tutorial character or no open office was found, so no application was made."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "triggered",
+      "event": "action0",
+      "calls": [
+        "amt_TriggerOfficeActionByType"
+      ],
+      "src": "d2_RunTutorialOfficeStep.c:19",
+      "doc": "The tutorial script wants the office event to start now."
+    },
+    {
+      "from": "*",
+      "to": "applied",
+      "event": "action1",
+      "guard": "haveType5 && candidates > 0",
+      "actions": [
+        "applied = 1"
+      ],
+      "calls": [
+        "amt_SelectOfficeCandidates",
+        "amt_ApplyForOffice"
+      ],
+      "src": "d2_RunTutorialOfficeStep.c:31",
+      "doc": "The tutorial script wants the tutorial character to run for an office, and one is available."
+    },
+    {
+      "from": "*",
+      "to": "skipped",
+      "event": "action1",
+      "src": "d2_RunTutorialOfficeStep.c:26",
+      "doc": "The tutorial asked for an application but there is nobody to apply or nothing to apply for."
+    }
+  ],
+  "notes": [
+    "Any other action value returns at once."
+  ]
+}

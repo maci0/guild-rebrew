@@ -1,0 +1,174 @@
+{
+  "id": "faith-law-tick",
+  "title": "Faith law tick",
+  "level": 4,
+  "parent": "round-counters-advance",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "gm_ApplyFaithLaw enforces law 2, the law on religion, every fourth game year. With a state religion every adult townsman of the wrong faith is reported for a crime. With free choice of faith, townspeople of low piety switch faith at random.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyFaithLaw.c",
+      "function": "gm_ApplyFaithLaw",
+      "module": "GOLDTL",
+      "va": "0x004fd780",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "year",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 400,
+      "doc": "gm_GameTime first field, the round counter."
+    },
+    {
+      "name": "law",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "faith 0 is the state religion",
+        "1": "faith 1 is the state religion",
+        "2": "free choice"
+      },
+      "doc": "Value of law entry 2."
+    },
+    {
+      "name": "batch",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 80,
+      "doc": "gm_QueuedCommandCount, commands queued since the last flush."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "gm_ApplyFaithLaw()",
+      "doc": "The round counter step runs the faith law."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The law is not being applied."
+    },
+    {
+      "id": "gate",
+      "label": "Every fourth year",
+      "doc": "The law only acts in years divisible by 4.",
+      "kind": "choice"
+    },
+    {
+      "id": "free-choice",
+      "label": "Free choice: random conversions",
+      "doc": "Religion is free. Townspeople of weak faith may change sides.",
+      "kind": "choice"
+    },
+    {
+      "id": "state-religion",
+      "label": "State religion: report dissenters",
+      "doc": "One faith is prescribed. Followers of the other faith are treated as offenders.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "doc": "The pass over all persons is finished."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "call",
+      "doc": "The authorities turn to the religion of the townspeople. Law 2 is evaluated.",
+      "src": "gm_ApplyFaithLaw.c:59"
+    },
+    {
+      "from": "done",
+      "to": "gate",
+      "event": "call",
+      "doc": "The faith law is evaluated again in a later round.",
+      "src": "gm_ApplyFaithLaw.c:59"
+    },
+    {
+      "from": "gate",
+      "to": "done",
+      "guard": "year % 4 != 0",
+      "doc": "Not a fourth year. Nothing happens.",
+      "src": "gm_ApplyFaithLaw.c:60"
+    },
+    {
+      "from": "gate",
+      "to": "free-choice",
+      "guard": "law == 2",
+      "actions": [
+        "batch = 0"
+      ],
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "doc": "The law grants free choice of faith.",
+      "src": "gm_ApplyFaithLaw.c:64"
+    },
+    {
+      "from": "gate",
+      "to": "state-religion",
+      "actions": [
+        "batch = 0"
+      ],
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "doc": "The law prescribes a faith: value 0 outlaws faith 1 (crime type 1), value 1 outlaws faith 0 (crime type 0).",
+      "src": "gm_ApplyFaithLaw.c:89"
+    },
+    {
+      "from": "free-choice",
+      "to": "done",
+      "actions": [
+        "batch = 0"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "cm_RequestChangeFloat",
+        "cm_RequestChangeAttribute",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Each adult AI townsman (age 12 or more, kinds 1 to 9 without 6, 7, 8) whose piety is below a random value up to 0.2 switches to the other faith and gets a new piety between 0.25 and 0.75.",
+      "src": "gm_ApplyFaithLaw.c:86"
+    },
+    {
+      "from": "state-religion",
+      "to": "done",
+      "actions": [
+        "batch = 0"
+      ],
+      "calls": [
+        "gm_TryRecordCrime",
+        "cm_RequestChangeFloat",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Each adult AI townsman of the outlawed faith is recorded as an offender (crime class 2) at their home building and loses 0.1 piety while above 0.1.",
+      "src": "gm_ApplyFaithLaw.c:121"
+    }
+  ],
+  "notes": [
+    "Human players (kinds 6 and 7) and kind 8 are never touched by either branch.",
+    "Gold calls gm_SubmitCrimeReport where GoldTL and GoldDETL call gm_TryRecordCrime.",
+    "The command queue is flushed whenever more than 64 commands are queued (lines 78 and 114).",
+    "The comment above the function in the C file describes an object animation tick and does not match the code.",
+    "Which faith is Catholic and which Protestant was not established here."
+  ]
+}

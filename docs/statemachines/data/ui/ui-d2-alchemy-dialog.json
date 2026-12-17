@@ -1,0 +1,226 @@
+{
+  "id": "ui-d2-alchemy-dialog",
+  "title": "Alchemy recipe order dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Lists up to three active draw slots (recipes) with four essence bars each, selected through a radio group. OK sends the order for the selected slot, the OK button is enabled only while a radio entry is selected.",
+  "sources": [
+    {
+      "function": "d2_RunAlchemyDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAlchemyDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005848b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "active_recipes",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Draw slots from ahm_GetDrawSlot(0..2) whose is_active field is nonzero."
+    },
+    {
+      "name": "radio_sel",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "doc": "Selected index of the radio group, dword at 0x102cbc8 + group * 0x8c."
+    },
+    {
+      "name": "order_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchAlchemyOrder(building, slot, score) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "ok_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument of d2_SetElementEnabled for the OK button."
+    },
+    {
+      "name": "ordered",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The alchemist was given the selected recipe."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAlchemyDialog(building)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "ok",
+      "label": "OK button pressed",
+      "doc": "The player presses the button that confirms the choice."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    },
+    {
+      "id": "frame",
+      "label": "Frame without input",
+      "doc": "One pass of the frame loop while the dialog or menu is on screen."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Any active recipe?",
+      "kind": "choice",
+      "doc": "The dialog only makes sense when at least one of the three recipe slots holds an active recipe."
+    },
+    {
+      "id": "open",
+      "label": "Recipe list open",
+      "entry": [
+        "ok_enabled = radio_sel != -1"
+      ],
+      "doc": "The player sees up to three recipes with four essence bars each and picks one with a radio button. OK is greyed out until one is picked."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "calls": [
+        "gm_FindOrAllocHeadSet",
+        "ahm_GetDrawSlot",
+        "ahm_CalcRecipeScore"
+      ],
+      "doc": "The player opens the alchemy order. The game collects the three recipe slots and scores each recipe.",
+      "src": "0x005848de"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "active_recipes == 0",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowGreenMessageBox",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "No recipe is active. A green message box says so and the camera returns to the room.",
+      "src": "0x0058490b"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CreateRadioGroup",
+        "d2_AddElementToWindow",
+        "d2_DrawSegmentedBar",
+        "d2_CreateButtonRow"
+      ],
+      "doc": "At least one recipe is active. The list with radio buttons, essence bars and OK and cancel buttons appears.",
+      "src": "0x0058495f"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "doc": "Each frame the OK button is enabled only while a recipe is selected.",
+      "src": "0x00584e2a"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "guard": "radio_sel >= 0 && order_ok",
+      "actions": [
+        "ordered = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_DispatchAlchemyOrder"
+      ],
+      "doc": "The player presses OK with a recipe selected and the order is accepted. The alchemist starts on that recipe and the dialog closes.",
+      "src": "0x00584e87"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "doc": "The player presses OK but no recipe is selected or the order was refused. The dialog stays open.",
+      "src": "0x00584e6a"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "0x00584ea5"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "0x00584e4c"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog is removed, its radio group is released and the camera returns to the room.",
+      "src": "0x00584ec9"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status SIZE_MISMATCH). Verified: the slot scan and early exit 0x005848de to 0x0058495a and the loop 0x00584e2a to 0x00584eec. The row layout code between them was only skimmed.",
+    "The OK handler loops id over 0..2 and dispatches for the id that equals the radio index, also when that index is beyond the number of listed recipes."
+  ]
+}

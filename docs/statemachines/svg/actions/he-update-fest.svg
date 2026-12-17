@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 710" width="420" height="710" role="img" aria-labelledby="t d" data-machine="he-update-fest" data-body="0 74 420 636">
+<title id="t">Fest (dinner party) action</title><desc id="d">Action kind 55. he_StartFest schedules the Fest (feast) 24 hours ahead and, when +0xc0 is 1, sends an invitation (kind 0x36) to each of the four guests. he_UpdateFest then resolves the party with gm_ResolveDinnerParty, reports the result to a player host and asks for the end of the action. Kind 0x37 is HE_FEST (feast) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="420" height="710" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 4 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Fest (dinner party) action</text>
+<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(3.5,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M280.0,40.0 C280.0,40.0 280.0,62.0 280.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M280.0,40.0 C280.0,40.0 280.0,62.0 280.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M297.0,128.0 C328.0,150.0 328.0,161.0 328.0,171.2 C328.0,181.3 328.0,190.7 328.0,202.3 C328.0,214.0 328.0,228.0 328.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M297.0,128.0 C328.0,150.0 328.0,161.0 328.0,171.2 C328.0,181.3 328.0,190.7 328.0,202.3 C328.0,214.0 328.0,228.0 328.0,250.0"/>
+<rect class="fa-lbg" x="301.0" y="172.0" width="53" height="34" rx="4"/>
+<text class="fa-ev" x="327.5" y="186.0" text-anchor="middle">start</text>
+<text class="fa-gd" x="327.5" y="200.0" text-anchor="middle">[hold]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M263.0,128.0 C263.0,150.0 263.0,164.0 263.0,175.7 C263.0,187.3 263.0,196.7 263.0,206.8 C263.0,217.0 263.0,228.0 268.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M263.0,128.0 C263.0,150.0 263.0,164.0 263.0,175.7 C263.0,187.3 263.0,196.7 263.0,206.8 C263.0,217.0 263.0,228.0 268.0,250.0"/>
+<rect class="fa-lbg" x="239.0" y="179.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="263.0" y="193.0" text-anchor="middle">start</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M207.0,264.7 C197.0,264.7 194.0,268.3 194.0,272.0 C194.0,275.7 197.0,279.3 207.0,279.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M207.0,264.7 C197.0,264.7 194.0,268.3 194.0,272.0 C194.0,275.7 197.0,279.3 207.0,279.3"/>
+<rect class="fa-lbg" x="138.0" y="255.0" width="53" height="34" rx="4"/>
+<text class="fa-ev" x="164.5" y="269.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="164.5" y="283.0" text-anchor="middle">[hold]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M328.0,294.0 C328.0,316.0 328.0,330.0 328.0,341.7 C328.0,353.3 328.0,362.7 328.0,372.8 C328.0,383.0 328.0,394.0 263.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M328.0,294.0 C328.0,316.0 328.0,330.0 328.0,341.7 C328.0,353.3 328.0,362.7 328.0,372.8 C328.0,383.0 328.0,394.0 263.0,416.0"/>
+<rect class="fa-lbg" x="276.0" y="338.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="328.0" y="352.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="328.0" y="366.0" text-anchor="middle">[room_missing]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M268.0,294.0 C210.0,316.0 210.0,327.0 210.0,337.2 C210.0,347.3 210.0,356.7 210.0,368.3 C210.0,380.0 210.0,394.0 210.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,294.0 C210.0,316.0 210.0,327.0 210.0,337.2 C210.0,347.3 210.0,356.7 210.0,368.3 C210.0,380.0 210.0,394.0 210.0,416.0"/>
+<rect class="fa-lbg" x="158.0" y="338.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="352.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="210.0" y="366.0" text-anchor="middle">/ resolved = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M210.0,460.0 C210.0,482.0 210.0,498.0 210.0,514.0 C210.0,530.0 210.0,546.0 210.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M210.0,460.0 C210.0,482.0 210.0,498.0 210.0,514.0 C210.0,530.0 210.0,546.0 210.0,568.0"/>
+<rect class="fa-lbg" x="189.0" y="504.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="209.5" y="518.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M66.0,294.0 C117.0,316.0 117.0,327.0 117.0,335.3 C117.0,343.7 117.0,349.3 117.0,355.0 C117.0,360.7 117.0,366.3 117.0,374.7 C117.0,383.0 117.0,394.0 156.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M66.0,294.0 C117.0,316.0 117.0,327.0 117.0,335.3 C117.0,343.7 117.0,349.3 117.0,355.0 C117.0,360.7 117.0,366.3 117.0,374.7 C117.0,383.0 117.0,394.0 156.0,416.0"/>
+<rect class="fa-lbg" x="89.0" y="345.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="116.5" y="359.0" text-anchor="middle">cancel</text>
+</g>
+<circle class="fa-dot" cx="280" cy="32" r="6"/>
+<g class="fa-any"><rect x="24" y="264" width="84" height="30" rx="15"/><text x="66" y="283" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="228" y="84" width="104" height="44" rx="22"/>
+<text x="280" y="111" text-anchor="middle">Created</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="207" y="250" width="182" height="44" rx="22"/>
+<text x="298" y="277" text-anchor="middle">0 Party scheduled</text>
+</g>
+<g class="fa-state" data-id="end">
+<rect x="103" y="416" width="213" height="44" rx="22"/>
+<text x="209.5" y="443" text-anchor="middle">-1 / -2 End requested</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="158" y="568" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="161.5" y="571.5" width="97" height="37" rx="18.5"/>
+<text x="210" y="595" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

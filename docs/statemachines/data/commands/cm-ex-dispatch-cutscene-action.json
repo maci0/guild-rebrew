@@ -1,0 +1,322 @@
+{
+  "id": "cm-ex-dispatch-cutscene-action",
+  "title": "Cutscene action dispatch (command 0x55)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Command 0x55 replays one actor action of the running cutscene on every client. The packet names the cutscene, the action kind and the actor. It is ignored unless it belongs to the cutscene that is active locally.",
+  "sources": [
+    {
+      "function": "cm_ExDispatchCutsceneAction",
+      "module": "GOLDTL",
+      "va": "0x004cd330",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExDispatchCutsceneAction.c"
+    },
+    {
+      "function": "cm_SendCutCommand55",
+      "module": "GOLDTL",
+      "va": "0x004c6940",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "active_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cut_ActiveCutscene is set and its id equals the dword at +0x10."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Byte at +0x14."
+    },
+    {
+      "name": "ent_live",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +8 of the actor's entity record is nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No cutscene action is being replayed."
+    },
+    {
+      "id": "stale",
+      "label": "Not the active cutscene, returns 1",
+      "doc": "The action belongs to a cutscene this machine is not showing (any more). It is ignored."
+    },
+    {
+      "id": "a1",
+      "label": "1 queue hide character",
+      "value": "1",
+      "doc": "Runs only when the entity's byte +8 is nonzero."
+    },
+    {
+      "id": "a2",
+      "label": "2 start combat attack",
+      "value": "2",
+      "doc": "Runs only when the entity's byte +8 is nonzero."
+    },
+    {
+      "id": "a3",
+      "label": "3 update conquer flag",
+      "value": "3",
+      "doc": "Runs only when the entity's byte +8 is nonzero."
+    },
+    {
+      "id": "a4",
+      "label": "4 start ground collect action",
+      "value": "4",
+      "doc": "Runs only when the entity's byte +8 is nonzero."
+    },
+    {
+      "id": "a5",
+      "label": "5 start ground pickup animation",
+      "value": "5",
+      "doc": "Runs only when the entity's byte +8 is nonzero."
+    },
+    {
+      "id": "a6",
+      "label": "6 cancel entity action queue",
+      "value": "6",
+      "doc": "Runs only when the entity's byte +8 is nonzero."
+    },
+    {
+      "id": "a7",
+      "label": "7 cancel actor actions",
+      "value": "7",
+      "doc": "Runs without the entity test."
+    },
+    {
+      "id": "skipped",
+      "label": "No action taken",
+      "doc": "Unknown kind, or the entity's byte +8 is 0. The result record still gets status 1 and kind 8."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "stale",
+      "event": "exec",
+      "guard": "!active_match",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:20",
+      "doc": "The cutscene named in the packet is not the one running here."
+    },
+    {
+      "from": "idle",
+      "to": "a1",
+      "event": "exec",
+      "guard": "kind == 1 && ent_live",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cut_QueueHideCharacter"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:47",
+      "doc": "The actor is hidden, for example when it leaves the scene."
+    },
+    {
+      "from": "a1",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "a2",
+      "event": "exec",
+      "guard": "kind == 2 && ent_live",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cut_SyncEntityTransform",
+        "cut_StartCombatAttack"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:25",
+      "doc": "The actor attacks, as in a duel or robbery scene. It is first put at the exact position the sending machine had."
+    },
+    {
+      "from": "a2",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "a3",
+      "event": "exec",
+      "guard": "kind == 3 && ent_live",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cut_SyncEntityTransform",
+        "d3_UpdateConquerFlag"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:65",
+      "doc": "The flag that shows a building as conquered is updated at the actor's position."
+    },
+    {
+      "from": "a3",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "a4",
+      "event": "exec",
+      "guard": "kind == 4 && ent_live",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_StartGroundCollectAction"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:52",
+      "doc": "The actor starts collecting something from the ground."
+    },
+    {
+      "from": "a4",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "a5",
+      "event": "exec",
+      "guard": "kind == 5 && ent_live",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_StartGroundPickupAnimation"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:57",
+      "doc": "The actor plays the animation of picking something up."
+    },
+    {
+      "from": "a5",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "a6",
+      "event": "exec",
+      "guard": "kind == 6 && ent_live",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cut_SyncEntityTransform",
+        "gm_CancelEntityActionQueue"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:36",
+      "doc": "Everything the actor still had queued is cancelled, after its position is corrected."
+    },
+    {
+      "from": "a6",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "a7",
+      "event": "exec",
+      "guard": "kind == 7",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cut_CancelActorActions"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:62",
+      "doc": "All actions of the actor are cancelled, even when it is no longer active."
+    },
+    {
+      "from": "a7",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "idle",
+      "to": "skipped",
+      "event": "exec",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ExDispatchCutsceneAction.c:76",
+      "doc": "The kind is unknown or the actor is no longer active. Nothing is shown."
+    },
+    {
+      "from": "skipped",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "stale",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExDispatchCutsceneAction.c:21",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "Kinds 2, 3 and 6 first move the actor to the position and rotation carried in the packet (cut_SyncEntityTransform).",
+    "The enum names in cutscene_action_ids.h are inferred from the callees.",
+    "The actor record is looked up before the switch and dereferenced without a null test (cm_ExDispatchCutsceneAction.c:23-26).",
+    "The server relays command 0x55 through cm_InitDefaultResponse without looking at it."
+  ]
+}

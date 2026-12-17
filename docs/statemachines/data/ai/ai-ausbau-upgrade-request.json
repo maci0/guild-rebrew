@@ -1,0 +1,168 @@
+{
+  "id": "ai-ausbau-upgrade-request",
+  "title": "Meister requests a capacity upgrade (Ausbau)",
+  "level": 3,
+  "parent": "ai-meister-upkeep",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "ai_RequestAusbauUpgrade lets a workshop master buy a capacity upgrade (log tag AI_kapazitaet) for a store of its building. It costs 12800 (0x3200) from the owner and from the master's AI budget and is allowed once per round: bit 8 of f_1c8 blocks further spending.",
+  "stateVar": "meister->f_1c8 & 8",
+  "sources": [
+    {
+      "function": "ai_RequestAusbauUpgrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c",
+      "module": "GOLDTL",
+      "va": "0x00487c00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "store",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The store object passed by the caller exists."
+    },
+    {
+      "name": "spent",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1c8 bit 8 of the master."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "doc": "gm_RandomMod(100).",
+      "min": 0,
+      "max": 99
+    },
+    {
+      "name": "chance",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x32 from the warehouse master.",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "upgrade_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of kind 0x13 for the building already exists."
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x0e of the store, its upgrade level.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "budget",
+      "role": "input",
+      "type": "int",
+      "init": 40960,
+      "doc": "ai_spending_budget of the master.",
+      "min": 0,
+      "max": 131072
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "An upgrade action (kind 0x13) was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "visit",
+      "label": "ai_RequestAusbauUpgrade(store, meister, chance)",
+      "doc": "Called in every upkeep pass."
+    },
+    {
+      "id": "round-change",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "A new round (game year turn) begins."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "May spend",
+      "doc": "The master has not made a large purchase in this period."
+    },
+    {
+      "id": "spent",
+      "label": "Spent this round",
+      "doc": "Bit 8 of f_1c8 is set. The same bit also stops the stall purchase and hiring."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spent",
+      "to": "open",
+      "event": "round-change",
+      "actions": [
+        "spent = 0",
+        "sent = 0"
+      ],
+      "doc": "The new round lifts the block; the master may spend again.",
+      "src": "gm_RunRoundUpdate.c:110"
+    },
+    {
+      "from": "spent",
+      "to": "spent",
+      "event": "visit",
+      "guard": "spent",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "The master already spent; no further upgrade.",
+      "src": "ai_RequestAusbauUpgrade.c:27"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "visit",
+      "guard": "!store || roll < chance || upgrade_running || level >= 3 || budget < 0x9600",
+      "actions": [
+        "sent = 0"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600).",
+      "src": "ai_RequestAusbauUpgrade.c:24"
+    },
+    {
+      "from": "open",
+      "to": "spent",
+      "event": "visit",
+      "actions": [
+        "sent = 1",
+        "spent = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget.",
+      "src": "ai_RequestAusbauUpgrade.c:42"
+    }
+  ],
+  "notes": [
+    "f_1c8 bit 8 is cleared by gm_RunRoundUpdate at each round change (see round-entity-flag-reset).",
+    "The random test skips when roll < chance, so a higher 'chance' argument makes the upgrade less likely."
+  ]
+}

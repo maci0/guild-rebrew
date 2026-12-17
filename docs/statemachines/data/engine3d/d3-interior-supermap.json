@@ -1,0 +1,126 @@
+{
+  "id": "d3-interior-supermap",
+  "title": "Interior supermap presence",
+  "level": 4,
+  "parent": "d3-select-scene-context-steps",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch, depending on whether the new context has a floor.",
+  "stateVar": "d3_InteriorSupermap",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c",
+      "function": "d3_SelectSceneContext",
+      "module": "GOLDTL",
+      "va": "0x004432d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_InitUniverse.c",
+      "function": "d3_InitUniverse",
+      "module": "GOLDTL",
+      "va": "0x0043aa30",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_CurrentFloor != 0 after the target context is loaded."
+    },
+    {
+      "name": "flags_clear",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_UniverseStateFlags ends at 0 in d3_InitUniverse."
+    }
+  ],
+  "events": [
+    {
+      "id": "context-switch",
+      "label": "non-quiet context switch",
+      "doc": "d3_SelectSceneContext reached the supermap phase."
+    },
+    {
+      "id": "init-universe",
+      "label": "d3_InitUniverse(flags)",
+      "doc": "The current scene's released runtime data is rebuilt, which also decides whether the interior needs its walk map."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No supermap",
+      "value": "0",
+      "doc": "d3_InteriorSupermap is 0."
+    },
+    {
+      "id": "present",
+      "label": "Supermap allocated",
+      "doc": "d3_InteriorSupermap points at a map."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "present",
+      "event": "context-switch",
+      "guard": "!has_floor",
+      "calls": [
+        "d3sm_CreateMap",
+        "d3_TraverseSceneObjects"
+      ],
+      "doc": "d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
+      "src": "d3_SelectSceneContext.c:246"
+    },
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "context-switch",
+      "doc": "The new scene has terrain and there was no interior shadow map, so nothing is needed.",
+      "src": "d3_SelectSceneContext.c:250"
+    },
+    {
+      "from": "present",
+      "to": "present",
+      "event": "context-switch",
+      "guard": "!has_floor",
+      "calls": [
+        "d3sm_Rebuild"
+      ],
+      "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
+      "src": "d3_SelectSceneContext.c:243"
+    },
+    {
+      "from": "present",
+      "to": "absent",
+      "event": "context-switch",
+      "calls": [
+        "gv_Free3Fields"
+      ],
+      "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
+      "src": "d3_SelectSceneContext.c:251"
+    },
+    {
+      "from": "present",
+      "to": "present",
+      "event": "init-universe",
+      "guard": "flags_clear && !has_floor",
+      "calls": [
+        "d3sm_Rebuild"
+      ],
+      "doc": "A background scene was made live again and it is an indoor scene, so its shadow map is recomputed.",
+      "src": "d3_InitUniverse.c:33"
+    }
+  ],
+  "notes": [
+    "GOLD keeps the same test in d3_RefreshSceneForFlags with g_633df8 and d3sm_Build (d3_RefreshSceneForFlags.c:38)."
+  ]
+}

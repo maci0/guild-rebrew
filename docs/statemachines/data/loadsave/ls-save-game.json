@@ -1,0 +1,892 @@
+{
+  "id": "ls-save-game",
+  "title": "ls_SaveGame write sequence",
+  "level": 2,
+  "parent": "loadsave-overview",
+  "subsystem": "loadsave",
+  "kind": "sequence",
+  "summary": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With flag 2 the sequence stops after the scene snapshot, which gives the short file used for the server and for joining clients.",
+  "stateVar": "position in ls_SaveGame",
+  "sources": [
+    {
+      "file": "src/Develop/Units/vfs/ls_SaveGame.c",
+      "function": "ls_SaveGame",
+      "module": "GOLDTL",
+      "va": "0x0051e080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "function": "ls_SaveEntities",
+      "module": "GOLDTL",
+      "va": "0x0051f480",
+      "basis": "source",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_Tfopen(name, \"wb\") returned a stream."
+    },
+    {
+      "name": "ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The writer called in the current step returned non zero."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 7,
+      "doc": "Third argument. Bit 2 selects the short server save. ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "failed",
+        "1": "saved"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ls_SaveGame(name, title, flags)",
+      "doc": "A save is requested by the save dialog, the autosave or ls_SaveNetworkGame."
+    },
+    {
+      "id": "step",
+      "label": "Next block",
+      "doc": "The next writer function runs."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not saving",
+      "doc": "No save is in progress."
+    },
+    {
+      "id": "header",
+      "label": "Header and counters",
+      "doc": "The file is open for writing. Scene references are detached (ls_PrepareSavedSceneRefs), the header with title, flags and preview picture is written, then the id counters and the game clock."
+    },
+    {
+      "id": "objects",
+      "label": "Objects",
+      "doc": "The Objekte (item instances: goods, tools, documents) are written."
+    },
+    {
+      "id": "buildings",
+      "label": "Buildings",
+      "doc": "Every Gebaeude (building) with its rooms and production state is written."
+    },
+    {
+      "id": "dynasties",
+      "label": "Dynasties",
+      "doc": "The dynasty records (families) are written."
+    },
+    {
+      "id": "characters",
+      "label": "Characters",
+      "doc": "The character records (players and other persons) are written."
+    },
+    {
+      "id": "towns",
+      "label": "Towns, markets, seasons",
+      "doc": "Town data with market stock and the season state are written."
+    },
+    {
+      "id": "aemter",
+      "label": "Aemter",
+      "doc": "The Aemter (public offices) and their holders are written."
+    },
+    {
+      "id": "scene",
+      "label": "Scene snapshot",
+      "doc": "The 3D scene and terrain of the town are written."
+    },
+    {
+      "id": "crimes",
+      "label": "Crime records",
+      "doc": "Known crimes and their evidence links are written."
+    },
+    {
+      "id": "relations",
+      "label": "Relation matrices",
+      "doc": "Who likes whom: the relationship tables between characters are written."
+    },
+    {
+      "id": "stats",
+      "label": "City statistics, crime grid",
+      "doc": "City statistics and the crime map are written."
+    },
+    {
+      "id": "avatars",
+      "label": "Avatar states",
+      "doc": "Which preset characters are already in use is written."
+    },
+    {
+      "id": "events",
+      "label": "Events",
+      "doc": "Pending actions and scheduled events are written."
+    },
+    {
+      "id": "cutscenes",
+      "label": "Cutscenes",
+      "doc": "Running and queued cutscenes are written."
+    },
+    {
+      "id": "history",
+      "label": "History",
+      "doc": "The chronicle state is written."
+    },
+    {
+      "id": "node-pools",
+      "label": "Node pools",
+      "doc": "Queue node pools are written. ls_LoadSavegame reads this block with ls_LoadCommandQueue."
+    },
+    {
+      "id": "weather",
+      "label": "Weather and slots",
+      "doc": "Weather and the cannon tower slots are written."
+    },
+    {
+      "id": "figures",
+      "label": "Figures and animation queue",
+      "doc": "Walking figures and their animation queue are written."
+    },
+    {
+      "id": "missions",
+      "label": "Mission jobs",
+      "doc": "Mission goals of the players are written."
+    },
+    {
+      "id": "camera",
+      "label": "Camera bookmarks",
+      "doc": "The player's stored camera positions are written."
+    },
+    {
+      "id": "production",
+      "label": "Production settings",
+      "doc": "Production orders of the workshops are written."
+    },
+    {
+      "id": "alchemy",
+      "label": "Alchemy draw slots",
+      "doc": "The alchemy slot state is written."
+    },
+    {
+      "id": "high-office",
+      "label": "High office targets",
+      "doc": "Targets of the highest offices are written."
+    },
+    {
+      "id": "routes",
+      "label": "Routes",
+      "doc": "Trade routes are written."
+    },
+    {
+      "id": "saved",
+      "label": "Saved",
+      "doc": "The file is complete and closed. The game continues with its scene references restored.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Save failed",
+      "doc": "The save was abandoned. The player's file is missing or incomplete.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "failed",
+      "event": "call",
+      "guard": "!open_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "vfs_Tfopen"
+      ],
+      "doc": "The save file cannot be created, so nothing is written.",
+      "src": "ls_SaveGame.c:39"
+    },
+    {
+      "from": "idle",
+      "to": "header",
+      "event": "call",
+      "calls": [
+        "vfs_Tfopen",
+        "ls_PrepareSavedSceneRefs"
+      ],
+      "doc": "The save starts: the title is stored and the scene references are detached for writing.",
+      "src": "ls_SaveGame.c:42"
+    },
+    {
+      "from": "header",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_WriteSaveHeader",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The header could not be written. The file is closed and the scene references are restored.",
+      "src": "ls_SaveGame.c:44"
+    },
+    {
+      "from": "header",
+      "to": "objects",
+      "event": "step",
+      "calls": [
+        "ls_WriteSaveHeader",
+        "vfs_fwrite"
+      ],
+      "doc": "Header and the 12 counter fields are on disk.",
+      "src": "ls_SaveGame.c:47"
+    },
+    {
+      "from": "objects",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_fio_SaveObjekteINST",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The items cannot be written, for example on a full disk, so the game is not saved. ls_fio_SaveObjekteINST reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:59"
+    },
+    {
+      "from": "objects",
+      "to": "buildings",
+      "event": "step",
+      "calls": [
+        "ls_fio_SaveObjekteINST"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:59"
+    },
+    {
+      "from": "buildings",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_WriteBuildingEntityState",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The buildings cannot be written, so the game is not saved. ls_WriteBuildingEntityState reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:65"
+    },
+    {
+      "from": "buildings",
+      "to": "dynasties",
+      "event": "step",
+      "calls": [
+        "ls_WriteBuildingEntityState"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:65"
+    },
+    {
+      "from": "dynasties",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveDynamicEntities",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The dynasties cannot be written, so the game is not saved. ls_SaveDynamicEntities reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:71"
+    },
+    {
+      "from": "dynasties",
+      "to": "characters",
+      "event": "step",
+      "calls": [
+        "ls_SaveDynamicEntities"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:71"
+    },
+    {
+      "from": "characters",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveEntities",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The characters cannot be written, so the game is not saved. ls_SaveEntities reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:77"
+    },
+    {
+      "from": "characters",
+      "to": "towns",
+      "event": "step",
+      "calls": [
+        "ls_SaveEntities"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:77"
+    },
+    {
+      "from": "towns",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveMarketsAndSeasons",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The towns and their markets cannot be written, so the game is not saved. ls_SaveMarketsAndSeasons reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:83"
+    },
+    {
+      "from": "towns",
+      "to": "aemter",
+      "event": "step",
+      "calls": [
+        "ls_SaveMarketsAndSeasons"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:83"
+    },
+    {
+      "from": "aemter",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "amt_fio_SaveAemter",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The Aemter (public offices) cannot be written, so the game is not saved. amt_fio_SaveAemter reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:89"
+    },
+    {
+      "from": "aemter",
+      "to": "scene",
+      "event": "step",
+      "calls": [
+        "amt_fio_SaveAemter"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:89"
+    },
+    {
+      "from": "scene",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_SaveSceneSnapshot",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The 3D scene of the town cannot be written, so the game is not saved. gm_SaveSceneSnapshot reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:95"
+    },
+    {
+      "from": "scene",
+      "to": "saved",
+      "event": "step",
+      "guard": "flags & 2",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_SaveSceneSnapshot",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "A server save (flag 2) ends here. It holds only what the server and a joining client need to build the world.",
+      "src": "ls_SaveGame.c:224"
+    },
+    {
+      "from": "scene",
+      "to": "crimes",
+      "event": "step",
+      "calls": [
+        "gm_SaveSceneSnapshot"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:95"
+    },
+    {
+      "from": "crimes",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveCrimeRecords",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The known crimes cannot be written, so the game is not saved. ls_SaveCrimeRecords reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:101"
+    },
+    {
+      "from": "crimes",
+      "to": "relations",
+      "event": "step",
+      "calls": [
+        "ls_SaveCrimeRecords"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:101"
+    },
+    {
+      "from": "relations",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveRelationMatrices",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The relationships between the characters cannot be written, so the game is not saved. ls_SaveRelationMatrices reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:107"
+    },
+    {
+      "from": "relations",
+      "to": "stats",
+      "event": "step",
+      "calls": [
+        "ls_SaveRelationMatrices"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:107"
+    },
+    {
+      "from": "stats",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveCityStatsAndCrimeGrid",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The city statistics and the crime map cannot be written, so the game is not saved. ls_SaveCityStatsAndCrimeGrid reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:113"
+    },
+    {
+      "from": "stats",
+      "to": "avatars",
+      "event": "step",
+      "calls": [
+        "ls_SaveCityStatsAndCrimeGrid"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:113"
+    },
+    {
+      "from": "avatars",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveAvatarStatesThunk",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "Which preset characters are in use cannot be written, so the game is not saved. ls_SaveAvatarStatesThunk reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:119"
+    },
+    {
+      "from": "avatars",
+      "to": "events",
+      "event": "step",
+      "calls": [
+        "ls_SaveAvatarStatesThunk"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:119"
+    },
+    {
+      "from": "events",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "he_SaveEvents",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The pending actions and events cannot be written, so the game is not saved. he_SaveEvents reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:125"
+    },
+    {
+      "from": "events",
+      "to": "cutscenes",
+      "event": "step",
+      "calls": [
+        "he_SaveEvents"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:125"
+    },
+    {
+      "from": "cutscenes",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveCutscenes",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The running and queued cutscenes cannot be written, so the game is not saved. ls_SaveCutscenes reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:131"
+    },
+    {
+      "from": "cutscenes",
+      "to": "history",
+      "event": "step",
+      "calls": [
+        "ls_SaveCutscenes"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:131"
+    },
+    {
+      "from": "history",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveHistoryState",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The town chronicle cannot be written, so the game is not saved. ls_SaveHistoryState reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:137"
+    },
+    {
+      "from": "history",
+      "to": "node-pools",
+      "event": "step",
+      "calls": [
+        "ls_SaveHistoryState"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:137"
+    },
+    {
+      "from": "node-pools",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveNodePools",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The commands still waiting in the queue cannot be written, so the game is not saved. ls_SaveNodePools reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:143"
+    },
+    {
+      "from": "node-pools",
+      "to": "weather",
+      "event": "step",
+      "calls": [
+        "ls_SaveNodePools"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:143"
+    },
+    {
+      "from": "weather",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveWeatherAndSlots",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The weather and the cannon towers cannot be written, so the game is not saved. ls_SaveWeatherAndSlots reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:149"
+    },
+    {
+      "from": "weather",
+      "to": "figures",
+      "event": "step",
+      "calls": [
+        "ls_SaveWeatherAndSlots"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:149"
+    },
+    {
+      "from": "figures",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveFiguresAndAnimQueue",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The walking figures cannot be written, so the game is not saved. ls_SaveFiguresAndAnimQueue reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:155"
+    },
+    {
+      "from": "figures",
+      "to": "missions",
+      "event": "step",
+      "calls": [
+        "ls_SaveFiguresAndAnimQueue"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:155"
+    },
+    {
+      "from": "missions",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveMissionJobs",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The mission goals cannot be written, so the game is not saved. ls_SaveMissionJobs reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:163"
+    },
+    {
+      "from": "missions",
+      "to": "camera",
+      "event": "step",
+      "calls": [
+        "ls_SaveMissionJobs"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:163"
+    },
+    {
+      "from": "camera",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveCameraBookmarks",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The stored camera positions cannot be written, and even that makes the save fail. ls_SaveCameraBookmarks reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:169"
+    },
+    {
+      "from": "camera",
+      "to": "production",
+      "event": "step",
+      "calls": [
+        "ls_SaveCameraBookmarks"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:169"
+    },
+    {
+      "from": "production",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveProdSettings",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The production orders of the workshops cannot be written, so the game is not saved. ls_SaveProdSettings reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:175"
+    },
+    {
+      "from": "production",
+      "to": "alchemy",
+      "event": "step",
+      "calls": [
+        "ls_SaveProdSettings"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:175"
+    },
+    {
+      "from": "alchemy",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveAlchemyDrawSlots",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The alchemy slots cannot be written, so the game is not saved. ls_SaveAlchemyDrawSlots reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:181"
+    },
+    {
+      "from": "alchemy",
+      "to": "high-office",
+      "event": "step",
+      "calls": [
+        "ls_SaveAlchemyDrawSlots"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:181"
+    },
+    {
+      "from": "high-office",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveHighOfficeTargets",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The targets of the highest offices cannot be written, so the game is not saved. ls_SaveHighOfficeTargets reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:189"
+    },
+    {
+      "from": "high-office",
+      "to": "routes",
+      "event": "step",
+      "calls": [
+        "ls_SaveHighOfficeTargets"
+      ],
+      "doc": "The block is written and the next one follows.",
+      "src": "ls_SaveGame.c:189"
+    },
+    {
+      "from": "routes",
+      "to": "failed",
+      "event": "step",
+      "guard": "!ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ls_SaveRoutes",
+        "CloseVfsStream",
+        "ls_RebindSavedSceneRefs"
+      ],
+      "doc": "The trade routes, the last block, cannot be written, so the game is not saved. ls_SaveRoutes reported a write error and the file is closed.",
+      "src": "ls_SaveGame.c:197"
+    },
+    {
+      "from": "routes",
+      "to": "saved",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "ls_SaveRoutes"
+      ],
+      "doc": "The last block is written, the file is closed and the scene references are restored.",
+      "src": "ls_SaveGame.c:204"
+    }
+  ],
+  "notes": [
+    "The counters written after the header are, in order: gm_NextEntityId, he_NextEventSerial, gm_GameTime (14 bytes), gm_ActiveTownIndex, the id of gm_CityEntity, gm_DynastySequenceCounter, gm_CurrentHumanFamilyCount, gm_ActiveCharacterCount, g_773d7c, ai_NextTurnEntityIndex (24 bytes), cut_NextCutsceneId, cm_LastCrimeId (ls_SaveGame.c:47). Their vfs_fwrite results are not checked.",
+    "Only the call order in ls_SaveGame is modelled. The writers are opaque steps. ls_SaveEntities, ls_WriteSaveHeader, ls_SaveFiguresAndAnimQueue and ls_SaveRenderSlots have status SIZE_MISMATCH in GOLDTL and their bodies were not used as evidence.",
+    "The block meanings are taken from the writer names and from the log texts of srv_RecvGame for the matching loaders.",
+    "GOLD 0x005190e0 and GOLDDETL 0x00507350 build the same body, status RELOC."
+  ]
+}

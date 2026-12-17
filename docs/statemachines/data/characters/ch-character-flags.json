@@ -1,0 +1,548 @@
+{
+  "id": "ch-character-flags",
+  "title": "Character flag word (+0x8c)",
+  "level": 2,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "flags",
+  "summary": "The 16 bit word at +0x8c of a character holds independent state bits. Each bit gates part of ch_Update, the action handlers or the renderer. This machine lists every bit and the places in this slice that set or clear it.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
+      "function": "ch_Update",
+      "module": "GOLDTL",
+      "va": "0x00405e20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_RunAnimationEvent.c",
+      "function": "ch_RunAnimationEvent",
+      "module": "GOLDTL",
+      "va": "0x00406410",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_animation_camera.c",
+      "function": "ch_SetAnimationPaused",
+      "module": "GOLDTL",
+      "va": "0x00405540",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath.c",
+      "function": "ch_WalkOnPath",
+      "module": "GOLDTL",
+      "va": "0x0040a600",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c",
+      "function": "ch_BuildWalkPath",
+      "module": "GOLDTL",
+      "va": "0x004094c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ClearSitting.c",
+      "function": "ch_ClearSitting",
+      "module": "GOLDTL",
+      "va": "0x00406560",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_SetVisible.c",
+      "function": "ch_SetVisible",
+      "module": "GOLDTL",
+      "va": "0x00402a00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StartFade.c",
+      "function": "ch_StartFade",
+      "module": "GOLDTL",
+      "va": "0x00402950",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFades.c",
+      "function": "ch_UpdateFades",
+      "module": "GOLDTL",
+      "va": "0x004027b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFade.c",
+      "function": "ch_UpdateFade",
+      "module": "GOLDTL",
+      "va": "0x0040ba30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character_c/ch_Updatelowpoly.c",
+      "function": "ch_Updatelowpoly",
+      "module": "GOLDTL",
+      "va": "0x004033e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character_c/ch_UpdatePendingPositions.c",
+      "function": "ch_UpdatePendingPositions",
+      "module": "GOLDTL",
+      "va": "0x00403040",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character_c/ch_CreateMesh.c",
+      "function": "ch_CreateMesh",
+      "module": "GOLDTL",
+      "va": "0x00403880",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c",
+      "function": "ch_ApplyCharacterSeparation",
+      "module": "GOLDTL",
+      "va": "0x00402d00",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pending_pos",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0001. A separation offset (+0x54..+0x5c) waits to be applied."
+    },
+    {
+      "name": "anim_event",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0002. An animation event owns the current clip."
+    },
+    {
+      "name": "paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0004. Animation paused. ch_Update skips the character."
+    },
+    {
+      "name": "walk_debug",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0008. Walk ended or failed. Only set while ch_SceneDebugSwitch is on."
+    },
+    {
+      "name": "sitting",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0010. Character sits."
+    },
+    {
+      "name": "hidden",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0020. ch_SetVisible(0) was the last visibility call."
+    },
+    {
+      "name": "fading",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0040. A fade is running."
+    },
+    {
+      "name": "lowpoly_failed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x0080. The low poly walk clip could not be attached. Never cleared."
+    },
+    {
+      "name": "noise_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x1000. Idle noise animation allowed."
+    },
+    {
+      "name": "noise_attached",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x2000. Idle noise animation attached."
+    },
+    {
+      "name": "crowd_marked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x4000. Marked by a fade in that waits next to this character."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "ch_CreateMesh()",
+      "doc": "A character model is created for a person, animal or cart."
+    },
+    {
+      "id": "separation-push",
+      "label": "separation offset stored",
+      "doc": "Two standing characters overlap and this one gets a small push stored."
+    },
+    {
+      "id": "separation-applied",
+      "label": "ch_UpdatePendingPositions()",
+      "doc": "The stored push was applied to the character's position."
+    },
+    {
+      "id": "anim-event-start",
+      "label": "animation event starts",
+      "doc": "An animation event action starts its clip on the character."
+    },
+    {
+      "id": "sit-down-done",
+      "label": "sit down clip finished",
+      "doc": "The clip that seats the character has finished."
+    },
+    {
+      "id": "anim-event-end",
+      "label": "animation event ends",
+      "doc": "An animation event action finished and released the character."
+    },
+    {
+      "id": "pause",
+      "label": "ch_SetAnimationPaused(1)",
+      "doc": "Game code freezes the character's animation."
+    },
+    {
+      "id": "resume",
+      "label": "ch_SetAnimationPaused(0)",
+      "doc": "Game code lets the frozen character animate again."
+    },
+    {
+      "id": "walk-end-debug",
+      "label": "walk removed with debug switch",
+      "doc": "A walk action was removed while the developer debug switch was on."
+    },
+    {
+      "id": "walk-start",
+      "label": "ch_BuildWalkPath()",
+      "doc": "A walk action computed its path and starts."
+    },
+    {
+      "id": "idle-pass",
+      "label": "ch_Update without action",
+      "doc": "The per frame update visited the character while it had no action."
+    },
+    {
+      "id": "stand-up-done",
+      "label": "ch_ClearSitting()",
+      "doc": "The stand up clip finished and the character is on its feet."
+    },
+    {
+      "id": "hide",
+      "label": "ch_SetVisible(0)",
+      "doc": "Game code makes the character invisible."
+    },
+    {
+      "id": "show",
+      "label": "ch_SetVisible(1)",
+      "doc": "Game code makes the character visible."
+    },
+    {
+      "id": "fade-start",
+      "label": "fade starts",
+      "doc": "A fade in or fade out of the character begins."
+    },
+    {
+      "id": "fade-end",
+      "label": "fade ends",
+      "doc": "The fade of the character reached its end."
+    },
+    {
+      "id": "lowpoly-attach-fail",
+      "label": "low poly clip attach failed",
+      "doc": "The walk clip for the simple model could not be attached."
+    },
+    {
+      "id": "noise-attach",
+      "label": "idle noise clip attached",
+      "doc": "The idle animation was attached to a character with nothing to do."
+    },
+    {
+      "id": "noise-detach",
+      "label": "idle noise clip removed for an action",
+      "doc": "The idle animation was removed because the character got an action."
+    },
+    {
+      "id": "noise-disable",
+      "label": "idle noise attach failed",
+      "doc": "The idle animation could not be attached and is switched off for this character."
+    },
+    {
+      "id": "crowd-mark",
+      "label": "fade in waits next to this character",
+      "doc": "Another character wants to fade in at this character's place and has to wait."
+    },
+    {
+      "id": "crowd-unmark",
+      "label": "own fade starts",
+      "doc": "The character's own fade starts, which clears the waiting mark."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No character",
+      "doc": "Slot is empty."
+    },
+    {
+      "id": "live",
+      "label": "Character exists",
+      "doc": "Every event toggles one bit."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "live",
+      "event": "create",
+      "actions": [
+        "noise_enabled = 1"
+      ],
+      "calls": [
+        "ch_CreateMesh"
+      ],
+      "src": "character_c/ch_CreateMesh.c:150",
+      "doc": "A new character starts with idle animations allowed and all other bits clear."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "separation-push",
+      "actions": [
+        "pending_pos = 1"
+      ],
+      "calls": [
+        "ch_ApplyCharacterSeparation"
+      ],
+      "src": "0x00402f62",
+      "doc": "The character has a push away from a neighbor waiting to be applied."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "separation-applied",
+      "actions": [
+        "pending_pos = 0"
+      ],
+      "src": "character_c/ch_UpdatePendingPositions.c:103",
+      "doc": "The push was applied, so nothing is waiting any more."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "anim-event-start",
+      "actions": [
+        "anim_event = 1"
+      ],
+      "src": "ch_RunAnimationEvent.c:41",
+      "doc": "The character belongs to an animation event until its clip ends."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "sit-down-done",
+      "actions": [
+        "sitting = 1"
+      ],
+      "doc": "Flag 0x2 is cleared on the next line; fire anim-event-end as well.",
+      "src": "ch_RunAnimationEvent.c:63"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "anim-event-end",
+      "actions": [
+        "anim_event = 0"
+      ],
+      "src": "ch_RunAnimationEvent.c:64",
+      "doc": "The animation event released the character."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "pause",
+      "actions": [
+        "paused = 1"
+      ],
+      "src": "ch_animation_camera.c:29",
+      "doc": "The character is frozen and skipped by the per frame update."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "resume",
+      "actions": [
+        "paused = 0"
+      ],
+      "src": "ch_animation_camera.c:37",
+      "doc": "The character animates again."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "walk-end-debug",
+      "actions": [
+        "walk_debug = 1"
+      ],
+      "src": "ch_WalkOnPath.c:91",
+      "doc": "A debug marker records that a walk ended on this character."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "walk-start",
+      "actions": [
+        "walk_debug = 0"
+      ],
+      "src": "ch_BuildWalkPath.c:74",
+      "doc": "A new walk clears the debug marker."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "idle-pass",
+      "actions": [
+        "walk_debug = 0"
+      ],
+      "doc": "Only when the idle avoidance branch does not apply.",
+      "src": "ch_Update.c:97"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "stand-up-done",
+      "actions": [
+        "sitting = 0"
+      ],
+      "src": "ch_ClearSitting.c:33",
+      "doc": "The character no longer counts as sitting."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "hide",
+      "actions": [
+        "hidden = 1"
+      ],
+      "src": "ch_SetVisible.c:63",
+      "doc": "The character disappears from the player's view, because it is not drawn while the bit is set."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "show",
+      "actions": [
+        "hidden = 0"
+      ],
+      "src": "ch_SetVisible.c:60",
+      "doc": "The character is drawn again."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "fade-start",
+      "actions": [
+        "fading = 1"
+      ],
+      "doc": "Also ch_UpdateFade.c:78, which clears flag 0x4000 in the same statement.",
+      "src": "ch_StartFade.c:51"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "fade-end",
+      "actions": [
+        "fading = 0"
+      ],
+      "doc": "The character is now fully visible or fully gone. The fade is over and its bit is cleared, also in ch_UpdateFade.c:108.",
+      "src": "ch_UpdateFades.c:80"
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "lowpoly-attach-fail",
+      "actions": [
+        "lowpoly_failed = 1"
+      ],
+      "src": "character_c/ch_Updatelowpoly.c:356",
+      "doc": "The simple model gets no walk clip for the rest of this character's life."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "noise-attach",
+      "actions": [
+        "noise_attached = 1"
+      ],
+      "src": "ch_Update.c:115",
+      "doc": "The character plays its idle animation."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "noise-detach",
+      "actions": [
+        "noise_attached = 0"
+      ],
+      "src": "ch_Update.c:80",
+      "doc": "The idle animation made room for an action."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "noise-disable",
+      "actions": [
+        "noise_enabled = 0"
+      ],
+      "src": "ch_Update.c:118",
+      "doc": "The character will not get idle animations any more."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "crowd-mark",
+      "actions": [
+        "crowd_marked = 1"
+      ],
+      "src": "ch_UpdateFade.c:90",
+      "doc": "Somebody waits to fade in at this character's place."
+    },
+    {
+      "from": "live",
+      "to": "live",
+      "event": "crowd-unmark",
+      "actions": [
+        "crowd_marked = 0"
+      ],
+      "src": "ch_UpdateFade.c:78",
+      "doc": "The waiting mark is cleared."
+    }
+  ],
+  "notes": [
+    "Bit 0x0200 forces the low poly model (ch_Updatelowpoly.c:271) and bit 0x8000 blocks the idle avoidance walk (ch_Update.c:86). cut_SpawnCombatActor.c:51 sets 0x8000; no writer of 0x0200 was found in the reconstructed C.",
+    "Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation.c:19 and :25 and set by ch_ExecuteAttachAnimation.c:30, bit 0x0004 by ch_SetObjectAnimationPaused.c:19. Those files are outside this slice's candidate list.",
+    "Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:91, :160, :189, ch_UpdateWalkOnPath.c:121, :201, ch_StartWalkAnimation.c:70, ch_BuildWalkPath.c:99, :166.",
+    "ch_ApplyCharacterSeparation is SIZE_MISMATCH; the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.",
+    "GOLD ch_SetVisible also refreshes object lighting when showing."
+  ]
+}

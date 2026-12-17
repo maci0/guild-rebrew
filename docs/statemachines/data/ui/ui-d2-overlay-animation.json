@@ -1,0 +1,146 @@
+{
+  "id": "ui-d2-overlay-animation",
+  "title": "Mouse overlay animation slot",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Owns the single animation slot that follows the mouse. A nonzero resource id replaces the current overlay; 0 frees it and resets the cursor state id to 0.",
+  "stateVar": "d2_OverlayAnimSlotId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetOverlayAnimation.c",
+      "function": "d2_SetOverlayAnimation",
+      "module": "GOLDTL",
+      "va": "0x00473a90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetMouseCursor.c",
+      "function": "d2_SetMouseCursor",
+      "module": "GOLDTL",
+      "va": "0x00473680",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cursor",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_CursorStateId."
+    },
+    {
+      "name": "newCursor",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 64,
+      "doc": "Argument of d2_SetMouseCursor."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d2_SetOverlayAnimation(x, resource != 0)",
+      "doc": "A caller asks for an overlay animation with a given resource."
+    },
+    {
+      "id": "clear",
+      "label": "d2_SetOverlayAnimation(x, 0)",
+      "doc": "A caller asks to remove the overlay, as most dialogs do when they open."
+    },
+    {
+      "id": "cursor",
+      "label": "d2_SetMouseCursor(id)",
+      "doc": "A caller sets the cursor shape id."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No overlay (slot id -1)",
+      "value": "-1",
+      "doc": "Nothing is attached to the mouse pointer."
+    },
+    {
+      "id": "active",
+      "label": "Overlay slot allocated",
+      "doc": "A small animation follows the mouse pointer, for example while the player carries something."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "active",
+      "event": "set",
+      "calls": [
+        "d2_GetResourceData",
+        "d2_AllocAnimationSlot"
+      ],
+      "src": "d2_SetOverlayAnimation.c:18",
+      "doc": "Game code attaches an animation to the mouse pointer."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "set",
+      "calls": [
+        "d2_ClearAnimationSlot",
+        "d2_AllocAnimationSlot"
+      ],
+      "doc": "The old slot is cleared first.",
+      "src": "d2_SetOverlayAnimation.c:14"
+    },
+    {
+      "from": "active",
+      "to": "none",
+      "event": "clear",
+      "actions": [
+        "cursor = 0"
+      ],
+      "calls": [
+        "d2_ClearAnimationSlot"
+      ],
+      "src": "d2_SetOverlayAnimation.c:21",
+      "doc": "The pointer animation is removed and the pointer returns to the normal cursor."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "clear",
+      "actions": [
+        "cursor = 0"
+      ],
+      "src": "d2_SetOverlayAnimation.c:25",
+      "doc": "There was nothing to remove; the cursor is still reset to the normal one."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "cursor",
+      "actions": [
+        "cursor = newCursor"
+      ],
+      "src": "d2_SetMouseCursor.c:5",
+      "doc": "Game code selects a different mouse cursor shape."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "cursor",
+      "actions": [
+        "cursor = newCursor"
+      ],
+      "src": "d2_SetMouseCursor.c:5",
+      "doc": "Game code selects a different mouse cursor shape while the overlay stays."
+    }
+  ],
+  "notes": [
+    "Most dialogs in this slice call d2_SetOverlayAnimation(0, 0) when they open, which drops any drag overlay and resets the cursor.",
+    "d2_AllocAnimationSlot can itself return -1; that case would leave the machine in the no overlay state and is not modelled."
+  ]
+}

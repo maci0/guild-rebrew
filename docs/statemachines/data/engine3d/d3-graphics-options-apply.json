@@ -1,0 +1,242 @@
+{
+  "id": "d3-graphics-options-apply",
+  "title": "Apply graphics options to the engine",
+  "level": 2,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
+      "function": "d3_ApplyGraphicsOptions",
+      "module": "GOLDTL",
+      "va": "0x005e22a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opt_shadow",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 2,
+      "doc": "d3_OptShadowDetail."
+    },
+    {
+      "name": "opt_lod",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "doc": "d3_OptLodHandling."
+    },
+    {
+      "name": "lod_mode",
+      "role": "internal",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "none",
+        "2": "low",
+        "4": "high"
+      },
+      "doc": "d3_LODMode, the engine's model detail mode before and after the call."
+    },
+    {
+      "name": "in_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding or d2_InteriorBuilding is set."
+    },
+    {
+      "name": "in_world_hud",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud."
+    },
+    {
+      "name": "gfx_details",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Low byte of d3_GfxDetails is nonzero."
+    },
+    {
+      "name": "shadow_size",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Shadow texture size passed to d3_ConfigureSceneRenderQuality (0 switches shadows off)."
+    },
+    {
+      "name": "mirror",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_DefaultMirrorFlag."
+    },
+    {
+      "name": "reloaded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Scene resources were reloaded because the LOD mode changed."
+    },
+    {
+      "name": "highlight",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument of d3_SetHighlightMode."
+    }
+  ],
+  "events": [
+    {
+      "id": "apply",
+      "label": "d3_ApplyGraphicsOptions()",
+      "doc": "The player confirmed the graphics options screen, or saved options are applied after loading."
+    },
+    {
+      "id": "step",
+      "label": "next block",
+      "doc": "The same call continues with its next block; no outside stimulus is involved."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Options not being applied",
+      "doc": "The engine runs with the settings of the last apply."
+    },
+    {
+      "id": "shadow",
+      "label": "Shadow detail mapped",
+      "doc": "The shadow option became a shadow texture size and the default character mirror flag."
+    },
+    {
+      "id": "lod",
+      "label": "Model LOD mode applied",
+      "machine": "d3-lod-mode",
+      "doc": "The model detail option was turned into the engine LOD mode; a change forces the world scene to reload its models."
+    },
+    {
+      "id": "quality",
+      "label": "Render quality and fog set",
+      "doc": "Floor mipmapping, texture scale and shadow size were sent to the renderer and outdoor fog distance follows the fog slider."
+    },
+    {
+      "id": "characters",
+      "label": "Character detail applied",
+      "machine": "ch-low-poly-mode",
+      "doc": "World characters got the mirror flag and the low poly stand-in mode from the character detail option."
+    },
+    {
+      "id": "camera",
+      "label": "Camera limits and floor mipmapping set",
+      "doc": "Minimum and maximum camera height presets follow the camera limit option."
+    },
+    {
+      "id": "cleanup",
+      "label": "Unused objects released, highlight set",
+      "doc": "Context 0 was purged of unused scene objects and the hover highlight mode matches the detail option."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "shadow",
+      "event": "apply",
+      "actions": [
+        "shadow_size = opt_shadow == 0 ? 0 : (opt_shadow == 2 ? 0x40 : 0x20)",
+        "mirror = opt_shadow != 2"
+      ],
+      "calls": [
+        "d3_UpdateSceneDetailLevel"
+      ],
+      "doc": "Shadow detail 0 means no shadows, 1 means 0x20 pixel shadow textures, 2 means 0x40 pixel ones. Levels 0 and 1 also set the default mirror flag for characters; level 2 clears it.",
+      "src": "d3_ApplyGraphicsOptions.c:65"
+    },
+    {
+      "from": "shadow",
+      "to": "lod",
+      "event": "step",
+      "actions": [
+        "reloaded = (opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)) != lod_mode",
+        "lod_mode = opt_lod == 0 ? 2 : (opt_lod == 1 ? 4 : 0)"
+      ],
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_ReloadSceneResources"
+      ],
+      "doc": "LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models.",
+      "src": "d3_ApplyGraphicsOptions.c:81"
+    },
+    {
+      "from": "lod",
+      "to": "quality",
+      "event": "step",
+      "calls": [
+        "d3_ConfigureSceneRenderQuality"
+      ],
+      "doc": "The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent.",
+      "src": "d3_ApplyGraphicsOptions.c:94"
+    },
+    {
+      "from": "quality",
+      "to": "characters",
+      "event": "step",
+      "calls": [
+        "ch_SetLowPolyMode"
+      ],
+      "doc": "All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option.",
+      "src": "d3_ApplyGraphicsOptions.c:98"
+    },
+    {
+      "from": "characters",
+      "to": "camera",
+      "event": "step",
+      "calls": [
+        "d3_SetCameraHeightFraction",
+        "d3_SetFloorMipmapping"
+      ],
+      "doc": "Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs.",
+      "src": "d3_ApplyGraphicsOptions.c:104"
+    },
+    {
+      "from": "camera",
+      "to": "cleanup",
+      "event": "step",
+      "actions": [
+        "highlight = gfx_details"
+      ],
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_ReleaseUnusedSceneObjects",
+        "d3_SetHighlightMode"
+      ],
+      "doc": "In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on.",
+      "src": "d3_ApplyGraphicsOptions.c:112"
+    },
+    {
+      "from": "cleanup",
+      "to": "idle",
+      "event": "step",
+      "calls": [
+        "d3_SetGammaParams"
+      ],
+      "doc": "Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device.",
+      "src": "d3_ApplyGraphicsOptions.c:122"
+    }
+  ],
+  "notes": [
+    "No GOLD address is recorded for this function."
+  ]
+}

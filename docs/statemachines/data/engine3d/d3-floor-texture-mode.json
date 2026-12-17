@@ -1,0 +1,99 @@
+{
+  "id": "d3-floor-texture-mode",
+  "title": "GOLD floor texture mode switch",
+  "level": 4,
+  "parent": "d3-floor-chunk-lod",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "A global byte (GOLD 0x0063373c) holds the floor texture mode, set from the floor mipmapping option. A change reloads the floor texture slot and refreshes the textures of the current floor and of every other scene context floor.",
+  "sources": [
+    {
+      "function": "d3_SetFloorTextureMode",
+      "file": "src/Develop/Units/d3/d3_SetFloorTextureMode.c",
+      "module": "GOLD",
+      "va": "0x0043f930",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "c",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Requested mode byte."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Stored mode byte."
+    },
+    {
+      "name": "refreshes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Refresh passes run."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d3_SetFloorTextureMode(c)",
+      "doc": "The floor mipmapping option was applied from the options menu or at startup."
+    }
+  ],
+  "initial": "steady",
+  "states": [
+    {
+      "id": "steady",
+      "label": "Textures match mode",
+      "doc": "All terrain textures were loaded with the stored mipmapping mode."
+    },
+    {
+      "id": "refresh",
+      "label": "Refreshing floors",
+      "doc": "Walks the context slots from 0x00fd7c4c in steps of 0x3e0 and skips the current floor, which was refreshed first."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "steady",
+      "to": "refresh",
+      "event": "set",
+      "guard": "c != mode",
+      "actions": [
+        "mode = c",
+        "refreshes++"
+      ],
+      "calls": [
+        "d3_ReloadFloorTextureSlot",
+        "d3_RefreshFloorTexturesIfPresent"
+      ],
+      "src": "d3_SetFloorTextureMode.c:18",
+      "doc": "The option changed: terrain textures are reloaded for the town map in view and for every other loaded scene context."
+    },
+    {
+      "from": "steady",
+      "to": "steady",
+      "event": "set",
+      "src": "d3_SetFloorTextureMode.c:14",
+      "doc": "The option is unchanged: nothing is reloaded."
+    },
+    {
+      "from": "refresh",
+      "to": "steady",
+      "src": "d3_SetFloorTextureMode.c:27",
+      "doc": "All floors have their textures in the new mode."
+    }
+  ],
+  "notes": [
+    "Callers: d3_SetTextureQuality and d2_RunIntroCutsceneGate (d3_OptFloorMipmapping). Only a GOLD address is listed."
+  ]
+}

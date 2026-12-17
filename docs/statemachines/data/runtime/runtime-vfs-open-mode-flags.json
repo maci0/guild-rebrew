@@ -1,0 +1,246 @@
+{
+  "id": "runtime-vfs-open-mode-flags",
+  "title": "Open mode letters",
+  "level": 4,
+  "parent": "runtime-vfs-stream-lifecycle",
+  "subsystem": "runtime",
+  "kind": "flags",
+  "summary": "vfs_Tfopen reads its mode string one letter at a time, ignoring case and unknown letters. The letters set three options: direction (R or W), binary or text (B or T) and gzip layer on or off (Z or N). Later letters override earlier ones.",
+  "sources": [
+    {
+      "function": "vfs_Tfopen",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042ff50",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "vfs_OpenStream",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x00430cb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "binary",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Binary access. Stored in bit 1 of the stream mode byte."
+    },
+    {
+      "name": "packed",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "gzip layer in use. Stored in bit 3 of the stream mode byte."
+    },
+    {
+      "name": "read",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Direction. Stored in bit 0 of the stream mode byte."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "Start of a mode string",
+      "doc": "A new vfs_Tfopen call starts from the defaults."
+    },
+    {
+      "id": "letter-r",
+      "label": "Letter R",
+      "doc": "Open for reading."
+    },
+    {
+      "id": "letter-w",
+      "label": "Letter W",
+      "doc": "Open for writing."
+    },
+    {
+      "id": "letter-b",
+      "label": "Letter B",
+      "doc": "Binary access."
+    },
+    {
+      "id": "letter-t",
+      "label": "Letter T",
+      "doc": "Text access."
+    },
+    {
+      "id": "letter-z",
+      "label": "Letter Z",
+      "doc": "gzip layer on."
+    },
+    {
+      "id": "letter-n",
+      "label": "Letter N",
+      "doc": "gzip layer off."
+    }
+  ],
+  "initial": "read-mode",
+  "states": [
+    {
+      "id": "read-mode",
+      "label": "Read",
+      "value": "read == 1",
+      "doc": "The file will be looked up in the directory tree and opened for reading. This is the default without any letter."
+    },
+    {
+      "id": "write-mode",
+      "label": "Write",
+      "value": "read == 0",
+      "doc": "The file will be created on disk below the data root, with missing folders made first."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "read-mode",
+      "to": "read-mode",
+      "event": "begin",
+      "actions": [
+        "read = 1",
+        "binary = 1",
+        "packed = 1"
+      ],
+      "doc": "Defaults for a new call: read, binary, gzip layer on.",
+      "src": "0x0042ff90"
+    },
+    {
+      "from": "write-mode",
+      "to": "read-mode",
+      "event": "begin",
+      "actions": [
+        "read = 1",
+        "binary = 1",
+        "packed = 1"
+      ],
+      "doc": "Defaults for a new call: read, binary, gzip layer on.",
+      "src": "0x0042ff90"
+    },
+    {
+      "from": "read-mode",
+      "to": "write-mode",
+      "event": "letter-w",
+      "actions": [
+        "read = 0"
+      ],
+      "doc": "W switches the call to writing.",
+      "src": "0x0042ffe5"
+    },
+    {
+      "from": "write-mode",
+      "to": "write-mode",
+      "event": "letter-w",
+      "doc": "A repeated W changes nothing.",
+      "src": "0x0042ffe5"
+    },
+    {
+      "from": "write-mode",
+      "to": "read-mode",
+      "event": "letter-r",
+      "actions": [
+        "read = 1"
+      ],
+      "doc": "R after W switches the call back to reading.",
+      "src": "0x0042ffda"
+    },
+    {
+      "from": "read-mode",
+      "to": "read-mode",
+      "event": "letter-r",
+      "doc": "A repeated R changes nothing.",
+      "src": "0x0042ffda"
+    },
+    {
+      "from": "read-mode",
+      "to": "read-mode",
+      "event": "letter-b",
+      "actions": [
+        "binary = 1"
+      ],
+      "doc": "B asks for binary access, the default.",
+      "src": "0x0042ffcc"
+    },
+    {
+      "from": "read-mode",
+      "to": "read-mode",
+      "event": "letter-t",
+      "actions": [
+        "binary = 0"
+      ],
+      "doc": "T asks for text access with line end translation. It is refused later for archive members.",
+      "src": "0x0042ffde"
+    },
+    {
+      "from": "read-mode",
+      "to": "read-mode",
+      "event": "letter-z",
+      "actions": [
+        "packed = 1"
+      ],
+      "doc": "Z routes the file through the gzip layer, the default.",
+      "src": "0x0042ffe9"
+    },
+    {
+      "from": "read-mode",
+      "to": "read-mode",
+      "event": "letter-n",
+      "actions": [
+        "packed = 0"
+      ],
+      "doc": "N turns the gzip layer off, so the bytes on disk are read or written as they are.",
+      "src": "0x0042ffd3"
+    },
+    {
+      "from": "write-mode",
+      "to": "write-mode",
+      "event": "letter-b",
+      "actions": [
+        "binary = 1"
+      ],
+      "doc": "B asks for binary access, the default.",
+      "src": "0x0042ffcc"
+    },
+    {
+      "from": "write-mode",
+      "to": "write-mode",
+      "event": "letter-t",
+      "actions": [
+        "binary = 0"
+      ],
+      "doc": "T asks for text access with line end translation. It is refused later for archive members.",
+      "src": "0x0042ffde"
+    },
+    {
+      "from": "write-mode",
+      "to": "write-mode",
+      "event": "letter-z",
+      "actions": [
+        "packed = 1"
+      ],
+      "doc": "Z routes the file through the gzip layer, the default.",
+      "src": "0x0042ffe9"
+    },
+    {
+      "from": "write-mode",
+      "to": "write-mode",
+      "event": "letter-n",
+      "actions": [
+        "packed = 0"
+      ],
+      "doc": "N turns the gzip layer off, so the bytes on disk are read or written as they are.",
+      "src": "0x0042ffd3"
+    }
+  ],
+  "notes": [
+    "The letter switch is a jump table at 0x00430540 with the index bytes at 0x0043055c, applied to toupper of each character.",
+    "vfs_OpenStream knows only R, W, Z and N (vfs.c:2845). There Z and N also switch off the gzip header autodetection of read streams.",
+    "Fast chunk and net save code use \"rb\"."
+  ]
+}

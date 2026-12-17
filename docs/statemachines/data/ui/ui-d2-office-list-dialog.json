@@ -1,0 +1,408 @@
+{
+  "id": "ui-d2-office-list-dialog",
+  "title": "Office list dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal person picker for an office kind (Amt). Each rebuild collects up to 8 rows for the office kind, computes four status texts per person and draws the grid. The loop has a list mode and a detail mode (sel) that is active while the input flag at 0x14ce8e8 is held on a row. A left click on a row returns the person, or runs the caller's callback when one was passed.",
+  "stateVar": "sel (esp+0x1c, ebx)",
+  "sources": [
+    {
+      "function": "d2_RunOfficeListDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005cadc0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "office_kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 9,
+      "values": {
+        "0": "slots with kind byte 5, 6 or 7",
+        "1": "amt_FindOfficeSlotsByKind(kind, 6)",
+        "7": "amt_CollectOfficeGroup7(0, 6)",
+        "8": "amt_FindOfficeSlotsByKind(8, 5)",
+        "9": "invalid"
+      },
+      "doc": "First argument. Selects the row source."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 8,
+      "doc": "Rows found by the rebuild."
+    },
+    {
+      "name": "row_has_ent",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The row under the cursor has a person record pointer."
+    },
+    {
+      "name": "row_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The first word of that person record is not 0xffff."
+    },
+    {
+      "name": "has_cb",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The fifth argument (callback) is not null."
+    },
+    {
+      "name": "cb_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Return value of the callback."
+    },
+    {
+      "name": "sel",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Detail mode. The header shows text 0xa0 with the person instead of the office title (officeKind + 0x12b2)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "null",
+        "1": "clicked person record"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunOfficeListDialog(officeKind, arg1, titleId, fallbackTitleId, cb)",
+      "doc": "The game calls the function and the screen or dialog opens."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog. 0x14ce8e0 is nonzero. Tested first, skips all other input."
+    },
+    {
+      "id": "hold-on-row",
+      "label": "Flag 0x14ce8e8 held on a row",
+      "doc": "The player holds a button down on a person card to inspect that person. The C source names the flag io_MiddleButtonHeld. d2_CurrentElementId equals the row's h2 handle."
+    },
+    {
+      "id": "release",
+      "label": "Flag 0x14ce8e8 clear",
+      "doc": "The player lets go of the button that was held on a person card."
+    },
+    {
+      "id": "click-row",
+      "label": "Left press on a row",
+      "doc": "The player left clicks a person card to pick that person. io_LeftButtonPressed (0x14ce8d8) is set, d2_DialogButtonAction (0x100f1dc) is not -1 and d2_CurrentElementId equals the row's h1 handle."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen and the function has not been called."
+    },
+    {
+      "id": "rebuild",
+      "label": "Rebuild rows",
+      "kind": "choice",
+      "doc": "The list of people for the office is collected again and the grid of person cards is redrawn. Runs when the redraw flag (esi) is set: headers on pages 2 and 3, clear page 1, collect rows, compute texts, draw d2_DrawOfficeCandidateGrid (kinds 1 to 6 and 8) or d2_DrawPersonCardGrid (kinds 0 and 7).",
+      "machine": "ui-d2-office-list-dialog-row-status"
+    },
+    {
+      "id": "list",
+      "label": "List mode",
+      "value": "0",
+      "doc": "The player sees the people tied to the office and can pick one. sel = 0. Frame mask 0x657c7."
+    },
+    {
+      "id": "detail",
+      "label": "Detail mode",
+      "value": "1",
+      "doc": "The player is holding the button on one person, and the header names that person instead of the office. sel = 1 while the flag stays held."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The picker is gone and the caller receives the picked person, or nothing. d2_DestroyForm, returns the result."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "There was nobody to list, so the picker closes at once without a pick. Sets d2_DialogCloseRequested, runs main_RunFrameLoop once, destroys the form and returns null."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "rebuild",
+      "event": "enter",
+      "actions": [
+        "sel = 0",
+        "result = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005caddf",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows"
+      ],
+      "doc": "A caller needs the player to pick a person tied to an office (Amt), and the picker opens."
+    },
+    {
+      "from": "rebuild",
+      "to": "rejected",
+      "guard": "office_kind < 0 || office_kind > 8",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "0x005cafa5",
+      "doc": "The office kind is outside the known kinds 0 to 8, so there is no list to show."
+    },
+    {
+      "from": "rebuild",
+      "to": "rejected",
+      "guard": "count == 0",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "0x005caff1",
+      "calls": [
+        "main_RunFrameLoop",
+        "d2_DestroyForm"
+      ],
+      "doc": "Nobody was found for this office kind, so there is nothing to pick."
+    },
+    {
+      "from": "rebuild",
+      "to": "detail",
+      "guard": "sel",
+      "src": "0x005cae1f",
+      "calls": [
+        "io_AppendText",
+        "d2_DrawOfficeCandidateGrid",
+        "d2_DrawPersonCardGrid"
+      ],
+      "doc": "The grid is drawn with the inspected person's name in the header."
+    },
+    {
+      "from": "rebuild",
+      "to": "list",
+      "src": "0x005cae1f",
+      "calls": [
+        "io_AppendText",
+        "d2_DrawOfficeCandidateGrid",
+        "d2_DrawPersonCardGrid"
+      ],
+      "doc": "The grid is drawn with the office title in the header."
+    },
+    {
+      "from": "*",
+      "to": "list",
+      "event": "right-click",
+      "guard": "!sel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005cb265",
+      "doc": "The player cancels the picker with the right mouse button."
+    },
+    {
+      "from": "*",
+      "to": "detail",
+      "event": "right-click",
+      "guard": "sel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005cb265",
+      "doc": "The player cancels the picker with the right mouse button while inspecting a person."
+    },
+    {
+      "from": "list",
+      "to": "rebuild",
+      "event": "hold-on-row",
+      "guard": "count > 0 && row_has_ent",
+      "actions": [
+        "sel = row_valid",
+        "result = 0"
+      ],
+      "src": "0x005cb2db",
+      "doc": "The player holds the button on a person card to inspect that person. A row whose record starts with 0xffff still forces a redraw but stays in list mode."
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "hold-on-row",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "0x005cb282",
+      "doc": "The button is held but not on a usable card, so nobody is inspected. The result is cleared whenever the flag is held in list mode."
+    },
+    {
+      "from": "detail",
+      "to": "rebuild",
+      "event": "release",
+      "actions": [
+        "sel = 0"
+      ],
+      "src": "0x005cb306",
+      "doc": "The player lets go and the header returns to the office title."
+    },
+    {
+      "from": "list",
+      "to": "rebuild",
+      "event": "click-row",
+      "guard": "count > 0 && has_cb && row_valid",
+      "actions": [
+        "result = cb_result"
+      ],
+      "src": "0x005cb3a9",
+      "calls": [
+        "d2_SetFormVisibility",
+        "cb"
+      ],
+      "doc": "The player picks a person and the caller's follow-up dialog runs for that person. The form is hidden around the callback. The dialog stays open."
+    },
+    {
+      "from": "list",
+      "to": "rebuild",
+      "event": "click-row",
+      "guard": "count > 0 && row_valid",
+      "actions": [
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "0x005cb38a",
+      "doc": "The player picks a person. The picker closes and hands that person to the caller."
+    },
+    {
+      "from": "list",
+      "to": "rebuild",
+      "event": "click-row",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "0x005cb371",
+      "doc": "The clicked card has no real person behind it (a vacant seat), so nothing is picked. Row record starts with 0xffff: sel and the detail person are cleared."
+    },
+    {
+      "from": "detail",
+      "to": "rebuild",
+      "event": "click-row",
+      "guard": "has_cb && row_valid",
+      "actions": [
+        "result = cb_result"
+      ],
+      "src": "0x005cb3a9",
+      "calls": [
+        "d2_SetFormVisibility",
+        "cb"
+      ],
+      "doc": "The player picks the inspected person and the caller's follow-up dialog runs for that person."
+    },
+    {
+      "from": "detail",
+      "to": "rebuild",
+      "event": "click-row",
+      "guard": "row_valid",
+      "actions": [
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "0x005cb38a",
+      "doc": "The player picks a person while inspecting. The picker closes and hands that person to the caller."
+    },
+    {
+      "from": "detail",
+      "to": "rebuild",
+      "event": "click-row",
+      "actions": [
+        "result = 0",
+        "sel = 0"
+      ],
+      "src": "0x005cb371",
+      "doc": "The clicked card has no real person behind it, so nothing is picked and inspection ends."
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005cb3da",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "A pick or cancel happened, so the picker window is removed."
+    },
+    {
+      "from": "detail",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005cb3da",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "A pick or cancel happened during inspection, so the picker window is removed."
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "frame",
+      "src": "0x005cb3da",
+      "doc": "Nothing ended the picker this frame; the list stays on screen."
+    },
+    {
+      "from": "detail",
+      "to": "detail",
+      "event": "frame",
+      "src": "0x005cb3da",
+      "doc": "Nothing ended the picker this frame; the inspected view stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005cadc0 and GOLDDETL 0x005ac850 are SIZE_MISMATCH. All transitions were read from the GOLDTL listing. The C body shows the same branches.",
+    "In list mode a click is only handled while flag 0x14ce8e8 is clear. In detail mode it is only handled while the flag is held, because a clear flag leaves detail mode first (0x005cb302).",
+    "A click whose element matches no row handle still sets the redraw flag (0x005cb3cb). This is modeled only through the click-row transitions.",
+    "The meaning of 0x14ce8e8 is taken from the C name io_MiddleButtonHeld and was not checked against the input code.",
+    "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "ui-d2-gesetzbuch-info-dialog",
+ "title": "Gesetzbuch law info box",
+ "level": 3,
+ "parent": "ui-d2-gesetzbuch-dialog",
+ "subsystem": "ui",
+ "kind": "lifecycle",
+ "summary": "Info box for one law: heading and current value (text id + 1) and explanation (text id + 2). It only waits for a right click.",
+ "sources": [
+  {
+   "function": "d2_RunGesetzbuchInfoDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunGesetzbuchInfoDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005ce710",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunGesetzbuchInfoDialog(textId, value)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "shown",
+   "label": "Info shown",
+   "doc": "Form Gesetze\\Gesetzbuch_Info with the two texts."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "The form is destroyed."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "shown",
+   "event": "open",
+   "calls": [
+    "d2_LoadForm",
+    "d2_CenterDialogWindows",
+    "io_AppendText"
+   ],
+   "doc": "A law line was clicked in the law book.",
+   "src": "d2_RunGesetzbuchInfoDialog.c:19"
+  },
+  {
+   "from": "shown",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunGesetzbuchInfoDialog.c:26"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Loop flags 0x677c7."
+ ]
+}

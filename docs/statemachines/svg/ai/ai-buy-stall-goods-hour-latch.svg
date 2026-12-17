@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 506" width="428" height="506" role="img" aria-labelledby="t d" data-machine="ai-buy-stall-goods-hour-latch" data-body="0 74 428 432">
+<title id="t">Upkeep purchase hour latch (f_1b4 bit 0x400)</title><desc id="d">Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purchase logic once in each of the game hours 7, 12 and 18. The bit is set on the first call in such an hour and cleared by any call in another hour.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="428" height="506" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · ai · 2 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Upkeep purchase hour latch (f_1b4 b…</text>
+<line class="fa-rule" x1="24" y1="66" x2="198" y2="66"/><line class="fa-rule" x1="230" y1="66" x2="404" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="214.0" cy="66.0" r="7"/><circle cx="214.0" cy="66.0" r="2.4"/><line x1="221.0" y1="66.0" x2="224.0" y2="66.0"/><line x1="218.9" y1="70.9" x2="221.1" y2="73.1"/><line x1="214.0" y1="73.0" x2="214.0" y2="76.0"/><line x1="209.1" y1="70.9" x2="206.9" y2="73.1"/><line x1="207.0" y1="66.0" x2="204.0" y2="66.0"/><line x1="209.1" y1="61.1" x2="206.9" y2="58.9"/><line x1="214.0" y1="59.0" x2="214.0" y2="56.0"/><line x1="218.9" y1="61.1" x2="221.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M396.0,146.0 C396.0,146.0 383.9,168.0 275.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M396.0,146.0 C396.0,146.0 383.9,168.0 275.0,192.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M196.0,206.7 C186.0,206.7 183.0,210.3 183.0,214.0 C183.0,217.7 186.0,221.3 196.0,221.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M196.0,206.7 C186.0,206.7 183.0,210.3 183.0,214.0 C183.0,217.7 186.0,221.3 196.0,221.3"/>
+<rect class="fa-lbg" x="108.0" y="190.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="144.0" y="204.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="144.0" y="218.0" text-anchor="middle">[done]</text>
+<text class="fa-ac" x="144.0" y="232.0" text-anchor="middle">/ ran = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M204.0,379.6 C194.0,379.6 191.0,381.8 191.0,384.0 C191.0,386.2 194.0,388.4 204.0,388.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M204.0,379.6 C194.0,379.6 191.0,381.8 191.0,384.0 C191.0,386.2 194.0,388.4 204.0,388.4"/>
+<rect class="fa-lbg" x="116.0" y="360.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="152.0" y="374.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="152.0" y="388.0" text-anchor="middle">[done]</text>
+<text class="fa-ac" x="152.0" y="402.0" text-anchor="middle">/ ran = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M236.0,54.0 C236.0,76.0 236.0,99.0 236.0,122.0 C236.0,145.0 236.0,168.0 236.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,54.0 C236.0,76.0 236.0,99.0 236.0,122.0 C236.0,145.0 236.0,168.0 236.0,192.0"/>
+<rect class="fa-lbg" x="113.0" y="98.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="235.5" y="112.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="235.5" y="126.0" text-anchor="middle">[hour != 7 &amp;&amp; hour != 0xc &amp;&amp; hour …]</text>
+<text class="fa-ac" x="235.5" y="140.0" text-anchor="middle">/ ran = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M204.0,370.8 C102.0,370.8 99.0,377.4 99.0,384.0 C99.0,390.6 102.0,397.2 204.0,397.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M204.0,370.8 C102.0,370.8 99.0,377.4 99.0,384.0 C99.0,390.6 102.0,397.2 204.0,397.2"/>
+<rect class="fa-lbg" x="24.0" y="367.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="60.0" y="381.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="60.0" y="395.0" text-anchor="middle">/ ran = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M256.0,236.0 C256.0,260.0 256.0,279.5 256.0,299.0 C256.0,318.5 256.0,338.0 256.0,362.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M256.0,236.0 C256.0,260.0 256.0,279.5 256.0,299.0 C256.0,318.5 256.0,338.0 256.0,362.0"/>
+<rect class="fa-lbg" x="220.0" y="282.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="256.0" y="296.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="256.0" y="310.0" text-anchor="middle">/ ran = 1</text>
+</g>
+<circle class="fa-dot" cx="396" cy="138" r="6"/>
+<g class="fa-any"><rect x="194" y="24" width="84" height="30" rx="15"/><text x="236" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="clear">
+<rect x="196" y="192" width="119" height="44" rx="22"/>
+<text x="255.5" y="219" text-anchor="middle">Bit clear</text>
+</g>
+<g class="fa-state" data-id="set">
+<rect x="204" y="362" width="104" height="44" rx="22"/>
+<text x="256" y="389" text-anchor="middle">Bit set</text>
+</g>
+</g></svg>

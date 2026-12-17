@@ -1,0 +1,152 @@
+{
+  "id": "network-overview",
+  "title": "Network overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "network",
+  "kind": "dispatcher",
+  "summary": "Connections between client and server, the search for servers on the local network and the buffer that moves the savegame.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "function": "nt_ConnectTcp",
+      "module": "GOLDTL",
+      "va": "0x00420db0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_InitBroadcastSocket.c",
+      "function": "nt_InitBroadcastSocket",
+      "module": "GOLDTL",
+      "va": "0x00402220",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_ListenForServerAnnouncements.c",
+      "function": "nt_ListenForServerAnnouncements",
+      "module": "GOLDTL",
+      "va": "0x00402370",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-net-client-connection",
+      "label": "Client TCP connection to the server",
+      "doc": "The client connects to a server or loses it: Client TCP connection to the server."
+    },
+    {
+      "id": "to-net-broadcast-socket",
+      "label": "Client UDP broadcast socket",
+      "doc": "A hosting client opens its broadcast socket: Client UDP broadcast socket."
+    },
+    {
+      "id": "to-net-server-discovery",
+      "label": "LAN server discovery",
+      "doc": "A player looks for games on the local network: LAN server discovery."
+    },
+    {
+      "id": "to-net-download-state",
+      "label": "Server download state",
+      "doc": "A savegame is moved through the server: Server download state (DOWNLOAD_STATE)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No traffic",
+      "doc": "No socket changes its state."
+    },
+    {
+      "id": "net-client-connection",
+      "label": "Client TCP connection to the server",
+      "doc": "The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown.",
+      "machine": "net-client-connection"
+    },
+    {
+      "id": "net-broadcast-socket",
+      "label": "Client UDP broadcast socket",
+      "doc": "A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.",
+      "machine": "net-broadcast-socket"
+    },
+    {
+      "id": "net-server-discovery",
+      "label": "LAN server discovery",
+      "doc": "How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds.",
+      "machine": "net-server-discovery"
+    },
+    {
+      "id": "net-download-state",
+      "label": "Server download state",
+      "doc": "The server's buffer for the savegame that travels from the host through the server to the other clients. srv_LoadBuf fills it from the host's upload, srv_RecvGame parses it, the send loop of ServerMainThread reads it for each client and then frees it.",
+      "machine": "net-download-state"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "net-client-connection",
+      "event": "to-net-client-connection",
+      "doc": "The client connects to a server or loses it."
+    },
+    {
+      "from": "net-client-connection",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client TCP connection to the server has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "net-broadcast-socket",
+      "event": "to-net-broadcast-socket",
+      "doc": "A hosting client opens its broadcast socket."
+    },
+    {
+      "from": "net-broadcast-socket",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client UDP broadcast socket has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "net-server-discovery",
+      "event": "to-net-server-discovery",
+      "doc": "A player looks for games on the local network."
+    },
+    {
+      "from": "net-server-discovery",
+      "to": "idle",
+      "event": "done",
+      "doc": "LAN server discovery has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "net-download-state",
+      "event": "to-net-download-state",
+      "doc": "A savegame is moved through the server."
+    },
+    {
+      "from": "net-download-state",
+      "to": "idle",
+      "event": "done",
+      "doc": "Server download state has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

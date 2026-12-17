@@ -1,0 +1,88 @@
+{
+  "id": "he-tick-event-deals",
+  "title": "Event deal countdown",
+  "level": 3,
+  "parent": "actions-overview",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Life of one event deal record (stride 0xa4, 256 records). Each call of he_TickEventDeals decrements the record's countdown byte and clears the dword 4 bytes before it when the countdown reaches exactly zero.",
+  "stateVar": "deal.countdown",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_TickEventDeals.c",
+      "function": "he_TickEventDeals",
+      "module": "GOLDTL",
+      "va": "0x00546ed0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "countdown",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "doc": "Signed countdown byte of the record. 3 is a placeholder; he_AddEventDeal sets the real value.",
+      "min": -128,
+      "max": 127
+    }
+  ],
+  "events": [
+    {
+      "id": "round",
+      "label": "he_TickEventDeals()",
+      "doc": "One call from gm_RunRoundUpdate (also called once from gm_InitGameSession)."
+    }
+  ],
+  "initial": "active",
+  "states": [
+    {
+      "id": "active",
+      "label": "Deal active",
+      "doc": "The dword before the countdown byte is nonzero."
+    },
+    {
+      "id": "expired",
+      "label": "Deal expired",
+      "doc": "The dword before the countdown byte was set to 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "active",
+      "to": "expired",
+      "event": "round",
+      "guard": "countdown - 1 == 0",
+      "actions": [
+        "countdown--"
+      ],
+      "src": "he_TickEventDeals.c:23",
+      "doc": "The deal's last round is over. Its id field is zeroed, which marks the offer as gone."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "round",
+      "actions": [
+        "countdown--"
+      ],
+      "src": "he_TickEventDeals.c:22",
+      "doc": "A round passes and the deal offer stays valid for one round less."
+    },
+    {
+      "from": "expired",
+      "to": "expired",
+      "event": "round",
+      "guard": "countdown > -128",
+      "actions": [
+        "countdown--"
+      ],
+      "doc": "The byte keeps counting down below zero; nothing is cleared.",
+      "src": "he_TickEventDeals.c:22"
+    }
+  ],
+  "notes": [
+    "The comparison is an exact == 0 test on a signed char. An expired or unused record wraps after 256 calls and has its dword cleared again, which has no visible effect. The simulator stops at -128.",
+    "Record addresses differ by edition: first countdown byte at 0x7d2024 (GOLDTL), 0x74e1e4 (GOLD), 0x77a3a4 (GOLDDETL)."
+  ]
+}

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 572" width="927" height="572" role="img" aria-labelledby="t d" data-machine="action-building-damage-event" data-body="0 74 927 498">
+<title id="t">Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)</title><desc id="d">Mercenaries maraud and damage a building of a house. One-shot event, kind 0x58, HE_EVT_SOELDNER_MARODIEREN (marauding mercenaries) in he_ActionNames. The create handler drops the event with probability 1/2. Otherwise, when due, it picks one random building of category 6 owned by the house, lowers its condition by 50 and tells the owner if the owner slot has entity state 6.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="927" height="572" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · actions · 5 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)</text>
+<line class="fa-rule" x1="24" y1="66" x2="447.5" y2="66"/><line class="fa-rule" x1="479.5" y1="66" x2="903" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="463.5" cy="66.0" r="7"/><circle cx="463.5" cy="66.0" r="2.4"/><line x1="470.5" y1="66.0" x2="473.5" y2="66.0"/><line x1="468.4" y1="70.9" x2="470.6" y2="73.1"/><line x1="463.5" y1="73.0" x2="463.5" y2="76.0"/><line x1="458.6" y1="70.9" x2="456.4" y2="73.1"/><line x1="456.5" y1="66.0" x2="453.5" y2="66.0"/><line x1="458.6" y1="61.1" x2="456.4" y2="58.9"/><line x1="463.5" y1="59.0" x2="463.5" y2="56.0"/><line x1="468.4" y1="61.1" x2="470.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M221.0,40.0 C221.0,40.0 221.0,62.0 221.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M221.0,40.0 C221.0,40.0 221.0,62.0 221.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M192.0,128.0 C67.0,150.0 67.0,161.0 67.0,170.0 C67.0,179.0 67.0,186.0 67.0,193.0 C67.0,200.0 67.0,207.0 67.0,225.2 C67.0,243.3 67.0,272.7 67.0,293.2 C67.0,313.7 67.0,325.3 67.0,337.0 C67.0,348.7 67.0,360.3 67.0,373.4 C67.0,386.5 67.0,401.0 164.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M192.0,128.0 C67.0,150.0 67.0,161.0 67.0,170.0 C67.0,179.0 67.0,186.0 67.0,193.0 C67.0,200.0 67.0,207.0 67.0,225.2 C67.0,243.3 67.0,272.7 67.0,293.2 C67.0,313.7 67.0,325.3 67.0,337.0 C67.0,348.7 67.0,360.3 67.0,373.4 C67.0,386.5 67.0,401.0 164.0,430.0"/>
+<rect class="fa-lbg" x="24.0" y="241.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="66.5" y="255.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="66.5" y="269.0" text-anchor="middle">[roll_drop]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M250.0,128.0 C250.0,150.0 250.0,166.0 250.0,182.0 C250.0,198.0 250.0,214.0 250.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M250.0,128.0 C250.0,150.0 250.0,166.0 250.0,182.0 C250.0,198.0 250.0,214.0 250.0,236.0"/>
+<rect class="fa-lbg" x="222.0" y="172.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="249.5" y="186.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M639.0,128.0 C639.0,150.0 639.0,160.5 639.0,169.3 C639.0,178.0 639.0,185.0 639.0,194.0 C639.0,203.0 639.0,214.0 816.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M639.0,128.0 C639.0,150.0 639.0,160.5 639.0,169.3 C639.0,178.0 639.0,185.0 639.0,194.0 C639.0,203.0 639.0,214.0 816.0,236.0"/>
+<rect class="fa-lbg" x="611.0" y="172.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="638.5" y="186.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M611.0,128.0 C573.0,150.0 573.0,161.0 573.0,170.0 C573.0,179.0 573.0,186.0 573.0,194.7 C573.0,203.5 573.0,214.0 573.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M611.0,128.0 C573.0,150.0 573.0,161.0 573.0,170.0 C573.0,179.0 573.0,186.0 573.0,194.7 C573.0,203.5 573.0,214.0 573.0,236.0"/>
+<rect class="fa-lbg" x="549.0" y="172.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="573.0" y="186.0" text-anchor="middle">abort</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M816.0,280.0 C379.0,302.0 379.0,313.0 379.0,322.5 C379.0,332.0 379.0,340.0 379.0,348.0 C379.0,356.0 379.0,364.0 379.0,375.3 C379.0,386.5 379.0,401.0 250.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M816.0,280.0 C379.0,302.0 379.0,313.0 379.0,322.5 C379.0,332.0 379.0,340.0 379.0,348.0 C379.0,356.0 379.0,364.0 379.0,375.3 C379.0,386.5 379.0,401.0 250.0,430.0"/>
+<rect class="fa-lbg" x="358.0" y="338.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="378.5" y="352.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M447.0,250.7 C437.0,250.7 434.0,254.3 434.0,258.0 C434.0,261.7 437.0,265.3 447.0,265.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M447.0,250.7 C437.0,250.7 434.0,254.3 434.0,258.0 C434.0,261.7 437.0,265.3 447.0,265.3"/>
+<rect class="fa-lbg" x="390.0" y="248.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="410.5" y="262.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M286.0,280.0 C286.0,302.0 286.0,319.5 286.0,334.1 C286.0,348.7 286.0,360.3 286.0,373.4 C286.0,386.5 286.0,401.0 221.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M286.0,280.0 C286.0,302.0 286.0,319.5 286.0,334.1 C286.0,348.7 286.0,360.3 286.0,373.4 C286.0,386.5 286.0,401.0 221.0,430.0"/>
+<rect class="fa-lbg" x="227.0" y="324.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="285.5" y="338.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="285.5" y="352.0" text-anchor="middle">[candidates &gt; 0]</text>
+<text class="fa-ac" x="285.5" y="366.0" text-anchor="middle">/ damaged = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M213.0,280.0 C193.0,302.0 193.0,313.0 193.0,324.9 C193.0,336.8 193.0,349.7 193.0,365.7 C193.0,381.7 193.0,401.0 193.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,280.0 C193.0,302.0 193.0,313.0 193.0,324.9 C193.0,336.8 193.0,349.7 193.0,365.7 C193.0,381.7 193.0,401.0 193.0,430.0"/>
+<rect class="fa-lbg" x="172.0" y="338.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="192.5" y="352.0" text-anchor="middle">tick</text>
+</g>
+<circle class="fa-dot" cx="221" cy="32" r="6"/>
+<g class="fa-any"><rect x="583" y="98" width="84" height="30" rx="15"/><text x="625" y="117" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="134" y="84" width="174" height="44" rx="22"/>
+<text x="221" y="111" text-anchor="middle">Record allocated</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="139" y="236" width="221" height="44" rx="22"/>
+<text x="249.5" y="263" text-anchor="middle">0 Waiting for due time</text>
+</g>
+<g class="fa-state" data-id="sm1">
+<rect x="447" y="236" width="252" height="44" rx="22"/>
+<text x="573" y="263" text-anchor="middle">-1 Cancelled (not handled)</text>
+</g>
+<g class="fa-state" data-id="sm2">
+<rect x="729" y="236" width="174" height="44" rx="22"/>
+<text x="816" y="263" text-anchor="middle">-2 Owner invalid</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="136" y="430" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="139.5" y="433.5" width="135" height="37" rx="18.5"/>
+<text x="207" y="457" text-anchor="middle">Record freed</text>
+</g>
+</g></svg>

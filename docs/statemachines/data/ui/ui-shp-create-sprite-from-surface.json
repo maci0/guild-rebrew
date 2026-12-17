@@ -1,0 +1,253 @@
+{
+  "id": "ui-shp-create-sprite-from-surface",
+  "title": "Sprite capture from a surface by pixel format",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Builds a shape (sprite) from a rectangle of a surface. The alpha argument and the surface bit depth pick one of five grab routines. A successful grab is stamped with a format kind and the mode argument.",
+  "stateVar": "surface->bpp (+0x14), alpha argument",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/shp_CreateSpriteFromSurface.c",
+      "function": "shp_CreateSpriteFromSurface",
+      "module": "GOLDTL",
+      "va": "0x004788b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/shp_CreateShapeFromSurface.c",
+      "function": "shp_CreateShapeFromSurface",
+      "module": "GOLD",
+      "va": "0x0047b210",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "alpha",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Last argument. Nonzero selects the grabbers with transparency handling."
+    },
+    {
+      "name": "bpp",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "values": {
+        "8": "8",
+        "16": "0x10",
+        "24": "0x18"
+      },
+      "doc": "Bit depth byte at surface +0x14."
+    },
+    {
+      "name": "grabOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The grab routine returned a shape."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Mode argument, passed to the grabber and stored in the shape."
+    },
+    {
+      "name": "grabber",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "shp_GrabBit24",
+        "2": "shp_EncodeSpriteBlock",
+        "3": "d2_GrabBit8",
+        "4": "shp_GrabBit24NoRS",
+        "5": "shp_GrabBit16"
+      },
+      "doc": "Routine called."
+    },
+    {
+      "name": "kind",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "not set",
+        "0": "0 (8 bit)",
+        "1": "1 (16 bit)",
+        "2": "2 (24 bit)"
+      },
+      "doc": "Byte written to shape +0x0c."
+    },
+    {
+      "name": "shapeMode",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Byte written to shape +0x0d."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a shape is returned, 0 for null."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "shp_CreateSpriteFromSurface(x, y, w, h, surface, mode, alpha)",
+      "doc": "The game turns a part of a picture into a sprite."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No capture call is in progress."
+    },
+    {
+      "id": "pick",
+      "label": "Pick grabber",
+      "kind": "choice",
+      "doc": "Switch on alpha and the surface bit depth."
+    },
+    {
+      "id": "stamp",
+      "label": "Stamp result",
+      "kind": "choice",
+      "doc": "Result test of the grab routine."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "create",
+      "actions": [
+        "grabber = 0",
+        "kind = -1",
+        "shapeMode = -1",
+        "ret = 0"
+      ],
+      "src": "shp_CreateSpriteFromSurface.c:30",
+      "doc": "A part of a picture is to be cut out as a sprite. The result starts as null."
+    },
+    {
+      "from": "pick",
+      "to": "stamp",
+      "guard": "alpha && bpp == 0x18",
+      "actions": [
+        "grabber = 1",
+        "kind = 2"
+      ],
+      "calls": [
+        "shp_GrabBit24"
+      ],
+      "src": "shp_CreateSpriteFromSurface.c:33",
+      "doc": "Alpha, 24 bit: shp_GrabBit24, kind 2."
+    },
+    {
+      "from": "pick",
+      "to": "stamp",
+      "guard": "alpha && bpp == 0x10",
+      "actions": [
+        "grabber = 2",
+        "kind = 1"
+      ],
+      "calls": [
+        "shp_EncodeSpriteBlock"
+      ],
+      "src": "shp_CreateSpriteFromSurface.c:38",
+      "doc": "Alpha, 16 bit: shp_EncodeSpriteBlock, kind 1."
+    },
+    {
+      "from": "pick",
+      "to": "stamp",
+      "guard": "alpha && bpp == 8",
+      "actions": [
+        "grabber = 3",
+        "kind = 0"
+      ],
+      "calls": [
+        "d2_GrabBit8"
+      ],
+      "src": "shp_CreateSpriteFromSurface.c:50",
+      "doc": "Alpha, 8 bit: d2_GrabBit8, kind 0."
+    },
+    {
+      "from": "pick",
+      "to": "stamp",
+      "guard": "!alpha && bpp == 0x18",
+      "actions": [
+        "grabber = 4",
+        "kind = 2"
+      ],
+      "calls": [
+        "shp_GrabBit24NoRS"
+      ],
+      "src": "shp_CreateSpriteFromSurface.c:61",
+      "doc": "No alpha, 24 bit: shp_GrabBit24NoRS, kind 2."
+    },
+    {
+      "from": "pick",
+      "to": "stamp",
+      "guard": "!alpha && bpp == 0x10",
+      "actions": [
+        "grabber = 5",
+        "kind = 1"
+      ],
+      "calls": [
+        "shp_GrabBit16"
+      ],
+      "src": "shp_CreateSpriteFromSurface.c:66",
+      "doc": "No alpha, 16 bit: shp_GrabBit16, kind 1."
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "actions": [
+        "kind = -1",
+        "ret = 0"
+      ],
+      "doc": "Unsupported depth (15 and 32 always, 8 without alpha): returns null.",
+      "src": "shp_CreateSpriteFromSurface.c:71"
+    },
+    {
+      "from": "stamp",
+      "to": "idle",
+      "guard": "grabOk",
+      "actions": [
+        "shapeMode = mode",
+        "ret = 1"
+      ],
+      "doc": "Shape +0x0c = kind, shape +0x0d = mode.",
+      "src": "shp_CreateSpriteFromSurface.c:75"
+    },
+    {
+      "from": "stamp",
+      "to": "idle",
+      "actions": [
+        "kind = -1",
+        "ret = 0"
+      ],
+      "doc": "The grabber failed: null is returned and nothing is stamped.",
+      "src": "shp_CreateSpriteFromSurface.c:79"
+    }
+  ],
+  "notes": [
+    "All grabbers receive the origin, the size, the surface pixel pointer (+0x1c), the mode and the row stride.",
+    "GOLD twin shp_CreateShapeFromSurface (0x0047b210, file src/Develop/Units/d3/shp_CreateShapeFromSurface.c): same switch and the same five grabbers. The row stride is read as a 16 bit value at surface +0x04 and passed as short. GOLDTL reads a 32 bit value at +0x04.",
+    "The kind byte matches the shape type byte tested by shp_ShowScaledShapeFromBank at shape +0x0c. That link is by offset only."
+  ]
+}

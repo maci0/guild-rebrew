@@ -1,0 +1,245 @@
+{
+  "id": "ui-d2-schneider-menu",
+  "title": "Schneider menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEntityUiFlags enables production, raw material search and Plausch (chat), bit 0x400 enables storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.",
+  "sources": [
+    {
+      "function": "d2_RunSchneiderMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunSchneiderMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005e51f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flag_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x200."
+    },
+    {
+      "name": "ui_flag_400",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x400."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowLagerOptions",
+        "2": "d2_RunProduktionDialog",
+        "3": "d2_OpenTransportPanel",
+        "4": "d2_ShowPersonalbuch",
+        "5": "d2_OpenMeisterbriefDialog",
+        "6": "d2_ShowHandelSearch",
+        "7": "d2_SelectPlauschTarget"
+      },
+      "doc": "Last sub dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSchneiderMenu(obj, arg)",
+      "doc": "The player enters the Schneider (tailor) workshop menu."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER",
+      "doc": "The player clicks the Lager (storage) hot spot."
+    },
+    {
+      "id": "click-produktion",
+      "label": "Click contact_PRODUKTION_SCHNEIDER",
+      "doc": "The player clicks the tailor production hot spot."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the transport hot spot."
+    },
+    {
+      "id": "click-personalbuch",
+      "label": "Click ob_PERSONALBUCH",
+      "doc": "The player clicks the Personalbuch (staff book)."
+    },
+    {
+      "id": "click-meisterbrief",
+      "label": "Click ob_MEISTERBRIEF",
+      "doc": "The player clicks the Meisterbrief (master craftsman certificate)."
+    },
+    {
+      "id": "click-rohstoffe",
+      "label": "Click contact_ROHSTOFFE_SUCHEN_SCHNEIDER",
+      "doc": "The player clicks the hot spot for searching raw materials."
+    },
+    {
+      "id": "click-plausch",
+      "label": "Click contact_PLAUSCH",
+      "doc": "The player clicks the Plausch (chat) hot spot."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The player stands in the room and the clickable hot spots are offered. Each frame the entries are registered again, so they follow the current selection. Frame mask 0x67fff."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The tailor menu is over and its hot spots are cleared. d2_ClearStatusTextSlots."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunSchneiderMenu.c:45",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The tailor menu starts with an empty hot spot list."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-lager",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunSchneiderMenu.c:60",
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "Opens the storage options of the workshop."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-produktion",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunSchneiderMenu.c:63",
+      "calls": [
+        "d2_RunProduktionDialog"
+      ],
+      "doc": "Opens the production dialog to plan what the tailor makes."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-transport",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunSchneiderMenu.c:66",
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "Opens the transport panel to send goods by cart."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-personalbuch",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunSchneiderMenu.c:69",
+      "calls": [
+        "d2_ShowPersonalbuch"
+      ],
+      "doc": "Opens the Personalbuch to manage the workers."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-meisterbrief",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunSchneiderMenu.c:72",
+      "calls": [
+        "d2_OpenMeisterbriefDialog"
+      ],
+      "doc": "Opens the Meisterbrief dialog."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-rohstoffe",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 6"
+      ],
+      "src": "d2_RunSchneiderMenu.c:75",
+      "calls": [
+        "d2_ShowHandelSearch"
+      ],
+      "doc": "Opens the trade search for raw materials."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-plausch",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 7"
+      ],
+      "src": "d2_RunSchneiderMenu.c:78",
+      "calls": [
+        "d2_SelectPlauschTarget"
+      ],
+      "doc": "Lets the player pick someone to chat with."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunSchneiderMenu.c:83",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player leaves the tailor menu."
+    }
+  ],
+  "notes": [
+    "The local handle names in the C file (stats, family, title, diary, info, trade, build) do not match their strings. The strings were read from the GOLDTL listing at 0x005e51f0: contact_LAGER, contact_TRANSPORT, ob_PERSONALBUCH, ob_MEISTERBRIEF, contact_PRODUKTION_SCHNEIDER, contact_ROHSTOFFE_SUCHEN_SCHNEIDER, contact_PLAUSCH.",
+    "The click dispatch does not test the flag bits. The guards model the case where the entry is currently registered."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ai-run-resource-master-setup-latch",
+  "title": "Resource Meister setup latch",
+  "level": 4,
+  "parent": "ai-run-resource-master",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 0xb has run his setup step. The step looks for an entry of class 4 and type 0x17 with field +0xe equal to 1 under the production list and, if one exists, sends a single kind 9 message. The round change clears the bit, so the search is ordered once per round.",
+  "stateVar": "meister->f_1c8 & 0x10",
+  "sources": [
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "category_b",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building prototype category is 0xb. Such buildings skip the setup and leave the bit alone."
+    },
+    {
+      "name": "setup_item",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "no entry",
+        "1": "entries, none with field +0xe equal to 1",
+        "2": "an entry with field +0xe equal to 1"
+      },
+      "doc": "What the query under the production list returns."
+    },
+    {
+      "name": "message_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendCopyEntityData sent the kind 9 message in this pass."
+    },
+    {
+      "name": "wish_allowed",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owner's production wish is honoured later in this pass."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "ai_RunResourceMaster pass",
+      "doc": "One planning pass of the raw material Meister."
+    },
+    {
+      "id": "round-change",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "A new round (game year turn) begins."
+    }
+  ],
+  "initial": "pending",
+  "states": [
+    {
+      "id": "pending",
+      "label": "Bit 0x10 clear",
+      "value": "0",
+      "doc": "The Meister has not run the setup yet."
+    },
+    {
+      "id": "done",
+      "label": "Bit 0x10 set",
+      "value": "0x10",
+      "doc": "The setup ran this round. Later passes skip it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "pass",
+      "guard": "category_b",
+      "actions": [
+        "message_sent = 0",
+        "wish_allowed = 1"
+      ],
+      "src": "0x0047f850",
+      "doc": "Category 0xb buildings never run the setup."
+    },
+    {
+      "from": "pending",
+      "to": "done",
+      "event": "pass",
+      "guard": "setup_item == 2",
+      "actions": [
+        "message_sent = 1",
+        "wish_allowed = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0047f938",
+      "doc": "The entry exists. The message with the building id, the production list id and the third store id is sent."
+    },
+    {
+      "from": "pending",
+      "to": "done",
+      "event": "pass",
+      "actions": [
+        "message_sent = 0",
+        "wish_allowed = 0"
+      ],
+      "src": "0x0047f890",
+      "doc": "No matching entry. The bit is set anyway, so the setup is not tried again, and the owner's wish is skipped in this pass."
+    },
+    {
+      "from": "done",
+      "to": "pending",
+      "event": "round-change",
+      "actions": [
+        "message_sent = 0"
+      ],
+      "src": "gm_RunRoundUpdate.c:110",
+      "doc": "The new round clears the bit; the Meister may order the search again."
+    },
+    {
+      "from": "done",
+      "to": "done",
+      "event": "pass",
+      "actions": [
+        "message_sent = 0",
+        "wish_allowed = 1"
+      ],
+      "src": "0x0047f829",
+      "doc": "The master has already sent out the search for a new deposit in this round, or had no reason to, so he does not do it again."
+    }
+  ],
+  "notes": [
+    "The skipped wish is a side effect of register reuse: the query result stays in esi and the wish check at 0x0047f9cb tests esi for zero. An empty query result (0x0047f874) also leaves esi at zero.",
+    "gm_RunRoundUpdate clears bit 0x10 of f_1c8 at each round change (see round-entity-flag-reset), so the setup runs once per round.",
+    "What the entry of class 4 and type 0x17 stands for was not established."
+  ]
+}

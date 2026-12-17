@@ -1,0 +1,227 @@
+{
+  "id": "ch-context-characters-update",
+  "title": "Context character update (Gold combat scene)",
+  "level": 3,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "GOLD only. ch_UpdateContextCharacters runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body because the C body is a STUB.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
+      "function": "ch_UpdateContextCharacters",
+      "module": "GOLD",
+      "va": "0x004cf000",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "local_is_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity id of cut_ActivePlayerEntity equals the local id at 0x60cb3c."
+    },
+    {
+      "name": "period_tick",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTicks modulo 350 is 0."
+    },
+    {
+      "name": "has_target",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character's entity slot has kind 2, a set byte at +0x1d and a target record."
+    },
+    {
+      "name": "target_close",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character and target are within 10 units."
+    },
+    {
+      "name": "walking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Head action kind is 0x2d or 0x3a."
+    },
+    {
+      "name": "yaw_large",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Absolute yaw to the target is above 0.08."
+    },
+    {
+      "name": "more_chars",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The loop has not reached entry 32."
+    },
+    {
+      "name": "turned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character was rotated by a quarter of the yaw."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "ch_UpdateContextCharacters()",
+      "doc": "The per frame update of the characters that take part in the current fight or scene context."
+    },
+    {
+      "id": "next",
+      "label": "next step",
+      "doc": "The update moves on to its next step or its next character."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between calls",
+      "doc": "The context character update is not running."
+    },
+    {
+      "id": "counters",
+      "label": "Step the +8 counters",
+      "machine": "ch-context-counter-e8",
+      "doc": "Every 350 game ticks each context character's countdown byte is stepped."
+    },
+    {
+      "id": "gear-effect",
+      "label": "Gear 0x172 visibility",
+      "machine": "ch-context-stealth-visibility",
+      "doc": "The visibility of a character that wears the special gear is recomputed."
+    },
+    {
+      "id": "face-target",
+      "label": "Turn toward target",
+      "doc": "A character that has a target is turned a little toward it."
+    },
+    {
+      "id": "popups",
+      "label": "Floating damage popups",
+      "doc": "The floating damage numbers above the characters are advanced."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "counters",
+      "event": "update",
+      "guard": "local_is_active && period_tick",
+      "src": "0x004cf023",
+      "doc": "The local player is the active one and the period has come round, so the countdowns are stepped first."
+    },
+    {
+      "from": "idle",
+      "to": "gear-effect",
+      "event": "update",
+      "src": "0x004cf0d4",
+      "doc": "No countdown step is due, so the pass starts directly with the characters."
+    },
+    {
+      "from": "counters",
+      "to": "gear-effect",
+      "event": "next",
+      "calls": [
+        "gm_LookupWeaponSpec",
+        "cut_RandMod",
+        "cm_RequestReduceLifespan"
+      ],
+      "src": "0x004cf0a7",
+      "doc": "The countdowns are stepped and the per character pass begins."
+    },
+    {
+      "from": "gear-effect",
+      "to": "face-target",
+      "event": "next",
+      "actions": [
+        "turned = 0"
+      ],
+      "calls": [
+        "gm_GetEquippedCombatGear",
+        "gm_GetEntityControlMask",
+        "d3_SetSubtreeVisible",
+        "d3_ChangeObjectTransparency"
+      ],
+      "src": "0x004cf260",
+      "doc": "The gear effect of this character is settled and the pass looks at its target."
+    },
+    {
+      "from": "face-target",
+      "to": "gear-effect",
+      "event": "next",
+      "guard": "more_chars && has_target && !target_close && !walking && yaw_large",
+      "actions": [
+        "turned = 1"
+      ],
+      "calls": [
+        "gm_FindEntitySlot",
+        "gm_LookupEntityRecordIn32SlotTable",
+        "d3_ComputeYawToTarget",
+        "d3_SetObjectEulerRotation"
+      ],
+      "src": "0x004cf343",
+      "doc": "The character stands away from its target and looks elsewhere, so it turns toward it. Then the next character follows."
+    },
+    {
+      "from": "face-target",
+      "to": "gear-effect",
+      "event": "next",
+      "guard": "more_chars",
+      "src": "0x004cf260",
+      "doc": "The character needs no turn and the next character follows."
+    },
+    {
+      "from": "face-target",
+      "to": "popups",
+      "event": "next",
+      "guard": "has_target && !target_close && !walking && yaw_large",
+      "actions": [
+        "turned = 1"
+      ],
+      "calls": [
+        "d3_SetObjectEulerRotation",
+        "d2_UpdateFloatingDamagePopups"
+      ],
+      "src": "0x004cf343",
+      "doc": "The last character turns toward its target and the pass goes on to the damage numbers."
+    },
+    {
+      "from": "face-target",
+      "to": "popups",
+      "event": "next",
+      "calls": [
+        "d2_UpdateFloatingDamagePopups"
+      ],
+      "src": "0x004cf260",
+      "doc": "The last character needs no turn and the pass goes on to the damage numbers."
+    },
+    {
+      "from": "popups",
+      "to": "idle",
+      "event": "next",
+      "doc": "d2_UpdateFloatingDamagePopups (0x004cee20) is reached by a tail call.",
+      "src": "0x004cf000"
+    }
+  ],
+  "notes": [
+    "Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. The function has no row in the other editions; GOLDTL has a different function at this address.",
+    "The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers."
+  ],
+  "findings": [
+    "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c:77 skips a table entry when its pointer equals the local `found`, which is uninitialized on the first pass and holds the previous character's nearby flag afterwards, while native GOLD 0x004cf0cb compares the pointer with zero (ebx cleared at 0x004cf0c9)."
+  ]
+}

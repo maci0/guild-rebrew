@@ -1,0 +1,141 @@
+{
+  "id": "timed-object-expiry",
+  "title": "Timed special object expiry",
+  "level": 3,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.",
+  "stateVar": "object + 0x21 (active), object + 0x1c (minutes left)",
+  "sources": [
+    {
+      "function": "gm_TickStampedItems",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c",
+      "module": "GOLDTL",
+      "va": "0x005c6310",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 10000,
+      "doc": "Game minutes since the stamp at object +0x2d."
+    },
+    {
+      "name": "has_duration",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The special object definition has a duration above 0 (definition +4)."
+    },
+    {
+      "name": "left",
+      "role": "internal",
+      "type": "int",
+      "init": 60,
+      "min": -10000,
+      "max": 10000,
+      "doc": "Object +0x1c: minutes left."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Object +0x21 is nonzero: the effect is running."
+    }
+  ],
+  "events": [
+    {
+      "id": "use",
+      "label": "Object put to use",
+      "doc": "Some other code sets +0x21, the minutes and the time stamp when the object is used."
+    },
+    {
+      "id": "sweep",
+      "label": "gm_TickStampedItems reaches the owner",
+      "doc": "The rotating sweep (32 of 768 slots per call) reaches the character that holds the object."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "value": "+0x21 == 0",
+      "doc": "The object is in the inventory but its effect is not running."
+    },
+    {
+      "id": "running",
+      "label": "Effect running",
+      "value": "+0x21 != 0",
+      "doc": "The effect is active and the minutes are counted down."
+    },
+    {
+      "id": "expired",
+      "label": "Expired",
+      "doc": "The time is up. The object was switched off and, on the machine that simulates the owner, removed from the inventory."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "running",
+      "event": "use",
+      "actions": [
+        "active = 1"
+      ],
+      "doc": "The owner uses the object (outside this file).",
+      "src": "gm_TickStampedItems.c:58"
+    },
+    {
+      "from": "running",
+      "to": "idle",
+      "event": "sweep",
+      "guard": "!has_duration",
+      "actions": [
+        "active = 0"
+      ],
+      "doc": "The object type has no duration at all, so a stray active flag is cleared.",
+      "src": "gm_TickStampedItems.c:101"
+    },
+    {
+      "from": "running",
+      "to": "expired",
+      "event": "sweep",
+      "guard": "left - elapsed < 0",
+      "actions": [
+        "left -= elapsed",
+        "active = 0"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_RequestChangeBits",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "Time is up. A local human owner gets the message \"the effect of ... has ended\" (text 0x1bc9), object 0x178 also clears bit 0x20 on its target building, and the object is removed unless the owner is a remote player.",
+      "src": "gm_TickStampedItems.c:66"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "sweep",
+      "actions": [
+        "left -= elapsed"
+      ],
+      "doc": "The elapsed minutes are subtracted and the stamp is set to now.",
+      "src": "gm_TickStampedItems.c:61"
+    }
+  ],
+  "notes": [
+    "The sweep cursor g_6f2f78 advances by 33 slots per call modulo 768, so each character is visited about every 23 calls.",
+    "The whole function is skipped while the word at g_6f25b8 is 0x300 or more.",
+    "Which objects are timed is decided by the special object table (gm_LookupSpecialObject); the list was not read here.",
+    "Object 0x178 clears flag 0x20 of building byte +0x5a on expiry. The name of that object and flag is not established here."
+  ]
+}

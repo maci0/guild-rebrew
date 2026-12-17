@@ -1,0 +1,360 @@
+{
+  "id": "rd-connect-building-to-supermap",
+  "title": "Connect building to the city path map",
+  "level": 2,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network. It builds a temporary path map, finds the building plot (Bauplatz), searches a path from each front corner of the plot, joins the two with a straight line, checks the door and finally paints the path cells into the city texture map. Every failure frees the temporary map and returns 0. Read from the native body (SIZE_MISMATCH).",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
+      "function": "rd_ConnectBuildingToSupermap",
+      "module": "GOLDTL",
+      "va": "0x004bd4e0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
+      "function": "rd_ConnectBuildingToSupermap",
+      "module": "GOLDDETL",
+      "va": "0x004ab060",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "rd_SupermapSceneSource is not null."
+    },
+    {
+      "name": "map_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3sm_CreateMap returned a map."
+    },
+    {
+      "name": "prefix_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lc_GetBauplatzPrefix knows the building type."
+    },
+    {
+      "name": "plot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_VisitSceneObjects found the plot object by name and position."
+    },
+    {
+      "name": "size_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "rd_GetBKSize returned the plot's box."
+    },
+    {
+      "name": "path_a_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindPathFromNearestWalkable succeeded from the first corner."
+    },
+    {
+      "name": "path_b_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "It succeeded from the second corner."
+    },
+    {
+      "name": "door_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The door dummy maps to a cell and a path from it exists."
+    },
+    {
+      "name": "wide_map",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CityMapWidth is 0x780 or more."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    },
+    {
+      "name": "floor_dirty",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_FloorGeometryDirty was set."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "rd_ConnectBuildingToSupermap()",
+      "doc": "A new building was placed and needs a path to the streets of the city."
+    },
+    {
+      "id": "next",
+      "label": "next step",
+      "doc": "The path construction moves on to its next step within the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "No path construction is running."
+    },
+    {
+      "id": "map-created",
+      "label": "Temporary map created",
+      "doc": "Texture slots are scanned for EINFACHER_WEG and PRUNK_WEG."
+    },
+    {
+      "id": "plot-located",
+      "label": "Plot object and size known",
+      "doc": "The building plot and its size on the city map are known."
+    },
+    {
+      "id": "path-a",
+      "label": "First corner path found",
+      "doc": "A path from the first front corner of the plot to the street network exists."
+    },
+    {
+      "id": "path-b",
+      "label": "Second corner path found, lists merged",
+      "doc": "Paths from both front corners exist and are joined into one list."
+    },
+    {
+      "id": "bridged",
+      "label": "Corners joined by a straight line",
+      "doc": "The two corners are connected by a straight strip along the front of the plot."
+    },
+    {
+      "id": "painted",
+      "label": "Path painted into the city map",
+      "doc": "The path cells are drawn into the city map as a plain or a splendid path."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "!has_scene",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x004bd4e0",
+      "doc": "No city scene is loaded, so no path is built."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "!map_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d3sm_CreateMap"
+      ],
+      "src": "0x004bd502",
+      "doc": "The temporary path map could not be created, so no path is built."
+    },
+    {
+      "from": "idle",
+      "to": "map-created",
+      "event": "call",
+      "actions": [
+        "ret = 0",
+        "floor_dirty = 0"
+      ],
+      "calls": [
+        "d3sm_CreateMap",
+        "rd_AddUnusedBauplatzToSupermap"
+      ],
+      "doc": "Node kinds default to 1 (PRUNK_WEG) and 2 (EINFACHER_WEG) when the texture names are missing.",
+      "src": "0x004bd5ca"
+    },
+    {
+      "from": "map-created",
+      "to": "idle",
+      "event": "next",
+      "guard": "!prefix_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "lc_GetBauplatzPrefix",
+        "gv_Free3Fields"
+      ],
+      "src": "0x004bd5ef",
+      "doc": "The name prefix of the building plot is unknown, so no path is built."
+    },
+    {
+      "from": "map-created",
+      "to": "idle",
+      "event": "next",
+      "guard": "!plot_found || !size_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d3_VisitSceneObjects",
+        "rd_GetBKSize",
+        "gv_Free3Fields"
+      ],
+      "src": "0x004bd685",
+      "doc": "The plot object or its size was not found in the scene, so no path is built."
+    },
+    {
+      "from": "map-created",
+      "to": "plot-located",
+      "event": "next",
+      "calls": [
+        "d3_TransformToObjectSpace",
+        "d3_VisitSceneObjects",
+        "rd_GetBKSize",
+        "rd_ProjectWorldToSupermap"
+      ],
+      "src": "0x004bd6d6",
+      "doc": "The plot was found and its corners are projected onto the city map."
+    },
+    {
+      "from": "plot-located",
+      "to": "idle",
+      "event": "next",
+      "guard": "!path_a_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_FindPathFromNearestWalkable",
+        "gv_Free3Fields"
+      ],
+      "src": "0x004bd74a",
+      "doc": "No path leads from the first corner to the streets, so the building stays unconnected."
+    },
+    {
+      "from": "plot-located",
+      "to": "path-a",
+      "event": "next",
+      "calls": [
+        "ai_FindPathFromNearestWalkable"
+      ],
+      "doc": "The found path is copied to the output buffer (0x800 bytes).",
+      "src": "0x004bd737"
+    },
+    {
+      "from": "path-a",
+      "to": "idle",
+      "event": "next",
+      "guard": "!path_b_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_FindPathFromNearestWalkable",
+        "gv_Free3Fields"
+      ],
+      "src": "0x004bda6c",
+      "doc": "No path leads from the second corner to the streets, so the building stays unconnected."
+    },
+    {
+      "from": "path-a",
+      "to": "path-b",
+      "event": "next",
+      "calls": [
+        "ai_FindPathFromNearestWalkable"
+      ],
+      "doc": "The shorter path wins when the first one has 5 or more cells; a path of fewer than 5 cells is extended by the second one (0x004bd7f7).",
+      "src": "0x004bd795"
+    },
+    {
+      "from": "path-b",
+      "to": "bridged",
+      "event": "next",
+      "doc": "A line is stepped along the longer axis between the two corners. Each cell is appended to the output path and its type in the temporary map set to 6.",
+      "src": "0x004bd8af"
+    },
+    {
+      "from": "bridged",
+      "to": "idle",
+      "event": "next",
+      "guard": "!door_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d3_FindSceneObject",
+        "d3_TransformPoint",
+        "d3sm_3D2SuperMap",
+        "ai_FindPathFromNearestWalkable",
+        "gv_Free3Fields"
+      ],
+      "src": "0x004bda6c",
+      "doc": "The door of the building cannot be reached from the path, so nothing is painted."
+    },
+    {
+      "from": "bridged",
+      "to": "painted",
+      "event": "next",
+      "guard": "wide_map",
+      "calls": [
+        "d3_FindSceneObject",
+        "d3sm_3D2SuperMap",
+        "ai_FindPathFromNearestWalkable",
+        "gv_Free3Fields"
+      ],
+      "doc": "One texture cell per path cell is set to the EINFACHER_WEG slot.",
+      "src": "0x004bda50"
+    },
+    {
+      "from": "bridged",
+      "to": "painted",
+      "event": "next",
+      "calls": [
+        "d3_FindSceneObject",
+        "d3sm_3D2SuperMap",
+        "ai_FindPathFromNearestWalkable",
+        "gv_Free3Fields"
+      ],
+      "doc": "On a narrow map each path cell paints its 3 by 3 neighborhood.",
+      "src": "0x004bda50"
+    },
+    {
+      "from": "painted",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "ret = 1",
+        "floor_dirty = 1"
+      ],
+      "doc": "d3_FloorGeometryDirty is only set when bit 2 of the dword at 0x01043698 is clear.",
+      "src": "0x004bdbc6"
+    }
+  ],
+  "notes": [
+    "Native evidence: GOLDTL 0x004bd4e0, 1792 bytes, decompiler output and call list. The C body agrees on every branch.",
+    "The door object is the child named dummy_TUER; the building object itself is used when it is missing.",
+    "ai_FindPathFromNearestWalkable (0x004bdbe0) is SIZE_MISMATCH and was treated as a black box.",
+    "Both the merged output path and the last scratch path (the door path) are painted.",
+    "GOLD has no row for this function. GOLDDETL 0x004ab060 has the same size and status and was not read separately."
+  ]
+}

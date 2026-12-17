@@ -1,0 +1,286 @@
+{
+  "id": "action-death-animation",
+  "title": "Player character death animation, action 0x71",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Plays the death of a player character (he_AllocDiePlayer / he_RunDeathAnimation). The steps stop the character's script, wait until it has exited, clear the character's action and home, queue the animation bewegung/zu_boden_sinken (sink to the ground), wait one hour and then request the kill of the player. Kind 0x71 is HE_DIE_PLAYER (the player character dies) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c",
+      "function": "he_RunDeathAnimation",
+      "module": "GOLDTL",
+      "va": "0x0056e170",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocDiePlayer.c",
+      "function": "he_AllocDiePlayer",
+      "module": "GOLDTL",
+      "va": "0x0056e110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entity_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the dying character."
+    },
+    {
+      "name": "script_running",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character object (+0x184) exists and its script id (+0x28) is not -1."
+    },
+    {
+      "name": "has_object",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0x184 of the entity record (character object) is nonzero."
+    },
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 on the record."
+    },
+    {
+      "name": "kill_requested",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestKillSpieler(entity id, 1) was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_AllocDiePlayer()",
+      "doc": "Create handler."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDeathAnimation()",
+      "doc": "One dispatch from he_RunDueActions."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework writes action_state = -2 when the owner slot is no longer valid."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled, but the create handler of this action has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Stop script",
+      "value": "0",
+      "doc": "The dying player character is taken out of whatever it was doing: its running script is told to stop."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for script exit",
+      "value": "1",
+      "doc": "Waiting until the character's script has really ended, so the death animation does not fight with it."
+    },
+    {
+      "id": "s2",
+      "label": "2 Start collapse animation",
+      "value": "2",
+      "doc": "The character is detached from its work and home and starts to sink to the ground."
+    },
+    {
+      "id": "s3",
+      "label": "3 Kill player",
+      "value": "3",
+      "doc": "The collapse animation has had time to play. The player is now removed from the game."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "-1 is handled by the same case."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is empty and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "freed",
+      "event": "create",
+      "guard": "!entity_found",
+      "calls": [
+        "ReportClientMessage",
+        "he_FreeAction"
+      ],
+      "doc": "Logs \"he_AllocDiePlayer: player not found!\".",
+      "src": "he_AllocDiePlayer.c:23"
+    },
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "doc": "The player character is dead from this moment and the death scene can start. Clears the health byte +8 of the entity record and sets the due time to now.",
+      "src": "he_AllocDiePlayer.c:27"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
+    },
+    {
+      "from": "s1",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
+    },
+    {
+      "from": "s2",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
+    },
+    {
+      "from": "s3",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDeathAnimation.c:68",
+      "doc": "Cleanup of a cancelled action: the record is released without further effect."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!entity_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDeathAnimation.c:26",
+      "doc": "The character vanished before the animation could start, so the action is dropped."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit",
+        "he_AssignActionSlot"
+      ],
+      "doc": "Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action.",
+      "src": "he_RunDeathAnimation.c:32"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!entity_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDeathAnimation.c:37",
+      "doc": "The character vanished while waiting, so the action is dropped."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "script_running",
+      "doc": "The dying character is still finishing what it was doing. The script is active, so the animation waits.",
+      "src": "he_RunDeathAnimation.c:39"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "src": "he_RunDeathAnimation.c:40",
+      "doc": "The script has ended; the collapse can begin."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!entity_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDeathAnimation.c:46",
+      "doc": "The character vanished before the collapse, so the action is dropped."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "ch_CancelActionQueue",
+        "ch_CreateAction",
+        "gm_AddTime"
+      ],
+      "doc": "The dead character loses its home and sinks to the ground. Clears byte +8 and the home pointer +0x16c. With a character object: cancels its action queue and queues character action 0x36 with animation bewegung/zu_boden_sinken. due = now + 1 hour.",
+      "src": "he_RunDeathAnimation.c:58"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "entity_found && host",
+      "actions": [
+        "kill_requested = 1"
+      ],
+      "calls": [
+        "cm_RequestKillSpieler",
+        "he_FreeAction"
+      ],
+      "src": "he_RunDeathAnimation.c:63",
+      "doc": "The host tells all peers to kill the player character, then the action ends."
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDeathAnimation.c:68",
+      "doc": "On a peer that is not the host (or if the character is gone) the action just ends; the kill request comes from the host."
+    }
+  ],
+  "notes": [
+    "has_object only selects whether the collapse animation is queued in state 2; both paths go to state 3. It is declared for documentation and does not gate a transition.",
+    "Kind 0x71 is not in the list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has entity type 0xf.",
+    "GOLD 0x00565e00 and GOLDDETL 0x00554170 are the same function (428 bytes each)."
+  ]
+}

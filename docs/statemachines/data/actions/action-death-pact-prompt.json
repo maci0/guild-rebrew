@@ -1,0 +1,376 @@
+{
+  "id": "action-death-pact-prompt",
+  "title": "Pakt mit dem Tod (death pact) payment prompt, action 0x8b",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Asks a human player whether to pay the death pact demand raised by action 0x8a. The request carries flags 9, so the record sits in the popup list (flags & 8) and is stepped by he_RunQueuedActions without a due time gate. The first step opens a popup, later steps wait for a button or for the deadline at +0x52 set by the create handler. Accept transfers the amount and marks the player as having paid, decline and timeout only post a message. The record is freed in every outcome.",
+  "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleDeathPactPrompt.c",
+      "function": "he_HandleDeathPactPrompt",
+      "module": "GOLDTL",
+      "va": "0x00579460",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
+      "function": "he_StartDeathPactPrompt",
+      "module": "GOLDTL",
+      "va": "0x00579320",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
+      "function": "he_AcceptDeathPactPayment",
+      "module": "GOLDTL",
+      "va": "0x00579390",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c",
+      "function": "he_DeclineDeathPactPayment",
+      "module": "GOLDTL",
+      "va": "0x00579410",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
+      "function": "he_RunQueuedActions",
+      "module": "GOLDTL",
+      "va": "0x00546d90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "max": 23,
+      "doc": "Hour word (+0x56) of the game time copied into the due time by the create handler."
+    },
+    {
+      "name": "actor_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the pact collector."
+    },
+    {
+      "name": "already_paid",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of field +0x1cc of the owner's slot: the pact was paid before."
+    },
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot produced a popup slot (+0x74 nonzero)."
+    },
+    {
+      "name": "popup_lost",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "+0x74 is zero again while waiting in state 1."
+    },
+    {
+      "name": "timed_out",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0: the deadline set by the create handler (6 or 24 hours after creation) has passed."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_ActivePromptActorId equals the dialog id of this popup."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "button 0 (accept in GOLD)",
+        "1": "decline",
+        "2": "accept (GoldTL, GoldDETL)"
+      },
+      "doc": "d2_DialogButtonAction."
+    },
+    {
+      "name": "delay_hours",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Hours until the deadline set by the create handler: 6, or 24 when the hour is 23."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "open",
+        "1": "paid",
+        "2": "declined",
+        "3": "declined by timeout",
+        "4": "dropped"
+      },
+      "doc": "Outcome of the prompt."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartDeathPactPrompt()",
+      "doc": "Create handler, run when the 0x8b request sent by he_RunDeathPact is executed."
+    },
+    {
+      "id": "tick",
+      "label": "he_HandleDeathPactPrompt()",
+      "doc": "One dispatch from he_RunQueuedActions (he_RunQueuedActions.c:17), which steps every record in he_ActiveActions regardless of the due time."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "he_CancelInvalidBuildingAction writes action_state = -2; he_RunQueuedActions calls it before each dispatch."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled, but the create handler of this action has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "The player has not seen the demand yet. The next step opens the message box that asks for the payment."
+    },
+    {
+      "id": "s1",
+      "label": "1 Popup open",
+      "value": "1",
+      "doc": "The message box is on screen and the game waits for the player to pay, refuse, or let the deadline pass."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "The prompt was cancelled because the asked player no longer exists. The next step closes the popup."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is empty and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "guard": "hour >= 0x17",
+      "actions": [
+        "delay_hours = 0x18"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Late in the day: due = now + 24 hours, then the hour word of the due time is set to 0xc.",
+      "src": "he_AcceptDeathPactPayment.c:19"
+    },
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "delay_hours = 6"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The player has six hours to answer the demand of the pact with death. due = now + 6 hours.",
+      "src": "he_AcceptDeathPactPayment.c:24"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner."
+    },
+    {
+      "from": "s1",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record.",
+      "src": "he_HandleDeathPactPrompt.c:46"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found || already_paid",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The handler writes -2 and frees in the same call.",
+      "src": "he_HandleDeathPactPrompt.c:43"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_HandleDeathPactPrompt.c:59",
+      "doc": "The collector no longer exists or the player has already paid a pact, so the question is withdrawn."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09.",
+      "src": "he_HandleDeathPactPrompt.c:67"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found || already_paid",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_HandleDeathPactPrompt.c:43",
+      "doc": "The collector vanished or the pact got paid elsewhere while the popup was open; the popup is closed without an answer."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "timed_out",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "he_DeclineDeathPactPayment",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_HandleDeathPactPrompt.c:70",
+      "doc": "The player did not answer in time. This counts as a refusal and the collector's owner is told so."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "popup_lost",
+      "doc": "The popup slot is gone; state 0 recreates it on the next tick.",
+      "src": "he_HandleDeathPactPrompt.c:77"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!prompt_active || button == -1",
+      "doc": "The player has not decided yet, or another popup is active. The demand stays open.",
+      "src": "he_HandleDeathPactPrompt.c:80"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 2",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "he_AcceptDeathPactPayment",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets bit 1 of the payer's +0x1cc, message 0x40fe is posted.",
+      "src": "he_HandleDeathPactPrompt.c:83"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 1",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "he_DeclineDeathPactPayment",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The player refuses and pays nothing. Message 0x40ff reports the refusal.",
+      "src": "he_HandleDeathPactPrompt.c:89"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "doc": "Any other button value is ignored.",
+      "src": "he_HandleDeathPactPrompt.c:94"
+    }
+  ],
+  "notes": [
+    "GOLD (0x00570fc0) accepts on d2_DialogButtonAction == 0, GoldTL and GoldDETL on 2 (DEATH_PACT_ACCEPT in the source). The model uses the GoldTL value.",
+    "he_StartDeathPactPrompt is defined in he_AcceptDeathPactPayment.c.",
+    "The creating request (he_RunDeathPact, 0x005791ca) sets flags to 9. Bit 8 puts the record into he_ActiveActions and excludes it from he_RunDueActions ((flags & 0x18) == 0 test), so +0x52 acts only as the answer deadline."
+  ]
+}

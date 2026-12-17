@@ -1,0 +1,178 @@
+{
+  "id": "ai-master-production-task-count",
+  "title": "Task and worker count for dispatch",
+  "level": 4,
+  "parent": "ai-master-production",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Before dispatching, both passes count free workers and marked plan rows, clamp the task count to the worker count and store both in the action context ([5] and [6]). If either is 0 the dispatch loop is skipped and only the trade pass runs.",
+  "stateVar": "actionCtx[5], actionCtx[6]",
+  "sources": [
+    {
+      "function": "ai_PlanMasterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x00483480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "marks_8",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "Plan rows with flag 8."
+    },
+    {
+      "name": "marks_10",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 32,
+      "doc": "Plan rows with flag 0x10."
+    },
+    {
+      "name": "category_b",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Resource pass in a category 0xb building, where flag 0x10 rows are not counted."
+    },
+    {
+      "name": "free_workers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 32,
+      "doc": "Workers released with he_AssignActionSlot during the count."
+    },
+    {
+      "name": "ctx5",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "actionCtx[5]: tasks to hand out."
+    },
+    {
+      "name": "ctx6",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "actionCtx[6]: free workers."
+    },
+    {
+      "name": "ctx7",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "actionCtx[7]: counter owned by ai_DispatchMeisterAction, started at 0."
+    },
+    {
+      "name": "ctx8",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "actionCtx[8]: counter owned by ai_DispatchMeisterAction, started at 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "count",
+      "label": "count phase",
+      "doc": "The pass has pruned its marks and counts."
+    },
+    {
+      "id": "done",
+      "label": "pass ends",
+      "doc": "The pass has finished dispatching or trading."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not counted",
+      "doc": "No count is valid. The context lives on the stack of the pass and is rebuilt every time."
+    },
+    {
+      "id": "counted",
+      "label": "Counts taken",
+      "kind": "choice",
+      "doc": "Workers and tasks are counted and clamped."
+    },
+    {
+      "id": "dispatching",
+      "label": "Context ready",
+      "doc": "The dispatch loop runs with this context. ai_DispatchMeisterAction uses [5] and [6] to spread workers over tasks."
+    },
+    {
+      "id": "trade-only",
+      "label": "Nothing to dispatch",
+      "doc": "There is no worker or no task, so no action is dispatched in this pass."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "counted",
+      "event": "count",
+      "actions": [
+        "ctx6 = free_workers",
+        "ctx5 = min(marks_8 + (category_b ? 0 : marks_10), free_workers)",
+        "ctx7 = 0",
+        "ctx8 = 0"
+      ],
+      "calls": [
+        "he_AssignActionSlot"
+      ],
+      "src": "0x00483db6",
+      "doc": "Workers are counted from the entity slot table and tasks from the flag words. The debug view copy of the worker count (ai_MeisterHelperCount) is updated when this building is shown."
+    },
+    {
+      "from": "counted",
+      "to": "trade-only",
+      "guard": "ctx6 == 0 || ctx5 == 0",
+      "src": "0x00483ddc",
+      "doc": "Every worker is busy or no good is marked for work, so nobody gets a job. One of the two counts in the context is 0."
+    },
+    {
+      "from": "counted",
+      "to": "dispatching",
+      "src": "0x00483df8",
+      "doc": "Both counts are positive. The counters [7] and [8] are set to 0."
+    },
+    {
+      "from": "dispatching",
+      "to": "idle",
+      "event": "done",
+      "src": "0x00483eda",
+      "doc": "The dispatch loop and the trade pass are done."
+    },
+    {
+      "from": "trade-only",
+      "to": "idle",
+      "event": "done",
+      "src": "0x00483ef9",
+      "doc": "The carts have been handled although no worker got a job. The pass ends and the counts are dropped."
+    }
+  ],
+  "notes": [
+    "Addresses in the transitions are from ai_PlanMasterProduction. The same steps in ai_RunResourceMaster: count 0x0047ff26, clamp 0x0047ff64, gate 0x0047ff6e, counters 0x0047ffa3, trade only 0x00480303.",
+    "Worker rule in the graveyard pass: entity of this building with a worker role, idle or on a kind 4 action (0x00483d50). In the resource pass: not on a kind 0x28 action, and not the Meister himself when he holds a kind 9 action (0x0047feb4, 0x0047fec4).",
+    "How [7] and [8] advance is part of ai-meister-action-dispatch."
+  ]
+}

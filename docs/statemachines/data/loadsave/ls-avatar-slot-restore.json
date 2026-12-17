@@ -1,0 +1,136 @@
+{
+  "id": "ls-avatar-slot-restore",
+  "title": "Preset character slot state on load",
+  "level": 4,
+  "parent": "ls-load-savegame",
+  "subsystem": "loadsave",
+  "kind": "fsm",
+  "summary": "While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.",
+  "stateVar": "gm_PresetCharacterSlots[n].state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c",
+      "function": "ls_LoadAvatarStates",
+      "module": "GOLDTL",
+      "va": "0x004ef0d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "saved_state",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 254,
+      "doc": "State byte of the matching saved record."
+    },
+    {
+      "name": "state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "255": "unseen marker"
+      },
+      "doc": "The slot's state byte."
+    }
+  ],
+  "events": [
+    {
+      "id": "load-begins",
+      "label": "Avatar block starts",
+      "doc": "The record count was read."
+    },
+    {
+      "id": "record-matches",
+      "label": "Record with this slot's key",
+      "doc": "A saved key equals gm_PresetCharacterSlots[n].key."
+    },
+    {
+      "id": "records-done",
+      "label": "All records read",
+      "doc": "The final pass over the 32 slots."
+    }
+  ],
+  "initial": "before",
+  "states": [
+    {
+      "id": "before",
+      "label": "Before load",
+      "doc": "The slot holds whatever the running game had."
+    },
+    {
+      "id": "unseen",
+      "label": "Unseen",
+      "value": "0xff",
+      "doc": "The slot waits for a saved record. 0xff is a marker that no real state uses."
+    },
+    {
+      "id": "restored",
+      "label": "Restored",
+      "doc": "The preset character is in the state the save recorded."
+    },
+    {
+      "id": "defaulted",
+      "label": "Defaulted",
+      "value": "0",
+      "doc": "The save does not know this preset character, so it starts as unused. The text \"Avatar not found in savegame\" is formatted with the slot name."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "before",
+      "to": "unseen",
+      "event": "load-begins",
+      "actions": [
+        "state = 0xff"
+      ],
+      "doc": "Every slot is marked so that missing records can be found afterwards.",
+      "src": "ls_LoadAvatarStates.c:33"
+    },
+    {
+      "from": "unseen",
+      "to": "restored",
+      "event": "record-matches",
+      "actions": [
+        "state = saved_state"
+      ],
+      "doc": "The save names this preset character and its state is taken over.",
+      "src": "ls_LoadAvatarStates.c:44"
+    },
+    {
+      "from": "restored",
+      "to": "restored",
+      "event": "record-matches",
+      "actions": [
+        "state = saved_state"
+      ],
+      "doc": "A second record with the same key overwrites the first.",
+      "src": "ls_LoadAvatarStates.c:44"
+    },
+    {
+      "from": "unseen",
+      "to": "defaulted",
+      "event": "records-done",
+      "actions": [
+        "state = 0"
+      ],
+      "doc": "The savegame does not mention this preset character, so nobody uses it yet (state 0).",
+      "src": "ls_LoadAvatarStates.c:60"
+    },
+    {
+      "from": "restored",
+      "to": "restored",
+      "event": "records-done",
+      "doc": "A restored slot is left alone.",
+      "src": "ls_LoadAvatarStates.c:58"
+    }
+  ],
+  "notes": [
+    "The meaning of the individual state values is not established here. The loader only copies them.",
+    "A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates.c:54). A count other than 32 does the same (ls_LoadAvatarStates.c:30). Both texts are built with sprintf and not passed on.",
+    "A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates.c:36)."
+  ]
+}

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 566" width="508" height="566" role="img" aria-labelledby="t d" data-machine="entity-defect-flags" data-body="0 74 508 492">
+<title id="t">Entity defect levels</title><desc id="d">Four bit fields in the dword at +0x2c of a person hold the levels of four lasting defects (modes 2 to 5). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes health off. gm_GetEntitySkill reads the levels as skill penalties.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="508" height="566" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · game-rules · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Entity defect levels</text>
+<line class="fa-rule" x1="24" y1="66" x2="238" y2="66"/><line class="fa-rule" x1="270" y1="66" x2="484" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="254.0" cy="66.0" r="7"/><circle cx="254.0" cy="66.0" r="2.4"/><line x1="261.0" y1="66.0" x2="264.0" y2="66.0"/><line x1="258.9" y1="70.9" x2="261.1" y2="73.1"/><line x1="254.0" y1="73.0" x2="254.0" y2="76.0"/><line x1="249.1" y1="70.9" x2="246.9" y2="73.1"/><line x1="247.0" y1="66.0" x2="244.0" y2="66.0"/><line x1="249.1" y1="61.1" x2="246.9" y2="58.9"/><line x1="254.0" y1="59.0" x2="254.0" y2="56.0"/><line x1="258.9" y1="61.1" x2="261.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M397.0,40.0 C397.0,40.0 397.0,62.0 397.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M397.0,40.0 C397.0,40.0 397.0,62.0 397.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M310.0,438.7 C300.0,438.7 297.0,442.3 297.0,446.0 C297.0,449.7 300.0,453.3 310.0,453.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M310.0,438.7 C300.0,438.7 297.0,442.3 297.0,446.0 C297.0,449.7 300.0,453.3 310.0,453.3"/>
+<rect class="fa-lbg" x="222.0" y="429.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="258.0" y="443.0" text-anchor="middle">afflict</text>
+<text class="fa-ac" x="258.0" y="457.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M337.0,100.7 C327.0,100.7 324.0,104.3 324.0,108.0 C324.0,111.7 327.0,115.3 337.0,115.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M337.0,100.7 C327.0,100.7 324.0,104.3 324.0,108.0 C324.0,111.7 327.0,115.3 337.0,115.3"/>
+<rect class="fa-lbg" x="153.0" y="84.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="237.0" y="98.0" text-anchor="middle">afflict</text>
+<text class="fa-gd" x="237.0" y="112.0" text-anchor="middle">[!kind_ok || level == 0]</text>
+<text class="fa-ac" x="237.0" y="126.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M326.0,273.6 C316.0,273.6 313.0,275.8 313.0,278.0 C313.0,280.2 316.0,282.4 326.0,282.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M326.0,273.6 C316.0,273.6 313.0,275.8 313.0,278.0 C313.0,280.2 316.0,282.4 326.0,282.4"/>
+<rect class="fa-lbg" x="142.0" y="254.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="226.0" y="268.0" text-anchor="middle">afflict</text>
+<text class="fa-gd" x="226.0" y="282.0" text-anchor="middle">[!kind_ok || level == 0]</text>
+<text class="fa-ac" x="226.0" y="296.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M397.0,130.0 C397.0,154.0 397.0,173.5 397.0,193.0 C397.0,212.5 397.0,232.0 397.0,256.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M397.0,130.0 C397.0,154.0 397.0,173.5 397.0,193.0 C397.0,212.5 397.0,232.0 397.0,256.0"/>
+<rect class="fa-lbg" x="341.0" y="176.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="396.5" y="190.0" text-anchor="middle">afflict</text>
+<text class="fa-ac" x="396.5" y="204.0" text-anchor="middle">/ defects = 1 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M326.0,264.8 C128.0,264.8 125.0,271.4 125.0,278.0 C125.0,284.6 128.0,291.2 326.0,291.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M326.0,264.8 C128.0,264.8 125.0,271.4 125.0,278.0 C125.0,284.6 128.0,291.2 326.0,291.2"/>
+<rect class="fa-lbg" x="24.0" y="254.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="73.0" y="268.0" text-anchor="middle">afflict</text>
+<text class="fa-gd" x="73.0" y="282.0" text-anchor="middle">[defects &lt; 3]</text>
+<text class="fa-ac" x="73.0" y="296.0" text-anchor="middle">/ defects++ …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M397.0,300.0 C397.0,324.0 397.0,343.5 397.0,363.0 C397.0,382.5 397.0,402.0 397.0,424.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M397.0,300.0 C397.0,324.0 397.0,343.5 397.0,363.0 C397.0,382.5 397.0,402.0 397.0,424.0"/>
+<rect class="fa-lbg" x="341.0" y="346.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="396.5" y="360.0" text-anchor="middle">afflict</text>
+<text class="fa-ac" x="396.5" y="374.0" text-anchor="middle">/ defects = 4 …</text>
+</g>
+<circle class="fa-dot" cx="397" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="337" y="86" width="119" height="44" rx="22"/>
+<text x="396.5" y="113" text-anchor="middle">No defect</text>
+</g>
+<g class="fa-state" data-id="some">
+<rect x="326" y="256" width="142" height="44" rx="22"/>
+<text x="397" y="283" text-anchor="middle">Some defects</text>
+</g>
+<g class="fa-state" data-id="all">
+<rect x="310" y="424" width="174" height="44" rx="22"/>
+<text x="397" y="451" text-anchor="middle">All four defects</text>
+</g>
+</g></svg>

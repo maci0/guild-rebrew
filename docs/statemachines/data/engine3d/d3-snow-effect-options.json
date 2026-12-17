@@ -1,0 +1,223 @@
+{
+  "id": "d3-snow-effect-options",
+  "title": "Snow effect option list",
+  "level": 3,
+  "parent": "d3-snow-effect",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "d3_SetSnowEffectOptions reads optionCount entries from its variable arguments. Each entry starts with an opcode: 0 sets the flake count at once, 1 starts a count transition over a duration, 2 starts a wind and size transition, 3 raises a limit value. Opcodes 0 and 1 first grow the flake list when the requested count reaches the capacity.",
+  "sources": [
+    {
+      "function": "d3_SetSnowEffectOptions",
+      "file": "src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c",
+      "module": "GOLDTL",
+      "va": "0x00416300",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetSnowEffectOptions",
+      "file": "src/Develop/Units/m_alloc/GOLD.d3_SetSnowEffectOptions.c",
+      "module": "GOLD",
+      "va": "0x00414c60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "op",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "set count",
+        "1": "count transition",
+        "2": "wind and size",
+        "3": "raise limit",
+        "4": "other (ignored)"
+      },
+      "doc": "Option code read from the argument list. It says which property of the weather effect the caller wants to change."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "doc": "First value after the option code, for the count options the wanted number of particles."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc for the grown list succeeded."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "Number of particles currently simulated and drawn (effect +0x00)."
+    },
+    {
+      "name": "cap",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "Allocated size of the particle list (effect +0x04). A request at or above it grows the list."
+    },
+    {
+      "name": "count_from",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "doc": "Particle count at the start of a running count transition (effect +0x08)."
+    },
+    {
+      "name": "count_to",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "doc": "Particle count the transition is heading for (effect +0x0c)."
+    },
+    {
+      "name": "limit",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "+0x54 as an integer (the game stores a float)."
+    }
+  ],
+  "events": [
+    {
+      "id": "option",
+      "label": "next option entry",
+      "doc": "One entry of the argument list."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between entries",
+      "doc": "Waiting for the next entry of the option list."
+    },
+    {
+      "id": "route",
+      "label": "Opcode",
+      "kind": "choice",
+      "doc": "The opcode of the entry selects what is changed."
+    },
+    {
+      "id": "grow",
+      "label": "Capacity check",
+      "kind": "choice",
+      "doc": "A count request is compared with the room in the flake list."
+    },
+    {
+      "id": "apply-count",
+      "label": "Apply count",
+      "kind": "choice",
+      "doc": "The list is large enough. The count is now set at once or as a transition."
+    },
+    {
+      "id": "aborted",
+      "label": "Aborted",
+      "doc": "The change could not be applied because memory ran out. Allocation failed. The function returns and the remaining entries are dropped."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "route",
+      "event": "option",
+      "src": "d3_SetSnowEffectOptions.c:83",
+      "doc": "The next change to the snow is read from the option list."
+    },
+    {
+      "from": "route",
+      "to": "grow",
+      "guard": "op == 0 || op == 1",
+      "src": "d3_SetSnowEffectOptions.c:85",
+      "doc": "The entry changes the number of flakes."
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "op == 2",
+      "doc": "The entry sets new wind and flake size targets that are reached after the given time. Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c.",
+      "src": "d3_SetSnowEffectOptions.c:122"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "op == 3",
+      "actions": [
+        "limit = max(limit, value * 2500)"
+      ],
+      "src": "d3_SetSnowEffectOptions.c:130",
+      "doc": "The entry raises a limit value. It never lowers it. What the limit bounds is unknown."
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "doc": "Unknown opcodes are ignored. Any other opcode consumes no operand.",
+      "src": "d3_SetSnowEffectOptions.c:135"
+    },
+    {
+      "from": "grow",
+      "to": "aborted",
+      "guard": "value >= cap && !alloc_ok",
+      "src": "d3_SetSnowEffectOptions.c:90",
+      "doc": "More flakes are wanted than fit and no memory is available, so the whole call gives up."
+    },
+    {
+      "from": "grow",
+      "to": "apply-count",
+      "guard": "value >= cap",
+      "actions": [
+        "cap = value + 100"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_FreeTracked",
+        "rand"
+      ],
+      "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",
+      "src": "d3_SetSnowEffectOptions.c:88"
+    },
+    {
+      "from": "grow",
+      "to": "apply-count",
+      "src": "d3_SetSnowEffectOptions.c:112",
+      "doc": "The requested number fits into the existing list."
+    },
+    {
+      "from": "apply-count",
+      "to": "idle",
+      "guard": "op == 0",
+      "actions": [
+        "count = value"
+      ],
+      "src": "d3_SetSnowEffectOptions.c:113",
+      "doc": "The snowfall switches to the new number of flakes immediately."
+    },
+    {
+      "from": "apply-count",
+      "to": "idle",
+      "actions": [
+        "count_from = count",
+        "count_to = value"
+      ],
+      "doc": "The snowfall thickens or thins gradually from the current number to the requested one. Start tick +0x60 = +0x5c, end tick +0x64 = +0x5c + the second operand.",
+      "src": "d3_SetSnowEffectOptions.c:116"
+    }
+  ],
+  "notes": [
+    "GOLD.d3_SetSnowEffectOptions.c is the same body with an int* first parameter.",
+    "GOLDDETL is NEAR_MATCHING for this function. GoldTL and Gold are RELOC and were used.",
+    "The code that steps the count and wind transitions between their start and end ticks is not covered by this machine."
+  ]
+}

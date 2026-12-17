@@ -1,0 +1,253 @@
+{
+  "id": "he-run-taschendieb",
+  "title": "Taschendieb (pickpocket) round",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 97. Up to six thieves of a building roam the town for 0x1e0 minutes. Every six minutes one thief, chosen by a rotating cursor, may pick a pocket and walks to another building. After the time is over all thieves walk home, the loot is paid to the owner and the record is freed. action_state is recomputed from the elapsed time on every call. Kind 0x61 is HE_TASCHENDIEB (pickpocket) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTaschendieb.c",
+      "function": "he_RunTaschendieb",
+      "module": "GOLDTL",
+      "va": "0x00552a60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartTaschendieb.c",
+      "function": "he_StartTaschendieb",
+      "module": "GOLDTL",
+      "va": "0x005529a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "thieves",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Actor ids at +0x8c that are not -1 when the action is created.",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "name": "owner_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The acting entity resolves: the owner slot of building f_10, or the entity f_d4."
+    },
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The thieves' building f_10 resolves."
+    },
+    {
+      "name": "thief_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cursor scan found a live thief before index 6."
+    },
+    {
+      "name": "time_over",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "More than 0x1e0 minutes passed since the start time at +0xc4."
+    },
+    {
+      "name": "abort",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "action_state is -2."
+    },
+    {
+      "name": "attempts",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Byte +0xd8: pickpocket attempts left, seeded with the thief count.",
+      "min": 0,
+      "max": 6
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The loot was transferred to the owner."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartTaschendieb()",
+      "doc": "Create handler, called once."
+    },
+    {
+      "id": "step",
+      "label": "he_RunTaschendieb()",
+      "doc": "One call of the run handler for this action record."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "Record allocated",
+      "doc": "The pickpocket order was accepted and the record exists, but the create handler has not counted the thieves yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Roaming",
+      "value": "0",
+      "doc": "The thieves are out in town picking pockets. Due every six minutes.",
+      "machine": "he-run-taschendieb-thief-cursor"
+    },
+    {
+      "id": "s1",
+      "label": "1 Return and pay out",
+      "value": "1",
+      "doc": "The round is over: thieves go home and the owner gets the loot. Written and handled in the same call.",
+      "kind": "choice"
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "freed",
+      "event": "create",
+      "guard": "thieves == 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartTaschendieb.c:29",
+      "doc": "No thief is assigned to the order, so there is nothing to run."
+    },
+    {
+      "from": "new",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "attempts = thieves"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The thieves are counted and start their round in two minutes. The six target ids at +0xac and the cursor at +0xd2 are cleared and the start time is stored at +0xc4.",
+      "src": "he_StartTaschendieb.c:38"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "abort || !owner_ok",
+      "src": "he_RunTaschendieb.c:98",
+      "doc": "The order was aborted or the building's owner no longer exists: the round ends at once."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "!thief_found",
+      "doc": "Cursor reached 6 without a thief: it is reset to 0 and the call returns.",
+      "src": "he_RunTaschendieb.c:82"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "time_over",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunTaschendieb.c:92",
+      "doc": "Eight game hours (0x1e0 minutes) of roaming are over: time to go home and count the loot."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "attempts > 0",
+      "actions": [
+        "attempts--"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_ConvertUnitsToAmount",
+        "gm_AccumulateTyped2",
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage",
+        "gm_StartFilteredEntitySearch",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "If the thief is idle and has a previous target: up to 0x20 random slots are tried for a victim. A victim whose skill byte +0x82 exceeds the thief's by more than a roll below 0x7e notices the attempt (text 0x19f3), otherwise the amount is taken from it (text 0x19f2). The thief then walks to a random building of type 10, 5, 7, 0x16 or 0xf.",
+      "src": "he_RunTaschendieb.c:145"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "No attempts left, or first walk of this thief: only the walk to the next building.",
+      "src": "he_RunTaschendieb.c:213"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "guard": "building_ok && owner_ok",
+      "actions": [
+        "paid = 1"
+      ],
+      "calls": [
+        "gm_SetupEntityQuery",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "gm_ConvertUnitsToAmount",
+        "gm_GetBuildingTechEffect",
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage",
+        "he_FreeAction"
+      ],
+      "doc": "Each thief rolls 3 to 6 takes, walks home and is released. The sum, raised by building tech effect 1, goes to the owner and is added to the building field +0x4d. A human owner (state 6) whose building is not managed (bit 1 at +0x1b4 clear) gets text 0x19f4.",
+      "src": "he_RunTaschendieb.c:300"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunTaschendieb.c:300",
+      "doc": "Building or owner is gone: the record is released without paying anything out."
+    }
+  ],
+  "notes": [
+    "A cancel request (-1) has no special handling: line 92 overwrites action_state with 0 or 1 on the next call.",
+    "In state 0 the thief acts only if the field at +0x128 of its character instance is 0 (line 103). A busy thief skips the turn; this is folded into the last transition.",
+    "The victim search loop at lines 126 to 144 is written as one compound condition; its exact accept and reject order was taken from the C body (RELOC in GOLDTL and GOLDDETL)."
+  ]
+}

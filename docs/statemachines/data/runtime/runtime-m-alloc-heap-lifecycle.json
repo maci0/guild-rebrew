@@ -1,0 +1,199 @@
+{
+  "id": "runtime-m-alloc-heap-lifecycle",
+  "title": "Tracked allocator lifecycle",
+  "level": 3,
+  "parent": "runtime-engine-lifecycle",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "m_init allocates the table of block slots and resets the statistics and the root group. m_ShutdownAllocator reports blocks that are still allocated, frees them, frees the group list and the slot table. While the slot table pointer is 0 every m_alloc call returns 0.",
+  "stateVar": "m_TrackedSlotArray",
+  "sources": [
+    {
+      "function": "m_init",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041de50",
+      "basis": "source"
+    },
+    {
+      "function": "m_ShutdownAllocator",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041e0c0",
+      "basis": "source"
+    },
+    {
+      "function": "m_ReportGroupInfo",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041df00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slots",
+      "role": "input",
+      "type": "int",
+      "init": 48000,
+      "min": 0,
+      "doc": "Argument of m_init. The client passes 0xbb80."
+    },
+    {
+      "name": "live_blocks",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "m_AllocatedBlockCount when shutdown runs."
+    },
+    {
+      "name": "live_bytes",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "m_AllocatedBytes when shutdown runs."
+    },
+    {
+      "name": "report_groups",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "m_ReportGroupsOnShutdown. No writer was found in the game source."
+    },
+    {
+      "name": "capacity",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "m_TrackedSlotCapacity."
+    },
+    {
+      "name": "anomaly",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The \"[*] Memory-Shutdown-Anomaly\" message was reported."
+    },
+    {
+      "name": "group_report",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "m_ReportGroupInfo(0) ran."
+    },
+    {
+      "name": "leaks_freed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Blocks released by the leak sweep."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "m_init(n)",
+      "doc": "Client start sets up tracked memory with a fixed number of block slots."
+    },
+    {
+      "id": "shutdown",
+      "label": "m_ShutdownAllocator()",
+      "doc": "Client exit, or the early exit when no Direct3D device could be created."
+    }
+  ],
+  "initial": "uninit",
+  "states": [
+    {
+      "id": "uninit",
+      "label": "No slot table",
+      "value": "m_TrackedSlotArray == 0",
+      "doc": "The game cannot get any memory yet, or no longer. m_alloc returns 0."
+    },
+    {
+      "id": "ready",
+      "label": "Ready",
+      "value": "m_TrackedSlotArray != 0",
+      "doc": "Blocks are tracked per slot, see the block lifecycle.",
+      "machine": "runtime-m-alloc-block-lifecycle"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "uninit",
+      "to": "ready",
+      "event": "init",
+      "actions": [
+        "capacity = slots",
+        "anomaly = 0",
+        "group_report = 0",
+        "leaks_freed = 0"
+      ],
+      "calls": [
+        "malloc"
+      ],
+      "doc": "The memory manager starts with empty books. Clears byte, block and peak counters, allocates and zeroes n * 16 bytes, names the root group \"_main_:\" and clears its counters and next pointer.",
+      "src": "m_alloc.c:825"
+    },
+    {
+      "from": "ready",
+      "to": "uninit",
+      "event": "shutdown",
+      "guard": "live_blocks != 0 || live_bytes != 0",
+      "actions": [
+        "anomaly = 1",
+        "group_report = report_groups",
+        "leaks_freed = live_blocks",
+        "capacity = 0"
+      ],
+      "calls": [
+        "ReportClientMessage",
+        "m_ReportGroupInfo",
+        "free"
+      ],
+      "doc": "Reports used and leftover counts, then walks all slots, formats \"-> Pointer not freed:%s\" with the block's tag and frees each live pointer.",
+      "src": "m_alloc.c:1045"
+    },
+    {
+      "from": "ready",
+      "to": "uninit",
+      "event": "shutdown",
+      "guard": "report_groups",
+      "actions": [
+        "anomaly = 0",
+        "group_report = 1",
+        "leaks_freed = 0",
+        "capacity = 0"
+      ],
+      "calls": [
+        "m_ReportGroupInfo",
+        "free"
+      ],
+      "doc": "Clean heap with reporting on: the group report runs and the slot walk finds nothing.",
+      "src": "m_alloc.c:1063"
+    },
+    {
+      "from": "ready",
+      "to": "uninit",
+      "event": "shutdown",
+      "actions": [
+        "anomaly = 0",
+        "group_report = 0",
+        "leaks_freed = 0",
+        "capacity = 0"
+      ],
+      "calls": [
+        "free"
+      ],
+      "doc": "Clean heap: straight to cleanup. Counters are zeroed, group nodes after the root and the slot table are freed.",
+      "src": "m_alloc.c:1061"
+    }
+  ],
+  "notes": [
+    "m_init has no guard against a second call. It would replace the slot table without freeing the old one.",
+    "SERVER (not SERVERDE): m_alloc without m_init raises the fatal error \"m_alloc() called without prior call to m_init()!\" (m_alloc.c:515). The client returns 0 silently.",
+    "The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_alloc.c:939, m_alloc.c:1073).",
+    "The group report lists each group as \"[name] w/ size (k) bytes in n block(s) (called n times)\" and skips groups whose name starts with '!' unless they still hold blocks."
+  ]
+}

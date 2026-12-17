@@ -1,0 +1,269 @@
+{
+  "id": "card-game-round",
+  "title": "Card game round sequencer",
+  "level": 3,
+  "parent": "map-game-rules-games",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "Advances one round of the tavern card game. Each call runs the step for the current state and returns a flag word that tells the dialog what to do before the next call.",
+  "stateVar": "gm_CardGameState->state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
+      "function": "gm_StepCardGameRound",
+      "module": "GOLDDETL",
+      "va": "0x00495950",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "xb0",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0xb0 of the card game state. When set, the round runs without pausing for input; when clear, the sequencer adds flag 0x20 so the dialog waits for the human player. Its exact game meaning (human at the table or spectated game) is not verified."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Flag word returned to the card game dialog after each call. 0 means call again immediately. Observed values: 0x10 continue, 0x21 and 0x29 present cards and wait for the player, 0x09 present without waiting, 0x1c redraw cards, bets and pot. Individual bits are not yet verified."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "gm_StepCardGameRound()",
+      "doc": "One call from the card game dialog."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Start",
+      "value": "0",
+      "doc": "The round has not started. The table is set and the next call opens the round."
+    },
+    {
+      "id": "s1",
+      "label": "1 Ante and deal",
+      "value": "1",
+      "doc": "Players pay the ante and the first cards are dealt."
+    },
+    {
+      "id": "s2",
+      "label": "2 First prompt",
+      "value": "2",
+      "doc": "The dialog shows the dealt cards and prompts for the first decision."
+    },
+    {
+      "id": "s3",
+      "label": "3 Fourth card",
+      "value": "3",
+      "doc": "Computer players decide whether to fold, then the fourth card is dealt and the bets are collected."
+    },
+    {
+      "id": "s4",
+      "label": "4 Second bet",
+      "value": "4",
+      "doc": "The board is evaluated again and each player picks a bet for the second betting round."
+    },
+    {
+      "id": "s5",
+      "label": "5 Collect bets",
+      "value": "5",
+      "doc": "Computer players may fold and the second round of bets goes into the pot."
+    },
+    {
+      "id": "s6",
+      "label": "6 AI turn",
+      "value": "6",
+      "doc": "The computer players take their turn."
+    },
+    {
+      "id": "s7",
+      "label": "7 Fifth card",
+      "value": "7",
+      "doc": "The fifth and last card is dealt."
+    },
+    {
+      "id": "s8",
+      "label": "8 Final evaluation",
+      "value": "8",
+      "doc": "The final hands are evaluated before the last betting round."
+    },
+    {
+      "id": "s9",
+      "label": "9 Final bets",
+      "value": "9",
+      "doc": "Computer players may fold a last time and the final bets are collected."
+    },
+    {
+      "id": "s10",
+      "label": "10 Settle",
+      "value": "10",
+      "doc": "The pot is paid out to the winner."
+    },
+    {
+      "id": "s11",
+      "label": "11 Round over",
+      "value": "11",
+      "kind": "final",
+      "doc": "The round is finished. No case handles 11, so further calls do nothing and return 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "actions": [
+        "ret = xb0 ? 0x10 : 0x21"
+      ],
+      "src": "gm_StepCardGameRound.c:17",
+      "doc": "Opens the round. The return flags tell the dialog whether to wait for the human player (0x21) or continue directly (0x10)."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_CollectCardGameAnte",
+        "gm_DealInitialCards",
+        "gm_EvaluateCardGameBoard",
+        "gm_PickCardGameBet"
+      ],
+      "src": "gm_StepCardGameRound.c:20",
+      "doc": "Collects every player's ante, deals the opening cards, scores the board and lets each player choose a bet. The dialog continues without waiting."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "step",
+      "actions": [
+        "ret = (xb0 ? 0 : 0x20) | 9"
+      ],
+      "src": "gm_StepCardGameRound.c:27",
+      "doc": "Asks the dialog to present the hands. Bit 0x20 is added when the dialog must wait for input."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "step",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_EvaluateCardGameBoard",
+        "ai_EvaluateCardGameFold",
+        "gm_DealFourthCard",
+        "gm_CollectCardGameBets"
+      ],
+      "src": "gm_StepCardGameRound.c:30",
+      "doc": "Scores the board, lets computer players fold, deals the fourth card and moves the bets to the pot."
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "step",
+      "actions": [
+        "ret = (xb0 ? 0 : 0x20) | 9"
+      ],
+      "calls": [
+        "gm_EvaluateCardGameBoard",
+        "gm_PickCardGameBet"
+      ],
+      "src": "gm_StepCardGameRound.c:37",
+      "doc": "Scores the board again and has every player choose a bet, then asks the dialog to present it."
+    },
+    {
+      "from": "s5",
+      "to": "s6",
+      "event": "step",
+      "actions": [
+        "ret = 0x1c"
+      ],
+      "calls": [
+        "ai_EvaluateCardGameFold",
+        "gm_CollectCardGameBets"
+      ],
+      "src": "gm_StepCardGameRound.c:42",
+      "doc": "Lets computer players fold and collects the second round of bets. Return 0x1c asks the dialog to redraw cards, bets and pot."
+    },
+    {
+      "from": "s6",
+      "to": "s7",
+      "event": "step",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "ai_PlayCardGameTurn"
+      ],
+      "src": "gm_StepCardGameRound.c:47",
+      "doc": "Runs the computer players' turn and asks the dialog to continue."
+    },
+    {
+      "from": "s7",
+      "to": "s8",
+      "event": "step",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_DealFifthCard"
+      ],
+      "src": "gm_StepCardGameRound.c:51",
+      "doc": "Deals the fifth card. The dialog continues without waiting."
+    },
+    {
+      "from": "s8",
+      "to": "s9",
+      "event": "step",
+      "actions": [
+        "ret = (xb0 ? 0 : 0x20) | 9"
+      ],
+      "calls": [
+        "gm_EvaluateCardGameBoard"
+      ],
+      "src": "gm_StepCardGameRound.c:55",
+      "doc": "Scores the final board and asks the dialog to present it."
+    },
+    {
+      "from": "s9",
+      "to": "s10",
+      "event": "step",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_EvaluateCardGameFold",
+        "gm_CollectCardGameBets"
+      ],
+      "src": "gm_StepCardGameRound.c:59",
+      "doc": "Lets computer players fold and collects the last bets."
+    },
+    {
+      "from": "s10",
+      "to": "s11",
+      "event": "step",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "gm_SettleCardGameRound"
+      ],
+      "src": "gm_StepCardGameRound.c:64",
+      "doc": "Pays out the pot and reports the round as settled."
+    }
+  ],
+  "notes": [
+    "The meaning of the returned flag bits (0x01, 0x08, 0x10, 0x20) is inferred from how d2_RunCardGameDialog uses them and is not yet verified bit by bit."
+  ]
+}

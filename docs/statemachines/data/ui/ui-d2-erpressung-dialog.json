@@ -1,0 +1,285 @@
+{
+  "id": "ui-d2-erpressung-dialog",
+  "title": "Erpressung (blackmail) dialog",
+  "level": 2,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Blackmail action. A computer character rolls against the evidence it holds and either sends the blackmail or loses favour. A player gets a list of persons with known crimes and picks a victim.",
+  "sources": [
+    {
+      "function": "d2_RunErpressungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunErpressungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d5930",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity type byte +2 is 6 or 7."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Non player path: the requested target resolves."
+    },
+    {
+      "name": "ai_roll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Non player path: gs_CollectEvidenceForTarget count >= gm_RandomMod(8)."
+    },
+    {
+      "name": "can_act",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(p, 2) is nonzero."
+    },
+    {
+      "name": "victim_immune",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x200 of the victim's flags at +0x1c8: the person is already being blackmailed."
+    },
+    {
+      "name": "evidence",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 20,
+      "doc": "Evidence count of the clicked person."
+    },
+    {
+      "name": "deal_closed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_HandleErpressung returned nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "96": "0x60 no target",
+        "16": "0x10 computer handled",
+        "32": "0x20 nothing done",
+        "146": "0x92 blackmail attempted"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunErpressungDialog(entity, request)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-person",
+      "label": "Click a person card",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-who",
+      "label": "Player or computer?",
+      "kind": "choice",
+      "doc": "Players get the list, computer characters act directly."
+    },
+    {
+      "id": "c-ai",
+      "label": "Computer attempt",
+      "kind": "choice",
+      "doc": "The computer character's evidence is weighed against a random number."
+    },
+    {
+      "id": "list",
+      "label": "Victim list shown",
+      "doc": "One person card per known offender with crime count and evidence count, or text 0x1d50 when nobody qualifies."
+    },
+    {
+      "id": "ai-none",
+      "label": "Returned 0x60",
+      "kind": "final",
+      "doc": "The requested victim does not exist."
+    },
+    {
+      "id": "ai-done",
+      "label": "Returned 0x10",
+      "kind": "final",
+      "doc": "The computer character either blackmailed its victim or lost favour with it."
+    },
+    {
+      "id": "closed",
+      "label": "Returned 0x20 or 0x92",
+      "kind": "final",
+      "doc": "The list was closed. 0x92 tells the caller that a blackmail was attempted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-who",
+      "event": "open",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "A character starts a blackmail.",
+      "src": "d2_RunErpressungDialog.c:104"
+    },
+    {
+      "from": "c-who",
+      "to": "c-ai",
+      "guard": "!is_player",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The character is computer controlled.",
+      "src": "d2_RunErpressungDialog.c:105"
+    },
+    {
+      "from": "c-who",
+      "to": "list",
+      "calls": [
+        "d2_LoadForm",
+        "gm_CollectEntityCrimesByGroup",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonCard"
+      ],
+      "doc": "The player sees who can be blackmailed.",
+      "src": "d2_RunErpressungDialog.c:136"
+    },
+    {
+      "from": "c-ai",
+      "to": "ai-none",
+      "guard": "!target_ok",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The person to be blackmailed does not exist, so the computer character's attempt ends at once.",
+      "src": "d2_RunErpressungDialog.c:107"
+    },
+    {
+      "from": "c-ai",
+      "to": "ai-done",
+      "guard": "ai_roll_ok",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "gs_CollectEvidenceForTarget",
+        "gm_RandomMod",
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), starts and lasts 96 hours.",
+      "src": "d2_RunErpressungDialog.c:128"
+    },
+    {
+      "from": "c-ai",
+      "to": "ai-done",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData"
+      ],
+      "doc": "Too little evidence: the attempt only costs 0x1a favour with the victim.",
+      "src": "d2_RunErpressungDialog.c:132"
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "click-person",
+      "guard": "!can_act",
+      "doc": "The player lacks the 2 action points; nothing happens.",
+      "src": "d2_RunErpressungDialog.c:183"
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "click-person",
+      "guard": "victim_immune",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "This person cannot be blackmailed right now; text 0x1d52.",
+      "src": "d2_RunErpressungDialog.c:185"
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "click-person",
+      "guard": "evidence < 3",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Fewer than three pieces of evidence are not enough; a message says so.",
+      "src": "d2_RunErpressungDialog.c:189"
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "click-person",
+      "guard": "deal_closed",
+      "actions": [
+        "ret = 0x92"
+      ],
+      "calls": [
+        "gm_HandleErpressung"
+      ],
+      "doc": "The blackmail is carried out and the list closes.",
+      "src": "d2_RunErpressungDialog.c:193"
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "click-person",
+      "actions": [
+        "ret = 0x92"
+      ],
+      "calls": [
+        "gm_HandleErpressung"
+      ],
+      "doc": "The attempt was made but the handler asks to keep the list open.",
+      "src": "d2_RunErpressungDialog.c:196"
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunErpressungDialog.c:203"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "Bit 0x200 at +0x1c8 marks a person who is already being blackmailed (set by he_StartDuellChallenge). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
+  ]
+}

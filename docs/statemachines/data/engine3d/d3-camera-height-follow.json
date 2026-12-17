@@ -1,0 +1,119 @@
+{
+  "id": "d3-camera-height-follow",
+  "title": "Camera height following the terrain",
+  "level": 3,
+  "parent": "map-engine3d-camera",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged terrain. Each call moves it 1/15 of the remaining difference, at most 10 units, and stops inside a 5 unit dead band.",
+  "stateVar": "d3_CameraHeightStep",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_AdjustCameraHeight.c",
+      "function": "d3_AdjustCameraHeight",
+      "module": "GOLDTL",
+      "va": "0x0052ad70",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_camera",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ActiveCamera is set."
+    },
+    {
+      "name": "diff",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -1000,
+      "max": 1000,
+      "doc": "Wanted height minus current height: terrain average + min + (max - min) * height fraction - (camera +0x7c + camera y)."
+    },
+    {
+      "name": "animating",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ActiveCameraAnimation is nonzero."
+    },
+    {
+      "name": "height_step",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": -10,
+      "max": 10,
+      "doc": "d3_CameraHeightStep (a float in the game)."
+    }
+  ],
+  "events": [
+    {
+      "id": "adjust",
+      "label": "d3_AdjustCameraHeight()",
+      "doc": "Once per world frame the camera height is compared with the terrain below it."
+    }
+  ],
+  "initial": "settled",
+  "states": [
+    {
+      "id": "settled",
+      "label": "Height settled",
+      "doc": "The camera is within 5 units of the wanted height; d3_CameraHeightStep is 0."
+    },
+    {
+      "id": "adjusting",
+      "label": "Height adjusting",
+      "doc": "The camera rises or sinks toward the wanted height, which the player sees as a smooth glide over hills or after zooming."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "adjusting",
+      "event": "adjust",
+      "guard": "has_camera && (diff > 5 || diff < -5)",
+      "actions": [
+        "height_step = diff / 15 > 10 ? 10 : (diff / 15 < -10 ? -10 : diff / 15)"
+      ],
+      "calls": [
+        "d3_SampleAverageTerrainHeight",
+        "d3_SetNodePosition"
+      ],
+      "doc": "The difference is outside the dead band. The step is stored, and the camera is moved by it unless a camera flight is running, in which case only the step is recorded.",
+      "src": "d3_AdjustCameraHeight.c:45"
+    },
+    {
+      "from": "*",
+      "to": "settled",
+      "event": "adjust",
+      "guard": "has_camera",
+      "actions": [
+        "height_step = 0"
+      ],
+      "calls": [
+        "d3_SampleAverageTerrainHeight"
+      ],
+      "doc": "Close enough: the step is zeroed and the camera is left alone.",
+      "src": "d3_AdjustCameraHeight.c:67"
+    },
+    {
+      "from": "settled",
+      "to": "settled",
+      "event": "adjust",
+      "doc": "Without a camera the function does nothing.",
+      "src": "d3_AdjustCameraHeight.c:40"
+    },
+    {
+      "from": "adjusting",
+      "to": "adjusting",
+      "event": "adjust",
+      "doc": "Without a camera the function does nothing and the last step value stays.",
+      "src": "d3_AdjustCameraHeight.c:40"
+    }
+  ]
+}

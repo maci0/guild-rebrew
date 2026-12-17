@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 789 604" width="789" height="604" role="img" aria-labelledby="t d" data-machine="ui-d2-kredit-geber-dialog" data-body="0 74 789 530">
+<title id="t">Kreditgeber dialog</title><desc id="d">Modal lender dialog of the Geldleihe (money lender). A dirty flag makes the loop rebuild the borrower list. The bottom button opens the Kreditfreigabe (credit release) dialog, a borrower row opens that borrower's loans and marks the list dirty again.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="789" height="604" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 4 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Kreditgeber dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="378.5" y2="66"/><line class="fa-rule" x1="410.5" y1="66" x2="765" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="394.5" cy="66.0" r="7"/><circle cx="394.5" cy="66.0" r="2.4"/><line x1="401.5" y1="66.0" x2="404.5" y2="66.0"/><line x1="399.4" y1="70.9" x2="401.6" y2="73.1"/><line x1="394.5" y1="73.0" x2="394.5" y2="76.0"/><line x1="389.6" y1="70.9" x2="387.4" y2="73.1"/><line x1="387.5" y1="66.0" x2="384.5" y2="66.0"/><line x1="389.6" y1="61.1" x2="387.4" y2="58.9"/><line x1="394.5" y1="59.0" x2="394.5" y2="56.0"/><line x1="399.4" y1="61.1" x2="401.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M698.0,40.0 C698.0,40.0 698.0,62.0 698.0,93.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M698.0,40.0 C698.0,40.0 698.0,62.0 698.0,93.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M698.0,137.0 C698.0,168.0 698.0,192.8 698.0,217.5 C698.0,242.3 698.0,267.0 698.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M698.0,137.0 C698.0,168.0 698.0,192.8 698.0,217.5 C698.0,242.3 698.0,267.0 698.0,296.0"/>
+<rect class="fa-lbg" x="652.0" y="197.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="697.5" y="211.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="697.5" y="225.0" text-anchor="middle">/ rows = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M603.0,310.7 C593.0,310.7 590.0,314.3 590.0,318.0 C590.0,321.7 593.0,325.3 603.0,325.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M603.0,310.7 C593.0,310.7 590.0,314.3 590.0,318.0 C590.0,321.7 593.0,325.3 603.0,325.3"/>
+<rect class="fa-lbg" x="438.0" y="301.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="512.5" y="315.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="512.5" y="329.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M667.0,340.0 C432.0,362.0 432.0,373.0 432.0,381.3 C432.0,389.7 432.0,395.3 432.0,401.0 C432.0,406.7 432.0,412.3 432.0,420.7 C432.0,429.0 432.0,440.0 381.0,462.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,340.0 C432.0,362.0 432.0,373.0 432.0,381.3 C432.0,389.7 432.0,395.3 432.0,401.0 C432.0,406.7 432.0,412.3 432.0,420.7 C432.0,429.0 432.0,440.0 381.0,462.0"/>
+<rect class="fa-lbg" x="370.0" y="384.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="431.5" y="398.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="431.5" y="412.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M667.0,296.0 C573.0,267.0 573.0,252.5 573.0,241.3 C573.0,230.0 573.0,222.0 573.0,214.0 C573.0,206.0 573.0,198.0 573.0,188.5 C573.0,179.0 573.0,168.0 480.0,146.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,296.0 C573.0,267.0 573.0,252.5 573.0,241.3 C573.0,230.0 573.0,222.0 573.0,214.0 C573.0,206.0 573.0,198.0 573.0,188.5 C573.0,179.0 573.0,168.0 480.0,146.0"/>
+<rect class="fa-lbg" x="508.0" y="197.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="573.0" y="211.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="573.0" y="225.0" text-anchor="middle">/ rows = borrowers</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M385.0,110.6 C375.0,110.6 372.0,112.8 372.0,115.0 C372.0,117.2 375.0,119.4 385.0,119.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M385.0,110.6 C375.0,110.6 372.0,112.8 372.0,115.0 C372.0,117.2 375.0,119.4 385.0,119.4"/>
+<rect class="fa-lbg" x="220.0" y="98.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="294.5" y="112.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="294.5" y="126.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M385.0,101.7 C206.0,101.7 203.0,108.4 203.0,115.0 C203.0,121.6 206.0,128.3 385.0,128.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M385.0,101.7 C206.0,101.7 203.0,108.4 203.0,115.0 C203.0,121.6 206.0,128.3 385.0,128.3"/>
+<rect class="fa-lbg" x="92.0" y="98.0" width="108" height="34" rx="4"/>
+<text class="fa-ev" x="146.0" y="112.0" text-anchor="middle">click-freigabe</text>
+<text class="fa-ac" x="146.0" y="126.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M449.0,146.0 C449.0,168.0 449.0,185.5 449.0,200.1 C449.0,214.7 449.0,226.3 449.0,239.4 C449.0,252.5 449.0,267.0 635.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M449.0,146.0 C449.0,168.0 449.0,185.5 449.0,200.1 C449.0,214.7 449.0,226.3 449.0,239.4 C449.0,252.5 449.0,267.0 635.0,296.0"/>
+<rect class="fa-lbg" x="403.0" y="190.0" width="91" height="48" rx="4"/>
+<text class="fa-ev" x="448.5" y="204.0" text-anchor="middle">click-row</text>
+<text class="fa-gd" x="448.5" y="218.0" text-anchor="middle">[rows &gt; 0]</text>
+<text class="fa-ac" x="448.5" y="232.0" text-anchor="middle">/ opened = 2</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M417.0,146.0 C347.0,168.0 347.0,179.0 347.0,190.9 C347.0,202.8 347.0,215.7 347.0,228.5 C347.0,241.3 347.0,254.2 347.0,276.4 C347.0,298.7 347.0,330.3 347.0,352.7 C347.0,375.0 347.0,388.0 347.0,404.2 C347.0,420.5 347.0,440.0 347.0,462.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M417.0,146.0 C347.0,168.0 347.0,179.0 347.0,190.9 C347.0,202.8 347.0,215.7 347.0,228.5 C347.0,241.3 347.0,254.2 347.0,276.4 C347.0,298.7 347.0,330.3 347.0,352.7 C347.0,375.0 347.0,388.0 347.0,404.2 C347.0,420.5 347.0,440.0 347.0,462.0"/>
+<rect class="fa-lbg" x="285.0" y="301.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="346.5" y="315.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="346.5" y="329.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M385.0,92.9 C78.0,92.9 75.0,103.9 75.0,115.0 C75.0,126.1 78.0,137.1 385.0,137.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M385.0,92.9 C78.0,92.9 75.0,103.9 75.0,115.0 C75.0,126.1 78.0,137.1 385.0,137.1"/>
+<rect class="fa-lbg" x="24.0" y="105.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="48.0" y="119.0" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="698" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="630" y="93" width="135" height="44" rx="22"/>
+<text x="697.5" y="120" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state" data-id="dirty">
+<rect x="603" y="296" width="127" height="44" rx="22"/>
+<text x="666.5" y="323" text-anchor="middle">List dirty</text>
+</g>
+<g class="fa-state fa-sub" data-id="listed" data-child="ui-d2-kredit-freigabe-dialog">
+<rect x="385" y="84" width="127" height="62" rx="31"/>
+<text x="448.5" y="111" text-anchor="middle">List shown</text>
+<text class="fa-child" x="448.5" y="129" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="312" y="462" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="315.5" y="465.5" width="97" height="37" rx="18.5"/>
+<text x="364" y="489" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

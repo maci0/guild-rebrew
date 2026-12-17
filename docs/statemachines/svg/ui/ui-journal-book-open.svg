@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 831 720" width="831" height="720" role="img" aria-labelledby="t d" data-machine="ui-journal-book-open" data-body="0 74 831 646">
+<title id="t">3D book open sequence</title><desc id="d">Creates the state record for a 3D book whose pages are GUI forms rendered to textures. The function finds the book scene object, optionally swaps it for a model instance, then for each page form creates a renderable form, binds its two textures to the book materials named Buch_Seite_&lt;n&gt;_oben and Buch_Seite_&lt;n&gt;_unten, and renders it. It ends by switching fog off when the W buffer is active and playing the opening sound.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="831" height="720" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 6 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">3D book open sequence</text>
+<line class="fa-rule" x1="24" y1="66" x2="399.5" y2="66"/><line class="fa-rule" x1="431.5" y1="66" x2="807" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="415.5" cy="66.0" r="7"/><circle cx="415.5" cy="66.0" r="2.4"/><line x1="422.5" y1="66.0" x2="425.5" y2="66.0"/><line x1="420.4" y1="70.9" x2="422.6" y2="73.1"/><line x1="415.5" y1="73.0" x2="415.5" y2="76.0"/><line x1="410.6" y1="70.9" x2="408.4" y2="73.1"/><line x1="408.5" y1="66.0" x2="405.5" y2="66.0"/><line x1="410.6" y1="61.1" x2="408.4" y2="58.9"/><line x1="415.5" y1="59.0" x2="415.5" y2="56.0"/><line x1="420.4" y1="61.1" x2="422.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M578.0,516.0 C578.0,516.0 544.7,545.0 245.0,576.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,516.0 C578.0,516.0 544.7,545.0 245.0,576.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M119.0,590.7 C109.0,590.7 106.0,594.3 106.0,598.0 C106.0,601.7 109.0,605.3 119.0,605.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M119.0,590.7 C109.0,590.7 106.0,594.3 106.0,598.0 C106.0,601.7 109.0,605.3 119.0,605.3"/>
+<rect class="fa-lbg" x="24.0" y="574.0" width="79" height="48" rx="4"/>
+<text class="fa-ev" x="63.5" y="588.0" text-anchor="middle">open</text>
+<text class="fa-gd" x="63.5" y="602.0" text-anchor="middle">[!allocOk]</text>
+<text class="fa-ac" x="63.5" y="616.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M151.0,576.0 C71.0,545.0 71.0,530.5 71.0,517.8 C71.0,505.0 71.0,494.0 71.0,483.0 C71.0,472.0 71.0,461.0 71.0,440.8 C71.0,420.7 71.0,391.3 71.0,368.8 C71.0,346.2 71.0,330.3 71.0,314.5 C71.0,298.7 71.0,282.8 71.0,258.4 C71.0,234.0 71.0,201.0 71.0,181.0 C71.0,161.0 71.0,154.0 71.0,147.0 C71.0,140.0 71.0,133.0 71.0,122.3 C71.0,111.5 71.0,97.0 195.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M151.0,576.0 C71.0,545.0 71.0,530.5 71.0,517.8 C71.0,505.0 71.0,494.0 71.0,483.0 C71.0,472.0 71.0,461.0 71.0,440.8 C71.0,420.7 71.0,391.3 71.0,368.8 C71.0,346.2 71.0,330.3 71.0,314.5 C71.0,298.7 71.0,282.8 71.0,258.4 C71.0,234.0 71.0,201.0 71.0,181.0 C71.0,161.0 71.0,154.0 71.0,147.0 C71.0,140.0 71.0,133.0 71.0,122.3 C71.0,111.5 71.0,97.0 195.0,68.0"/>
+<rect class="fa-lbg" x="25.0" y="301.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="70.5" y="315.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="70.5" y="329.0" text-anchor="middle">/ page = 0 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M302.0,472.0 C256.0,450.0 256.0,439.0 256.0,422.5 C256.0,406.0 256.0,384.0 256.0,365.1 C256.0,346.2 256.0,330.3 256.0,314.5 C256.0,298.7 256.0,282.8 256.0,258.4 C256.0,234.0 256.0,201.0 256.0,178.6 C256.0,156.2 256.0,144.3 256.0,129.5 C256.0,114.8 256.0,97.0 256.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,472.0 C256.0,450.0 256.0,439.0 256.0,422.5 C256.0,406.0 256.0,384.0 256.0,365.1 C256.0,346.2 256.0,330.3 256.0,314.5 C256.0,298.7 256.0,282.8 256.0,258.4 C256.0,234.0 256.0,201.0 256.0,178.6 C256.0,156.2 256.0,144.3 256.0,129.5 C256.0,114.8 256.0,97.0 256.0,68.0"/>
+<rect class="fa-lbg" x="210.0" y="190.0" width="91" height="48" rx="4"/>
+<text class="fa-ev" x="255.5" y="204.0" text-anchor="middle">open</text>
+<text class="fa-gd" x="255.5" y="218.0" text-anchor="middle">[allocOk]</text>
+<text class="fa-ac" x="255.5" y="232.0" text-anchor="middle">/ page = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M226.0,68.0 C182.0,97.0 182.0,111.5 182.0,122.2 C182.0,133.0 182.0,140.0 182.0,147.0 C182.0,154.0 182.0,161.0 182.0,181.0 C182.0,201.0 182.0,234.0 182.0,258.4 C182.0,282.8 182.0,298.7 182.0,314.5 C182.0,330.3 182.0,346.2 182.0,368.7 C182.0,391.3 182.0,420.7 182.0,443.2 C182.0,465.8 182.0,481.7 182.0,501.5 C182.0,521.3 182.0,545.0 182.0,576.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M226.0,68.0 C182.0,97.0 182.0,111.5 182.0,122.2 C182.0,133.0 182.0,140.0 182.0,147.0 C182.0,154.0 182.0,161.0 182.0,181.0 C182.0,201.0 182.0,234.0 182.0,258.4 C182.0,282.8 182.0,298.7 182.0,314.5 C182.0,330.3 182.0,346.2 182.0,368.7 C182.0,391.3 182.0,420.7 182.0,443.2 C182.0,465.8 182.0,481.7 182.0,501.5 C182.0,521.3 182.0,545.0 182.0,576.0"/>
+<rect class="fa-lbg" x="130.0" y="308.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="182.0" y="322.0" text-anchor="middle">[!objectFound]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M286.0,68.0 C338.0,97.0 338.0,111.5 338.0,120.4 C338.0,129.3 338.0,132.7 338.0,136.0 C338.0,139.3 338.0,142.7 338.0,149.8 C338.0,157.0 338.0,168.0 384.0,192.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M286.0,68.0 C338.0,97.0 338.0,111.5 338.0,120.4 C338.0,129.3 338.0,132.7 338.0,136.0 C338.0,139.3 338.0,142.7 338.0,149.8 C338.0,157.0 338.0,168.0 384.0,192.4"/>
+<rect class="fa-lbg" x="279.0" y="126.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="337.5" y="140.0" text-anchor="middle">[createInstance]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M317.0,68.0 C418.0,97.0 418.0,111.5 418.0,120.4 C418.0,129.3 418.0,132.7 418.0,136.0 C418.0,139.3 418.0,142.7 418.0,149.8 C418.0,157.0 418.0,168.0 436.0,192.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M317.0,68.0 C418.0,97.0 418.0,111.5 418.0,120.4 C418.0,129.3 418.0,132.7 418.0,136.0 C418.0,139.3 418.0,142.7 418.0,149.8 C418.0,157.0 418.0,168.0 436.0,192.4"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M410.0,236.4 C541.0,267.0 541.0,281.5 541.0,292.4 C541.0,303.3 541.0,310.7 541.0,318.0 C541.0,325.3 541.0,332.7 541.0,341.8 C541.0,351.0 541.0,362.0 589.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M410.0,236.4 C541.0,267.0 541.0,281.5 541.0,292.4 C541.0,303.3 541.0,310.7 541.0,318.0 C541.0,325.3 541.0,332.7 541.0,341.8 C541.0,351.0 541.0,362.0 589.0,384.0"/>
+<rect class="fa-lbg" x="476.0" y="308.0" width="130" height="20" rx="4"/>
+<text class="fa-gd" x="541.0" y="322.0" text-anchor="middle">[page &lt; pageCount]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M371.0,236.4 C371.0,236.4 371.0,267.0 371.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M371.0,236.4 C371.0,236.4 371.0,267.0 371.0,296.0"/>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M618.0,428.0 C504.0,450.0 504.0,461.0 504.0,470.2 C504.0,479.3 504.0,486.7 504.0,494.0 C504.0,501.3 504.0,508.7 504.0,519.6 C504.0,530.5 504.0,545.0 214.0,576.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M618.0,428.0 C504.0,450.0 504.0,461.0 504.0,470.2 C504.0,479.3 504.0,486.7 504.0,494.0 C504.0,501.3 504.0,508.7 504.0,519.6 C504.0,530.5 504.0,545.0 214.0,576.0"/>
+<rect class="fa-lbg" x="468.0" y="484.0" width="72" height="20" rx="4"/>
+<text class="fa-gd" x="504.0" y="498.0" text-anchor="middle">[!formOk]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M647.0,384.0 C714.0,362.0 714.0,351.0 714.0,341.8 C714.0,332.7 714.0,325.3 714.0,318.0 C714.0,310.7 714.0,303.3 714.0,292.4 C714.0,281.5 714.0,267.0 450.0,236.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M647.0,384.0 C714.0,362.0 714.0,351.0 714.0,341.8 C714.0,332.7 714.0,325.3 714.0,318.0 C714.0,310.7 714.0,303.3 714.0,292.4 C714.0,281.5 714.0,267.0 450.0,236.4"/>
+<rect class="fa-lbg" x="620.0" y="308.0" width="187" height="20" rx="4"/>
+<text class="fa-ac" x="713.5" y="322.0" text-anchor="middle">/ hiddenPages += page &gt; 2 …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M346.0,340.0 C347.0,362.0 347.0,373.0 347.0,384.0 C347.0,395.0 347.0,406.0 347.0,419.7 C347.0,433.5 347.0,450.0 347.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M346.0,340.0 C347.0,362.0 347.0,373.0 347.0,384.0 C347.0,395.0 347.0,406.0 347.0,419.7 C347.0,433.5 347.0,450.0 347.0,472.0"/>
+<rect class="fa-lbg" x="279.0" y="389.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="347.0" y="403.0" text-anchor="middle">[wBuffer]</text>
+<text class="fa-ac" x="347.0" y="417.0" text-anchor="middle">/ fogDisabled = 1 …</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M396.0,340.0 C465.0,362.0 465.0,373.0 465.0,382.2 C465.0,391.3 465.0,398.7 465.0,406.0 C465.0,413.3 465.0,420.7 465.0,429.8 C465.0,439.0 465.0,450.0 393.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M396.0,340.0 C465.0,362.0 465.0,373.0 465.0,382.2 C465.0,391.3 465.0,398.7 465.0,406.0 C465.0,413.3 465.0,420.7 465.0,429.8 C465.0,439.0 465.0,450.0 393.0,472.0"/>
+<rect class="fa-lbg" x="429.0" y="396.0" width="72" height="20" rx="4"/>
+<text class="fa-ac" x="465.0" y="410.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="578" cy="508" r="6"/>
+<g class="fa-state fa-initial" data-id="closed">
+<rect x="119" y="576" width="158" height="44" rx="22"/>
+<text x="198" y="603" text-anchor="middle">No book record</text>
+</g>
+<g class="fa-state fa-choice" data-id="find-object">
+<rect x="165" y="24" width="182" height="44" rx="22"/>
+<text x="256" y="51" text-anchor="middle">Find scene object</text>
+</g>
+<g class="fa-state fa-choice" data-id="page-loop">
+<rect x="331" y="192.4" width="158" height="44" rx="22"/>
+<text x="410" y="219.4" text-anchor="middle">Page loop test</text>
+</g>
+<g class="fa-state fa-choice" data-id="page-form">
+<rect x="531" y="384" width="174" height="44" rx="22"/>
+<text x="618" y="411" text-anchor="middle">Create page form</text>
+</g>
+<g class="fa-state fa-choice" data-id="finish">
+<rect x="296" y="296" width="150" height="44" rx="22"/>
+<text x="371" y="323" text-anchor="middle">Fog and sound</text>
+</g>
+<g class="fa-state" data-id="opened">
+<rect x="256" y="472" width="182" height="44" rx="22"/>
+<text x="347" y="499" text-anchor="middle">Book record ready</text>
+</g>
+</g></svg>

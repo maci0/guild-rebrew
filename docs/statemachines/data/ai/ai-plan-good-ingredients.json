@@ -1,0 +1,375 @@
+{
+  "id": "ai-plan-good-ingredients",
+  "title": "Ingredient supply planning for one good",
+  "level": 3,
+  "parent": "ai-master-production",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "ai_PlanGoodIngredients walks the four ingredient slots of one goods plan row. Each used slot is routed by the kind of ingredient: a special good is only flagged as urgent, a good made in the same building is planned recursively, any other good gets a purchase quantity from a supplier. The function always returns 1.",
+  "sources": [
+    {
+      "function": "ai_PlanGoodIngredients",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
+      "module": "GOLDTL",
+      "va": "0x004868d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_used",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current ingredient slot of the plan row holds a request index (not -1)."
+    },
+    {
+      "name": "ingredient_class",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "bought, request parent_index is -1",
+        "1": "made in this building",
+        "2": "special good, one of 15 fixed ids"
+      },
+      "doc": "How the ingredient is obtained."
+    },
+    {
+      "name": "parent_low",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "For the plan row that makes the ingredient: (amount + stock) * 4 is below capacity."
+    },
+    {
+      "name": "parent_capacity_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "That plan row's capacity is above the good's batch size (object prototype +0x36)."
+    },
+    {
+      "name": "request_low",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Request stock plus allocated is below four times the recipe amount."
+    },
+    {
+      "name": "supplier_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "no usable supplier",
+        "1": "building of the same owner",
+        "2": "foreign supplier"
+      },
+      "doc": "Best supplier found by gm_CollectItemSuppliers after the filters."
+    },
+    {
+      "name": "slot",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Ingredient slot being examined, 0 to 3."
+    },
+    {
+      "name": "request_wanted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Request flag 2: the ingredient is needed for a chosen product."
+    },
+    {
+      "name": "request_urgent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Request flag 0x10: a special ingredient is running low. The graveyard pass turns it into a kind 0x8c job."
+    },
+    {
+      "name": "maker_wanted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 2 on the plan row that makes the ingredient."
+    },
+    {
+      "name": "maker_produce",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 8 on the plan row that makes the ingredient: produce it in this pass."
+    },
+    {
+      "name": "recursed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The function called itself for the plan row that makes the ingredient."
+    },
+    {
+      "name": "order_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "unchanged",
+        "1": "full capacity from own building",
+        "2": "budget limited quantity"
+      },
+      "doc": "How the purchase quantity (request field requested, +0x14) was set."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_PlanGoodIngredients(meister, plan)",
+      "doc": "A product was chosen and its ingredients must be secured."
+    },
+    {
+      "id": "next-ingredient",
+      "label": "next slot",
+      "doc": "The loop moves to the next of the four ingredient slots."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "No product is being examined."
+    },
+    {
+      "id": "examine",
+      "label": "Look at ingredient slot",
+      "kind": "choice",
+      "doc": "The slot holds either a request index or -1 for an unused ingredient."
+    },
+    {
+      "id": "classify",
+      "label": "Route by ingredient kind",
+      "kind": "choice",
+      "machine": "ai-plan-good-ingredients-priority-rank",
+      "doc": "The request is marked as wanted and inherits the product's rank. Then the goods id decides the branch."
+    },
+    {
+      "id": "special",
+      "label": "Special good",
+      "kind": "choice",
+      "doc": "The ingredient is one of 15 special goods. It is never bought here, only flagged when stock runs low."
+    },
+    {
+      "id": "made-here",
+      "label": "Made in this building",
+      "kind": "choice",
+      "doc": "The ingredient has its own plan row. That row is marked as wanted and inherits the rank."
+    },
+    {
+      "id": "recurse",
+      "label": "Plan the ingredient's own ingredients",
+      "kind": "choice",
+      "doc": "The same function runs for the plan row that makes the ingredient, so a whole production chain is planned."
+    },
+    {
+      "id": "bought",
+      "label": "Bought good",
+      "kind": "choice",
+      "doc": "The ingredient is not made here. It is ordered only when stock plus goods on the way fall below four recipe amounts."
+    },
+    {
+      "id": "suppliers",
+      "label": "Choose supplier and quantity",
+      "kind": "choice",
+      "doc": "Every supplier of the good is examined. The Meister's own building, raw material buildings, suppliers without a holder slot and suppliers with less than one recipe amount are skipped."
+    },
+    {
+      "id": "slot-done",
+      "label": "Slot handled",
+      "doc": "The slot is finished. The loop waits to move to the next one."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "examine",
+      "event": "call",
+      "actions": [
+        "slot = 0",
+        "request_wanted = 0",
+        "request_urgent = 0",
+        "maker_wanted = 0",
+        "maker_produce = 0",
+        "recursed = 0",
+        "order_mode = 0"
+      ],
+      "src": "0x004868d0",
+      "doc": "Planning starts at the first ingredient slot."
+    },
+    {
+      "from": "examine",
+      "to": "slot-done",
+      "guard": "!slot_used",
+      "src": "0x004868f3",
+      "doc": "The recipe does not use this slot."
+    },
+    {
+      "from": "examine",
+      "to": "classify",
+      "actions": [
+        "request_wanted = 1"
+      ],
+      "src": "0x00486919",
+      "doc": "The request's rank (state_30) becomes the lower of its own and the product's plan_index, and request flag 2 is set."
+    },
+    {
+      "from": "classify",
+      "to": "special",
+      "guard": "ingredient_class == 2",
+      "src": "0x00486922",
+      "doc": "The goods id is 0x1c1 to 0x1c7, 0x2af, 0x2b0, 0x225 to 0x227 or 0x293 to 0x295."
+    },
+    {
+      "from": "classify",
+      "to": "made-here",
+      "guard": "ingredient_class == 1",
+      "actions": [
+        "maker_wanted = 1"
+      ],
+      "src": "0x00486a3a",
+      "doc": "The request points at a plan row, so the good is made in this building. That row gets flag 2 and the lower rank."
+    },
+    {
+      "from": "classify",
+      "to": "bought",
+      "src": "0x00486a10",
+      "doc": "The request has no plan row (parent_index is -1)."
+    },
+    {
+      "from": "special",
+      "to": "slot-done",
+      "guard": "parent_low && request_low",
+      "actions": [
+        "request_urgent = 1"
+      ],
+      "src": "0x004869d8",
+      "doc": "The building's own supply of the special good is low and so is the request: the request gets flag 0x10."
+    },
+    {
+      "from": "special",
+      "to": "slot-done",
+      "src": "0x004869b0",
+      "doc": "Enough of the special good is on hand or on the way."
+    },
+    {
+      "from": "made-here",
+      "to": "recurse",
+      "guard": "parent_low",
+      "actions": [
+        "maker_produce = parent_capacity_ok",
+        "recursed = 1"
+      ],
+      "calls": [
+        "ai_PlanGoodIngredients"
+      ],
+      "src": "0x00486a96",
+      "doc": "The ingredient's own stock is low. If its capacity exceeds one batch it is marked for production (flag 8), and its ingredients are planned in turn."
+    },
+    {
+      "from": "made-here",
+      "to": "slot-done",
+      "src": "0x00486a5d",
+      "doc": "Enough of the ingredient is in stock or on the way, so nothing more is planned for it."
+    },
+    {
+      "from": "recurse",
+      "to": "slot-done",
+      "src": "0x00486aa2",
+      "doc": "The ingredient will be made in this building, and its own ingredients are planned too. The nested call has returned."
+    },
+    {
+      "from": "bought",
+      "to": "slot-done",
+      "guard": "!request_low",
+      "src": "0x00486acb",
+      "doc": "Stock plus goods on the way cover four recipe amounts."
+    },
+    {
+      "from": "bought",
+      "to": "suppliers",
+      "calls": [
+        "gm_CollectItemSuppliers"
+      ],
+      "src": "0x00486ad2",
+      "doc": "The good is short, so the list of its suppliers is collected."
+    },
+    {
+      "from": "suppliers",
+      "to": "slot-done",
+      "guard": "supplier_kind == 1",
+      "actions": [
+        "order_mode = 1"
+      ],
+      "calls": [
+        "gm_GetBuildingTypeCategory"
+      ],
+      "src": "0x00486b71",
+      "doc": "A building of the same owner supplies the good. The request asks for its full capacity."
+    },
+    {
+      "from": "suppliers",
+      "to": "slot-done",
+      "guard": "supplier_kind == 2",
+      "actions": [
+        "order_mode = 2"
+      ],
+      "calls": [
+        "gm_GetBuildingTypeCategory"
+      ],
+      "src": "0x00486c1a",
+      "doc": "A foreign supplier is used. The quantity is what the product needs, at least half the capacity minus goods on the way, at most capacity minus goods on the way minus 1, capped by budget (+0x1b8) divided by price and by the supplier's limit. It is taken only if it reaches one recipe amount and exceeds the current request."
+    },
+    {
+      "from": "suppliers",
+      "to": "slot-done",
+      "src": "0x00486af6",
+      "doc": "No supplier passes the filters, so the request quantity stays as it was."
+    },
+    {
+      "from": "slot-done",
+      "to": "examine",
+      "event": "next-ingredient",
+      "guard": "slot < 3",
+      "actions": [
+        "slot++"
+      ],
+      "src": "0x004869f7",
+      "doc": "The loop moves to the next ingredient slot."
+    },
+    {
+      "from": "slot-done",
+      "to": "idle",
+      "event": "next-ingredient",
+      "src": "0x00486a00",
+      "doc": "All four slots are handled. The function returns 1."
+    }
+  ],
+  "notes": [
+    "SIZE_MISMATCH in GOLDTL. Every branch above was read from native code at 0x004868d0 and agrees with the C source.",
+    "The supplier loop does not stop at the first usable supplier. Each one overwrites the request's supplier pointer (0x00486b5b), so the last usable supplier in ai_SupplyCandidates stays recorded.",
+    "The special branch reads the plan row through the request's parent_index without testing for -1 (0x0048698b). It relies on ai_CollectBuildingGoodsPlan having appended a plan row for special goods.",
+    "The needed quantity for a foreign supplier uses the product's capacity field (+0x40) halved, with a minimum of 1, as the multiplier of the recipe amount (0x00486b85).",
+    "The GOLD build of this function is 880 bytes against 870 in GOLDTL and GOLDDETL. The GOLD difference was not examined."
+  ]
+}

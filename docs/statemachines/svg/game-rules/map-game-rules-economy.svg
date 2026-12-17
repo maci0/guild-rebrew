@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1195 552" width="1195" height="552" role="img" aria-labelledby="t d" data-machine="map-game-rules-economy" data-body="0 74 1195 478">
+<title id="t">Buildings, goods and the market</title><desc id="d">Buildings, goods and the market: the 6 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1195" height="552" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · game-rules · 7 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Buildings, goods and the market</text>
+<line class="fa-rule" x1="24" y1="66" x2="581.5" y2="66"/><line class="fa-rule" x1="613.5" y1="66" x2="1171" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="597.5" cy="66.0" r="7"/><circle cx="597.5" cy="66.0" r="2.4"/><line x1="604.5" y1="66.0" x2="607.5" y2="66.0"/><line x1="602.4" y1="70.9" x2="604.6" y2="73.1"/><line x1="597.5" y1="73.0" x2="597.5" y2="76.0"/><line x1="592.6" y1="70.9" x2="590.4" y2="73.1"/><line x1="590.5" y1="66.0" x2="587.5" y2="66.0"/><line x1="592.6" y1="61.1" x2="590.4" y2="58.9"/><line x1="597.5" y1="59.0" x2="597.5" y2="56.0"/><line x1="602.4" y1="61.1" x2="604.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M547.0,163.0 C547.0,163.0 597.0,170.7 647.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M547.0,163.0 C547.0,163.0 597.0,170.7 647.0,240.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M647.0,229.0 C597.0,45.0 572.0,45.0 542.0,45.0 C512.0,45.0 477.0,45.0 433.3,45.0 C389.5,45.0 337.0,45.0 315.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M647.0,229.0 C597.0,45.0 572.0,45.0 542.0,45.0 C512.0,45.0 477.0,45.0 433.3,45.0 C389.5,45.0 337.0,45.0 315.0,45.0"/>
+<rect class="fa-lbg" x="385.5" y="34.0" width="135" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="48.0" text-anchor="middle">to-ai-slot-upgrade</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M315.0,65.0 C337.0,80.0 348.0,80.0 369.2,80.0 C390.3,80.0 421.7,80.0 453.0,80.0 C484.3,80.0 515.7,80.0 543.8,80.0 C572.0,80.0 597.0,80.0 647.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,65.0 C337.0,80.0 348.0,80.0 369.2,80.0 C390.3,80.0 421.7,80.0 453.0,80.0 C484.3,80.0 515.7,80.0 543.8,80.0 C572.0,80.0 597.0,80.0 647.0,232.0"/>
+<rect class="fa-lbg" x="432.5" y="69.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="83.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M647.0,236.0 C597.0,115.0 572.0,115.0 543.8,115.0 C515.7,115.0 484.3,115.0 453.0,115.0 C421.7,115.0 390.3,115.0 369.2,115.0 C348.0,115.0 337.0,115.0 315.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M647.0,236.0 C597.0,115.0 572.0,115.0 543.8,115.0 C515.7,115.0 484.3,115.0 453.0,115.0 C421.7,115.0 390.3,115.0 369.2,115.0 C348.0,115.0 337.0,115.0 315.0,137.0"/>
+<rect class="fa-lbg" x="372.5" y="104.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="118.0" text-anchor="middle">to-market-foreign-slot</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M315.0,157.0 C337.0,212.0 348.0,212.0 369.2,212.0 C390.3,212.0 421.7,212.0 453.0,212.0 C484.3,212.0 515.7,212.0 543.8,212.0 C572.0,212.0 597.0,212.0 647.0,243.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,157.0 C337.0,212.0 348.0,212.0 369.2,212.0 C390.3,212.0 421.7,212.0 453.0,212.0 C484.3,212.0 515.7,212.0 543.8,212.0 C572.0,212.0 597.0,212.0 647.0,243.0"/>
+<rect class="fa-lbg" x="432.5" y="201.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="215.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M797.0,254.0 C819.0,275.0 830.0,275.0 846.2,275.0 C862.3,275.0 883.7,275.0 905.0,275.0 C926.3,275.0 947.7,275.0 963.8,275.0 C980.0,275.0 991.0,275.0 1013.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M797.0,254.0 C819.0,275.0 830.0,275.0 846.2,275.0 C862.3,275.0 883.7,275.0 905.0,275.0 C926.3,275.0 947.7,275.0 963.8,275.0 C980.0,275.0 991.0,275.0 1013.0,260.0"/>
+<rect class="fa-lbg" x="841.0" y="264.0" width="128" height="20" rx="4"/>
+<text class="fa-ev" x="905.0" y="278.0" text-anchor="middle">to-gebaeude-visit</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1013.0,240.0 C991.0,240.0 948.0,240.0 905.0,240.0 C862.0,240.0 819.0,240.0 797.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1013.0,240.0 C991.0,240.0 948.0,240.0 905.0,240.0 C862.0,240.0 819.0,240.0 797.0,240.0"/>
+<rect class="fa-lbg" x="884.5" y="229.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="905.0" y="243.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M647.0,254.0 C597.0,317.0 572.0,317.0 543.8,317.0 C515.7,317.0 484.3,317.0 453.0,317.0 C421.7,317.0 390.3,317.0 369.2,317.0 C348.0,317.0 337.0,317.0 315.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M647.0,254.0 C597.0,317.0 572.0,317.0 543.8,317.0 C515.7,317.0 484.3,317.0 453.0,317.0 C421.7,317.0 390.3,317.0 369.2,317.0 C348.0,317.0 337.0,317.0 315.0,321.0"/>
+<rect class="fa-lbg" x="375.5" y="306.0" width="155" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="320.0" text-anchor="middle">to-object-query-setup</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M315.0,341.0 C337.0,352.0 348.0,352.0 369.2,352.0 C390.3,352.0 421.7,352.0 453.0,352.0 C484.3,352.0 515.7,352.0 543.8,352.0 C572.0,352.0 597.0,352.0 647.0,258.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,341.0 C337.0,352.0 348.0,352.0 369.2,352.0 C390.3,352.0 421.7,352.0 453.0,352.0 C484.3,352.0 515.7,352.0 543.8,352.0 C572.0,352.0 597.0,352.0 647.0,258.0"/>
+<rect class="fa-lbg" x="432.5" y="341.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="355.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M647.0,262.0 C597.0,387.0 572.0,387.0 543.8,387.0 C515.7,387.0 484.3,387.0 453.0,387.0 C421.7,387.0 390.3,387.0 369.2,387.0 C348.0,387.0 337.0,387.0 315.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M647.0,262.0 C597.0,387.0 572.0,387.0 543.8,387.0 C515.7,387.0 484.3,387.0 453.0,387.0 C421.7,387.0 390.3,387.0 369.2,387.0 C348.0,387.0 337.0,387.0 315.0,413.0"/>
+<rect class="fa-lbg" x="359.0" y="376.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="390.0" text-anchor="middle">to-production-share-adjust</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M315.0,433.0 C337.0,422.0 348.0,422.0 369.2,422.0 C390.3,422.0 421.7,422.0 453.0,422.0 C484.3,422.0 515.7,422.0 543.8,422.0 C572.0,422.0 597.0,422.0 647.0,265.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,433.0 C337.0,422.0 348.0,422.0 369.2,422.0 C390.3,422.0 421.7,422.0 453.0,422.0 C484.3,422.0 515.7,422.0 543.8,422.0 C572.0,422.0 597.0,422.0 647.0,265.0"/>
+<rect class="fa-lbg" x="432.5" y="411.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="425.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M647.0,251.0 C597.0,282.0 572.0,282.0 543.8,282.0 C515.7,282.0 484.3,282.0 453.0,282.0 C421.7,282.0 390.3,282.0 369.2,282.0 C348.0,282.0 337.0,282.0 315.0,249.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M647.0,251.0 C597.0,282.0 572.0,282.0 543.8,282.0 C515.7,282.0 484.3,282.0 453.0,282.0 C421.7,282.0 390.3,282.0 369.2,282.0 C348.0,282.0 337.0,282.0 315.0,249.0"/>
+<rect class="fa-lbg" x="365.5" y="271.0" width="175" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="285.0" text-anchor="middle">to-building-smoke-effect</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M315.0,229.0 C337.0,247.0 348.0,247.0 373.3,247.0 C398.7,247.0 438.3,247.0 487.9,247.0 C537.5,247.0 597.0,247.0 647.0,247.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,229.0 C337.0,247.0 348.0,247.0 373.3,247.0 C398.7,247.0 438.3,247.0 487.9,247.0 C537.5,247.0 597.0,247.0 647.0,247.0"/>
+<rect class="fa-lbg" x="432.5" y="236.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="453.0" y="250.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="539" cy="163" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="647" y="225" width="150" height="44" rx="22"/>
+<text x="722" y="252" text-anchor="middle">Rules waiting</text>
+</g>
+<g class="fa-state fa-sub" data-id="ai-slot-upgrade" data-child="ai-slot-upgrade">
+<rect x="79" y="24" width="236" height="62" rx="31"/>
+<text x="197" y="51" text-anchor="middle">AI building slot upgrade</text>
+<text class="fa-child" x="197" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="market-foreign-slot" data-child="market-foreign-slot">
+<rect x="24" y="116" width="291" height="62" rx="31"/>
+<text x="169.5" y="143" text-anchor="middle">Foreign town goods availability</text>
+<text class="fa-child" x="169.5" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gebaeude-visit" data-child="gebaeude-visit">
+<rect x="1013" y="219" width="158" height="62" rx="31"/>
+<text x="1092" y="246" text-anchor="middle">Gebaeude visit</text>
+<text class="fa-child" x="1092" y="264" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="object-query-setup" data-child="object-query-setup">
+<rect x="71" y="300" width="244" height="62" rx="31"/>
+<text x="193" y="327" text-anchor="middle">Object query filter setup</text>
+<text class="fa-child" x="193" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="production-share-adjust" data-child="production-share-adjust">
+<rect x="86" y="392" width="229" height="62" rx="31"/>
+<text x="200.5" y="419" text-anchor="middle">Production share adjust</text>
+<text class="fa-child" x="200.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="building-smoke-effect" data-child="building-smoke-effect">
+<rect x="94" y="208" width="221" height="62" rx="31"/>
+<text x="204.5" y="235" text-anchor="middle">Workshop chimney smoke</text>
+<text class="fa-child" x="204.5" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

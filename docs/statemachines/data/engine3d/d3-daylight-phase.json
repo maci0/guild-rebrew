@@ -1,0 +1,176 @@
+{
+  "id": "d3-daylight-phase",
+  "title": "Daylight phase and scene lighting",
+  "level": 2,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one. Small changes are skipped to save work, and during a lightning flash the normal lighting is frozen so the flash is not overwritten.",
+  "sources": [
+    {
+      "function": "d3_UpdateDaylightPhase",
+      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
+      "module": "GOLDTL",
+      "va": "0x0052a960",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateWeatherAndSky",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+      "module": "GOLDTL",
+      "va": "0x0052a3a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "timeline",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 600,
+      "doc": "Clock position: 0 before the first threshold, 100 per segment, 200 to 400 for the long midday segment, 600 after d3_DaylightNightStartSec."
+    },
+    {
+      "name": "lit_context",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current scene context uses daylight (field f2c of its context slot is nonzero), as the town map does."
+    },
+    {
+      "name": "flash",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A lightning flash is running: gm_GameTicks is below flash start plus flash length (see d3-lightning-flash)."
+    },
+    {
+      "name": "small_change",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cloud factor within 0.1 of 1, timeline moved by less than 10 and the scene context is unchanged."
+    },
+    {
+      "name": "cam_anim",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ActiveCameraAnimation is set: a camera flight is playing."
+    },
+    {
+      "name": "phase",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "d3_DaylightPhaseIndex, the lighting preset in use."
+    },
+    {
+      "name": "blends",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Lighting blends applied."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateDaylightPhase(now)",
+      "doc": "Called by the weather and sky update with the current game time."
+    }
+  ],
+  "initial": "tracking",
+  "states": [
+    {
+      "id": "tracking",
+      "label": "Following the clock",
+      "value": "frozen 0",
+      "doc": "Scene light and fog follow the time of day and the cloud cover. The player sees the town brighten in the morning and darken at night.",
+      "machine": "d3-daylight-lamp-stage"
+    },
+    {
+      "id": "frozen",
+      "label": "Frozen for lightning",
+      "value": "frozen 1",
+      "doc": "A lightning flash lights the scene. Fog is forced to its flash setting and the daylight blend is paused until the flash is over.",
+      "machine": "d3-lightning-flash"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "frozen",
+      "event": "update",
+      "guard": "lit_context && flash",
+      "calls": [
+        "d3_InterpolateSceneFog"
+      ],
+      "doc": "Lightning is flashing over an outdoor scene, so the clock based lighting must not run this frame.",
+      "src": "d3_UpdateDaylightPhase.c:105"
+    },
+    {
+      "from": "frozen",
+      "to": "tracking",
+      "event": "update",
+      "guard": "small_change || cam_anim",
+      "calls": [
+        "d3_InterpolateSceneFog"
+      ],
+      "doc": "The flash has ended. Fog returns to the cloud based value; the light presets are left alone because the clock barely moved or a camera flight is playing.",
+      "src": "d3_UpdateDaylightPhase.c:110"
+    },
+    {
+      "from": "frozen",
+      "to": "tracking",
+      "event": "update",
+      "actions": [
+        "phase = (timeline / 100) % 7",
+        "blends++"
+      ],
+      "calls": [
+        "d3_InterpolateSceneFog",
+        "d3_BlendSceneLightingPreset"
+      ],
+      "doc": "The flash has ended and the normal daylight is blended back in.",
+      "src": "d3_UpdateDaylightPhase.c:144"
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "update",
+      "guard": "small_change || cam_anim",
+      "calls": [
+        "d3_InterpolateSceneFog"
+      ],
+      "doc": "Nothing visible would change, or a cutscene camera is flying and lighting should stay steady, so only the fog is refreshed.",
+      "src": "d3_UpdateDaylightPhase.c:115"
+    },
+    {
+      "from": "tracking",
+      "to": "tracking",
+      "event": "update",
+      "actions": [
+        "phase = (timeline / 100) % 7",
+        "blends++"
+      ],
+      "calls": [
+        "d3_BlendSceneLightingPreset",
+        "d3_InterpolateSceneFog"
+      ],
+      "doc": "The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction.",
+      "src": "d3_UpdateDaylightPhase.c:144"
+    }
+  ],
+  "notes": [
+    "Timeline thresholds are the six second-of-day globals g_6a2902, g_6a290c, g_6a2916, g_6a2920, g_6a292a and d3_DaylightNightStartSec (lines 78 to 98). Their values come from game data and were not read, so the clock times of dawn and dusk are not stated here.",
+    "The blend is flagged as a hard change when the cloud factor moved by more than 0.2, the timeline jumped by 100 or more, or the scene context changed (lines 118 to 123).",
+    "The cloud cover value is the current alpha of d3_CloudSkyLayer divided by 255 (line 100); see d3-sky-layer-alpha-fade.",
+    "gm_UpdateWeatherAndSky sets d3_LastDaylightTimelinePos to -100 before calling, which forces a full update (line 242).",
+    "GOLD 0x00525b10 and GOLDDETL 0x00513b70 are RELOC twins; GOLD uses its own scene visit helper."
+  ]
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136 310" width="1136" height="310" role="img" aria-labelledby="t d" data-machine="map-game-rules-games" data-body="0 74 1136 236">
+<title id="t">Tavern games</title><desc id="d">Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1136" height="310" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · game-rules · 4 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Tavern games</text>
+<line class="fa-rule" x1="24" y1="66" x2="552" y2="66"/><line class="fa-rule" x1="584" y1="66" x2="1112" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="568.0" cy="66.0" r="7"/><circle cx="568.0" cy="66.0" r="2.4"/><line x1="575.0" y1="66.0" x2="578.0" y2="66.0"/><line x1="572.9" y1="70.9" x2="575.1" y2="73.1"/><line x1="568.0" y1="73.0" x2="568.0" y2="76.0"/><line x1="563.1" y1="70.9" x2="560.9" y2="73.1"/><line x1="561.0" y1="66.0" x2="558.0" y2="66.0"/><line x1="563.1" y1="61.1" x2="560.9" y2="58.9"/><line x1="568.0" y1="59.0" x2="568.0" y2="56.0"/><line x1="572.9" y1="61.1" x2="575.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M460.0,118.0 C460.0,118.0 489.0,118.0 518.0,118.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M460.0,118.0 C460.0,118.0 489.0,118.0 518.0,118.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M518.0,103.0 C489.0,35.0 474.5,35.0 454.9,35.0 C435.3,35.0 410.7,35.0 386.0,35.0 C361.3,35.0 336.7,35.0 318.8,35.0 C301.0,35.0 290.0,35.0 268.0,50.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M518.0,103.0 C489.0,35.0 474.5,35.0 454.9,35.0 C435.3,35.0 410.7,35.0 386.0,35.0 C361.3,35.0 336.7,35.0 318.8,35.0 C301.0,35.0 290.0,35.0 268.0,50.0"/>
+<rect class="fa-lbg" x="318.5" y="24.0" width="135" height="20" rx="4"/>
+<text class="fa-ev" x="386.0" y="38.0" text-anchor="middle">to-card-game-round</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M268.0,70.0 C290.0,70.0 332.5,70.0 367.9,70.0 C403.3,70.0 431.7,70.0 453.1,70.0 C474.5,70.0 489.0,70.0 518.0,111.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,70.0 C290.0,70.0 332.5,70.0 367.9,70.0 C403.3,70.0 431.7,70.0 453.1,70.0 C474.5,70.0 489.0,70.0 518.0,111.0"/>
+<rect class="fa-lbg" x="365.5" y="59.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="386.0" y="73.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M518.0,125.0 C489.0,167.0 474.5,167.0 453.1,167.0 C431.7,167.0 403.3,167.0 367.9,167.0 C332.5,167.0 290.0,167.0 268.0,167.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M518.0,125.0 C489.0,167.0 474.5,167.0 453.1,167.0 C431.7,167.0 403.3,167.0 367.9,167.0 C332.5,167.0 290.0,167.0 268.0,167.0"/>
+<rect class="fa-lbg" x="312.0" y="156.0" width="148" height="20" rx="4"/>
+<text class="fa-ev" x="386.0" y="170.0" text-anchor="middle">to-card-game-session</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M268.0,187.0 C290.0,202.0 301.0,202.0 318.8,202.0 C336.7,202.0 361.3,202.0 386.0,202.0 C410.7,202.0 435.3,202.0 454.9,202.0 C474.5,202.0 489.0,202.0 518.0,133.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,187.0 C290.0,202.0 301.0,202.0 318.8,202.0 C336.7,202.0 361.3,202.0 386.0,202.0 C410.7,202.0 435.3,202.0 454.9,202.0 C474.5,202.0 489.0,202.0 518.0,133.0"/>
+<rect class="fa-lbg" x="365.5" y="191.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="386.0" y="205.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M668.0,111.0 C690.0,111.0 734.8,111.0 779.5,111.0 C824.3,111.0 869.0,111.0 891.0,111.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M668.0,111.0 C690.0,111.0 734.8,111.0 779.5,111.0 C824.3,111.0 869.0,111.0 891.0,111.0"/>
+<rect class="fa-lbg" x="712.0" y="100.0" width="135" height="20" rx="4"/>
+<text class="fa-ev" x="779.5" y="114.0" text-anchor="middle">to-dice-game-state</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M891.0,131.0 C869.0,146.0 858.0,146.0 841.3,146.0 C824.5,146.0 802.0,146.0 779.5,146.0 C757.0,146.0 734.5,146.0 717.8,146.0 C701.0,146.0 690.0,146.0 668.0,125.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M891.0,131.0 C869.0,146.0 858.0,146.0 841.3,146.0 C824.5,146.0 802.0,146.0 779.5,146.0 C757.0,146.0 734.5,146.0 717.8,146.0 C701.0,146.0 690.0,146.0 668.0,125.0"/>
+<rect class="fa-lbg" x="759.0" y="135.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="779.5" y="149.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="452" cy="118" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="518" y="96" width="150" height="44" rx="22"/>
+<text x="593" y="123" text-anchor="middle">Rules waiting</text>
+</g>
+<g class="fa-state fa-sub" data-id="card-game-round" data-child="card-game-round">
+<rect x="24" y="29" width="244" height="62" rx="31"/>
+<text x="146" y="56" text-anchor="middle">Card game round sequencer</text>
+<text class="fa-child" x="146" y="74" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="card-game-session" data-child="card-game-session">
+<rect x="32" y="146" width="236" height="62" rx="31"/>
+<text x="150" y="173" text-anchor="middle">Tavern card game session</text>
+<text class="fa-child" x="150" y="191" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="dice-game-state" data-child="dice-game-state">
+<rect x="891" y="90" width="221" height="62" rx="31"/>
+<text x="1001.5" y="117" text-anchor="middle">Tavern dice game state</text>
+<text class="fa-child" x="1001.5" y="135" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

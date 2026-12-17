@@ -1,0 +1,150 @@
+{
+  "id": "round-counters-advance",
+  "title": "Round counters advance",
+  "level": 3,
+  "parent": "round-update",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c",
+      "function": "gm_AdvanceRoundCounters",
+      "module": "GOLDTL",
+      "va": "0x004fd280",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "Argument. gm_RunRoundUpdate passes 3 at line 216 and 2 at line 254. Bit 1 enables the faith law step."
+    },
+    {
+      "name": "batch",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 80,
+      "doc": "g_6f1b98, commands queued since the last flush of the command queue."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "gm_AdvanceRoundCounters(flag)",
+      "doc": "The round update reaches its counter step."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The step is not running."
+    },
+    {
+      "id": "history",
+      "label": "Shift histories",
+      "doc": "Five 16 entry statistic histories move one place so the newest slot is free for the new year.",
+      "kind": "choice"
+    },
+    {
+      "id": "taxes",
+      "label": "Recompute tax slots",
+      "doc": "Every person's tax figures for the round are recomputed and the two per round sums in the entity table are cleared.",
+      "kind": "choice"
+    },
+    {
+      "id": "faith",
+      "label": "Faith law",
+      "doc": "The law on religion is enforced on the townspeople.",
+      "kind": "choice",
+      "machine": "faith-law-tick"
+    },
+    {
+      "id": "buildings",
+      "label": "Reset building counters",
+      "doc": "The yearly counters of every building start again at zero.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "doc": "The counter step has finished."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "history",
+      "event": "call",
+      "actions": [
+        "batch = 0"
+      ],
+      "doc": "The yearly counter step starts.",
+      "src": "gm_AdvanceRoundCounters.c:47"
+    },
+    {
+      "from": "done",
+      "to": "history",
+      "event": "call",
+      "actions": [
+        "batch = 0"
+      ],
+      "doc": "The counter step of the next round starts.",
+      "src": "gm_AdvanceRoundCounters.c:47"
+    },
+    {
+      "from": "history",
+      "to": "taxes",
+      "calls": [
+        "memcpy",
+        "gm_CalcEntityTaxSlots",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The histories at 0x0091b580 to 0x0091b6d0 are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed.",
+      "src": "gm_AdvanceRoundCounters.c:61"
+    },
+    {
+      "from": "taxes",
+      "to": "faith",
+      "guard": "flag == 1 || flag == 3",
+      "calls": [
+        "gm_ApplyFaithLaw",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "With bit 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards.",
+      "src": "gm_AdvanceRoundCounters.c:74"
+    },
+    {
+      "from": "taxes",
+      "to": "buildings",
+      "doc": "Without bit 1 the faith law step is skipped.",
+      "src": "gm_AdvanceRoundCounters.c:96"
+    },
+    {
+      "from": "faith",
+      "to": "buildings",
+      "doc": "The faith law pass is finished.",
+      "src": "gm_AdvanceRoundCounters.c:96"
+    },
+    {
+      "from": "buildings",
+      "to": "done",
+      "doc": "For all 256 buildings the counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed.",
+      "src": "gm_AdvanceRoundCounters.c:98"
+    }
+  ],
+  "notes": [
+    "The meaning of the five history arrays and of the building counter +0x4d was not established here.",
+    "The building scan at lines 77 to 93 fills two local arrays that are never read."
+  ]
+}

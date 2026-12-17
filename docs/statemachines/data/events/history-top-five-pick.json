@@ -1,0 +1,213 @@
+{
+  "id": "history-top-five-pick",
+  "title": "One of the five richest",
+  "level": 4,
+  "parent": "history-context-dispatch",
+  "subsystem": "events",
+  "kind": "fsm",
+  "summary": "Two handlers look for a wealthy person. They go through all 768 people, keep a sorted list of the five largest fortunes and then draw one of the five at random.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c",
+      "function": "hst_HandleRndReich",
+      "module": "GOLDTL",
+      "va": "0x004af800",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c",
+      "function": "hst_HandleRndHandelsherr",
+      "module": "GOLDTL",
+      "va": "0x004afb60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "_NEW",
+        "1": "_USE",
+        "2": "_REL",
+        "4": "no prefix"
+      },
+      "doc": "Prefix of the placeholder: new pick, remembered pick or pick without remembering."
+    },
+    {
+      "name": "saved_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The remembered person is still active."
+    },
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person is active, has the wanted profession or player type and is in no group yet."
+    },
+    {
+      "name": "richer",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person's fortune is larger than the fifth on the list."
+    },
+    {
+      "name": "listed",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "doc": "How many places of the list of the five richest are filled."
+    },
+    {
+      "name": "saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person was stored in the group slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "handler called",
+      "doc": "A chronicle placeholder asks for a wealthy person."
+    },
+    {
+      "id": "person",
+      "label": "next person",
+      "doc": "The next of the 768 people is examined."
+    },
+    {
+      "id": "end",
+      "label": "list finished",
+      "doc": "All 768 people have been compared and the draw can be made."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No search",
+      "doc": "No placeholder is being filled."
+    },
+    {
+      "id": "collect",
+      "label": "Collecting the richest",
+      "doc": "Fortunes are compared and the five largest are kept in order."
+    },
+    {
+      "id": "named",
+      "label": "Name written",
+      "doc": "The chronicle text names this person.",
+      "kind": "final"
+    },
+    {
+      "id": "none",
+      "label": "Nobody found",
+      "doc": "Return value 0; the chronicle entry is dropped.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "none",
+      "event": "start",
+      "guard": "mode == 2",
+      "returns": "0",
+      "doc": "A relative placeholder makes no sense for a person.",
+      "src": "hst_HandleRndReich.c:57"
+    },
+    {
+      "from": "idle",
+      "to": "named",
+      "event": "start",
+      "guard": "mode == 1 && saved_ok",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "returns": "1",
+      "doc": "The person remembered earlier is named again.",
+      "src": "hst_HandleRndReich.c:111"
+    },
+    {
+      "from": "idle",
+      "to": "none",
+      "event": "start",
+      "guard": "mode == 1",
+      "returns": "0",
+      "doc": "The remembered person no longer exists.",
+      "src": "hst_HandleRndReich.c:108"
+    },
+    {
+      "from": "idle",
+      "to": "collect",
+      "event": "start",
+      "actions": [
+        "listed = 0"
+      ],
+      "doc": "The list starts empty, with fortunes of -10000000 as place holders.",
+      "src": "hst_HandleRndReich.c:113"
+    },
+    {
+      "from": "collect",
+      "to": "collect",
+      "event": "person",
+      "guard": "eligible && richer",
+      "actions": [
+        "listed = min(listed + 1, 5)"
+      ],
+      "calls": [
+        "gm_CalcPersonWealth",
+        "hst_IsCandidateUnlisted"
+      ],
+      "doc": "The person enters the list, the poorest of the five drops out and the list is sorted again.",
+      "src": "hst_HandleRndReich.c:118"
+    },
+    {
+      "from": "collect",
+      "to": "collect",
+      "event": "person",
+      "doc": "The person is too poor, has the wrong profession or already plays a part in an entry.",
+      "src": "hst_HandleRndReich.c:116"
+    },
+    {
+      "from": "collect",
+      "to": "none",
+      "event": "end",
+      "guard": "listed == 0",
+      "returns": "0",
+      "doc": "Nobody in town qualifies.",
+      "src": "hst_HandleRndReich.c:134"
+    },
+    {
+      "from": "collect",
+      "to": "named",
+      "event": "end",
+      "actions": [
+        "saved = mode == 0"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "io_FormatTextBuffer"
+      ],
+      "returns": "1",
+      "doc": "One of the five places is drawn at random and that person is named, so it is not always the richest one.",
+      "src": "hst_HandleRndReich.c:137"
+    }
+  ],
+  "notes": [
+    "The draw always uses five places. With fewer than five candidates an empty place (index 0xffff) can be drawn, which addresses a record far outside the people table. The code has no check for it.",
+    "hst_HandleRndReich has the option digit 0 any, 1 computer characters, 2 players. hst_HandleRndHandelsherr only accepts professions 0x13 to 0x45 without 0x1f to 0x21, 0x28 to 0x2d and 0x34 to 0x39."
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "ui-d2-rathaus-council-menu",
+  "title": "Rathaus council room menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu in the Rathaus (town hall) council room. Each frame the tutorial permission bits decide which entries are registered: the three Gesetzbuch (law book) objects, contact_BEWERBEN (apply for office) and contact_BUERGERRECHT (citizenship). A click opens the matching dialog.",
+  "sources": [
+    {
+      "function": "d2_RunRathausCouncilMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunRathausCouncilMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005a9c50",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tut_1000",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(0x1000) == 1. Enables the three law books."
+    },
+    {
+      "name": "tut_8000",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(0x8000) == 1. Enables contact_BEWERBEN."
+    },
+    {
+      "name": "tut_2000",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_IsTutorialActionAllowed(0x2000) == 1."
+    },
+    {
+      "name": "slot_flag_4000",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0x1c8 of the local player's slot has bit 0x4000."
+    },
+    {
+      "name": "slot_d_is_1",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0xd of the local player's slot equals 1."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "0x112": "d2_RunGesetzbuchDialog(0x112)",
+        "0x111": "d2_RunGesetzbuchDialog(0x111)",
+        "0x113": "d2_RunGesetzbuchDialog(0x113)",
+        "1": "d2_RunBuergerrechtDialog",
+        "2": "d2_ShowOfficeApplicationDialog"
+      },
+      "doc": "Last dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRathausCouncilMenu(building)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "click-steuern",
+      "label": "Click ob_GESETZBUCH_STEUERN",
+      "doc": "The player clicks the law book on taxes (Gesetzbuch Steuern)."
+    },
+    {
+      "id": "click-strafrecht",
+      "label": "Click ob_GESETZBUCH_STRAFRECHT",
+      "doc": "The player clicks the law book on criminal law (Gesetzbuch Strafrecht)."
+    },
+    {
+      "id": "click-verfassung",
+      "label": "Click ob_GESETZBUCH_VERFASSUNG",
+      "doc": "The player clicks the law book on the constitution (Gesetzbuch Verfassung)."
+    },
+    {
+      "id": "click-buergerrecht",
+      "label": "Click contact_BUERGERRECHT",
+      "doc": "The player clicks Buergerrecht (citizenship)."
+    },
+    {
+      "id": "click-bewerben",
+      "label": "Click contact_BEWERBEN",
+      "doc": "The player clicks Bewerben (apply)."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. A handle is reset to 0 in every frame in which its condition fails."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunRathausCouncilMenu.c:40",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player enters the council room of the Rathaus (town hall)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-steuern",
+      "guard": "tut_1000",
+      "actions": [
+        "opened = 0x112"
+      ],
+      "src": "d2_RunRathausCouncilMenu.c:68",
+      "calls": [
+        "d2_RunGesetzbuchDialog"
+      ],
+      "doc": "Opens the law book at the tax laws (page id 0x112)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-strafrecht",
+      "guard": "tut_1000",
+      "actions": [
+        "opened = 0x111"
+      ],
+      "src": "d2_RunRathausCouncilMenu.c:71",
+      "calls": [
+        "d2_RunGesetzbuchDialog"
+      ],
+      "doc": "Opens the law book at the criminal laws (page id 0x111)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-verfassung",
+      "guard": "tut_1000",
+      "actions": [
+        "opened = 0x113"
+      ],
+      "src": "d2_RunRathausCouncilMenu.c:74",
+      "calls": [
+        "d2_RunGesetzbuchDialog"
+      ],
+      "doc": "Opens the law book at the constitution (page id 0x113)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-buergerrecht",
+      "guard": "slot_flag_4000 && slot_d_is_1 && tut_2000",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRathausCouncilMenu.c:77",
+      "calls": [
+        "d2_RunBuergerrechtDialog"
+      ],
+      "doc": "Opens the dialog to buy citizenship. It is offered only to a player whose slot has flag 0x4000 and byte +0xd equal to 1. The game meaning of those two fields is not established here."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-bewerben",
+      "guard": "tut_8000",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRathausCouncilMenu.c:80",
+      "calls": [
+        "d2_ShowOfficeApplicationDialog"
+      ],
+      "doc": "Opens the dialog to apply for a town office."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunRathausCouncilMenu.c:83",
+      "doc": "The player leaves the council room."
+    }
+  ],
+  "notes": [
+    "Status text names were read from the GOLDTL string pushes at 0x005a9c8d to 0x005a9d3e.",
+    "d2_IsTutorialActionAllowed returns 1 whenever no tutorial is active, so outside the tutorial only the slot conditions of contact_BUERGERRECHT matter."
+  ]
+}

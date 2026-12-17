@@ -1,0 +1,583 @@
+{
+  "id": "d3-camera-edge-preset-view",
+  "title": "Screen edge preset camera views",
+  "level": 3,
+  "parent": "d3-camera-controller",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Inside buildings and in battles the camera is fixed to preset views stored on the camera object: a main view plus optional left, right, upper and lower views. Moving the cursor to a screen edge glides the camera to the neighbouring view. A latch then waits for the cursor to leave the edge before another step is allowed.",
+  "sources": [
+    {
+      "function": "d3_UpdateCameraAtScreenEdges",
+      "file": "src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c",
+      "module": "GOLDTL",
+      "va": "0x0052ae80",
+      "basis": "native"
+    },
+    {
+      "function": "gm_ChangeBuildingRoom",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
+      "module": "GOLDTL",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "edge",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "inside",
+        "1": "left edge",
+        "2": "right edge",
+        "3": "top edge",
+        "4": "bottom edge"
+      },
+      "doc": "Where the cursor is."
+    },
+    {
+      "name": "has_left",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The camera stores a left view (+0xe4 is not the zero vector)."
+    },
+    {
+      "name": "has_right",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The camera stores a right view (+0xfc)."
+    },
+    {
+      "name": "has_up",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The camera stores an upper view (+0xb4)."
+    },
+    {
+      "name": "has_down",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The camera stores a lower view (+0xcc)."
+    },
+    {
+      "name": "cooldown",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_CameraEdgeScrollCooldown (0x00774734): a view change happened and the cursor has not left the edge yet."
+    },
+    {
+      "name": "moves",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Camera glides started."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_UpdateCameraAtScreenEdges()",
+      "doc": "Called every frame from the building interior UI and the battle loops."
+    },
+    {
+      "id": "reset",
+      "label": "Indices reset",
+      "doc": "gm_ChangeBuildingRoom, gm_RunGebaeudeVisit, d2_EnterGebaeudeInterior, d2_EnterObjektInterior and d2_UpdateBuildingCameraAndUi write 0 to both indices."
+    }
+  ],
+  "initial": "center",
+  "states": [
+    {
+      "id": "center",
+      "label": "Main view",
+      "value": "h 0 / v 0",
+      "doc": "The camera shows the main view of the room or battlefield. The UI draws arrows for every side that can be reached."
+    },
+    {
+      "id": "left",
+      "label": "Left view",
+      "value": "h -1",
+      "doc": "The horizontal index is -1: the camera looks at the left part of the scene."
+    },
+    {
+      "id": "right",
+      "label": "Right view",
+      "value": "h 1",
+      "doc": "The horizontal index is 1: the camera looks at the right part of the scene."
+    },
+    {
+      "id": "up",
+      "label": "Upper view",
+      "value": "v -1",
+      "doc": "The vertical step is -1: the camera shows the upper view."
+    },
+    {
+      "id": "down",
+      "label": "Lower view",
+      "value": "v 1",
+      "doc": "The vertical step is 1: the camera shows the lower view."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "frame",
+      "guard": "cooldown && edge == 0",
+      "actions": [
+        "cooldown = 0"
+      ],
+      "doc": "The cursor is back inside the screen after a view change, which re-arms the edges. Without this the view would keep stepping while the cursor rests on an edge.",
+      "src": "0x0052af01"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "frame",
+      "guard": "cooldown",
+      "doc": "The cursor is still on an edge after a view change. Nothing happens until it has been moved back in.",
+      "src": "0x0052aea7"
+    },
+    {
+      "from": "*",
+      "to": "center",
+      "event": "reset",
+      "doc": "Entering a building or changing room starts from the room's main view again.",
+      "src": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c:39"
+    },
+    {
+      "from": "center",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1 && has_left",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "center",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052af5a"
+    },
+    {
+      "from": "center",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2 && has_right",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the right edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "center",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052af5a"
+    },
+    {
+      "from": "center",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3 && has_up",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the top edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "center",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052affb"
+    },
+    {
+      "from": "center",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4 && has_down",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the bottom edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "center",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052affb"
+    },
+    {
+      "from": "center",
+      "to": "center",
+      "event": "frame",
+      "doc": "The cursor is not on any edge: the view stays.",
+      "src": "0x0052af0c"
+    },
+    {
+      "from": "left",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1",
+      "doc": "The view is already the outermost one on the left, so pushing further does nothing.",
+      "src": "0x0052af2f"
+    },
+    {
+      "from": "left",
+      "to": "center",
+      "event": "frame",
+      "guard": "edge == 2",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the right edge: the camera glides back to the main view of the room or battlefield.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "left",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3 && has_up",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the top edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "left",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052affb"
+    },
+    {
+      "from": "left",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4 && has_down",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the bottom edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "left",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052affb"
+    },
+    {
+      "from": "left",
+      "to": "left",
+      "event": "frame",
+      "doc": "The cursor is not on any edge: the view stays.",
+      "src": "0x0052af0c"
+    },
+    {
+      "from": "right",
+      "to": "center",
+      "event": "frame",
+      "guard": "edge == 1",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the left edge: the camera glides back to the main view of the room or battlefield.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "right",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2",
+      "doc": "The view is already the outermost one on the right, so pushing further does nothing.",
+      "src": "0x0052af48"
+    },
+    {
+      "from": "right",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3 && has_up",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the top edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "right",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052affb"
+    },
+    {
+      "from": "right",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4 && has_down",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the bottom edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "right",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052affb"
+    },
+    {
+      "from": "right",
+      "to": "right",
+      "event": "frame",
+      "doc": "The cursor is not on any edge: the view stays.",
+      "src": "0x0052af0c"
+    },
+    {
+      "from": "up",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1 && has_left",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "up",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052af5a"
+    },
+    {
+      "from": "up",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2 && has_right",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the right edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "up",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052af5a"
+    },
+    {
+      "from": "up",
+      "to": "up",
+      "event": "frame",
+      "guard": "edge == 3",
+      "doc": "The view is already the outermost one at the top, so pushing further does nothing.",
+      "src": "0x0052afda"
+    },
+    {
+      "from": "up",
+      "to": "center",
+      "event": "frame",
+      "guard": "edge == 4",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the bottom edge: the camera glides back to the main view of the room or battlefield.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "up",
+      "to": "up",
+      "event": "frame",
+      "doc": "The cursor is not on any edge: the view stays.",
+      "src": "0x0052af0c"
+    },
+    {
+      "from": "down",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1 && has_left",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "down",
+      "to": "left",
+      "event": "frame",
+      "guard": "edge == 1",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052af5a"
+    },
+    {
+      "from": "down",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2 && has_right",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the right edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "down",
+      "to": "right",
+      "event": "frame",
+      "guard": "edge == 2",
+      "doc": "The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched.",
+      "src": "0x0052af5a"
+    },
+    {
+      "from": "down",
+      "to": "center",
+      "event": "frame",
+      "guard": "edge == 3",
+      "actions": [
+        "cooldown = 1",
+        "moves++"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The cursor touched the top edge: the camera glides back to the main view of the room or battlefield.",
+      "src": "0x0052b214"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "frame",
+      "guard": "edge == 4",
+      "doc": "The view is already the outermost one at the bottom, so pushing further does nothing.",
+      "src": "0x0052afda"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "frame",
+      "doc": "The cursor is not on any edge: the view stays.",
+      "src": "0x0052af0c"
+    }
+  ],
+  "notes": [
+    "C status SIZE_MISMATCH in all editions (GOLD 0x00526030, GOLDDETL 0x00514090). Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (CompareVector3WithinTolerance against zero with tolerance 0.2) and the tail from d3_FreeObjectAnimation at 0x0052b1e3 to the cooldown write at 0x0052b214.",
+    "A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.",
+    "When the cursor y equals exactly the top or bottom limit the vertical branch runs without changing the step and replays the glide to the current vertical view (C lines 127 to 129). This case is not modelled.",
+    "d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.",
+    "d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (lines 92 to 184)."
+  ]
+}

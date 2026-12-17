@@ -1,0 +1,123 @@
+{
+  "id": "d3-frustum-cell-visibility",
+  "title": "Scene cell tree frustum walk",
+  "level": 4,
+  "parent": "d3-render-scene-frame",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Walks the scene quad tree once per frame. The frustum test byte of each cell selects one of three actions: stamp every object of the cell, descend into the four children, or stop.",
+  "sources": [
+    {
+      "function": "d3_UpdateFrustumCellVisibility",
+      "file": "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c",
+      "module": "GOLDTL",
+      "va": "0x00454f80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_cell",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Cell pointer is not null."
+    },
+    {
+      "name": "bit6",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 6 of the d3_TestBoxAgainstFrustum result."
+    },
+    {
+      "name": "low_bits",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 63,
+      "doc": "Low six bits of the result."
+    },
+    {
+      "name": "stamped",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Cells whose objects were stamped."
+    }
+  ],
+  "events": [
+    {
+      "id": "visit",
+      "label": "d3_UpdateFrustumCellVisibility(cell, camera, tick)",
+      "doc": "The frame loop, or the walk itself for a child cell, examines one cell of the scene tree."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No cell is being examined. The walk starts from the root of the scene cell tree once per frame."
+    },
+    {
+      "id": "test",
+      "label": "Frustum result?",
+      "kind": "choice",
+      "doc": "The bounding box of the cell has been tested against the camera view; the result byte picks what to do with the cell."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "test",
+      "event": "visit",
+      "guard": "has_cell",
+      "calls": [
+        "d3_TransformBoundsCorners",
+        "d3_TestBoxAgainstFrustum"
+      ],
+      "src": "d3_UpdateFrustumCellVisibility.c:40",
+      "doc": "A real cell: transform its bounding box and test it against the camera view volume."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "visit",
+      "src": "d3_UpdateFrustumCellVisibility.c:36",
+      "doc": "An empty branch of the tree: nothing to examine."
+    },
+    {
+      "from": "test",
+      "to": "idle",
+      "guard": "bit6",
+      "actions": [
+        "stamped++"
+      ],
+      "doc": "All objects of this part of the scene are marked for this frame without looking at the smaller cells. The tick argument is written to +0xb0 of the model data of every object linked to the cell.",
+      "src": "d3_UpdateFrustumCellVisibility.c:44"
+    },
+    {
+      "from": "test",
+      "to": "idle",
+      "guard": "low_bits != 0",
+      "calls": [
+        "d3_UpdateFrustumCellVisibility"
+      ],
+      "doc": "Recurse into the non-null children.",
+      "src": "d3_UpdateFrustumCellVisibility.c:51"
+    },
+    {
+      "from": "test",
+      "to": "idle",
+      "doc": "Result 0: nothing to do for this cell.",
+      "src": "d3_UpdateFrustumCellVisibility.c:48"
+    }
+  ],
+  "notes": [
+    "main_RunFrameLoop calls it with d3_SceneCellTree, the active camera and d3_CurrentTick.",
+    "d3_UpdateFloorVisibility treats bit 0x40 of the same test as not visible, so the stamp most likely records the tick at which an object was culled. The reader of +0xb0 is not covered by this machine and was not checked.",
+    "GOLD 0x00458640 and GOLDDETL 0x0044a830 are RELOC twins."
+  ]
+}

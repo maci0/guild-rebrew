@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 297" width="1367" height="297" role="img" aria-labelledby="t d" data-machine="runtime-err-log-output-sinks" data-body="0 74 1367 223">
+<title id="t">Log output sink selection</title><desc id="d">DispatchLogOutput sends one text line to up to three sinks chosen by flag bits: a log file picked by severity level, the debugger and the console. The file sink falls back to the default log when the level is unknown or its file cannot be opened.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1367" height="297" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 4 · runtime · 4 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Log output sink selection</text>
+<line class="fa-rule" x1="24" y1="66" x2="667.5" y2="66"/><line class="fa-rule" x1="699.5" y1="66" x2="1343" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="683.5" cy="66.0" r="7"/><circle cx="683.5" cy="66.0" r="2.4"/><line x1="690.5" y1="66.0" x2="693.5" y2="66.0"/><line x1="688.4" y1="70.9" x2="690.6" y2="73.1"/><line x1="683.5" y1="73.0" x2="683.5" y2="76.0"/><line x1="678.6" y1="70.9" x2="676.4" y2="73.1"/><line x1="676.5" y1="66.0" x2="673.5" y2="66.0"/><line x1="678.6" y1="61.1" x2="676.4" y2="58.9"/><line x1="683.5" y1="59.0" x2="683.5" y2="56.0"/><line x1="688.4" y1="61.1" x2="690.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1181.0,73.0 C1181.0,73.0 1210.0,75.2 1239.0,95.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1181.0,73.0 C1181.0,73.0 1210.0,75.2 1239.0,95.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1239.0,86.0 C1210.0,42.0 1195.5,42.0 1175.1,42.0 C1154.7,42.0 1128.3,42.0 1102.0,42.0 C1075.7,42.0 1049.3,42.0 1005.2,42.0 C961.0,42.0 899.0,42.0 852.4,42.0 C805.8,42.0 774.7,42.0 743.5,42.0 C712.3,42.0 681.2,42.0 632.1,42.0 C583.0,42.0 516.0,42.0 461.8,42.0 C407.7,42.0 366.3,42.0 325.0,42.0 C283.7,42.0 242.3,42.0 214.4,42.0 C186.5,42.0 172.0,42.0 143.0,76.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1239.0,86.0 C1210.0,42.0 1195.5,42.0 1175.1,42.0 C1154.7,42.0 1128.3,42.0 1102.0,42.0 C1075.7,42.0 1049.3,42.0 1005.2,42.0 C961.0,42.0 899.0,42.0 852.4,42.0 C805.8,42.0 774.7,42.0 743.5,42.0 C712.3,42.0 681.2,42.0 632.1,42.0 C583.0,42.0 516.0,42.0 461.8,42.0 C407.7,42.0 366.3,42.0 325.0,42.0 C283.7,42.0 242.3,42.0 214.4,42.0 C186.5,42.0 172.0,42.0 143.0,76.0"/>
+<rect class="fa-lbg" x="675.5" y="24.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="743.5" y="38.0" text-anchor="middle">dispatch</text>
+<text class="fa-ac" x="743.5" y="52.0" text-anchor="middle">/ file_index = -1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M143.0,91.0 C172.0,91.0 241.3,91.0 310.5,91.0 C379.8,91.0 449.0,91.0 478.0,91.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M143.0,91.0 C172.0,91.0 241.3,91.0 310.5,91.0 C379.8,91.0 449.0,91.0 478.0,91.0"/>
+<rect class="fa-lbg" x="245.5" y="80.0" width="130" height="20" rx="4"/>
+<text class="fa-gd" x="310.5" y="94.0" text-anchor="middle">[(flags &amp; 1) == 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M143.0,98.0 C172.0,133.0 186.5,133.0 212.0,133.0 C237.5,133.0 274.0,133.0 310.5,133.0 C347.0,133.0 383.5,133.0 409.0,133.0 C434.5,133.0 449.0,133.0 478.0,99.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M143.0,98.0 C172.0,133.0 186.5,133.0 212.0,133.0 C237.5,133.0 274.0,133.0 310.5,133.0 C347.0,133.0 383.5,133.0 409.0,133.0 C434.5,133.0 449.0,133.0 478.0,99.0"/>
+<rect class="fa-lbg" x="201.0" y="115.0" width="219" height="34" rx="4"/>
+<text class="fa-gd" x="310.5" y="129.0" text-anchor="middle">[level_index &gt;= 0 &amp;&amp; file_opens]</text>
+<text class="fa-ac" x="310.5" y="143.0" text-anchor="middle">/ file_index = level_index …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M143.0,106.0 C172.0,182.0 186.5,182.0 212.0,182.0 C237.5,182.0 274.0,182.0 310.5,182.0 C347.0,182.0 383.5,182.0 409.0,182.0 C434.5,182.0 449.0,182.0 478.0,108.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M143.0,106.0 C172.0,182.0 186.5,182.0 212.0,182.0 C237.5,182.0 274.0,182.0 310.5,182.0 C347.0,182.0 383.5,182.0 409.0,182.0 C434.5,182.0 449.0,182.0 478.0,108.0"/>
+<rect class="fa-lbg" x="245.5" y="164.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="310.5" y="178.0" text-anchor="middle">[default_opens]</text>
+<text class="fa-ac" x="310.5" y="192.0" text-anchor="middle">/ file_index = 0 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M143.0,84.0 C172.0,57.0 186.5,57.0 212.0,57.0 C237.5,57.0 274.0,57.0 310.5,57.0 C347.0,57.0 383.5,57.0 409.0,57.0 C434.5,57.0 449.0,57.0 478.0,82.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M143.0,84.0 C172.0,57.0 186.5,57.0 212.0,57.0 C237.5,57.0 274.0,57.0 310.5,57.0 C347.0,57.0 383.5,57.0 409.0,57.0 C434.5,57.0 449.0,57.0 478.0,82.0"/>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M628.0,102.0 C650.0,129.0 661.0,129.0 678.4,129.0 C695.8,129.0 719.7,129.0 743.5,129.0 C767.3,129.0 791.2,129.0 808.6,129.0 C826.0,129.0 837.0,129.0 859.0,117.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M628.0,102.0 C650.0,129.0 661.0,129.0 678.4,129.0 C695.8,129.0 719.7,129.0 743.5,129.0 C767.3,129.0 791.2,129.0 808.6,129.0 C826.0,129.0 837.0,129.0 859.0,117.0"/>
+<rect class="fa-lbg" x="672.0" y="111.0" width="143" height="34" rx="4"/>
+<text class="fa-gd" x="743.5" y="125.0" text-anchor="middle">[flags &amp; 4]</text>
+<text class="fa-ac" x="743.5" y="139.0" text-anchor="middle">/ wrote_debugger = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M628.0,88.0 C650.0,88.0 691.3,88.0 725.6,88.0 C760.0,88.0 787.5,88.0 806.7,88.0 C826.0,88.0 837.0,88.0 859.0,103.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M628.0,88.0 C650.0,88.0 691.3,88.0 725.6,88.0 C760.0,88.0 787.5,88.0 806.7,88.0 C826.0,88.0 837.0,88.0 859.0,103.0"/>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1001.0,117.0 C1023.0,144.0 1034.0,144.0 1050.8,144.0 C1067.7,144.0 1090.3,144.0 1113.0,144.0 C1135.7,144.0 1158.3,144.0 1176.9,144.0 C1195.5,144.0 1210.0,144.0 1239.0,112.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1001.0,117.0 C1023.0,144.0 1034.0,144.0 1050.8,144.0 C1067.7,144.0 1090.3,144.0 1113.0,144.0 C1135.7,144.0 1158.3,144.0 1176.9,144.0 C1195.5,144.0 1210.0,144.0 1239.0,112.0"/>
+<rect class="fa-lbg" x="1045.0" y="126.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="1113.0" y="140.0" text-anchor="middle">[flags &amp; 8]</text>
+<text class="fa-ac" x="1113.0" y="154.0" text-anchor="middle">/ wrote_console = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1001.0,103.0 C1023.0,103.0 1069.8,103.0 1116.5,103.0 C1163.3,103.0 1210.0,103.0 1239.0,103.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1001.0,103.0 C1023.0,103.0 1069.8,103.0 1116.5,103.0 C1163.3,103.0 1210.0,103.0 1239.0,103.0"/>
+</g>
+<circle class="fa-dot" cx="1173" cy="73" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="1239" y="77" width="104" height="44" rx="22"/>
+<text x="1291" y="104" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="file-sink">
+<rect x="24" y="69" width="119" height="44" rx="22"/>
+<text x="83.5" y="96" text-anchor="middle">File sink</text>
+</g>
+<g class="fa-state fa-choice" data-id="debug-sink">
+<rect x="478" y="73" width="150" height="44" rx="22"/>
+<text x="553" y="100" text-anchor="middle">Debugger sink</text>
+</g>
+<g class="fa-state fa-choice" data-id="console-sink">
+<rect x="859" y="88" width="142" height="44" rx="22"/>
+<text x="930" y="115" text-anchor="middle">Console sink</text>
+</g>
+</g></svg>

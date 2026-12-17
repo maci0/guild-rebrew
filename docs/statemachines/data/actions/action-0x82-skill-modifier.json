@@ -1,0 +1,155 @@
+{
+  "id": "action-0x82-skill-modifier",
+  "title": "Action 0x82 (timed skill modifier expiry)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x82. The create handler schedules the record +0xb8 hours ahead. On the first dispatch after that time the handler cancels the record, and the next dispatch frees it. The handlers themselves apply no modifier; the record only marks the duration.",
+  "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x82SkillModifier.c",
+      "function": "he_StartAction0x82SkillModifier",
+      "module": "GOLDTL",
+      "va": "0x0055ab40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x82SkillModifier.c",
+      "function": "he_HandleAction0x82SkillModifier",
+      "module": "GOLDTL",
+      "va": "0x0055aba0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a copy of the record and does not drive it."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest()",
+      "doc": "The create handler runs once with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions()",
+      "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework finds the owner entity gone and writes action_state = -2 with due_time = now."
+    }
+  ],
+  "initial": "unborn",
+  "states": [
+    {
+      "id": "unborn",
+      "label": "Not created",
+      "doc": "The action does not exist yet. A request for this kind has not been turned into a record."
+    },
+    {
+      "id": "s0",
+      "label": "0 Modifier running",
+      "value": "0",
+      "doc": "Waits until due_time = creation time + the number of hours in +0xb8."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Expired",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It only waits for the next dispatch to be removed."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework called the action off because the character it belongs to no longer exists. It waits to be removed."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is cleared and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "guard": "!replica",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The modifier period starts. Its length in hours comes from the request (+0xb8) and is sent to all peers.",
+      "src": "he_StartAction0x82SkillModifier.c:13"
+    },
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "doc": "This peer only mirrors the action and waits for the driving peer to set the period.",
+      "src": "he_StartAction0x82SkillModifier.c:13"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x82 is not checked for a dead owner."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_HandleAction0x82SkillModifier.c:12",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to send the next state."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The modifier period is over, so the action is ended on all peers (cm_SendSetHE(-1)). The handler does not check the pending command.",
+      "src": "he_HandleAction0x82SkillModifier.c:15"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleAction0x82SkillModifier.c:19",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleAction0x82SkillModifier.c:19",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    }
+  ],
+  "notes": [
+    "The name 'SkillModifier' comes from the function names. Which code reads the live record to apply a modifier was not traced in this slice part.",
+    "Any state value other than -1 and -2 takes the expiry path, not only 0.",
+    "Kind 0x82 is not in the dead-owner list of he_CancelInvalidBuildingAction, so -2 is only written when the owner slot no longer matches or has entity type 0xf."
+  ]
+}

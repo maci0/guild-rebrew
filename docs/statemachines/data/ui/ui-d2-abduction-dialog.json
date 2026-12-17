@@ -1,0 +1,246 @@
+{
+  "id": "ui-d2-abduction-dialog",
+  "title": "Abduction cell menu",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Interior menu of the cell that holds an abducted person (Entfuehrung, abduction). While the loop runs it registers clickable status texts on scene objects and starts one of three sub dialogs when the matching object is clicked: start an abduction, demand ransom (Loesegeld), or try to free the own captive.",
+  "sources": [
+    {
+      "function": "d2_RunAbductionDialog",
+      "file": "src/Develop/Unassigned/d2_RunAbductionDialog.c",
+      "module": "GOLD",
+      "va": "0x005a5d10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_entity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "record +0x65 is not -1 and the entity record exists."
+    },
+    {
+      "name": "needs_actor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity has no character object and its kind is not 6 or 7."
+    },
+    {
+      "name": "menu_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "g_6f231c & 0x200: the abduct and ransom texts are registered."
+    },
+    {
+      "name": "rescue_offered",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity is the local player and its byte +0x1b1 is above 0."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested as seen by this loop."
+    },
+    {
+      "name": "created",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A temporary character was created at dummy_EINGANG_ZELLE."
+    },
+    {
+      "name": "last_action",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sub dialog started last.",
+      "values": {
+        "0": "none",
+        "1": "d2_StartEntfuehrungDialog",
+        "2": "d2_RunLoesegeldDialog",
+        "3": "d2_AttemptThiefRescue"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAbductionDialog(record, universe)",
+      "doc": "The player opens the cell of an abducted person in the hideout."
+    },
+    {
+      "id": "click-abduct",
+      "label": "Clicked object is the abduct text",
+      "doc": "The player clicks the text that starts or continues the abduction."
+    },
+    {
+      "id": "click-ransom",
+      "label": "Clicked object is the ransom text",
+      "doc": "The player clicks the text that demands a ransom for the captive."
+    },
+    {
+      "id": "click-rescue",
+      "label": "Clicked object is the rescue text",
+      "doc": "The player clicks the text that tries to free the captive."
+    },
+    {
+      "id": "outside-close",
+      "label": "A callee or the frame loop requests the close",
+      "doc": "Something other than this dialog asked for the close, for example a called sub dialog or a jump to an outer screen."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Menu loop",
+      "doc": "Frame mask 0x67fff. Status texts are registered again every frame with flag 0x16."
+    },
+    {
+      "id": "cleanup",
+      "label": "Cleanup",
+      "kind": "choice",
+      "doc": "After the loop the function removes the stand-in character it created, if any."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The cell menu has ended and the caller regains control."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "created = has_entity && needs_actor",
+        "last_action = 0",
+        "close_requested = 0"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "ch_CreateCharacterAtUniverse",
+        "cm_RequestChrMoveToUniverse",
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE.",
+      "src": "d2_RunAbductionDialog.c:40"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-abduct",
+      "guard": "menu_flag",
+      "actions": [
+        "last_action = 1"
+      ],
+      "calls": [
+        "d2_StartEntfuehrungDialog"
+      ],
+      "doc": "The player clicks the object that starts a new abduction. The abduction planning dialog opens on top.",
+      "src": "d2_RunAbductionDialog.c:70"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-ransom",
+      "guard": "menu_flag",
+      "actions": [
+        "last_action = 2"
+      ],
+      "calls": [
+        "d2_RunLoesegeldDialog"
+      ],
+      "doc": "The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top.",
+      "src": "d2_RunAbductionDialog.c:73"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-rescue",
+      "guard": "has_entity && rescue_offered",
+      "actions": [
+        "last_action = 3"
+      ],
+      "calls": [
+        "d2_AttemptThiefRescue"
+      ],
+      "doc": "The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs.",
+      "src": "d2_RunAbductionDialog.c:76"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "outside-close",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The loop has no exit of its own. A sub dialog or the frame loop asks it to close.",
+      "src": "d2_RunAbductionDialog.c:59"
+    },
+    {
+      "from": "open",
+      "to": "cleanup",
+      "event": "frame",
+      "guard": "close_requested",
+      "doc": "The close request ends the menu loop.",
+      "src": "d2_RunAbductionDialog.c:59"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "calls": [
+        "RegisterStatusText"
+      ],
+      "doc": "A frame without a relevant click. The hover texts on the cell objects are registered again so they stay clickable.",
+      "src": "d2_RunAbductionDialog.c:60"
+    },
+    {
+      "from": "cleanup",
+      "to": "closed",
+      "guard": "created && has_entity",
+      "actions": [
+        "created = 0"
+      ],
+      "calls": [
+        "ch_DestroyCharacter"
+      ],
+      "doc": "The captive had no visible character, so a temporary one was created for the scene. It is destroyed again.",
+      "src": "d2_RunAbductionDialog.c:82"
+    },
+    {
+      "from": "cleanup",
+      "to": "closed",
+      "doc": "No temporary character was created, nothing to remove.",
+      "src": "d2_RunAbductionDialog.c:86"
+    }
+  ],
+  "notes": [
+    "The function exists only in GOLD (0x005a5d10, RELOC).",
+    "The body never writes d2_DialogCloseRequested. The loop ends when a sub dialog or the frame loop requests the close.",
+    "The text pointers g_62c1c4, g_62c1b0 and g_62c19c are scene object names that were not resolved."
+  ]
+}

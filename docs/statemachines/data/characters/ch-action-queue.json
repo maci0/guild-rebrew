@@ -1,0 +1,607 @@
+{
+  "id": "ch-action-queue",
+  "title": "Character action dispatch",
+  "level": 2,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "dispatcher",
+  "summary": "Each character owns a linked queue of action entries. ch_ExecuteAction runs the handler of the head entry once per ch_Update pass. ch_InitActionQueue registers one handler per action kind in ch_ActionDefinitions.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_ExecuteAction",
+      "module": "GOLDTL",
+      "va": "0x004054b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_InitActionQueue.c",
+      "function": "ch_InitActionQueue",
+      "module": "GOLDTL",
+      "va": "0x0040bde0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_DeclareAction.c",
+      "function": "ch_DeclareAction",
+      "module": "GOLDTL",
+      "va": "0x00406210",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_head",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Queue head (+0x128) is not null and has an owner and a handler."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 45,
+      "values": {
+        "7": "ch_ExecuteTurn90",
+        "0": "ch_ExecFinishAnimation",
+        "23": "ch_ExecPlayAnimation",
+        "45": "ch_WalkOnPath",
+        "58": "ch_WalkOnPath58",
+        "57": "ch_RunWalkToRandomDummy",
+        "46": "ch_ExecPlayAnimation",
+        "47": "ch_RunAnimationEvent",
+        "48": "ch_RunStandUpAnimation",
+        "49": "ch_TakingObject",
+        "50": "ch_DroppingObject",
+        "51": "ch_Move2Universe",
+        "53": "ch_ExecTurnTowards",
+        "54": "ch_ExecuteAttachAnimation",
+        "55": "ch_DequeueIfIdle",
+        "56": "ch_UpdateFade",
+        "59": "ch_UpdateWait",
+        "52": "UsingGate"
+      },
+      "doc": "Action kind byte of the head entry (+0x9)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ch_ExecuteAction."
+    }
+  ],
+  "events": [
+    {
+      "id": "execute",
+      "label": "ch_ExecuteAction()",
+      "doc": "Called from ch_Update for a character with a queue head."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The handler of the head action returns and the character update goes on with the next step."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No handler running",
+      "doc": "Between ch_ExecuteAction calls, or the queue head (+0x128) is null."
+    },
+    {
+      "id": "k7",
+      "label": "7 Turn 90 degrees",
+      "doc": "Handler ch_ExecuteTurn90.",
+      "value": "7"
+    },
+    {
+      "id": "k0",
+      "label": "0 Finish animation (also fallback for unregistered kinds)",
+      "doc": "Handler ch_ExecFinishAnimation.",
+      "value": "0"
+    },
+    {
+      "id": "k23",
+      "label": "23 Play animation",
+      "doc": "Handler ch_ExecPlayAnimation.",
+      "value": "23"
+    },
+    {
+      "id": "k45",
+      "label": "45 Walk on path",
+      "doc": "Handler ch_WalkOnPath.",
+      "value": "45",
+      "machine": "ch-walk-on-path"
+    },
+    {
+      "id": "k58",
+      "label": "58 Walk on path, variant 58",
+      "doc": "Handler ch_WalkOnPath58.",
+      "value": "58",
+      "machine": "ch-walk-on-path-58"
+    },
+    {
+      "id": "k57",
+      "label": "57 Walk to random dummy",
+      "doc": "Handler ch_RunWalkToRandomDummy.",
+      "value": "57",
+      "machine": "ch-walk-to-random-dummy"
+    },
+    {
+      "id": "k46",
+      "label": "46 Play animation (kind 46)",
+      "doc": "Handler ch_ExecPlayAnimation.",
+      "value": "46"
+    },
+    {
+      "id": "k47",
+      "label": "47 Sit down animation event",
+      "doc": "Handler ch_RunAnimationEvent.",
+      "value": "47",
+      "machine": "ch-animation-event"
+    },
+    {
+      "id": "k48",
+      "label": "48 Stand up animation",
+      "doc": "Handler ch_RunStandUpAnimation.",
+      "value": "48",
+      "machine": "ch-stand-up-animation"
+    },
+    {
+      "id": "k49",
+      "label": "49 Take object",
+      "doc": "Handler ch_TakingObject.",
+      "value": "49"
+    },
+    {
+      "id": "k50",
+      "label": "50 Drop object",
+      "doc": "Handler ch_DroppingObject.",
+      "value": "50"
+    },
+    {
+      "id": "k51",
+      "label": "51 Move to universe",
+      "doc": "Handler ch_Move2Universe.",
+      "value": "51"
+    },
+    {
+      "id": "k53",
+      "label": "53 Turn towards",
+      "doc": "Handler ch_ExecTurnTowards.",
+      "value": "53"
+    },
+    {
+      "id": "k54",
+      "label": "54 Attach animation",
+      "doc": "Handler ch_ExecuteAttachAnimation.",
+      "value": "54"
+    },
+    {
+      "id": "k55",
+      "label": "55 Set visibility",
+      "doc": "Handler ch_DequeueIfIdle.",
+      "value": "55"
+    },
+    {
+      "id": "k56",
+      "label": "56 Fade in or out",
+      "doc": "Handler ch_UpdateFade.",
+      "value": "56",
+      "machine": "ch-fade-action"
+    },
+    {
+      "id": "k59",
+      "label": "59 Wait",
+      "doc": "Handler ch_UpdateWait.",
+      "value": "59",
+      "machine": "ch-wait-action"
+    },
+    {
+      "id": "k52",
+      "label": "52 Use gate",
+      "doc": "Handler UsingGate.",
+      "value": "52"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "execute",
+      "guard": "!has_head",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "character.c:264",
+      "doc": "The character has nothing queued, so no handler runs this frame."
+    },
+    {
+      "from": "idle",
+      "to": "k7",
+      "event": "execute",
+      "guard": "kind == 7",
+      "calls": [
+        "ch_ExecuteTurn90"
+      ],
+      "src": "ch_InitActionQueue.c:40",
+      "doc": "The head action is a quarter turn on the spot."
+    },
+    {
+      "from": "idle",
+      "to": "k0",
+      "event": "execute",
+      "guard": "kind == 0",
+      "calls": [
+        "ch_ExecFinishAnimation"
+      ],
+      "src": "ch_InitActionQueue.c:41",
+      "doc": "The head action waits for the current animation to end."
+    },
+    {
+      "from": "idle",
+      "to": "k23",
+      "event": "execute",
+      "guard": "kind == 23",
+      "calls": [
+        "ch_ExecPlayAnimation"
+      ],
+      "src": "ch_InitActionQueue.c:42",
+      "doc": "The head action plays a named animation."
+    },
+    {
+      "from": "idle",
+      "to": "k45",
+      "event": "execute",
+      "guard": "kind == 45",
+      "calls": [
+        "ch_WalkOnPath"
+      ],
+      "src": "ch_InitActionQueue.c:43",
+      "doc": "The head action walks the character along a path over the map grid."
+    },
+    {
+      "from": "idle",
+      "to": "k58",
+      "event": "execute",
+      "guard": "kind == 58",
+      "calls": [
+        "ch_WalkOnPath58"
+      ],
+      "src": "ch_InitActionQueue.c:44",
+      "doc": "The head action walks the character along a prepared waypoint list."
+    },
+    {
+      "from": "idle",
+      "to": "k57",
+      "event": "execute",
+      "guard": "kind == 57",
+      "calls": [
+        "ch_RunWalkToRandomDummy"
+      ],
+      "src": "ch_InitActionQueue.c:45",
+      "doc": "The head action sends the character to a randomly chosen marker of the scene."
+    },
+    {
+      "from": "idle",
+      "to": "k46",
+      "event": "execute",
+      "guard": "kind == 46",
+      "calls": [
+        "ch_ExecPlayAnimation"
+      ],
+      "src": "ch_InitActionQueue.c:46",
+      "doc": "The head action plays a named animation through the second registration of the same handler."
+    },
+    {
+      "from": "idle",
+      "to": "k47",
+      "event": "execute",
+      "guard": "kind == 47",
+      "calls": [
+        "ch_RunAnimationEvent"
+      ],
+      "src": "ch_InitActionQueue.c:47",
+      "doc": "The head action plays an animation that triggers a game event at a given frame."
+    },
+    {
+      "from": "idle",
+      "to": "k48",
+      "event": "execute",
+      "guard": "kind == 48",
+      "calls": [
+        "ch_RunStandUpAnimation"
+      ],
+      "src": "ch_InitActionQueue.c:48",
+      "doc": "The head action makes a sitting character stand up."
+    },
+    {
+      "from": "idle",
+      "to": "k49",
+      "event": "execute",
+      "guard": "kind == 49",
+      "calls": [
+        "ch_TakingObject"
+      ],
+      "src": "ch_InitActionQueue.c:49",
+      "doc": "The head action makes the character pick up an object."
+    },
+    {
+      "from": "idle",
+      "to": "k50",
+      "event": "execute",
+      "guard": "kind == 50",
+      "calls": [
+        "ch_DroppingObject"
+      ],
+      "src": "ch_InitActionQueue.c:50",
+      "doc": "The head action makes the character put down an object."
+    },
+    {
+      "from": "idle",
+      "to": "k51",
+      "event": "execute",
+      "guard": "kind == 51",
+      "calls": [
+        "ch_Move2Universe"
+      ],
+      "src": "ch_InitActionQueue.c:51",
+      "doc": "The head action moves the character into another scene (Universe)."
+    },
+    {
+      "from": "idle",
+      "to": "k53",
+      "event": "execute",
+      "guard": "kind == 53",
+      "calls": [
+        "ch_ExecTurnTowards"
+      ],
+      "src": "ch_InitActionQueue.c:52",
+      "doc": "The head action turns the character toward a target."
+    },
+    {
+      "from": "idle",
+      "to": "k54",
+      "event": "execute",
+      "guard": "kind == 54",
+      "calls": [
+        "ch_ExecuteAttachAnimation"
+      ],
+      "src": "ch_InitActionQueue.c:53",
+      "doc": "The head action attaches an animation without waiting for it."
+    },
+    {
+      "from": "idle",
+      "to": "k55",
+      "event": "execute",
+      "guard": "kind == 55",
+      "calls": [
+        "ch_DequeueIfIdle"
+      ],
+      "src": "ch_InitActionQueue.c:54",
+      "doc": "The head action removes itself once the character is idle."
+    },
+    {
+      "from": "idle",
+      "to": "k56",
+      "event": "execute",
+      "guard": "kind == 56",
+      "calls": [
+        "ch_UpdateFade"
+      ],
+      "src": "ch_InitActionQueue.c:55",
+      "doc": "The head action fades the character in or out."
+    },
+    {
+      "from": "idle",
+      "to": "k59",
+      "event": "execute",
+      "guard": "kind == 59",
+      "calls": [
+        "ch_UpdateWait"
+      ],
+      "src": "ch_InitActionQueue.c:56",
+      "doc": "The head action makes the character wait for a time."
+    },
+    {
+      "from": "idle",
+      "to": "k52",
+      "event": "execute",
+      "guard": "kind == 52",
+      "calls": [
+        "UsingGate"
+      ],
+      "src": "ch_InitActionQueue.c:57",
+      "doc": "The head action walks the character through a gate."
+    },
+    {
+      "from": "k7",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k0",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k23",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k45",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k58",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k57",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k46",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k47",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k48",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k49",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k50",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k51",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k53",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k54",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k55",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k56",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k59",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    },
+    {
+      "from": "k52",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "zustand (+0xc) is incremented after the handler returns.",
+      "src": "character.c:270"
+    }
+  ],
+  "notes": [
+    "ch_DeclareAction accepts kinds 0 to 63 and refuses a slot that already has a handler.",
+    "ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (character.c:147, character.c:203).",
+    "Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.",
+    "The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest."
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "id": "action-handelsroute-trade",
+  "title": "Handelsroute (trade route) stop handler, kind 0x0b",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0xb, a Handelsroute (trade route) for one cart. action_state stays 0; progress is held in the order lists of the record (up to three sell orders at +0xd0 with stops at +0xb8, up to three buy orders at +0xd6 with stops at +0xc4), the current stop at +0xb0, two pending command ids (+0xe8, +0xec) and a buy retry counter (+0xf0). Each call that finds the cart idle at its stop sells, or buys once all sell orders are done, then sends the cart to the stop of the next open order. With no orders left it unloads the cart and frees the record. Kind 0x0b is HE_AI_WATCH_TRANSPORT (the computer player watches a transport) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunHandelsrouteTrade.c",
+      "function": "he_RunHandelsrouteTrade",
+      "module": "GOLDTL",
+      "va": "0x00572ff0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartHandelsrouteTrade.c",
+      "function": "he_StartHandelsrouteTrade",
+      "module": "GOLDTL",
+      "va": "0x00572e40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c",
+      "function": "he_CountActiveTradeActions",
+      "module": "GOLDTL",
+      "va": "0x0047d1e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Start only: another kind 0xb action of the same building (+0x10) uses the same cart (+0xac)."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The commands named by +0xe8 and +0xec are absent (-1) or completed."
+    },
+    {
+      "name": "cart_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cart object (+0xac) and the stop building (+0xb0) resolve."
+    },
+    {
+      "name": "transport_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A kind 0xf action of this house exists for the same cart (the cart is being moved)."
+    },
+    {
+      "name": "transport_to_here",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "That kind 0xf action has +0xb4 equal to this record's stop +0xb0."
+    },
+    {
+      "name": "virtual_route",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0xf1 is nonzero. Such routes skip the trade permission test and never send a transport."
+    },
+    {
+      "name": "can_trade",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanTradeWithObject(stop, cart) != 0."
+    },
+    {
+      "name": "has_cargo_sink",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Unload only: the stop has a storage object (type 0x2a or 0x116) and the cart holds goods, so a sell command was sent."
+    },
+    {
+      "name": "sell_here",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An open sell order names this stop."
+    },
+    {
+      "name": "buy_here",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An open buy order names this stop."
+    },
+    {
+      "name": "bought",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The buy quantity min(order limit, free stock, budget / price) was above 0."
+    },
+    {
+      "name": "before_20h",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The hour word of gm_GameTime is below 0x14."
+    },
+    {
+      "name": "next_is_same_stop",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The stop chosen for the next order equals the current stop."
+    },
+    {
+      "name": "sell_left",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Open sell orders (nonzero item ids at +0xd0). Set by the creator; 1 is a simulator default.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "buy_left",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Open buy orders (nonzero item ids at +0xd6). Set by the creator; 1 is a simulator default.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "retries",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "doc": "Byte +0xf0: buy retries left. he_StartHandelsrouteTrade sets 4 when the trader at +0xb4 exists, else 0.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "sales",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sell orders executed."
+    },
+    {
+      "name": "purchases",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Buy orders executed."
+    },
+    {
+      "name": "transports",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind 0xf transport requests sent with cm_SendCopyEntityData."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartHandelsrouteTrade(action)",
+      "doc": "Start handler of kind 0xb."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunHandelsrouteTrade(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "restart",
+      "label": "action_state = -2",
+      "doc": "Code outside this function writes -2."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Route running",
+      "value": "0",
+      "doc": "Waits between calls; +0x52 holds the next call time."
+    },
+    {
+      "id": "restart",
+      "label": "-2 Restart requested",
+      "value": "-2",
+      "doc": "The route lost its owner or was told to restart, and will go on in the city's name. -2 is set from outside. The next call writes 0 and sets the action subject to the city entity."
+    },
+    {
+      "id": "orders",
+      "label": "Check orders",
+      "doc": "Same call: cart idle at its stop.",
+      "kind": "choice"
+    },
+    {
+      "id": "unload",
+      "label": "Unload cart",
+      "doc": "No order left.",
+      "kind": "choice"
+    },
+    {
+      "id": "sell",
+      "label": "Sell phase",
+      "doc": "At least one sell order is open.",
+      "kind": "choice"
+    },
+    {
+      "id": "buy",
+      "label": "Buy phase",
+      "doc": "All sell orders are done.",
+      "kind": "choice"
+    },
+    {
+      "id": "retry",
+      "label": "Buy retry",
+      "doc": "A buy order for this stop bought nothing and retries remain.",
+      "kind": "choice"
+    },
+    {
+      "id": "route",
+      "label": "Pick next stop",
+      "doc": "The trader decides where the cart goes next: first to sell, then to buy, then home. +0xb0 = stop of the first open sell order, else of the first open buy order, else the home building (+0x10).",
+      "kind": "choice"
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The trade route has ended and the cart is free for another one. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "duplicate",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_FreeAction"
+      ],
+      "doc": "The cart already runs another trade route for this building, so the new route is discarded.",
+      "src": "he_StartHandelsrouteTrade.c:32"
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "!duplicate && !cart_ok",
+      "calls": [
+        "gm_FindRecordById",
+        "he_FreeAction"
+      ],
+      "doc": "The cart for the route does not exist, so the trade route never starts. gm_FindRecordById(+0xac) fails.",
+      "src": "he_StartHandelsrouteTrade.c:64"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "guard": "!duplicate && cart_ok",
+      "actions": [
+        "transports += !virtual_route"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The trade route begins and the cart leaves for its first stop. +0x52 = +0x44 + 1 minute, +0xe8 = +0xec = -1. A real route sends a kind 0xf transport request (code 2) from the home building (+0x10) to the first stop (+0xb0) and keeps the command id at +0xec; a virtual route adds 90 minutes instead. +0xf0 = 4 when the trader exists, else 0.",
+      "src": "he_StartHandelsrouteTrade.c:60"
+    },
+    {
+      "from": "restart",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "he_SetActionSubject"
+      ],
+      "doc": "The route now belongs to the city and carries on. action_state = 0, he_SetActionSubject(action, city entity). The same call then continues as in state 0.",
+      "src": "0x00573023"
+    },
+    {
+      "from": "s0",
+      "to": "restart",
+      "event": "restart",
+      "doc": "The owner of the route is no longer valid, or other code asks for a restart. -2 is written from outside; the route is not ended by it.",
+      "src": "0x00573005"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus",
+        "gm_AddTime"
+      ],
+      "doc": "A pending command has not completed: retry in 1 minute. Completed ids are reset to -1.",
+      "src": "0x0057307a"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!cart_ok",
+      "calls": [
+        "gm_ResolveEntityById",
+        "he_FreeAction"
+      ],
+      "doc": "The cart or the current stop no longer exists, so the route ends.",
+      "src": "0x005732c4"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "transport_active && transport_to_here",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_AddTime"
+      ],
+      "doc": "The cart is on its way to this stop: retry in 5 minutes.",
+      "src": "0x005739f4"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "transport_active && !transport_to_here",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The cart is being moved elsewhere: free.",
+      "src": "0x005739e6"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!virtual_route && !can_trade",
+      "calls": [
+        "gm_CanTradeWithObject",
+        "he_FreeAction"
+      ],
+      "doc": "The cart may not trade at this stop, so the route ends.",
+      "src": "0x0057314c"
+    },
+    {
+      "from": "s0",
+      "to": "orders",
+      "event": "tick",
+      "guard": "virtual_route || can_trade",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "Load the cart cargo object (type 0x1dd); the order count is min(its slot count, 3).",
+      "src": "0x0057316f"
+    },
+    {
+      "from": "orders",
+      "to": "unload",
+      "guard": "sell_left == 0 && buy_left == 0",
+      "doc": "No sell or buy order is left, so the cart is emptied at this stop.",
+      "src": "0x005731e5"
+    },
+    {
+      "from": "orders",
+      "to": "sell",
+      "guard": "sell_left > 0",
+      "doc": "Sell orders are handled before any buy order.",
+      "src": "0x005732df"
+    },
+    {
+      "from": "orders",
+      "to": "buy",
+      "guard": "sell_left == 0 && buy_left > 0",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "doc": "Budget = min(treasury of the trader's home building owner, trader ai_spending_budget).",
+      "src": "0x005734d6"
+    },
+    {
+      "from": "unload",
+      "to": "s0",
+      "guard": "has_cargo_sink",
+      "calls": [
+        "gm_QueryEntities",
+        "cm_SendSellObjekt",
+        "gm_NextEntityQueryMatch",
+        "gm_AddTime"
+      ],
+      "doc": "Move every cargo item into the stop storage with cm_SendSellObjekt at price 0; the last command id goes to +0xe8; retry in 5 minutes. The next idle call finds nothing to move and frees.",
+      "src": "0x005732bd"
+    },
+    {
+      "from": "unload",
+      "to": "freed",
+      "guard": "!has_cargo_sink",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The cart is empty and all orders are done, so the route is finished. +0xe8 is still -1.",
+      "src": "0x005732c4"
+    },
+    {
+      "from": "sell",
+      "to": "route",
+      "guard": "sell_here",
+      "actions": [
+        "sell_left--",
+        "sales++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_FindCityItemHolder",
+        "gm_GetMsgField",
+        "gm_eval_SlotVoll",
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "For each sell order of this stop: sell what fits into the stop storage (the city item holder when the stop prototype category is 0xa) at 0.9 of the season price, credit the trader budget, sell the remainder to target -1 at 0.8 (command id to +0xe8). The order entry is cleared even when the item or the storage is missing.",
+      "src": "0x00573415"
+    },
+    {
+      "from": "sell",
+      "to": "route",
+      "guard": "!sell_here",
+      "doc": "No sell order for this stop.",
+      "src": "0x005734ac"
+    },
+    {
+      "from": "buy",
+      "to": "route",
+      "guard": "buy_here && bought",
+      "actions": [
+        "buy_left--",
+        "purchases++"
+      ],
+      "calls": [
+        "gm_FindCityItemHolder",
+        "gm_QueryEntities",
+        "gm_GetSeasonPrice",
+        "gm_GetStorageSlotCapacity",
+        "gm_GetMsgField",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "Price = season price * 1.1 at a category 0xa stop, else * the stop trade_price_multiplier. Quantity = min(order limit, stock above a quarter of the slot capacity, budget / price). cm_SendSellObjekt moves it into the cart (command id to +0xe8), the budget is reduced, the order entry is cleared.",
+      "src": "0x005736ec"
+    },
+    {
+      "from": "buy",
+      "to": "retry",
+      "guard": "buy_here && !bought && retries > 0",
+      "doc": "Nothing bought and +0xf0 is nonzero: the order stays open.",
+      "src": "0x00573797"
+    },
+    {
+      "from": "buy",
+      "to": "route",
+      "guard": "buy_here && !bought && retries == 0",
+      "actions": [
+        "buy_left--"
+      ],
+      "doc": "Nothing bought and no retries: the order entry is cleared.",
+      "src": "0x00573799"
+    },
+    {
+      "from": "buy",
+      "to": "route",
+      "guard": "!buy_here",
+      "doc": "No buy order names this stop; go on to choosing the next stop.",
+      "src": "0x005737a9"
+    },
+    {
+      "from": "retry",
+      "to": "s0",
+      "guard": "before_20h",
+      "actions": [
+        "retries--"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The trader could not buy here and waits half an hour for a better chance. +0x52 += 0x1e minutes, +0xf0--.",
+      "src": "0x005737f2"
+    },
+    {
+      "from": "retry",
+      "to": "s0",
+      "guard": "!before_20h",
+      "actions": [
+        "retries = 0"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "It is too late in the day to keep waiting for the goods, so the next attempt gives up the order. Hour 0x14 (20:00) or later: +0x52 += 5 minutes, +0xf0 = 0.",
+      "src": "0x0057381a"
+    },
+    {
+      "from": "route",
+      "to": "s0",
+      "guard": "virtual_route",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Virtual route: the next call comes 90 minutes later, no transport.",
+      "src": "0x005738e4"
+    },
+    {
+      "from": "route",
+      "to": "s0",
+      "guard": "!virtual_route && next_is_same_stop",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The next order is at this stop: retry in 5 minutes.",
+      "src": "0x00573998"
+    },
+    {
+      "from": "route",
+      "to": "s0",
+      "guard": "!virtual_route && !next_is_same_stop",
+      "actions": [
+        "transports++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "gm_AddTime"
+      ],
+      "doc": "Request a kind 0xf action (code 2) that moves the cart from this stop to +0xb0; command id to +0xec; retry in 10 minutes.",
+      "src": "0x005739b0"
+    }
+  ],
+  "notes": [
+    "he_RunHandelsrouteTrade is SIZE_MISMATCH in all editions. The branch structure, the calls and the writes to +0x70, +0xb0, +0xe8, +0xec and +0xf0 were read from the GOLDTL disassembly at 0x00572ff0 and agree with the C body in he_RunHandelsrouteTrade.c. Unverified remainder: the float price factors (0.9, 0.8, 1.1), the exact quantity arithmetic in the blocks 0x005733b6 to 0x00573482 and 0x00573655 to 0x0057376d, and the layout of the kind 0xf request built at 0x005738f7 to 0x005739b0 were taken from the C body and not checked instruction by instruction.",
+    "Only action_state -2 and 0 are read. -1 is not handled: a record with -1 runs like state 0.",
+    "The states without a value are phases inside one call (choice states); the function always returns to state 0 or frees the record.",
+    "The order lists are folded into the counters sell_left and buy_left and the inputs sell_here and buy_here. One simulator call executes at most one order per phase; the native loop handles every order of the current stop in one call.",
+    "The buy retry is taken when any buy order of the stop bought nothing, even if another order succeeded in the same call (flag at 0x00573797).",
+    "he_CountActiveTradeActions counts kind 0xb records with +0xf1 == 0 (real routes); it is a reader and changes nothing.",
+    "AI planners (ai_MeisterTrade, ai_MeisterTradeAllgemein, ai_CollectGoodsResources and others) search kind 0xb records by home building; they were not read for this machine.",
+    "The kind 0xf action that moves the cart is he_RunTransport, outside this file set.",
+    "GOLD 0x0056ac00 and GOLDDETL 0x00558f70 have the same size (2583 bytes) and status SIZE_MISMATCH; they were not disassembled."
+  ]
+}

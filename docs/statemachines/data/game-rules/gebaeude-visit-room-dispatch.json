@@ -1,0 +1,170 @@
+{
+  "id": "gebaeude-visit-room-dispatch",
+  "title": "Room menu dispatcher",
+  "level": 3,
+  "parent": "gebaeude-visit",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Inside a building the type id of the current room object selects one of 42 room menus, or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.",
+  "stateVar": "*(u16*) room_object",
+  "sources": [
+    {
+      "function": "gm_RunGebaeudeVisit",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
+      "module": "GOLDTL",
+      "va": "0x005a76b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "room",
+      "role": "input",
+      "type": "int",
+      "init": 19,
+      "min": 0,
+      "max": 767,
+      "doc": "Type id of the room object the player is in."
+    },
+    {
+      "name": "known_low",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The room type is one of the cases below 0x100."
+    },
+    {
+      "name": "known_high",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The room type is one of the cases from 0x100."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter-room",
+      "label": "Room scene ready",
+      "doc": "The visit loop has shown the interior scene."
+    },
+    {
+      "id": "leave-room",
+      "label": "Room HUD returns",
+      "doc": "The player picked another room or the exit."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No room menu is open."
+    },
+    {
+      "id": "route",
+      "label": "Switch on room type",
+      "kind": "choice",
+      "doc": "The room type decides which menu the player gets."
+    },
+    {
+      "id": "low",
+      "label": "Menu for a room type below 0x100",
+      "machine": "gebaeude-room-menus-low",
+      "doc": "Residence rooms, tavern table, church, dungeon, guard rooms and workshops."
+    },
+    {
+      "id": "high",
+      "label": "Menu for a room type from 0x100",
+      "machine": "gebaeude-room-menus-high",
+      "doc": "Town hall, guild hall, customs office, tavern host, brewery, alchemist, tailor and residence extras."
+    },
+    {
+      "id": "default",
+      "label": "Default interior",
+      "doc": "A plain room: d2_RunDefaultBuildingInterior lets the player look around and use the standard room controls."
+    },
+    {
+      "id": "closed",
+      "label": "Menu returned",
+      "doc": "The menu ended and the tutorial hook 0x1a was notified."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "enter-room",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player stands in a room; the tutorial is told (hook 0x19) and the menu is chosen.",
+      "src": "gm_RunGebaeudeVisit.c:217"
+    },
+    {
+      "from": "closed",
+      "to": "route",
+      "event": "enter-room",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player enters the next room.",
+      "src": "gm_RunGebaeudeVisit.c:217"
+    },
+    {
+      "from": "route",
+      "to": "low",
+      "guard": "room < 0x100 && known_low",
+      "doc": "A special room with a type below 0x100 gets its own menu.",
+      "src": "gm_RunGebaeudeVisit.c:219"
+    },
+    {
+      "from": "route",
+      "to": "high",
+      "guard": "room >= 0x100 && known_high",
+      "doc": "A special room with a type from 0x100 gets its own menu.",
+      "src": "gm_RunGebaeudeVisit.c:295"
+    },
+    {
+      "from": "route",
+      "to": "default",
+      "calls": [
+        "d2_RunDefaultBuildingInterior"
+      ],
+      "doc": "Every other room uses the default interior.",
+      "src": "gm_RunGebaeudeVisit.c:347"
+    },
+    {
+      "from": "low",
+      "to": "closed",
+      "event": "leave-room",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a).",
+      "src": "gm_RunGebaeudeVisit.c:350"
+    },
+    {
+      "from": "high",
+      "to": "closed",
+      "event": "leave-room",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a).",
+      "src": "gm_RunGebaeudeVisit.c:350"
+    },
+    {
+      "from": "default",
+      "to": "closed",
+      "event": "leave-room",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player left the plain room.",
+      "src": "gm_RunGebaeudeVisit.c:350"
+    }
+  ],
+  "notes": [
+    "The switch is one C statement; it is split into two child machines only to keep each under 40 states."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "ui-d2-tutorial-hint-blink",
+  "title": "Tutorial hint box blink",
+  "level": 4,
+  "parent": "ui-d2-tutorial-lesson",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "While a lesson waits for the player in state 4, a small hint box appears after the lesson's hint delay and disappears again after 0x238 ticks. Leaving state 4 hides it.",
+  "stateVar": "d2_TutorialState[10]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
+      "function": "d2_StepTutorialStateMachine",
+      "module": "GOLDTL",
+      "va": "0x0057e0a0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_hint",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Lesson field +0x14 is nonzero: the lesson has a hint text."
+    },
+    {
+      "name": "delay_elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTicks passed state[2] plus lesson +0x2c."
+    },
+    {
+      "name": "show_elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTicks passed state[2] plus 0x238."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "state 4 step",
+      "doc": "One frame of the lesson state 4."
+    },
+    {
+      "id": "leave",
+      "label": "state 5, 9, 10, 11 or 12 step",
+      "doc": "The lesson left the waiting state."
+    }
+  ],
+  "initial": "hidden",
+  "states": [
+    {
+      "id": "hidden",
+      "label": "0 Hint hidden",
+      "value": "0",
+      "doc": "d2_TutorialState[10] is 0. The player sees no hint box."
+    },
+    {
+      "id": "shown",
+      "label": "1 Hint shown",
+      "value": "1",
+      "doc": "d2_TutorialState[10] is 1. The inline hint form is on screen and kept in front of other forms."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "hidden",
+      "to": "shown",
+      "event": "step",
+      "guard": "delay_elapsed && has_hint",
+      "calls": [
+        "d2_ShowTutorialInlineForm"
+      ],
+      "doc": "The player has not acted for the lesson's hint delay, so the hint box appears.",
+      "src": "0x0057e31c"
+    },
+    {
+      "from": "shown",
+      "to": "hidden",
+      "event": "step",
+      "guard": "show_elapsed && !delay_elapsed",
+      "calls": [
+        "d2_HideTutorialHint"
+      ],
+      "doc": "The hint has been visible for 0x238 ticks and is taken away. The delay timer restarts.",
+      "src": "0x0057e31c"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "step",
+      "calls": [
+        "d2_BringFormToFront"
+      ],
+      "doc": "The hint stays and is brought to the front.",
+      "src": "0x0057e31c"
+    },
+    {
+      "from": "shown",
+      "to": "hidden",
+      "event": "leave",
+      "calls": [
+        "d2_HideTutorialHint"
+      ],
+      "doc": "The lesson moved on, so a visible hint is hidden first.",
+      "src": "0x0057e3c2"
+    }
+  ],
+  "notes": [
+    "Read from the native body of d2_StepTutorialStateMachine (NEAR_MATCHING). The 0x238 constant is at the add in case 4.",
+    "The native order tests the hint delay first. When it has passed, the timer restarts whether or not a hint exists."
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "id": "ui-d2-tutorial-lesson",
+  "title": "Tutorial lesson sequencer",
+  "level": 2,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Walks the linked list of tutorial lessons. Each lesson shows a page with a voice line, waits for the player to confirm it, then either waits for the player to perform the taught action, plays a chain of cue boxes, or just lingers before the next lesson. d2_StepTutorialStateMachine runs once per frame while the tutorial is active. Input handlers and per lesson callbacks write the same state word from outside.",
+  "stateVar": "d2_TutorialState[0]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
+      "function": "d2_StepTutorialStateMachine",
+      "module": "GOLDTL",
+      "va": "0x0057e0a0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartTutorial.c",
+      "function": "d2_StartTutorial",
+      "module": "GOLDTL",
+      "va": "0x00580a30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c",
+      "function": "d2_DispatchTutorialInput",
+      "module": "GOLDTL",
+      "va": "0x0057e880",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c",
+      "function": "d2_DispatchTutorialEvent",
+      "module": "GOLDTL",
+      "va": "0x0057eba0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_PollTutorialVoiceDone.c",
+      "function": "d2_PollTutorialVoiceDone",
+      "module": "GOLDTL",
+      "va": "0x00580290",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c",
+      "function": "d2_CheckTutorialCueClicked",
+      "module": "GOLDTL",
+      "va": "0x00580960",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c",
+      "function": "d2_UpdateTutCh1Cat0aStep",
+      "module": "GOLDTL",
+      "va": "0x0057f030",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c",
+      "function": "d2_UpdateTutCh2Action110Step",
+      "module": "GOLDTL",
+      "va": "0x0057f1d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c",
+      "function": "d2_UpdateTutCh2Node74Step",
+      "module": "GOLDTL",
+      "va": "0x0057f3e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can_run",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 when the step may reach its switch: d2_TutorialPaused is nonzero (updates enabled), no camera flight is running and the player is not inside a building transition."
+    },
+    {
+      "name": "popup_focused",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the tutorial page popup is the active HUD popup (tp_d2_ActiveHudSlot equals the page's popup slot). The player reopened or still has the page open."
+    },
+    {
+      "name": "page_confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the player clicked the page's continue button or pressed Enter (scancode 0x1c) while the tutorial popup has focus. d2_PollTutorialVoiceDone then stops the voice line."
+    },
+    {
+      "name": "node_kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Lesson field +8. 1 and 2 are interactive lessons that wait for the player, any other value is a lesson that is only read.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "cue_count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Lesson field +0x50: number of cue boxes shown after the player's first action.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "has_alt_input",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Lesson field +0x4c is nonzero: the lesson has a second input that completes it while the player holds the first."
+    },
+    {
+      "name": "has_banner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Lesson field +0x24 is nonzero: a text id for the status banner shown when the lesson is done."
+    },
+    {
+      "name": "timer_elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when gm_GameTicks passed the wait of the current state: lesson +0x44 after state[3] in states 4 (timer type lessons) and 10, lesson +0x30 after state[3] in state 11."
+    },
+    {
+      "name": "input_is_timer",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Lesson field +0x40 is 3: the lesson completes by time, not by a player input."
+    },
+    {
+      "name": "cue_clicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the player clicked the continue button of the current cue box."
+    },
+    {
+      "name": "has_next",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Lesson field +0x70 points to another lesson."
+    },
+    {
+      "name": "next_state",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Lesson field +0x48: state entered when the lesson's simple input arrives or its timer runs out. The lesson tables are data and were not read; 10 and 11 are the values the code handles naturally.",
+      "values": {
+        "10": "countdown",
+        "11": "linger"
+      }
+    },
+    {
+      "name": "resume",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "d2_TutorialState[1]: the state to return to after the page popup closes."
+    },
+    {
+      "name": "mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_TutorialState[0xf]: 0 plain lesson, 1 kind 2 lesson waiting for the first input, 2 cue boxes running, 3 cue boxes finished."
+    },
+    {
+      "name": "cue_index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_TutorialState[0x10]: index of the cue box on screen."
+    },
+    {
+      "name": "banner_shown",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_TutorialState[0xb]: 1 once the completion banner and its voice line were started."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the step: 0 normally, -4 when no tutorial, lesson or page exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d2_StartTutorial()",
+      "doc": "The player starts the tutorial with at least one chapter selected."
+    },
+    {
+      "id": "step",
+      "label": "d2_StepTutorialStateMachine()",
+      "doc": "One per frame call while the game HUD runs."
+    },
+    {
+      "id": "input-press",
+      "label": "d2_DispatchTutorialInput(key, _, 0, _)",
+      "doc": "The game reports that the player began the action the lesson asks for."
+    },
+    {
+      "id": "input-release",
+      "label": "d2_DispatchTutorialInput(key, _, 1, _)",
+      "doc": "The game reports that the player ended or closed the action the lesson asks for."
+    },
+    {
+      "id": "alt-input",
+      "label": "d2_DispatchTutorialInput(alt_key, ...)",
+      "doc": "The game reports the lesson's second input (lesson +0x4c)."
+    },
+    {
+      "id": "lesson-event-done",
+      "label": "lesson event filter returns 1",
+      "doc": "A per lesson filter installed at lesson +0x3c saw the event that completes the lesson."
+    },
+    {
+      "id": "shutdown",
+      "label": "d2_ShutdownTutorial()",
+      "doc": "The tutorial is closed."
+    }
+  ],
+  "initial": "off",
+  "states": [
+    {
+      "id": "off",
+      "label": "Tutorial inactive",
+      "doc": "d2_TutorialActive is 0. The step returns -4 and nothing is shown."
+    },
+    {
+      "id": "s1",
+      "label": "1 Show lesson page",
+      "value": "1",
+      "doc": "A new lesson starts. The page popup with the lesson text is built and its enter callback runs."
+    },
+    {
+      "id": "s2",
+      "label": "2 Page open, wait for confirm",
+      "value": "2",
+      "doc": "The player reads the lesson page and hears its voice line. Nothing advances until the page is confirmed or loses focus."
+    },
+    {
+      "id": "s3",
+      "label": "3 Page reopened",
+      "value": "3",
+      "doc": "The player brought the tutorial page back while a lesson was running. The lesson pauses until the page is confirmed again."
+    },
+    {
+      "id": "resume-choice",
+      "label": "Return to saved state",
+      "doc": "Picks the state stored in d2_TutorialState[1] after the page closes.",
+      "kind": "choice"
+    },
+    {
+      "id": "next-choice",
+      "label": "Lesson defined next state",
+      "doc": "Picks the state named by lesson field +0x48.",
+      "kind": "choice"
+    },
+    {
+      "id": "s4",
+      "label": "4 Wait for the player's action",
+      "value": "4",
+      "doc": "The page is closed and the player must do what the lesson taught. A hint box blinks in and out while waiting.",
+      "machine": "ui-d2-tutorial-hint-blink"
+    },
+    {
+      "id": "s5",
+      "label": "5 Start cue boxes",
+      "value": "5",
+      "doc": "The player did the first action of a kind 2 lesson. The hint is hidden and the cue chain is prepared."
+    },
+    {
+      "id": "s6",
+      "label": "6 Cue boxes",
+      "value": "6",
+      "doc": "Small cue boxes explain the screen one after another. The game clock is frozen while a cue waits for its click.",
+      "machine": "ui-d2-tutorial-cue-form"
+    },
+    {
+      "id": "s7",
+      "label": "7 Cue boxes finished",
+      "value": "7",
+      "doc": "The cue chain is over, the game clock runs again and the lesson decides how it completes."
+    },
+    {
+      "id": "s9",
+      "label": "9 Action in progress",
+      "value": "9",
+      "doc": "The player is inside the taught action (for example a panel is open). A prompt and a moving arrow point at the next control.",
+      "machine": "ui-d2-tutorial-arrow"
+    },
+    {
+      "id": "s10",
+      "label": "10 Completion countdown",
+      "value": "10",
+      "doc": "The lesson goal is reached. A gauge counts down lesson +0x44 ticks and the completion banner and voice line play.",
+      "machine": "ui-d2-tutorial-progress-gauge"
+    },
+    {
+      "id": "s11",
+      "label": "11 Linger",
+      "value": "11",
+      "doc": "The lesson is done or needs no action. It stays on screen for lesson +0x30 ticks."
+    },
+    {
+      "id": "s12",
+      "label": "12 Advance to next lesson",
+      "value": "12",
+      "doc": "The leave callback of the lesson runs and the next lesson in the list becomes current."
+    },
+    {
+      "id": "ended",
+      "label": "1 with no lesson",
+      "value": "1",
+      "doc": "The last lesson was left. The lesson pointer is 0, so every later step returns -4 until the tutorial is shut down."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "off",
+      "to": "s1",
+      "event": "start",
+      "actions": [
+        "resume = 1",
+        "mode = 0",
+        "cue_index = 0",
+        "banner_shown = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_InitTutorialMainIntro",
+        "d2_InitTutorialMainOutro",
+        "d2_LoadForm"
+      ],
+      "doc": "The lesson list is built from the intro, the selected chapters and the outro, both helper forms are loaded hidden and the first lesson is queued.",
+      "src": "d2_StartTutorial.c:61"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "step",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "No tutorial is running, so the step reports -4 to its caller.",
+      "src": "0x0057e0ae"
+    },
+    {
+      "from": "*",
+      "to": "off",
+      "event": "shutdown",
+      "calls": [
+        "d2_ShutdownTutorial"
+      ],
+      "doc": "The tutorial is closed and both run flags are cleared.",
+      "src": "d2_ShutdownTutorial.c:38"
+    },
+    {
+      "from": "ended",
+      "to": "ended",
+      "event": "step",
+      "actions": [
+        "ret = -4"
+      ],
+      "doc": "There is no current lesson, so the step reports -4.",
+      "src": "0x0057e0c1"
+    },
+    {
+      "from": "s2",
+      "to": "resume-choice",
+      "event": "step",
+      "guard": "!popup_focused",
+      "doc": "The page popup lost focus without a confirm, so the lesson continues from the saved state.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "s2",
+      "to": "resume-choice",
+      "event": "step",
+      "guard": "can_run && page_confirmed",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_PollTutorialVoiceDone",
+        "d2_HighlightSelectedControl"
+      ],
+      "doc": "The player confirmed the page. The voice line stops, both lesson timers restart and the control highlight is removed.",
+      "src": "0x0057e2a9"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "step",
+      "doc": "The page is still open and unconfirmed, the lesson waits.",
+      "src": "0x0057e2a9"
+    },
+    {
+      "from": "s3",
+      "to": "resume-choice",
+      "event": "step",
+      "guard": "!popup_focused",
+      "doc": "The reopened page lost focus, the lesson continues where it was.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "s3",
+      "to": "resume-choice",
+      "event": "step",
+      "guard": "can_run && page_confirmed",
+      "calls": [
+        "d2_PollTutorialVoiceDone",
+        "d2_HighlightSelectedControl"
+      ],
+      "doc": "The player confirmed the reopened page, the lesson continues where it was.",
+      "src": "0x0057e2f5"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "step",
+      "doc": "The reopened page is still on screen, the lesson stays paused.",
+      "src": "0x0057e2f5"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s1",
+      "guard": "resume == 1",
+      "doc": "The saved state is 1: show the lesson page.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s4",
+      "guard": "resume == 4",
+      "doc": "The saved state is 4: wait for the player's action.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s6",
+      "guard": "resume == 6",
+      "doc": "The saved state is 6: continue the cue boxes.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s7",
+      "guard": "resume == 7",
+      "doc": "The saved state is 7: finish the cue chain.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s9",
+      "guard": "resume == 9",
+      "doc": "The saved state is 9: the action is in progress.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s10",
+      "guard": "resume == 10",
+      "doc": "The saved state is 10: completion countdown.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s11",
+      "guard": "resume == 11",
+      "doc": "The saved state is 11: linger.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s12",
+      "guard": "resume == 12",
+      "doc": "The saved state is 12: advance to the next lesson.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "resume-choice",
+      "to": "s5",
+      "guard": "resume == 5",
+      "doc": "The saved state is 5: start the cue boxes.",
+      "src": "0x0057e12e"
+    },
+    {
+      "from": "next-choice",
+      "to": "s10",
+      "guard": "next_state == 10",
+      "actions": [
+        "resume = 10"
+      ],
+      "doc": "The lesson names 10 as its follow up: start the completion countdown.",
+      "src": "d2_DispatchTutorialInput.c:83"
+    },
+    {
+      "from": "next-choice",
+      "to": "s11",
+      "actions": [
+        "resume = 11"
+      ],
+      "doc": "The lesson names 11 (or a value not modelled) as its follow up: linger, then advance.",
+      "src": "d2_DispatchTutorialInput.c:83"
+    },
+    {
+      "from": "*",
+      "to": "s3",
+      "event": "step",
+      "guard": "popup_focused && can_run",
+      "calls": [
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The tutorial page popup has focus again outside state 2 and no camera flight is running: the mouse overlay is cleared and the lesson pauses in state 3.",
+      "src": "0x0057e119"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "actions": [
+        "resume = (node_kind == 1 || node_kind == 2) ? 4 : 11",
+        "banner_shown = (node_kind == 1 || node_kind == 2) ? 0 : 1",
+        "mode = node_kind == 2 ? 1 : 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowTutorialPage",
+        "d2_DispatchTutorialInput",
+        "d2_HighlightSelectedControl",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The lesson page is shown. Interactive lessons (kind 1 or 2) will wait for the player in state 4, others go to the linger state 11 with the banner marked as shown. The lesson's enter callback runs with 0.",
+      "src": "0x0057e19a"
+    },
+    {
+      "from": "s4",
+      "to": "next-choice",
+      "event": "step",
+      "guard": "can_run && !popup_focused && node_kind != 2 && input_is_timer && timer_elapsed",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "A lesson whose input type is 3 completes by time alone: after lesson +0x44 ticks it moves to the state named by the lesson.",
+      "src": "d2_DispatchTutorialInput.c:72"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "step",
+      "guard": "can_run && !popup_focused && input_is_timer",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "Timer type lesson whose wait has not run out: nothing is shown, the step only polls the timer.",
+      "src": "0x0057e31c"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "calls": [
+        "d2_ShowTutorialInlineForm",
+        "d2_HideTutorialHint",
+        "d2_BringFormToFront"
+      ],
+      "doc": "Still waiting for the player. The hint box is shown or hidden on its timers and kept in front.",
+      "src": "0x0057e31c"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "input-press",
+      "guard": "node_kind == 2 && mode == 1",
+      "actions": [
+        "resume = 5"
+      ],
+      "doc": "Kind 2 lesson before its cues: the expected input arrived, so the cue chain starts on the next step.",
+      "src": "d2_DispatchTutorialInput.c:102"
+    },
+    {
+      "from": "s4",
+      "to": "s9",
+      "event": "input-press",
+      "guard": "node_kind == 2 && mode == 3",
+      "actions": [
+        "resume = 9"
+      ],
+      "doc": "Kind 2 lesson after its cues: the player began the taught action, the prompt and arrow appear.",
+      "src": "d2_DispatchTutorialInput.c:155"
+    },
+    {
+      "from": "s4",
+      "to": "next-choice",
+      "event": "input-press",
+      "guard": "node_kind != 2",
+      "doc": "Simple lesson: the expected input arrived, the lesson moves to the state it names.",
+      "src": "d2_DispatchTutorialInput.c:83"
+    },
+    {
+      "from": "s4",
+      "to": "s11",
+      "event": "input-release",
+      "guard": "node_kind != 2",
+      "actions": [
+        "resume = 11"
+      ],
+      "doc": "Simple lesson: the expected input arrived with the release flag, the lesson goes straight to linger.",
+      "src": "d2_DispatchTutorialInput.c:86"
+    },
+    {
+      "from": "s4",
+      "to": "s11",
+      "event": "lesson-event-done",
+      "actions": [
+        "resume = 11"
+      ],
+      "doc": "A lesson filter saw its completing event (a building of category 0xa selected, action 0x110 started, or room 0x74 entered) and ends the lesson.",
+      "src": "d2_UpdateTutCh1Cat0aStep.c:29"
+    },
+    {
+      "from": "s5",
+      "to": "s6",
+      "event": "step",
+      "guard": "can_run && !popup_focused && cue_count > 0",
+      "actions": [
+        "mode = 2",
+        "cue_index = 0",
+        "resume = 6",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_HideTutorialHint",
+        "d2_ShowTutorialStep"
+      ],
+      "doc": "The lesson has cue boxes: the first one is shown.",
+      "src": "0x0057e3c2"
+    },
+    {
+      "from": "s5",
+      "to": "s7",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "actions": [
+        "mode = 2",
+        "resume = 7"
+      ],
+      "calls": [
+        "d2_HideTutorialHint"
+      ],
+      "doc": "The lesson has no cue boxes, so the chain is skipped.",
+      "src": "0x0057e3c2"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "step",
+      "guard": "can_run && !popup_focused && cue_clicked && cue_index + 1 < cue_count",
+      "actions": [
+        "cue_index++"
+      ],
+      "calls": [
+        "d2_CheckTutorialCueClicked",
+        "d2_ShowTutorialStep"
+      ],
+      "doc": "The player clicked the cue's button and more cues remain: the next cue box is shown and its timer restarts.",
+      "src": "0x0057e41c"
+    },
+    {
+      "from": "s6",
+      "to": "s7",
+      "event": "step",
+      "guard": "can_run && !popup_focused && cue_clicked",
+      "actions": [
+        "cue_index++",
+        "resume = 7"
+      ],
+      "calls": [
+        "d2_CheckTutorialCueClicked"
+      ],
+      "doc": "The player clicked the button of the last cue box.",
+      "src": "0x0057e41c"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The cue waits. Its button is enabled and the game clock paused once the cue's own delay has passed.",
+      "src": "0x0057e41c"
+    },
+    {
+      "from": "s7",
+      "to": "s9",
+      "event": "step",
+      "guard": "can_run && !popup_focused && has_alt_input",
+      "actions": [
+        "mode = 3",
+        "resume = 9",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowTutorialStep"
+      ],
+      "doc": "The cue form is closed and the clock resumes. The lesson has a second input, so the player now performs the action with prompt and arrow.",
+      "src": "0x0057e4b4"
+    },
+    {
+      "from": "s7",
+      "to": "s10",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "actions": [
+        "mode = 3",
+        "resume = 10",
+        "banner_shown = !has_banner",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowTutorialStep"
+      ],
+      "doc": "The cue form is closed and the clock resumes. With no second input the lesson counts as done and the countdown starts.",
+      "src": "0x0057e4b4"
+    },
+    {
+      "from": "s9",
+      "to": "s9",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "calls": [
+        "d2_ShowTutorialStepMessage",
+        "d2_UpdateTutorialArrow",
+        "d2_BringFormToFront"
+      ],
+      "doc": "The step message is shown once, kept in front, and the arrow animation advances.",
+      "src": "0x0057e52c"
+    },
+    {
+      "from": "s9",
+      "to": "s10",
+      "event": "alt-input",
+      "guard": "node_kind == 2 && mode == 3",
+      "actions": [
+        "resume = 10"
+      ],
+      "doc": "The player used the control the arrow pointed at. The lesson goal is reached.",
+      "src": "d2_DispatchTutorialInput.c:125"
+    },
+    {
+      "from": "s9",
+      "to": "s4",
+      "event": "input-release",
+      "guard": "node_kind == 2",
+      "actions": [
+        "resume = 4"
+      ],
+      "calls": [
+        "d2_HideTutorialPrompt",
+        "d2_UpdateTutorialArrow"
+      ],
+      "doc": "The player left the action without finishing it. Prompt and arrow are removed and the lesson waits again.",
+      "src": "d2_DispatchTutorialInput.c:134"
+    },
+    {
+      "from": "s10",
+      "to": "s11",
+      "event": "step",
+      "guard": "can_run && !popup_focused && timer_elapsed",
+      "actions": [
+        "resume = 11"
+      ],
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The countdown ran out. Camera and UI modes end, open dialogs are asked to close and the lesson lingers.",
+      "src": "0x0057e597"
+    },
+    {
+      "from": "s10",
+      "to": "s10",
+      "event": "step",
+      "guard": "can_run && !popup_focused && !banner_shown && has_banner",
+      "actions": [
+        "banner_shown = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner",
+        "d3snd_PlaySoundEffect",
+        "d2_ShowTutorialPage"
+      ],
+      "doc": "First pass with a banner text: the status banner shows the completion text, its voice line plays and the page is rebuilt.",
+      "src": "0x0057e597"
+    },
+    {
+      "from": "s10",
+      "to": "s10",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "doc": "The countdown keeps running.",
+      "src": "0x0057e597"
+    },
+    {
+      "from": "s10",
+      "to": "s11",
+      "event": "input-release",
+      "guard": "node_kind == 2 && mode == 3",
+      "actions": [
+        "resume = 11"
+      ],
+      "doc": "The player closed the taught action during the countdown, which ends it early.",
+      "src": "d2_DispatchTutorialInput.c:147"
+    },
+    {
+      "from": "s10",
+      "to": "next-choice",
+      "event": "input-press",
+      "guard": "node_kind != 2",
+      "doc": "Simple lesson in its countdown: the expected input arrives again and the lesson moves to the state it names.",
+      "src": "d2_DispatchTutorialInput.c:83"
+    },
+    {
+      "from": "s11",
+      "to": "s12",
+      "event": "step",
+      "guard": "can_run && !popup_focused && timer_elapsed",
+      "actions": [
+        "resume = 12"
+      ],
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The linger time ran out. Camera and UI modes end and open dialogs are asked to close.",
+      "src": "0x0057e6a8"
+    },
+    {
+      "from": "s11",
+      "to": "s11",
+      "event": "step",
+      "guard": "can_run && !popup_focused && !banner_shown && has_banner",
+      "actions": [
+        "banner_shown = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner",
+        "d3snd_PlaySoundEffect",
+        "d2_ShowTutorialPage"
+      ],
+      "doc": "First pass with a banner text that was not shown yet: banner, voice line and page are shown.",
+      "src": "0x0057e6a8"
+    },
+    {
+      "from": "s11",
+      "to": "s11",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "doc": "The lesson lingers on screen.",
+      "src": "0x0057e6a8"
+    },
+    {
+      "from": "s12",
+      "to": "s1",
+      "event": "step",
+      "guard": "can_run && !popup_focused && has_next",
+      "actions": [
+        "resume = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The lesson's leave callback runs with 1, the next lesson becomes current and the status banner is cleared.",
+      "src": "0x0057e7c0"
+    },
+    {
+      "from": "s12",
+      "to": "ended",
+      "event": "step",
+      "guard": "can_run && !popup_focused",
+      "actions": [
+        "resume = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The last lesson is left. The lesson pointer becomes 0 and the banner is cleared.",
+      "src": "0x0057e7c0"
+    }
+  ],
+  "notes": [
+    "d2_StepTutorialStateMachine is NEAR_MATCHING in GOLDTL (0x0057e0a0) and GOLDDETL (0x00563e90). The jump table at 0x0057e828, every state write and every call were compared with the C text and agree. Case addresses are used as src.",
+    "Simplification: when the page popup loses focus the native code copies state[1] to state[0] at 0x0057e12e and runs the switch for that state in the same call. The model stops at the restored state.",
+    "Simplification: can_run folds three native tests (d2_TutorialPaused at 0x0057e155, d3_CameraAnimating and d2_InsideBuildingActive at 0x0057e166). State 1 also waits for d3_ActiveCameraAnimation to be 0.",
+    "d2_ShowTutorialPage returning nonzero in state 1 makes the step return -4 without a state change. Not modelled.",
+    "Lesson records are data that was not read. Field meanings come from how the code uses them. next_state values other than 10 and 11 are possible in data.",
+    "The lesson filters at lesson +0x3c return 1 (handled), 3 (not for this lesson) or the value of the lesson logic. d2_DispatchTutorialEvent returns 0 while the game clock is paused, which makes callers discard the click.",
+    "Whether anything calls d2_ShutdownTutorial after the last lesson was not traced.",
+    "State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. It is left out of the state list.",
+    "No GOLD row exists for d2_StepTutorialStateMachine in functions.tsv."
+  ]
+}

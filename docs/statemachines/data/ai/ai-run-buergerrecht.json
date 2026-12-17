@@ -1,0 +1,128 @@
+{
+  "id": "ai-run-buergerrecht",
+  "title": "Run: Buergerrecht (buy citizenship)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x19: the character buys citizenship. It pays 16000 (0x3e80) to the town treasury in the town hall, its rank attribute 0x0d becomes 2 (citizen), bit 0x4000 of f_1c8 is cleared, and if the buyer is a computer dynasty (kind 5) every human player gets a notice dated a few days ahead.",
+  "sources": [
+    {
+      "function": "ai_RunBuergerrecht",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergerrecht.c",
+      "module": "GOLDTL",
+      "va": "0x00499ad0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "townhall",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A building of type 0x0f (Rathaus) exists."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The town hall holds the treasury object 0x115."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Kind of the buyer.",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "players",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Number of human players.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "notices",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Notices (message kind 0x69) sent to human players."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunBuergerrecht()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "citizen",
+      "label": "Citizenship bought",
+      "doc": "The fee is paid and the character is a citizen."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "!townhall || !treasury",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Without a town hall and treasury nobody can sell citizenship.",
+      "src": "ai_RunBuergerrecht.c:62"
+    },
+    {
+      "from": "*",
+      "to": "citizen",
+      "event": "run",
+      "actions": [
+        "ret = 0x19",
+        "notices = kind == 5 ? players : 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute",
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x19",
+      "doc": "The character becomes a citizen. Rival dynasties' new citizens are announced to the players.",
+      "src": "ai_RunBuergerrecht.c:69"
+    }
+  ],
+  "notes": [
+    "The source header has no GOLDTL address; functions.tsv lists GOLDTL 0x00499ad0 as RELOC.",
+    "f_1c8 bit 0x4000 is cleared here. It is presumably the 'wants citizenship' marker set by a start routine; that was not traced."
+  ]
+}

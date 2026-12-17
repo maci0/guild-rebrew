@@ -1,0 +1,101 @@
+{
+  "id": "d3-character-box-selection",
+  "title": "Rubber band character selection mark",
+  "level": 3,
+  "parent": "d3-scene-view-context",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "While the player drags a selection box, d3_UpdateCharacterBoxSelection follows the cursor with the box corner and marks every selectable character whose projected centre lies inside the box. The mark is the byte at +0x188 of the character.",
+  "sources": [
+    {
+      "function": "d3_UpdateCharacterBoxSelection",
+      "file": "src/Develop/Units/d3/d3_UpdateCharacterBoxSelection.c",
+      "module": "GOLDTL",
+      "va": "0x005345b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "box_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_SelectionBoxActive: a drag is in progress."
+    },
+    {
+      "name": "selectable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character is alive in the list, the player's UI flags for it contain 0x800, it is in the active scene and has a mesh."
+    },
+    {
+      "name": "inside",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The centre of its bounding box is in front of the camera and projects inside the box."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateCharacterBoxSelection()",
+      "doc": "Per frame for each of the 32 context characters."
+    }
+  ],
+  "initial": "unmarked",
+  "states": [
+    {
+      "id": "unmarked",
+      "label": "Not in box",
+      "value": "0",
+      "doc": "The character is outside the selection box or cannot be selected by this player."
+    },
+    {
+      "id": "marked",
+      "label": "In box",
+      "value": "1",
+      "doc": "The character would be selected if the player released the button now."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "update",
+      "guard": "box_active && selectable && inside",
+      "calls": [
+        "gm_GetEntityUiFlags",
+        "d3_UpdateObjectCameraTransform",
+        "D3DXVec3Project"
+      ],
+      "doc": "The box covers the character on screen, so it is marked.",
+      "src": "d3_UpdateCharacterBoxSelection.c:108"
+    },
+    {
+      "from": "*",
+      "to": "unmarked",
+      "event": "update",
+      "guard": "box_active",
+      "calls": [
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "The mark is cleared first for every character and stays cleared when the box does not cover it or it is not the player's to command.",
+      "src": "d3_UpdateCharacterBoxSelection.c:70"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "update",
+      "doc": "No drag is in progress: the marks keep their last values for the code that applies the selection.",
+      "src": "d3_UpdateCharacterBoxSelection.c:57"
+    }
+  ],
+  "notes": [
+    "The box end corner is the cursor position clamped to the viewport (lines 58 and 59).",
+    "d3_SelectionBoxActive also pauses camera control in d3-camera-controller.",
+    "GOLDDETL twin at 0x0051cea0. No GOLD address is listed. The code that starts the box and applies the marks is not covered by this machine."
+  ]
+}

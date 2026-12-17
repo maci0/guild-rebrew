@@ -1,0 +1,486 @@
+{
+  "id": "map-ui-drawing",
+  "title": "Surfaces, shapes and start-up",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Surfaces, shapes and start-up: the 15 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_Open",
+      "file": "src/Develop/Units/d2.v1/d2_Open.c",
+      "module": "GOLDTL",
+      "va": "0x004700a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_GetBMPData.c",
+      "function": "d2_GetBMPData",
+      "module": "GOLDTL",
+      "va": "0x004754b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_StartScreenFade.c",
+      "function": "d2_StartScreenFade",
+      "module": "GOLDTL",
+      "va": "0x004730c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StepFadeOverlay.c",
+      "function": "d2_StepFadeOverlay",
+      "module": "GOLD",
+      "va": "0x00476100",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_AddSlotDirtyRect.c",
+      "function": "d2_AddSlotDirtyRect",
+      "module": "GOLD",
+      "va": "0x00468ea0",
+      "basis": "native"
+    },
+    {
+      "function": "d2_Plot",
+      "file": "src/Develop/Units/d2.v1/d2_Plot.c",
+      "module": "GOLDTL",
+      "va": "0x00472960",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
+      "function": "shp_ShowScaledShapeFromBank",
+      "module": "GOLDTL",
+      "va": "0x00479c30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/shp_ShowShapeFromBankMode2.c",
+      "function": "shp_ShowShapeFromBankMode2",
+      "module": "GOLDTL",
+      "va": "0x00479d70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/shp_InitRenderState.c",
+      "function": "shp_InitRenderState",
+      "module": "GOLDTL",
+      "va": "0x00477520",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/shp_CreateSpriteFromSurface.c",
+      "function": "shp_CreateSpriteFromSurface",
+      "module": "GOLDTL",
+      "va": "0x004788b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
+      "function": "gfx_CreateSurface",
+      "module": "GOLD",
+      "va": "0x00478cb0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",
+      "function": "d2_WriteSurfacePixel",
+      "module": "GOLDTL",
+      "va": "0x00476b10",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RenderAllElements",
+      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
+      "module": "GOLDTL",
+      "va": "0x0046a110",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d2_LockSurface",
+      "file": "src/Develop/Units/d2.v1/d2_LockSurface.c",
+      "module": "GOLDTL",
+      "va": "0x00475fd0",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "VideoWindowProc",
+      "file": "src/Develop/Units/d2.v1/VideoWindowProc.c",
+      "module": "GOLDTL",
+      "va": "0x0041e530",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-open-init",
+      "label": "2D UI layer start-up",
+      "doc": "The 2D layer draws or loads a picture: 2D UI layer start-up (d2_Open)."
+    },
+    {
+      "id": "to-ui-bmp-rle8-decode",
+      "label": "BMP pixel loader with RLE8 decoder",
+      "doc": "The 2D layer draws or loads a picture: BMP pixel loader with RLE8 decoder."
+    },
+    {
+      "id": "to-ui-d2-screen-fade-overlay",
+      "label": "Full screen fade overlay",
+      "doc": "The 2D layer draws or loads a picture: Full screen fade overlay."
+    },
+    {
+      "id": "to-ui-d2-image-crossfade-gold",
+      "label": "Image cross fade element",
+      "doc": "The 2D layer draws or loads a picture: Image cross fade element (GOLD)."
+    },
+    {
+      "id": "to-ui-d2-gold-dirty-rect-pages",
+      "label": "Interface repair list per screen page",
+      "doc": "The 2D layer draws or loads a picture: Interface repair list per screen page (GOLD)."
+    },
+    {
+      "id": "to-ui-d2-plot-brush",
+      "label": "Paintbox plot brush",
+      "doc": "The 2D layer draws or loads a picture: Paintbox plot brush."
+    },
+    {
+      "id": "to-ui-shp-scaled-shape-draw",
+      "label": "Scaled shape draw from a shape bank",
+      "doc": "The 2D layer draws or loads a picture: Scaled shape draw from a shape bank."
+    },
+    {
+      "id": "to-ui-shp-mode2-override",
+      "label": "Shape draw with forced mode 2",
+      "doc": "The 2D layer draws or loads a picture: Shape draw with forced mode 2."
+    },
+    {
+      "id": "to-ui-shp-render-state-flags",
+      "label": "Shape renderer state flags",
+      "doc": "The 2D layer draws or loads a picture: Shape renderer state flags."
+    },
+    {
+      "id": "to-ui-shp-create-sprite-from-surface",
+      "label": "Sprite capture from a surface by pixel",
+      "doc": "The 2D layer draws or loads a picture: Sprite capture from a surface by pixel format."
+    },
+    {
+      "id": "to-ui-gfx-create-surface",
+      "label": "Surface creation by storage flags and",
+      "doc": "The 2D layer draws or loads a picture: Surface creation by storage flags and pixel format."
+    },
+    {
+      "id": "to-ui-surface-pixel-write",
+      "label": "Surface pixel write by bit depth",
+      "doc": "The 2D layer draws or loads a picture: Surface pixel write by bit depth."
+    },
+    {
+      "id": "to-ui-d2-render-element-kinds",
+      "label": "UI control drawing by kind",
+      "doc": "The 2D layer draws or loads a picture: UI control drawing by kind."
+    },
+    {
+      "id": "to-ui-d2-surface-lock",
+      "label": "UI surface lock state",
+      "doc": "The 2D layer draws or loads a picture: UI surface lock state."
+    },
+    {
+      "id": "to-ui-video-window-proc",
+      "label": "Video window message dispatch",
+      "doc": "The 2D layer draws or loads a picture: Video window message dispatch."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-open-init",
+      "label": "2D UI layer start-up",
+      "doc": "One time start of the 2D UI layer: allocates the control tables, reads the resource index file, the optional list of excluded shapes, picks the resolution tier and creates the screen and white helper surfaces.",
+      "machine": "ui-d2-open-init"
+    },
+    {
+      "id": "ui-bmp-rle8-decode",
+      "label": "BMP pixel loader with RLE8 decoder",
+      "doc": "Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed files are read in one block.",
+      "machine": "ui-bmp-rle8-decode"
+    },
+    {
+      "id": "ui-d2-screen-fade-overlay",
+      "label": "Full screen fade overlay",
+      "doc": "A textured rectangle that fades in or out over the picture, normally a black screen wipe between views. Up to 32 can exist. The flag word on each overlay says which way it fades, whether it has finished and whether it removes itself.",
+      "machine": "ui-d2-screen-fade-overlay"
+    },
+    {
+      "id": "ui-d2-image-crossfade-gold",
+      "label": "Image cross fade element",
+      "doc": "GOLD only. A GUI element of kind 0x44 blends a picture over a saved background in steps of 8, holds the finished picture for a few more frames, then frees itself.",
+      "machine": "ui-d2-image-crossfade-gold"
+    },
+    {
+      "id": "ui-d2-gold-dirty-rect-pages",
+      "label": "Interface repair list per screen page",
+      "doc": "GOLD draws sliders, gauges and similar parts over the finished interface. Each such rectangle is noted, and before the next frame the clean picture is copied back over it. With page flipping there are two screens, so there are two lists.",
+      "machine": "ui-d2-gold-dirty-rect-pages"
+    },
+    {
+      "id": "ui-d2-plot-brush",
+      "label": "Paintbox plot brush",
+      "doc": "Draws one point into a paintbox window, a window with its own pixel surface used for charts. The global d2_PlotRadius selects the brush: a single pixel, a plus of 5 pixels or a diamond of 13 pixels.",
+      "machine": "ui-d2-plot-brush"
+    },
+    {
+      "id": "ui-shp-scaled-shape-draw",
+      "label": "Scaled shape draw from a shape bank",
+      "doc": "Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and by the sign of the scale argument.",
+      "machine": "ui-shp-scaled-shape-draw"
+    },
+    {
+      "id": "ui-shp-mode2-override",
+      "label": "Shape draw with forced mode 2",
+      "doc": "Draws one shape of a bank with its mode byte temporarily forced to 2. The original mode byte is saved before the blit and written back after it.",
+      "machine": "ui-shp-mode2-override"
+    },
+    {
+      "id": "ui-shp-render-state-flags",
+      "label": "Shape renderer state flags",
+      "doc": "shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.",
+      "machine": "ui-shp-render-state-flags"
+    },
+    {
+      "id": "ui-shp-create-sprite-from-surface",
+      "label": "Sprite capture from a surface by pixel",
+      "doc": "Builds a shape (sprite) from a rectangle of a surface. The alpha argument and the surface bit depth pick one of five grab routines. A successful grab is stamped with a format kind and the mode argument.",
+      "machine": "ui-shp-create-sprite-from-surface"
+    },
+    {
+      "id": "ui-gfx-create-surface",
+      "label": "Surface creation by storage flags and",
+      "doc": "Allocates a 0x40 byte surface record from a template and gives it pixel storage.",
+      "machine": "ui-gfx-create-surface"
+    },
+    {
+      "id": "ui-surface-pixel-write",
+      "label": "Surface pixel write by bit depth",
+      "doc": "Writes one RGB pixel into a software surface. The call is rejected outside the surface clip rectangle, then the surface bit depth selects the storage format.",
+      "machine": "ui-surface-pixel-write"
+    },
+    {
+      "id": "ui-d2-render-element-kinds",
+      "label": "UI control drawing by kind",
+      "doc": "The frame renderer of the 2D UI draws every control with the routine for its kind: pictures, animations, picture buttons, text buttons, window frames, input fields, labels, gauges and raw bitmaps.",
+      "machine": "ui-d2-render-element-kinds"
+    },
+    {
+      "id": "ui-d2-surface-lock",
+      "label": "UI surface lock state",
+      "doc": "Every 2D surface must be locked before its pixels are read or written and unlocked afterwards. The ready flag in the surface record remembers the lock, so nested lock calls are harmless and an unlock without a lock is refused.",
+      "machine": "ui-d2-surface-lock"
+    },
+    {
+      "id": "ui-video-window-proc",
+      "label": "Video window message dispatch",
+      "doc": "Window procedure of the movie playback window. It closes the video when the window is destroyed, when Space or Escape is pressed, or when the playback graph reports completion through message 0x9021.",
+      "machine": "ui-video-window-proc"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-open-init",
+      "event": "to-ui-d2-open-init",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-open-init",
+      "to": "idle",
+      "event": "done",
+      "doc": "2D UI layer start-up has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-bmp-rle8-decode",
+      "event": "to-ui-bmp-rle8-decode",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-bmp-rle8-decode",
+      "to": "idle",
+      "event": "done",
+      "doc": "BMP pixel loader with RLE8 decoder has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-screen-fade-overlay",
+      "event": "to-ui-d2-screen-fade-overlay",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-screen-fade-overlay",
+      "to": "idle",
+      "event": "done",
+      "doc": "Full screen fade overlay has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-image-crossfade-gold",
+      "event": "to-ui-d2-image-crossfade-gold",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-image-crossfade-gold",
+      "to": "idle",
+      "event": "done",
+      "doc": "Image cross fade element has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-gold-dirty-rect-pages",
+      "event": "to-ui-d2-gold-dirty-rect-pages",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-gold-dirty-rect-pages",
+      "to": "idle",
+      "event": "done",
+      "doc": "Interface repair list per screen page has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-plot-brush",
+      "event": "to-ui-d2-plot-brush",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-plot-brush",
+      "to": "idle",
+      "event": "done",
+      "doc": "Paintbox plot brush has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-shp-scaled-shape-draw",
+      "event": "to-ui-shp-scaled-shape-draw",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-shp-scaled-shape-draw",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scaled shape draw from a shape bank has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-shp-mode2-override",
+      "event": "to-ui-shp-mode2-override",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-shp-mode2-override",
+      "to": "idle",
+      "event": "done",
+      "doc": "Shape draw with forced mode 2 has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-shp-render-state-flags",
+      "event": "to-ui-shp-render-state-flags",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-shp-render-state-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Shape renderer state flags has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-shp-create-sprite-from-surface",
+      "event": "to-ui-shp-create-sprite-from-surface",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-shp-create-sprite-from-surface",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sprite capture from a surface by pixel has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-gfx-create-surface",
+      "event": "to-ui-gfx-create-surface",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-gfx-create-surface",
+      "to": "idle",
+      "event": "done",
+      "doc": "Surface creation by storage flags and has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-surface-pixel-write",
+      "event": "to-ui-surface-pixel-write",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-surface-pixel-write",
+      "to": "idle",
+      "event": "done",
+      "doc": "Surface pixel write by bit depth has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-render-element-kinds",
+      "event": "to-ui-d2-render-element-kinds",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-render-element-kinds",
+      "to": "idle",
+      "event": "done",
+      "doc": "UI control drawing by kind has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-surface-lock",
+      "event": "to-ui-d2-surface-lock",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-d2-surface-lock",
+      "to": "idle",
+      "event": "done",
+      "doc": "UI surface lock state has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-video-window-proc",
+      "event": "to-ui-video-window-proc",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "ui-video-window-proc",
+      "to": "idle",
+      "event": "done",
+      "doc": "Video window message dispatch has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

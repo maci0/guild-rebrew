@@ -1,0 +1,326 @@
+{
+  "id": "loesegeld-action",
+  "title": "Loesegeld ransom action",
+  "level": 3,
+  "parent": "map-game-rules-law",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xac is asked to pay the amount in +0xb4 to the entity in +0xb0. A player answers a popup, an NPC decides by a roll once the due time passes.",
+  "stateVar": "HE_ACTION_RECORD.action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c",
+      "function": "gm_HandleLoesegeld",
+      "module": "GOLDTL",
+      "va": "0x00569a90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "victim_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity +0xac resolves. It pays the ransom and is released."
+    },
+    {
+      "name": "receiver_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity +0xb0 resolves. It receives the ransom."
+    },
+    {
+      "name": "victim_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind byte of the +0xac entity is 6 or 7."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(action +0x52, gm_GameTime) <= 0."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_ActivePromptActorId equals the popup of this action."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 3,
+      "values": {
+        "-1": "none",
+        "1": "refuse",
+        "2": "pay (0 in Gold)"
+      },
+      "doc": "d2_DialogButtonAction."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, action +0x10) finds the guild building."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "gm_RandomMod(100) for the NPC decision."
+    },
+    {
+      "name": "kidnap_action",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An action of type 0x3d with the same +0xac exists, the kidnapping this ransom belongs to."
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The ransom was transferred."
+    },
+    {
+      "name": "freed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_FreeAction was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "gm_HandleLoesegeld(action)",
+      "doc": "Action update."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Show demand",
+      "value": "0",
+      "doc": "The ransom demand has been created and not yet shown to the victim."
+    },
+    {
+      "id": "s1",
+      "label": "1 Await answer",
+      "value": "1",
+      "doc": "The human victim sees the ransom popup and has not answered."
+    },
+    {
+      "id": "s2",
+      "label": "2 NPC decides",
+      "value": "2",
+      "doc": "An AI victim is about to decide by a dice roll whether to pay."
+    },
+    {
+      "id": "s3",
+      "label": "3 Paid",
+      "value": "3",
+      "doc": "The ransom was paid and the victim is free. The kidnapping action still has to be closed."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Answered",
+      "value": "-1",
+      "doc": "The demand is settled. The action is only waiting to be freed."
+    },
+    {
+      "id": "done",
+      "label": "Action freed",
+      "doc": "The ransom action no longer exists.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "done",
+      "event": "tick",
+      "guard": "!(victim_found && receiver_found)",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The victim or the kidnapper no longer exists, so the demand is dropped.",
+      "src": "gm_HandleLoesegeld.c:254"
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!victim_is_player && due",
+      "doc": "An AI victim gets no popup. The same call goes on with the decision step; fire tick again to run it.",
+      "src": "gm_HandleLoesegeld.c:57"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "victim_is_player",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "io_AppendText"
+      ],
+      "doc": "The human victim gets the popup Diebesgilde_Loesegeld_Msg with text 0x19cb naming the amount.",
+      "src": "gm_HandleLoesegeld.c:62"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "prompt_active && button == 2",
+      "actions": [
+        "paid = 1"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_SendBlockCharacter",
+        "cm_RequestTransferCurrencyNoKill",
+        "ch_StartMovement",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The player pays: the money goes to the kidnapper, the victim is unblocked and walks home. The code writes state 3 and then -1 before it returns (lines 140 and 163).",
+      "src": "gm_HandleLoesegeld.c:74"
+    },
+    {
+      "from": "s1",
+      "to": "done",
+      "event": "tick",
+      "guard": "prompt_active && button == 1 && !building_found",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The player refuses and the thieves guild building is gone, so the action ends without a message.",
+      "src": "gm_HandleLoesegeld.c:145"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "prompt_active && button != -1",
+      "calls": [
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "The player refuses to pay. The kidnapper is told with message 0x19d5 when the button is 1.",
+      "src": "gm_HandleLoesegeld.c:163"
+    },
+    {
+      "from": "s2",
+      "to": "done",
+      "event": "tick",
+      "guard": "roll > 0x14 && !building_found",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The AI victim would pay, but the thieves guild building is gone. The action ends.",
+      "src": "gm_HandleLoesegeld.c:169"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "roll > 0x14",
+      "actions": [
+        "paid = 1"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_SendBlockCharacter",
+        "cm_RequestTransferCurrencyNoKill",
+        "ch_StartMovement",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The AI victim pays (79 of 100 rolls): the money goes to the kidnapper and the victim is released and walks home.",
+      "src": "gm_HandleLoesegeld.c:225"
+    },
+    {
+      "from": "s2",
+      "to": "done",
+      "event": "tick",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "he_FreeAction"
+      ],
+      "doc": "The AI victim refuses (21 of 100 rolls). The kidnapper gets refusal message 0x19d5.",
+      "src": "gm_HandleLoesegeld.c:231"
+    },
+    {
+      "from": "s3",
+      "to": "done",
+      "event": "tick",
+      "guard": "kidnap_action",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "doc": "The matching kidnapping action (type 0x3d) is told to end, then this action is freed in the same call.",
+      "src": "gm_HandleLoesegeld.c:244"
+    },
+    {
+      "from": "s3",
+      "to": "done",
+      "event": "tick",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "No kidnapping action is left to close. The ransom action is freed.",
+      "src": "gm_HandleLoesegeld.c:241"
+    },
+    {
+      "from": "sm1",
+      "to": "done",
+      "event": "tick",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The settled demand is cleaned up.",
+      "src": "gm_HandleLoesegeld.c:248"
+    }
+  ],
+  "notes": [
+    "For an NPC victim in state 0 or 2 the call returns without change until the due time (line 54).",
+    "The C names the +0xac entity hostage and the +0xb0 entity ransom_payer. cm_RequestTransferCurrencyNoKill takes the destination first, so the +0xac entity pays and the +0xb0 entity receives.",
+    "Gold (0x00561760, SIZE_MISMATCH) uses button value 0 for pay (LOESEGELD_PAY_ACTION). Its body was not checked beyond that define.",
+    "A state outside -2..3 returns without freeing (line 251)."
+  ]
+}

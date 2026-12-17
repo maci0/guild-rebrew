@@ -1,0 +1,427 @@
+{
+  "id": "ai-select-priv-target",
+  "title": "Privilege target selection",
+  "level": 4,
+  "parent": "ai-method-use-privs",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Chooses one of three office privileges for the computer player and routes it to the handler that picks the target. Called by the pick callback of method 0x2d.",
+  "sources": [
+    {
+      "function": "ai_SelectPrivTarget",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectPrivTarget.c",
+      "module": "GOLDTL",
+      "va": "0x004aa240",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "req_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "choose",
+        "16": "preset"
+      },
+      "doc": "First byte of the request record: 0 = choose a privilege, 0x10 = privilege id already set."
+    },
+    {
+      "name": "has_witness",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity is blackmailing someone: flag 0x100 at +0x1c8 is set and an active action 0x45 (HE_ERPRESSUNG) names it as the blackmailer. The record of the victim (rec.ptr) is available."
+    },
+    {
+      "name": "n1",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Number of ids in the table whose gm_CheckPrivilege result has bit 2 in mode 1."
+    },
+    {
+      "name": "n2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Same count in mode 2 (only evaluated with the second entity record)."
+    },
+    {
+      "name": "rnd2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2), read when both lists are non-empty."
+    },
+    {
+      "name": "recheck_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The repeated gm_CheckPrivilege on the drawn id still has bit 2."
+    },
+    {
+      "name": "preset_mode1_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Preset id passes gm_CheckPrivilege in mode 1."
+    },
+    {
+      "name": "preset_mode2_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Preset id passes gm_CheckPrivilege in mode 2."
+    },
+    {
+      "name": "id",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Privilege id drawn from the list or preset in the request."
+    },
+    {
+      "name": "handler_ret",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value of the per-privilege handler."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "rec.type: 1 or 2."
+    },
+    {
+      "name": "sel",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "3": "mode 1",
+        "4": "mode 2"
+      },
+      "doc": "Value written to request+8."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_SelectPrivTarget."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_SelectPrivTarget()",
+      "doc": "The routine is called by its caller in the AI turn."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The routine has returned to its caller."
+    },
+    {
+      "id": "c-type",
+      "label": "Request type",
+      "kind": "choice",
+      "doc": "The caller either leaves the choice of privilege open or names one in advance."
+    },
+    {
+      "id": "c-lists",
+      "label": "Build candidate lists",
+      "doc": "Walks the id table 0x67faa4..0x67fab0 (3 ids) once in mode 1 and, with a second entity record, once in mode 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-draw1",
+      "label": "Draw from mode 1 list",
+      "kind": "choice",
+      "doc": "One privilege is drawn at random from those the actor may use on its own (mode 1)."
+    },
+    {
+      "id": "c-draw2",
+      "label": "Draw from mode 2 list",
+      "kind": "choice",
+      "doc": "One privilege is drawn at random from those of the person the actor is blackmailing (action 0x45, HE_ERPRESSUNG; mode 2)."
+    },
+    {
+      "id": "c-preset",
+      "label": "Check preset id",
+      "kind": "choice",
+      "doc": "The privilege named by the caller is checked: first as the actor's own, then as one of the person it is blackmailing."
+    },
+    {
+      "id": "dispatch",
+      "label": "switch (id)",
+      "kind": "choice",
+      "doc": "The chosen id is routed to the routine that validates this privilege and picks its target."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-type",
+      "event": "call",
+      "actions": [
+        "ret = 0",
+        "sel = 0",
+        "mode = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
+      "src": "ai_SelectPrivTarget.c:34"
+    },
+    {
+      "from": "done",
+      "to": "c-type",
+      "event": "call",
+      "actions": [
+        "ret = 0",
+        "sel = 0",
+        "mode = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
+      "src": "ai_SelectPrivTarget.c:34"
+    },
+    {
+      "from": "c-type",
+      "to": "c-lists",
+      "guard": "req_type == 0",
+      "src": "ai_SelectPrivTarget.c:62",
+      "doc": "Nothing is preset, so the routine builds the lists of usable ids."
+    },
+    {
+      "from": "c-type",
+      "to": "c-preset",
+      "guard": "req_type == 0x10",
+      "src": "ai_SelectPrivTarget.c:113",
+      "doc": "The caller named an id, so only that one is checked."
+    },
+    {
+      "from": "c-type",
+      "to": "done",
+      "returns": "0",
+      "src": "ai_SelectPrivTarget.c:128",
+      "doc": "The request record has an unknown type. The routine gives up."
+    },
+    {
+      "from": "c-lists",
+      "to": "done",
+      "guard": "n1 == 0 && (!has_witness || n2 == 0)",
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_SelectPrivTarget.c:88",
+      "doc": "The actor may not use any id from the table right now."
+    },
+    {
+      "from": "c-lists",
+      "to": "c-draw1",
+      "guard": "n1 != 0 && (!has_witness || n2 == 0 || rnd2 == 0)",
+      "actions": [
+        "mode = 1"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_SelectPrivTarget.c:81",
+      "doc": "An id usable by the actor alone exists. With both lists filled a coin flip chose this one."
+    },
+    {
+      "from": "c-lists",
+      "to": "c-draw2",
+      "actions": [
+        "mode = 2"
+      ],
+      "src": "ai_SelectPrivTarget.c:90",
+      "doc": "Only ids of the blackmailed person are usable, or the coin flip chose them."
+    },
+    {
+      "from": "c-draw1",
+      "to": "done",
+      "guard": "!recheck_ok",
+      "calls": [
+        "gm_RandomMod",
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_SelectPrivTarget.c:97",
+      "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
+    },
+    {
+      "from": "c-draw1",
+      "to": "dispatch",
+      "actions": [
+        "sel = 3"
+      ],
+      "doc": "The character will use a privilege it holds itself, and only a target is still missing. request = {0x10, id, 3}.",
+      "src": "ai_SelectPrivTarget.c:109"
+    },
+    {
+      "from": "c-draw2",
+      "to": "done",
+      "guard": "!recheck_ok",
+      "calls": [
+        "gm_RandomMod",
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_SelectPrivTarget.c:105",
+      "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
+    },
+    {
+      "from": "c-draw2",
+      "to": "dispatch",
+      "actions": [
+        "sel = 4"
+      ],
+      "doc": "The character will use a privilege of the person it is blackmailing, and only a target is still missing. request = {0x10, id, 4}.",
+      "src": "ai_SelectPrivTarget.c:109"
+    },
+    {
+      "from": "c-preset",
+      "to": "dispatch",
+      "guard": "preset_mode1_ok",
+      "actions": [
+        "mode = 1",
+        "sel = 3"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "src": "ai_SelectPrivTarget.c:117",
+      "doc": "The named id is usable by the actor alone."
+    },
+    {
+      "from": "c-preset",
+      "to": "dispatch",
+      "guard": "preset_mode2_ok",
+      "actions": [
+        "mode = 2",
+        "sel = 4"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "src": "ai_SelectPrivTarget.c:124",
+      "doc": "The named id is usable only through the blackmailed person."
+    },
+    {
+      "from": "c-preset",
+      "to": "done",
+      "returns": "0",
+      "src": "ai_SelectPrivTarget.c:122",
+      "doc": "The named id is not usable in either mode."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x0",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_PreparePrivBeleidigung"
+      ],
+      "src": "ai_SelectPrivTarget.c:132",
+      "doc": "Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x3",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_PreparePriv0x03"
+      ],
+      "src": "ai_SelectPrivTarget.c:135",
+      "doc": "Privilege id 3, privilege 3 (name not established): its handler picks the target and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x4",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_PreparePrivErpressung"
+      ],
+      "src": "ai_SelectPrivTarget.c:138",
+      "doc": "Privilege id 4, Erpressung (blackmail): its handler picks the target and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x7",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_PreparePrivFurchtEinfloessen"
+      ],
+      "src": "ai_SelectPrivTarget.c:141",
+      "doc": "Privilege id 7, Furcht einfloessen (intimidate): its handler picks the target and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "guard": "id == 0x8",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "calls": [
+        "ai_PreparePrivWerbung"
+      ],
+      "src": "ai_SelectPrivTarget.c:144",
+      "doc": "Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request."
+    },
+    {
+      "from": "dispatch",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No case for this id: returns 0.",
+      "src": "ai_SelectPrivTarget.c:147"
+    }
+  ],
+  "notes": [
+    "The id table has 3 entries (GOLDTL 0x67faa4..0x67fab0, GOLD 0x600e3c..0x600e48, GOLDDETL 0x62a0f4..0x62a100). The switch has cases 0, 3, 4, 7 and 8; which three ids the table holds was not read from the data section.",
+    "In the list path r is preset to 0 (line 108), so an id without a case returns 0. In the preset path r is uninitialised in C when no case matches; the machine shows 0."
+  ]
+}

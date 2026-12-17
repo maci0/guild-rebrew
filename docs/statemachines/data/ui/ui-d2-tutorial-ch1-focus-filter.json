@@ -1,0 +1,126 @@
+{
+  "id": "ui-d2-tutorial-ch1-focus-filter",
+  "title": "Tutorial chapter 1 focus lesson filter",
+  "level": 3,
+  "parent": "ui-d2-tutorial-lesson",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Event filter of one chapter 1 lesson. It follows the player opening something (event 10 with flag 0), doing a step of type 5 inside it (event 7) and closing it again (event 10 with flag 1), and writes the lesson state for each.",
+  "stateVar": "d2_TutorialState[1]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c",
+      "function": "d2_UpdateTutCh1FocusStep",
+      "module": "GOLDTL",
+      "va": "0x0057ef30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sub_kind",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Byte +2 of the record passed with event 7. Only 5 counts."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 3,
+      "doc": "1 when the filter changed the lesson state, 3 otherwise."
+    }
+  ],
+  "events": [
+    {
+      "id": "ev10-open",
+      "label": "event 0xa, arg 0",
+      "doc": "Tutorial event 0xa with third value 0. The exact game action is not named in the code; it pairs with the close event."
+    },
+    {
+      "id": "ev10-close",
+      "label": "event 0xa, arg 1",
+      "doc": "Tutorial event 0xa with third value 1."
+    },
+    {
+      "id": "ev7",
+      "label": "event 7",
+      "doc": "Tutorial event 7 with a record pointer. Fired while the opened view is active."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "4 Waiting for the player",
+      "value": "4",
+      "doc": "Lesson state 4: the player has not opened the taught view yet."
+    },
+    {
+      "id": "opened",
+      "label": "9 View opened",
+      "value": "9",
+      "doc": "Lesson state 9: prompt and arrow guide the player inside the opened view."
+    },
+    {
+      "id": "done-inside",
+      "label": "10 Goal reached",
+      "value": "10",
+      "doc": "Lesson state 10: the player did the taught step, the countdown runs."
+    },
+    {
+      "id": "finished",
+      "label": "11 Lesson finished",
+      "value": "11",
+      "doc": "Lesson state 11: the view is closed again and the lesson lingers."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "opened",
+      "event": "ev10-open",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player opened the view the lesson talks about.",
+      "src": "d2_UpdateTutCh1FocusStep.c:18"
+    },
+    {
+      "from": "opened",
+      "to": "waiting",
+      "event": "ev10-close",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player closed the view without doing the step, so the lesson waits again.",
+      "src": "d2_UpdateTutCh1FocusStep.c:25"
+    },
+    {
+      "from": "opened",
+      "to": "done-inside",
+      "event": "ev7",
+      "guard": "sub_kind == 5",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player performed the step of type 5 inside the view.",
+      "src": "d2_UpdateTutCh1FocusStep.c:41"
+    },
+    {
+      "from": "done-inside",
+      "to": "finished",
+      "event": "ev10-close",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player closed the view after doing the step, which completes the lesson.",
+      "src": "d2_UpdateTutCh1FocusStep.c:31"
+    }
+  ],
+  "notes": [
+    "The filter compares d2_TutorialState[1] (the resume state) and writes both state words plus the timer state[3].",
+    "Event ids 0xa and 7 are raised by callers that were not traced, so their game meaning is unknown."
+  ]
+}

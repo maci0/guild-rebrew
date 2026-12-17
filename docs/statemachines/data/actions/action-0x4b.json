@@ -1,0 +1,245 @@
+{
+  "id": "action-0x4b",
+  "title": "Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "One character (+0xac) instills fear in another (+0xb0). Kind 0x4b, HE_FURCHT_EINFLOESSEN (to instill fear) in he_ActionNames. The create handler sets the due time 24 hours ahead and posts message 0x1d64 with that time to the affected character. When the time comes the dispatch handler cancels the record with a delay of 2 minutes and the next dispatch frees it. The record marks the 24 hours; what the fear changes is not in these handlers.",
+  "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c",
+      "function": "he_StartAction0x4b",
+      "module": "GOLDTL",
+      "va": "0x005502d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x4b.c",
+      "function": "he_HandleAction0x4b",
+      "module": "GOLDTL",
+      "va": "0x005503f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a copy of the record and does not drive it."
+    },
+    {
+      "name": "flag2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78). The handlers post messages and send state changes only when it is set."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "a_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the character who instills the fear."
+    },
+    {
+      "name": "b_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb0) found the affected character."
+    },
+    {
+      "name": "announced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x1d64 was posted to the +0xb0 entity (only when its entity_state is 6 or 7)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest()",
+      "doc": "The create handler runs once with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions()",
+      "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework finds the owner entity gone or dead and writes action_state = -2 with due_time = now."
+    }
+  ],
+  "initial": "unborn",
+  "states": [
+    {
+      "id": "unborn",
+      "label": "Not created",
+      "doc": "The action does not exist yet. A request for this kind has not been turned into a record."
+    },
+    {
+      "id": "s0",
+      "label": "0 Waiting",
+      "value": "0",
+      "doc": "The fear lasts for one day. Nothing happens in this handler until due_time = creation time + 24 hours."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It only waits for the next dispatch to be removed."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "Kind 0x4b is in the dead-owner list of he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is cleared and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "doc": "This peer only mirrors the action. It announces nothing and waits for the driving peer.",
+      "src": "he_StartAction0x4b.c:21"
+    },
+    {
+      "from": "unborn",
+      "to": "sm1",
+      "event": "create",
+      "guard": "flag2 && !(a_found && b_found)",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "One of the two characters does not exist, so the action is called off before anything is announced.",
+      "src": "he_StartAction0x4b.c:29"
+    },
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "guard": "flag2",
+      "actions": [
+        "announced = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0).",
+      "src": "he_StartAction0x4b.c:34"
+    },
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The action is scheduled 24 hours ahead without an announcement from this peer.",
+      "src": "he_StartAction0x4b.c:39"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owning character no longer exists or has died, so the framework calls the action off before the handler runs."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "Waits for the pending command.",
+      "src": "he_HandleAction0x4b.c:13"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "flag2",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The 24 hours are over. The action ends and is removed 2 minutes later (cm_SendSetHE(-1)). What else happens at that time is not in this handler.",
+      "src": "he_HandleAction0x4b.c:20"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "doc": "Without flags & 2 the handler does nothing and the record stays due.",
+      "src": "he_HandleAction0x4b.c:20"
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The command gate is checked before the state switch.",
+      "src": "he_HandleAction0x4b.c:13"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleAction0x4b.c:28",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_HandleAction0x4b.c:13",
+      "doc": "A command sent earlier has not been confirmed yet, so the handler waits and changes nothing."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleAction0x4b.c:28",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    }
+  ],
+  "notes": [
+    "The name comes from he_ActionNames (client_tables.c:1145), index 75. The message uses the string str_NACHRICHTEN_HS_20.",
+    "The dispatch handler tests flags & 2, not flags & 4. A record without flags & 2 stays in state 0 until cm_ExSetHE delivers -1 from the driving peer or the framework writes -2.",
+    "cm_SendSetHE takes effect through cm_ExSetHE after the command round trip; the machine applies it at once.",
+    "Create handler registered for action kind 0x4b; the per-step handler is he_HandleAction0x4b, which owns the states after this decision.",
+    "The meaning of flags & 2 is not established in this file."
+  ]
+}

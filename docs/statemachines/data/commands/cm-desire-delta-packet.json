@@ -1,0 +1,140 @@
+{
+  "id": "cm-desire-delta-packet",
+  "title": "Desire packet builder",
+  "level": 4,
+  "parent": "cm-attribute-delta-packet",
+  "subsystem": "commands",
+  "kind": "lifecycle",
+  "summary": "Second builder with its own buffer, used for CHANGE_DESIRE (0x18). Each entry is a one byte desire index and a four byte value, so an append costs 5 bytes under the same 0x77 limit.",
+  "stateVar": "cm_SecondaryPacketDelta, cm_SecondaryPacketBytes",
+  "sources": [
+    {
+      "function": "cm_BeginSecondaryPacketDelta",
+      "module": "GOLDTL",
+      "va": "0x004c47e0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+    },
+    {
+      "function": "cm_AppendDesireDelta",
+      "module": "GOLDTL",
+      "va": "0x004c4820",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_AppendDesireDelta.c"
+    },
+    {
+      "function": "cm_SendChangeDesire",
+      "module": "GOLDTL",
+      "va": "0x004c53e0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_SendChangeDesire.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bytes",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_SecondaryPacketBytes."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_SecondaryPacketDelta.count."
+    },
+    {
+      "name": "err",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the last append."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "cm_BeginSecondaryPacketDelta(entity)",
+      "doc": "Game code starts a list of desire changes for one character."
+    },
+    {
+      "id": "append",
+      "label": "cm_AppendDesireDelta(kind, value)",
+      "doc": "Game code adds one desire and amount."
+    },
+    {
+      "id": "send",
+      "label": "cm_SendChangeDesire()",
+      "doc": "The list is sent as command 0x18."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No packet started",
+      "doc": "No desire change is being prepared."
+    },
+    {
+      "id": "building",
+      "label": "Collecting desire entries",
+      "doc": "Game code lists which desires (needs) of one character go up or down."
+    },
+    {
+      "id": "sent",
+      "label": "Sent",
+      "doc": "The request is on its way and takes effect when the command comes back."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "building",
+      "event": "begin",
+      "actions": [
+        "bytes = 0",
+        "count = 0"
+      ],
+      "src": "cm_BeginSecondaryPacketDelta.c:19",
+      "doc": "Game code starts describing desire changes for one character."
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "append",
+      "guard": "bytes + 5 < 0x77",
+      "actions": [
+        "bytes += 5",
+        "count++",
+        "err = 0"
+      ],
+      "src": "cm_AppendDesireDelta.c:14",
+      "doc": "One more desire and amount is added."
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "append",
+      "actions": [
+        "err = 1"
+      ],
+      "src": "cm_AppendDesireDelta.c:11",
+      "doc": "The packet is full. The entry is left out and the caller is told."
+    },
+    {
+      "from": "building",
+      "to": "sent",
+      "event": "send",
+      "calls": [
+        "cm_EnqueueClientPacket"
+      ],
+      "src": "cm_SendChangeDesire.c:17",
+      "doc": "The collected changes of the character's desires are sent as one command."
+    }
+  ],
+  "notes": [
+    "The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (command.c:5102-5108)."
+  ]
+}

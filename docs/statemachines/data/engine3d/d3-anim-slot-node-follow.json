@@ -1,0 +1,204 @@
+{
+  "id": "d3-anim-slot-node-follow",
+  "title": "Animation slot node follow window",
+  "level": 4,
+  "parent": "d3-anim-slot-playback",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end), the object is moved along animation track slot+0x1c relative to the node at slot+0x30. Entering the window stores the node position and sets bit 0x40 of slot+0x74. Reaching the end frame clears the bit, the node and all three indexes.",
+  "stateVar": "slot+0x74 bit 0x40",
+  "sources": [
+    {
+      "function": "d3_UpdateSceneObjectAnimCallback",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
+      "module": "GOLDTL",
+      "va": "0x00432480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_AttachAnimationToContext",
+      "file": "src/Develop/Units/d3/d3_anim_frames.c",
+      "module": "GOLDTL",
+      "va": "0x00434970",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "frame",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Frame cursor at slot+0x00."
+    },
+    {
+      "name": "start",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "First animation frame of the window in which the object follows the node (slot+0x14), -1 when no window is set."
+    },
+    {
+      "name": "end",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Animation frame at which following ends (slot+0x18), -1 when no window is set."
+    },
+    {
+      "name": "track",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Index of the animation track that supplies the offset from the node (slot+0x1c), -1 when unset."
+    },
+    {
+      "name": "node",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "slot+0x30 is not null."
+    },
+    {
+      "name": "moved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SetNodePosition was called on this update."
+    }
+  ],
+  "events": [
+    {
+      "id": "attach",
+      "label": "d3_AttachAnimationToContext",
+      "doc": "A new animation is bound to the slot."
+    },
+    {
+      "id": "arm",
+      "label": "window armed",
+      "doc": "The writer of slot+0x14, +0x18, +0x1c and +0x30 is not covered by this machine. Sample values are used."
+    },
+    {
+      "id": "update",
+      "label": "scene update",
+      "doc": "One scene update for the owning object."
+    }
+  ],
+  "initial": "unarmed",
+  "states": [
+    {
+      "id": "unarmed",
+      "label": "Unarmed",
+      "doc": "The animation does not move the object along a track. One of the three indexes is -1 or the node is null."
+    },
+    {
+      "id": "armed",
+      "label": "Armed",
+      "doc": "A stretch of the animation is marked during which the object will be carried along. Playback has not reached it yet. Window set, bit 0x40 clear."
+    },
+    {
+      "id": "following",
+      "label": "Following",
+      "value": "0x40",
+      "doc": "The object is being carried along a point of the animated model, relative to a reference node. Bit 0x40 of slot+0x74 set."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "unarmed",
+      "event": "attach",
+      "actions": [
+        "start = -1",
+        "end = -1",
+        "track = -1",
+        "node = 0",
+        "moved = 0"
+      ],
+      "src": "d3_anim_frames.c:186",
+      "doc": "A newly attached animation has no follow window."
+    },
+    {
+      "from": "unarmed",
+      "to": "armed",
+      "event": "arm",
+      "actions": [
+        "start = 2",
+        "end = 4",
+        "track = 0",
+        "node = 1"
+      ],
+      "doc": "Code marks a frame range, a track and a reference node for carrying the object. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null.",
+      "src": "0x00432a24"
+    },
+    {
+      "from": "armed",
+      "to": "following",
+      "event": "update",
+      "guard": "frame >= start && frame < end",
+      "actions": [
+        "moved = 1"
+      ],
+      "calls": [
+        "d3_LerpVec3",
+        "d3_TransformDirection",
+        "d3_SetNodePosition"
+      ],
+      "doc": "Playback entered the marked range. The reference position is remembered and the object starts moving with the track. Copies node+0x4c..0x54 into slot+0x20..0x28 before the first move.",
+      "src": "0x00432a86"
+    },
+    {
+      "from": "following",
+      "to": "following",
+      "event": "update",
+      "guard": "frame >= start && frame < end",
+      "actions": [
+        "moved = 1"
+      ],
+      "calls": [
+        "d3_LerpVec3",
+        "d3_TransformDirection",
+        "d3_SetNodePosition"
+      ],
+      "src": "0x00432aa1",
+      "doc": "The animation is still inside the window, so the object keeps being carried along the animated track point."
+    },
+    {
+      "from": "following",
+      "to": "unarmed",
+      "event": "update",
+      "guard": "frame >= end",
+      "actions": [
+        "start = -1",
+        "end = -1",
+        "track = -1",
+        "node = 0",
+        "moved = 0"
+      ],
+      "src": "0x00432a61",
+      "doc": "The window is over. The object is let go and the window is cleared so it cannot fire again."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "update",
+      "actions": [
+        "moved = 0"
+      ],
+      "doc": "Playback is outside the marked range, so the object is left alone. Before the start frame nothing happens. At or past the end frame with bit 0x40 clear nothing happens either, so the window stays armed.",
+      "src": "0x00432a52"
+    },
+    {
+      "from": "following",
+      "to": "following",
+      "event": "update",
+      "actions": [
+        "moved = 0"
+      ],
+      "doc": "Playback went back before the marked range, so the object is left alone for now. Cursor moved back before the start frame.",
+      "src": "0x00432a52"
+    }
+  ]
+}

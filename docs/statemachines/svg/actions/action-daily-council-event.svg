@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 796" width="1023" height="796" role="img" aria-labelledby="t d" data-machine="action-daily-council-event" data-body="0 74 1023 722">
+<title id="t">Daily office candidate event (action 0x86)</title><desc id="d">Runs every day at 17:00. While an Amt (public office) still wants applicants it spawns one or two candidate characters, waits for both spawn commands, files their applications and looks for the next office 5 minutes later. When no office is left it sleeps until 17:00 of the next day. The record never finishes by itself.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1023" height="796" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 6 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Daily office candidate event (action 0x86)</text>
+<line class="fa-rule" x1="24" y1="66" x2="495.5" y2="66"/><line class="fa-rule" x1="527.5" y1="66" x2="999" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="511.5" cy="66.0" r="7"/><circle cx="511.5" cy="66.0" r="2.4"/><line x1="518.5" y1="66.0" x2="521.5" y2="66.0"/><line x1="516.4" y1="70.9" x2="518.6" y2="73.1"/><line x1="511.5" y1="73.0" x2="511.5" y2="76.0"/><line x1="506.6" y1="70.9" x2="504.4" y2="73.1"/><line x1="504.5" y1="66.0" x2="501.5" y2="66.0"/><line x1="506.6" y1="61.1" x2="504.4" y2="58.9"/><line x1="511.5" y1="59.0" x2="511.5" y2="56.0"/><line x1="516.4" y1="61.1" x2="518.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M842.0,394.0 C842.0,394.0 842.0,416.0 842.0,450.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M842.0,394.0 C842.0,394.0 842.0,416.0 842.0,450.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M813.0,494.0 C813.0,522.0 813.0,539.5 813.0,554.1 C813.0,568.7 813.0,580.3 813.0,593.4 C813.0,606.5 813.0,621.0 729.0,652.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M813.0,494.0 C813.0,522.0 813.0,539.5 813.0,554.1 C813.0,568.7 813.0,580.3 813.0,593.4 C813.0,606.5 813.0,621.0 729.0,652.0"/>
+<rect class="fa-lbg" x="777.0" y="551.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="813.0" y="565.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="813.0" y="579.0" text-anchor="middle">[replica]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M871.0,494.0 C931.0,522.0 931.0,533.0 931.0,542.5 C931.0,552.0 931.0,560.0 931.0,568.0 C931.0,576.0 931.0,584.0 931.0,595.3 C931.0,606.5 931.0,621.0 789.0,652.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M871.0,494.0 C931.0,522.0 931.0,533.0 931.0,542.5 C931.0,552.0 931.0,560.0 931.0,568.0 C931.0,576.0 931.0,584.0 931.0,595.3 C931.0,606.5 931.0,621.0 789.0,652.0"/>
+<rect class="fa-lbg" x="863.0" y="551.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="931.0" y="565.0" text-anchor="middle">create</text>
+<text class="fa-ac" x="931.0" y="579.0" text-anchor="middle">/ search_arg = 27 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M146.0,54.0 C146.0,76.0 146.0,92.0 146.0,108.0 C146.0,124.0 146.0,140.0 146.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M146.0,54.0 C146.0,76.0 146.0,92.0 146.0,108.0 C146.0,124.0 146.0,140.0 146.0,162.0"/>
+<rect class="fa-lbg" x="118.0" y="98.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="145.5" y="112.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M174.0,54.0 C238.0,76.0 238.0,87.0 238.0,94.2 C238.0,101.3 238.0,104.7 238.0,108.0 C238.0,111.3 238.0,114.7 238.0,121.8 C238.0,129.0 238.0,140.0 369.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M174.0,54.0 C238.0,76.0 238.0,87.0 238.0,94.2 C238.0,101.3 238.0,104.7 238.0,108.0 C238.0,111.3 238.0,114.7 238.0,121.8 C238.0,129.0 238.0,140.0 369.0,162.0"/>
+<rect class="fa-lbg" x="187.0" y="98.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="237.5" y="112.0" text-anchor="middle">set-he-cancel</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M369.0,206.0 C201.0,228.0 201.0,239.0 201.0,246.2 C201.0,253.3 201.0,256.7 201.0,260.0 C201.0,263.3 201.0,266.7 201.0,273.8 C201.0,281.0 201.0,292.0 194.0,314.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M369.0,206.0 C201.0,228.0 201.0,239.0 201.0,246.2 C201.0,253.3 201.0,256.7 201.0,260.0 C201.0,263.3 201.0,266.7 201.0,273.8 C201.0,281.0 201.0,292.0 194.0,314.0"/>
+<rect class="fa-lbg" x="180.0" y="250.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="200.5" y="264.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M146.0,206.0 C146.0,228.0 146.0,244.0 146.0,260.0 C146.0,276.0 146.0,292.0 146.0,314.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M146.0,206.0 C146.0,228.0 146.0,244.0 146.0,260.0 C146.0,276.0 146.0,292.0 146.0,314.0"/>
+<rect class="fa-lbg" x="125.0" y="250.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="145.5" y="264.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M550.0,669.6 C540.0,669.6 537.0,671.8 537.0,674.0 C537.0,676.2 540.0,678.4 550.0,678.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M550.0,669.6 C540.0,669.6 537.0,671.8 537.0,674.0 C537.0,676.2 540.0,678.4 550.0,678.4"/>
+<rect class="fa-lbg" x="289.0" y="650.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="411.5" y="664.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="411.5" y="678.0" text-anchor="middle">[!replica &amp;&amp; cmd_done &amp;&amp; search_ar…]</text>
+<text class="fa-ac" x="411.5" y="692.0" text-anchor="middle">/ search_arg = 27 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M550.0,660.8 C275.0,660.8 272.0,667.4 272.0,674.0 C272.0,680.6 275.0,687.2 550.0,687.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M550.0,660.8 C275.0,660.8 272.0,667.4 272.0,674.0 C272.0,680.6 275.0,687.2 550.0,687.2"/>
+<rect class="fa-lbg" x="24.0" y="650.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="146.5" y="664.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="146.5" y="678.0" text-anchor="middle">[!replica &amp;&amp; cmd_done &amp;&amp; !office_f…]</text>
+<text class="fa-ac" x="146.5" y="692.0" text-anchor="middle">/ days_slept++</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M670.0,652.0 C670.0,621.0 670.0,601.8 670.0,585.7 C670.0,569.7 670.0,556.8 670.0,544.9 C670.0,533.0 670.0,522.0 526.0,500.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M670.0,652.0 C670.0,621.0 670.0,601.8 670.0,585.7 C670.0,569.7 670.0,556.8 670.0,544.9 C670.0,533.0 670.0,522.0 526.0,500.0"/>
+<rect class="fa-lbg" x="576.0" y="544.0" width="187" height="48" rx="4"/>
+<text class="fa-ev" x="669.5" y="558.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="669.5" y="572.0" text-anchor="middle">[!replica &amp;&amp; cmd_done &amp;&amp; 1]</text>
+<text class="fa-ac" x="669.5" y="586.0" text-anchor="middle">/ slot1 = 1 …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M440.0,500.0 C440.0,522.0 440.0,539.5 440.0,554.1 C440.0,568.7 440.0,580.3 440.0,593.4 C440.0,606.5 440.0,621.0 610.0,652.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M440.0,500.0 C440.0,522.0 440.0,539.5 440.0,554.1 C440.0,568.7 440.0,580.3 440.0,593.4 C440.0,606.5 440.0,621.0 610.0,652.0"/>
+<rect class="fa-lbg" x="317.0" y="544.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="439.5" y="558.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="439.5" y="572.0" text-anchor="middle">[!replica &amp;&amp; cmd_done &amp;&amp; (!slot1 |…]</text>
+<text class="fa-ac" x="439.5" y="586.0" text-anchor="middle">/ applications += (slot1 &amp;&amp; sta… …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M353.0,458.7 C343.0,458.7 340.0,463.8 340.0,469.0 C340.0,474.2 343.0,479.3 353.0,479.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M353.0,458.7 C343.0,458.7 340.0,463.8 340.0,469.0 C340.0,474.2 343.0,479.3 353.0,479.3"/>
+<rect class="fa-lbg" x="105.0" y="445.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="221.0" y="459.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="221.0" y="473.0" text-anchor="middle">[!replica &amp;&amp; cmd_done &amp;&amp; 1]</text>
+<text class="fa-ac" x="221.0" y="487.0" text-anchor="middle">/ applications += (slot1 &amp;&amp; sta… …</text>
+</g>
+<circle class="fa-dot" cx="842" cy="386" r="6"/>
+<g class="fa-any"><rect x="118" y="24" width="84" height="30" rx="15"/><text x="160" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="755" y="450" width="174" height="44" rx="22"/>
+<text x="842" y="477" text-anchor="middle">Record allocated</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="550" y="652" width="299" height="44" rx="22"/>
+<text x="699.5" y="679" text-anchor="middle">0 Find office wanting applicants</text>
+</g>
+<g class="fa-state fa-sub" data-id="s1" data-child="action-daily-council-candidate-slot">
+<rect x="353" y="438" width="260" height="62" rx="31"/>
+<text x="483" y="465" text-anchor="middle">1 Wait for candidate spawns</text>
+<text class="fa-child" x="483" y="483" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="sm1">
+<rect x="298" y="162" width="142" height="44" rx="22"/>
+<text x="369" y="189" text-anchor="middle">-1 Cancelled</text>
+</g>
+<g class="fa-state" data-id="sm2">
+<rect x="24" y="162" width="244" height="44" rx="22"/>
+<text x="146" y="189" text-anchor="middle">-2 Cancelled by framework</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="99" y="314" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="102.5" y="317.5" width="135" height="37" rx="18.5"/>
+<text x="170" y="341" text-anchor="middle">Record freed</text>
+</g>
+</g></svg>

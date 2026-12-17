@@ -1,0 +1,355 @@
+{
+  "id": "characters-overview",
+  "title": "Characters overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "characters",
+  "kind": "dispatcher",
+  "summary": "What a person in the 3D world does: the update pass, the action queue, movement, flags, held objects and creation, together with the scene records and paths they use.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
+      "function": "ob_HandleBepflanzung",
+      "module": "GOLDTL",
+      "va": "0x005c5310",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_ExecuteAction",
+      "module": "GOLDTL",
+      "va": "0x004054b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
+      "function": "ch_Update",
+      "module": "GOLDTL",
+      "va": "0x00405e20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
+      "function": "rd_ConnectBuildingToSupermap",
+      "module": "GOLDTL",
+      "va": "0x004bd4e0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
+      "function": "ch_UpdateContextCharacters",
+      "module": "GOLD",
+      "va": "0x004cf000",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c",
+      "function": "ch_CreateCharacterAtSceneObject",
+      "module": "GOLDTL",
+      "va": "0x0053b090",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c",
+      "function": "ch_UpdateHeldObjectAttachment",
+      "module": "GOLDTL",
+      "va": "0x004ce9e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/rd_object.c",
+      "function": "rd_object",
+      "module": "GOLDTL",
+      "va": "0x00447110",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StartMovement.c",
+      "function": "ch_StartMovement",
+      "module": "GOLDTL",
+      "va": "0x004c5da0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c",
+      "function": "ch_StepToTargetPosition",
+      "module": "GOLDTL",
+      "va": "0x00405760",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ob-bepflanzung-dialog",
+      "label": "Bepflanzung placement loop",
+      "doc": "The player opens the planting view of a plot: Bepflanzung (planting) placement loop."
+    },
+    {
+      "id": "to-ch-action-queue",
+      "label": "Character action dispatch",
+      "doc": "A character has an entry in its action queue: Character action dispatch."
+    },
+    {
+      "id": "to-ch-character-flags",
+      "label": "Character flag word",
+      "doc": "A flag of a character is set or cleared: Character flag word (+0x8c)."
+    },
+    {
+      "id": "to-ch-update-frame",
+      "label": "Character update pass",
+      "doc": "The frame loop updates all characters: Character update pass (ch_Update)."
+    },
+    {
+      "id": "to-rd-connect-building-to-supermap",
+      "label": "Connect building to the city path map",
+      "doc": "A new building needs a path to the town: Connect building to the city path map."
+    },
+    {
+      "id": "to-ch-context-characters-update",
+      "label": "Context character update",
+      "doc": "The fight scene of the Gold edition runs a frame: Context character update (Gold combat scene)."
+    },
+    {
+      "id": "to-ch-create-at-scene-object",
+      "label": "Create character at scene object",
+      "doc": "A scene places a person at a named spot: Create character at scene object."
+    },
+    {
+      "id": "to-ch-held-object-attachment",
+      "label": "Held object attachment",
+      "doc": "The equipment of a person changes: Held object attachment."
+    },
+    {
+      "id": "to-rd-object-reader",
+      "label": "Scene object record reader",
+      "doc": "A scene file contains an object record: Scene object record reader (rd_object)."
+    },
+    {
+      "id": "to-ch-start-movement-request",
+      "label": "Start movement request",
+      "doc": "A person is ordered to walk somewhere: Start movement request (packet 0x35)."
+    },
+    {
+      "id": "to-ch-step-to-target",
+      "label": "Step to target position counter",
+      "doc": "A character glides the last steps to its place: Step to target position counter."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Characters standing",
+      "doc": "No character is being changed."
+    },
+    {
+      "id": "ob-bepflanzung-dialog",
+      "label": "Bepflanzung placement loop",
+      "doc": "ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting).",
+      "machine": "ob-bepflanzung-dialog"
+    },
+    {
+      "id": "ch-action-queue",
+      "label": "Character action dispatch",
+      "doc": "Each character owns a linked queue of action entries. ch_ExecuteAction runs the handler of the head entry once per ch_Update pass. ch_InitActionQueue registers one handler per action kind in ch_ActionDefinitions.",
+      "machine": "ch-action-queue"
+    },
+    {
+      "id": "ch-character-flags",
+      "label": "Character flag word",
+      "doc": "The 16 bit word at +0x8c of a character holds independent state bits. Each bit gates part of ch_Update, the action handlers or the renderer. This machine lists every bit and the places in this slice that set or clear it.",
+      "machine": "ch-character-flags"
+    },
+    {
+      "id": "ch-update-frame",
+      "label": "Character update pass",
+      "doc": "One ch_Update call per game frame. It stamps the update time, refreshes the path grid backups when the active scene changed, then walks all 768 character slots and runs the animation, action, attachment, low poly and idle steps for each used slot.",
+      "machine": "ch-update-frame"
+    },
+    {
+      "id": "rd-connect-building-to-supermap",
+      "label": "Connect building to the city path map",
+      "doc": "rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network.",
+      "machine": "rd-connect-building-to-supermap"
+    },
+    {
+      "id": "ch-context-characters-update",
+      "label": "Context character update",
+      "doc": "GOLD only. ch_UpdateContextCharacters runs once per frame over the 32 entries of ch_ContextCharacters.",
+      "machine": "ch-context-characters-update"
+    },
+    {
+      "id": "ch-create-at-scene-object",
+      "label": "Create character at scene object",
+      "doc": "ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
+      "machine": "ch-create-at-scene-object"
+    },
+    {
+      "id": "ch-held-object-attachment",
+      "label": "Held object attachment",
+      "doc": "Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment name is ob_<OBJECT NAME> in upper case; the current name is held at +0x64 of the character.",
+      "machine": "ch-held-object-attachment"
+    },
+    {
+      "id": "rd-object-reader",
+      "label": "Scene object record reader",
+      "doc": "rd_object reads one object record from a scene stream and recurses into its child and sibling records. The object kind selects which field block follows the header. The stream version gates most optional fields.",
+      "machine": "rd-object-reader"
+    },
+    {
+      "id": "ch-start-movement-request",
+      "label": "Start movement request",
+      "doc": "ch_StartMovement builds the client packet 0x35 that asks the server to move an entity. For mode 0 without a target it first resolves the target from the destination record and falls back to mode 1 when nothing is found.",
+      "machine": "ch-start-movement-request"
+    },
+    {
+      "id": "ch-step-to-target",
+      "label": "Step to target position counter",
+      "doc": "Byte +0x110 of a character counts the remaining steps of a short glide to the target position at +0x114. Each ch_StepToTargetPosition call moves the node offset 0.4 units toward the target and decrements the counter.",
+      "machine": "ch-step-to-target"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ob-bepflanzung-dialog",
+      "event": "to-ob-bepflanzung-dialog",
+      "doc": "The player opens the planting view of a plot."
+    },
+    {
+      "from": "ob-bepflanzung-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Bepflanzung placement loop has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-action-queue",
+      "event": "to-ch-action-queue",
+      "doc": "A character has an entry in its action queue."
+    },
+    {
+      "from": "ch-action-queue",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character action dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-character-flags",
+      "event": "to-ch-character-flags",
+      "doc": "A flag of a character is set or cleared."
+    },
+    {
+      "from": "ch-character-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character flag word has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-update-frame",
+      "event": "to-ch-update-frame",
+      "doc": "The frame loop updates all characters."
+    },
+    {
+      "from": "ch-update-frame",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character update pass has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "rd-connect-building-to-supermap",
+      "event": "to-rd-connect-building-to-supermap",
+      "doc": "A new building needs a path to the town."
+    },
+    {
+      "from": "rd-connect-building-to-supermap",
+      "to": "idle",
+      "event": "done",
+      "doc": "Connect building to the city path map has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-context-characters-update",
+      "event": "to-ch-context-characters-update",
+      "doc": "The fight scene of the Gold edition runs a frame."
+    },
+    {
+      "from": "ch-context-characters-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Context character update has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-create-at-scene-object",
+      "event": "to-ch-create-at-scene-object",
+      "doc": "A scene places a person at a named spot."
+    },
+    {
+      "from": "ch-create-at-scene-object",
+      "to": "idle",
+      "event": "done",
+      "doc": "Create character at scene object has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-held-object-attachment",
+      "event": "to-ch-held-object-attachment",
+      "doc": "The equipment of a person changes."
+    },
+    {
+      "from": "ch-held-object-attachment",
+      "to": "idle",
+      "event": "done",
+      "doc": "Held object attachment has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "rd-object-reader",
+      "event": "to-rd-object-reader",
+      "doc": "A scene file contains an object record."
+    },
+    {
+      "from": "rd-object-reader",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object record reader has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-start-movement-request",
+      "event": "to-ch-start-movement-request",
+      "doc": "A person is ordered to walk somewhere."
+    },
+    {
+      "from": "ch-start-movement-request",
+      "to": "idle",
+      "event": "done",
+      "doc": "Start movement request has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ch-step-to-target",
+      "event": "to-ch-step-to-target",
+      "doc": "A character glides the last steps to its place."
+    },
+    {
+      "from": "ch-step-to-target",
+      "to": "idle",
+      "event": "done",
+      "doc": "Step to target position counter has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

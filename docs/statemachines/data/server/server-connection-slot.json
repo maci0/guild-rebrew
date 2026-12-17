@@ -1,0 +1,513 @@
+{
+  "id": "server-connection-slot",
+  "title": "Server connection slot flag word",
+  "level": 2,
+  "parent": "server-overview",
+  "subsystem": "server",
+  "kind": "lifecycle",
+  "summary": "Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.",
+  "stateVar": "*(unsigned int*)(srv_ConnectionSlots + n * 0x264264)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_AcceptConnections",
+      "module": "SERVER",
+      "va": "0x1000a080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "cm_ClosePlayerConnection",
+      "module": "SERVER",
+      "va": "0x1000a2e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
+      "function": "lb_ExPlayerReadyStatus",
+      "module": "SERVER",
+      "va": "0x100146c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
+      "function": "lb_ExPlayerHasJoined",
+      "module": "SERVER",
+      "va": "0x100147b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
+      "function": "lb_BroadcastStateChange",
+      "module": "SERVER",
+      "va": "0x10014a50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "function": "cm_ExSysMessage",
+      "module": "SERVER",
+      "va": "0x1000efb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_index",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Index of the slot."
+    },
+    {
+      "name": "ready_value",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Dword at +0x18 of the ready command."
+    },
+    {
+      "name": "save_flag4",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_host_flags & 4 (saved network game)."
+    },
+    {
+      "name": "flags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "free"
+      },
+      "doc": "The flag word. Bits 0x80 (packet complete) and 0x100 (send idle) toggle in server-recv-framing and server-send-framing and are not tracked here."
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "Connection accepted",
+      "doc": "srv_AcceptConnections picked this slot."
+    },
+    {
+      "id": "first-packet",
+      "label": "First packet",
+      "doc": "A complete packet arrives while flag 0x2 is set."
+    },
+    {
+      "id": "lobby-join",
+      "label": "Lobby command 2",
+      "doc": "lb_ExPlayerHasJoined."
+    },
+    {
+      "id": "lobby-ready",
+      "label": "Lobby command 1",
+      "doc": "lb_ExPlayerReadyStatus with ready_value."
+    },
+    {
+      "id": "lobby-leave",
+      "label": "Lobby command 3",
+      "doc": "lb_BroadcastStateChange."
+    },
+    {
+      "id": "reap",
+      "label": "Lobby loop sees 0x1000",
+      "doc": "The lobby loop finds the leave mark on this seat."
+    },
+    {
+      "id": "lobby-end",
+      "label": "Lobby complete",
+      "doc": "ServerMainThread leaves the lobby loop."
+    },
+    {
+      "id": "host-selected",
+      "label": "Host search",
+      "doc": "ServerMainThread searches the first slot with 0x400."
+    },
+    {
+      "id": "upload-done",
+      "label": "Upload complete",
+      "doc": "srv_DownloadReceivedBytes reached total_size."
+    },
+    {
+      "id": "data-done",
+      "label": "Savegame relayed or skipped",
+      "doc": "The client has the world data, either relayed by the server or already on its disk."
+    },
+    {
+      "id": "alloc-phase",
+      "label": "Allocation phase starts",
+      "doc": "The server starts waiting for the players to create their characters."
+    },
+    {
+      "id": "alloc-command",
+      "label": "Next command queued",
+      "doc": "First complete packet while flag 0x10 is set."
+    },
+    {
+      "id": "go",
+      "label": "Go command sent",
+      "doc": "Command 4 with payload 4."
+    },
+    {
+      "id": "sysmsg-ready",
+      "label": "System message 1",
+      "doc": "cm_ExSysMessage with sub command 1."
+    },
+    {
+      "id": "sysmsg-sync",
+      "label": "System message 0xe",
+      "doc": "cm_ExSysMessage with sub command 0xe."
+    },
+    {
+      "id": "sync-forwarded",
+      "label": "Held sync sent back",
+      "doc": "Every client reached the sync point and the server releases them together."
+    },
+    {
+      "id": "tick-start",
+      "label": "All slots ready",
+      "doc": "Every connected slot has flag 0x20."
+    },
+    {
+      "id": "drop",
+      "label": "Connection closed",
+      "doc": "cm_ClosePlayerConnection after a timeout, a socket error or a leave request."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "0",
+      "doc": "Flag word 0, socket -1."
+    },
+    {
+      "id": "handshake",
+      "label": "Hello expected",
+      "value": "0x2103",
+      "doc": "Used, hello expected, send idle, not yet joined."
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby",
+      "value": "0x200",
+      "doc": "Flag 0x200 set, 0x2 clear. 0x2000 is cleared by the join command, 0x800 follows the ready command."
+    },
+    {
+      "id": "leaving",
+      "label": "Leave requested",
+      "value": "0x3000",
+      "doc": "Flags 0x1000 and 0x2000 set."
+    },
+    {
+      "id": "awaiting-data",
+      "label": "In game, needs savegame",
+      "value": "0x4004",
+      "doc": "0x200 cleared, 0x4000 and 0x4 set."
+    },
+    {
+      "id": "uploading",
+      "label": "Uploads savegame",
+      "value": "0x8",
+      "doc": "Host only. Packets are treated as upload commands 8 and 9."
+    },
+    {
+      "id": "data-complete",
+      "label": "Savegame present",
+      "doc": "The client holds the world data and waits for the next start step (flag 4 clear)."
+    },
+    {
+      "id": "awaiting-alloc",
+      "label": "Awaits player allocation",
+      "value": "0x10",
+      "doc": "The client must create its player character before the game starts."
+    },
+    {
+      "id": "allocated",
+      "label": "Player allocated",
+      "doc": "The client created its player character and waits for the go command (flag 0x10 clear)."
+    },
+    {
+      "id": "playing",
+      "label": "Playing",
+      "doc": "Flags 0x20 (ready for the next tick) and 0x40 (sync command held) toggle here.",
+      "machine": "server-packet-dispatch"
+    },
+    {
+      "id": "session-ended",
+      "label": "Server terminates",
+      "doc": "The host asked to leave during the lobby.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "handshake",
+      "event": "accept",
+      "actions": [
+        "flags = slot_index == 0 ? 0x2503 : 0x2103"
+      ],
+      "src": "server.c:1067",
+      "doc": "A new client takes the seat. The first seat makes its client the host."
+    },
+    {
+      "from": "handshake",
+      "to": "lobby",
+      "event": "first-packet",
+      "actions": [
+        "flags = (flags & 0xffffff7d) | 0x200"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "A packet of type 3 is answered with type 3, the connection id and the host marker. Other types get no answer. Flags 0x80 and 0x2 are cleared in both cases.",
+      "src": "server.c:1349"
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "lobby-join",
+      "guard": "(flags & 0x6000) == 0x2000",
+      "actions": [
+        "flags &= ~0x2000"
+      ],
+      "src": "lobbycommands.c:242",
+      "doc": "The client reports that it entered the lobby and sent its player record."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "lobby-ready",
+      "guard": "(flags & 0x6000) == 0 && ready_value",
+      "actions": [
+        "flags |= 0x800"
+      ],
+      "src": "lobbycommands.c:81",
+      "doc": "The player ticks ready in the lobby."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "lobby-ready",
+      "guard": "(flags & 0x6000) == 0",
+      "actions": [
+        "flags &= ~0x800"
+      ],
+      "src": "lobbycommands.c:84",
+      "doc": "The player takes back the ready mark."
+    },
+    {
+      "from": "lobby",
+      "to": "leaving",
+      "event": "lobby-leave",
+      "guard": "(flags & 0x6000) == 0",
+      "actions": [
+        "flags |= 0x3000"
+      ],
+      "src": "lobbycommands.c:277",
+      "doc": "The player leaves the lobby and all others are told."
+    },
+    {
+      "from": "leaving",
+      "to": "session-ended",
+      "event": "reap",
+      "guard": "flags & 0x400",
+      "src": "server.c:370",
+      "doc": "The leaving player is the host, so the whole session ends."
+    },
+    {
+      "from": "leaving",
+      "to": "free",
+      "event": "reap",
+      "actions": [
+        "flags = 0"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:379",
+      "doc": "The leaving player's seat is released for another client."
+    },
+    {
+      "from": "lobby",
+      "to": "awaiting-data",
+      "event": "lobby-end",
+      "actions": [
+        "flags = (flags & 0xfffffdff) | 0x4004"
+      ],
+      "src": "server.c:390",
+      "doc": "The lobby is over and the client now waits for the world data."
+    },
+    {
+      "from": "handshake",
+      "to": "awaiting-data",
+      "event": "lobby-end",
+      "actions": [
+        "flags = (flags & 0xfffffdff) | 0x4004"
+      ],
+      "doc": "The loop at server.c:387 tests bit 1 only.",
+      "src": "server.c:390"
+    },
+    {
+      "from": "awaiting-data",
+      "to": "uploading",
+      "event": "host-selected",
+      "guard": "flags & 0x400",
+      "actions": [
+        "flags |= 8"
+      ],
+      "src": "server.c:455",
+      "doc": "The host is told to upload its savegame to the server."
+    },
+    {
+      "from": "uploading",
+      "to": "awaiting-data",
+      "event": "upload-done",
+      "actions": [
+        "flags &= ~8"
+      ],
+      "src": "server.c:1396",
+      "doc": "The host has sent the whole savegame."
+    },
+    {
+      "from": "awaiting-data",
+      "to": "data-complete",
+      "event": "data-done",
+      "actions": [
+        "flags &= ~4"
+      ],
+      "doc": "The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at server.c:573 without a transfer when g_host_flags & 4 is set.",
+      "src": "server.c:535"
+    },
+    {
+      "from": "data-complete",
+      "to": "awaiting-alloc",
+      "event": "alloc-phase",
+      "guard": "!save_flag4",
+      "actions": [
+        "flags |= 0x10"
+      ],
+      "src": "server.c:596",
+      "doc": "A new game needs every client to create its player character."
+    },
+    {
+      "from": "data-complete",
+      "to": "playing",
+      "event": "go",
+      "guard": "save_flag4",
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:646",
+      "doc": "A saved network game already contains the players, so the client can start at once."
+    },
+    {
+      "from": "awaiting-alloc",
+      "to": "allocated",
+      "event": "alloc-command",
+      "actions": [
+        "flags &= 0xffffff6f"
+      ],
+      "calls": [
+        "srv_QueueCommandForProcessing"
+      ],
+      "src": "server.c:1420",
+      "doc": "The client's player creation command arrived and was queued for execution."
+    },
+    {
+      "from": "allocated",
+      "to": "playing",
+      "event": "go",
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:646",
+      "doc": "The server tells the client that the game begins."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "sysmsg-ready",
+      "actions": [
+        "flags |= 0x20"
+      ],
+      "src": "command.c:5588",
+      "doc": "The client reports that it finished its round start work and is ready for the clock."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "sysmsg-sync",
+      "actions": [
+        "flags |= 0x40"
+      ],
+      "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1695).",
+      "src": "command.c:5592"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "sync-forwarded",
+      "guard": "flags & 0x40",
+      "actions": [
+        "flags &= ~0x40"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:694",
+      "doc": "The server returns the held sync command once every client has sent one, so all clients continue together."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick-start",
+      "guard": "flags & 0x20",
+      "actions": [
+        "flags &= ~0x20"
+      ],
+      "src": "server.c:724",
+      "doc": "All clients are ready, so the ready marks are used up and the clock starts."
+    },
+    {
+      "from": "*",
+      "to": "free",
+      "event": "drop",
+      "actions": [
+        "flags = 0"
+      ],
+      "calls": [
+        "shutdown",
+        "closesocket"
+      ],
+      "doc": "Flag word 0, socket -1, id 0, 0x57 bytes at +0x26420c cleared. Log \"Connection dropped.\".",
+      "src": "server.c:1130"
+    }
+  ],
+  "notes": [
+    "Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.",
+    "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:60, lobbycommands.c:124, lobbycommands.c:271). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
+    "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (server.c:1401).",
+    "After a drop in any phase the calling loop receives -1 and the server thread ends (see server-main-thread-phases)."
+  ]
+}

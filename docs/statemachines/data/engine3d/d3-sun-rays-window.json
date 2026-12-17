@@ -1,0 +1,141 @@
+{
+  "id": "d3-sun-rays-window",
+  "title": "Sun rays after rain",
+  "level": 3,
+  "parent": "d3-daylight-phase",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "On the town map, between 11 and 17 o'clock, when the hourly precipitation table has an entry for this hour and none for the next and the minute is past 30, the sun may break through: with a chance of about one in four per frame a Sonnenstrahlen (sun rays) object is created. The hour is remembered and the rays are stopped after half past the following hour.",
+  "sources": [
+    {
+      "function": "d3_UpdateLightningAndThunder",
+      "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
+      "module": "GOLDTL",
+      "va": "0x00537080",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateCameraAnimAndSunRays",
+      "file": "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c",
+      "module": "GOLDTL",
+      "va": "0x00413380",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "town",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CurrentContextIndex is 0, the town map."
+    },
+    {
+      "name": "clearing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Hour is 11 to 17, the table gm_SnowProbability is nonzero for this hour and zero for the next, and the minute is above 30."
+    },
+    {
+      "name": "lucky",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(0x80) returned more than 0x60."
+    },
+    {
+      "name": "later",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The hour is greater than the remembered hour and the minute is above 30."
+    },
+    {
+      "name": "rays",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "SonnenstrahlenObjekt exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_UpdateLightningAndThunder()",
+      "doc": "Per frame weather pass."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No window",
+      "value": "-1",
+      "doc": "d3_LastStormHour is -1: no clearing hour is remembered."
+    },
+    {
+      "id": "marked",
+      "label": "Clearing hour remembered",
+      "value": "hour",
+      "doc": "The rain is about to end in this hour. Sun rays may already be shining through the clouds."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "frame",
+      "guard": "town && clearing && lucky && !rays",
+      "actions": [
+        "rays = 1"
+      ],
+      "calls": [
+        "CreateSonnenstrahlen"
+      ],
+      "doc": "The weather is clearing and the roll succeeded: the player sees sun rays appear over the town.",
+      "src": "d3_UpdateLightningAndThunder.c:58"
+    },
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "frame",
+      "guard": "town && clearing",
+      "doc": "The weather is clearing but no rays were created this frame (roll failed or they exist already). The hour is remembered anyway.",
+      "src": "d3_UpdateLightningAndThunder.c:60"
+    },
+    {
+      "from": "marked",
+      "to": "none",
+      "event": "frame",
+      "guard": "town && later",
+      "actions": [
+        "rays = 0"
+      ],
+      "calls": [
+        "StopSonnenstrahlen"
+      ],
+      "doc": "An hour has passed since the clearing: the rays fade out and the window is closed.",
+      "src": "d3_UpdateLightningAndThunder.c:65"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "frame",
+      "doc": "Still inside the window, or the player is looking at another scene: nothing changes.",
+      "src": "d3_UpdateLightningAndThunder.c:62"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame",
+      "doc": "No clearing weather, or not on the town map.",
+      "src": "d3_UpdateLightningAndThunder.c:53"
+    }
+  ],
+  "notes": [
+    "The table is named gm_SnowProbability in the reconstruction but is read here for any season, so it is described as precipitation.",
+    "While the object exists and belongs to the active scene, d3_UpdateCameraAnimAndSunRays calls d3_UpdateSunRays for it every frame (line 28).",
+    "CreateSonnenstrahlen and StopSonnenstrahlen are not covered by this machine."
+  ]
+}

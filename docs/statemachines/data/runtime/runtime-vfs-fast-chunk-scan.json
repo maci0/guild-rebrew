@@ -1,0 +1,227 @@
+{
+  "id": "runtime-vfs-fast-chunk-scan",
+  "title": "Fast chunk scan in an asset file",
+  "level": 4,
+  "parent": "runtime-vfs-stream-lifecycle",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunkOffset open such a file and step from chunk to chunk until they meet the chunk with id 0xfab50005, the precomputed (fast) form of the asset. The first function returns the stream positioned inside that chunk, the second returns the file position of the chunk and closes the file.",
+  "sources": [
+    {
+      "function": "vfs_OpenFastChunk",
+      "file": "src/Develop/Units/vfs/vfs_OpenFastChunk.c",
+      "module": "GOLDTL",
+      "va": "0x0044f190",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_SeekFastChunkOffset",
+      "file": "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c",
+      "module": "GOLDTL",
+      "va": "0x0044f010",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_ReadStreamToken",
+      "file": "src/Develop/Units/vfs/vfs_ReadStreamToken.c",
+      "module": "GOLDTL",
+      "va": "0x0044d770",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opens",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_Tfopen(path, \"rb\") returns a stream."
+    },
+    {
+      "name": "token",
+      "role": "input",
+      "type": "int",
+      "init": 45,
+      "values": {
+        "43": "0x2b end of file or end marker",
+        "45": "0x2d chunk with size and id",
+        "39": "0x27 any byte outside 0..0x3a"
+      },
+      "doc": "Next tag byte read from the file."
+    },
+    {
+      "name": "chunk_is_fast",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The id of the current 0x2d chunk is 0xfab50005."
+    },
+    {
+      "name": "want_offset",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "0 for vfs_OpenFastChunk, 1 for vfs_SeekFastChunkOffset."
+    },
+    {
+      "name": "skipped",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Chunks stepped over so far."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not found (null stream or -1)",
+        "1": "stream left open inside the fast chunk",
+        "2": "file offset of the fast chunk returned"
+      },
+      "doc": "Outcome of the scan."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "vfs_OpenFastChunk(path) / vfs_SeekFastChunkOffset(path)",
+      "doc": "The 3D loader looks for the fast chunk of an asset."
+    },
+    {
+      "id": "chunk",
+      "label": "Next tag read",
+      "doc": "vfs_ReadStreamToken delivers the tag byte of the next chunk."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No asset file is being scanned."
+    },
+    {
+      "id": "scanning",
+      "label": "Stepping through chunks",
+      "doc": "The file is open and its 4 byte header was read. Each step reads one tag and either stops or skips the chunk."
+    },
+    {
+      "id": "found",
+      "label": "Fast chunk found",
+      "doc": "The asset has a fast chunk. The loader can read it directly instead of converting the asset.",
+      "kind": "final"
+    },
+    {
+      "id": "missing",
+      "label": "No fast chunk",
+      "doc": "The asset file has no fast chunk or does not exist. The loader has to fall back to its slow path.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "missing",
+      "event": "open",
+      "guard": "!opens",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "vfs_Tfopen"
+      ],
+      "doc": "The asset file cannot be opened.",
+      "src": "vfs_OpenFastChunk.c:28"
+    },
+    {
+      "from": "idle",
+      "to": "scanning",
+      "event": "open",
+      "actions": [
+        "skipped = 0"
+      ],
+      "calls": [
+        "vfs_Tfopen",
+        "vfs_ReadData"
+      ],
+      "doc": "The file is open. Its first four bytes (a file header value that is not checked) are read.",
+      "src": "vfs_OpenFastChunk.c:31"
+    },
+    {
+      "from": "scanning",
+      "to": "found",
+      "event": "chunk",
+      "guard": "token == 0x2d && chunk_is_fast && want_offset",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "vfs_TellStream",
+        "CloseVfsStream"
+      ],
+      "doc": "Offset query: the position taken before the tag is the answer and the file is closed.",
+      "src": "vfs_SeekFastChunkOffset.c:31"
+    },
+    {
+      "from": "scanning",
+      "to": "found",
+      "event": "chunk",
+      "guard": "token == 0x2d && chunk_is_fast",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The stream is handed to the caller, positioned behind the chunk id.",
+      "src": "vfs_OpenFastChunk.c:38"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "chunk",
+      "guard": "token == 0x2d",
+      "actions": [
+        "skipped++"
+      ],
+      "calls": [
+        "vfs_ReadDwordTL",
+        "vfs_fseek"
+      ],
+      "doc": "A chunk with another id is skipped by its size minus the 4 id bytes already read.",
+      "src": "vfs_OpenFastChunk.c:40"
+    },
+    {
+      "from": "scanning",
+      "to": "missing",
+      "event": "chunk",
+      "guard": "token == 0x2b",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "CloseVfsStream"
+      ],
+      "doc": "End of the file or an end tag was reached without meeting the fast chunk. The file is closed.",
+      "src": "vfs_OpenFastChunk.c:44"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "chunk",
+      "actions": [
+        "skipped++"
+      ],
+      "calls": [
+        "vfs_ReadDwordTL",
+        "vfs_fseek"
+      ],
+      "doc": "Any other tag is followed by a size, and that many bytes are skipped.",
+      "src": "vfs_OpenFastChunk.c:48"
+    }
+  ],
+  "notes": [
+    "vfs_ReadStreamToken returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (vfs_ReadStreamToken.c:9 to vfs_ReadStreamToken.c:15).",
+    "The same loop is in vfs_SeekFastChunkOffset.c:24 to vfs_SeekFastChunkOffset.c:43, with failure value -1.",
+    "The only caller found for vfs_OpenFastChunk is d3_LoadFastChunk (Units/m_alloc/d3_LoadFastChunk.c:57). The names of the other tags were not established."
+  ]
+}

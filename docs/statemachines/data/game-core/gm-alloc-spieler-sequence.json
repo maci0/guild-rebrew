@@ -1,0 +1,378 @@
+{
+  "id": "gm-alloc-spieler-sequence",
+  "title": "gm_AllocSpieler creation sequence",
+  "level": 3,
+  "parent": "gm-spieler-slot-lifecycle",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Builds a new character in a slot. After the common fields, the path depends on the requested role: a preset citizen, a new dynasty head, a person generated from tables when no parent pair is known, or a child that inherits from mother and father.",
+  "sources": [
+    {
+      "function": "gm_AllocSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10018850",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocClientSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c",
+      "module": "GOLDTL",
+      "va": "0x0050a7e0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 22,
+      "doc": "Requested role byte."
+    },
+    {
+      "name": "has_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A slot with id 0xffff exists."
+    },
+    {
+      "name": "has_dead",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A slot with role 0xf exists."
+    },
+    {
+      "name": "preset_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A preset character record is available (ahm_InitRandomEntity on the servers)."
+    },
+    {
+      "name": "parents_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Both the mother id and the father id resolve to slots."
+    },
+    {
+      "name": "human_families",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "gm_CurrentHumanFamilyCount."
+    },
+    {
+      "name": "next_family",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_NextNonHumanFamilyId."
+    },
+    {
+      "name": "role",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Role byte stored in the slot."
+    },
+    {
+      "name": "fam",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Family word at +0x50."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 for a slot index, 0xffff for failure."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "find-slot",
+  "states": [
+    {
+      "id": "find-slot",
+      "label": "Find a slot",
+      "doc": "The game looks for an empty slot, and failing that for a dead person's slot to recycle."
+    },
+    {
+      "id": "base-init",
+      "label": "Common fields",
+      "doc": "The slot is cleared and gets its id, full health (100), age, occupation and worker role. Roles 3, 0x10 and 0x13 are marked with rank 2 and a flag at +0x1e8."
+    },
+    {
+      "id": "branch",
+      "label": "Choose creation path",
+      "doc": "The requested role decides how the person is generated.",
+      "kind": "choice"
+    },
+    {
+      "id": "preset-citizen",
+      "label": "Preset citizen",
+      "value": "0x10",
+      "doc": "Role 0x10 asks for one of the prepared characters with fixed name, traits and looks. The role becomes 3."
+    },
+    {
+      "id": "dynasty",
+      "label": "Dynasty head",
+      "value": "0x15",
+      "doc": "Roles 0x15 and 0x16 create the head of a new dynasty through InitNewDynastyEntity (amt_InitRulerEntity on the clients)."
+    },
+    {
+      "id": "common-setup",
+      "label": "Home, gender and parents",
+      "doc": "A building passed in becomes the home (house category 1) or workplace. Gender is given, random, or forced by the worker role or occupation. Then mother and father are looked up."
+    },
+    {
+      "id": "no-parents",
+      "label": "Generate from tables",
+      "doc": "Without a parent pair the 14 abilities are rolled inside the occupation's ranges, the five talents come from the occupation or worker profile, sympathy towards everyone is random and the look class depends on occupation group and chance."
+    },
+    {
+      "id": "family-id",
+      "label": "Assign family",
+      "doc": "The new person gets a family number: a dynasty record for roles 5 to 7, a running number for common people, none for roles from 0xa up.",
+      "kind": "choice",
+      "machine": "gm-family-id-counters"
+    },
+    {
+      "id": "two-parents",
+      "label": "Inherit from parents",
+      "doc": "A child takes religion, piety and look class from the dynasty parent (or the higher ranked one), blends the 14 abilities of both, halves and mixes the talents, joins the father's dynasty if he has one, and starts with high sympathy towards both parents."
+    },
+    {
+      "id": "tail",
+      "label": "Aging and finish",
+      "doc": "A person created older than the adult age loses health reserve for each year above it. Alchemy state is reset and roles 2, 3, 4 and 0x13 get one talent boosted by 42."
+    },
+    {
+      "id": "done",
+      "label": "Slot index returned",
+      "doc": "The person exists and the caller receives the slot index.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "0xffff returned",
+      "doc": "No person could be created. The servers log the reason.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "find-slot",
+      "to": "failed",
+      "event": "step",
+      "guard": "!has_free && !has_dead",
+      "actions": [
+        "ret = 0xffff"
+      ],
+      "doc": "All 768 slots hold living people. The log says 'gm_AllocSpieler: array overflow...'.",
+      "src": "spiel.c:5477"
+    },
+    {
+      "from": "find-slot",
+      "to": "base-init",
+      "event": "step",
+      "doc": "A slot is claimed. A recycled dead slot first lowers the population counter.",
+      "src": "spiel.c:5486"
+    },
+    {
+      "from": "base-init",
+      "to": "branch",
+      "event": "step",
+      "actions": [
+        "role = type"
+      ],
+      "doc": "The blank person has an id and the requested role.",
+      "src": "spiel.c:5523"
+    },
+    {
+      "from": "branch",
+      "to": "preset-citizen",
+      "guard": "type == 0x10 && preset_ok",
+      "actions": [
+        "role = 3"
+      ],
+      "calls": [
+        "ahm_InitRandomEntity"
+      ],
+      "doc": "A prepared character is available and is copied into the slot.",
+      "src": "spiel.c:5578"
+    },
+    {
+      "from": "branch",
+      "to": "dynasty",
+      "guard": "type == 0x15 || type == 0x16",
+      "doc": "A dynasty head is requested.",
+      "src": "spiel.c:5640"
+    },
+    {
+      "from": "branch",
+      "to": "common-setup",
+      "guard": "type == 0x10",
+      "actions": [
+        "role = 3"
+      ],
+      "doc": "No prepared character is left, so the citizen is generated like anyone else, with role 3.",
+      "src": "spiel.c:5638"
+    },
+    {
+      "from": "branch",
+      "to": "common-setup",
+      "doc": "An ordinary person is generated.",
+      "src": "spiel.c:5649"
+    },
+    {
+      "from": "preset-citizen",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "fam = next_family",
+        "next_family++",
+        "ret = 1"
+      ],
+      "doc": "The preset citizen gets a running family number and returns at once, skipping the common tail.",
+      "src": "spiel.c:5636"
+    },
+    {
+      "from": "dynasty",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "InitNewDynastyEntity"
+      ],
+      "doc": "The dynasty setup fills the rest of the record.",
+      "src": "spiel.c:5641"
+    },
+    {
+      "from": "common-setup",
+      "to": "no-parents",
+      "event": "step",
+      "guard": "!parents_found",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_EntityClassCheck",
+        "gm_IsInRange"
+      ],
+      "doc": "Mother or father is unknown, so the person is rolled from the tables.",
+      "src": "spiel.c:5689"
+    },
+    {
+      "from": "common-setup",
+      "to": "two-parents",
+      "event": "step",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "Both parents exist, so this is a birth.",
+      "src": "spiel.c:5858"
+    },
+    {
+      "from": "no-parents",
+      "to": "family-id",
+      "event": "step",
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_RandomStatModifier",
+        "gm_RandomFloat01"
+      ],
+      "doc": "Traits are rolled. If only the father is known the child is still entered in his list of children.",
+      "src": "spiel.c:5791"
+    },
+    {
+      "from": "family-id",
+      "to": "failed",
+      "guard": "(type == 5 || type == 6 || type == 7) && human_families >= 0x10",
+      "actions": [
+        "ret = 0xffff"
+      ],
+      "doc": "A seventeenth dynasty is refused with the log 'gm_CurrentHumanFamilyCount overflow'.",
+      "src": "spiel.c:5799"
+    },
+    {
+      "from": "family-id",
+      "to": "tail",
+      "guard": "type == 5 || type == 6 || type == 7",
+      "actions": [
+        "fam = human_families | 0x8000",
+        "human_families++"
+      ],
+      "doc": "The person founds a dynasty and gets the next of the 16 dynasty records. Bit 0x8000 marks a dynasty family.",
+      "src": "spiel.c:5808"
+    },
+    {
+      "from": "family-id",
+      "to": "tail",
+      "guard": "type >= 0xa",
+      "actions": [
+        "fam = 0x7fff"
+      ],
+      "doc": "Roles from 0xa up belong to no family.",
+      "src": "spiel.c:5812"
+    },
+    {
+      "from": "family-id",
+      "to": "tail",
+      "actions": [
+        "fam = next_family",
+        "next_family++"
+      ],
+      "doc": "A common person gets the next running family number.",
+      "src": "spiel.c:5816"
+    },
+    {
+      "from": "two-parents",
+      "to": "tail",
+      "event": "step",
+      "calls": [
+        "gm_RandomFloat01",
+        "gm_RandomQuadratic",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The child is entered in both parents' lists of children, replacing a dead child's entry if the list is full of dead ones.",
+      "src": "spiel.c:5942"
+    },
+    {
+      "from": "tail",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "ahm_ResetEntityState",
+        "gm_RandomMod"
+      ],
+      "doc": "The finished person is logged with id and name and handed to the caller.",
+      "src": "spiel.c:6039"
+    }
+  ],
+  "notes": [
+    "The model's parents_found input stands for 'mother != 0 && father != 0' at spiel.c:5689.",
+    "gm_AllocSpieler exists only in the servers. The client twin gm_AllocClientSpieler (GOLDTL 0x0050a7e0, 3872 bytes) is SIZE_MISMATCH. Verified from its bytes: the two slot searches (0x0050a7f5, 0x0050a820), the population counter at 0x00773d70, the role 0x10 path through gm_PickUnusedPresetCharacter (0x0050a99f), the role 0x15/0x16 path ending in amt_InitRulerEntity (0x0050b6e9), both parent lookups (0x0050ac9d, 0x0050acb0), the family counters 0x00773d68 and 0x00773d6c with the limit 0x10 (0x0050b4a6), ahm_ResetEntityState (0x0050b674) and the final log string.",
+    "Unverified remainder for the client: the float arithmetic of the ability, talent and health rolls between 0x0050acb0 and 0x0050b650 was not compared instruction by instruction, and the client only head icon calls (gm_FindHeadIconIndex at 0x0050aa69, ch_AssignHeadIcon at 0x0050b65b) and the gm_GetEntityTableEntry call in the dynasty branch (0x0050b4c2) have no counterpart in the server body and are not modelled.",
+    "SERVERDE increments the population counter one statement earlier (spiel.c:5521) and clamps with a negated compare. The behavior is the same."
+  ]
+}

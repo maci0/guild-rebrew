@@ -1,0 +1,267 @@
+{
+  "id": "gebaeude-visit",
+  "title": "Gebaeude (building) visit",
+  "level": 2,
+  "parent": "map-game-rules-economy",
+  "subsystem": "game-rules",
+  "kind": "lifecycle",
+  "summary": "gm_RunGebaeudeVisit takes the player inside a building: it checks entry, plays the door sound, then loops over rooms, loading each interior scene and running the room menu until the player leaves, and finally restores the city view.",
+  "stateVar": "d2_VisitedBuilding",
+  "sources": [
+    {
+      "function": "gm_RunGebaeudeVisit",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
+      "module": "GOLDTL",
+      "va": "0x005a76b0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ChangeBuildingRoom",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
+      "module": "GOLDTL",
+      "va": "0x005a7320",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can_enter",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanEnterGebaeude(building) allows entry."
+    },
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building owner slot +0x27 is the local player."
+    },
+    {
+      "name": "room_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building has a room object of the type stored at building +0x29."
+    },
+    {
+      "name": "scene_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The interior scene of the room is already the active scene (context byte 0xfe)."
+    },
+    {
+      "name": "visited_cleared",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The room menu cleared d2_VisitedBuilding, which means the player walked out."
+    },
+    {
+      "name": "loop_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_RunFrameLoop(gm_RunGebaeudeVisit, 0x67fff) returned nonzero."
+    },
+    {
+      "name": "inside",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding points at the building."
+    },
+    {
+      "name": "door_sound",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "EigenesGebaeudeBetreten_s",
+        "2": "FremdesGeschaeftBetreten_s",
+        "3": "GebaeudeVerlassen_s"
+      },
+      "doc": "Door voice played."
+    }
+  ],
+  "events": [
+    {
+      "id": "visit",
+      "label": "gm_RunGebaeudeVisit(building, room)",
+      "doc": "The player clicks a building entrance in the city view."
+    },
+    {
+      "id": "menu-returns",
+      "label": "Room menu returns",
+      "doc": "The room HUD ended: the player chose another room or the exit."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the visit loop ends."
+    }
+  ],
+  "initial": "outside",
+  "states": [
+    {
+      "id": "outside",
+      "label": "In the city",
+      "doc": "The player is in the city view and no building is being visited."
+    },
+    {
+      "id": "check",
+      "label": "May the player enter?",
+      "kind": "choice",
+      "doc": "Entry can be refused by gm_CanEnterGebaeude, for example for a closed building."
+    },
+    {
+      "id": "loop",
+      "label": "Find the current room",
+      "kind": "choice",
+      "doc": "Top of the visit loop: the room object for the current room type is looked up in the building."
+    },
+    {
+      "id": "room",
+      "label": "Room menu running",
+      "machine": "gebaeude-visit-room-dispatch",
+      "doc": "The interior scene is shown and the menu of this room type runs until the player moves on. The child machine lists the room menus."
+    },
+    {
+      "id": "tick",
+      "label": "Between rooms",
+      "doc": "The room was cleaned up; the loop waits for the frame loop to say whether the visit goes on."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "outside",
+      "to": "check",
+      "event": "visit",
+      "doc": "The player tries to enter a building.",
+      "src": "gm_RunGebaeudeVisit.c:97"
+    },
+    {
+      "from": "check",
+      "to": "outside",
+      "guard": "!can_enter",
+      "actions": [
+        "inside = 0"
+      ],
+      "returns": "0",
+      "doc": "Entry is refused and the player stays in the city.",
+      "src": "gm_RunGebaeudeVisit.c:111"
+    },
+    {
+      "from": "check",
+      "to": "loop",
+      "actions": [
+        "door_sound = own_building ? 1 : 2"
+      ],
+      "calls": [
+        "d2_ResetUiInputAndBounds",
+        "sv_ResetSelectionState",
+        "sb_PlayVoice",
+        "sb_LoadBuildingVoiceBanks"
+      ],
+      "doc": "The camera position is saved, selections are cleared and a door sound plays: one voice for an own building, another for a foreign business.",
+      "src": "gm_RunGebaeudeVisit.c:133"
+    },
+    {
+      "from": "loop",
+      "to": "room",
+      "guard": "room_found && scene_ready",
+      "actions": [
+        "inside = 1"
+      ],
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The room scene is already loaded, so the menu starts without a scene change.",
+      "src": "gm_RunGebaeudeVisit.c:148"
+    },
+    {
+      "from": "loop",
+      "to": "room",
+      "guard": "room_found",
+      "actions": [
+        "inside = 1"
+      ],
+      "calls": [
+        "init_LoadObjektScene",
+        "d3_SelectSceneContext",
+        "d3_InitUniverse",
+        "ch_PreloadBuildingMotions",
+        "d3_SetupInteriorScene"
+      ],
+      "doc": "The interior scene of the room is loaded and made current, the camera is placed, and in a foreign workshop the visitor camera spot is used. Then the menu starts.",
+      "src": "gm_RunGebaeudeVisit.c:13"
+    },
+    {
+      "from": "loop",
+      "to": "tick",
+      "doc": "No room of the wanted type exists; the loop idles for a frame.",
+      "src": "gm_RunGebaeudeVisit.c:146"
+    },
+    {
+      "from": "room",
+      "to": "tick",
+      "event": "menu-returns",
+      "guard": "visited_cleared",
+      "actions": [
+        "inside = 0"
+      ],
+      "calls": [
+        "evt_RequestScriptExit",
+        "d3_CleanupBuildingScene",
+        "d3_DeinitUniverse"
+      ],
+      "doc": "The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close.",
+      "src": "gm_RunGebaeudeVisit.c:375"
+    },
+    {
+      "from": "room",
+      "to": "tick",
+      "event": "menu-returns",
+      "calls": [
+        "gm_ChangeBuildingRoom",
+        "evt_RequestScriptExit",
+        "d3_CleanupBuildingScene"
+      ],
+      "doc": "The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
+      "src": "gm_RunGebaeudeVisit.c:372"
+    },
+    {
+      "from": "tick",
+      "to": "loop",
+      "event": "frame",
+      "guard": "loop_alive",
+      "doc": "The visit continues with the next room.",
+      "src": "gm_RunGebaeudeVisit.c:379"
+    },
+    {
+      "from": "tick",
+      "to": "outside",
+      "event": "frame",
+      "actions": [
+        "inside = 0",
+        "door_sound = 3"
+      ],
+      "calls": [
+        "d3snd_FreeObjectSoundBanks",
+        "d3_SelectSceneContext",
+        "d3_ResetWorldSceneState",
+        "sb_PlayVoice"
+      ],
+      "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",
+      "src": "gm_RunGebaeudeVisit.c:398"
+    }
+  ],
+  "notes": [
+    "The scene load is also forced when the context byte is 0xff or the per context flag at VISIT_FLAGS is set.",
+    "VISIT_MSG, VISIT_FLAGS and VISIT_STRIDE differ per edition (GoldTL 0x7746d0, 0x1043695, 0x3dc; GOLDDETL 0x71d7ec, 0xfe8595, 0x3dc; GOLD 0x6f2314, 0xfd7f75, 0x3e0).",
+    "gm_ChangeBuildingRoom is called while the menu runs, by d2_UpdateBuildingCameraAndUi and by the ground plan (d2_UpdateBuildingGroundplan). It takes either a room type or the number of a state 2 room object, and leaves the menu by setting d2_DialogCloseRequested to the current frame loop depth.",
+    "Called from d2_RunWorldHudLoop."
+  ]
+}

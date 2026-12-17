@@ -1,0 +1,402 @@
+{
+  "id": "map-ui-intrigue",
+  "title": "Orders and intrigue dialogs",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Orders and intrigue dialogs: the 12 machines of this part of the game and what activates them. The player opens an order against or for another person, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_RunAlternLassenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058f6a0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RunBeatupDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeatupDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005bf9e0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBeweiseFaelschenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x00589d00",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBeweiseSichtenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005da250",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartEinbruchTargetSelect.c",
+      "function": "d2_StartEinbruchTargetSelect",
+      "module": "GOLDTL",
+      "va": "0x005ad5a0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunDivorceAction",
+      "file": "src/Develop/Units/d2.v1/d2_RunDivorceAction.c",
+      "module": "GOLDTL",
+      "va": "0x005d52d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunErpressungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunErpressungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d5930",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunGegenspionageDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d7640",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c",
+      "function": "d2_StartEntfuehrungDialog",
+      "module": "GOLDTL",
+      "va": "0x005ae960",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunAction0x35Dialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c0d90",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenVerhoerDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005db460",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBlutracheDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e5a50",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-altern-lassen-dialog",
+      "label": "Altern lassen dialog",
+      "doc": "The player opens an order against or for another person: Altern lassen (age a person) dialog."
+    },
+    {
+      "id": "to-ui-d2-beatup-dialog",
+      "label": "Beat up order dialog",
+      "doc": "The player opens an order against or for another person: Beat up order dialog."
+    },
+    {
+      "id": "to-ui-d2-beweise-faelschen-dialog",
+      "label": "Beweise faelschen dialog",
+      "doc": "The player opens an order against or for another person: Beweise faelschen (forge evidence) dialog."
+    },
+    {
+      "id": "to-ui-d2-beweise-sichten-dialog",
+      "label": "Beweise sichten dialog",
+      "doc": "The player opens an order against or for another person: Beweise sichten (review evidence) dialog."
+    },
+    {
+      "id": "to-ui-d2-target-select-launch",
+      "label": "Building action target pickers",
+      "doc": "The player opens an order against or for another person: Building action target pickers."
+    },
+    {
+      "id": "to-ui-d2-divorce-action",
+      "label": "Divorce action",
+      "doc": "The player opens an order against or for another person: Divorce action."
+    },
+    {
+      "id": "to-ui-d2-erpressung-dialog",
+      "label": "Erpressung dialog",
+      "doc": "The player opens an order against or for another person: Erpressung (blackmail) dialog."
+    },
+    {
+      "id": "to-ui-d2-gegenspionage-dialog",
+      "label": "Gegenspionage order",
+      "doc": "The player opens an order against or for another person: Gegenspionage (counter espionage) order."
+    },
+    {
+      "id": "to-ui-d2-entfuehrung-start",
+      "label": "Kidnapping action start",
+      "doc": "The player opens an order against or for another person: Kidnapping action start."
+    },
+    {
+      "id": "to-ui-d2-action-0x35-dialog",
+      "label": "Pamphlet order dialog, action 0x35",
+      "doc": "The player opens an order against or for another person: Pamphlet (smear campaign) order dialog, action 0x35."
+    },
+    {
+      "id": "to-ui-d2-verhoer-dialog",
+      "label": "Verhoer privilege dialog",
+      "doc": "The player opens an order against or for another person: Verhoer (interrogation) privilege dialog."
+    },
+    {
+      "id": "to-ui-d2-blutrache-curse-dialog",
+      "label": "Zigeuner Blutrache dialog",
+      "doc": "The player opens an order against or for another person: Zigeuner Blutrache (curse) dialog."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-altern-lassen-dialog",
+      "label": "Altern lassen dialog",
+      "doc": "Graveyard order: pick a target person, then confirm in a two button dialog. Confirm needs 4 action points and one selected worker, sends packet type 0x89 and waits for the command before closing.",
+      "machine": "ui-d2-altern-lassen-dialog"
+    },
+    {
+      "id": "ui-d2-beatup-dialog",
+      "label": "Beat up order dialog",
+      "doc": "Scroll dialog (misc\\perga_rolle) that orders a beating of a person, action type 0x1a, HE_PRUEGEL (beating). The price is 0.85 percent of the player's wealth, halved with privilege 0x1b. Four prechecks can end it with a message box.",
+      "machine": "ui-d2-beatup-dialog"
+    },
+    {
+      "id": "ui-d2-beweise-faelschen-dialog",
+      "label": "Beweise faelschen dialog",
+      "doc": "Domizil cabinet order: pick a target person, choose one of three quality levels on a gauge and confirm. Price is 1, 1.5 or 2 percent of the combined wealth, action points are n, 1.5n or 2n with n = role level / 3 + 2. Confirm sends packet type 0x99.",
+      "machine": "ui-d2-beweise-faelschen-dialog"
+    },
+    {
+      "id": "ui-d2-beweise-sichten-dialog",
+      "label": "Beweise sichten dialog",
+      "doc": "Privilege handler that lists every person the actor holds evidence against as a card with counts. A click on a card opens the evidence details, from where a court trial can be started. Non player actors skip the UI and start the trial directly.",
+      "machine": "ui-d2-beweise-sichten-dialog"
+    },
+    {
+      "id": "ui-d2-target-select-launch",
+      "label": "Building action target pickers",
+      "doc": "Entry points of building actions that first need a target. Each one refuses when the building's owner is blocked, then opens a picker with its own filter and hands the pick to its own follow up dialog. Afterwards the HUD is restored.",
+      "machine": "ui-d2-target-select-launch"
+    },
+    {
+      "id": "ui-d2-divorce-action",
+      "label": "Divorce action",
+      "doc": "Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth.",
+      "machine": "ui-d2-divorce-action"
+    },
+    {
+      "id": "ui-d2-erpressung-dialog",
+      "label": "Erpressung dialog",
+      "doc": "Blackmail action. A computer character rolls against the evidence it holds and either sends the blackmail or loses favour. A player gets a list of persons with known crimes and picks a victim.",
+      "machine": "ui-d2-erpressung-dialog"
+    },
+    {
+      "id": "ui-d2-gegenspionage-dialog",
+      "label": "Gegenspionage order",
+      "doc": "Office privilege that sets the two subordinate office holders on a spy hunt. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly.",
+      "machine": "ui-d2-gegenspionage-dialog"
+    },
+    {
+      "id": "ui-d2-entfuehrung-start",
+      "label": "Kidnapping action start",
+      "doc": "Entry point of the Entfuehrung (kidnapping) action of a building. It refuses while the building already runs a kidnapping or still holds a prisoner, cancels stale holding actions, then opens the person picker and the kidnapping dialog.",
+      "machine": "ui-d2-entfuehrung-start"
+    },
+    {
+      "id": "ui-d2-action-0x35-dialog",
+      "label": "Pamphlet order dialog, action 0x35",
+      "doc": "The player orders a pamphlet that lowers the town's opinion of another person. Scroll dialog (misc\\perga_rolle) that starts action 0x35, HE_PAMPHLET, after five prechecks. The accept button sends the packet with a random value below 0x1d.",
+      "machine": "ui-d2-action-0x35-dialog"
+    },
+    {
+      "id": "ui-d2-verhoer-dialog",
+      "label": "Verhoer privilege dialog",
+      "doc": "An office holder has another office holder interrogated and gets a hold over him for a day.",
+      "machine": "ui-d2-verhoer-dialog"
+    },
+    {
+      "id": "ui-d2-blutrache-curse-dialog",
+      "label": "Zigeuner Blutrache dialog",
+      "doc": "Fortune teller order (form Locations\\zigeuner\\blutrache): pick a target person, choose a curse level on a six step gauge limited by the building's slot capacity, and confirm.",
+      "machine": "ui-d2-blutrache-curse-dialog"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-altern-lassen-dialog",
+      "event": "to-ui-d2-altern-lassen-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-altern-lassen-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Altern lassen dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-beatup-dialog",
+      "event": "to-ui-d2-beatup-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-beatup-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Beat up order dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-beweise-faelschen-dialog",
+      "event": "to-ui-d2-beweise-faelschen-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-beweise-faelschen-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Beweise faelschen dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-beweise-sichten-dialog",
+      "event": "to-ui-d2-beweise-sichten-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-beweise-sichten-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Beweise sichten dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-target-select-launch",
+      "event": "to-ui-d2-target-select-launch",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-target-select-launch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Building action target pickers has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-divorce-action",
+      "event": "to-ui-d2-divorce-action",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-divorce-action",
+      "to": "idle",
+      "event": "done",
+      "doc": "Divorce action has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-erpressung-dialog",
+      "event": "to-ui-d2-erpressung-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-erpressung-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Erpressung dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-gegenspionage-dialog",
+      "event": "to-ui-d2-gegenspionage-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-gegenspionage-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Gegenspionage order has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-entfuehrung-start",
+      "event": "to-ui-d2-entfuehrung-start",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-entfuehrung-start",
+      "to": "idle",
+      "event": "done",
+      "doc": "Kidnapping action start has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-action-0x35-dialog",
+      "event": "to-ui-d2-action-0x35-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-action-0x35-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Pamphlet order dialog, action 0x35 has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-verhoer-dialog",
+      "event": "to-ui-d2-verhoer-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-verhoer-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Verhoer privilege dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-blutrache-curse-dialog",
+      "event": "to-ui-d2-blutrache-curse-dialog",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "ui-d2-blutrache-curse-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Zigeuner Blutrache dialog has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

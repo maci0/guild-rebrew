@@ -1,0 +1,382 @@
+{
+  "id": "he-run-umland-patrol",
+  "title": "Umland (countryside) patrol action (kind 101)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "kind": "fsm",
+  "summary": "Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 24 hours and then return. During the patrol a rival patrol action of another house at the same point can trigger a fight cutscene. Kind 0x65 is HE_UMLAND_PATROL (countryside patrol) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c",
+      "function": "he_RunUmlandPatrol",
+      "module": "GOLDTL",
+      "va": "0x00554170",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78. Blocks every state body; with -2 it frees the record at once."
+    },
+    {
+      "name": "walking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At least one member's scene object still has a running character action (+0x128 != 0)."
+    },
+    {
+      "name": "patrol_over",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTime is later than +0x44 + 24 hours."
+    },
+    {
+      "name": "rival_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of kind 0x48 with the same point name at +0xac and a different house exists."
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(2) != 0."
+    },
+    {
+      "name": "packet_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(+0xd8) is nonzero."
+    },
+    {
+      "name": "packet_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult(+0xd8) is not null."
+    },
+    {
+      "name": "cutscene_running",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cut_FindCutsceneById(+0xd4) != 0."
+    },
+    {
+      "name": "fights",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Fight cutscene packets staged."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Run handler call",
+      "doc": "One call of the Run function for this action record, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state := -1",
+      "doc": "An outside writer (cm_SendSetHE(-1) or a cancel command) sets action_state to -1."
+    },
+    {
+      "id": "abort",
+      "label": "action_state := -2",
+      "doc": "An outside writer sets action_state to -2 (abort request)."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 March out",
+      "value": "0",
+      "doc": "A patrol of up to six men has been ordered into the countryside and is about to leave."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for arrival",
+      "value": "1",
+      "doc": "The patrol is walking to its patrol point."
+    },
+    {
+      "id": "s2",
+      "label": "2 Patrol",
+      "value": "2",
+      "doc": "The patrol is on duty at its point and watches for a rival band there."
+    },
+    {
+      "id": "s3",
+      "label": "3 Await fight packet",
+      "value": "3",
+      "doc": "A clash with a rival band was triggered and the game is waiting for the fight scene to be set up."
+    },
+    {
+      "id": "s4",
+      "label": "4 Fight cutscene",
+      "value": "4",
+      "doc": "The clash is being played out as a cutscene."
+    },
+    {
+      "id": "s5",
+      "label": "5 Return",
+      "value": "5",
+      "doc": "Duty is over and the patrol is sent home."
+    },
+    {
+      "id": "m2",
+      "label": "-2 Abort requested",
+      "value": "-2",
+      "doc": "The patrol was ordered to break off immediately."
+    },
+    {
+      "id": "m1",
+      "label": "-1 End",
+      "value": "-1",
+      "doc": "The patrol has finished and only the record is left to remove."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action record is released and the action no longer exists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "m1",
+      "event": "cancel",
+      "src": "0x005541bb",
+      "doc": "The patrol is ended from outside or by its own return step."
+    },
+    {
+      "from": "*",
+      "to": "m2",
+      "event": "abort",
+      "src": "0x0055418a",
+      "doc": "The patrol is ordered to break off at once."
+    },
+    {
+      "from": "m2",
+      "to": "freed",
+      "event": "step",
+      "guard": "hold",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00554196",
+      "doc": "The patrol is on hold while it is broken off, so it is dropped without sending anyone home."
+    },
+    {
+      "from": "m2",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "The patrol breaks off: the men are released, sent home, and the patrol is removed in the same step. action_state is set to 5 and the case 5 body runs in the same call (members released and sent home), then he_FreeAction instead of cm_SendSetHE(-1).",
+      "src": "0x0055471b"
+    },
+    {
+      "from": "m1",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x005541c1",
+      "doc": "The finished patrol is removed."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The men are committed to the patrol and walk out to the patrol point. Each of the 6 members with a scene object gets the action slot and walks to the point (tag \"Patrol\"). Due = now + 5 minutes, cm_SendSetHE(1).",
+      "src": "0x0055431c"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!hold && walking",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Some men are still on the way; wait a little longer. Due = now + 4 minutes, cm_SendSetHE(1).",
+      "src": "0x0055430a"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Everyone has arrived and the duty period starts now. +0x44 = now (patrol start), due = now + 10 minutes, cm_SendSetHE(2).",
+      "src": "0x005542f1"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "step",
+      "guard": "!hold && patrol_over",
+      "calls": [
+        "gm_AddTime",
+        "gm_CompareGameTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The duty period is over without incident and the patrol turns for home. Due = now + 2 minutes, cm_SendSetHE(5).",
+      "src": "0x00554388"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "step",
+      "guard": "!hold && rival_found && coin",
+      "actions": [
+        "fights++"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_RandomMod",
+        "cm_EnqueueStagedPacket",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "A rival band of another house holds the same point and a coin toss comes up fight: a fight cutscene is requested. Stages a kind 3 cutscene packet (sub type 0xa2, mode 2, flag byte 4) with both houses and both member lists, start now + 30 hours. Packet id to +0xd8, action_state = 3 written directly, due = now + 10 minutes, cm_SendSetHE(3).",
+      "src": "0x0055459e"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "gm_AddTime",
+        "d3_FindSceneObject",
+        "d3_TransformPoint",
+        "he_CharacterBehavior",
+        "cm_SendSetHE"
+      ],
+      "doc": "Nothing happens; the men mill around the point and the patrol checks again later. Due = now + 10 minutes. In scene context 0 the members get new idle behavior around the point. cm_SendSetHE(2).",
+      "src": "0x0055461b"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "step",
+      "guard": "!hold && !packet_done",
+      "calls": [
+        "gm_AddTime",
+        "cm_GetCommandStatus",
+        "cm_SendSetHE"
+      ],
+      "doc": "The fight scene is not ready yet; keep waiting. Due = now + 1 minute, cm_SendSetHE(3).",
+      "src": "0x00554640"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "step",
+      "guard": "!hold && packet_result",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_SendSetHE"
+      ],
+      "doc": "The fight scene was created and is now running. +0xd4 = cutscene id from the result, cm_SendSetHE(4).",
+      "src": "0x00554664"
+    },
+    {
+      "from": "s3",
+      "to": "s5",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_SendSetHE"
+      ],
+      "doc": "The fight scene could not be created, so the patrol goes home. No result: cm_SendSetHE(5).",
+      "src": "0x0055465b"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "step",
+      "guard": "!hold && cutscene_running",
+      "calls": [
+        "gm_AddTime",
+        "cut_FindCutsceneById",
+        "cm_SendSetHE"
+      ],
+      "doc": "The fight is still going on; check again later. Due = now + 5 minutes, cm_SendSetHE(4).",
+      "src": "0x0055468f"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "0x0055465b",
+      "doc": "The fight is finished and the patrol goes home."
+    },
+    {
+      "from": "s5",
+      "to": "m1",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The men are released for other work and walk back to where they came from; the patrol then ends. Each member's action slot is cleared and it walks to the target stored at +0xcc / +0xd0. Due = now + 2 minutes, cm_SendSetHE(-1).",
+      "src": "0x0055472e"
+    }
+  ],
+  "notes": [
+    "SIZE_MISMATCH in GOLDTL 0x00554170 and GOLDDETL 0x0053a520; no GOLD address is recorded. All transitions were read from GOLDTL native code (jump table 0x0055474c).",
+    "The rival search asks for actions of kind 0x48 (he_StartHandlungSearch(1, 0, 0x48), 0x005543a1), which is the kind registered for he_RunUeberfall, while this handler is registered for kind 101 (he_RegisterEventHandlers.c:219). Whether the two handler tables share kind numbers was not checked.",
+    "Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.",
+    "The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice."
+  ],
+  "subsystem": "actions",
+  "findings": [
+    "The C body differs from native code in state 3: the C tests the command result inverted (he_RunUmlandPatrol.c:200). Native code at 0x00554656 goes to state 5 on a null result and to state 4 otherwise, which is what this machine shows."
+  ]
+}

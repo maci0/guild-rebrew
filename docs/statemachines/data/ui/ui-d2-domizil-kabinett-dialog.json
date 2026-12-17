@@ -1,0 +1,134 @@
+{
+  "id": "ui-d2-domizil-kabinett-dialog",
+  "title": "Domizil cabinet busy dialog",
+  "level": 3,
+  "parent": "ui-d2-domizil-kabinett-menu",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shown instead of the cabinet contacts while the cabinet record has a pending entry (field +0x1c). Confirming costs the amount stored in field +0x20 and clears both fields.",
+  "sources": [
+    {
+      "function": "d2_RunDomizilKabinettDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunDomizilKabinettDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058acb0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(local player, cost) == 1."
+    },
+    {
+      "name": "cleared",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Fields +0x1c and +0x20 were reset to 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunDomizilKabinettDialog(unused, p)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-ok",
+      "label": "First item of text 0x407e",
+      "doc": "The player presses the OK entry."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Second item of text 0x407e",
+      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "ask",
+      "label": "Question shown",
+      "doc": "Form Locations\\Domizil\\kabinett with text 0x407d, which names text 0x4171 and the cost."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The form is destroyed and the camera mode ends."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ask",
+      "event": "open",
+      "actions": [
+        "cleared = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_InitWindowBounds"
+      ],
+      "doc": "The player clicked something in the room while the cabinet was busy.",
+      "src": "d2_RunDomizilKabinettDialog.c:42"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-ok",
+      "guard": "can_pay",
+      "actions": [
+        "cleared = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "gm_ModifyHealth",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing.",
+      "src": "d2_RunDomizilKabinettDialog.c:60"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-ok",
+      "doc": "The player cannot pay the cost, so the question stays.",
+      "src": "d2_RunDomizilKabinettDialog.c:60"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-cancel",
+      "doc": "The player presses the cancel button.",
+      "src": "d2_RunDomizilKabinettDialog.c:76"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunDomizilKabinettDialog.c:55"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "What the pending entry is (a running poison or spy action, by the contacts of the menu) is not visible in this file. The cost is in action points: gm_ModifyHealth changes field +0x194.",
+    "The wait loop calls main_RunFrameLoop(0, 0x20007). Loop flags 0x677c7."
+  ]
+}

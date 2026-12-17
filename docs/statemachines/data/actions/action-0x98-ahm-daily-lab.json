@@ -1,0 +1,225 @@
+{
+  "id": "action-0x98-ahm-daily-lab",
+  "title": "Action 0x98 alchemist daily lab roll",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs kind 0x98, registered by he_RegisterAhmHandlers (Ahm: the alchemist profession of the add-on) and re-created by he_EnsureAhmAction0x98. Once per day, at a random minute inside the opening hours, it either triggers a lab event (he_TriggerAhmLabEvent) or drifts the owner's lab value by a random amount that depends on the progress class from he_GetActionProgress. The state stays 0; a flag at +0xac requests a reset roll instead.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAhmAction0x98.c",
+      "function": "he_RunAhmAction0x98",
+      "module": "GOLDTL",
+      "va": "0x005764f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAhmAction0x98.c",
+      "function": "he_StartAhmAction0x98",
+      "module": "GOLDTL",
+      "va": "0x00576400",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a replica and does not drive the action."
+    },
+    {
+      "name": "owner_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Owner record found and ahm_CheckFlag(owner) != 0."
+    },
+    {
+      "name": "reset_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_ac (+0xac) != 0. Cleared by the handler after use."
+    },
+    {
+      "name": "event_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "(gm_RandomFloat01() + 1) * 0.25 > lab value at *(home_building + 0x65) + 4."
+    },
+    {
+      "name": "progress",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return of he_GetActionProgress(home building, ..., 1).",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "days",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Daily rolls made."
+    },
+    {
+      "name": "lab_events",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "he_TriggerAhmLabEvent calls."
+    },
+    {
+      "name": "drift_sign",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sign of the last value drift: -1 for progress 1 to 4, +1 otherwise."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Daily roll",
+      "value": "0",
+      "doc": "The alchemist's lab waits for its daily moment of luck or trouble during opening hours. due_time = next day, random hour inside gm_BuildingOpenHours..gm_BuildingCloseHours of the next season index, minute 0, 15, 30 or 45."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The owner is gone or no longer an alchemist, so the lab has no more daily events. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The owner of the lab no longer exists. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The lab no longer changes from day to day. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAhmAction0x98.c:36",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!owner_ok",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAhmAction0x98.c:41",
+      "doc": "The owner is gone or is no longer an alchemist. The daily lab roll stops for good."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "reset_pending",
+      "actions": [
+        "reset_pending = 0",
+        "days++"
+      ],
+      "calls": [
+        "ahm_SendSetFloatValue",
+        "cm_SendSetHE"
+      ],
+      "doc": "The lab starts over with a fresh random value instead of the daily drift. Sets the value to (rand + 1) * 0.25. Who requests the reset was not traced.",
+      "src": "he_RunAhmAction0x98.c:53"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "event_roll",
+      "actions": [
+        "lab_events++",
+        "days++"
+      ],
+      "calls": [
+        "he_GetActionProgress",
+        "he_TriggerAhmLabEvent",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAhmAction0x98.c:59",
+      "doc": "Today the lab produces an incident instead of a quiet drift: he_TriggerAhmLabEvent decides what happens. Its content was not read."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "drift_sign = (progress >= 1 && progress <= 4) ? -1 : 1",
+        "days++"
+      ],
+      "calls": [
+        "he_GetActionProgress",
+        "ahm_SendSetFloatValue",
+        "cm_SendSetHE"
+      ],
+      "doc": "Delta: progress 1: -(rand + 1) * 0.1. 2: -(rand * 0.15 + 0.1). 3 or 4: -(rand * 0.2 + 0.1). Other: rand * 0.15 + 0.05.",
+      "src": "he_RunAhmAction0x98.c:78"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x98 is not checked for a dead owner."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAhmAction0x98.c:33",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAhmAction0x98.c:33",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "Who sets +0xac to nonzero was not traced. he_GetActionProgress is in the parent agent's file list."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "duel-challenge-action",
+  "title": "Insult action (Beleidigung, may lead to a duel)",
+  "level": 3,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_RunDuelChallengeAction insults a person, which may lead to a duel. AI persons send the insult (action 0x47, HE_BELEIDIGUNG) at once, human players pick an opponent and continue in d2_ShowDuelChallengeDialog.",
+  "sources": [
+    {
+      "function": "gm_RunDuelChallengeAction",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c",
+      "module": "GOLDTL",
+      "va": "0x005d6030",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "values": {
+        "6": "local player",
+        "7": "other human player"
+      },
+      "min": 0,
+      "max": 20,
+      "doc": "Entity state byte +2: who controls the challenger."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AI: the opponent named at request + 0x214 exists."
+    },
+    {
+      "name": "picked_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Player: the picker returned a person whose +0x1c8 has flag 0x400, which the challenge dialog sets when a challenge was issued."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "2": "no challenge",
+        "16": "0x10 AI sent",
+        "96": "0x60 target missing",
+        "129": "0x81 challenge placed"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "gm_RunDuelChallengeAction(actor, request)",
+      "doc": "The privilege of insult (Beleidigung) is activated."
+    },
+    {
+      "id": "picker-closed",
+      "label": "d2_OpenTargetPicker returns",
+      "doc": "The player finished or left the opponent picker and its challenge dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No challenge is being issued."
+    },
+    {
+      "id": "entry",
+      "label": "AI or human?",
+      "kind": "choice",
+      "doc": "AI persons challenge directly; human players choose an opponent on screen."
+    },
+    {
+      "id": "picker",
+      "label": "Opponent picker open",
+      "doc": "The player picks an opponent (title text 0x1d66); the picker then runs d2_ShowDuelChallengeDialog for the choice."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action ended; the code tells the caller whether a challenge went out."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "entry",
+      "event": "run",
+      "doc": "A person decides to insult someone, which may lead to a duel.",
+      "src": "gm_RunDuelChallengeAction.c:38"
+    },
+    {
+      "from": "done",
+      "to": "entry",
+      "event": "run",
+      "doc": "The privilege of insult (Beleidigung) is invoked again.",
+      "src": "gm_RunDuelChallengeAction.c:38"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "kind != 6 && kind != 7 && !target_found",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "returns": "0x60",
+      "doc": "The AI opponent no longer exists; 0x60 reports a bad target.",
+      "src": "gm_RunDuelChallengeAction.c:52"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "kind != 6 && kind != 7",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestModifyHealth"
+      ],
+      "returns": "0x10",
+      "doc": "The AI challenger sends the challenge with two random insult texts (0x1d6d + rand(9), 0x1d76 + rand(9)) and pays 2 points.",
+      "src": "gm_RunDuelChallengeAction.c:74"
+    },
+    {
+      "from": "entry",
+      "to": "picker",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "A human challenger is shown the opponent picker.",
+      "src": "gm_RunDuelChallengeAction.c:83"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picker-closed",
+      "guard": "picked_flag",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "returns": "0x81",
+      "doc": "A challenge was issued in the dialog; 0x81 marks the privilege as used.",
+      "src": "gm_RunDuelChallengeAction.c:85"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picker-closed",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "doc": "The player left without challenging anyone; the privilege stays available.",
+      "src": "gm_RunDuelChallengeAction.c:87"
+    }
+  ],
+  "notes": [
+    "NEAR_MATCHING in GOLD and GOLDDETL, RELOC in GoldTL; the GoldTL body is the evidence.",
+    "That flag 0x400 of +0x1c8 is set by the challenge dialog is inferred from this test; the dialog was not read."
+  ]
+}

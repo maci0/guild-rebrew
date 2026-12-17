@@ -1,0 +1,518 @@
+{
+  "id": "action-city-population-event",
+  "title": "Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a homeless non-player character, or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.",
+  "stateVar": "((HE_ACTION_RECORD*) p)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c",
+      "function": "he_RunCityPopulationEvent",
+      "module": "GOLDTL",
+      "va": "0x00556170",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x6d.c",
+      "function": "he_InitAction0x6d",
+      "module": "GOLDTL",
+      "va": "0x00556110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): the record is a replica on a peer that does not drive the action."
+    },
+    {
+      "name": "stat_low",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Float 3 of the gm_GetCityStatsSummary buffer is below 0.1. Selects the immigration branch."
+    },
+    {
+      "name": "stat_high",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Float 3 of the gm_GetCityStatsSummary buffer is above 0.3. Selects the death branch. Read only when stat_low is 0."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "Hour of gm_GameTime (word at gm_GameTime+4)."
+    },
+    {
+      "name": "roll_hit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() > chance threshold at +0xb0. On a miss the threshold drops by the step at +0xb4 and the state repeats one hour later."
+    },
+    {
+      "name": "alloc_status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "cm_GetCommandStatus of the cm_RequestAllocSpieler command stored at +0xb8."
+    },
+    {
+      "name": "alloc_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult returned a non-null character record."
+    },
+    {
+      "name": "victim_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 6 scan of 0x300 entity slots found a used, alive slot of kind 0 whose field +0x16c is 0."
+    },
+    {
+      "name": "due_minutes",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1439,
+      "doc": "Hour and minute of the due time (+0x56, +0x58) as minutes of the day. Only state 7 reads the hour."
+    },
+    {
+      "name": "changes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "+0xac: inhabitants added or killed in this cycle. Divides the threshold step in state 1 (step = f / (changes + 2))."
+    },
+    {
+      "name": "immigrants",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Characters created by state 3."
+    },
+    {
+      "name": "deaths",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Entities given -2000 health by state 6."
+    },
+    {
+      "name": "rehousing_passes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Runs of the state 7 residence search."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_InitAction0x6d()",
+      "doc": "Create handler called from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid."
+    },
+    {
+      "id": "set-he-cancel",
+      "label": "cm_ExSetHE with mode -1",
+      "doc": "Another function cancels the record with cm_SendSetHE(-1)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The town's population cycle has been requested but not set up yet. he_CreateEventFromRequest wrote action_state = 0 and is about to call the create handler."
+    },
+    {
+      "id": "s0",
+      "label": "0 Start of cycle",
+      "value": "0",
+      "doc": "A new population cycle begins. The per-cycle counters are cleared before the town is evaluated."
+    },
+    {
+      "id": "s1",
+      "label": "1 Evaluate city statistics",
+      "value": "1",
+      "doc": "The handler reads the town statistics and decides whether the town should grow, shrink or only rehouse people this cycle."
+    },
+    {
+      "id": "s2",
+      "label": "2 Immigration rolls",
+      "value": "2",
+      "doc": "One roll per hour until 20:00."
+    },
+    {
+      "id": "s3",
+      "label": "3 Wait for new character",
+      "value": "3",
+      "doc": "Polls the cm_RequestAllocSpieler command once per second."
+    },
+    {
+      "id": "s6",
+      "label": "6 Death rolls",
+      "value": "6",
+      "doc": "One roll per hour until 20:00."
+    },
+    {
+      "id": "s7",
+      "label": "7 Rehousing pass",
+      "value": "7",
+      "doc": "Every 10 minutes: gives one homeless entity a Wohnsitz (residence), until the due hour reaches 22."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action is over or was cancelled. The next dispatch only cleans up and frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled by framework",
+      "value": "-2",
+      "doc": "The framework cancelled the action because its owner entity is gone. The next dispatch cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action record slot is empty again and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "!replica",
+      "actions": [
+        "changes = 0"
+      ],
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0).",
+      "src": "he_InitAction0x6d.c:16"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "doc": "Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE.",
+      "src": "he_InitAction0x6d.c:12"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "set-he-cancel",
+      "doc": "No code in he_RunCityPopulationEvent sends -1. The handler only tests for it.",
+      "src": "command.c:5567"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x005569f0",
+      "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x005569f0",
+      "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica",
+      "actions": [
+        "changes = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "A new cycle starts with nobody added or killed, and the town is judged in a moment. Clears +0xac and +0xb4, multiplies +0xb0 by 0. Due in 5 seconds.",
+      "src": "0x005561dc"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!replica && stat_low",
+      "calls": [
+        "gm_GetCityStatsSummary",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "f = (int8 - int4) / int8 of the stats buffer. Threshold +0xb0 = (1 - f) * (2 - float9). Step +0xb4 = f / (changes + 2). Due in 1 hour.",
+      "src": "0x00556279"
+    },
+    {
+      "from": "s1",
+      "to": "s6",
+      "event": "tick",
+      "guard": "!replica && !stat_low && stat_high",
+      "calls": [
+        "gm_GetCityStatsSummary",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Threshold +0xb0 = abs((float9 + 1) * (1 - f)), step = abs(step). Due in 1 hour.",
+      "src": "0x005562ca"
+    },
+    {
+      "from": "s1",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!replica && !stat_low && !stat_high",
+      "actions": [
+        "due_minutes = 15 * 60"
+      ],
+      "calls": [
+        "gm_GetCityStatsSummary",
+        "cm_SendSetHE"
+      ],
+      "doc": "Balanced town: due time = now with the hour forced to 15.",
+      "src": "0x00556347"
+    },
+    {
+      "from": "s2",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!replica && hour >= 20",
+      "actions": [
+        "due_minutes = hour * 60 + 1"
+      ],
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Due = now, minute field +0x58 incremented.",
+      "src": "0x00556347"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!replica && hour < 20 && roll_hit",
+      "calls": [
+        "gm_RandomFloat01",
+        "cm_RequestAllocSpieler",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Requests a new character aged gm_RandomMod(12) + 15, stores the command id at +0xb8. Due in 1 second.",
+      "src": "0x005563d7"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!replica && hour < 20 && !roll_hit",
+      "calls": [
+        "gm_RandomFloat01",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Threshold -= step. Due in 1 hour.",
+      "src": "0x00556438"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!replica && alloc_status == 0",
+      "calls": [
+        "cm_GetCommandStatus",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Command still pending. Due in 1 second.",
+      "src": "0x0055649a"
+    },
+    {
+      "from": "s3",
+      "to": "s6",
+      "event": "tick",
+      "guard": "!replica && (alloc_status == 2 || !alloc_result)",
+      "calls": [
+        "cm_GetCommandStatus",
+        "cm_GetCommandResult",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The new inhabitant never arrived, and the town goes on with the hourly death rolls instead. The command failed (0x005564c2) or returned no record (0x0055651b): +0xb8 = -1, due in 1 hour.",
+      "src": "0x005564dc"
+    },
+    {
+      "from": "s3",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && alloc_status == 1 && alloc_result",
+      "actions": [
+        "changes++",
+        "immigrants++"
+      ],
+      "calls": [
+        "gm_GetBuildingSlotLimits",
+        "cm_RequestSetWohnsitz",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Searches up to 0x100 buildings from a random index for a category 1 building with a free resident slot and assigns it as Wohnsitz. Gives the character (gm_RandomMod(50) + 51) * 32 money, paid by nobody (cm_RequestTransferCurrencyNoKill with -1 as payer), resets entity fields +2 and +0xc. Due in 1 hour. cm_SendSetHE(1) is pushed at 0x00556699.",
+      "src": "0x00556347"
+    },
+    {
+      "from": "s6",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!replica && hour >= 20",
+      "actions": [
+        "due_minutes = hour * 60 + 1"
+      ],
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Same exit as state 2 (0x005566d3 jumps into its code).",
+      "src": "0x00556347"
+    },
+    {
+      "from": "s6",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && hour < 20 && roll_hit",
+      "actions": [
+        "changes += victim_found",
+        "deaths += victim_found"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "gm_ApplyEntityHealthDelta",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The town has too many people, and one homeless non-player character dies. Scans up to 0x300 entity slots from a random index and applies -2000 health to the first eligible one. +0xb8 = -1. Due in 30 minutes, then the town is judged again.",
+      "src": "0x005561dc"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "tick",
+      "guard": "!replica && hour < 20 && !roll_hit",
+      "calls": [
+        "gm_RandomFloat01",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Threshold -= step. Due in 1 hour.",
+      "src": "0x005567f1"
+    },
+    {
+      "from": "s7",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!replica && due_minutes + 10 < 1440 && (due_minutes + 10) / 60 >= 22",
+      "actions": [
+        "due_minutes = 6 * 60",
+        "rehousing_passes++"
+      ],
+      "calls": [
+        "cm_RequestSetWohnsitz",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due hour reached 22: due = tomorrow 06:00 (day +1, hour 6, minute 0), new cycle.",
+      "src": "0x005569af"
+    },
+    {
+      "from": "s7",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!replica && (due_minutes + 10 >= 1440 || (due_minutes + 10) / 60 < 15)",
+      "actions": [
+        "due_minutes = hour * 60 + 1",
+        "rehousing_passes++"
+      ],
+      "calls": [
+        "cm_RequestSetWohnsitz",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due hour below 15: due = now with the minute incremented, new cycle.",
+      "src": "0x005569ea"
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!replica",
+      "actions": [
+        "due_minutes += 10",
+        "rehousing_passes++"
+      ],
+      "calls": [
+        "cm_RequestSetWohnsitz",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due hour 15 to 21: repeat in 10 minutes. The pass picks the first used, alive entity slot of kind 0 or 1 whose field +0x170 is 0 and assigns a free category 1 building as Wohnsitz.",
+      "src": "0x00556347"
+    }
+  ],
+  "notes": [
+    "he_RunCityPopulationEvent is SIZE_MISMATCH in GOLDTL and GOLDDETL. All transitions were checked against the GOLDTL disassembly at 0x00556170 (jump table at 0x00556a00). The C body in he_RunCityPopulationEvent.c shows the same states and cm_SendSetHE modes.",
+    "States 4 and 5 are jump table entries that return without action. No writer of 4 or 5 was found in this function.",
+    "This handler does not gate on pending_command_id. It only stores the cm_SendSetHE result there.",
+    "The meaning of the gm_GetCityStatsSummary fields (float 3, float 9, int 4, int 8) was not traced. stat_low and stat_high are named after the comparisons only.",
+    "due_minutes is a simulation aid. The code compares the hour word of the due time at +0x56; the minute part is approximated.",
+    "GOLDDETL uses different addresses for the entity slot fields (0x79cd48, 0x79ceac, 0x79ceb0); the logic is the same per the shared C source."
+  ]
+}

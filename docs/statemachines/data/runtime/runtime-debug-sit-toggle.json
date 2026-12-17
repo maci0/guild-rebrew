@@ -1,0 +1,175 @@
+{
+  "id": "runtime-debug-sit-toggle",
+  "title": "Debug sit toggle (A key)",
+  "level": 3,
+  "parent": "runtime-d2-debug-hotkey-dispatch",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "The A debug key keeps a marker byte in the local player's entity slot and flips it between 0 and 0x0f on every press. With a person selected, the press also cancels that person's queued actions and makes the person stand up when seated or sit down when standing.",
+  "stateVar": "gm_EntitySlotTable[local].+0x166",
+  "sources": [
+    {
+      "function": "d2_DispatchDebugHotkey",
+      "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
+      "module": "GOLDTL",
+      "va": "0x00535ec0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "person_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedPerson != 0."
+    },
+    {
+      "name": "seated",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x10 of byte +0x8c in the selected person's character object: the character is sitting."
+    },
+    {
+      "name": "marker",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "clear",
+        "15": "0x0f set"
+      },
+      "doc": "Byte +0x166 of the local player's slot."
+    },
+    {
+      "name": "anim",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "stand up (sitzend/aufstehen)",
+        "2": "sit down, then seated writing (sitzend/hinsetzen, sitzend/sitz_schreiben)"
+      },
+      "doc": "Animation queued by the press."
+    }
+  ],
+  "events": [
+    {
+      "id": "press-a",
+      "label": "Scancode 0x1e in debug mode 2",
+      "doc": "The developer presses A."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Marker clear",
+      "value": "0",
+      "doc": "The local player's slot is not marked. The D debug key skips unmarked slots when it looks for a second participant."
+    },
+    {
+      "id": "marked",
+      "label": "Marker set",
+      "value": "15",
+      "doc": "The local player's slot carries the value 0x0f in byte +0x166. What the game proper uses this byte for was not established."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "marked",
+      "event": "press-a",
+      "guard": "person_selected && seated",
+      "actions": [
+        "marker = 15",
+        "anim = 1"
+      ],
+      "calls": [
+        "ch_CancelActionQueue",
+        "ch_QueueStandUpAnimation"
+      ],
+      "doc": "The marker is set and the seated person stands up.",
+      "src": "0x005364d7"
+    },
+    {
+      "from": "clear",
+      "to": "marked",
+      "event": "press-a",
+      "guard": "person_selected",
+      "actions": [
+        "marker = 15",
+        "anim = 2"
+      ],
+      "calls": [
+        "ch_CancelActionQueue",
+        "CreateAnimationEvent",
+        "ch_QueuePlayAnimation"
+      ],
+      "doc": "The marker is set and the standing person sits down and starts the seated writing loop.",
+      "src": "0x005364d7"
+    },
+    {
+      "from": "clear",
+      "to": "marked",
+      "event": "press-a",
+      "actions": [
+        "marker = 15",
+        "anim = 0"
+      ],
+      "doc": "No person is selected, so only the marker changes.",
+      "src": "0x005364b7"
+    },
+    {
+      "from": "marked",
+      "to": "clear",
+      "event": "press-a",
+      "guard": "person_selected && seated",
+      "actions": [
+        "marker = 0",
+        "anim = 1"
+      ],
+      "calls": [
+        "ch_CancelActionQueue",
+        "ch_QueueStandUpAnimation"
+      ],
+      "doc": "The marker is cleared and the seated person stands up.",
+      "src": "0x005364d7"
+    },
+    {
+      "from": "marked",
+      "to": "clear",
+      "event": "press-a",
+      "guard": "person_selected",
+      "actions": [
+        "marker = 0",
+        "anim = 2"
+      ],
+      "calls": [
+        "ch_CancelActionQueue",
+        "CreateAnimationEvent",
+        "ch_QueuePlayAnimation"
+      ],
+      "doc": "The marker is cleared and the standing person sits down.",
+      "src": "0x005364d7"
+    },
+    {
+      "from": "marked",
+      "to": "clear",
+      "event": "press-a",
+      "actions": [
+        "marker = 0",
+        "anim = 0"
+      ],
+      "doc": "No person is selected, so only the marker changes.",
+      "src": "0x005364b7"
+    }
+  ],
+  "notes": [
+    "Native: the toggle is at 0x00536498 to 0x005364a9 (0 becomes 0x0f, anything else becomes 0), the selected person test at 0x005364b7 and the seated bit test at 0x005364d7.",
+    "The marker and the sit or stand choice are independent: the animation depends only on the character's seated bit."
+  ]
+}

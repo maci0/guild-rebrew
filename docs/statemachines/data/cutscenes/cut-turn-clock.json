@@ -1,0 +1,135 @@
+{
+  "id": "cut-turn-clock",
+  "title": "Turn clock of a cutscene",
+  "level": 4,
+  "parent": "cut-combat-turn-round",
+  "subsystem": "cutscenes",
+  "kind": "flags",
+  "summary": "Counts the time a player may take for a decision during a cutscene. A timer calls it every tick while a cutscene is shown.",
+  "stateVar": "cut_ClockExpired",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateClock.c",
+      "function": "cut_UpdateClock",
+      "module": "GOLDTL",
+      "va": "0x004e4a60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c",
+      "function": "cut_RunTurnRound",
+      "module": "GOLDTL",
+      "va": "0x004e51d0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tick",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000000,
+      "doc": "cut_CurrentTick, the running count of the cutscene timer."
+    },
+    {
+      "name": "deadline",
+      "role": "internal",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 1000000,
+      "doc": "cut_ClockDeadline, the tick at which the turn of the player ends."
+    },
+    {
+      "name": "turn_ticks",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 1,
+      "max": 100000,
+      "doc": "cut_TurnDurationTicks, the length of one turn. The value here is only an example."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "Timer tick",
+      "doc": "The multimedia timer fires."
+    },
+    {
+      "id": "turn-start",
+      "label": "A player begins a turn",
+      "doc": "The turn round hands the next decision to a player and grants a full turn of time."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Time left",
+      "value": "0",
+      "doc": "The player may still decide."
+    },
+    {
+      "id": "expired",
+      "label": "Time is up",
+      "value": "1",
+      "doc": "The turn has run out. The battle screen closes itself when it sees this."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "expired",
+      "event": "tick",
+      "guard": "tick > deadline",
+      "actions": [
+        "tick++"
+      ],
+      "src": "cut_UpdateClock.c:9",
+      "doc": "The last moment of the turn has passed."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "tick",
+      "actions": [
+        "tick++"
+      ],
+      "src": "cut_UpdateClock.c:10",
+      "doc": "Another moment passes."
+    },
+    {
+      "from": "expired",
+      "to": "expired",
+      "event": "tick",
+      "actions": [
+        "tick++"
+      ],
+      "src": "cut_UpdateClock.c:9",
+      "doc": "Time goes on although the turn is over."
+    },
+    {
+      "from": "expired",
+      "to": "running",
+      "event": "turn-start",
+      "actions": [
+        "deadline = tick + turn_ticks"
+      ],
+      "src": "cut_RunTurnRound.c:130",
+      "doc": "The next decision gets a fresh time limit."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "turn-start",
+      "actions": [
+        "deadline = tick + turn_ticks"
+      ],
+      "src": "cut_RunTurnRound.c:130",
+      "doc": "The next decision gets a fresh time limit before the old one ran out."
+    }
+  ]
+}

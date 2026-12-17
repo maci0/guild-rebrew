@@ -1,0 +1,129 @@
+{
+  "id": "debug-key-mode",
+  "title": "Debug key mode",
+  "level": 2,
+  "parent": "map-game-rules-missions",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys.",
+  "stateVar": "gm_CachedDebugMode",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
+      "function": "gm_DispatchDebugMode",
+      "module": "GOLDTL",
+      "va": "0x005365d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scancode",
+      "role": "input",
+      "type": "int",
+      "init": 82,
+      "min": 0,
+      "max": 255,
+      "doc": "io_LastKeyScancode. 0x52 is numpad 0, 0x4f numpad 1, 0x50 numpad 2."
+    }
+  ],
+  "events": [
+    {
+      "id": "key",
+      "label": "gm_DispatchDebugMode()",
+      "doc": "A key was pressed while debug keys are active."
+    }
+  ],
+  "initial": "mode0",
+  "states": [
+    {
+      "id": "mode0",
+      "label": "0 Subsystem toggles",
+      "value": "0",
+      "doc": "Keys switch whole subsystems of the game on and off.",
+      "machine": "debug-subsystem-toggles"
+    },
+    {
+      "id": "mode1",
+      "label": "1 Action tests",
+      "value": "1",
+      "doc": "Keys open game dialogs and trigger actions for testing.",
+      "machine": "debug-action-keys"
+    },
+    {
+      "id": "mode2",
+      "label": "2 d2 hotkeys",
+      "value": "2",
+      "doc": "Keys go to d2_DispatchDebugHotkey, the interface module's own debug keys. That function was not read."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "mode1",
+      "event": "key",
+      "guard": "scancode == 0x4f",
+      "calls": [
+        "gm_DispatchDebugActionKeys"
+      ],
+      "doc": "Numpad 1 selects the action test keys. The same key press is then passed to that set.",
+      "src": "gm_DispatchDebugMode.c:19"
+    },
+    {
+      "from": "*",
+      "to": "mode2",
+      "event": "key",
+      "guard": "scancode == 0x50",
+      "calls": [
+        "d2_DispatchDebugHotkey"
+      ],
+      "doc": "Numpad 2 selects the interface debug keys.",
+      "src": "gm_DispatchDebugMode.c:22"
+    },
+    {
+      "from": "*",
+      "to": "mode0",
+      "event": "key",
+      "guard": "scancode == 0x52",
+      "calls": [
+        "gm_DispatchDebugSubsystemKeys"
+      ],
+      "doc": "Numpad 0 selects the subsystem toggles.",
+      "src": "gm_DispatchDebugMode.c:25"
+    },
+    {
+      "from": "mode0",
+      "to": "mode0",
+      "event": "key",
+      "calls": [
+        "gm_DispatchDebugSubsystemKeys"
+      ],
+      "doc": "Any other key is handled as a subsystem toggle key.",
+      "src": "gm_DispatchDebugMode.c:29"
+    },
+    {
+      "from": "mode1",
+      "to": "mode1",
+      "event": "key",
+      "calls": [
+        "gm_DispatchDebugActionKeys"
+      ],
+      "doc": "Any other key is handled as an action test key.",
+      "src": "gm_DispatchDebugMode.c:32"
+    },
+    {
+      "from": "mode2",
+      "to": "mode2",
+      "event": "key",
+      "calls": [
+        "d2_DispatchDebugHotkey"
+      ],
+      "doc": "Any other key is handled by the interface debug keys.",
+      "src": "gm_DispatchDebugMode.c:35"
+    }
+  ],
+  "notes": [
+    "The comment in the C file names the keys O, P and R. The values 0x4f, 0x50 and 0x52 are read here as keyboard scancodes (numpad 1, 2, 0) because the two key handlers it calls switch on scancodes of the same variable (0x23 H for the he toggle, 0x1e A for the ai toggle).",
+    "The function exists only in GoldTL (0x005365d0). Where it is called from, and whether a release build reaches it, was not checked."
+  ]
+}

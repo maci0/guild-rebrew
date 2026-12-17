@@ -1,0 +1,146 @@
+{
+  "id": "ui-d2-training-row",
+  "title": "Training dialog unit row",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Lifetime of one of the 32 unit rows in the equipment and training dialogs. A row is created for each entity of the listed group whose category slot is 10 to 12 and destroyed when its entity leaves the list.",
+  "stateVar": "d2_TrainingRows[i].entity",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
+      "function": "d2_UpdateTrainingRows",
+      "module": "GOLDTL",
+      "va": "0x005c6a10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ResetTrainingRows.c",
+      "function": "d2_ResetTrainingRows",
+      "module": "GOLDTL",
+      "va": "0x005c69d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "listed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity is in the 32 entry list at 0x7e4260 (0x78c560 on GOLDDETL). For a free row: an unassigned listed entity with gm_MapEntityToCategorySlot from 10 to 12 exists."
+    },
+    {
+      "name": "rows",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "This row's contribution to d2_TrainingRowCount."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateTrainingRows(dialog, form)",
+      "doc": "Called each frame by d2_RunEquipmentDialog and the two Diebesgilde (thieves guild) training dialogs."
+    },
+    {
+      "id": "reset",
+      "label": "d2_ResetTrainingRows()",
+      "doc": "The equipment or training dialog clears its whole unit list, for example before it is filled again."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 Free",
+      "value": "0",
+      "doc": "entity 0, element ids -1."
+    },
+    {
+      "id": "shown",
+      "label": "Row shown",
+      "doc": "Row element 0x74c at y = i * 0x78, portrait, a 0xb4 by 0x50 child window with the name, health percent and two segmented bars (entity bytes +0x83 and +0x82), and up to six item buttons.",
+      "machine": "ui-d2-training-row-item-button"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "listed",
+      "actions": [
+        "rows = 0"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "d2_CreateChildWindow",
+        "d2_SetElementFont",
+        "io_AppendText"
+      ],
+      "doc": "Created in the second loop, after the row count for this call was taken.",
+      "src": "d2_UpdateTrainingRows.c:148"
+    },
+    {
+      "from": "shown",
+      "to": "free",
+      "event": "refresh",
+      "guard": "!listed",
+      "actions": [
+        "rows = 1"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Portrait, row element and window are destroyed. The row was already counted for this call.",
+      "src": "d2_UpdateTrainingRows.c:63"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "refresh",
+      "actions": [
+        "rows = 1"
+      ],
+      "calls": [
+        "io_AppendText",
+        "d2_DrawSegmentedBar",
+        "gm_QueryEntities"
+      ],
+      "doc": "Refresh the name, health and bars and sync the item buttons.",
+      "src": "d2_UpdateTrainingRows.c:92"
+    },
+    {
+      "from": "shown",
+      "to": "free",
+      "event": "reset",
+      "actions": [
+        "rows = 0"
+      ],
+      "doc": "All rows are cleared without destroying elements.",
+      "src": "d2_ResetTrainingRows.c:17"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "refresh",
+      "actions": [
+        "rows = 0"
+      ],
+      "doc": "A free row is skipped by the refresh.",
+      "src": "d2_UpdateTrainingRows.c:52"
+    }
+  ],
+  "notes": [
+    "The removal path at lines 63 to 76 does not destroy the row's item buttons and leaves their ids and Objekt ids in place. d2_ResetTrainingRows clears all fields without destroying elements.",
+    "A listed entity gets no row when all 32 rows are taken (line 145).",
+    "The function returns 1 when any item button of any row has a nonzero value (see ui-d2-training-row-item-button).",
+    "GOLDTL and GOLDDETL are RELOC. GOLD has no row in functions.tsv. The C names only the GOLDDETL address of d2_ResetTrainingRows; functions.tsv lists it as RELOC on GOLDTL at 0x005c69d0."
+  ]
+}

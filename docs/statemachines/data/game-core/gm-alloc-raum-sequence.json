@@ -1,0 +1,178 @@
+{
+  "id": "gm-alloc-raum-sequence",
+  "title": "gm_AllocRaum room setup",
+  "level": 4,
+  "parent": "gm-alloc-gebaeude-sequence",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Creates one room object (Raum) in a building and fills it: the components that follow the room in the prototype list, the storage slot limits, and for market stalls the product objects.",
+  "sources": [
+    {
+      "function": "gm_AllocRaum",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00506000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_tables",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both prototype tables are loaded."
+    },
+    {
+      "name": "has_space",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ActiveObjectCount + 0x40 < 0x5008."
+    },
+    {
+      "name": "is_stall",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Room type is 0x92..0x97 or 0x2db (market stall)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the room object is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "check",
+  "states": [
+    {
+      "id": "check",
+      "label": "Check tables and space",
+      "doc": "A room is about to be added to a building. The game checks that the tables are loaded and that at least 64 object records are still free."
+    },
+    {
+      "id": "alloc-room",
+      "label": "Create room object",
+      "doc": "The room itself is created as an object inside the building."
+    },
+    {
+      "id": "sub-components",
+      "label": "Create following components",
+      "doc": "Finds the room's own id in the prototype component list. Each later word with bit 0x8000 becomes an object inside the room. The walk stops at a 0 word or at the next kind 2 or 6 component."
+    },
+    {
+      "id": "storage-limits",
+      "label": "Set storage limits",
+      "doc": "Object 0x2a in the room: +6 = building id, amount 2, limit bytes +0x1c and +0x1d from prototype bytes +0x23d and +0x23e with a minimum of 2, or +0x1c = prototype +0x23f when the first two are 0. Kind 6 object 0x116: +6 = room id, amount 2, same sources with a minimum of 6."
+    },
+    {
+      "id": "stall-setup",
+      "label": "Fill market stall",
+      "doc": "Object 0x116 gets limits 0xc and 0 and amount 3. A missing 0x116 reports 'ob_LAGERFLAECHE_ALLGEMEIN is missing in ob_MARKTSTAND!'. A 0xff container is created and, for every market slot of the active town whose stall id (+0x3c) is this room type and whose available flag (+4) is set, the product of the matching gm_MarketDefaults row is created in it. At most 0x10 products, beyond that the servers log 'Too many objects in Marktstand'."
+    },
+    {
+      "id": "done",
+      "label": "Room returned",
+      "kind": "final",
+      "doc": "The room exists with its furnishings and storage limits."
+    },
+    {
+      "id": "failed",
+      "label": "Null returned",
+      "kind": "final",
+      "doc": "No room was created because tables are missing or the object table is nearly full."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check",
+      "to": "failed",
+      "event": "step",
+      "guard": "!has_tables || !has_space",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Not enough room in the object table, or no tables: the room is not created.",
+      "src": "spiel.c:3790"
+    },
+    {
+      "from": "check",
+      "to": "alloc-room",
+      "event": "step",
+      "doc": "The tables are loaded and enough object records are free, so the room can be built.",
+      "src": "spiel.c:3790"
+    },
+    {
+      "from": "alloc-room",
+      "to": "sub-components",
+      "event": "step",
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "The room object now hangs in the building.",
+      "src": "spiel.c:3797"
+    },
+    {
+      "from": "sub-components",
+      "to": "storage-limits",
+      "event": "step",
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "Everything the prototype lists after this room, up to the next room, has been placed inside it.",
+      "src": "spiel.c:3818"
+    },
+    {
+      "from": "storage-limits",
+      "to": "stall-setup",
+      "event": "step",
+      "guard": "is_stall",
+      "calls": [
+        "gm_ff_Objekt"
+      ],
+      "doc": "The room is a market stall (Marktstand), which needs goods to sell.",
+      "src": "spiel.c:3864"
+    },
+    {
+      "from": "storage-limits",
+      "to": "done",
+      "event": "step",
+      "guard": "!is_stall",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_ff_Objekt"
+      ],
+      "doc": "An ordinary room is complete once its production store and general storage have their slot limits.",
+      "src": "spiel.c:3906"
+    },
+    {
+      "from": "stall-setup",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_ff_Objekt",
+        "gm_AllocObjekt",
+        "ReportMessage"
+      ],
+      "doc": "The stall offers every product of its kind that is currently available in the town.",
+      "src": "spiel.c:3884"
+    }
+  ],
+  "notes": [
+    "The result of the first gm_AllocObjekt is used without a null test (spiel.c:3830)."
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "id": "cut-prozess-torture",
+  "title": "Torture during a trial (Folter)",
+  "level": 3,
+  "parent": "cut-prozess-trial",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "The accuser picks an instrument, the torturer may secretly go easy on the defendant, and then the pain of each round is added up. The defendant confesses when the total passes his endurance or a single round is too much for him.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
+      "function": "cut_RunProzess",
+      "module": "GOLDTL",
+      "va": "0x004dcf50",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_EvaluateTortureStep.c",
+      "function": "cut_EvaluateTortureStep",
+      "module": "GOLDTL",
+      "va": "0x00493920",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureRounds.c",
+      "function": "gm_CalcTrialTortureRounds",
+      "module": "GOLDTL",
+      "va": "0x004938c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "instrument",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "Daumenschrauben (thumbscrews)",
+        "1": "Spanische Stiefel (Spanish boots)",
+        "2": "Neunschwaenzige Peitsche (cat o' nine tails)",
+        "3": "Esse und Brandeisen (branding irons)",
+        "4": "Eiswassertropfer (dripping ice water)",
+        "5": "Haengender Kaefig (hanging cage)",
+        "6": "Streckbank (rack)"
+      },
+      "doc": "Instrument chosen by the accuser."
+    },
+    {
+      "name": "severity",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of the case. A quarter of it is the number of rounds, at least 2 and at most 6."
+    },
+    {
+      "name": "spares",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The torturer goes easy on the defendant, which halves the random part of the pain."
+    },
+    {
+      "name": "pain",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "min": 0,
+      "max": 1000,
+      "doc": "Pain of the next round: a fixed part and a random part, both from the table of instruments."
+    },
+    {
+      "name": "endurance",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 1,
+      "max": 1000,
+      "doc": "Health of the defendant when he pleaded, the most he can bear."
+    },
+    {
+      "name": "lucky",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Three times out of four the damage of a breaking round is reduced to three quarters."
+    },
+    {
+      "name": "rounds",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Rounds of torture ordered."
+    },
+    {
+      "name": "round",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Rounds already suffered."
+    },
+    {
+      "name": "total",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2000,
+      "doc": "Pain suffered so far. It is taken from the health of the defendant at the end of the trial."
+    },
+    {
+      "name": "limit",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000,
+      "doc": "The most pain the defendant bears in one round. It starts at a third of his endurance and shrinks by a fifth each round."
+    },
+    {
+      "name": "confessed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The defendant has confessed."
+    }
+  ],
+  "events": [
+    {
+      "id": "answered",
+      "label": "Decision made",
+      "doc": "The person who was asked has decided."
+    },
+    {
+      "id": "round",
+      "label": "Next round",
+      "doc": "The torturer sets to work again."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The scene has been watched."
+    }
+  ],
+  "initial": "instrument-asked",
+  "states": [
+    {
+      "id": "instrument-asked",
+      "label": "Choosing the instrument",
+      "value": "2",
+      "machine": "cut-prozess-prompt",
+      "doc": "The accuser is shown three of the seven instruments and their prices."
+    },
+    {
+      "id": "mercy-asked",
+      "label": "Torturer decides",
+      "value": "3",
+      "machine": "cut-prozess-prompt",
+      "doc": "The torturer may go easy on the defendant."
+    },
+    {
+      "id": "chamber",
+      "label": "Torture chamber",
+      "doc": "The scene changes to the torture chamber and the torture is shown."
+    },
+    {
+      "id": "rounds-run",
+      "label": "Round after round",
+      "doc": "The pain adds up."
+    },
+    {
+      "id": "weigh",
+      "label": "Breaking point",
+      "kind": "choice",
+      "doc": "Each round decides anew whether the defendant breaks."
+    },
+    {
+      "id": "broken",
+      "label": "Confession",
+      "kind": "final",
+      "doc": "The defendant confesses everything."
+    },
+    {
+      "id": "held-out",
+      "label": "Innocence sworn",
+      "kind": "final",
+      "doc": "The defendant still swears that he is innocent."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "instrument-asked",
+      "to": "mercy-asked",
+      "event": "answered",
+      "actions": [
+        "rounds = max(2, min(6, severity / 4))"
+      ],
+      "calls": [
+        "cut_RunTurnRound",
+        "gm_CalcTrialTortureRounds"
+      ],
+      "src": "0x004de167",
+      "doc": "The instrument is fetched and the length of the torture is set."
+    },
+    {
+      "from": "mercy-asked",
+      "to": "chamber",
+      "event": "answered",
+      "actions": [
+        "limit = endurance / 3"
+      ],
+      "calls": [
+        "cut_RunTurnRound",
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004de34f",
+      "doc": "The torturer has made up his mind and the court moves to the chamber."
+    },
+    {
+      "from": "chamber",
+      "to": "rounds-run",
+      "event": "step",
+      "calls": [
+        "cut_EvaluateTortureStep"
+      ],
+      "src": "0x004de4bc",
+      "doc": "The torture begins."
+    },
+    {
+      "from": "rounds-run",
+      "to": "weigh",
+      "event": "round",
+      "src": "cut_EvaluateTortureStep.c:34",
+      "doc": "The defendant suffers one more round."
+    },
+    {
+      "from": "weigh",
+      "to": "broken",
+      "guard": "total + pain >= endurance",
+      "actions": [
+        "total = (total + pain) * (lucky ? 3 : 4) / 4",
+        "confessed = 1"
+      ],
+      "src": "cut_EvaluateTortureStep.c:36",
+      "doc": "The pain is more than the defendant can bear in total."
+    },
+    {
+      "from": "weigh",
+      "to": "broken",
+      "guard": "pain > limit",
+      "actions": [
+        "total = total + limit",
+        "confessed = 1"
+      ],
+      "src": "cut_EvaluateTortureStep.c:44",
+      "doc": "This one round was too much for him."
+    },
+    {
+      "from": "weigh",
+      "to": "held-out",
+      "guard": "round + 1 >= rounds",
+      "actions": [
+        "total = total + pain",
+        "round++"
+      ],
+      "src": "cut_EvaluateTortureStep.c:52",
+      "doc": "He has survived all rounds without a word."
+    },
+    {
+      "from": "weigh",
+      "to": "rounds-run",
+      "actions": [
+        "total = total + pain",
+        "round++",
+        "limit = limit * 4 / 5"
+      ],
+      "src": "cut_EvaluateTortureStep.c:49",
+      "doc": "He grits his teeth, but the next round will be harder to bear."
+    }
+  ],
+  "notes": [
+    "In the game all rounds are computed in one call; the player sees one scene. The model steps through the rounds.",
+    "The reply to the instrument question is cut to its low four bits and at most 6 (0x004de13e to 0x004de15a).",
+    "Severity changes and the return to the court are described in cut-prozess-trial."
+  ],
+  "findings": [
+    "cut_RunProzess.c:538 reads the decision to go easy from the slot of the judge, native 0x004de2b5 from the slot of the torturer."
+  ]
+}

@@ -1,0 +1,81 @@
+# Town overview fade transition
+
+Generated from [`data/ui/ui-d2-town-view-fade.json`](../../data/ui/ui-d2-town-view-fade.json). Do not edit.
+
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
+
+Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition. Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-town-view-fade)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| sequence | 3 (Component) | 5 | 5 |  |
+
+![Town overview fade transition](../../svg/ui/ui-d2-town-view-fade.svg)
+
+```mermaid
+stateDiagram-v2
+    state "World HUD shown" as s0
+    state "Fading to black (to town view)" as s1
+    state "Town overview shown" as s2
+    state "Fading to black (to world HUD)" as s3
+    state "Game is exiting" as s4
+    [*] --> s0
+    s0 --> s1: to-town
+    s1 --> s2: fade-done
+    s2 --> s3: to-hud
+    s3 --> s4: fade-done [exit_game]
+    s3 --> s0: fade-done
+    s4 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| World HUD shown |  | initial | The player is in the 3D town with the normal HUD. |  |
+| Fading to black (to town view) |  | normal | Overlay (BLACK, 0x1e, 1). Frames run with (main_LoopFlags & ~0x2000) \| 0x100000 and handler 0. |  |
+| Town overview shown |  | normal | Backdrop sprite 0x794, HUD hidden, dialog form controls marked. A second overlay (BLACK, 0x32, 10) fades the picture in. |  |
+| Fading to black (to world HUD) |  | normal | Overlay (BLACK, 0x1e, 1). Frames run with mask 0x24087 and handler 0. |  |
+| Game is exiting |  | final | Display surface reset, overlay freed, d2_SceneOverlayModalCount = 6. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewFadeIn.c:20` |
+| 1 | Fading to black (to town view) | fade-done |  | Town overview shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ResetDisplaySurface` `d2_DrawSpritesWithSurfaceRestore` `d2_FreeOverlaySprite` `d2_SetHudVisibility` `d2_CreateOverlaySprite` | `d2_RunTownViewFadeIn.c:24` |
+| 2 | Town overview shown | to-hud |  | Fading to black (to world HUD) | The player leaves the town overview. The screen fades to black again. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewReturn.c:19` |
+| 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames. | `modal_count = 6` | `d2_ResetDisplaySurface` `d2_FreeOverlaySprite` | `d2_RunTownViewReturn.c:24` |
+| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ResetDisplaySurface` `d2_SetHudVisibility` `d2_ShowTownOverviewOverlay` `d2_MarkDialogFormControls` `d2_FreeOverlaySprite` `d2_CreateOverlaySprite` | `d2_RunTownViewReturn.c:31` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `to-town` | d2_RunTownViewFadeIn() | The player switches from the 3D world to the 2D town overview. |
+| `to-hud` | d2_RunTownViewReturn() | The player leaves the town overview and returns to the 3D world. |
+| `fade-done` | Overlay sprite flag 4 set | The black overlay has finished fading, so the screen content can be swapped or released. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `exit_game` | input | bool | 0 |  | main_ExitGameLoopFlag when the return fade ends. |
+| `hud_visible` | output | bool | 1 |  | Argument of the last d2_SetHudVisibility call. |
+| `loop_flags` | output | int | 0 |  | main_LoopFlags written by the transition. 0 means unchanged. |
+| `modal_count` | output | int | 0 |  | d2_SceneOverlayModalCount written on abort. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewFadeIn.c) |
+| `d2_RunTownViewReturn` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RunTownViewReturn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewReturn.c) |
+
+## Notes
+
+- Both functions exist only in GOLD and are RELOC.
+- The function names come from the reconstruction. Which caller pairs them was not traced, so the two halves are joined here by their matching overlay and HUD calls.
+- The meaning of overlay arguments 0x1e, 1 and 0x32, 10 (duration and mode) is defined by d2_CreateOverlaySprite, which was not read.

@@ -1,0 +1,321 @@
+{
+  "id": "ui-d2-zigeuner-blutrache-dialog",
+  "title": "Zigeuner Blutrache (gypsy blood feud) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Lets the player name a victim (card 0) and up to four people to set against the victim (cards 1 to 4). The action point cost grows with the role level of each chosen person. The form redraws when a card changes and every 140 game ticks.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZigeunerBlutracheDialog.c",
+      "function": "d2_RunZigeunerBlutracheDialog",
+      "module": "GOLDTL",
+      "va": "0x005e53b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "usedFlag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Player byte +0x1cc has bit 8 (blood feud already used)."
+    },
+    {
+      "name": "slots",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 1,
+      "max": 5,
+      "doc": "gm_CountBuildingExtensions(building) + 1, the number of usable cards."
+    },
+    {
+      "name": "victim",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Card 0 holds a person."
+    },
+    {
+      "name": "helpers",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of cards 1 to 4 that hold a person."
+    },
+    {
+      "name": "pickOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker returned a person."
+    },
+    {
+      "name": "blockerOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, cost) == 1."
+    },
+    {
+      "name": "refresh",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Redraw pending."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The feud was started."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "frame",
+      "label": "Frame",
+      "doc": "One pass of the dialog frame loop."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-start",
+      "label": "Button 1 (start)",
+      "doc": "The player presses the button that starts the feud."
+    },
+    {
+      "id": "btn-cancel",
+      "label": "Button 2 (cancel)",
+      "doc": "The player presses the cancel button."
+    },
+    {
+      "id": "card0",
+      "label": "Victim card clicked",
+      "doc": "The player clicks the top card."
+    },
+    {
+      "id": "card-helper",
+      "label": "Helper card 1 to 4 clicked",
+      "doc": "The player clicks one of the four lower cards."
+    },
+    {
+      "id": "ticks140",
+      "label": "More than 140 game ticks since the last redraw",
+      "doc": "The periodic check that the people on the cards still exist is due."
+    },
+    {
+      "id": "returned",
+      "label": "Target picker returns",
+      "doc": "The person picker has closed."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry check",
+      "doc": "The player asks the gypsies to stir up a blood feud."
+    },
+    {
+      "id": "msg-used",
+      "label": "Green message box: already used",
+      "doc": "Texts g_14b59e8 and g_14b59ec."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned without a form",
+      "kind": "final",
+      "doc": "The feud cannot be ordered, so the dialog is not shown."
+    },
+    {
+      "id": "open",
+      "label": "Form Locations\\zigeuner\\blutrache open",
+      "doc": "Loop flags 0x677c7. The start button is enabled only with a victim and a nonzero cost."
+    },
+    {
+      "id": "picker",
+      "label": "In d2_OpenTargetPicker",
+      "doc": "Request kind 6, size 0x400, excluding the people already on the other four cards."
+    },
+    {
+      "id": "msg-done",
+      "label": "Message 0x41b9",
+      "doc": "The player is told that the gypsies will spread the rumours."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The dialog for the Blutrache (blood feud) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "msg-used",
+      "event": "call",
+      "guard": "usedFlag",
+      "calls": [
+        "d2_ShowGreenMessageBox"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:113",
+      "doc": "The player already ordered a blood feud that has not been cleared yet."
+    },
+    {
+      "from": "msg-used",
+      "to": "rejected",
+      "event": "ok",
+      "src": "d2_RunZigeunerBlutracheDialog.c:115",
+      "doc": "The player closes the notice."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "actions": [
+        "refresh = 1"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CreateButtonRow"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:117",
+      "doc": "The dialog opens with empty person cards."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "guard": "refresh",
+      "actions": [
+        "refresh = 0"
+      ],
+      "calls": [
+        "gm_CountBuildingExtensions",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonCard",
+        "amt_GetRoleLevel",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "Cards at index >= slots are emptied. Cost is the sum over helper cards of role level / 3 + 2.",
+      "src": "d2_RunZigeunerBlutracheDialog.c:142"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:184",
+      "doc": "The player right clicks to leave."
+    },
+    {
+      "from": "open",
+      "to": "msg-done",
+      "event": "btn-start",
+      "guard": "victim && helpers > 0 && blockerOk",
+      "actions": [
+        "started = 1"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "gm_ModifyHealth",
+        "cm_RequestChangeBits",
+        "he_ShowZigeunerGroupMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "For each helper a relation change of -(50 + 50 * duel score) toward the victim is requested. Sets bit 8 in player field 0x1cc.",
+      "src": "d2_RunZigeunerBlutracheDialog.c:188"
+    },
+    {
+      "from": "msg-done",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:225",
+      "doc": "The player closes the confirmation and leaves the camp dialog."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-cancel",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:228",
+      "doc": "The player cancels, so no Blutrache (blood feud) is started."
+    },
+    {
+      "from": "open",
+      "to": "picker",
+      "event": "card0",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:233",
+      "doc": "The player clicks the victim card to choose who the feud is aimed at."
+    },
+    {
+      "from": "open",
+      "to": "picker",
+      "event": "card-helper",
+      "guard": "slots > 1",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:233",
+      "doc": "The player clicks a helper card to choose someone to turn against the victim."
+    },
+    {
+      "from": "picker",
+      "to": "open",
+      "event": "returned",
+      "actions": [
+        "refresh = 1"
+      ],
+      "src": "d2_RunZigeunerBlutracheDialog.c:248",
+      "doc": "The chosen person (or nobody) is put on the card and the cost is recalculated."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ticks140",
+      "actions": [
+        "refresh = 1"
+      ],
+      "doc": "Cards whose person slot was freed or reused (id differs from the cached id) are emptied first.",
+      "src": "d2_RunZigeunerBlutracheDialog.c:256"
+    }
+  ],
+  "notes": [
+    "The picker result is not tracked per card here; victim and helpers must be set by hand in the simulator. A cancelled picker clears the card.",
+    "GOLD reads the window width as a short at stride 964, the other editions as an int at stride 972. GOLD is 1709 bytes, GOLDTL and GOLDDETL 1685.",
+    "The start button is disabled by d2_SetElementEnabled when there is no victim or the cost is 0; the guard models that."
+  ]
+}

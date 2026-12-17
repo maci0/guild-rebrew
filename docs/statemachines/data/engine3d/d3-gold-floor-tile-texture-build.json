@@ -1,0 +1,119 @@
+{
+  "id": "d3-gold-floor-tile-texture-build",
+  "title": "Floor tile texture build (GOLD)",
+  "level": 3,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
+  "stateVar": "description +0x40 (built), resource +0x68 bit 0x80 (cached)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_BuildFloorTileTextures.c",
+      "function": "d3_BuildFloorTileTextures",
+      "module": "GOLD",
+      "va": "0x00446180",
+      "status": "STUB",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "gate",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The floor texture global at 0x00633450 and an active camera both exist."
+    },
+    {
+      "name": "mipmaps",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Floor texture mode byte at 0x0063373c (see d3-floor-texture-mode)."
+    },
+    {
+      "name": "cached_bit",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80 of resource +0x68."
+    }
+  ],
+  "events": [
+    {
+      "id": "build-pass",
+      "label": "d3_BuildFloorTileTextures(floor)",
+      "doc": "The floor code walks the tile textures of a floor to make them drawable."
+    }
+  ],
+  "initial": "unbuilt",
+  "states": [
+    {
+      "id": "unbuilt",
+      "label": "Surface not drawn",
+      "value": "0",
+      "doc": "The tile texture has no pixels yet; the ground would show an empty texture."
+    },
+    {
+      "id": "built",
+      "label": "Surface drawn",
+      "kind": "choice",
+      "doc": "The tile picture is in the surface; the cache bit decides whether the texture still has to be handed to the cache."
+    },
+    {
+      "id": "ready",
+      "label": "Drawn and cached",
+      "doc": "The texture can be used for drawing the ground."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unbuilt",
+      "to": "unbuilt",
+      "event": "build-pass",
+      "guard": "!gate",
+      "doc": "Without floor textures or without a camera the pass does nothing.",
+      "src": "0x00446190"
+    },
+    {
+      "from": "unbuilt",
+      "to": "built",
+      "event": "build-pass",
+      "calls": [
+        "d3_LockSurface",
+        "d3_BuildTextureMipMaps"
+      ],
+      "doc": "A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile, the surface is unlocked (0x004462f3) and, with floor mipmapping on, the mip chain is built (0x0044630a).",
+      "src": "0x00446316"
+    },
+    {
+      "from": "built",
+      "to": "ready",
+      "guard": "!cached_bit",
+      "actions": [
+        "cached_bit = 1"
+      ],
+      "doc": "First use: the texture is precached and bit 0x80 marks it so this happens once.",
+      "src": "0x0044632a"
+    },
+    {
+      "from": "built",
+      "to": "ready",
+      "doc": "The texture was precached earlier.",
+      "src": "0x00446337"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "build-pass",
+      "doc": "Later passes skip a texture that is drawn and cached.",
+      "src": "0x00446180"
+    }
+  ],
+  "notes": [
+    "Read from Europa1400Gold.exe 0x00446180; the C body is a STUB. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.",
+    "What clears the built flag again (for example a floor texture reload) is outside this function.",
+    "The blit loop itself and the surface creation arguments were not read in detail."
+  ]
+}

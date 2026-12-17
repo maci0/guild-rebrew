@@ -1,0 +1,427 @@
+{
+  "id": "runtime-overview",
+  "title": "Runtime services overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "Services below the game: start and stop of the engine runtime, the virtual file system, text and sound compilation, display setup and drawing helpers.",
+  "sources": [
+    {
+      "function": "dd_BeginLines",
+      "file": "src/Develop/Units/dd_vesa/dd_BeginLines.c",
+      "module": "GOLDTL",
+      "va": "0x0041b5b0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_DispatchDebugHotkey",
+      "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
+      "module": "GOLDTL",
+      "va": "0x00535ec0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "main_InitRuntime",
+      "file": "src/Develop/Units/m_alloc/main_InitRuntime.c",
+      "module": "GOLDTL",
+      "va": "0x00538710",
+      "basis": "source"
+    },
+    {
+      "function": "PrepareFloorWater",
+      "file": "src/Develop/Units/m_alloc/PrepareFloorWater.c",
+      "module": "GOLDTL",
+      "va": "0x0043db70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "dd_EnumDevicesCallback",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "module": "GOLD",
+      "va": "0x0041c460",
+      "status": "STUB",
+      "basis": "native"
+    },
+    {
+      "function": "dd_LockPrimarySurface",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "module": "GOLD",
+      "va": "0x0041ddb0",
+      "basis": "source"
+    },
+    {
+      "function": "txt_OpenText",
+      "file": "src/Develop/Units/vfs/txt_OpenText.c",
+      "module": "GOLDTL",
+      "va": "0x0042bf20",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "main_CreateGameWindowAndDevice",
+      "file": "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",
+      "module": "GOLDTL",
+      "va": "0x00538850",
+      "basis": "source"
+    },
+    {
+      "function": "ls_WaitAndLoadNetSave",
+      "file": "src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c",
+      "module": "GOLDTL",
+      "va": "0x00525b40",
+      "basis": "source"
+    },
+    {
+      "function": "SetEmitterFlags",
+      "file": "src/Develop/Units/m_alloc/SetEmitterFlags.c",
+      "module": "GOLDTL",
+      "va": "0x004104e0",
+      "basis": "source"
+    },
+    {
+      "function": "sbs_Compile",
+      "file": "src/Develop/Units/m_alloc/sbs_Compile.c",
+      "module": "GOLDTL",
+      "va": "0x004248a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3sndw_Init",
+      "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
+      "module": "GOLDTL",
+      "va": "0x00419480",
+      "basis": "source"
+    },
+    {
+      "function": "hp_UpdateProdSetting",
+      "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+      "module": "GOLDTL",
+      "va": "0x005b1980",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-runtime-dd-line-batch",
+      "label": "2D line batch",
+      "doc": "Lines are drawn on the screen: 2D line batch."
+    },
+    {
+      "id": "to-runtime-d2-debug-hotkey-dispatch",
+      "label": "Debug hotkey dispatch",
+      "doc": "A developer key is pressed in debug mode 2: Debug hotkey dispatch."
+    },
+    {
+      "id": "to-runtime-engine-lifecycle",
+      "label": "Engine runtime bring-up and teardown",
+      "doc": "The program starts or ends: Engine runtime bring-up and teardown."
+    },
+    {
+      "id": "to-runtime-d3-floor-water-prepare",
+      "label": "Floor tile water build",
+      "doc": "A terrain tile with water is prepared: Floor tile water build."
+    },
+    {
+      "id": "to-runtime-dd-device-enum",
+      "label": "GOLD Direct3D device list callback",
+      "doc": "DirectDraw reports a Direct3D device: GOLD Direct3D device list callback."
+    },
+    {
+      "id": "to-runtime-dd-surface-lock-retry",
+      "label": "GOLD primary surface lock with restore",
+      "doc": "Pixels of a surface are read or written: GOLD primary surface lock with restore."
+    },
+    {
+      "id": "to-runtime-txt-compile",
+      "label": "Game text compile at start",
+      "doc": "The game texts are loaded at start: Game text compile at start."
+    },
+    {
+      "id": "to-runtime-display-setup",
+      "label": "Game window and display device setup",
+      "doc": "The window and the display device are set up: Game window and display device setup."
+    },
+    {
+      "id": "to-runtime-ls-net-save-load",
+      "label": "Network save game load",
+      "doc": "A client waits for the savegame of the host: Network save game load."
+    },
+    {
+      "id": "to-runtime-emitter-mode-flags",
+      "label": "Particle emitter mode bits",
+      "doc": "A script sets a mode of a particle emitter: Particle emitter mode bits (script commands)."
+    },
+    {
+      "id": "to-runtime-sbs-compile",
+      "label": "Sound sample bank compile",
+      "doc": "A sound bank is loaded: Sound sample bank compile."
+    },
+    {
+      "id": "to-runtime-d3sndw-tables",
+      "label": "Water sound slot tables",
+      "doc": "The water sounds are set up: Water sound slot tables."
+    },
+    {
+      "id": "to-runtime-hp-prod-share-normalize",
+      "label": "Workshop production share update",
+      "doc": "The goods or shares of a workshop change: Workshop production share update."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Services ready",
+      "doc": "The base services wait for a call."
+    },
+    {
+      "id": "runtime-dd-line-batch",
+      "label": "2D line batch",
+      "doc": "dd_BeginLines, dd_Line and dd_EndLines draw screen space lines in one batch. Begin locks the line vertex buffer, each line adds two vertices, and End unlocks the buffer and draws all lines as a line list.",
+      "machine": "runtime-dd-line-batch"
+    },
+    {
+      "id": "runtime-d2-debug-hotkey-dispatch",
+      "label": "Debug hotkey dispatch",
+      "doc": "Developer cheat keys of the client.",
+      "machine": "runtime-d2-debug-hotkey-dispatch"
+    },
+    {
+      "id": "runtime-engine-lifecycle",
+      "label": "Engine runtime bring-up and teardown",
+      "doc": "Order in which the client starts and stops its base services: error handler, tracked allocator, error context stack, virtual file system and the multimedia timer. main_InitRuntime walks the start order in one call, main_ShutdownClientSubsystems walks the stop order in one call.",
+      "machine": "runtime-engine-lifecycle"
+    },
+    {
+      "id": "runtime-d3-floor-water-prepare",
+      "label": "Floor tile water build",
+      "doc": "PrepareFloorWater builds the water layer of one terrain tile.",
+      "machine": "runtime-d3-floor-water-prepare"
+    },
+    {
+      "id": "runtime-dd-device-enum",
+      "label": "GOLD Direct3D device list callback",
+      "doc": "GOLD edition only. dd_EnumDevicesCallback is called once per Direct3D device.",
+      "machine": "runtime-dd-device-enum"
+    },
+    {
+      "id": "runtime-dd-surface-lock-retry",
+      "label": "GOLD primary surface lock with restore",
+      "doc": "GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct pixel access.",
+      "machine": "runtime-dd-surface-lock-retry"
+    },
+    {
+      "id": "runtime-txt-compile",
+      "label": "Game text compile at start",
+      "doc": "txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids.",
+      "machine": "runtime-txt-compile"
+    },
+    {
+      "id": "runtime-display-setup",
+      "label": "Game window and display device setup",
+      "doc": "main_CreateGameWindowAndDevice brings the game window to its final size, creates the Direct3D device for the configured resolution, starts the 3D engine, hides the cursor, sets up the mouse and opens the 2D interface layer.",
+      "machine": "runtime-display-setup"
+    },
+    {
+      "id": "runtime-ls-net-save-load",
+      "label": "Network save game load",
+      "doc": "ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the save game sent by the host has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order.",
+      "machine": "runtime-ls-net-save-load"
+    },
+    {
+      "id": "runtime-emitter-mode-flags",
+      "label": "Particle emitter mode bits",
+      "doc": "Four script commands write the mode bits of an emitter object: a 5 bit texture mode, two unnamed flags, the is-trigger bit and the trigger-once bit, plus a scale.",
+      "machine": "runtime-emitter-mode-flags"
+    },
+    {
+      "id": "runtime-sbs-compile",
+      "label": "Sound sample bank compile",
+      "doc": "sbs_Compile turns the loaded sample bank description into one memory block that the sound code plays from.",
+      "machine": "runtime-sbs-compile"
+    },
+    {
+      "id": "runtime-d3sndw-tables",
+      "label": "Water sound slot tables",
+      "doc": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), a table of water ids (d3sndw_SlotWaterIds) and a table of slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound.",
+      "machine": "runtime-d3sndw-tables"
+    },
+    {
+      "id": "runtime-hp-prod-share-normalize",
+      "label": "Workshop production share update",
+      "doc": "hp_UpdateProdSetting keeps the production plan of a building valid. A plan holds up to seven goods, each with a share in percent.",
+      "machine": "runtime-hp-prod-share-normalize"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "runtime-dd-line-batch",
+      "event": "to-runtime-dd-line-batch",
+      "doc": "Lines are drawn on the screen."
+    },
+    {
+      "from": "runtime-dd-line-batch",
+      "to": "idle",
+      "event": "done",
+      "doc": "2D line batch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-d2-debug-hotkey-dispatch",
+      "event": "to-runtime-d2-debug-hotkey-dispatch",
+      "doc": "A developer key is pressed in debug mode 2."
+    },
+    {
+      "from": "runtime-d2-debug-hotkey-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Debug hotkey dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-engine-lifecycle",
+      "event": "to-runtime-engine-lifecycle",
+      "doc": "The program starts or ends."
+    },
+    {
+      "from": "runtime-engine-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Engine runtime bring-up and teardown has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-d3-floor-water-prepare",
+      "event": "to-runtime-d3-floor-water-prepare",
+      "doc": "A terrain tile with water is prepared."
+    },
+    {
+      "from": "runtime-d3-floor-water-prepare",
+      "to": "idle",
+      "event": "done",
+      "doc": "Floor tile water build has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-dd-device-enum",
+      "event": "to-runtime-dd-device-enum",
+      "doc": "DirectDraw reports a Direct3D device."
+    },
+    {
+      "from": "runtime-dd-device-enum",
+      "to": "idle",
+      "event": "done",
+      "doc": "GOLD Direct3D device list callback has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-dd-surface-lock-retry",
+      "event": "to-runtime-dd-surface-lock-retry",
+      "doc": "Pixels of a surface are read or written."
+    },
+    {
+      "from": "runtime-dd-surface-lock-retry",
+      "to": "idle",
+      "event": "done",
+      "doc": "GOLD primary surface lock with restore has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-txt-compile",
+      "event": "to-runtime-txt-compile",
+      "doc": "The game texts are loaded at start."
+    },
+    {
+      "from": "runtime-txt-compile",
+      "to": "idle",
+      "event": "done",
+      "doc": "Game text compile at start has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-display-setup",
+      "event": "to-runtime-display-setup",
+      "doc": "The window and the display device are set up."
+    },
+    {
+      "from": "runtime-display-setup",
+      "to": "idle",
+      "event": "done",
+      "doc": "Game window and display device setup has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-ls-net-save-load",
+      "event": "to-runtime-ls-net-save-load",
+      "doc": "A client waits for the savegame of the host."
+    },
+    {
+      "from": "runtime-ls-net-save-load",
+      "to": "idle",
+      "event": "done",
+      "doc": "Network save game load has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-emitter-mode-flags",
+      "event": "to-runtime-emitter-mode-flags",
+      "doc": "A script sets a mode of a particle emitter."
+    },
+    {
+      "from": "runtime-emitter-mode-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Particle emitter mode bits has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-sbs-compile",
+      "event": "to-runtime-sbs-compile",
+      "doc": "A sound bank is loaded."
+    },
+    {
+      "from": "runtime-sbs-compile",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sound sample bank compile has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-d3sndw-tables",
+      "event": "to-runtime-d3sndw-tables",
+      "doc": "The water sounds are set up."
+    },
+    {
+      "from": "runtime-d3sndw-tables",
+      "to": "idle",
+      "event": "done",
+      "doc": "Water sound slot tables has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-hp-prod-share-normalize",
+      "event": "to-runtime-hp-prod-share-normalize",
+      "doc": "The goods or shares of a workshop change."
+    },
+    {
+      "from": "runtime-hp-prod-share-normalize",
+      "to": "idle",
+      "event": "done",
+      "doc": "Workshop production share update has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

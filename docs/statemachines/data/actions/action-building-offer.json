@@ -1,0 +1,309 @@
+{
+  "id": "action-building-offer",
+  "title": "Gebaeude verkaufen (building for sale) offer action (kind 0x1b)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x1b, a building offered for sale (he_StartGebVerkaufen). The building (+0xac) is marked with bit 2 at +0x5a and the other players are told. Every 4 to 6 hours the handler retries; from the third try on a random roll scaled by asking price over building value decides whether a kind 0x6e event request is sent for the record's owner entity, after which the offer cancels itself and clears the mark. Kind 0x1b is HE_GEB_VERKAUFEN (sell a building) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunBuildingOfferAction.c",
+      "function": "he_RunBuildingOfferAction",
+      "module": "GOLDTL",
+      "va": "0x005635b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x1b.c",
+      "function": "he_StartGebVerkaufen",
+      "module": "GOLDTL",
+      "va": "0x005633e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (action+0x78) is set on this peer."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "+0x84 is -1 or cm_GetCommandStatus(+0x84) != 0. Only checked when flags & 2 is set."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the building."
+    },
+    {
+      "name": "sellable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building prototype category is not 0xb, 0xc or 0xd."
+    },
+    {
+      "name": "owner_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building type is not 0x27, or its owner slot exists and has entity type 6 or 7."
+    },
+    {
+      "name": "roll_hit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(100) > (+0xb0 / (gm_CalculateGebaeudeValue(building, condition) + 256)) * 50."
+    },
+    {
+      "name": "tries",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Counter at +0xb8.",
+      "min": 0,
+      "max": 1000
+    },
+    {
+      "name": "for_sale_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 at building+0x5a as requested by this action."
+    },
+    {
+      "name": "deal_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A kind 0x6e event request with the building id and the price was sent with cm_SendCopyEntityData."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Offer open",
+      "value": "0",
+      "doc": "The building is on the market. Every few hours the game checks whether a buyer turns up."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled or sold",
+      "value": "-1",
+      "doc": "The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "!building_found || !sellable",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartAction0x1b.c:82",
+      "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "tries = 0",
+        "for_sale_bit = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_RandomMod",
+        "cm_RequestChangeBits",
+        "he_MessageBoxQuickjump",
+        "gm_SumContainerCredits",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
+      "src": "he_StartAction0x1b.c:78"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x1b is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "host && !cmd_done",
+      "src": "he_RunBuildingOfferAction.c:71",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "host && !cmd_done",
+      "src": "he_RunBuildingOfferAction.c:71",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "host && !cmd_done",
+      "src": "he_RunBuildingOfferAction.c:71",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "for_sale_bit = building_found ? 0 : for_sale_bit"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "The building is no longer for sale. Clears bit 2 at building+0x5a when the building still exists, then frees the record.",
+      "src": "he_RunBuildingOfferAction.c:129"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "for_sale_bit = building_found ? 0 : for_sale_bit"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "src": "he_RunBuildingOfferAction.c:129",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "tries >= 2 && !building_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunBuildingOfferAction.c:80",
+      "doc": "The building no longer exists, so the offer is withdrawn."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "tries >= 2 && !sellable",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunBuildingOfferAction.c:85",
+      "doc": "The building is of a kind that cannot be sold, so the offer is withdrawn."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "tries >= 2 && host && owner_ok && roll_hit",
+      "actions": [
+        "tries++",
+        "deal_sent = 1",
+        "for_sale_bit = 0"
+      ],
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "gm_RandomMod",
+        "cm_SendCopyEntityData",
+        "cm_SendSetHE",
+        "cm_RequestChangeBits",
+        "gm_AddTime"
+      ],
+      "doc": "Builds a 0xf8 byte request: kind 0x6e, owner = entity id of the record's house slot, flags 1, params building id and price. +0x84 = cm_SendSetHE(-1). Clears bit 2 at building+0x5a. The retry counter and due time are still updated.",
+      "src": "he_RunBuildingOfferAction.c:111"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "tries++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_AddTime"
+      ],
+      "doc": "Due time = now + gm_RandomMod(3) + 4 hours.",
+      "src": "he_RunBuildingOfferAction.c:117"
+    }
+  ],
+  "notes": [
+    "The first two dispatches (tries 0 and 1) never roll.",
+    "The request of kind 0x6e is handled by he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice). What that action does with the building is not covered here.",
+    "The create handler lives in he_StartAction0x1b.c under the name he_StartGebVerkaufen."
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "ui-d2-open-init",
+  "title": "2D UI layer start-up (d2_Open)",
+  "level": 2,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "One time start of the 2D UI layer: allocates the control tables, reads the resource index file, the optional list of excluded shapes, picks the resolution tier and creates the screen and white helper surfaces. Any failed step returns 0 and the game cannot show UI.",
+  "sources": [
+    {
+      "function": "d2_Open",
+      "file": "src/Develop/Units/d2.v1/d2_Open.c",
+      "module": "GOLDTL",
+      "va": "0x004700a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "resource_file_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ResourceFile is already nonzero, so the layer was opened before."
+    },
+    {
+      "name": "index_opened",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "fopen of the resource index file succeeded."
+    },
+    {
+      "name": "resource_count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4096,
+      "doc": "Entry count read from the index file. More than 0x800 (2048) is rejected."
+    },
+    {
+      "name": "screen_width",
+      "role": "input",
+      "type": "int",
+      "init": 800,
+      "values": {
+        "800": "800x600",
+        "1024": "1024x768",
+        "1152": "1152x864"
+      },
+      "doc": "Screen width argument in pixels."
+    },
+    {
+      "name": "screen_surface_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateSurface for the screen sized surface returned a handle."
+    },
+    {
+      "name": "white_surface_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateSurface for the 32x32 white surface returned a handle."
+    },
+    {
+      "name": "tier",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "800 wide",
+        "1": "1024 wide",
+        "2": "1152 wide"
+      },
+      "doc": "d2_ResourceResolutionTier: which set of resolution dependent UI resources is used."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value. 1 means the UI layer is usable."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_Open(window, width, height, project, subpath)",
+      "doc": "The engine starts the 2D layer once after the 3D device exists."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "2D layer not started",
+      "doc": "No UI tables exist yet. Nothing can be drawn or clicked."
+    },
+    {
+      "id": "tables",
+      "label": "Allocate tables",
+      "doc": "Memory for controls, z order, dirty rectangles and the resource table is reserved and every form, window and control slot gets its own index.",
+      "kind": "choice"
+    },
+    {
+      "id": "index",
+      "label": "Read resource index",
+      "doc": "The index file lists every UI graphic (up to 2048 entries of 0x54 bytes) so forms can find their art by name.",
+      "kind": "choice"
+    },
+    {
+      "id": "exclude",
+      "label": "Read excluded shapes",
+      "doc": "An optional text file names shapes in quotes that the UI must leave out. A missing file is not an error.",
+      "kind": "choice"
+    },
+    {
+      "id": "tier",
+      "label": "Pick resolution tier",
+      "doc": "The UI art exists for three screen widths. The matching set is chosen here.",
+      "kind": "choice"
+    },
+    {
+      "id": "surfaces",
+      "label": "Create helper surfaces",
+      "doc": "A screen sized surface for composing the UI and a small all white surface for tinted fills are created.",
+      "kind": "choice"
+    },
+    {
+      "id": "ready",
+      "label": "UI layer ready",
+      "doc": "Fonts and the standard resource ids (borders, cursor, icons) are looked up. Forms can now be loaded.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Start-up failed",
+      "doc": "d2_Open returned 0. The caller cannot show any UI.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "tables",
+      "event": "enter",
+      "calls": [
+        "m_alloc",
+        "d2_CreateRenderToSurface",
+        "d2_InitQuadVertexBuffer"
+      ],
+      "doc": "The engine starts the UI layer. Tables are allocated and cleared and the largest usable texture size is taken from the 3D device.",
+      "src": "d2_Open.c:288"
+    },
+    {
+      "from": "tables",
+      "to": "failed",
+      "guard": "resource_file_open",
+      "doc": "The resource file handle is still set from an earlier start, so a second start is refused.",
+      "src": "d2_Open.c:324"
+    },
+    {
+      "from": "tables",
+      "to": "index",
+      "calls": [
+        "sprintf",
+        "fopen"
+      ],
+      "doc": "The path of the resource index is built from the project name and remembered together with its directory.",
+      "src": "d2_Open.c:343"
+    },
+    {
+      "from": "index",
+      "to": "failed",
+      "guard": "!index_opened",
+      "doc": "The resource index file cannot be opened. An error text is formatted and start-up stops.",
+      "src": "d2_Open.c:346"
+    },
+    {
+      "from": "index",
+      "to": "failed",
+      "guard": "resource_count > 0x800",
+      "calls": [
+        "fclose",
+        "ReportClientMessage"
+      ],
+      "doc": "The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops.",
+      "src": "d2_Open.c:352"
+    },
+    {
+      "from": "index",
+      "to": "exclude",
+      "calls": [
+        "fread",
+        "fclose"
+      ],
+      "doc": "All index entries are read into the resource table.",
+      "src": "d2_Open.c:355"
+    },
+    {
+      "from": "exclude",
+      "to": "tier",
+      "calls": [
+        "fopen",
+        "fgets",
+        "m_alloc",
+        "shp_InitRenderState",
+        "d2_Show"
+      ],
+      "doc": "The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag bit 1 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown).",
+      "src": "d2_Open.c:410"
+    },
+    {
+      "from": "tier",
+      "to": "surfaces",
+      "guard": "screen_width == 0x320",
+      "actions": [
+        "tier = 0"
+      ],
+      "doc": "The game runs at 800x600, so the smallest UI art is used.",
+      "src": "d2_Open.c:419"
+    },
+    {
+      "from": "tier",
+      "to": "surfaces",
+      "guard": "screen_width == 0x400",
+      "actions": [
+        "tier = 1"
+      ],
+      "doc": "The game runs at 1024x768, so the middle UI art is used.",
+      "src": "d2_Open.c:422"
+    },
+    {
+      "from": "tier",
+      "to": "surfaces",
+      "guard": "screen_width == 0x480",
+      "actions": [
+        "tier = 2"
+      ],
+      "doc": "The game runs at 1152x864, so the largest UI art is used.",
+      "src": "d2_Open.c:425"
+    },
+    {
+      "from": "tier",
+      "to": "surfaces",
+      "doc": "Any other width keeps the tier that was set before. The UI scale factor still follows the width (width / 800).",
+      "src": "d2_Open.c:427"
+    },
+    {
+      "from": "surfaces",
+      "to": "failed",
+      "guard": "!screen_surface_ok",
+      "doc": "The screen sized surface cannot be created, usually for lack of video memory. Start-up stops.",
+      "src": "d2_Open.c:447"
+    },
+    {
+      "from": "surfaces",
+      "to": "failed",
+      "guard": "!white_surface_ok",
+      "doc": "The white helper surface cannot be created. Start-up stops.",
+      "src": "d2_Open.c:462"
+    },
+    {
+      "from": "surfaces",
+      "to": "ready",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d2_WriteSurfacePixel",
+        "d2_SelectFont",
+        "d3_LoadTextureWithDefaultTint",
+        "d2_FindResourceByName"
+      ],
+      "doc": "Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved.",
+      "src": "d2_Open.c:486"
+    }
+  ],
+  "notes": [
+    "Line numbers are for the GOLDTL body (lines 287-486). The GOLD body is at lines 134-274 of the same file and follows the same order.",
+    "A missing black texture only reports a message (line 473) and does not fail the start."
+  ]
+}

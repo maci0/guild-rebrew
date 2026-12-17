@@ -1,0 +1,242 @@
+{
+  "id": "app-window-activation",
+  "title": "Window focus and device recovery",
+  "level": 3,
+  "parent": "app-window-messages",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "Tracks whether the game window has the focus (main_WindowMinimized, 1 while the game is in the background). Losing the focus releases keyboard, mouse and audio, pauses the game timer and pushes the window to the back. Getting it back waits for the Direct3D device, rebuilds device objects if needed, and resumes input, audio and the timer.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
+      "function": "main_WindowProc",
+      "module": "GOLDTL",
+      "va": "0x00538250",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "engine_up",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_WindowActivated. Set to 1 at the end of main_OpenEngine; before that focus changes only flip the flag."
+    },
+    {
+      "name": "coop",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "0 (device ok)",
+        "1": "E_FAIL",
+        "2": "0x88760869",
+        "3": "any other error"
+      },
+      "doc": "Result of d3_TestCooperativeLevel()."
+    },
+    {
+      "name": "timer_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_TimerPaused."
+    },
+    {
+      "name": "devices_acquired",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Keyboard and mouse are acquired."
+    }
+  ],
+  "events": [
+    {
+      "id": "activate",
+      "label": "WM_ACTIVATEAPP with wParam != 0",
+      "doc": "Windows reports that the game window became the active application."
+    },
+    {
+      "id": "deactivate",
+      "label": "WM_ACTIVATEAPP with wParam == 0",
+      "doc": "Windows reports that the player switched to another application."
+    },
+    {
+      "id": "poll",
+      "label": "Sleep(250) elapsed",
+      "doc": "A quarter second of waiting passed while the game is in the background."
+    }
+  ],
+  "initial": "foreground",
+  "states": [
+    {
+      "id": "foreground",
+      "label": "In the foreground",
+      "value": "0",
+      "doc": "The player is looking at the game. Input devices are acquired and the game timer runs."
+    },
+    {
+      "id": "background",
+      "label": "In the background",
+      "value": "1",
+      "doc": "The player switched away. The game holds no input devices or audio drivers and its timer stands still, so game time does not pass."
+    },
+    {
+      "id": "wait-device",
+      "label": "Waiting for the 3D device",
+      "doc": "The graphics device is still lost after the switch back. The window procedure sleeps 250 ms at a time until the device reports 0x88760869, meaning it can be reset."
+    },
+    {
+      "id": "reset-device",
+      "label": "Rebuilding device objects",
+      "doc": "All device-bound objects (vertex buffers, back buffer, render-to-surface helper, 2D quad buffer) are released, the device is reset, and they are created again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "foreground",
+      "to": "foreground",
+      "event": "activate",
+      "doc": "An activation while already in the foreground is ignored.",
+      "src": "main_WindowProc.c:407"
+    },
+    {
+      "from": "background",
+      "to": "foreground",
+      "event": "activate",
+      "guard": "!engine_up",
+      "doc": "The engine is not open yet, so there is nothing to recover; only the flag is cleared.",
+      "src": "main_WindowProc.c:410"
+    },
+    {
+      "from": "background",
+      "to": "foreground",
+      "event": "activate",
+      "guard": "coop == 0 || coop == 1",
+      "actions": [
+        "timer_paused = 0",
+        "devices_acquired = 1"
+      ],
+      "calls": [
+        "d3_TestCooperativeLevel",
+        "msx_ReacquireAllWaveDrivers",
+        "io_AcquireKeyboard",
+        "io_AcquireMouse"
+      ],
+      "doc": "The 3D device survived the switch. Audio and input are taken back and the game timer runs again.",
+      "src": "main_WindowProc.c:440"
+    },
+    {
+      "from": "background",
+      "to": "reset-device",
+      "event": "activate",
+      "guard": "coop == 2",
+      "calls": [
+        "d3_TestCooperativeLevel"
+      ],
+      "doc": "The device was lost but can be reset right away.",
+      "src": "main_WindowProc.c:422"
+    },
+    {
+      "from": "background",
+      "to": "wait-device",
+      "event": "activate",
+      "calls": [
+        "d3_TestCooperativeLevel",
+        "Sleep"
+      ],
+      "doc": "The device is lost and cannot be reset yet, typically while another fullscreen program still owns the display.",
+      "src": "main_WindowProc.c:426"
+    },
+    {
+      "from": "wait-device",
+      "to": "reset-device",
+      "event": "poll",
+      "guard": "coop == 2",
+      "calls": [
+        "d3_TestCooperativeLevel"
+      ],
+      "doc": "The device became resettable.",
+      "src": "main_WindowProc.c:428"
+    },
+    {
+      "from": "wait-device",
+      "to": "wait-device",
+      "event": "poll",
+      "calls": [
+        "Sleep",
+        "d3_TestCooperativeLevel"
+      ],
+      "doc": "Still not resettable; the window procedure keeps blocking.",
+      "src": "main_WindowProc.c:426"
+    },
+    {
+      "from": "reset-device",
+      "to": "foreground",
+      "event": "poll",
+      "actions": [
+        "timer_paused = 0",
+        "devices_acquired = 1"
+      ],
+      "calls": [
+        "d3_ReleaseRenderVertexBuffers",
+        "d3_ReleaseBackBuffer",
+        "d2_OnLostRenderToSurface",
+        "d2_ReleaseQuadVertexBufferThunk",
+        "d3_ResetDeviceObjects",
+        "d2_RebuildQuadVertexBuffer",
+        "d2_ResetRenderToSurface",
+        "d3_AcquireBackBuffer",
+        "d3_CreateRenderVertexBuffers",
+        "msx_ReacquireAllWaveDrivers",
+        "io_AcquireKeyboard",
+        "io_AcquireMouse"
+      ],
+      "doc": "Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing.",
+      "src": "main_WindowProc.c:430"
+    },
+    {
+      "from": "foreground",
+      "to": "background",
+      "event": "deactivate",
+      "guard": "engine_up",
+      "actions": [
+        "timer_paused = 1",
+        "devices_acquired = 0"
+      ],
+      "calls": [
+        "io_AcquireKeyboard",
+        "io_AcquireMouse",
+        "msx_ReleaseAllDrivers",
+        "SetWindowPos"
+      ],
+      "doc": "The player switched away: input and audio are released, the game timer stops and the window goes behind all others.",
+      "src": "main_WindowProc.c:452"
+    },
+    {
+      "from": "foreground",
+      "to": "background",
+      "event": "deactivate",
+      "calls": [
+        "SetWindowPos"
+      ],
+      "doc": "Focus is lost before the engine is open; only the flag is set and the window is moved back.",
+      "src": "main_WindowProc.c:452"
+    },
+    {
+      "from": "background",
+      "to": "background",
+      "event": "deactivate",
+      "doc": "A second deactivation while already in the background is ignored.",
+      "src": "main_WindowProc.c:448"
+    }
+  ],
+  "notes": [
+    "The source macro D3DERR_DEVICELOST_VALUE is 0x88760869. In the Direct3D 8 headers that value is D3DERR_DEVICENOTRESET, which matches the behaviour (wait until the device can be reset).",
+    "The wait loop runs inside the window procedure, so no frames are drawn and no messages are pumped while it waits.",
+    "In the code the reset and the resume happen in the same call as the activation; the poll event on reset-device only lets the simulator show the step.",
+    "main_RunFrameLoop sets d2_SceneOverlayModalCount to 1 on every frame while main_WindowMinimized is set, so nothing is drawn in the background."
+  ]
+}

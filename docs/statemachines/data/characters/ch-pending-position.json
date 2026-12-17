@@ -1,0 +1,218 @@
+{
+  "id": "ch-pending-position",
+  "title": "Pending separation offset",
+  "level": 4,
+  "parent": "ch-character-flags",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Flag 0x1 of the character flag word marks a small offset (+0x54, +0x58, +0x5c) that pushes a standing character away from its neighbors. ch_ApplyCharacterSeparation stores it, ch_UpdatePendingPositions applies it to the position and clears the flag.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c",
+      "function": "ch_ApplyCharacterSeparation",
+      "module": "GOLDTL",
+      "va": "0x00402d00",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character_c/ch_UpdatePendingPositions.c",
+      "function": "ch_UpdatePendingPositions",
+      "module": "GOLDTL",
+      "va": "0x00403040",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateCharacterObjectPositions.c",
+      "function": "ch_UpdateCharacterObjectPositions",
+      "module": "GOLDTL",
+      "va": "0x00402ff0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "neighbors",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character is free to be pushed (flags 0x18 clear, no attached model, head action is not a walk) and at least one visible character stands within the limit."
+    },
+    {
+      "name": "cell_walkable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The pushed position maps to a grid cell whose type is neither 0 nor 0xd, or the scene has no supermap."
+    },
+    {
+      "name": "in_active_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character scene equals d3_ActiveScene."
+    },
+    {
+      "name": "walking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Head action kind is 0x2d."
+    },
+    {
+      "name": "applied",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_SetPosition was called with position plus offset."
+    }
+  ],
+  "events": [
+    {
+      "id": "separate",
+      "label": "ch_ApplyCharacterSeparation()",
+      "doc": "The crowd check looks for characters that stand too close to this one."
+    },
+    {
+      "id": "apply",
+      "label": "ch_UpdatePendingPositions()",
+      "doc": "The per frame pass applies stored pushes to the characters of the visible scene."
+    },
+    {
+      "id": "sync",
+      "label": "ch_UpdateCharacterObjectPositions()",
+      "doc": "The pass that copies character positions to their game objects runs."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "No offset pending",
+      "value": "flag 0x1 clear",
+      "doc": "No push is waiting for this character."
+    },
+    {
+      "id": "pending",
+      "label": "Offset pending",
+      "value": "flag 0x1 set",
+      "doc": "A small push away from a neighbor is stored and waits to be applied."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "pending",
+      "event": "separate",
+      "guard": "neighbors && cell_walkable",
+      "actions": [
+        "applied = 0"
+      ],
+      "calls": [
+        "CompareVector3WithinTolerance",
+        "d3_NormalizeVector",
+        "d3sm_3D2SuperMap"
+      ],
+      "src": "0x00402f62",
+      "doc": "A neighbor stands too close and the cell in the push direction is free, so a push is stored."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "separate",
+      "guard": "neighbors && cell_walkable",
+      "src": "0x00402f62",
+      "doc": "The character is still too close to a neighbor, so the stored push is replaced by a new one."
+    },
+    {
+      "from": "pending",
+      "to": "clear",
+      "event": "separate",
+      "guard": "neighbors",
+      "doc": "The flag is set and cleared again because the target cell is not walkable.",
+      "src": "0x00402fcd"
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "separate",
+      "src": "0x00402d17",
+      "doc": "Nobody is too close, or the push would lead into a blocked cell, so nothing is stored."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "separate",
+      "src": "0x00402d17",
+      "doc": "Nobody is too close, or the push would lead into a blocked cell. The older push stays stored."
+    },
+    {
+      "from": "pending",
+      "to": "clear",
+      "event": "apply",
+      "guard": "in_active_scene && !walking",
+      "actions": [
+        "applied = 1"
+      ],
+      "calls": [
+        "ch_SetPosition"
+      ],
+      "src": "character_c/ch_UpdatePendingPositions.c:101",
+      "doc": "The standing character is moved by the stored push."
+    },
+    {
+      "from": "pending",
+      "to": "clear",
+      "event": "apply",
+      "guard": "in_active_scene",
+      "actions": [
+        "applied = 0"
+      ],
+      "doc": "A walking character drops the offset.",
+      "src": "character_c/ch_UpdatePendingPositions.c:103"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "apply",
+      "src": "character_c/ch_UpdatePendingPositions.c:87",
+      "doc": "The character walks or is not in the visible scene, so the push keeps waiting."
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "apply",
+      "src": "character_c/ch_UpdatePendingPositions.c:87",
+      "doc": "No push is stored, so the character stays where it is."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "sync",
+      "guard": "in_active_scene",
+      "calls": [
+        "d3_SetObjectPosition"
+      ],
+      "doc": "The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared.",
+      "src": "ch_UpdateCharacterObjectPositions.c:18"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "sync",
+      "src": "ch_UpdateCharacterObjectPositions.c:17",
+      "doc": "The position copy does not touch the stored push."
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "sync",
+      "src": "ch_UpdateCharacterObjectPositions.c:17",
+      "doc": "The position copy runs with no push stored."
+    }
+  ],
+  "notes": [
+    "ch_ApplyCharacterSeparation (GOLDTL 0x00402d00, 744 bytes) is SIZE_MISMATCH. Only its flag writes and the three early exits were checked against the disassembly: flag test 0x18 at 0x00402d17 and 0x00402d8c, set at 0x00402f62, clear at 0x00402fcd. The offset computation follows the C body and is unverified natively.",
+    "Offset per neighbor: direction away from it, length 3 * (limit - 2 * distance) / limit, y = 0. The last neighbor in the list wins.",
+    "Both loops visit all 768 character slots."
+  ]
+}

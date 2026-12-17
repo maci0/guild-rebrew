@@ -1,0 +1,225 @@
+{
+  "id": "sim-find-and-match-parents",
+  "title": "Random parent pair search",
+  "level": 4,
+  "parent": "sim-create-citizen",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Picks a mother and a father for a new citizen by trying random slots, up to 16 tries each. A candidate must be alive, adult and of a role below 6, and the more children it already has the less likely it is accepted. The child is then created from the pair.",
+  "sources": [
+    {
+      "function": "sim_FindAndMatchParents",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x004ffd90",
+      "basis": "source"
+    },
+    {
+      "function": "sim_FindAndMatchParents",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "SERVER",
+      "va": "0x100151e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_used",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The random slot holds a character."
+    },
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Role below 6, age at least the adult age (+0x20) and alive."
+    },
+    {
+      "name": "roll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A roll of 1..256 is below the weight for the candidate's number of children: 96, 75, 40, 23, 9, 0 for 0 to 5 children."
+    },
+    {
+      "name": "attempts",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Tries used in the current search."
+    },
+    {
+      "name": "limit",
+      "role": "internal",
+      "type": "int",
+      "init": 768,
+      "doc": "Upper bound of the random slot index. Shrinks to three quarters on every empty slot hit."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a child was requested from the allocator."
+    }
+  ],
+  "events": [
+    {
+      "id": "try",
+      "label": "one random pick",
+      "doc": "One random slot is drawn and tested."
+    }
+  ],
+  "initial": "pick-a",
+  "states": [
+    {
+      "id": "pick-a",
+      "label": "Looking for first parent",
+      "doc": "Random slots are tried for the first parent."
+    },
+    {
+      "id": "pick-b",
+      "label": "Looking for second parent",
+      "doc": "Random slots are tried for the second parent, with the shrunken index bound carried over."
+    },
+    {
+      "id": "allocate",
+      "label": "Create the child",
+      "doc": "Both picks are made and the child is requested.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Child slot returned",
+      "doc": "The allocator was called with both parent ids, the wanted age and random gender.",
+      "kind": "final"
+    },
+    {
+      "id": "none",
+      "label": "No parent found",
+      "doc": "The search gave up and no child is created.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pick-a",
+      "to": "pick-b",
+      "event": "try",
+      "guard": "slot_used && eligible && roll_ok",
+      "actions": [
+        "attempts = 0"
+      ],
+      "doc": "A suitable adult accepted by the family size roll becomes the first parent.",
+      "src": "sim.c:307"
+    },
+    {
+      "from": "pick-a",
+      "to": "none",
+      "event": "try",
+      "guard": "attempts >= 0xf && slot_used && !eligible",
+      "doc": "The sixteenth try hit an unsuitable person, so there is no first parent.",
+      "src": "sim.c:316"
+    },
+    {
+      "from": "pick-a",
+      "to": "pick-b",
+      "event": "try",
+      "guard": "attempts >= 0xf",
+      "actions": [
+        "attempts = 0"
+      ],
+      "doc": "The tries ran out on an empty slot or a failed roll. The code keeps that last pick as first parent anyway, a quirk of the original.",
+      "src": "sim.c:289"
+    },
+    {
+      "from": "pick-a",
+      "to": "pick-a",
+      "event": "try",
+      "guard": "!slot_used",
+      "actions": [
+        "attempts++",
+        "limit = limit * 3 / 4"
+      ],
+      "doc": "An empty slot: the search range shrinks towards the low, populated slots.",
+      "src": "sim.c:293"
+    },
+    {
+      "from": "pick-a",
+      "to": "pick-a",
+      "event": "try",
+      "actions": [
+        "attempts++"
+      ],
+      "doc": "The candidate is unsuitable or lost the roll, try again.",
+      "src": "sim.c:311"
+    },
+    {
+      "from": "pick-b",
+      "to": "allocate",
+      "event": "try",
+      "guard": "slot_used && eligible && roll_ok",
+      "doc": "A suitable adult becomes the second parent.",
+      "src": "sim.c:338"
+    },
+    {
+      "from": "pick-b",
+      "to": "none",
+      "event": "try",
+      "guard": "attempts >= 0xf && slot_used && !eligible",
+      "doc": "The sixteenth try hit an unsuitable person, so there is no second parent.",
+      "src": "sim.c:347"
+    },
+    {
+      "from": "pick-b",
+      "to": "allocate",
+      "event": "try",
+      "guard": "attempts >= 0xf",
+      "doc": "The tries ran out. The last pick is used anyway.",
+      "src": "sim.c:320"
+    },
+    {
+      "from": "pick-b",
+      "to": "pick-b",
+      "event": "try",
+      "guard": "!slot_used",
+      "actions": [
+        "attempts++",
+        "limit = limit * 3 / 4"
+      ],
+      "doc": "An empty slot shrinks the search range.",
+      "src": "sim.c:324"
+    },
+    {
+      "from": "pick-b",
+      "to": "pick-b",
+      "event": "try",
+      "actions": [
+        "attempts++"
+      ],
+      "doc": "The candidate is unsuitable or lost the roll, try again.",
+      "src": "sim.c:342"
+    },
+    {
+      "from": "allocate",
+      "to": "done",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_AllocClientSpieler"
+      ],
+      "doc": "The child is created. If a pick was an empty slot its id is -1 and the allocator falls back to a parentless person.",
+      "src": "sim.c:351"
+    }
+  ],
+  "notes": [
+    "Nothing prevents both picks from being the same slot, and gender is not tested.",
+    "Line numbers refer to the client body (sim.c:268..361). The server body is sim.c:171..259 and differs only in calling gm_AllocSpieler."
+  ]
+}

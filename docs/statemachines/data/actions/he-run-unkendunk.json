@@ -1,0 +1,150 @@
+{
+  "id": "he-run-unkendunk",
+  "title": "Unkendunk event action (kind 119)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "kind": "fsm",
+  "summary": "While active, every tick sends about half of the characters that live in the Gebaeude at +0xac and are currently inside another building back to that building's entrance. The action repeats every 30 minutes until the end time at +0xb0 has passed.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c",
+      "function": "he_RunUnkendunk",
+      "module": "GOLDTL",
+      "va": "0x00558220",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SearchTable67(+0xac) finds the Gebaeude."
+    },
+    {
+      "name": "expired",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(gm_GameTime, +0xb0) == 1."
+    },
+    {
+      "name": "ticks",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Completed passes over the 768 entity slots."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Run handler call",
+      "doc": "One call of the Run function for this action record, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state := -1 or -2",
+      "doc": "Something outside the handler (a cancel command or a cm_SendSetHE(-1) from another step) ends the action early."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Active",
+      "value": "0",
+      "doc": "The Unkendunk effect lies on a building: its residents keep getting driven out of the buildings they visit. What Unkendunk is in the game fiction is not stated in the code."
+    },
+    {
+      "id": "neg",
+      "label": "-1 / -2 End",
+      "value": "-1",
+      "doc": "The action was cancelled or told to end; the next handler call only cleans up."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action record is released and the action no longer exists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "neg",
+      "event": "cancel",
+      "src": "0x00558232",
+      "doc": "The action is cancelled from outside before it finished its work."
+    },
+    {
+      "from": "neg",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00558361",
+      "doc": "A cancelled action is dropped without doing anything more."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!building_found",
+      "calls": [
+        "gm_SearchTable67",
+        "he_FreeAction"
+      ],
+      "src": "0x00558253",
+      "doc": "The affected building no longer exists, so the effect ends."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "expired",
+      "actions": [
+        "ticks++"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "sim_StartEntityQueryByType",
+        "cm_RequestChangePlayerHe",
+        "cm_RequestCancelEntityEvent",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "gm_CompareGameTime",
+        "he_FreeAction"
+      ],
+      "doc": "The effect has run its time; one last round of residents is driven out and the effect ends. The pass over the slots still runs before the expiry test.",
+      "src": "0x00558359"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "actions": [
+        "ticks++"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "sim_StartEntityQueryByType",
+        "cm_RequestChangePlayerHe",
+        "cm_RequestCancelEntityEvent",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "One round of the effect: about half of the affected residents drop what they are doing and walk out to the entrance of the building they are in. For each slot with health > 0, a character instance, home building == the Gebaeude, a current building, gm_RandomFloat01() > 0.5 and character instance +0x2c == +0xac: clear its action (cm_RequestChangePlayerHe(id, 0, 0)), cancel its event and walk it (tag \"Unkendunk\") to the current building. Due = now + 30 minutes.",
+      "src": "0x00558340"
+    }
+  ],
+  "notes": [
+    "SIZE_MISMATCH in GOLDTL 0x00558220 and GOLDDETL 0x0053e580. The control flow was read from GOLDTL native code and agrees with the C body.",
+    "Values below -2 and above 0 return without effect.",
+    "Allocated by he_AllocUnkendunk (he_RegisterEventHandlers.c:256), which is not covered by this machine."
+  ],
+  "subsystem": "actions"
+}

@@ -1,0 +1,689 @@
+{
+  "id": "map-ui-widgets",
+  "title": "Windows and controls",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Windows and controls: the 22 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
+      "function": "d2_UpdateAnimations",
+      "module": "GOLDTL",
+      "va": "0x0047a090",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetControlAnimationState.c",
+      "function": "d2_SetControlAnimationState",
+      "module": "GOLDTL",
+      "va": "0x00473030",
+      "basis": "source"
+    },
+    {
+      "function": "d2_PositionControl",
+      "file": "src/Develop/Units/d2.v1/d2_PositionControl.c",
+      "module": "GOLDTL",
+      "va": "0x00469c40",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_group.c",
+      "function": "d2_UpdateProgressBar",
+      "module": "GOLDTL",
+      "va": "0x004e6e20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_DestroyElement.c",
+      "function": "d2_DestroyElement",
+      "module": "GOLDTL",
+      "va": "0x0046b2b0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_CreateWindow",
+      "file": "src/Develop/Units/d2.v1/d2_CreateWindow.c",
+      "module": "GOLDTL",
+      "va": "0x0046e940",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
+      "function": "d2_UpdateMouseHoverAndScroll",
+      "module": "GOLDTL",
+      "va": "0x00473b10",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenInputIcon",
+      "file": "src/Develop/Units/d2.v1/d2_OpenInputIcon.c",
+      "module": "GOLDTL",
+      "va": "0x00467240",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c",
+      "function": "d2_ToggleMessageFilterFlag",
+      "module": "GOLDTL",
+      "va": "0x0057df50",
+      "basis": "source"
+    },
+    {
+      "function": "main_RunFrameLoop",
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetOverlayAnimation.c",
+      "function": "d2_SetOverlayAnimation",
+      "module": "GOLDTL",
+      "va": "0x00473a90",
+      "basis": "source"
+    },
+    {
+      "function": "d2_ProcessMouseInput",
+      "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
+      "module": "GOLDTL",
+      "va": "0x00474e80",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
+      "function": "d2_CreateGauge",
+      "module": "GOLDTL",
+      "va": "0x005b58a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
+      "function": "d2_UpdateRadioGroup",
+      "module": "GOLDTL",
+      "va": "0x00469630",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
+      "function": "d2_UpdateSelectedControl",
+      "module": "GOLDTL",
+      "va": "0x004748b0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetElementValue.c",
+      "function": "d2_SetElementValue",
+      "module": "GOLDTL",
+      "va": "0x00472380",
+      "basis": "source"
+    },
+    {
+      "function": "d2_HandleSliderInput",
+      "file": "src/Develop/Units/d2.v1/d2_HandleSliderInput.c",
+      "module": "GOLDTL",
+      "va": "0x00474040",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RenderMarkupText",
+      "file": "src/Develop/Units/d2.v1/d2_RenderMarkupText.c",
+      "module": "GOLDTL",
+      "va": "0x0046c5a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d2_AppendPlaceholderMarkup",
+      "file": "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c",
+      "module": "GOLDTL",
+      "va": "0x0051c840",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c",
+      "function": "d2_UpdateWindowDrag",
+      "module": "GOLDTL",
+      "va": "0x005b0f00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c",
+      "function": "d2_UpdateWindowScroll",
+      "module": "GOLDTL",
+      "va": "0x0046c310",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-animation-slot",
+      "label": "2D animation slot playback",
+      "doc": "The player uses the mouse or keyboard on a control: 2D animation slot playback."
+    },
+    {
+      "id": "to-ui-d2-control-animation-state",
+      "label": "Control animation run flag",
+      "doc": "The player uses the mouse or keyboard on a control: Control animation run flag."
+    },
+    {
+      "id": "to-ui-d2-position-control",
+      "label": "Control move by kind",
+      "doc": "The player uses the mouse or keyboard on a control: Control move by kind."
+    },
+    {
+      "id": "to-ui-progress-bar-countdown",
+      "label": "Countdown progress bar",
+      "doc": "The player uses the mouse or keyboard on a control: Countdown progress bar."
+    },
+    {
+      "id": "to-ui-element-destroy",
+      "label": "GUI element destroy by control kind",
+      "doc": "The player uses the mouse or keyboard on a control: GUI element destroy by control kind."
+    },
+    {
+      "id": "to-ui-window-lifecycle",
+      "label": "GUI window slot lifecycle",
+      "doc": "The player uses the mouse or keyboard on a control: GUI window slot lifecycle."
+    },
+    {
+      "id": "to-ui-d2-hover-latch",
+      "label": "Held right button hover latch",
+      "doc": "The player uses the mouse or keyboard on a control: Held right button hover latch."
+    },
+    {
+      "id": "to-ui-d2-input-field-open",
+      "label": "Input field creation",
+      "doc": "The player uses the mouse or keyboard on a control: Input field creation."
+    },
+    {
+      "id": "to-ui-d2-message-filter-mask",
+      "label": "Message filter mask bits",
+      "doc": "The player uses the mouse or keyboard on a control: Message filter mask bits."
+    },
+    {
+      "id": "to-ui-dialog-loop",
+      "label": "Modal dialog run loop",
+      "doc": "The player uses the mouse or keyboard on a control: Modal dialog run loop."
+    },
+    {
+      "id": "to-ui-d2-overlay-animation",
+      "label": "Mouse overlay animation slot",
+      "doc": "The player uses the mouse or keyboard on a control: Mouse overlay animation slot."
+    },
+    {
+      "id": "to-ui-d2-mouse-click-dispatch",
+      "label": "Per frame mouse click dispatch",
+      "doc": "The player uses the mouse or keyboard on a control: Per frame mouse click dispatch."
+    },
+    {
+      "id": "to-ui-relation-gauge",
+      "label": "Person relation gauge widget",
+      "doc": "The player uses the mouse or keyboard on a control: Person relation gauge widget."
+    },
+    {
+      "id": "to-ui-radio-group-update",
+      "label": "Radio group selection update",
+      "doc": "The player uses the mouse or keyboard on a control: Radio group selection update."
+    },
+    {
+      "id": "to-ui-d2-window-scroll-input",
+      "label": "Scroll arrows and mouse wheel",
+      "doc": "The player uses the mouse or keyboard on a control: Scroll arrows and mouse wheel."
+    },
+    {
+      "id": "to-ui-selected-control",
+      "label": "Selected field control",
+      "doc": "The player uses the mouse or keyboard on a control: Selected field control (text input, spin value, cycle field)."
+    },
+    {
+      "id": "to-ui-d2-set-element-value",
+      "label": "Set element value dispatcher",
+      "doc": "The player uses the mouse or keyboard on a control: Set element value dispatcher."
+    },
+    {
+      "id": "to-ui-d2-slider-input",
+      "label": "Slider control input",
+      "doc": "The player uses the mouse or keyboard on a control: Slider control input."
+    },
+    {
+      "id": "to-ui-d2-markup-text-escapes",
+      "label": "Text markup commands",
+      "doc": "The player uses the mouse or keyboard on a control: Text markup commands ($ escapes)."
+    },
+    {
+      "id": "to-ui-d2-placeholder-markup-dispatch",
+      "label": "Text placeholder expansion",
+      "doc": "The player uses the mouse or keyboard on a control: Text placeholder expansion."
+    },
+    {
+      "id": "to-ui-window-drag",
+      "label": "Window content drag with the right mouse",
+      "doc": "The player uses the mouse or keyboard on a control: Window content drag with the right mouse button."
+    },
+    {
+      "id": "to-ui-window-scroll",
+      "label": "Window smooth scroll step",
+      "doc": "The player uses the mouse or keyboard on a control: Window smooth scroll step."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-animation-slot",
+      "label": "2D animation slot playback",
+      "doc": "Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlays). A slot steps one frame every two animation ticks, forward or backward, and at the end of the strip loops, stops or frees itself depending on the animation's end mode.",
+      "machine": "ui-d2-animation-slot"
+    },
+    {
+      "id": "ui-d2-control-animation-state",
+      "label": "Control animation run flag",
+      "doc": "Per animation slot run flag of a control of kind 4. Mode 0 rewinds and stops the animation, mode 1 jumps to the last frame and marks it running.",
+      "machine": "ui-d2-control-animation-state"
+    },
+    {
+      "id": "ui-d2-position-control",
+      "label": "Control move by kind",
+      "doc": "Moves one UI control to a new position and clips it to the screen. What else must move depends on the control kind: an animation follows its control, a window drags all its children along, an input field record gets the new position.",
+      "machine": "ui-d2-position-control"
+    },
+    {
+      "id": "ui-progress-bar-countdown",
+      "label": "Countdown progress bar",
+      "doc": "One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog). A reset call stores the start tick and the duration and fills the bar.",
+      "machine": "ui-progress-bar-countdown"
+    },
+    {
+      "id": "ui-element-destroy",
+      "label": "GUI element destroy by control kind",
+      "doc": "Releases one GUI control slot.",
+      "machine": "ui-element-destroy"
+    },
+    {
+      "id": "ui-window-lifecycle",
+      "label": "GUI window slot lifecycle",
+      "doc": "A window is one of 96 records in d2_Windows plus one control of kind 0x40 that represents it. d2_CreateWindow claims the first unused record, allocates the surfaces the flags ask for and makes the window current. d2_CloseWindow destroys the representing control, which releases the record.",
+      "machine": "ui-window-lifecycle"
+    },
+    {
+      "id": "ui-d2-hover-latch",
+      "label": "Held right button hover latch",
+      "doc": "Holding the right mouse button over a control asks for information about it. The control is latched while the button stays down and the cursor stays within 5 pixels. Tooltips read the latch to decide what to explain.",
+      "machine": "ui-d2-hover-latch"
+    },
+    {
+      "id": "ui-d2-input-field-open",
+      "label": "Input field creation",
+      "doc": "Creates an edit field: finds a free slot in the 128 entry field table, fills in defaults and binds a control of kind 0x41 to it. The flags decide whether it is a number field sized to its digits, a short text field, or starts inactive.",
+      "machine": "ui-d2-input-field-open"
+    },
+    {
+      "id": "ui-d2-message-filter-mask",
+      "label": "Message filter mask bits",
+      "doc": "Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The message filter dialog writes them and message code tests them to decide whether a message of that type is shown.",
+      "machine": "ui-d2-message-filter-mask"
+    },
+    {
+      "id": "ui-dialog-loop",
+      "label": "Modal dialog run loop",
+      "doc": "Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame.",
+      "machine": "ui-dialog-loop"
+    },
+    {
+      "id": "ui-d2-overlay-animation",
+      "label": "Mouse overlay animation slot",
+      "doc": "Owns the single animation slot that follows the mouse. A nonzero resource id replaces the current overlay; 0 frees it and resets the cursor state id to 0.",
+      "machine": "ui-d2-overlay-animation"
+    },
+    {
+      "id": "ui-d2-mouse-click-dispatch",
+      "label": "Per frame mouse click dispatch",
+      "doc": "Once per frame the UI turns the mouse state into the values every dialog loop reads. A left click on a clickable control publishes that control's action code in d2_DialogButtonAction, flips toggle controls and switches radio groups.",
+      "machine": "ui-d2-mouse-click-dispatch"
+    },
+    {
+      "id": "ui-relation-gauge",
+      "label": "Person relation gauge widget",
+      "doc": "A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player.",
+      "machine": "ui-relation-gauge"
+    },
+    {
+      "id": "ui-radio-group-update",
+      "label": "Radio group selection update",
+      "doc": "Per frame update of one radio group (a list of up to 32 control ids with one selected index). The selection follows the hovered control while the mouse moves, steps with the arrow keys or the mouse wheel, and Enter presses the selected control.",
+      "machine": "ui-radio-group-update"
+    },
+    {
+      "id": "ui-d2-window-scroll-input",
+      "label": "Scroll arrows and mouse wheel",
+      "doc": "Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.",
+      "machine": "ui-d2-window-scroll-input"
+    },
+    {
+      "id": "ui-selected-control",
+      "label": "Selected field control",
+      "doc": "Tracks which field control (control kind 0x41) owns the input. A left button press on a field selects it, a right button release deselects it.",
+      "machine": "ui-selected-control"
+    },
+    {
+      "id": "ui-d2-set-element-value",
+      "label": "Set element value dispatcher",
+      "doc": "Routes a variadic value write by control kind and edit flags: text edit, numeric edit with optional step rounding, number control (kind 0x45) or a plain two state element.",
+      "machine": "ui-d2-set-element-value"
+    },
+    {
+      "id": "ui-d2-slider-input",
+      "label": "Slider control input",
+      "doc": "Per frame input for the slider control (kind 0x45) under the mouse. While the left button is held on the bar the value follows the mouse position. A click on one of the two arrow ends steps the value by one.",
+      "machine": "ui-d2-slider-input"
+    },
+    {
+      "id": "ui-d2-markup-text-escapes",
+      "label": "Text markup commands",
+      "doc": "All longer UI texts go through one layout routine. Plain characters are written as they come. A $ followed by a letter is a command: line breaks, alignment, tab stops, indents, font and color changes, and inline pictures, buttons and edit fields.",
+      "machine": "ui-d2-markup-text-escapes"
+    },
+    {
+      "id": "ui-d2-placeholder-markup-dispatch",
+      "label": "Text placeholder expansion",
+      "doc": "Appends a text to the current window and expands its directives first. A directive is a percent sign, dollar sign or opening brace, an optional digit and a letter.",
+      "machine": "ui-d2-placeholder-markup-dispatch"
+    },
+    {
+      "id": "ui-window-drag",
+      "label": "Window content drag with the right mouse",
+      "doc": "Pans a window's scroll offsets while the right mouse button is held. On the press it records the cursor and the window offsets and narrows the mouse bounds so the offsets cannot leave the map. Each held frame writes start offset plus cursor delta.",
+      "machine": "ui-window-drag"
+    },
+    {
+      "id": "ui-window-scroll",
+      "label": "Window smooth scroll step",
+      "doc": "Each window has a pending scroll distance per axis.",
+      "machine": "ui-window-scroll"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-animation-slot",
+      "event": "to-ui-d2-animation-slot",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-animation-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "2D animation slot playback has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-control-animation-state",
+      "event": "to-ui-d2-control-animation-state",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-control-animation-state",
+      "to": "idle",
+      "event": "done",
+      "doc": "Control animation run flag has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-position-control",
+      "event": "to-ui-d2-position-control",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-position-control",
+      "to": "idle",
+      "event": "done",
+      "doc": "Control move by kind has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-progress-bar-countdown",
+      "event": "to-ui-progress-bar-countdown",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-progress-bar-countdown",
+      "to": "idle",
+      "event": "done",
+      "doc": "Countdown progress bar has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-element-destroy",
+      "event": "to-ui-element-destroy",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-element-destroy",
+      "to": "idle",
+      "event": "done",
+      "doc": "GUI element destroy by control kind has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-window-lifecycle",
+      "event": "to-ui-window-lifecycle",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-window-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "GUI window slot lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-hover-latch",
+      "event": "to-ui-d2-hover-latch",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-hover-latch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Held right button hover latch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-input-field-open",
+      "event": "to-ui-d2-input-field-open",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-input-field-open",
+      "to": "idle",
+      "event": "done",
+      "doc": "Input field creation has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-message-filter-mask",
+      "event": "to-ui-d2-message-filter-mask",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-message-filter-mask",
+      "to": "idle",
+      "event": "done",
+      "doc": "Message filter mask bits has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-dialog-loop",
+      "event": "to-ui-dialog-loop",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-dialog-loop",
+      "to": "idle",
+      "event": "done",
+      "doc": "Modal dialog run loop has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-overlay-animation",
+      "event": "to-ui-d2-overlay-animation",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-overlay-animation",
+      "to": "idle",
+      "event": "done",
+      "doc": "Mouse overlay animation slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-mouse-click-dispatch",
+      "event": "to-ui-d2-mouse-click-dispatch",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-mouse-click-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Per frame mouse click dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-relation-gauge",
+      "event": "to-ui-relation-gauge",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-relation-gauge",
+      "to": "idle",
+      "event": "done",
+      "doc": "Person relation gauge widget has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-radio-group-update",
+      "event": "to-ui-radio-group-update",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-radio-group-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Radio group selection update has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-window-scroll-input",
+      "event": "to-ui-d2-window-scroll-input",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-window-scroll-input",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scroll arrows and mouse wheel has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-selected-control",
+      "event": "to-ui-selected-control",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-selected-control",
+      "to": "idle",
+      "event": "done",
+      "doc": "Selected field control has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-set-element-value",
+      "event": "to-ui-d2-set-element-value",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-set-element-value",
+      "to": "idle",
+      "event": "done",
+      "doc": "Set element value dispatcher has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-slider-input",
+      "event": "to-ui-d2-slider-input",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-slider-input",
+      "to": "idle",
+      "event": "done",
+      "doc": "Slider control input has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-markup-text-escapes",
+      "event": "to-ui-d2-markup-text-escapes",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-markup-text-escapes",
+      "to": "idle",
+      "event": "done",
+      "doc": "Text markup commands has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-placeholder-markup-dispatch",
+      "event": "to-ui-d2-placeholder-markup-dispatch",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-placeholder-markup-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Text placeholder expansion has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-window-drag",
+      "event": "to-ui-window-drag",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-window-drag",
+      "to": "idle",
+      "event": "done",
+      "doc": "Window content drag with the right mouse has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-window-scroll",
+      "event": "to-ui-window-scroll",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-window-scroll",
+      "to": "idle",
+      "event": "done",
+      "doc": "Window smooth scroll step has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

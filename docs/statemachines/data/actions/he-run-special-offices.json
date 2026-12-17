@@ -1,0 +1,139 @@
+{
+  "id": "he-run-special-offices",
+  "title": "Special offices daily cycle (Amt = office)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Runs action kind 0xa2, a permanent record that walks the special office routine in five timed steps and wraps around. Each step calls one amt_ routine, sets the next due time and requests the next state with cm_SendSetHE.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSpecialOffices.c",
+      "function": "he_RunSpecialOffices",
+      "module": "GOLDTL",
+      "va": "0x0057baa0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78. The handler returns while it is set."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunSpecialOffices()",
+      "doc": "One call of the run handler for this action record."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Retire expired rulers",
+      "value": "0",
+      "doc": "Start of the cycle: rulers whose term has run out are retired."
+    },
+    {
+      "id": "s1",
+      "label": "1 Spawn historical office holders",
+      "value": "1",
+      "doc": "Historical office holders are put into the game."
+    },
+    {
+      "id": "s2",
+      "label": "2 Nominate candidates",
+      "value": "2",
+      "doc": "Candidates for the special offices are nominated."
+    },
+    {
+      "id": "s3",
+      "label": "3 Vacate special office",
+      "value": "3",
+      "doc": "The special office is vacated for the new holder."
+    },
+    {
+      "id": "s4",
+      "label": "4 Assign special offices",
+      "value": "4",
+      "doc": "The special offices are assigned; afterwards the cycle starts over."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "amt_RetireExpiredRulers",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Rulers whose term has run out are retired. The next step follows two hours later.",
+      "src": "he_RunSpecialOffices.c:24"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "amt_SpawnHistoricalOfficeHolders",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Historical office holders enter the game. The next step follows two hours later.",
+      "src": "he_RunSpecialOffices.c:29"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "amt_NominateSpecialOfficeCandidates",
+        "sim_SetSyncParams",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due time set with sim_SetSyncParams(0x16, 0, 0).",
+      "src": "he_RunSpecialOffices.c:34"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "amt_VacateSpecialOffice",
+        "sim_SetSyncParams",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due time set with sim_SetSyncParams(6, 5, 0), then the first field of the due time is incremented.",
+      "src": "he_RunSpecialOffices.c:40"
+    },
+    {
+      "from": "s4",
+      "to": "s0",
+      "event": "step",
+      "guard": "!hold",
+      "calls": [
+        "amt_AssignSpecialOffices",
+        "sim_SetSyncParams",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due time set with sim_SetSyncParams(0xa, 0, 0).",
+      "src": "he_RunSpecialOffices.c:45"
+    }
+  ],
+  "notes": [
+    "The handler has no cancel case and never frees the record.",
+    "The create handler he_InitSpecialOffices is not covered by this machine. The meaning of the sim_SetSyncParams arguments (probably hour and minute of day) was not traced."
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "id": "ui-d2-loesegeld-dialog",
+  "title": "Loesegeld dialog",
+  "level": 4,
+  "parent": "ui-d2-kerker-zelle-menu",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks need an unblocked owner, a prisoner record, no pending ransom action (type 0x3e) and an existing kidnap action (type 0x3d). Three buttons demand ransom, release the prisoner or leave things as they are. Each shows a message box and closes.",
+  "sources": [
+    {
+      "function": "d2_RunLoesegeldDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunLoesegeldDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005aeab0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(rec) is nonzero."
+    },
+    {
+      "name": "prisoner_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(rec+0x65) found the prisoner."
+    },
+    {
+      "name": "ransom_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of type 0x3e already targets this prisoner."
+    },
+    {
+      "name": "kidnap_action",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An action of type 0x3d targets this prisoner."
+    },
+    {
+      "name": "cls",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 5,
+      "doc": "Prisoner field +0x1b1. Sets the ransom weight."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "weight_permille",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Share of the capped wealth asked as ransom, in thousandths."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "g_14aba40 prisoner missing",
+        "2": "0x19c9 ransom already demanded",
+        "3": "g_14aba48 no kidnap action",
+        "4": "0x19c5 ransom demanded",
+        "5": "0x19c6 released",
+        "6": "0x19c7 kept"
+      },
+      "doc": "Text id of the last message box."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "ransom action 0x3e sent",
+        "2": "prisoner released"
+      },
+      "doc": "Command sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunLoesegeldDialog(rec)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "demand",
+      "label": "First button",
+      "doc": "d2_CurrentElementId is list item v of text 0x19c4."
+    },
+    {
+      "id": "release",
+      "label": "Second button",
+      "doc": "List item v + 1."
+    },
+    {
+      "id": "keep",
+      "label": "Third button",
+      "doc": "List item v + 2."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks that the player may act here and that the prisoner is a kidnap victim without a ransom demand."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The kidnapper sees the victim and three choices: demand ransom, release, or keep waiting. Form locations\\diebesgilde\\diebesgilde_loesegeld, frame mask 0x677c7. The ransom is min(wealth, (rand * 0.5 + 0.75) * 1600000) times the weight."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The ransom dialog is gone and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "No ransom can be demanded. At most a message box explained why. No form was loaded."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "msgbox = 0",
+        "outcome = 0",
+        "close_requested = 0",
+        "weight_permille = 0"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:98",
+      "doc": "The player clicked the ransom hotspot in the cell."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "owner_blocked",
+      "src": "d2_RunLoesegeldDialog.c:99",
+      "calls": [
+        "d2_CheckOwnerBlocked"
+      ],
+      "doc": "The owner check blocks the player from acting in this building."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!prisoner_found",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:104",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The cell holds no known prisoner. A message box says so."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "ransom_pending",
+      "actions": [
+        "msgbox = 2"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:111",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "A ransom demand (action 0x3e) for this prisoner is already under way. Text 0x19c9 tells the player."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!kidnap_action",
+      "actions": [
+        "msgbox = 3"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:124",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No kidnapping action (0x3d) exists for this prisoner, so there is no victim to ransom. A message box says so."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "actions": [
+        "weight_permille = cls >= 4 ? 100 : cls == 3 ? 60 : cls == 2 ? 40 : cls == 1 ? 20 : 0"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:127",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_RandomFloat01",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText"
+      ],
+      "doc": "The dialog opens. The asked sum is a share of the victim's wealth that grows with the value in field +0x1b1 (2, 4, 6 or 10 percent)."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:166",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "demand",
+      "actions": [
+        "outcome = 1",
+        "msgbox = 4",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:170",
+      "calls": [
+        "cm_SendCopyEntityData",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The kidnapper demands the ransom. A ransom action with the sum is sent and a confirmation (text 0x19c5) is shown. Packet type 0x3e, field +0x36 = 9, amount at +0x60."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "release",
+      "actions": [
+        "outcome = 2",
+        "msgbox = 5",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:184",
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "cm_SendBlockCharacter",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The kidnapper lets the prisoner go. The cell is emptied, the prisoner is unblocked and text 0x19c6 confirms it. Writes -1 to building field +0x65 and sends cm_SendBlockCharacter with minus field +0x1b1."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "keep",
+      "actions": [
+        "msgbox = 6",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunLoesegeldDialog.c:194",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The kidnapper decides to keep the prisoner for now. Text 0x19c7 is shown and nothing changes."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunLoesegeldDialog.c:200",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunLoesegeldDialog.c:200",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "The file comment calls this the recruitable thief offer. The code checks actions 0x3e (ransom) and 0x3d and text ids 0x19c4 to 0x19c9. The reading as a ransom dialog follows the function name and the caller d2_RunKerkerZelleMenu (contact_LOESEGELD).",
+    "GOLD uses g_slot_table and renamed form helpers through macros. All three editions are RELOC."
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "id": "net-connect-tcp",
+  "title": "nt_ConnectTcp connect sequence",
+  "level": 3,
+  "parent": "net-client-connection",
+  "subsystem": "network",
+  "kind": "sequence",
+  "summary": "Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.",
+  "stateVar": "position in nt_ConnectTcp; select_poll_count (local)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "function": "nt_ConnectTcp",
+      "module": "GOLDTL",
+      "va": "0x00420db0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_ConnectToHost.c",
+      "function": "nt_ConnectToHost",
+      "module": "GOLD",
+      "va": "0x00424990",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "host_given",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The host argument is not 0."
+    },
+    {
+      "name": "socket_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "socket(2, 1, 6) did not return -1."
+    },
+    {
+      "name": "options_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "All of: option 4 (SO_REUSEADDR), option ~0x80 (SO_DONTLINGER), option 0x1002 = 0x40000, option 0x1001 = 0x20000, ioctlsocket 0x8004667e (FIONBIO)."
+    },
+    {
+      "name": "dotted",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "inet_addr(host) did not return 0xffffffff."
+    },
+    {
+      "name": "resolve_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gethostbyname(host) returned an entry."
+    },
+    {
+      "name": "connect_error",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "connect() failed with an error other than 0x2733 (WSAEWOULDBLOCK)."
+    },
+    {
+      "name": "select_result",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "values": {
+        "-1": "error",
+        "0": "timeout",
+        "1": "writable"
+      },
+      "doc": "Result of select() on the write set."
+    },
+    {
+      "name": "polls",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "select_poll_count."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-1": "failed or no host",
+        "1": "socket"
+      },
+      "doc": "Return value: 1 stands for the socket handle."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Next call",
+      "doc": "The next statement group runs."
+    },
+    {
+      "id": "select",
+      "label": "select() returns",
+      "doc": "One 500 ms wait on the socket's write set ends."
+    }
+  ],
+  "initial": "reset",
+  "states": [
+    {
+      "id": "reset",
+      "label": "Reset state",
+      "doc": "Packet statistics, socket, both transfer buffers and offsets and nt_ConnectionClosed are cleared for a new session."
+    },
+    {
+      "id": "socket",
+      "label": "Start winsock, create socket",
+      "doc": "WSAStartup(2) runs, nt_WsaInitialized becomes 1 and a TCP socket is created."
+    },
+    {
+      "id": "options",
+      "label": "Socket options",
+      "doc": "The socket is tuned for the game: address reuse, no linger, 256 KB and 128 KB buffers, non blocking mode."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve host",
+      "doc": "The host text from game.ini is read as a dotted address or looked up by name."
+    },
+    {
+      "id": "connect",
+      "label": "connect()",
+      "doc": "The connect is started. On a non blocking socket it normally reports WSAEWOULDBLOCK and completes later."
+    },
+    {
+      "id": "poll",
+      "label": "Wait for connect",
+      "doc": "The client waits until the socket becomes writable, at most 16 rounds of 500 ms (8 seconds)."
+    },
+    {
+      "id": "connected",
+      "label": "Connected",
+      "doc": "The client is connected to the server and can exchange commands. nt_ClientSocket holds the socket. The effective buffer sizes are read back with getsockopt and formatted into a local text that is not logged in the client.",
+      "kind": "final"
+    },
+    {
+      "id": "no-host",
+      "label": "No host",
+      "doc": "A single player game needs no connection. Called with host 0: only the reset ran.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Failed",
+      "doc": "The socket is shut down and closed, nt_WsaInitialized is 0, WSACleanup ran and -1 is returned.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "reset",
+      "to": "no-host",
+      "event": "step",
+      "guard": "!host_given",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "nt_ResetPacketStats"
+      ],
+      "doc": "No server is wanted, so nothing is opened.",
+      "src": "nt_ConnectTcp.c:83"
+    },
+    {
+      "from": "reset",
+      "to": "socket",
+      "event": "step",
+      "calls": [
+        "nt_ResetPacketStats"
+      ],
+      "doc": "A server name was given and the network start up begins.",
+      "src": "nt_ConnectTcp.c:86"
+    },
+    {
+      "from": "socket",
+      "to": "options",
+      "event": "step",
+      "guard": "socket_ok",
+      "calls": [
+        "WSAStartup",
+        "socket"
+      ],
+      "doc": "A TCP socket exists and gets its options next.",
+      "src": "nt_ConnectTcp.c:88"
+    },
+    {
+      "from": "socket",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "WSACleanup"
+      ],
+      "doc": "No socket could be created. Only WSACleanup runs on this path.",
+      "src": "nt_ConnectTcp.c:90"
+    },
+    {
+      "from": "options",
+      "to": "resolve",
+      "event": "step",
+      "guard": "options_ok",
+      "calls": [
+        "setsockopt",
+        "ioctlsocket"
+      ],
+      "doc": "All five settings were accepted.",
+      "src": "nt_ConnectTcp.c:93"
+    },
+    {
+      "from": "options",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "shutdown",
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "One setting was refused, so the attempt is abandoned without a log line.",
+      "src": "nt_ConnectTcp.c:94"
+    },
+    {
+      "from": "resolve",
+      "to": "connect",
+      "event": "step",
+      "guard": "dotted || resolve_ok",
+      "calls": [
+        "inet_addr",
+        "gethostbyname",
+        "htons"
+      ],
+      "doc": "The server address is known.",
+      "src": "nt_ConnectTcp.c:113"
+    },
+    {
+      "from": "resolve",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "shutdown",
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "The server's name leads to no address, so the player cannot connect.",
+      "src": "nt_ConnectTcp.c:117"
+    },
+    {
+      "from": "connect",
+      "to": "failed",
+      "event": "step",
+      "guard": "connect_error",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "shutdown",
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "The connect was refused outright and the winsock error text is logged.",
+      "src": "nt_ConnectTcp.c:125"
+    },
+    {
+      "from": "connect",
+      "to": "poll",
+      "event": "step",
+      "actions": [
+        "polls = 0"
+      ],
+      "calls": [
+        "connect"
+      ],
+      "doc": "The connect is under way and the client starts waiting for it.",
+      "src": "nt_ConnectTcp.c:129"
+    },
+    {
+      "from": "poll",
+      "to": "connected",
+      "event": "select",
+      "guard": "select_result > 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "getsockopt"
+      ],
+      "doc": "The socket became writable, which means the server accepted the connection.",
+      "src": "nt_ConnectTcp.c:146"
+    },
+    {
+      "from": "poll",
+      "to": "failed",
+      "event": "select",
+      "guard": "select_result == -1",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "shutdown",
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "The wait itself failed and the winsock error text is logged.",
+      "src": "nt_ConnectTcp.c:137"
+    },
+    {
+      "from": "poll",
+      "to": "poll",
+      "event": "select",
+      "guard": "polls + 1 < 16",
+      "actions": [
+        "polls++"
+      ],
+      "doc": "Half a second passed without an answer and the client waits again.",
+      "src": "nt_ConnectTcp.c:140"
+    },
+    {
+      "from": "poll",
+      "to": "failed",
+      "event": "select",
+      "actions": [
+        "polls++",
+        "ret = -1"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "shutdown",
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "The server did not answer within 16 rounds, so the client gives up.",
+      "src": "nt_ConnectTcp.c:144"
+    }
+  ],
+  "notes": [
+    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp.c:130).",
+    "GOLD: nt_ConnectToHost.c has the same steps and calls nt_ReportWinsockError. It was read as source only.",
+    "The server build's nt_Connect (net.c:310) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time."
+  ]
+}

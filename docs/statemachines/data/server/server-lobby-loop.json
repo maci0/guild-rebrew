@@ -1,0 +1,297 @@
+{
+  "id": "server-lobby-loop",
+  "title": "Server lobby loop pass",
+  "level": 3,
+  "parent": "server-main-thread-phases",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "One pass of the lobby loop in ServerMainThread. It counts connected slots, accepts a new connection, tests whether all players are ready, broadcasts the session record, moves network data and closes slots that asked to leave. The loop ends when the slot count equals srv_MaxPlayers and every connected slot has flag 0x800.",
+  "stateVar": "phase_complete (local), slot flags 0x800, 0x1000, 0x400",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "shutdown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_ShutdownRequested."
+    },
+    {
+      "name": "connected",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Slots with a non zero flag word, counted before the accept call."
+    },
+    {
+      "name": "max_players",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 1,
+      "max": 8,
+      "doc": "srv_MaxPlayers."
+    },
+    {
+      "name": "all_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Every non zero slot has flag 0x800."
+    },
+    {
+      "name": "elapsed_ms",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "timeGetTime() minus last_announce_tick."
+    },
+    {
+      "name": "io_fail",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_LoadBuf or ProcessSendData returned -1."
+    },
+    {
+      "name": "leave_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A slot has flag 0x1000."
+    },
+    {
+      "name": "leaver_is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "That slot also has flag 0x400."
+    },
+    {
+      "name": "phase_complete",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local phase_complete."
+    },
+    {
+      "name": "announces",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Broadcasts sent."
+    },
+    {
+      "name": "closed_slots",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Slots closed by cm_ClosePlayerConnection."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "Loop pass",
+      "doc": "One iteration of while (phase_complete == 0)."
+    }
+  ],
+  "initial": "loop-top",
+  "states": [
+    {
+      "id": "loop-top",
+      "label": "Loop top",
+      "doc": "The server is between two lobby polls."
+    },
+    {
+      "id": "accept",
+      "label": "Count and accept",
+      "doc": "Counts slots, then calls srv_AcceptConnections. A connection accepted now is counted on the next pass.",
+      "kind": "choice",
+      "machine": "server-accept-connection"
+    },
+    {
+      "id": "announce-check",
+      "label": "Announce due?",
+      "kind": "choice",
+      "machine": "server-lobby-announce-timer",
+      "doc": "The server decides whether to advertise the session now."
+    },
+    {
+      "id": "io",
+      "label": "srv_LoadBuf, ProcessSendData",
+      "kind": "choice",
+      "doc": "Lobby messages are received and answers are sent."
+    },
+    {
+      "id": "reap",
+      "label": "Slots with 0x1000",
+      "kind": "choice",
+      "doc": "The server looks for players who asked to leave."
+    },
+    {
+      "id": "sleep",
+      "label": "Sleep",
+      "doc": "Sleep(0x1e), 0xf in SERVERDE.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "All players ready",
+      "doc": "Log \"SERVER>>>> ALL PLAYER ARE READY\" was written in the pass that set phase_complete.",
+      "kind": "final"
+    },
+    {
+      "id": "left-by-shutdown",
+      "label": "Left by shutdown flag",
+      "kind": "final",
+      "doc": "The host game asked the server to stop while the lobby was open."
+    },
+    {
+      "id": "failed",
+      "label": "Datatransfer failed",
+      "doc": "goto cleanup_and_exit.",
+      "kind": "final"
+    },
+    {
+      "id": "host-ended",
+      "label": "Host ended session",
+      "doc": "goto cleanup_and_exit.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "loop-top",
+      "to": "left-by-shutdown",
+      "event": "pass",
+      "guard": "shutdown",
+      "src": "server.c:307",
+      "doc": "The host game asked for a stop, so the lobby wait is cut short."
+    },
+    {
+      "from": "loop-top",
+      "to": "accept",
+      "event": "pass",
+      "calls": [
+        "srv_AcceptConnections"
+      ],
+      "src": "server.c:310",
+      "doc": "The server counts the players present and lets one more client in."
+    },
+    {
+      "from": "accept",
+      "to": "announce-check",
+      "guard": "connected == max_players && all_ready",
+      "actions": [
+        "phase_complete = 1"
+      ],
+      "src": "server.c:321",
+      "doc": "The table is full and everyone ticked ready, so the lobby can close."
+    },
+    {
+      "from": "accept",
+      "to": "announce-check",
+      "actions": [
+        "phase_complete = 0"
+      ],
+      "src": "server.c:326",
+      "doc": "Players are still missing or not ready."
+    },
+    {
+      "from": "announce-check",
+      "to": "io",
+      "guard": "elapsed_ms > 3000 || phase_complete",
+      "actions": [
+        "announces++",
+        "elapsed_ms = 0"
+      ],
+      "calls": [
+        "SendBroadcastPacket"
+      ],
+      "src": "server.c:341",
+      "doc": "The session record is broadcast so that searching clients see the game and its player count."
+    },
+    {
+      "from": "announce-check",
+      "to": "io",
+      "src": "server.c:341",
+      "doc": "No broadcast is due in this pass."
+    },
+    {
+      "from": "io",
+      "to": "failed",
+      "guard": "io_fail",
+      "calls": [
+        "srv_LoadBuf",
+        "ProcessSendData"
+      ],
+      "src": "server.c:347",
+      "doc": "A client connection failed, which ends the server."
+    },
+    {
+      "from": "io",
+      "to": "reap",
+      "calls": [
+        "srv_LoadBuf",
+        "ProcessSendData"
+      ],
+      "src": "server.c:367",
+      "doc": "Lobby traffic was handled without errors."
+    },
+    {
+      "from": "reap",
+      "to": "host-ended",
+      "guard": "leave_flag && leaver_is_host",
+      "src": "server.c:370",
+      "doc": "The host left, so the session ends for everybody."
+    },
+    {
+      "from": "reap",
+      "to": "sleep",
+      "guard": "leave_flag",
+      "actions": [
+        "closed_slots++",
+        "leave_flag = 0"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:379",
+      "doc": "A normal player left and its seat is freed."
+    },
+    {
+      "from": "reap",
+      "to": "sleep",
+      "src": "server.c:382",
+      "doc": "Nobody wants to leave the lobby."
+    },
+    {
+      "from": "sleep",
+      "to": "done",
+      "guard": "phase_complete",
+      "src": "server.c:306",
+      "doc": "The lobby is complete and the server moves on to starting the game."
+    },
+    {
+      "from": "sleep",
+      "to": "loop-top",
+      "src": "server.c:384",
+      "doc": "The server rests briefly before the next poll."
+    }
+  ],
+  "notes": [
+    "The comparison at server.c:321 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.",
+    "The leave check and the sleep still run in the pass that sets phase_complete."
+  ]
+}

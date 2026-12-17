@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 889 350" width="889" height="350" role="img" aria-labelledby="t d" data-machine="ch-held-object-attachment" data-body="0 74 889 276">
+<title id="t">Held object attachment</title><desc id="d">Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment name is ob_&lt;OBJECT NAME&gt; in upper case; the current name is held at +0x64 of the character.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="889" height="350" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · characters · 2 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Held object attachment</text>
+<line class="fa-rule" x1="24" y1="66" x2="428.5" y2="66"/><line class="fa-rule" x1="460.5" y1="66" x2="865" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="444.5" cy="66.0" r="7"/><circle cx="444.5" cy="66.0" r="2.4"/><line x1="451.5" y1="66.0" x2="454.5" y2="66.0"/><line x1="449.4" y1="70.9" x2="451.6" y2="73.1"/><line x1="444.5" y1="73.0" x2="444.5" y2="76.0"/><line x1="439.6" y1="70.9" x2="437.4" y2="73.1"/><line x1="437.5" y1="66.0" x2="434.5" y2="66.0"/><line x1="439.6" y1="61.1" x2="437.4" y2="58.9"/><line x1="444.5" y1="59.0" x2="444.5" y2="56.0"/><line x1="449.4" y1="61.1" x2="451.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M857.0,164.0 C857.0,164.0 849.5,186.0 782.0,208.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M857.0,164.0 C857.0,164.0 849.5,186.0 782.0,208.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M738.0,208.0 C738.0,186.0 738.0,168.5 738.0,153.9 C738.0,139.3 738.0,127.7 738.0,116.3 C738.0,105.0 738.0,94.0 627.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M738.0,208.0 C738.0,186.0 738.0,168.5 738.0,153.9 C738.0,139.3 738.0,127.7 738.0,116.3 C738.0,105.0 738.0,94.0 627.0,70.0"/>
+<rect class="fa-lbg" x="657.0" y="116.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="738.0" y="130.0" text-anchor="middle">sync</text>
+<text class="fa-gd" x="738.0" y="144.0" text-anchor="middle">[has_char &amp;&amp; gear != 0]</text>
+<text class="fa-ac" x="738.0" y="158.0" text-anchor="middle">/ swapped = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M651.0,222.7 C641.0,222.7 638.0,226.3 638.0,230.0 C638.0,233.7 641.0,237.3 651.0,237.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,222.7 C641.0,222.7 638.0,226.3 638.0,230.0 C638.0,233.7 641.0,237.3 651.0,237.3"/>
+<rect class="fa-lbg" x="594.0" y="220.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="614.5" y="234.0" text-anchor="middle">sync</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M496.0,44.9 C486.0,44.9 483.0,46.4 483.0,48.0 C483.0,49.6 486.0,51.1 496.0,51.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M496.0,44.9 C486.0,44.9 483.0,46.4 483.0,48.0 C483.0,49.6 486.0,51.1 496.0,51.1"/>
+<rect class="fa-lbg" x="267.0" y="24.0" width="213" height="48" rx="4"/>
+<text class="fa-ev" x="373.5" y="38.0" text-anchor="middle">sync</text>
+<text class="fa-gd" x="373.5" y="52.0" text-anchor="middle">[has_char &amp;&amp; gear != 0 &amp;&amp; same]</text>
+<text class="fa-ac" x="373.5" y="66.0" text-anchor="middle">/ swapped = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M496.0,38.6 C253.0,38.6 250.0,43.3 250.0,48.0 C250.0,52.7 253.0,57.4 496.0,57.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M496.0,38.6 C253.0,38.6 250.0,43.3 250.0,48.0 C250.0,52.7 253.0,57.4 496.0,57.4"/>
+<rect class="fa-lbg" x="85.0" y="24.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="166.0" y="38.0" text-anchor="middle">sync</text>
+<text class="fa-gd" x="166.0" y="52.0" text-anchor="middle">[has_char &amp;&amp; gear != 0]</text>
+<text class="fa-ac" x="166.0" y="66.0" text-anchor="middle">/ swapped = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M562.0,70.0 C562.0,94.0 562.0,111.5 562.0,126.1 C562.0,140.7 562.0,152.3 562.0,163.7 C562.0,175.0 562.0,186.0 695.0,208.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M562.0,70.0 C562.0,94.0 562.0,111.5 562.0,126.1 C562.0,140.7 562.0,152.3 562.0,163.7 C562.0,175.0 562.0,186.0 695.0,208.0"/>
+<rect class="fa-lbg" x="481.0" y="116.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="562.0" y="130.0" text-anchor="middle">sync</text>
+<text class="fa-gd" x="562.0" y="144.0" text-anchor="middle">[has_char &amp;&amp; gear == 0]</text>
+<text class="fa-ac" x="562.0" y="158.0" text-anchor="middle">/ swapped = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M496.0,32.3 C71.0,32.3 68.0,40.1 68.0,48.0 C68.0,55.9 71.0,63.7 496.0,63.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M496.0,32.3 C71.0,32.3 68.0,40.1 68.0,48.0 C68.0,55.9 71.0,63.7 496.0,63.7"/>
+<rect class="fa-lbg" x="24.0" y="38.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="52.0" text-anchor="middle">sync</text>
+</g>
+<circle class="fa-dot" cx="857" cy="156" r="6"/>
+<g class="fa-state fa-initial" data-id="empty">
+<rect x="651" y="208" width="174" height="44" rx="22"/>
+<text x="738" y="235" text-anchor="middle">Nothing attached</text>
+</g>
+<g class="fa-state" data-id="attached">
+<rect x="496" y="26" width="197" height="44" rx="22"/>
+<text x="594.5" y="53" text-anchor="middle">Gear model attached</text>
+</g>
+</g></svg>

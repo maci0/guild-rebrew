@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1606 424" width="1606" height="424" role="img" aria-labelledby="t d" data-machine="ai-method-selection" data-body="0 74 1606 350">
+<title id="t">Method selection for one entity</title><desc id="d">ai_SelectEntityMethod walks all 73 method records. Each eligible method rates itself with two scores (sum of its effects weighted by the character's drive levels, once for the direct effects and once for the 'other' effects). A method that beats one of the two running bests must also produce a plan through its start routine. The first channel wins when it is nonzero and at least as high as the second. The winner's goal method, the method to execute now and both order records are stored in the entity.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1606" height="424" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ai · 3 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Method selection for one entity</text>
+<line class="fa-rule" x1="24" y1="66" x2="787" y2="66"/><line class="fa-rule" x1="819" y1="66" x2="1582" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="803.0" cy="66.0" r="7"/><circle cx="803.0" cy="66.0" r="2.4"/><line x1="810.0" y1="66.0" x2="813.0" y2="66.0"/><line x1="807.9" y1="70.9" x2="810.1" y2="73.1"/><line x1="803.0" y1="73.0" x2="803.0" y2="76.0"/><line x1="798.1" y1="70.9" x2="795.9" y2="73.1"/><line x1="796.0" y1="66.0" x2="793.0" y2="66.0"/><line x1="798.1" y1="61.1" x2="795.9" y2="58.9"/><line x1="803.0" y1="59.0" x2="803.0" y2="56.0"/><line x1="807.9" y1="61.1" x2="810.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1189.0,40.0 C1189.0,40.0 1189.0,62.0 1189.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1189.0,40.0 C1189.0,40.0 1189.0,62.0 1189.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1102.0,106.0 C1092.0,106.0 1089.0,107.0 1089.0,108.0 C1089.0,109.0 1092.0,110.0 1102.0,110.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1102.0,106.0 C1092.0,106.0 1089.0,107.0 1089.0,108.0 C1089.0,109.0 1092.0,110.0 1102.0,110.0"/>
+<rect class="fa-lbg" x="911.0" y="84.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="998.5" y="98.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="998.5" y="112.0" text-anchor="middle">[index &lt; 73 &amp;&amp; !eligible]</text>
+<text class="fa-ac" x="998.5" y="126.0" text-anchor="middle">/ index++</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1102.0,102.0 C897.0,102.0 894.0,105.0 894.0,108.0 C894.0,111.0 897.0,114.0 1102.0,114.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1102.0,102.0 C897.0,102.0 894.0,105.0 894.0,108.0 C894.0,111.0 897.0,114.0 1102.0,114.0"/>
+<rect class="fa-lbg" x="736.0" y="84.0" width="155" height="48" rx="4"/>
+<text class="fa-ev" x="813.5" y="98.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="813.5" y="112.0" text-anchor="middle">[index &lt; 73 &amp;&amp; !rated]</text>
+<text class="fa-ac" x="813.5" y="126.0" text-anchor="middle">/ index++</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M1102.0,98.0 C722.0,98.0 719.0,103.0 719.0,108.0 C719.0,113.0 722.0,118.0 1102.0,118.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1102.0,98.0 C722.0,98.0 719.0,103.0 719.0,108.0 C719.0,113.0 722.0,118.0 1102.0,118.0"/>
+<rect class="fa-lbg" x="471.0" y="84.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="593.5" y="98.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="593.5" y="112.0" text-anchor="middle">[index &lt; 73 &amp;&amp; s1 &lt; best1 &amp;&amp; s2 &lt; …]</text>
+<text class="fa-ac" x="593.5" y="126.0" text-anchor="middle">/ index++</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1102.0,94.0 C457.0,94.0 454.0,101.0 454.0,108.0 C454.0,115.0 457.0,122.0 1102.0,122.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1102.0,94.0 C457.0,94.0 454.0,101.0 454.0,108.0 C454.0,115.0 457.0,122.0 1102.0,122.0"/>
+<rect class="fa-lbg" x="276.0" y="84.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="363.5" y="98.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="363.5" y="112.0" text-anchor="middle">[index &lt; 73 &amp;&amp; plan == 0]</text>
+<text class="fa-ac" x="363.5" y="126.0" text-anchor="middle">/ index++</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M1102.0,90.0 C262.0,90.0 259.0,99.0 259.0,108.0 C259.0,117.0 262.0,126.0 1102.0,126.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1102.0,90.0 C262.0,90.0 259.0,99.0 259.0,108.0 C259.0,117.0 262.0,126.0 1102.0,126.0"/>
+<rect class="fa-lbg" x="24.0" y="84.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="140.0" y="98.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="140.0" y="112.0" text-anchor="middle">[index &lt; 73]</text>
+<text class="fa-ac" x="140.0" y="126.0" text-anchor="middle">/ goal1 = s1 &gt;= best1 ? index :… …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1172.0,130.0 C1172.0,161.0 1172.0,180.3 1172.0,196.3 C1172.0,212.3 1172.0,225.2 1172.0,237.1 C1172.0,249.0 1172.0,260.0 1143.0,282.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1172.0,130.0 C1172.0,161.0 1172.0,180.3 1172.0,196.3 C1172.0,212.3 1172.0,225.2 1172.0,237.1 C1172.0,249.0 1172.0,260.0 1143.0,282.0"/>
+<rect class="fa-lbg" x="1068.0" y="190.0" width="207" height="48" rx="4"/>
+<text class="fa-ev" x="1171.5" y="204.0" text-anchor="middle">finish</text>
+<text class="fa-gd" x="1171.5" y="218.0" text-anchor="middle">[best1 != 0 &amp;&amp; best1 &gt;= best2]</text>
+<text class="fa-ac" x="1171.5" y="232.0" text-anchor="middle">/ current_method = goal1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1241.0,130.0 C1492.0,161.0 1492.0,175.5 1492.0,186.8 C1492.0,198.0 1492.0,206.0 1492.0,214.0 C1492.0,222.0 1492.0,230.0 1492.0,239.5 C1492.0,249.0 1492.0,260.0 1420.0,282.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1241.0,130.0 C1492.0,161.0 1492.0,175.5 1492.0,186.8 C1492.0,198.0 1492.0,206.0 1492.0,214.0 C1492.0,222.0 1492.0,230.0 1492.0,239.5 C1492.0,249.0 1492.0,260.0 1420.0,282.0"/>
+<rect class="fa-lbg" x="1401.0" y="197.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="1491.5" y="211.0" text-anchor="middle">finish</text>
+<text class="fa-ac" x="1491.5" y="225.0" text-anchor="middle">/ current_method = goal2 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1059.0,282.0 C1005.0,260.0 1005.0,249.0 1005.0,239.5 C1005.0,230.0 1005.0,222.0 1005.0,214.0 C1005.0,206.0 1005.0,198.0 1005.0,186.8 C1005.0,175.5 1005.0,161.0 1137.0,130.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1059.0,282.0 C1005.0,260.0 1005.0,249.0 1005.0,239.5 C1005.0,230.0 1005.0,222.0 1005.0,214.0 C1005.0,206.0 1005.0,198.0 1005.0,186.8 C1005.0,175.5 1005.0,161.0 1137.0,130.0"/>
+<rect class="fa-lbg" x="956.0" y="197.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="1005.0" y="211.0" text-anchor="middle">next</text>
+<text class="fa-ac" x="1005.0" y="225.0" text-anchor="middle">/ index = 0 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1338.0,282.0 C1338.0,260.0 1338.0,242.5 1338.0,227.9 C1338.0,213.3 1338.0,201.7 1338.0,188.6 C1338.0,175.5 1338.0,161.0 1206.0,130.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1338.0,282.0 C1338.0,260.0 1338.0,242.5 1338.0,227.9 C1338.0,213.3 1338.0,201.7 1338.0,188.6 C1338.0,175.5 1338.0,161.0 1206.0,130.0"/>
+<rect class="fa-lbg" x="1289.0" y="197.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="1338.0" y="211.0" text-anchor="middle">next</text>
+<text class="fa-ac" x="1338.0" y="225.0" text-anchor="middle">/ index = 0 …</text>
+</g>
+<circle class="fa-dot" cx="1189" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="scanning">
+<rect x="1102" y="86" width="174" height="44" rx="22"/>
+<text x="1189" y="113" text-anchor="middle">Scanning methods</text>
+</g>
+<g class="fa-state" data-id="stored-primary">
+<rect x="975" y="282" width="252" height="44" rx="22"/>
+<text x="1101" y="309" text-anchor="middle">Stored: best direct effect</text>
+</g>
+<g class="fa-state" data-id="stored-secondary">
+<rect x="1257" y="282" width="244" height="44" rx="22"/>
+<text x="1379" y="309" text-anchor="middle">Stored: best other effect</text>
+</g>
+</g></svg>

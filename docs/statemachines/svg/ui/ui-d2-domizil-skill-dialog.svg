@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 688" width="550" height="688" role="img" aria-labelledby="t d" data-machine="ui-d2-domizil-skill-dialog" data-body="0 74 550 614">
+<title id="t">Domizil skill payment dialog</title><desc id="d">Slider dialog that pays the owner of a workshop between a tenth and the full output score. The paid share sets a float value on the owner in proportion.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="550" height="688" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · ui · 5 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Domizil skill payment dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="259" y2="66"/><line class="fa-rule" x1="291" y1="66" x2="526" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="275.0" cy="66.0" r="7"/><circle cx="275.0" cy="66.0" r="2.4"/><line x1="282.0" y1="66.0" x2="285.0" y2="66.0"/><line x1="279.9" y1="70.9" x2="282.1" y2="73.1"/><line x1="275.0" y1="73.0" x2="275.0" y2="76.0"/><line x1="270.1" y1="70.9" x2="267.9" y2="73.1"/><line x1="268.0" y1="66.0" x2="265.0" y2="66.0"/><line x1="270.1" y1="61.1" x2="267.9" y2="58.9"/><line x1="275.0" y1="59.0" x2="275.0" y2="56.0"/><line x1="279.9" y1="61.1" x2="282.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M135.0,40.0 C135.0,40.0 135.0,62.0 135.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M135.0,40.0 C135.0,40.0 135.0,62.0 135.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M135.0,128.0 C135.0,150.0 135.0,169.5 135.0,189.0 C135.0,208.5 135.0,228.0 135.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M135.0,128.0 C135.0,150.0 135.0,169.5 135.0,189.0 C135.0,208.5 135.0,228.0 135.0,250.0"/>
+<rect class="fa-lbg" x="99.0" y="172.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="135.0" y="186.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="135.0" y="200.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M98.0,294.0 C98.0,316.0 98.0,339.8 98.0,359.5 C98.0,379.3 98.0,395.2 98.0,415.9 C98.0,436.7 98.0,462.3 98.0,482.4 C98.0,502.5 98.0,517.0 213.0,546.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M98.0,294.0 C98.0,316.0 98.0,339.8 98.0,359.5 C98.0,379.3 98.0,395.2 98.0,415.9 C98.0,436.7 98.0,462.3 98.0,482.4 C98.0,502.5 98.0,517.0 213.0,546.0"/>
+<rect class="fa-lbg" x="65.0" y="350.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="98.0" y="364.0" text-anchor="middle">[!owner]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M171.0,294.0 C171.0,294.0 257.5,316.0 344.0,338.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M171.0,294.0 C171.0,294.0 257.5,316.0 344.0,338.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M403.0,382.0 C463.0,411.0 463.0,425.5 463.0,439.2 C463.0,452.8 463.0,465.7 463.0,481.7 C463.0,497.8 463.0,517.0 463.0,546.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M403.0,382.0 C463.0,411.0 463.0,425.5 463.0,439.2 C463.0,452.8 463.0,465.7 463.0,481.7 C463.0,497.8 463.0,517.0 463.0,546.0"/>
+<rect class="fa-lbg" x="427.0" y="440.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="463.0" y="454.0" text-anchor="middle">click-ok</text>
+<text class="fa-gd" x="463.0" y="468.0" text-anchor="middle">[can_pay]</text>
+<text class="fa-ac" x="463.0" y="482.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M245.0,352.7 C235.0,352.7 232.0,356.3 232.0,360.0 C232.0,363.7 235.0,367.3 245.0,367.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M245.0,352.7 C235.0,352.7 232.0,356.3 232.0,360.0 C232.0,363.7 235.0,367.3 245.0,367.3"/>
+<rect class="fa-lbg" x="161.0" y="350.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="195.0" y="364.0" text-anchor="middle">click-ok</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M324.0,382.0 C264.0,411.0 264.0,425.5 264.0,439.2 C264.0,452.8 264.0,465.7 264.0,481.7 C264.0,497.8 264.0,517.0 264.0,546.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M324.0,382.0 C264.0,411.0 264.0,425.5 264.0,439.2 C264.0,452.8 264.0,465.7 264.0,481.7 C264.0,497.8 264.0,517.0 264.0,546.0"/>
+<rect class="fa-lbg" x="216.0" y="454.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="263.5" y="468.0" text-anchor="middle">click-cancel</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M363.0,382.0 C369.0,411.0 369.0,425.5 369.0,436.8 C369.0,448.0 369.0,456.0 369.0,464.0 C369.0,472.0 369.0,480.0 369.0,491.3 C369.0,502.5 369.0,517.0 290.0,546.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M363.0,382.0 C369.0,411.0 369.0,425.5 369.0,436.8 C369.0,448.0 369.0,456.0 369.0,464.0 C369.0,472.0 369.0,480.0 369.0,491.3 C369.0,502.5 369.0,517.0 290.0,546.0"/>
+<rect class="fa-lbg" x="325.0" y="454.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="369.0" y="468.0" text-anchor="middle">right-click</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M284.0,382.0 C162.0,411.0 162.0,425.5 162.0,436.8 C162.0,448.0 162.0,456.0 162.0,464.0 C162.0,472.0 162.0,480.0 162.0,491.3 C162.0,502.5 162.0,517.0 239.0,546.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,382.0 C162.0,411.0 162.0,425.5 162.0,436.8 C162.0,448.0 162.0,456.0 162.0,464.0 C162.0,472.0 162.0,480.0 162.0,491.3 C162.0,502.5 162.0,517.0 239.0,546.0"/>
+<rect class="fa-lbg" x="121.0" y="454.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="161.5" y="468.0" text-anchor="middle">owner-lost</text>
+</g>
+<circle class="fa-dot" cx="135" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="79" y="84" width="111" height="44" rx="22"/>
+<text x="134.5" y="111" text-anchor="middle">Not open</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-owner">
+<rect x="24" y="250" width="221" height="44" rx="22"/>
+<text x="134.5" y="277" text-anchor="middle">Workshop has an owner?</text>
+</g>
+<g class="fa-state" data-id="ask">
+<rect x="245" y="338" width="197" height="44" rx="22"/>
+<text x="343.5" y="365" text-anchor="middle">Amount slider shown</text>
+</g>
+<g class="fa-state fa-final" data-id="paid">
+<rect x="399" y="546" width="127" height="44" rx="22"/>
+<rect class="fa-inner" x="402.5" y="549.5" width="120" height="37" rx="18.5"/>
+<text x="462.5" y="573" text-anchor="middle">Returned 1</text>
+</g>
+<g class="fa-state fa-final" data-id="none">
+<rect x="188" y="546" width="127" height="44" rx="22"/>
+<rect class="fa-inner" x="191.5" y="549.5" width="120" height="37" rx="18.5"/>
+<text x="251.5" y="573" text-anchor="middle">Returned 0</text>
+</g>
+</g></svg>

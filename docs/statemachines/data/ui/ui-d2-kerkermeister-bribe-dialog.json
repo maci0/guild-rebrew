@@ -1,0 +1,229 @@
+{
+  "id": "ui-d2-kerkermeister-bribe-dialog",
+  "title": "Kerkermeister bribe dialog",
+  "level": 4,
+  "parent": "ui-d2-kerkermeister-menu",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog that bribes the Kerkermeister (jailer, office type 0x11). Two prechecks can end it with a message box. In the loop the confirm button sends the money transfer and an action packet of type 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer), then closes.",
+  "sources": [
+    {
+      "function": "d2_RunKerkermeisterBribeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunKerkermeisterBribeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005ad000",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "office_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_FindOfficeSlotByType(0x11) found the office record."
+    },
+    {
+      "name": "holder_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById found the office holder."
+    },
+    {
+      "name": "already_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, 0x39, 2, local slot) found an action of type 0x39 by this player."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The bribe packet and credit move were sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "g_14ab9f4 text",
+        "2": "text 0x19b6"
+      },
+      "doc": "Message box shown by a failed precheck."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKerkermeisterBribeDialog(building)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog."
+    },
+    {
+      "id": "confirm",
+      "label": "Button ctl2 pressed",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is the second list item."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. Returns 0 once d2_DialogCloseRequested is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks that a jailer office exists, that someone holds it and that the player has no bribe already running."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the bribe form and chooses how much money to offer the jailer. Form locations\\kerker\\kerker_bestechen, frame mask 0x677c7. Control ctl1 holds the amount, initial 0x96, capped by the treasury."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The bribe dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The bribe could not be offered. At most a message box explained why. No form was loaded."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "sent = 0",
+        "msgbox = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunKerkermeisterBribeDialog.c:70",
+      "doc": "The player chose to bribe the jailer."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!office_found",
+      "src": "d2_RunKerkermeisterBribeDialog.c:71",
+      "doc": "The town has no jailer office (type 0x11), so there is nobody to bribe and nothing is shown."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!holder_found",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "d2_RunKerkermeisterBribeDialog.c:75",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The jailer office is vacant. A message box tells the player and the attempt ends."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "already_running",
+      "actions": [
+        "msgbox = 2"
+      ],
+      "src": "d2_RunKerkermeisterBribeDialog.c:81",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player already has a bribe action (type 0x39) under way. A message box with text 0x19b6 names the jailer and the attempt ends."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "d2_RunKerkermeisterBribeDialog.c:85",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "All checks passed. The bribe form opens with an amount slider starting at 0x96 units and limited by the player's money."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKerkermeisterBribeDialog.c:96",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "actions": [
+        "sent = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKerkermeisterBribeDialog.c:99",
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player confirms the bribe. The chosen amount is moved to the jailer and a bribe action (type 0x39) is sent to the server."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunKerkermeisterBribeDialog.c:118",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunKerkermeisterBribeDialog.c:118",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "action-abbau",
+  "title": "Abbau (mining) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While workers are assigned it burns down a work counter in steps of 5 game seconds and books one batch of the mined ware each time the counter reaches zero. With no workers it idles, and it frees itself when the building or the deposit is gone.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAbbau.c",
+      "function": "he_RunAbbau",
+      "module": "GOLDTL",
+      "va": "0x00571240",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAbbau.c",
+      "function": "he_StartAbbau",
+      "module": "GOLDTL",
+      "va": "0x00571140",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById found the building named by +0xb8."
+    },
+    {
+      "name": "workers",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "f_14 + f_18 (+0x14, +0x18): assigned worker counts. The work rate is f_18 + 2 * f_14.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0: at least one 5 second step is pending."
+    },
+    {
+      "name": "deposit_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found ware +0xac in the source object +0xbc."
+    },
+    {
+      "name": "work_left",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "doc": "f_b0 (+0xb0): work units left for the current batch. Reloaded from the ware prototype value_022. The simulator burns one unit per step.",
+      "min": 0
+    },
+    {
+      "name": "batches",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Batches booked with cm_SendSellObjekt."
+    },
+    {
+      "name": "exhausted_msg",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after message 0x1bb7 (deposit exhausted) went to the owner."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Created",
+      "value": "0",
+      "doc": "The mining job was just ordered and its workers are assigned, but nobody has dug yet. he_StartAbbau loaded the work counter, set the favor bonus (+0xc4) and attached the record to its workers with he_AssignActionSlot."
+    },
+    {
+      "id": "s1",
+      "label": "1 Mining",
+      "value": "1",
+      "doc": "Workers present. Every 60 worked minutes the favor bonus is recomputed and worker fatigue is copied."
+    },
+    {
+      "id": "s2",
+      "label": "2 No workers",
+      "value": "2",
+      "doc": "Both worker counts are zero."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The owner of the mining job no longer exists. The next dispatch releases the workers. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "Mining has stopped and the workers are free. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free.",
+      "src": "he_RunAbbau.c:62"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "src": "he_RunAbbau.c:84",
+      "doc": "First dispatch after creation: mining starts."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "workers == 0",
+      "src": "he_RunAbbau.c:87",
+      "doc": "The last worker was taken off the job. Mining pauses."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "due && work_left <= 1 && !deposit_found",
+      "actions": [
+        "exhausted_msg = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The batch is due but the deposit holds none of the ware.",
+      "src": "he_RunAbbau.c:128"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "due && work_left <= 1",
+      "actions": [
+        "batches++",
+        "work_left = 3"
+      ],
+      "calls": [
+        "cm_SendSellObjekt",
+        "gm_AddTime"
+      ],
+      "doc": "Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter.",
+      "src": "he_RunAbbau.c:159"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "due",
+      "actions": [
+        "work_left--"
+      ],
+      "calls": [
+        "gm_CalcElapsedWorkMinutes",
+        "gm_AddTime"
+      ],
+      "doc": "The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass.",
+      "src": "he_RunAbbau.c:123"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "doc": "The miners keep working. The next 5 second step is not due yet, so nothing is booked.",
+      "src": "he_RunAbbau.c:115"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "tick",
+      "guard": "workers > 0",
+      "src": "he_RunAbbau.c:175",
+      "doc": "A worker was assigned again. Mining resumes."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at line 181 that would write -1 cannot run because line 62 already returned.",
+      "src": "he_RunAbbau.c:184"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x03 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunAbbau.c:198",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "The file header comment in he_RunAbbau.c describes a ball flight machine and does not match this body. The model follows the code.",
+    "State -1 is handled like -2 (he_RunAbbau.c:197) but has no reachable writer for this kind: he_RunAbbau.c:181 cannot run, and he_AssignActionSlot writes -1 only for kinds 20, 21 and 140. It is left out of the state list.",
+    "Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.",
+    "GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file."
+  ]
+}

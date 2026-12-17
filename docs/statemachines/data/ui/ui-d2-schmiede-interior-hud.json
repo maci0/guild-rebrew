@@ -1,0 +1,231 @@
+{
+  "id": "ui-d2-schmiede-interior-hud",
+  "title": "Schmiede interior menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu inside the Schmiede (smithy). With d2_SelectedEntityUiFlags bit 0x200 it registers production, transport, storage, Gelage (feast) and the two training objects, and routes clicks to their dialogs. Tutorial inputs 0x1b and 0x1c mark entry and exit.",
+  "sources": [
+    {
+      "function": "d2_RunSchmiedeInteriorHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunSchmiedeInteriorHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059c800",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flag_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x200."
+    },
+    {
+      "name": "has_strohpuppe",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x35) is nonzero."
+    },
+    {
+      "name": "has_zielscheibe",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x34) is nonzero."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_OpenTransportPanel",
+        "2": "d2_ShowLagerOptions",
+        "3": "d2_RunMetalProduktionDialog",
+        "4": "d2_RunGelageDialog",
+        "5": "d2_RunWorkerTrainingDialog"
+      },
+      "doc": "Last sub dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSchmiedeInteriorHud(e)",
+      "doc": "The player enters the interior view of a Schmiede (smithy)."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the transport hot spot."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER",
+      "doc": "The player clicks the Lager (storage) hot spot."
+    },
+    {
+      "id": "click-produktion",
+      "label": "Click contact_PRODUKTION_METALL",
+      "doc": "The player clicks the metal production hot spot."
+    },
+    {
+      "id": "click-gelage",
+      "label": "Click contact_GELAGE",
+      "doc": "The player clicks the Gelage (feast) hot spot."
+    },
+    {
+      "id": "click-strohpuppe",
+      "label": "Click ob_STROHPUPPE",
+      "doc": "The player clicks the Strohpuppe (straw dummy), a training object."
+    },
+    {
+      "id": "click-zielscheibe",
+      "label": "Click ob_ZIELSCHEIBE",
+      "doc": "The player clicks the Zielscheibe (target), a training object."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The player stands in the room and the clickable hot spots are offered. Each frame the entries are registered again, so they follow the current selection. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player has left the smithy menu. The tutorial is told about it with code 0x1c. d2_DispatchTutorialInput(0x1c)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:38",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The smithy menu starts. The tutorial is told with code 0x1b that the player entered a smithy."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-transport",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:56",
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "Opens the transport panel to send goods by cart."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-lager",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:59",
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "Opens the storage options of the workshop."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-produktion",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:62",
+      "calls": [
+        "d2_RunMetalProduktionDialog"
+      ],
+      "doc": "Opens the metal production dialog to plan what the smithy makes."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-gelage",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:65",
+      "calls": [
+        "d2_RunGelageDialog"
+      ],
+      "doc": "Opens the Gelage (feast) dialog."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-strohpuppe",
+      "guard": "ui_flag_200 && has_strohpuppe",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:68",
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "Opens worker training. The straw dummy is only offered when the building has that object (type 0x35)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-zielscheibe",
+      "guard": "ui_flag_200 && has_zielscheibe",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunSchmiedeInteriorHud.c:68",
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "Opens worker training. The target is only offered when the building has that object (type 0x34)."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunSchmiedeInteriorHud.c:72",
+      "calls": [
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player leaves the smithy menu."
+    }
+  ],
+  "notes": [
+    "The click dispatch itself does not test bit 0x200. Handles keep their last registered value when the bit clears, so the guards model the registered case."
+  ]
+}

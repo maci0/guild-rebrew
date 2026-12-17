@@ -1,0 +1,762 @@
+{
+  "id": "ai-method-wohnsitz-bauen",
+  "title": "AI method 0x11 Wohnsitz bauen",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Computer player method 0x11: build or enlarge the residence (Wohnsitz). The pick callback chooses between enlarging the current home, building a new house of type 6 or 4, or serving a build request from another method. It compares the price with 66% of the actor's treasury and asks the loan method when less than a quarter is missing. The run callback sends the upgrade order and pays 30% of the type value, or starts a new construction.",
+  "sources": [
+    {
+      "function": "ai_StartWohnsitzBauen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c",
+      "module": "GOLDTL",
+      "va": "0x00497ec0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunWohnsitzBauen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunWohnsitzBauen.c",
+      "module": "GOLDTL",
+      "va": "0x00498470",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity kind byte (+2) is 3."
+    },
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Third argument (request code): 0 top-level, 1 request from another method."
+    },
+    {
+      "name": "req_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Type byte of the incoming first record: 0 none, 5 build this building type, 4 building reference."
+    },
+    {
+      "name": "build_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An active action 0xd (building in progress) of the actor exists."
+    },
+    {
+      "name": "owns_residence",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 256 building records belongs to the actor and has a class inside gm_ResidenceBuildingMask."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The home building pointer at actor+0x170 is set."
+    },
+    {
+      "name": "home_type",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 255,
+      "doc": "Building type id of the home (4, 5, 6 or 7 for houses)."
+    },
+    {
+      "name": "home_is_house",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The home's prototype class byte is 2."
+    },
+    {
+      "name": "home_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag bits 0x41 at home+0x5a are set (burning or under construction)."
+    },
+    {
+      "name": "home_level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 5,
+      "doc": "Prototype byte +0x247 of the home type."
+    },
+    {
+      "name": "req_building",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 255,
+      "doc": "Building type id in the incoming request (request+4)."
+    },
+    {
+      "name": "req_is_house",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The requested type's prototype class byte is 2."
+    },
+    {
+      "name": "kind5",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity kind byte (+2) is 5."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite succeeds for the first plan (upgrade, type 6, or the request)."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "Price of the first plan: gm_CalcBuildingCost, or 0.3 * gm_GetTypeProductValue for a requested upgrade."
+    },
+    {
+      "name": "site4_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite succeeds for a new type 4 house."
+    },
+    {
+      "name": "price4",
+      "role": "input",
+      "type": "int",
+      "init": 5000,
+      "doc": "gm_CalcBuildingCost(actor, 4)."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "0.66 * gm_GetSeasonTreasury(actor, active town)."
+    },
+    {
+      "name": "loan_ret",
+      "role": "input",
+      "type": "int",
+      "init": 51,
+      "doc": "Return value of ai_StartKreditNehmen(0x11, actor, phase, ...)."
+    },
+    {
+      "name": "order_type",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 7,
+      "doc": "Type byte of the stored second record when the run callback is called: 4 = existing building (upgrade)."
+    },
+    {
+      "name": "build_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_ExecGebaeudeBauen returns nonzero."
+    },
+    {
+      "name": "shortfall",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount written to the loan request (type 0x12)."
+    },
+    {
+      "name": "plan",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "enlarge home",
+        "2": "new house type 6",
+        "3": "new house type 4",
+        "4": "requested upgrade",
+        "5": "requested new house"
+      },
+      "doc": "What the pick callback settled on."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartWohnsitzBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunWohnsitzBauen. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartWohnsitzBauen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunWohnsitzBauen()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Caller and request fit?",
+      "doc": "Entities of kind 3 never build homes. A top-level call must come without a request, a nested call must carry a building type (5) or building reference (4).",
+      "kind": "choice"
+    },
+    {
+      "id": "c-busy",
+      "label": "Nothing under construction?",
+      "doc": "Only one building project (action 0xd) may run per actor.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-owner",
+      "label": "Owns a residence-class building?",
+      "doc": "The building list is scanned for a building of the actor whose class is in the residence mask. Why an actor without one is refused is not established.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-mode",
+      "label": "Own decision or request?",
+      "doc": "At top level the actor decides itself what to build. A nested request names the house type wanted.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-home",
+      "label": "Can the current home be enlarged?",
+      "doc": "A house (class 2) that is not burning or under construction and whose prototype level byte is 0, 1 or 3 can go to the next house type in the order 4, 5, 6, 7.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-up-funds",
+      "label": "Enlargement affordable?",
+      "doc": "The price of the next house type is compared with the spending limit.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-new6",
+      "label": "New type 6 house possible?",
+      "doc": "A site for house type 6 is looked for and its cost compared with the spending limit.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-new4",
+      "label": "New type 4 house possible?",
+      "doc": "The same test for the cheaper house type 4.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-req",
+      "label": "Requested house: upgrade or new?",
+      "doc": "With a home the request must be the next type up from it (4 to 5 or 6 to 7). Without a home a new house of the requested type is built.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-req-funds",
+      "label": "Requested house affordable?",
+      "doc": "The price of the requested house is compared with the spending limit.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-loan",
+      "label": "Ask for a loan",
+      "doc": "The loan method is called directly with a shortfall request (type 0x12). Its answer becomes the answer of this callback.",
+      "kind": "choice",
+      "machine": "ai-start-kredit-nehmen"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x11 or 0x33)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-kind",
+      "label": "Upgrade or new construction?",
+      "doc": "The stored second record tells the run callback whether an existing building is enlarged (type 4) or a new one goes up on a site.",
+      "kind": "choice"
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497ec0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497ec0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497ec0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497ec0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497ec0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-kind",
+      "event": "run",
+      "src": "ai_RunWohnsitzBauen.c:23",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "kind3 || (phase == 0 && req_type != 0) || (phase == 1 && req_type != 5 && req_type != 4)",
+      "returns": "0",
+      "src": "0x00497ec0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-busy",
+      "src": "0x00497ec0",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "build_active",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "returns": "0",
+      "src": "0x00497ec0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-owner",
+      "src": "0x00497ec0",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-owner",
+      "to": "rejected",
+      "guard": "!owns_residence",
+      "returns": "0",
+      "src": "0x00497ec0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-owner",
+      "to": "c-mode",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "doc": "The spending limit is set to 66% of the actor's treasury in the active town.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-mode",
+      "to": "c-home",
+      "guard": "req_type == 0",
+      "doc": "No request came in, so the actor reviews its own housing.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-mode",
+      "to": "c-req",
+      "guard": "req_type == 5",
+      "doc": "Another method asks for a specific house type.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-mode",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "A building reference (type 4) is accepted by the entry test but has no plan here.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-home",
+      "to": "c-up-funds",
+      "guard": "has_home && home_is_house && !home_busy && (home_level < 2 || home_level == 3) && site_ok",
+      "actions": [
+        "plan = 1"
+      ],
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
+      "doc": "The home is enlarged to the next type. For home type 7 the native loop reads the stack slot before the type list (the result of the action search, 0), so the next type is 0.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "has_home && home_is_house && !home_busy && (home_level < 2 || home_level == 3)",
+      "returns": "0",
+      "doc": "The site check for the enlargement failed.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "has_home && home_is_house && !home_busy && home_level == 5",
+      "returns": "0",
+      "doc": "A home with prototype level byte 5 is left alone. What level 5 stands for was not established.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-home",
+      "to": "c-new6",
+      "doc": "There is no home that can be enlarged, so a new house is planned, the better type 6 first.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-up-funds",
+      "to": "selected",
+      "guard": "price <= funds",
+      "actions": [
+        "ret = 0x11"
+      ],
+      "returns": "0x11",
+      "doc": "The character can afford to enlarge its home and will do so. out1 = {type 5, next house type, 1}, out2 = {type 4, home building id, 1}.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-up-funds",
+      "to": "c-loan",
+      "guard": "(price - funds) * 4 < price",
+      "actions": [
+        "shortfall = price - funds"
+      ],
+      "doc": "Less than a quarter of the price is missing, so the actor tries to borrow the difference.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-up-funds",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Too much money is missing for a loan to make sense.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new6",
+      "to": "selected",
+      "guard": "site_ok && price <= funds",
+      "actions": [
+        "plan = 2",
+        "ret = 0x11"
+      ],
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
+      "returns": "0x11",
+      "doc": "A type 6 house is affordable and a site exists.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new6",
+      "to": "c-loan",
+      "guard": "site_ok && (price - funds) * 4 < price",
+      "actions": [
+        "plan = 2",
+        "shortfall = price - funds"
+      ],
+      "doc": "A type 6 house is nearly affordable, so the actor asks for a loan.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new6",
+      "to": "c-new4",
+      "doc": "Type 6 has no site or is far too expensive. The actor falls back to the cheaper type 4 house.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new4",
+      "to": "rejected",
+      "guard": "!site4_ok",
+      "calls": [
+        "ai_PrepareBuildSite"
+      ],
+      "returns": "0",
+      "doc": "No site for a type 4 house either.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new4",
+      "to": "selected",
+      "guard": "price4 <= funds",
+      "actions": [
+        "plan = 3",
+        "ret = 0x11"
+      ],
+      "calls": [
+        "gm_CalcBuildingCost"
+      ],
+      "returns": "0x11",
+      "doc": "A type 4 house is affordable.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new4",
+      "to": "c-loan",
+      "guard": "(price4 - funds) * 4 < price4",
+      "actions": [
+        "plan = 3",
+        "shortfall = price4 - funds"
+      ],
+      "doc": "A type 4 house is nearly affordable, so the actor asks for a loan.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-new4",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Even the cheap house is out of reach.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "guard": "has_home && (!home_is_house || req_building - home_type != 1 || home_type == 5 || home_type == 7)",
+      "returns": "0",
+      "doc": "The requested type is not the direct successor of the current home, or the home is already the top of its line.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req",
+      "to": "c-req-funds",
+      "guard": "has_home && site_ok",
+      "actions": [
+        "plan = 4"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue",
+        "ai_PrepareBuildSite"
+      ],
+      "doc": "The home is upgraded to the requested type. The price is 30% of the new type's value.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "guard": "has_home",
+      "returns": "0",
+      "doc": "The site check for the requested upgrade failed.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req",
+      "to": "c-req-funds",
+      "guard": "req_is_house && site_ok && kind5",
+      "actions": [
+        "plan = 5"
+      ],
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
+      "doc": "The actor has no home and plans a new house of the requested type. Only entities of kind 5 do this.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "The requested type is not a house, no site was found, or the actor is not of kind 5.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req-funds",
+      "to": "selected",
+      "guard": "price <= funds",
+      "actions": [
+        "ret = 0x11"
+      ],
+      "returns": "0x11",
+      "doc": "The actor can pay. The build order and the site record are returned to the requesting method.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req-funds",
+      "to": "c-loan",
+      "guard": "(price - funds) * 4 < price",
+      "actions": [
+        "shortfall = price - funds"
+      ],
+      "doc": "Less than a quarter of the price is missing, so the actor tries to borrow the difference.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-req-funds",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Too much money is missing for a loan to make sense.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-loan",
+      "to": "selected",
+      "guard": "loan_ret != 0",
+      "actions": [
+        "ret = loan_ret"
+      ],
+      "calls": [
+        "ai_StartKreditNehmen"
+      ],
+      "doc": "A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "c-loan",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No lender covers the shortfall.",
+      "src": "0x00497ec0"
+    },
+    {
+      "from": "r-kind",
+      "to": "run-ok",
+      "guard": "order_type == 4",
+      "actions": [
+        "run_ret = 0x11"
+      ],
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "gm_GetTypeProductValue",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "returns": "0x11",
+      "doc": "Message 0x1e (building upgrade) is sent for the home and the actor pays 30% of the new type's value from its account in the active town.",
+      "src": "ai_RunWohnsitzBauen.c:25"
+    },
+    {
+      "from": "r-kind",
+      "to": "run-ok",
+      "guard": "build_ok",
+      "actions": [
+        "run_ret = 0x11"
+      ],
+      "calls": [
+        "amt_ExecGebaeudeBauen"
+      ],
+      "returns": "0x11",
+      "doc": "The shared construction routine starts the new house on the prepared site.",
+      "src": "ai_RunWohnsitzBauen.c:45"
+    },
+    {
+      "from": "r-kind",
+      "to": "run-failed",
+      "actions": [
+        "run_ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The construction routine refused the order, for example because the site is no longer free.",
+      "src": "ai_RunWohnsitzBauen.c:45"
+    }
+  ],
+  "notes": [
+    "ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:104..111, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.",
+    "ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.",
+    "When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.",
+    "The upgrade branch for the actor's own decision prices the enlargement with gm_CalcBuildingCost, the requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.",
+    "House types 4 to 7 and the level byte at prototype +0x247 are ids from the building prototype table; their display names were not looked up."
+  ],
+  "findings": [
+    "ai_StartWohnsitzBauen.c:104..111 computes the successor types differently from the GOLDTL code at 0x00497ec0, where the successors are 4 to 5, 5 to 6 and 6 to 7. The machine follows the native code."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "history-law-command",
+  "title": "Chronicle law change",
+  "level": 4,
+  "parent": "history-command-dispatch",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "The commands GESETZ and GESETZ_REL change one of two town laws: RECHTSPRECHUNG_HAERTE (severity of justice, law 0) or AEMTEREINKOMMEN (income of offices, law 0xf). GESETZ sets a value; GESETZ_REL was meant to add to or subtract from the current one.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c",
+      "function": "hst_HandleGesetz",
+      "module": "GOLDTL",
+      "va": "0x004b0b30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c",
+      "function": "hst_HandleGesetzRel",
+      "module": "GOLDTL",
+      "va": "0x004b0c90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "relative",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The command is GESETZ_REL, a change relative to the law in force."
+    },
+    {
+      "name": "syntax_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The argument starts with a dash and has the expected words and underscores."
+    },
+    {
+      "name": "law_known",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The law exists in this game (gm_GetLawEntry)."
+    },
+    {
+      "name": "strict",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The law refuses values outside its range instead of adjusting them."
+    },
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": -100,
+      "max": 100,
+      "doc": "Value for the law written in the chronicle command."
+    },
+    {
+      "name": "lo",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -100,
+      "max": 100,
+      "doc": "Smallest value the game allows for this law."
+    },
+    {
+      "name": "hi",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": -100,
+      "max": 100,
+      "doc": "Largest value the game allows for this law."
+    },
+    {
+      "name": "law",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": -100,
+      "max": 100,
+      "doc": "Value of the law that is in force after the command."
+    }
+  ],
+  "events": [],
+  "initial": "parse",
+  "states": [
+    {
+      "id": "parse",
+      "label": "Read the argument",
+      "doc": "The law name and the number are read from the command word.",
+      "kind": "choice"
+    },
+    {
+      "id": "ignored",
+      "label": "Law unchanged",
+      "doc": "The command has no effect. The chronicle goes on without an error.",
+      "kind": "final"
+    },
+    {
+      "id": "changed",
+      "label": "Law changed",
+      "doc": "The new value is in force for the town.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "parse",
+      "to": "ignored",
+      "guard": "relative",
+      "returns": "0",
+      "doc": "GESETZ_REL never works in the shipped game. After PLUS or MINUS the handler skips the length of a law name instead of the length of the sign word, does not find the underscore there and gives up.",
+      "src": "hst_HandleGesetzRel.c:57"
+    },
+    {
+      "from": "parse",
+      "to": "ignored",
+      "guard": "!syntax_ok || !law_known",
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "returns": "0",
+      "doc": "The command word is written wrongly or the law does not exist.",
+      "src": "hst_HandleGesetz.c:58"
+    },
+    {
+      "from": "parse",
+      "to": "ignored",
+      "guard": "strict && (n < lo || n > hi)",
+      "returns": "0",
+      "doc": "The law does not accept values outside its range.",
+      "src": "hst_HandleGesetz.c:61"
+    },
+    {
+      "from": "parse",
+      "to": "changed",
+      "actions": [
+        "law = max(min(hi, n), lo)"
+      ],
+      "calls": [
+        "gm_SetLawValue"
+      ],
+      "returns": "1",
+      "doc": "The town gets the new law value, adjusted to the allowed range if needed.",
+      "src": "hst_HandleGesetz.c:66"
+    }
+  ],
+  "notes": [
+    "The GESETZ_REL defect is in the original program, not in the reconstruction: native 0x004b0d8c to 0x004b0d9f computes the name table address (index * 32) before the strlen. For MINUS it skips 21 characters, for PLUS 15; both positions lie inside the two possible law names.",
+    "GESETZ_REL is also hidden by the prefix match of GESETZ in the command table (see history-command-dispatch)."
+  ]
+}

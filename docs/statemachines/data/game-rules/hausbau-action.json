@@ -1,0 +1,517 @@
+{
+  "id": "hausbau-action",
+  "title": "Hausbau construction action",
+  "level": 3,
+  "parent": "gm-gebaeude-lifecycle",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Hausbau (house building) action record. Each tick of gm_HandleHausbau runs the step for action_state: pay, request the building record, create the scene model, clear the lot, then raise the build stages until the building is complete. Steps that change shared data advance through cm_SendSetHE, so the new state arrives with the processed command.",
+  "stateVar": "HE_ACTION_RECORD.action_state (+0x70)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c",
+      "function": "gm_HandleHausbau",
+      "module": "GOLDTL",
+      "va": "0x005744c0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_AnimateBuildStage.c",
+      "function": "d3_AnimateBuildStage",
+      "module": "GOLDTL",
+      "va": "0x00573d90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pending_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "pending_command_id (+0x84) is set and cm_GetCommandStatus is still 0. The tick returns at once."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(action +0x52, gm_GameTime) <= 0."
+    },
+    {
+      "name": "authoritative",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 2 of action flags +0x78. Only this side sends requests."
+    },
+    {
+      "name": "flag4",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of action flags +0x78. Blocks the two wait states. Its meaning was not established."
+    },
+    {
+      "name": "payer_is_city",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Action +0xac equals the city entity id: the town itself builds."
+    },
+    {
+      "name": "payer_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(action +0xac) is not null."
+    },
+    {
+      "name": "cmd_status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "cm_GetCommandStatus of the command id in +0xcc."
+    },
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building record exists (command result, or lookup by id +0xb8)."
+    },
+    {
+      "name": "model_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_CreateGebaeudeSceneModel succeeded."
+    },
+    {
+      "name": "lot_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lc_GetGebaeudeBauplatz found the lot and a neighbour building with an anchor object exists."
+    },
+    {
+      "name": "lot_objects",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 32,
+      "doc": "Vegetation objects found on the lot."
+    },
+    {
+      "name": "clearing",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 32,
+      "doc": "Byte +0xd0, running lot clearing scripts."
+    },
+    {
+      "name": "work_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Work minutes since +0x60 plus carry +0xb4 reach the stage period +0xc0."
+    },
+    {
+      "name": "stage",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 40,
+      "doc": "Field +0xc8, finished build stages."
+    },
+    {
+      "name": "stage_count",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 1,
+      "max": 32,
+      "doc": "Field +0xc4, d3_CountBuildStageMeshes."
+    },
+    {
+      "name": "stages_gained",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 8,
+      "doc": "Accumulated minutes divided by the period."
+    },
+    {
+      "name": "freed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_FreeAction was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "gm_HandleHausbau(action)",
+      "doc": "Action update."
+    },
+    {
+      "id": "clear-script-done",
+      "label": "d3_AnimateBuildStage callback",
+      "doc": "A lot clearing script finished one object."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Pay",
+      "value": "0",
+      "doc": "Waits for the due time, then debits the builder or the city treasury."
+    },
+    {
+      "id": "s1",
+      "label": "1 Await payment",
+      "value": "1",
+      "doc": "The payment command is on its way. Building goes on only if the payer could afford it."
+    },
+    {
+      "id": "s2",
+      "label": "2 Request building record",
+      "value": "2",
+      "doc": "Paid. The host is about to be asked for a new Gebaeude (building) record."
+    },
+    {
+      "id": "s3",
+      "label": "3 Await building record",
+      "value": "3",
+      "doc": "Waits for the host to create the building record."
+    },
+    {
+      "id": "s4",
+      "label": "4 Create scene model",
+      "value": "4",
+      "doc": "The record exists. The construction site model is about to appear in the 3D town."
+    },
+    {
+      "id": "s5",
+      "label": "5 Start lot clearing",
+      "value": "5",
+      "doc": "The site model is placed. Trees and plants on the lot are about to be removed."
+    },
+    {
+      "id": "s6",
+      "label": "6 Wait for lot clearing",
+      "value": "6",
+      "doc": "The player sees the vegetation on the lot being cleared by scripts."
+    },
+    {
+      "id": "s7",
+      "label": "7 Raise build stages",
+      "value": "7",
+      "doc": "The building grows stage by stage as work time accumulates."
+    },
+    {
+      "id": "abort",
+      "label": "-1 / -2 Abort",
+      "value": "-1",
+      "doc": "Construction failed. The site is taken down. Jump table cases 0 and 1 share one handler."
+    },
+    {
+      "id": "done",
+      "label": "Action freed",
+      "doc": "The construction action no longer exists, after completion or abort.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && due && authoritative && !payer_is_city && !payer_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The builder who should pay no longer exists, so construction is cancelled (state -1 sent at 0x0057469c).",
+      "src": "0x0057455c"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!pending_busy && due && authoritative && payer_is_city",
+      "calls": [
+        "gm_DebitCityTreasury",
+        "cm_SendSetHE"
+      ],
+      "doc": "The town builds: the price comes out of the city treasury. The debit command id is kept in +0xcc.",
+      "src": "0x005745aa"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!pending_busy && due && authoritative",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "gm_GetEntityTableEntry",
+        "cm_SendSetHE"
+      ],
+      "doc": "The builder is charged the price in +0xb4. The amount is also added to the builder's statistics entry (+0x54).",
+      "src": "0x00574577"
+    },
+    {
+      "from": "s1",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && !flag4 && cmd_status == 2",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The payment failed, for example for lack of money. Construction is cancelled.",
+      "src": "0x00574600"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!pending_busy && !flag4 && cmd_status == 1",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The builder or the town has paid for the house, so the building itself can be requested.",
+      "src": "0x005746e5"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!pending_busy && authoritative",
+      "calls": [
+        "cm_RequestAllocRaum",
+        "cm_SendSetHE"
+      ],
+      "doc": "Asks the host for a building record of the type in byte +0xb0 owned by the builder (+0xac).",
+      "src": "0x00574634"
+    },
+    {
+      "from": "s3",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && !flag4 && cmd_status == 2",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The host refused to create the building. Construction is cancelled.",
+      "src": "0x0057469c"
+    },
+    {
+      "from": "s3",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && !flag4 && cmd_status == 1 && !building_ok",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The command finished but returned no building, for example because all 256 slots are taken. Construction is cancelled.",
+      "src": "0x005746cb"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!pending_busy && !flag4 && cmd_status == 1",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_SendSetHE"
+      ],
+      "doc": "The new building exists. Its id is stored in the action (+0xb8 and +0x10).",
+      "src": "0x005746d4"
+    },
+    {
+      "from": "s4",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && !building_ok",
+      "doc": "The building record vanished before the model was made. The action aborts locally, without a command.",
+      "src": "0x00574722"
+    },
+    {
+      "from": "s4",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && !model_ok",
+      "calls": [
+        "he_CreateGebaeudeSceneModel",
+        "cm_SendSetHE"
+      ],
+      "doc": "The 3D model of the building could not be created. Construction is cancelled.",
+      "src": "0x00574755"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!pending_busy && 1",
+      "actions": [
+        "stage = 0"
+      ],
+      "calls": [
+        "he_CreateGebaeudeSceneModel",
+        "d3_BindEntitySceneObject",
+        "d3_CountBuildStageMeshes",
+        "gm_AddTime"
+      ],
+      "doc": "The construction site appears in the town. The time per build stage is set from the prototype's build time divided by the number of stage meshes (10 minutes per stage in the all controllable debug mode).",
+      "src": "0x0057480f"
+    },
+    {
+      "from": "s5",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && !building_ok || !lot_ok",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The building or its Bauplatz (building lot) cannot be found. Construction is cancelled.",
+      "src": "0x00574954"
+    },
+    {
+      "from": "s5",
+      "to": "s6",
+      "event": "tick",
+      "guard": "!pending_busy && 1",
+      "actions": [
+        "clearing = lot_objects"
+      ],
+      "calls": [
+        "lc_GetGebaeudeBauplatz",
+        "d3_VisitSceneObjects",
+        "evt_LoadGfxScript",
+        "evt_RunGfxScript",
+        "gm_AddTime"
+      ],
+      "doc": "One removal script starts for each plant or tree on the lot, with d3_AnimateBuildStage as its completion callback. The next check is due in 10 minutes.",
+      "src": "0x00574aaa"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "clear-script-done",
+      "guard": "clearing > 0",
+      "actions": [
+        "clearing--"
+      ],
+      "doc": "One plant has finished its removal animation.",
+      "src": "d3_AnimateBuildStage.c:21"
+    },
+    {
+      "from": "s6",
+      "to": "abort",
+      "event": "tick",
+      "guard": "!pending_busy && clearing == 0 && !lot_ok",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The lot disappeared while it was being cleared. Construction is cancelled.",
+      "src": "0x00574b1c"
+    },
+    {
+      "from": "s6",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!pending_busy && clearing == 0",
+      "calls": [
+        "d3_VisitSceneObjects",
+        "d3_DestroyObject",
+        "gm_AddTime"
+      ],
+      "doc": "The lot is clear. The plant objects are deleted and the work clock starts. While scripts still run the tick only pushes the due time on by 20 minutes (0x00574ad2).",
+      "src": "0x00574c1d"
+    },
+    {
+      "from": "s7",
+      "to": "done",
+      "event": "tick",
+      "guard": "!pending_busy && work_ready && stage + stages_gained > stage_count",
+      "actions": [
+        "stage += stages_gained",
+        "freed = 1"
+      ],
+      "calls": [
+        "d3_UpdateBuildStageMeshes",
+        "evt_RequestScriptExit",
+        "rd_ConnectBuildingToSupermap",
+        "cm_RequestChangeBits",
+        "he_MessageBoxQuickjump",
+        "sim_PriorityUpdate",
+        "he_FreeAction"
+      ],
+      "doc": "The building is finished: it gets its final look with season textures and a pennant, the under construction bit (bit 2 of +0x5a) is cleared, and the owner and other players get a news message. For residences (types 4 to 7) the owner's home pointer is updated.",
+      "src": "0x00575358"
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!pending_busy && work_ready",
+      "actions": [
+        "stage += stages_gained"
+      ],
+      "calls": [
+        "d3_UpdateBuildStageMeshes",
+        "gm_AddTime"
+      ],
+      "doc": "Enough work time has passed for another stage, so the building visibly grows. From stage 2 on a crane script (id in +0xbc) runs.",
+      "src": "0x00574e6a"
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!pending_busy && !work_ready",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Not enough work time yet. The action checks again in 30 minutes.",
+      "src": "0x00574c6a"
+    },
+    {
+      "from": "abort",
+      "to": "done",
+      "event": "tick",
+      "guard": "!pending_busy && 1",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "evt_RequestScriptExit",
+        "d3_UpdateBuildStageMeshes",
+        "cm_RequestDestroyBuilding",
+        "he_FreeAction"
+      ],
+      "doc": "The crane script stops, the scaffolding is hidden (stage set past the last one) and the authoritative side has the building record destroyed.",
+      "src": "0x0057540c"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x005744c0 (C status NEAR_MATCHING). The switch is on action_state + 2 with a 10 entry jump table at 0x00575420: cases 0 and 1 (states -2, -1) go to 0x0057536b, cases 2..9 (states 0..7) to 0x0057451b, 0x005745be, 0x00574619, 0x0057465e, 0x005746fe, 0x0057481d, 0x00574ac0, 0x00574c39. Larger states return.",
+    "cm_SendSetHE(mode, action) sends packet 0x1d with the new state. The model applies it at once. In the game the tick returns until that command is processed (pending_busy).",
+    "In state 0 a tick before the due time or on the non authoritative side does nothing.",
+    "The stage period is prototype period * 0x3fc / stage count.",
+    "The Gold function at 0x0056c0d0 (4000 bytes, SIZE_MISMATCH) and GoldDETL 0x0055a440 were not compared instruction by instruction."
+  ]
+}

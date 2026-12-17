@@ -1,0 +1,185 @@
+{
+  "id": "he-run-spy-killer-check",
+  "title": "Assassin spy hunt check",
+  "level": 4,
+  "parent": "action-assassin",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Helper of the assassin action state 7 (he_RunAssassinAction.c:272). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->f_c4.u32",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSpyKillerCheck.c",
+      "function": "he_RunSpyKillerCheck",
+      "module": "GOLDTL",
+      "va": "0x00577e70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "spy_action",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A Spionage action (kind 0x18) was found for the hunted house."
+    },
+    {
+      "name": "spy_visible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The spy record (f_d8 of the Spionage action) resolves and has a character instance at +0x184."
+    },
+    {
+      "name": "near",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Distance between assassin and spy is below 1850.0."
+    },
+    {
+      "name": "assassin_wins",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "skill 2 of the hunter (Spionage f_c4) + (assassin f_c0 + 1) * 0.5 exceeds skill 2 of the spy's house + (Spionage f_e8 + 1) * 0.5."
+    },
+    {
+      "name": "attempts",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "f_c4 of the assassin action.",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Return value.",
+      "values": {
+        "-1": "nothing done",
+        "0": "still chasing",
+        "1": "spy caught"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "he_RunSpyKillerCheck()",
+      "doc": "One call from assassin state 7."
+    }
+  ],
+  "initial": "hunting",
+  "states": [
+    {
+      "id": "hunting",
+      "label": "Hunting",
+      "doc": "attempts < 0x14."
+    },
+    {
+      "id": "caught",
+      "label": "Spy caught",
+      "doc": "The assassin has caught the spy and the spying is over. cm_SendSetHE(-1) was sent for the Spionage (spying) action and the two houses got messages 0x4028 and 0x4029.",
+      "kind": "final"
+    },
+    {
+      "id": "spent",
+      "label": "Attempts used up",
+      "doc": "attempts == 0x14. Every further call returns -1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "hunting",
+      "to": "hunting",
+      "event": "check",
+      "guard": "!spy_action",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "he_RunSpyKillerCheck.c:45",
+      "doc": "No spy is working against the hunted house, so the assassin has nobody to chase."
+    },
+    {
+      "from": "hunting",
+      "to": "spent",
+      "event": "check",
+      "guard": "attempts >= 20",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "he_RunSpyKillerCheck.c:46",
+      "doc": "The assassin has checked 0x14 times without catching the spy and gives up."
+    },
+    {
+      "from": "hunting",
+      "to": "hunting",
+      "event": "check",
+      "guard": "!spy_visible",
+      "actions": [
+        "attempts++",
+        "ret = -1"
+      ],
+      "src": "he_RunSpyKillerCheck.c:49",
+      "doc": "The spy is not present in the 3D scene right now; the attempt is used up without effect."
+    },
+    {
+      "from": "hunting",
+      "to": "caught",
+      "event": "check",
+      "guard": "near && assassin_wins",
+      "actions": [
+        "attempts++",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "cm_SendSetHE",
+        "he_PostEntityMessage"
+      ],
+      "src": "he_RunSpyKillerCheck.c:69",
+      "doc": "The assassin is next to the spy and wins the skill comparison: the spy's job is cancelled and both houses are told (texts 0x4028 and 0x4029)."
+    },
+    {
+      "from": "hunting",
+      "to": "hunting",
+      "event": "check",
+      "guard": "near",
+      "actions": [
+        "attempts++",
+        "ret = -1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill"
+      ],
+      "doc": "Lost the comparison: nothing happens.",
+      "src": "he_RunSpyKillerCheck.c:68"
+    },
+    {
+      "from": "hunting",
+      "to": "hunting",
+      "event": "check",
+      "actions": [
+        "attempts++",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement"
+      ],
+      "doc": "Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there.",
+      "src": "he_RunSpyKillerCheck.c:78"
+    }
+  ],
+  "notes": [
+    "The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.",
+    "The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction.c:271, he_RunSpyKillerCheck.c:47).",
+    "After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value."
+  ]
+}

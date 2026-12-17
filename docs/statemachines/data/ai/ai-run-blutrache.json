@@ -1,0 +1,126 @@
+{
+  "id": "ai-run-blutrache",
+  "title": "Run: Blutrache (blood feud)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x44: the character calls a blood feud against a family. It pays with action points, gets bit 8 of flags_1cc, and every listed member of the target family loses favor towards the target person according to a skill duel. The affected group is shown a message.",
+  "sources": [
+    {
+      "function": "ai_RunBlutrache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c",
+      "module": "GOLDTL",
+      "va": "0x004ab7d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "args_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both order records and the actor are present."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target person exists."
+    },
+    {
+      "name": "first_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The first participant named in the order exists."
+    },
+    {
+      "name": "members",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Number of participants gathered (1..4).",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "hit",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of relation changes sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunBlutrache()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "declared",
+      "label": "Blood feud declared",
+      "doc": "Action points paid, flag set, relations lowered, group message shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "!args_ok || !target_ok || !first_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The feud has no valid target or participants.",
+      "src": "ai_RunBlutrache.c:22"
+    },
+    {
+      "from": "*",
+      "to": "declared",
+      "event": "run",
+      "actions": [
+        "ret = 0x44",
+        "hit = members"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "cm_RequestChangeBits",
+        "gm_CalcSkillDuelScore",
+        "cm_RequestCopyEntityData",
+        "he_ShowZigeunerGroupMessage"
+      ],
+      "returns": "0x44",
+      "doc": "The character declares the feud; each participant's standing drops by 50 plus up to 50 depending on the duel of skill 4.",
+      "src": "ai_RunBlutrache.c:48"
+    }
+  ],
+  "notes": [
+    "The participant counting in the C looks inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:35 to 47). The function is RELOC matched in the TL clients, so this is what the game does.",
+    "No GOLD address in the source header; functions.tsv lists GOLD 0x004ab6b0."
+  ]
+}

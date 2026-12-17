@@ -1,0 +1,149 @@
+{
+  "id": "ui-d2-vote-tally-rows",
+  "title": "Council vote tally rows",
+  "level": 4,
+  "parent": "ui-d2-council-vote-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Three rows of vote markers in the council vote window. A reset writes the three row labels and clears the counters; each cast vote adds one marker (image 0x4df) to its row, 10 pixels right of the previous one.",
+  "stateVar": "d2_VoteRow0Count, d2_VoteRow1Count, d2_VoteRow2Count",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateVoteTallyIcons.c",
+      "function": "d2_UpdateVoteTallyIcons",
+      "module": "GOLDTL",
+      "va": "0x004da510",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateVoteTallyMarkers.c",
+      "function": "d2_UpdateVoteTallyMarkers",
+      "module": "GOLD",
+      "va": "0x004d8cb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "row",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Row of the vote: 0, 1 or 2.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "n0",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_VoteRow0Count: markers in the row at y 0x20 (label text 0x12d3)."
+    },
+    {
+      "name": "n1",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_VoteRow1Count: markers in the row at y 0x3e (label text 0x12d4)."
+    },
+    {
+      "name": "n2",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_VoteRow2Count: markers in the row at y 0x2f (label text 0x12d5)."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "label": "d2_UpdateVoteTallyIcons(_, 1, _)",
+      "doc": "A new vote starts."
+    },
+    {
+      "id": "vote",
+      "label": "d2_UpdateVoteTallyIcons(_, 0, row)",
+      "doc": "One council member's vote is shown."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "No votes shown",
+      "doc": "The window holds only the three labels."
+    },
+    {
+      "id": "counting",
+      "label": "Votes shown",
+      "doc": "At least one marker is on screen."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "empty",
+      "event": "reset",
+      "actions": [
+        "n0 = 0",
+        "n1 = 0",
+        "n2 = 0"
+      ],
+      "calls": [
+        "d2_ClearWindowChildren",
+        "io_FormatTextBuffer",
+        "d2_ShowTxt",
+        "d2_SetElementFont"
+      ],
+      "doc": "The window is cleared, the three labels are written in font 0x54 and all counters return to 0.",
+      "src": "d2_UpdateVoteTallyIcons.c:31"
+    },
+    {
+      "from": "*",
+      "to": "counting",
+      "event": "vote",
+      "guard": "row == 0",
+      "actions": [
+        "n0++"
+      ],
+      "calls": [
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A marker is added to the first row at x (count * 5 + 40) * 2.",
+      "src": "d2_UpdateVoteTallyIcons.c:48"
+    },
+    {
+      "from": "*",
+      "to": "counting",
+      "event": "vote",
+      "guard": "row == 1",
+      "actions": [
+        "n1++"
+      ],
+      "calls": [
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A marker is added to the second row.",
+      "src": "d2_UpdateVoteTallyIcons.c:53"
+    },
+    {
+      "from": "*",
+      "to": "counting",
+      "event": "vote",
+      "guard": "row == 2",
+      "actions": [
+        "n2++"
+      ],
+      "calls": [
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A marker is added to the third row.",
+      "src": "d2_UpdateVoteTallyIcons.c:58"
+    }
+  ],
+  "notes": [
+    "Which row stands for yes, no and abstain depends on texts 0x12d3 to 0x12d5, which were not looked up. Screen order top to bottom is row 0, row 2, row 1.",
+    "d2_UpdateVoteTallyMarkers is the GOLD build (0x004d8cb0) without the 16 bit truncation of x."
+  ]
+}

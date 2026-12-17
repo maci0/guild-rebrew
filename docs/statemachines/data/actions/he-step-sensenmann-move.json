@@ -1,0 +1,150 @@
+{
+  "id": "he-step-sensenmann-move",
+  "title": "Sensenmann (grim reaper) flight step",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Movement step of the Sensenmann plague event (kind 120). EvtSensenmann calls it in action_state 0; the return value tells the caller whether the figure is still flying (1), has reached the target building (2) or is not ready (0). Each moving call advances the 3D node toward the target by the game ticks elapsed since the previous call.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c",
+      "function": "he_StepSensenmannMove",
+      "module": "GOLDTL",
+      "va": "0x00558680",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Sensenmann object (+0xc8) and the target building's scene object (from +0xb4) both exist and their model blocks (+0x1cc) have a nonzero field +0x318."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x1d0 of the Sensenmann object is nonzero."
+    },
+    {
+      "name": "dist",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Horizontal distance from the figure to the target.",
+      "min": 0,
+      "max": 100000
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value.",
+      "values": {
+        "0": "not ready",
+        "1": "moving or waiting",
+        "2": "arrived"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_StepSensenmannMove()",
+      "doc": "One call from EvtSensenmann."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called yet",
+      "doc": "The Sensenmann (grim reaper figure of the plague event) has not been moved in this action yet."
+    },
+    {
+      "id": "not-ready",
+      "label": "Not ready",
+      "value": "0",
+      "doc": "Returns 0 and changes nothing."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting on object",
+      "value": "1",
+      "doc": "Stores gm_GameTicks in +0xec so the wait does not count as flight time."
+    },
+    {
+      "id": "moving",
+      "label": "Flying",
+      "value": "1",
+      "doc": "The figure is gliding toward the next building it visits. The caller checks again a short time later."
+    },
+    {
+      "id": "arrived",
+      "label": "Arrived",
+      "value": "2",
+      "doc": "Closer than 45 units: +0xc4 is cleared."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "not-ready",
+      "event": "step",
+      "guard": "!ready",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x005589b9",
+      "doc": "The reaper model or the target building is not loaded in the 3D scene, so the figure cannot be moved. The caller treats 0 as nothing to do."
+    },
+    {
+      "from": "*",
+      "to": "waiting",
+      "event": "step",
+      "guard": "busy",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "0x00558726",
+      "doc": "The reaper object is busy (field +0x1d0, meaning unknown, probably a running animation). The flight pauses and the pause is not counted as travel time."
+    },
+    {
+      "from": "*",
+      "to": "arrived",
+      "event": "step",
+      "guard": "dist < 45",
+      "actions": [
+        "ret = 2"
+      ],
+      "src": "0x0055880a",
+      "doc": "The figure has reached the target building. The caller then picks the next target or ends the event."
+    },
+    {
+      "from": "*",
+      "to": "moving",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3sm_3D2SuperMap",
+        "gm_GetGameSpeedSetting",
+        "d3_NormalizeVector",
+        "d3_SetNodePosition"
+      ],
+      "doc": "Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The new position is kept at least 80 units above the terrain; the old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8.",
+      "src": "0x005589a7"
+    }
+  ],
+  "notes": [
+    "he_StepSensenmannMove is NEAR_MATCHING in all three editions. The branches and return values were read from the GOLDTL disassembly at 0x00558680; the C body shows the same control flow.",
+    "The function keeps no state variable of its own; the states here are the four outcomes of a call. The caller EvtSensenmann (src/Develop/Units/d3/EvtSensenmann.c) owns action_state and is outside this chunk, so this machine is not linked from it.",
+    "GOLD tests model field +0x10 instead of +0x318 (SENSEN_MODEL_READY_OFF)."
+  ]
+}

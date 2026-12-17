@@ -1,0 +1,139 @@
+{
+  "id": "cut-pending-cutscenes",
+  "title": "Cutscenes played at the round change",
+  "level": 3,
+  "parent": "cut-cutscene-scheduler",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in the order in which they were created. Events the player does not take part in are dropped.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunPendingCutscenes.c",
+      "function": "cut_RunPendingCutscenes",
+      "module": "GOLDTL",
+      "va": "0x004e6910",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 96,
+      "doc": "Number of cutscenes with flag 1 still in the queue."
+    },
+    {
+      "name": "takes_part",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The local player is on the participant list of the next cutscene."
+    },
+    {
+      "name": "shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "At least one cutscene was played. The round update uses it to know that the world view has to be refreshed."
+    }
+  ],
+  "events": [
+    {
+      "id": "round-update",
+      "label": "Round change",
+      "doc": "The round update asks for the waiting cutscenes."
+    },
+    {
+      "id": "played",
+      "label": "Scene finished",
+      "doc": "The cutscene that was on screen has ended."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Normal play",
+      "doc": "The round is running and marked events only wait."
+    },
+    {
+      "id": "pick",
+      "label": "Choosing the next one",
+      "kind": "choice",
+      "doc": "The oldest waiting event is taken from the queue."
+    },
+    {
+      "id": "playing",
+      "label": "Playing",
+      "machine": "cut-execute-cutscene",
+      "doc": "The player watches or plays the event. The player record names it, so no other event can claim the player."
+    },
+    {
+      "id": "done",
+      "label": "Queue empty",
+      "kind": "final",
+      "doc": "All waiting events are dealt with. The former cutscene id of the player record is restored on all machines."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "round-update",
+      "calls": [
+        "cut_FindLowestIdFlaggedCutscene"
+      ],
+      "src": "cut_RunPendingCutscenes.c:24",
+      "doc": "The round ends and waiting events are looked for."
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "guard": "pending <= 0",
+      "calls": [
+        "cm_SendSetAttribute"
+      ],
+      "src": "cut_RunPendingCutscenes.c:35",
+      "doc": "Nothing is left to show."
+    },
+    {
+      "from": "pick",
+      "to": "playing",
+      "guard": "takes_part",
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "cut_RunPendingCutscenes.c:26",
+      "doc": "The player takes part in this event, so it is shown."
+    },
+    {
+      "from": "pick",
+      "to": "pick",
+      "actions": [
+        "pending = pending - 1"
+      ],
+      "calls": [
+        "cut_FreeCutscene"
+      ],
+      "src": "cut_RunPendingCutscenes.c:32",
+      "doc": "The event concerns somebody else and is deleted unseen."
+    },
+    {
+      "from": "playing",
+      "to": "pick",
+      "event": "played",
+      "actions": [
+        "shown = 1",
+        "pending = pending - 1"
+      ],
+      "calls": [
+        "cut_FreeCutscene"
+      ],
+      "src": "cut_RunPendingCutscenes.c:30",
+      "doc": "The event is over, its entry is released and the next one follows."
+    }
+  ]
+}

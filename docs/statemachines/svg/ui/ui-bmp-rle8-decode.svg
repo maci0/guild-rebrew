@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1197 444" width="1197" height="444" role="img" aria-labelledby="t d" data-machine="ui-bmp-rle8-decode" data-body="0 74 1197 370">
+<title id="t">BMP pixel loader with RLE8 decoder</title><desc id="d">Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed files are read in one block. RLE8 files are decoded pair by pair: a nonzero first byte is a run, a zero first byte is an escape whose second byte selects end of line, end of bitmap, a position delta or a literal run. The rows can be flipped afterwards.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1197" height="444" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 4 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">BMP pixel loader with RLE8 decoder</text>
+<line class="fa-rule" x1="24" y1="66" x2="582.5" y2="66"/><line class="fa-rule" x1="614.5" y1="66" x2="1173" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="598.5" cy="66.0" r="7"/><circle cx="598.5" cy="66.0" r="2.4"/><line x1="605.5" y1="66.0" x2="608.5" y2="66.0"/><line x1="603.4" y1="70.9" x2="605.6" y2="73.1"/><line x1="598.5" y1="73.0" x2="598.5" y2="76.0"/><line x1="593.6" y1="70.9" x2="591.4" y2="73.1"/><line x1="591.5" y1="66.0" x2="588.5" y2="66.0"/><line x1="593.6" y1="61.1" x2="591.4" y2="58.9"/><line x1="598.5" y1="59.0" x2="598.5" y2="56.0"/><line x1="603.4" y1="61.1" x2="605.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1011.0,141.0 C1011.0,141.0 1040.0,146.6 1069.0,197.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1011.0,141.0 C1011.0,141.0 1040.0,146.6 1069.0,197.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1103.7,190.0 C1103.7,180.0 1112.3,177.0 1121.0,177.0 C1129.7,177.0 1138.3,180.0 1138.3,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1103.7,190.0 C1103.7,180.0 1112.3,177.0 1121.0,177.0 C1129.7,177.0 1138.3,180.0 1138.3,190.0"/>
+<rect class="fa-lbg" x="1085.0" y="126.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="1121.0" y="140.0" text-anchor="middle">load</text>
+<text class="fa-gd" x="1121.0" y="154.0" text-anchor="middle">[!fileOk]</text>
+<text class="fa-ac" x="1121.0" y="168.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1069.0,205.0 C1040.0,171.0 1025.5,171.0 986.6,171.0 C947.7,171.0 884.3,171.0 835.8,171.0 C787.3,171.0 753.7,171.0 711.6,171.0 C669.5,171.0 619.0,171.0 597.0,171.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1069.0,205.0 C1040.0,171.0 1025.5,171.0 986.6,171.0 C947.7,171.0 884.3,171.0 835.8,171.0 C787.3,171.0 753.7,171.0 711.6,171.0 C669.5,171.0 619.0,171.0 597.0,171.0"/>
+<rect class="fa-lbg" x="655.0" y="146.0" width="130" height="48" rx="4"/>
+<text class="fa-ev" x="720.0" y="160.0" text-anchor="middle">load</text>
+<text class="fa-gd" x="720.0" y="174.0" text-anchor="middle">[compression == 1]</text>
+<text class="fa-ac" x="720.0" y="188.0" text-anchor="middle">/ row = 0 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M1069.0,212.0 C1040.0,212.0 990.7,212.0 949.7,212.0 C908.7,212.0 875.8,212.0 853.9,212.0 C832.0,212.0 821.0,212.0 799.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1069.0,212.0 C1040.0,212.0 990.7,212.0 949.7,212.0 C908.7,212.0 875.8,212.0 853.9,212.0 C832.0,212.0 821.0,212.0 799.0,250.0"/>
+<rect class="fa-lbg" x="878.0" y="194.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="927.0" y="208.0" text-anchor="middle">load</text>
+<text class="fa-ac" x="927.0" y="222.0" text-anchor="middle">/ flipped = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M198.0,162.0 C234.0,49.0 252.0,49.0 272.3,49.0 C292.7,49.0 315.3,49.0 338.0,49.0 C360.7,49.0 383.3,49.0 403.7,49.0 C424.0,49.0 442.0,49.0 478.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,162.0 C234.0,49.0 252.0,49.0 272.3,49.0 C292.7,49.0 315.3,49.0 338.0,49.0 C360.7,49.0 383.3,49.0 403.7,49.0 C424.0,49.0 442.0,49.0 478.0,162.0"/>
+<rect class="fa-lbg" x="286.0" y="24.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="338.0" y="38.0" text-anchor="middle">pair</text>
+<text class="fa-gd" x="338.0" y="52.0" text-anchor="middle">[count != 0]</text>
+<text class="fa-ac" x="338.0" y="66.0" text-anchor="middle">/ col += count</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M198.0,169.0 C234.0,112.0 252.0,112.0 272.3,112.0 C292.7,112.0 315.3,112.0 338.0,112.0 C360.7,112.0 383.3,112.0 403.7,112.0 C424.0,112.0 442.0,112.0 478.0,169.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,169.0 C234.0,112.0 252.0,112.0 272.3,112.0 C292.7,112.0 315.3,112.0 338.0,112.0 C360.7,112.0 383.3,112.0 403.7,112.0 C424.0,112.0 442.0,112.0 478.0,169.0"/>
+<rect class="fa-lbg" x="295.5" y="87.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="338.0" y="101.0" text-anchor="middle">pair</text>
+<text class="fa-gd" x="338.0" y="115.0" text-anchor="middle">[code == 0]</text>
+<text class="fa-ac" x="338.0" y="129.0" text-anchor="middle">/ col = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M198.0,175.0 C234.0,175.0 286.0,175.0 338.0,175.0 C390.0,175.0 442.0,175.0 478.0,175.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,175.0 C234.0,175.0 286.0,175.0 338.0,175.0 C390.0,175.0 442.0,175.0 478.0,175.0"/>
+<rect class="fa-lbg" x="286.0" y="150.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="338.0" y="164.0" text-anchor="middle">pair</text>
+<text class="fa-gd" x="338.0" y="178.0" text-anchor="middle">[code == 1]</text>
+<text class="fa-ac" x="338.0" y="192.0" text-anchor="middle">/ row = height</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M198.0,181.0 C234.0,238.0 252.0,238.0 272.3,238.0 C292.7,238.0 315.3,238.0 338.0,238.0 C360.7,238.0 383.3,238.0 403.7,238.0 C424.0,238.0 442.0,238.0 478.0,181.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,181.0 C234.0,238.0 252.0,238.0 272.3,238.0 C292.7,238.0 315.3,238.0 338.0,238.0 C360.7,238.0 383.3,238.0 403.7,238.0 C424.0,238.0 442.0,238.0 478.0,181.0"/>
+<rect class="fa-lbg" x="289.0" y="213.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="338.0" y="227.0" text-anchor="middle">pair</text>
+<text class="fa-gd" x="338.0" y="241.0" text-anchor="middle">[code == 2]</text>
+<text class="fa-ac" x="338.0" y="255.0" text-anchor="middle">/ col += dx …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M198.0,187.0 C234.0,294.0 252.0,294.0 272.3,294.0 C292.7,294.0 315.3,294.0 338.0,294.0 C360.7,294.0 383.3,294.0 403.7,294.0 C424.0,294.0 442.0,294.0 478.0,187.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,187.0 C234.0,294.0 252.0,294.0 272.3,294.0 C292.7,294.0 315.3,294.0 338.0,294.0 C360.7,294.0 383.3,294.0 403.7,294.0 C424.0,294.0 442.0,294.0 478.0,187.0"/>
+<rect class="fa-lbg" x="289.0" y="276.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="338.0" y="290.0" text-anchor="middle">pair</text>
+<text class="fa-ac" x="338.0" y="304.0" text-anchor="middle">/ col += code</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M478.0,194.0 C442.0,336.0 424.0,336.0 403.7,336.0 C383.3,336.0 360.7,336.0 338.0,336.0 C315.3,336.0 292.7,336.0 272.3,336.0 C252.0,336.0 234.0,336.0 198.0,194.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M478.0,194.0 C442.0,336.0 424.0,336.0 403.7,336.0 C383.3,336.0 360.7,336.0 338.0,336.0 C315.3,336.0 292.7,336.0 272.3,336.0 C252.0,336.0 234.0,336.0 198.0,194.0"/>
+<rect class="fa-lbg" x="270.0" y="325.0" width="136" height="20" rx="4"/>
+<text class="fa-gd" x="338.0" y="339.0" text-anchor="middle">[row &lt; abs(height)]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M597.0,185.0 C597.0,185.0 619.0,253.4 641.0,261.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,185.0 C597.0,185.0 619.0,253.4 641.0,261.0"/>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M799.0,261.0 C821.0,261.0 868.5,261.0 908.1,261.0 C947.7,261.0 979.3,261.0 1002.4,261.0 C1025.5,261.0 1040.0,261.0 1069.0,219.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M799.0,261.0 C821.0,261.0 868.5,261.0 908.1,261.0 C947.7,261.0 979.3,261.0 1002.4,261.0 C1025.5,261.0 1040.0,261.0 1069.0,219.0"/>
+<rect class="fa-lbg" x="843.0" y="243.0" width="168" height="34" rx="4"/>
+<text class="fa-gd" x="927.0" y="257.0" text-anchor="middle">[flipRows &amp;&amp; height &gt; 0]</text>
+<text class="fa-ac" x="927.0" y="271.0" text-anchor="middle">/ flipped = 1 …</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M799.0,272.0 C821.0,303.0 832.0,303.0 851.5,303.0 C871.0,303.0 899.0,303.0 927.0,303.0 C955.0,303.0 983.0,303.0 1004.3,303.0 C1025.5,303.0 1040.0,303.0 1069.0,227.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M799.0,272.0 C821.0,303.0 832.0,303.0 851.5,303.0 C871.0,303.0 899.0,303.0 927.0,303.0 C955.0,303.0 983.0,303.0 1004.3,303.0 C1025.5,303.0 1040.0,303.0 1069.0,227.0"/>
+<rect class="fa-lbg" x="891.0" y="292.0" width="72" height="20" rx="4"/>
+<text class="fa-ac" x="927.0" y="306.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="1003" cy="141" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="1069" y="190" width="104" height="44" rx="22"/>
+<text x="1121" y="217" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state" data-id="decoding">
+<rect x="24" y="156" width="174" height="44" rx="22"/>
+<text x="111" y="183" text-anchor="middle">RLE8 decode loop</text>
+</g>
+<g class="fa-state fa-choice" data-id="row-check">
+<rect x="478" y="156" width="119" height="44" rx="22"/>
+<text x="537.5" y="183" text-anchor="middle">Loop test</text>
+</g>
+<g class="fa-state fa-choice" data-id="post">
+<rect x="641" y="239" width="158" height="44" rx="22"/>
+<text x="720" y="266" text-anchor="middle">Close and flip</text>
+</g>
+</g></svg>

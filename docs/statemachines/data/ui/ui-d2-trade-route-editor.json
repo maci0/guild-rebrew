@@ -1,0 +1,381 @@
+{
+  "id": "ui-d2-trade-route-editor",
+  "title": "Trade route editor (cart route map)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Map dialog that edits the route of a cart. It works on a clone of the route list, lets the player pick a town on the scroll map and add it as a route point, edit the selected point or open the routing settings, and on exit sends the route or clears it.",
+  "stateVar": "d2_SelectedRoutePointObj",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
+      "function": "d2_RunTradeRouteEditor",
+      "module": "GOLDTL",
+      "va": "0x004bfe00",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "haveObj",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cart argument is not null."
+    },
+    {
+      "name": "points",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Route points in the working list."
+    },
+    {
+      "name": "hadRoute",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "rt_CloneRoutePoints returned a list."
+    },
+    {
+      "name": "townPicked",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectedRoutePointObj is set: a town without a route point is selected on the map."
+    },
+    {
+      "name": "townOnRoute",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked town already belongs to one of the 8 radio slots (gm_SearchTable67 of the point target matches)."
+    },
+    {
+      "name": "radioSel",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The radio group has a selected slot (value is not -1)."
+    },
+    {
+      "name": "routeFlag",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Byte written to cart field +0x33 through a sync field delta."
+    },
+    {
+      "name": "sentRoute",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendSetObjektRoute ran."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-settings",
+      "label": "Third button: routing settings",
+      "doc": "The player presses the routing options button."
+    },
+    {
+      "id": "btn-edit",
+      "label": "First button: edit route point",
+      "doc": "The player presses the button that edits the selected stop."
+    },
+    {
+      "id": "btn-add",
+      "label": "Second button: add route point",
+      "doc": "The player presses the button that adds the selected town as a stop."
+    },
+    {
+      "id": "map-click",
+      "label": "Left press on a town marker of the map",
+      "doc": "The player presses the left button on a town marker."
+    },
+    {
+      "id": "returned",
+      "label": "Nested dialog returns",
+      "doc": "A nested dialog has closed."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry",
+      "doc": "The player opens the route planner for a cart."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned: no cart",
+      "kind": "final",
+      "doc": "No cart was given, so no map opens."
+    },
+    {
+      "id": "idle",
+      "label": "Map open: no free town selected",
+      "doc": "First button (edit) enabled, second (add) disabled. Loop flags 0x657c7. Map dragging is enabled while tp_d2_SelectedControl is 0."
+    },
+    {
+      "id": "picked",
+      "label": "Map open: free town selected",
+      "doc": "Second button (add) enabled, first (edit) disabled."
+    },
+    {
+      "id": "settings",
+      "label": "In d2_RunRoutingSettingsDialog",
+      "doc": "The player edits the general routing options of the cart."
+    },
+    {
+      "id": "edit",
+      "label": "In d2_EditRoutePointDialog",
+      "doc": "The player edits what the cart does at the selected stop."
+    },
+    {
+      "id": "commit",
+      "label": "Loop ended",
+      "kind": "choice",
+      "doc": "The map is closing and the edited route is written back to the cart."
+    },
+    {
+      "id": "closed",
+      "label": "Map dialog destroyed",
+      "doc": "d2_DestroyMapDialog, the radio group is cleared and the working list freed.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!haveObj",
+      "src": "0x004bfe05",
+      "doc": "There is no cart to plan a route for."
+    },
+    {
+      "from": "entry",
+      "to": "idle",
+      "event": "call",
+      "guard": "hadRoute",
+      "calls": [
+        "rt_CloneRoutePoints",
+        "d2_InitLandkarteDialog",
+        "d2_BuildCityScrollMap",
+        "d2_AddRoutePointMarker",
+        "d2_LayoutCenteredButtonRow"
+      ],
+      "doc": "One marker per existing route point.",
+      "src": "0x004bff51"
+    },
+    {
+      "from": "entry",
+      "to": "idle",
+      "event": "call",
+      "actions": [
+        "points = 1",
+        "routeFlag = 1"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "rt_AllocRoutePoint",
+        "d2_AddRoutePointMarker",
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "No route yet: field +0x33 is set and a first point is created from the cart fields +0x1c (target) and +2 (owner).",
+      "src": "0x004bfed2"
+    },
+    {
+      "from": "idle",
+      "to": "picked",
+      "event": "map-click",
+      "guard": "!townOnRoute",
+      "actions": [
+        "townPicked = 1"
+      ],
+      "calls": [
+        "d2_UpdateCityScrollMap"
+      ],
+      "src": "0x004c00b3",
+      "doc": "The player clicks a town that is not yet a stop; it becomes the candidate for a new stop."
+    },
+    {
+      "from": "picked",
+      "to": "picked",
+      "event": "map-click",
+      "guard": "!townOnRoute",
+      "calls": [
+        "d2_UpdateCityScrollMap"
+      ],
+      "src": "0x004c00b3",
+      "doc": "The player clicks a different town that is not yet a stop."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "map-click",
+      "guard": "townOnRoute",
+      "calls": [
+        "gm_SearchTable67",
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "The radio slot of that route point is selected instead.",
+      "src": "0x004c0134"
+    },
+    {
+      "from": "picked",
+      "to": "idle",
+      "event": "map-click",
+      "guard": "townOnRoute",
+      "actions": [
+        "townPicked = 0"
+      ],
+      "calls": [
+        "gm_SearchTable67",
+        "d2_SelectRadioGroup"
+      ],
+      "src": "0x004c0134",
+      "doc": "The player clicks a town that is already a stop, so that stop is selected instead."
+    },
+    {
+      "from": "picked",
+      "to": "idle",
+      "event": "btn-add",
+      "actions": [
+        "points++",
+        "townPicked = 0"
+      ],
+      "calls": [
+        "rt_AllocRoutePoint",
+        "d2_AddRoutePointMarker",
+        "d2_SelectRadioGroup"
+      ],
+      "src": "0x004c006a",
+      "doc": "The candidate town is appended to the route as a new stop."
+    },
+    {
+      "from": "idle",
+      "to": "edit",
+      "event": "btn-edit",
+      "guard": "radioSel",
+      "calls": [
+        "d2_EditRoutePointDialog"
+      ],
+      "src": "0x004c004d",
+      "doc": "The player opens the orders for the selected stop."
+    },
+    {
+      "from": "edit",
+      "to": "idle",
+      "event": "returned",
+      "src": "0x004c004d",
+      "doc": "The player has finished editing the stop and sees the route map again."
+    },
+    {
+      "from": "idle",
+      "to": "settings",
+      "event": "btn-settings",
+      "calls": [
+        "d2_RunRoutingSettingsDialog"
+      ],
+      "src": "0x004c0008",
+      "doc": "The player opens the routing options."
+    },
+    {
+      "from": "picked",
+      "to": "settings",
+      "event": "btn-settings",
+      "calls": [
+        "d2_RunRoutingSettingsDialog"
+      ],
+      "src": "0x004c0008",
+      "doc": "The player opens the routing options."
+    },
+    {
+      "from": "settings",
+      "to": "idle",
+      "event": "returned",
+      "guard": "!townPicked",
+      "src": "0x004c0008",
+      "doc": "The routing options have closed."
+    },
+    {
+      "from": "settings",
+      "to": "picked",
+      "event": "returned",
+      "guard": "townPicked",
+      "src": "0x004c0008",
+      "doc": "The routing options have closed; the candidate town is still selected."
+    },
+    {
+      "from": "idle",
+      "to": "commit",
+      "event": "rmb",
+      "src": "0x004bffca",
+      "doc": "The player right clicks to finish planning."
+    },
+    {
+      "from": "picked",
+      "to": "commit",
+      "event": "rmb",
+      "src": "0x004bffca",
+      "doc": "The player right clicks to finish planning."
+    },
+    {
+      "from": "commit",
+      "to": "closed",
+      "guard": "points > 1",
+      "actions": [
+        "sentRoute = 1"
+      ],
+      "calls": [
+        "rt_CountRoutePoints",
+        "cm_SendSetObjektRoute",
+        "d2_DestroyMapDialog",
+        "rt_FreeRoutePoints"
+      ],
+      "src": "0x004c01be",
+      "doc": "The route has at least two stops, so it is sent to the server and the cart will drive it."
+    },
+    {
+      "from": "commit",
+      "to": "closed",
+      "actions": [
+        "routeFlag = 0"
+      ],
+      "calls": [
+        "cm_SendClearObjektResources",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "d2_DestroyMapDialog",
+        "rt_FreeRoutePoints"
+      ],
+      "doc": "A route with fewer than 2 points is cleared and field +0x33 reset.",
+      "src": "0x004c01cd"
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "Route points can be removed inside d2_EditRoutePointDialog; the points counter here does not model that.",
+    "d2_UpdateRouteMapControlStates, d2_UpdateAllRoutePointImages and d2_PollRadioSlots run every frame.",
+    "Only GOLDTL and GOLDDETL (0x004ad980) have this function in functions.tsv."
+  ]
+}

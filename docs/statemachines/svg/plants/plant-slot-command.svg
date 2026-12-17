@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1293 443" width="1293" height="443" role="img" aria-labelledby="t d" data-machine="plant-slot-command" data-body="0 74 1293 369">
+<title id="t">Plant slot command executor</title><desc id="d">plt_ExecutePlantSlotCommand applies one plant command record to the plant map of the target building. The mode byte (cmd+0x1c) and the owner field (cmd+0x1d) select between claim, release and plain set, and the result record gets status 1 (done) or 2 (failed).</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1293" height="443" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · plants · 7 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Plant slot command executor</text>
+<line class="fa-rule" x1="24" y1="66" x2="630.5" y2="66"/><line class="fa-rule" x1="662.5" y1="66" x2="1269" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="646.5" cy="66.0" r="7"/><circle cx="646.5" cy="66.0" r="2.4"/><line x1="653.5" y1="66.0" x2="656.5" y2="66.0"/><line x1="651.4" y1="70.9" x2="653.6" y2="73.1"/><line x1="646.5" y1="73.0" x2="646.5" y2="76.0"/><line x1="641.6" y1="70.9" x2="639.4" y2="73.1"/><line x1="639.5" y1="66.0" x2="636.5" y2="66.0"/><line x1="641.6" y1="61.1" x2="639.4" y2="58.9"/><line x1="646.5" y1="59.0" x2="646.5" y2="56.0"/><line x1="651.4" y1="61.1" x2="653.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M108.0,282.0 C130.0,282.0 161.5,282.0 187.8,282.0 C214.0,282.0 235.0,282.0 251.0,282.0 C267.0,282.0 278.0,282.0 300.0,184.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,282.0 C130.0,282.0 161.5,282.0 187.8,282.0 C214.0,282.0 235.0,282.0 251.0,282.0 C267.0,282.0 278.0,282.0 300.0,184.0"/>
+<rect class="fa-lbg" x="152.0" y="257.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="204.0" y="271.0" text-anchor="middle">command</text>
+<text class="fa-gd" x="204.0" y="285.0" text-anchor="middle">[entity]</text>
+<text class="fa-ac" x="204.0" y="299.0" text-anchor="middle">/ status = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M108.0,292.0 C130.0,328.0 141.0,328.0 157.0,328.0 C173.0,328.0 194.0,328.0 215.0,328.0 C236.0,328.0 257.0,328.0 313.0,328.0 C369.0,328.0 460.0,328.0 529.6,328.0 C599.2,328.0 647.3,328.0 695.5,328.0 C743.7,328.0 791.8,328.0 889.9,328.0 C988.0,328.0 1136.0,328.0 1158.0,328.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,292.0 C130.0,328.0 141.0,328.0 157.0,328.0 C173.0,328.0 194.0,328.0 215.0,328.0 C236.0,328.0 257.0,328.0 313.0,328.0 C369.0,328.0 460.0,328.0 529.6,328.0 C599.2,328.0 647.3,328.0 695.5,328.0 C743.7,328.0 791.8,328.0 889.9,328.0 C988.0,328.0 1136.0,328.0 1158.0,328.0"/>
+<rect class="fa-lbg" x="362.5" y="310.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="414.5" y="324.0" text-anchor="middle">command</text>
+<text class="fa-ac" x="414.5" y="338.0" text-anchor="middle">/ status = 2 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M529.0,173.0 C551.0,135.0 562.0,135.0 587.9,135.0 C613.8,135.0 654.7,135.0 695.5,135.0 C736.3,135.0 777.2,135.0 803.1,135.0 C829.0,135.0 840.0,135.0 862.0,110.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M529.0,173.0 C551.0,135.0 562.0,135.0 587.9,135.0 C613.8,135.0 654.7,135.0 695.5,135.0 C736.3,135.0 777.2,135.0 803.1,135.0 C829.0,135.0 840.0,135.0 862.0,110.0"/>
+<rect class="fa-lbg" x="573.0" y="117.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="695.5" y="131.0" text-anchor="middle">[mode != 0 &amp;&amp; rec &amp;&amp; rec_owner != …]</text>
+<text class="fa-ac" x="695.5" y="145.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M529.0,184.0 C551.0,184.0 623.3,184.0 695.5,184.0 C767.8,184.0 840.0,184.0 862.0,184.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M529.0,184.0 C551.0,184.0 623.3,184.0 695.5,184.0 C767.8,184.0 840.0,184.0 862.0,184.0"/>
+<rect class="fa-lbg" x="592.0" y="166.0" width="207" height="34" rx="4"/>
+<text class="fa-gd" x="695.5" y="180.0" text-anchor="middle">[mode == 0 &amp;&amp; cmd_owner != -1]</text>
+<text class="fa-ac" x="695.5" y="194.0" text-anchor="middle">/ status = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M529.0,195.0 C529.0,195.0 551.0,254.4 662.3,261.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M529.0,195.0 C529.0,195.0 551.0,254.4 662.3,261.0"/>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M773.3,254.0 C840.0,254.0 908.5,254.0 965.6,254.0 C1022.7,254.0 1068.3,254.0 1096.7,254.0 C1125.0,254.0 1136.0,254.0 1158.0,247.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M773.3,254.0 C840.0,254.0 908.5,254.0 965.6,254.0 C1022.7,254.0 1068.3,254.0 1096.7,254.0 C1125.0,254.0 1136.0,254.0 1158.0,247.0"/>
+<rect class="fa-lbg" x="865.5" y="236.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="988.0" y="250.0" text-anchor="middle">[(!info || mode != 0 || zone_ok) &amp;…]</text>
+<text class="fa-ac" x="988.0" y="264.0" text-anchor="middle">/ status = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M773.3,268.0 C840.0,296.0 851.0,296.0 877.5,296.0 C904.0,296.0 946.0,296.0 988.0,296.0 C1030.0,296.0 1072.0,296.0 1098.5,296.0 C1125.0,296.0 1136.0,296.0 1158.0,314.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M773.3,268.0 C840.0,296.0 851.0,296.0 877.5,296.0 C904.0,296.0 946.0,296.0 988.0,296.0 C1030.0,296.0 1072.0,296.0 1098.5,296.0 C1125.0,296.0 1136.0,296.0 1158.0,314.0"/>
+<rect class="fa-lbg" x="942.5" y="285.0" width="91" height="20" rx="4"/>
+<text class="fa-ac" x="988.0" y="299.0" text-anchor="middle">/ status = 2</text>
+</g>
+<circle class="fa-dot" cx="32" cy="46" r="6"/>
+<g class="fa-any"><rect x="24" y="272" width="84" height="30" rx="15"/><text x="66" y="291" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="24" width="104" height="44" rx="22"/>
+<text x="136" y="51" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="300" y="162" width="229" height="44" rx="22"/>
+<text x="414.5" y="189" text-anchor="middle">Route by mode and owner</text>
+</g>
+<g class="fa-state fa-choice" data-id="create">
+<rect x="662.3333333333334" y="239" width="111" height="44" rx="22"/>
+<text x="717.8333333333334" y="266" text-anchor="middle">Set slot</text>
+</g>
+<g class="fa-state" data-id="busy">
+<rect x="862" y="88" width="189" height="44" rx="22"/>
+<text x="956.5" y="115" text-anchor="middle">Slot already owned</text>
+</g>
+<g class="fa-state" data-id="released">
+<rect x="862" y="162" width="252" height="44" rx="22"/>
+<text x="988" y="189" text-anchor="middle">Owner released or no match</text>
+</g>
+<g class="fa-state" data-id="ok">
+<rect x="1158" y="225" width="111" height="44" rx="22"/>
+<text x="1213.5" y="252" text-anchor="middle">Status 1</text>
+</g>
+<g class="fa-state" data-id="failed">
+<rect x="1158" y="299" width="111" height="44" rx="22"/>
+<text x="1213.5" y="326" text-anchor="middle">Status 2</text>
+</g>
+</g></svg>

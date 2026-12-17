@@ -1,0 +1,362 @@
+{
+  "id": "ai-start-change-profession",
+  "title": "AI method 0x34 Change Profession (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x34: a dynasty (entity kind 5) takes up a new profession by building its first workshop. It probes the 16 guild slots from a random start for a profession the dynasty lacks and that has fewer than 1..4 buildings in town, then prepares a build site.",
+  "sources": [
+    {
+      "function": "ai_StartChangeProfession",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartChangeProfession.c",
+      "module": "GOLDTL",
+      "va": "0x0049f000",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind5",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+2 == 5."
+    },
+    {
+      "name": "x194",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Action points of the actor (field +0x194)."
+    },
+    {
+      "name": "entry_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetEntityTableEntry(entity) != 0."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 320000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "action_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An active action 0x24 (HE_MEISTER_PRUEFUNG, master exam) already names the entity (+0xac)."
+    },
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 16 probed slots is nonzero, has rank 0 for the dynasty and a building count below gm_RandomMod(4)+1."
+    },
+    {
+      "name": "building_type",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "doc": "gm_JobToBuildingType(gm_GetRangeStatId(slot, 1))."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite(a0, entity, a2, build, site, 1) != 0."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 100000,
+      "doc": "gm_GetTypeProductValue(build type)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartChangeProfession. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartChangeProfession()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-kind",
+      "label": "Dynasty entity?",
+      "kind": "choice",
+      "doc": "Only a dynasty (entity kind 5) changes or adds a profession."
+    },
+    {
+      "id": "c-x194",
+      "label": "4 action points?",
+      "kind": "choice",
+      "doc": "The dynasty needs at least 4 action points (+0x194)."
+    },
+    {
+      "id": "c-entry",
+      "label": "Table entry found?",
+      "kind": "choice",
+      "doc": "The dynasty's table entry holds its profession ranks."
+    },
+    {
+      "id": "c-treasury",
+      "label": "Treasury / 32 >= 5000?",
+      "kind": "choice",
+      "doc": "The dynasty needs a comfortable treasury before it starts a new trade."
+    },
+    {
+      "id": "c-pending",
+      "label": "No pending action 0x24?",
+      "kind": "choice",
+      "doc": "While the entity takes a master exam (action 0x24, HE_MEISTER_PRUEFUNG) it starts no new profession."
+    },
+    {
+      "id": "c-slot",
+      "label": "Free profession slot?",
+      "kind": "choice",
+      "doc": "A trade the dynasty does not practise yet and that has few workshops in town is looked for."
+    },
+    {
+      "id": "c-type",
+      "label": "Building type known?",
+      "kind": "choice",
+      "doc": "The trade must map to a workshop building type."
+    },
+    {
+      "id": "c-site",
+      "label": "Build site prepared?",
+      "kind": "choice",
+      "doc": "A free building site for the workshop is needed."
+    },
+    {
+      "id": "c-price",
+      "label": "Treasury covers the price?",
+      "kind": "choice",
+      "doc": "The dynasty must be able to pay for the workshop."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x34)",
+      "value": "0x34",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-kind",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartChangeProfession.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-kind",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartChangeProfession.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-kind",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartChangeProfession.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-kind",
+      "to": "rejected",
+      "guard": "!kind5",
+      "calls": [
+        "gm_GetEntityTableEntry"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:38",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-kind",
+      "to": "c-x194",
+      "src": "ai_StartChangeProfession.c:38",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-x194",
+      "to": "rejected",
+      "guard": "x194 < 4",
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:41",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-x194",
+      "to": "c-entry",
+      "src": "ai_StartChangeProfession.c:41",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-entry",
+      "to": "rejected",
+      "guard": "!entry_found",
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:44",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-entry",
+      "to": "c-treasury",
+      "src": "ai_StartChangeProfession.c:44",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-treasury",
+      "to": "rejected",
+      "guard": "treasury / 0x20 < 5000",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:48",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-treasury",
+      "to": "c-pending",
+      "src": "ai_StartChangeProfession.c:48",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-pending",
+      "to": "rejected",
+      "guard": "action_pending",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:53",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pending",
+      "to": "c-slot",
+      "src": "ai_StartChangeProfession.c:53",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slot",
+      "to": "rejected",
+      "guard": "!slot_found",
+      "calls": [
+        "gm_GetOppositeStatIndex",
+        "gm_MapBuildingCatToGuildSlot",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:108",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slot",
+      "to": "c-type",
+      "src": "ai_StartChangeProfession.c:108",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-type",
+      "to": "rejected",
+      "guard": "building_type == 0",
+      "calls": [
+        "gm_GetRangeStatId",
+        "gm_JobToBuildingType"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:84",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-type",
+      "to": "c-site",
+      "src": "ai_StartChangeProfession.c:84",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-site",
+      "to": "rejected",
+      "guard": "!site_ok",
+      "calls": [
+        "ai_PrepareBuildSite"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:94",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-site",
+      "to": "c-price",
+      "src": "ai_StartChangeProfession.c:94",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-price",
+      "to": "rejected",
+      "guard": "treasury < price",
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "returns": "0",
+      "src": "ai_StartChangeProfession.c:97",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-price",
+      "to": "selected",
+      "actions": [
+        "ret = 0x34"
+      ],
+      "doc": "The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record.",
+      "src": "ai_StartChangeProfession.c:100"
+    }
+  ],
+  "notes": [
+    "The first and third arguments are only forwarded to ai_PrepareBuildSite.",
+    "The scan flagged a state write in this file; it is the local command record, not persistent state.",
+    "Entity kind 5 is called a dynasty in this machine because it owns a table entry with 16 profession slots and children records. The kind name itself is not in the code; gm_IsNpcEntityState lists kinds 2, 3, 4 and 5 as computer-run."
+  ]
+}

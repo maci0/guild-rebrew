@@ -1,0 +1,204 @@
+{
+  "id": "action-daily-routine-worker-flags",
+  "title": "Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)",
+  "level": 4,
+  "parent": "action-daily-routine",
+  "subsystem": "actions",
+  "kind": "flags",
+  "summary": "Two bits in the flag word +0x1c8 of each character record that keep the daily routine from moving a worker twice. 0x1000 is set when the morning pass has sent the worker to work, 0x800 when the evening pass has sent it home. Both are cleared at the start of the next turn. gm_SimulatePoliticians sets and clears bit 0x1000 for office holders through the same word. Kind 0x3a is HE_SIM_PERSONAL (simulation of the staff) in he_ActionNames.",
+  "stateVar": "*(unsigned int*) (entity + 0x1c8) & 0x1800",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyRoutine.c",
+      "function": "he_RunDailyRoutine",
+      "module": "GOLDTL",
+      "va": "0x00567590",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
+      "function": "gm_BeginPlayerTurn",
+      "module": "GOLDTL",
+      "va": "0x00540020",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c",
+      "function": "gm_SimulatePoliticians",
+      "module": "GOLDTL",
+      "va": "0x00559aa0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "away_from_work",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_GetEntityReturnTarget succeeded and its target differs from the current place of the character."
+    },
+    {
+      "name": "away_from_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_GetEntityHomeTarget succeeded and its target differs from the current place of the character."
+    }
+  ],
+  "events": [
+    {
+      "id": "morning",
+      "label": "State 0 pass reaches this worker",
+      "doc": "The morning pass of the daily routine examines this worker."
+    },
+    {
+      "id": "evening",
+      "label": "State 1 pass reaches this worker",
+      "doc": "The evening pass of the daily routine examines this worker."
+    },
+    {
+      "id": "politician-clear",
+      "label": "gm_SimulatePoliticians clears 0x1000",
+      "doc": "cm_RequestChangeBits(id, 0x1c8, 4, 0, 0x1000) at 0x00559bb7."
+    },
+    {
+      "id": "politician-set",
+      "label": "gm_SimulatePoliticians sets 0x1000",
+      "doc": "cm_RequestChangeBits(id, 0x1c8, 4, 0x1000, 0) at 0x00559bf6."
+    },
+    {
+      "id": "new-turn",
+      "label": "gm_BeginPlayerTurn",
+      "doc": "+0x1c8 &= 0xffffe7ff for every slot."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "0 Not handled today",
+      "value": "0",
+      "doc": "The worker has not been moved by the daily routine yet today."
+    },
+    {
+      "id": "at-work",
+      "label": "0x1000 Sent to work",
+      "value": "0x1000",
+      "doc": "The worker was already sent to the workplace this morning and is skipped by further morning passes."
+    },
+    {
+      "id": "home",
+      "label": "0x800 Sent home",
+      "value": "0x800",
+      "doc": "The worker was already sent home (or to the tavern) this evening and is skipped by further evening passes."
+    },
+    {
+      "id": "both",
+      "label": "0x1800 Both set",
+      "value": "0x1800",
+      "doc": "Reached only if a morning pass handles a worker that already carries 0x800."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "at-work",
+      "event": "morning",
+      "guard": "away_from_work",
+      "doc": "Local write only (or ch, 0x10); the morning pass sends no cm_RequestChangeBits.",
+      "src": "0x00567785"
+    },
+    {
+      "from": "clear",
+      "to": "home",
+      "event": "evening",
+      "guard": "away_from_home",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "Local or 0x800, then cm_RequestChangeBits(id, 0x1c8, 4, 0x800, 0x1000).",
+      "src": "0x00567b78"
+    },
+    {
+      "from": "at-work",
+      "to": "home",
+      "event": "evening",
+      "guard": "away_from_home",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The working day is over and the worker leaves the workplace for home or a tavern. Sets 0x800 and clears 0x1000 through the change-bits command, so later evening passes skip this worker.",
+      "src": "0x00567d32"
+    },
+    {
+      "from": "at-work",
+      "to": "clear",
+      "event": "politician-clear",
+      "src": "0x00559bb7",
+      "doc": "An office holder's politician job releases the mark; the conditions are not modelled."
+    },
+    {
+      "from": "home",
+      "to": "both",
+      "event": "morning",
+      "guard": "away_from_work",
+      "src": "0x005677ce",
+      "doc": "A worker already marked as sent home is sent to work again, which leaves both marks set."
+    },
+    {
+      "from": "both",
+      "to": "home",
+      "event": "politician-clear",
+      "src": "0x00559bb7",
+      "doc": "The politician job removes only the work mark, the sent-home mark stays."
+    },
+    {
+      "from": "at-work",
+      "to": "clear",
+      "event": "new-turn",
+      "src": "0x00540f65",
+      "doc": "A new turn starts and the daily marks are wiped so the routine can run again."
+    },
+    {
+      "from": "home",
+      "to": "clear",
+      "event": "new-turn",
+      "src": "0x00540f65",
+      "doc": "A new turn starts and the daily marks are wiped so the routine can run again."
+    },
+    {
+      "from": "both",
+      "to": "clear",
+      "event": "new-turn",
+      "src": "0x00540f65",
+      "doc": "A new turn starts and the daily marks are wiped so the routine can run again."
+    },
+    {
+      "from": "clear",
+      "to": "at-work",
+      "event": "politician-set",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x00559bf6",
+      "doc": "The politician job marks an office holder with the same bit the morning pass uses, so the daily routine leaves that character alone in the morning."
+    },
+    {
+      "from": "home",
+      "to": "both",
+      "event": "politician-set",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x00559bf6",
+      "doc": "The politician job marks a character that was already sent home, which leaves both marks set."
+    }
+  ],
+  "notes": [
+    "cm_RequestChangeBits(id, 0x1c8, 4, a, b) is read as: set mask a, clear mask b. This fits all three call patterns seen (0x800/0x1000 in the evening pass, 0/0x1000 and 0x1000/0 in gm_SimulatePoliticians); cm_RequestChangeBits itself was not read here.",
+    "The local copy of the flag word keeps 0x1000 after the evening pass until the change-bits command is applied.",
+    "Other bits of +0x1c8 belong to other features and are not modelled.",
+    "gm_BeginPlayerTurn (NEAR_MATCHING) and gm_SimulatePoliticians (SIZE_MISMATCH) were checked in the GoldTL disassembly only at the instructions cited. The conditions under which gm_SimulatePoliticians sets or clears the bit are not modelled; the second call (set) has no counterpart at gm_SimulatePoliticians.c:108, which shows only the clear."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "cut-combat-winner",
+  "title": "Deciding a battle",
+  "level": 3,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "Finds the side that has lost a battle. A side loses when none of its fighters can stand, and the attacked side also loses when the aggressor holds every conquest point. The loser then gives up on all machines.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_ResolveCombatWinner.c",
+      "function": "cut_ResolveCombatWinner",
+      "module": "GOLDTL",
+      "va": "0x004d4f30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "own_fighters",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 16,
+      "doc": "Living, standing fighters of the attacked party (list +0x80)."
+    },
+    {
+      "name": "raid_fighters",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 16,
+      "doc": "Living, standing fighters of the aggressor (list +0xc0)."
+    },
+    {
+      "name": "flags_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Conquest points (objects named sp_CONQUER) on the map."
+    },
+    {
+      "name": "flags_held",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Conquest points held by men of the aggressor."
+    },
+    {
+      "name": "loser",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nobody yet",
+        "1": "aggressor",
+        "2": "attacked party"
+      },
+      "doc": "The side that gives up."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Check",
+      "doc": "The host checks the battle, once per frame."
+    },
+    {
+      "id": "confirmed",
+      "label": "Surrender received",
+      "doc": "The surrender order has reached the battle and the fighter task gives up."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Undecided",
+      "doc": "Both sides can still win."
+    },
+    {
+      "id": "count",
+      "label": "Counting",
+      "kind": "choice",
+      "doc": "The host counts who is left."
+    },
+    {
+      "id": "giving-up",
+      "label": "Surrender sent",
+      "doc": "The losing side is ordered to give up."
+    },
+    {
+      "id": "decided",
+      "label": "Decided",
+      "kind": "final",
+      "doc": "The loser is known and stays the loser."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "count",
+      "event": "frame",
+      "src": "cut_ResolveCombatWinner.c:63",
+      "doc": "The host counts fighters and conquest points."
+    },
+    {
+      "from": "count",
+      "to": "giving-up",
+      "guard": "flags_total != 0 && flags_held == flags_total",
+      "actions": [
+        "loser = 2"
+      ],
+      "calls": [
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "src": "cut_ResolveCombatWinner.c:103",
+      "doc": "The aggressor has taken every conquest point. The building falls, whoever is still standing."
+    },
+    {
+      "from": "count",
+      "to": "giving-up",
+      "guard": "raid_fighters <= 0",
+      "actions": [
+        "loser = 1"
+      ],
+      "calls": [
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "src": "cut_ResolveCombatWinner.c:83",
+      "doc": "No man of the aggressor is left standing."
+    },
+    {
+      "from": "count",
+      "to": "giving-up",
+      "guard": "own_fighters <= 0",
+      "actions": [
+        "loser = 2"
+      ],
+      "calls": [
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "src": "cut_ResolveCombatWinner.c:86",
+      "doc": "No defender is left standing."
+    },
+    {
+      "from": "count",
+      "to": "open",
+      "src": "cut_ResolveCombatWinner.c:108",
+      "doc": "Both sides can go on fighting."
+    },
+    {
+      "from": "giving-up",
+      "to": "decided",
+      "event": "confirmed",
+      "src": "cut_ResolveCombatWinner.c:59",
+      "doc": "The surrender is carried out and the battle ends."
+    }
+  ],
+  "notes": [
+    "The symbol names are reversed: cut_CombatDefenderEntity is the party that started the fight and cut_CombatAttackerEntity is the attacked one. The roles come from the combat start dialog and the arena setup."
+  ]
+}

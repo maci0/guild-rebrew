@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 973 546" width="973" height="546" role="img" aria-labelledby="t d" data-machine="ui-d2-wachstube-menu" data-body="0 74 973 472">
+<title id="t">Wachstube (guard room) menu</title><desc id="d">Frame loop of the guard room. Flag 0x200 gives equipment and regeneration, flag 0x400 gives storage and transport.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="973" height="546" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 6 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Wachstube (guard room) menu</text>
+<line class="fa-rule" x1="24" y1="66" x2="470.5" y2="66"/><line class="fa-rule" x1="502.5" y1="66" x2="949" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="486.5" cy="66.0" r="7"/><circle cx="486.5" cy="66.0" r="2.4"/><line x1="493.5" y1="66.0" x2="496.5" y2="66.0"/><line x1="491.4" y1="70.9" x2="493.6" y2="73.1"/><line x1="486.5" y1="73.0" x2="486.5" y2="76.0"/><line x1="481.6" y1="70.9" x2="479.4" y2="73.1"/><line x1="479.5" y1="66.0" x2="476.5" y2="66.0"/><line x1="481.6" y1="61.1" x2="479.4" y2="58.9"/><line x1="486.5" y1="59.0" x2="486.5" y2="56.0"/><line x1="491.4" y1="61.1" x2="493.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,228.0 C40.0,228.0 62.0,228.0 84.0,228.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,228.0 C40.0,228.0 62.0,228.0 84.0,228.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M375.0,219.0 C418.0,130.0 439.5,130.0 466.1,130.0 C492.7,130.0 524.3,130.0 563.9,130.0 C603.5,130.0 651.0,130.0 673.0,130.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,219.0 C418.0,130.0 439.5,130.0 466.1,130.0 C492.7,130.0 524.3,130.0 563.9,130.0 C603.5,130.0 651.0,130.0 673.0,130.0"/>
+<rect class="fa-lbg" x="461.0" y="105.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="545.0" y="119.0" text-anchor="middle">click-lager</text>
+<text class="fa-gd" x="545.0" y="133.0" text-anchor="middle">[(uiFlags &amp; 0x400) != 0]</text>
+<text class="fa-ac" x="545.0" y="147.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M673.0,116.0 C651.0,81.0 640.0,81.0 620.5,81.0 C601.0,81.0 573.0,81.0 545.0,81.0 C517.0,81.0 489.0,81.0 464.3,81.0 C439.5,81.0 418.0,81.0 375.0,215.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M673.0,116.0 C651.0,81.0 640.0,81.0 620.5,81.0 C601.0,81.0 573.0,81.0 545.0,81.0 C517.0,81.0 489.0,81.0 464.3,81.0 C439.5,81.0 418.0,81.0 375.0,215.0"/>
+<rect class="fa-lbg" x="511.0" y="70.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="545.0" y="84.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M375.0,228.0 C418.0,228.0 470.8,228.0 514.7,228.0 C558.7,228.0 593.8,228.0 616.9,228.0 C640.0,228.0 651.0,228.0 673.0,217.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,228.0 C418.0,228.0 470.8,228.0 514.7,228.0 C558.7,228.0 593.8,228.0 616.9,228.0 C640.0,228.0 651.0,228.0 673.0,217.0"/>
+<rect class="fa-lbg" x="461.0" y="203.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="545.0" y="217.0" text-anchor="middle">click-transport</text>
+<text class="fa-gd" x="545.0" y="231.0" text-anchor="middle">[(uiFlags &amp; 0x400) != 0]</text>
+<text class="fa-ac" x="545.0" y="245.0" text-anchor="middle">/ opened = 2</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M673.0,203.0 C651.0,179.0 640.0,179.0 620.5,179.0 C601.0,179.0 573.0,179.0 545.0,179.0 C517.0,179.0 489.0,179.0 464.3,179.0 C439.5,179.0 418.0,179.0 375.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M673.0,203.0 C651.0,179.0 640.0,179.0 620.5,179.0 C601.0,179.0 573.0,179.0 545.0,179.0 C517.0,179.0 489.0,179.0 464.3,179.0 C439.5,179.0 418.0,179.0 375.0,224.0"/>
+<rect class="fa-lbg" x="511.0" y="168.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="545.0" y="182.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M375.0,246.0 C418.0,424.0 439.5,424.0 464.3,424.0 C489.0,424.0 517.0,424.0 545.0,424.0 C573.0,424.0 601.0,424.0 620.5,424.0 C640.0,424.0 651.0,424.0 673.0,389.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,246.0 C418.0,424.0 439.5,424.0 464.3,424.0 C489.0,424.0 517.0,424.0 545.0,424.0 C573.0,424.0 601.0,424.0 620.5,424.0 C640.0,424.0 651.0,424.0 673.0,389.0"/>
+<rect class="fa-lbg" x="461.0" y="399.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="545.0" y="413.0" text-anchor="middle">click-ausruesten</text>
+<text class="fa-gd" x="545.0" y="427.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="545.0" y="441.0" text-anchor="middle">/ opened = 3</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M673.0,375.0 C651.0,375.0 603.5,375.0 563.9,375.0 C524.3,375.0 492.7,375.0 466.1,375.0 C439.5,375.0 418.0,375.0 375.0,241.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M673.0,375.0 C651.0,375.0 603.5,375.0 563.9,375.0 C524.3,375.0 492.7,375.0 466.1,375.0 C439.5,375.0 418.0,375.0 375.0,241.0"/>
+<rect class="fa-lbg" x="511.0" y="364.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="545.0" y="378.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M375.0,237.0 C418.0,326.0 439.5,326.0 464.3,326.0 C489.0,326.0 517.0,326.0 545.0,326.0 C573.0,326.0 601.0,326.0 620.5,326.0 C640.0,326.0 651.0,326.0 673.0,291.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,237.0 C418.0,326.0 439.5,326.0 464.3,326.0 C489.0,326.0 517.0,326.0 545.0,326.0 C573.0,326.0 601.0,326.0 620.5,326.0 C640.0,326.0 651.0,326.0 673.0,291.0"/>
+<rect class="fa-lbg" x="461.0" y="301.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="545.0" y="315.0" text-anchor="middle">click-regen</text>
+<text class="fa-gd" x="545.0" y="329.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="545.0" y="343.0" text-anchor="middle">/ opened = 4</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M673.0,277.0 C651.0,277.0 603.5,277.0 563.9,277.0 C524.3,277.0 492.7,277.0 466.1,277.0 C439.5,277.0 418.0,277.0 375.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M673.0,277.0 C651.0,277.0 603.5,277.0 563.9,277.0 C524.3,277.0 492.7,277.0 466.1,277.0 C439.5,277.0 418.0,277.0 375.0,232.0"/>
+<rect class="fa-lbg" x="511.0" y="266.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="545.0" y="280.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M375.0,210.0 C418.0,46.0 439.5,46.0 466.1,46.0 C492.7,46.0 524.3,46.0 563.9,46.0 C603.5,46.0 651.0,46.0 673.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,210.0 C418.0,46.0 439.5,46.0 466.1,46.0 C492.7,46.0 524.3,46.0 563.9,46.0 C603.5,46.0 651.0,46.0 673.0,46.0"/>
+<rect class="fa-lbg" x="524.5" y="35.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="545.0" y="49.0" text-anchor="middle">exit</text>
+</g>
+<circle class="fa-dot" cx="32" cy="228" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="206" width="291" height="44" rx="22"/>
+<text x="229.5" y="233" text-anchor="middle">Frame loop: hotspots registered</text>
+</g>
+<g class="fa-state" data-id="in-lager">
+<rect x="673" y="101" width="221" height="44" rx="22"/>
+<text x="783.5" y="128" text-anchor="middle">In d2_ShowLagerOptions</text>
+</g>
+<g class="fa-state" data-id="in-transport">
+<rect x="673" y="188" width="236" height="44" rx="22"/>
+<text x="791" y="215" text-anchor="middle">In d2_OpenTransportPanel</text>
+</g>
+<g class="fa-state" data-id="in-ausruesten">
+<rect x="673" y="360" width="236" height="44" rx="22"/>
+<text x="791" y="387" text-anchor="middle">In d2_RunEquipmentDialog</text>
+</g>
+<g class="fa-state" data-id="in-regen">
+<rect x="673" y="262" width="276" height="44" rx="22"/>
+<text x="811" y="289" text-anchor="middle">In d2_RunWorkerTrainingDialog</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="673" y="24" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="676.5" y="27.5" width="151" height="37" rx="18.5"/>
+<text x="752" y="51" text-anchor="middle">HUD loop ended</text>
+</g>
+</g></svg>

@@ -1,0 +1,69 @@
+# Interior supermap presence
+
+Generated from [`data/engine3d/d3-interior-supermap.json`](../../data/engine3d/d3-interior-supermap.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [Scene context (universe) slot lifecycle](d3-scene-context.md) / [d3_SelectSceneContext call phases](d3-select-scene-context-steps.md)
+
+The interior supermap (shadow height map used when the selected context has no floor) is created, rebuilt or freed on every non-quiet context switch, depending on whether the new context has a floor.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-interior-supermap)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 4 (Micro) | 2 | 5 | `d3_InteriorSupermap` |
+
+![Interior supermap presence](../../svg/engine3d/d3-interior-supermap.svg)
+
+```mermaid
+stateDiagram-v2
+    state "No supermap" as s0
+    state "Supermap allocated" as s1
+    [*] --> s0
+    s0 --> s1: context-switch [!has_floor]
+    s0 --> s0: context-switch
+    s1 --> s1: context-switch [!has_floor]
+    s1 --> s0: context-switch
+    s1 --> s1: init-universe [flags_clear && !has_floor]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| No supermap | `0` | initial | d3_InteriorSupermap is 0. |  |
+| Supermap allocated |  | normal | d3_InteriorSupermap points at a map. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | No supermap | context-switch | `!has_floor` | Supermap allocated | d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState. |  | `d3sm_CreateMap` `d3_TraverseSceneObjects` | `d3_SelectSceneContext.c:246` |
+| 1 | No supermap | context-switch |  | No supermap | The new scene has terrain and there was no interior shadow map, so nothing is needed. |  |  | `d3_SelectSceneContext.c:250` |
+| 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `d3_SelectSceneContext.c:243` |
+| 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `gv_Free3Fields` | `d3_SelectSceneContext.c:251` |
+| 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Rebuild` | `d3_InitUniverse.c:33` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `context-switch` | non-quiet context switch | d3_SelectSceneContext reached the supermap phase. |
+| `init-universe` | d3_InitUniverse(flags) | The current scene's released runtime data is rebuilt, which also decides whether the interior needs its walk map. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `has_floor` | input | bool | 0 |  | d3_CurrentFloor != 0 after the target context is loaded. |
+| `flags_clear` | input | bool | 1 |  | d3_UniverseStateFlags ends at 0 in d3_InitUniverse. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_SelectSceneContext.c`](../../../../src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c) |
+| `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
+
+## Notes
+
+- GOLD keeps the same test in d3_RefreshSceneForFlags with g_633df8 and d3sm_Build (d3_RefreshSceneForFlags.c:38).

@@ -1,0 +1,222 @@
+{
+  "id": "ui-d2-seance-items-dialog",
+  "title": "Seance result dialog: item",
+  "level": 4,
+  "parent": "ui-d2-seance-action",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Result of seance kind 2. After the formula playback it grants one of 15 objects (ids 0x2b8 to 0x2c6) the player does not own yet, or a money gift when the collection is complete or the inventory is full, or reports that the spirit did not come.",
+  "sources": [
+    {
+      "function": "d2_RunSeanceItemsDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSeanceItemsDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058ea60",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "roll_fail",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() + gv_CalcSeanceBonus(building) - 0.2 < 1.0. The spirit does not come."
+    },
+    {
+      "name": "script_running",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunSeance returned a script handle."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "no_item_possible",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckEntityObjectSlots reports (n == 6 and x == 0) or total == 15."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "pending",
+        "0": "object granted, text 0x40f2",
+        "1": "money gift, text 0x40f3",
+        "2": "spirit absent, text 0x40d3"
+      },
+      "doc": "What the spirit did, shown to the player as text and voice. Held in local mode."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSeanceItemsDialog(building, result)",
+      "doc": "The seance flow runs ritual 2, the request for an object."
+    },
+    {
+      "id": "ritual-done",
+      "label": "d2_RunSeance returns",
+      "doc": "The incantation has finished."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "ritual",
+      "label": "Formula playback",
+      "machine": "ui-d2-seance",
+      "doc": "The incantation is shown before the result."
+    },
+    {
+      "id": "resolve",
+      "label": "Outcome roll",
+      "kind": "choice",
+      "doc": "The game decides whether the spirit appears and what it gives."
+    },
+    {
+      "id": "shown",
+      "label": "Result shown",
+      "doc": "The player reads what the spirit did and hears the matching voice line. Form Locations\\Friedhof\\Friedhof, frame mask 0x777c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ritual",
+      "event": "enter",
+      "actions": [
+        "outcome = -1",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunSeanceItemsDialog.c:65",
+      "calls": [
+        "d3snd_SelectVoiceCode",
+        "d2_RunSeance"
+      ],
+      "doc": "The spirit's voice is selected and the incantation starts."
+    },
+    {
+      "from": "ritual",
+      "to": "resolve",
+      "event": "ritual-done",
+      "src": "d2_RunSeanceItemsDialog.c:83",
+      "calls": [
+        "gm_CheckEntityObjectSlots",
+        "gm_RandomMod",
+        "gv_CalcSeanceBonus",
+        "gm_RandomFloat01",
+        "d2_LoadForm"
+      ],
+      "doc": "The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "guard": "roll_fail",
+      "actions": [
+        "outcome = 2"
+      ],
+      "src": "d2_RunSeanceItemsDialog.c:136",
+      "calls": [
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "The spirit does not come. The player gets nothing."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "guard": "!no_item_possible",
+      "actions": [
+        "outcome = 0"
+      ],
+      "src": "d2_RunSeanceItemsDialog.c:112",
+      "calls": [
+        "cm_SendSellObjekt",
+        "gm_IncreaseEntityStat",
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "The spirit hands over one special object the player does not own yet. The object is the first not yet taken entry from a random start index. gm_IncreaseEntityStat(local slot, 2)."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "actions": [
+        "outcome = 1"
+      ],
+      "src": "d2_RunSeanceItemsDialog.c:125",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "The spirit comes but cannot give an object, so it leaves a money gift instead. Amount (gm_RandomMod(0x400) + 1000) << 5."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSeanceItemsDialog.c:140",
+      "doc": "The player dismisses the result with the right mouse button."
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSeanceItemsDialog.c:144",
+      "calls": [
+        "d2_DestroyForm",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "frame",
+      "src": "d2_RunSeanceItemsDialog.c:143",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL (0x0058ea60)."
+  ]
+}

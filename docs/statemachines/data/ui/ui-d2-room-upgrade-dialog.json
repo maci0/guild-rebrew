@@ -1,0 +1,252 @@
+{
+  "id": "ui-d2-room-upgrade-dialog",
+  "title": "Room upgrade dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog Panel_Gebaeude_Raum_Erweitern that lists the rooms a production building can add. A click on an available room pays the price and sends action 0x1f. Every frame the rows are refreshed from the running upgrade actions and from the rooms already installed. It closes on a right click, button action 1, or when the building is flagged 0x400 or no longer found.",
+  "sources": [
+    {
+      "function": "d2_RunRoomUpgradeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c2a40",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_lost",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte building+0x5b has bit 4 (state flag 0x400) or gm_SearchTable67(building id) returns 0."
+    },
+    {
+      "name": "row_available",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clicked room row is still enabled: it is neither in progress nor installed."
+    },
+    {
+      "name": "at_limit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Running upgrades plus installed rooms have reached prototype byte +0x21."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock accepts the room price for the local player."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of upgrade orders sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The room limit message (pointer at 0x14ab260) was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRoomUpgradeDialog(productionBuilding)",
+      "doc": "The player chose to extend a production building with a new room."
+    },
+    {
+      "id": "press-room",
+      "label": "Room row button pressed",
+      "doc": "The player clicks the picture button of a room in the list. d2_CurrentElementId equals the button id of a row."
+    },
+    {
+      "id": "press-close",
+      "label": "Button action 1",
+      "doc": "The player presses the dialog's close control."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The room upgrade dialog is not shown."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "machine": "ui-d2-room-upgrade-dialog-row",
+      "doc": "The player sees a list of rooms that can be added to the building, each with its price, a progress bar while it is being built, or a note that it is already installed. Up to 0x20 rows, one per prototype item of class 2 or 6 other than 0xfd. More than four rows add a scrollbar. Window 3 shows text 0x17cf with the remaining room count."
+    },
+    {
+      "id": "order",
+      "label": "Check order",
+      "kind": "choice",
+      "doc": "The player clicked a room and the game checks the room limit and the player's money. Price = eval_ObjektPreis2Credits(room type, 100) * (gm_DifficultyLevel * 0.25 + 0.5)."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone. d2_DestroyForm."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "sent = 0",
+        "msgbox = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005c2b86",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_QueryEntities",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_CreateWindowScrollbar",
+        "eval_ObjektPreis2Credits",
+        "d2_AddElementToWindow",
+        "io_FormatTextBuffer",
+        "d2_ShowTxt",
+        "d2_SetOverlayAnimation",
+        "d2_ResetSelectionAndInput"
+      ],
+      "doc": "The list of rooms this building type can get is built, with prices scaled by the difficulty level."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c2d62",
+      "doc": "The player dismisses the dialog."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-close",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c2d6b",
+      "doc": "The player closes the dialog."
+    },
+    {
+      "from": "open",
+      "to": "order",
+      "event": "press-room",
+      "guard": "row_available",
+      "src": "0x005c2d9a",
+      "doc": "The player asks to build the clicked room."
+    },
+    {
+      "from": "order",
+      "to": "open",
+      "guard": "at_limit",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "0x005c2dfb",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The building already has or is building as many rooms as its type allows. The player is told so."
+    },
+    {
+      "from": "order",
+      "to": "open",
+      "guard": "!can_pay",
+      "src": "0x005c2e3e",
+      "calls": [
+        "gm_CheckEntityStock"
+      ],
+      "doc": "The player cannot afford the room. Nothing happens. Nothing is sent and no message is shown by this function."
+    },
+    {
+      "from": "order",
+      "to": "open",
+      "actions": [
+        "sent++"
+      ],
+      "src": "0x005c2ef7",
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player pays the price and the build order for the room goes to the server. Packet: type 0x1f, +8 local player entity id, +0xc and +0x58 building id, game time, +0x36 = 1, +0x5c room type. Credits move from the player to -1. Log tag at 0x6ac618."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested || building_lost",
+      "src": "0x005c30af",
+      "calls": [
+        "gm_SearchTable67",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player closed the dialog, or the building was lost or marked as unusable while the dialog was open. The building test at 0x005c2d49 runs at the top of each loop pass and sets d2_DialogCloseRequested."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005c30af",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_GetElapsedMinutes",
+        "gm_QueryEntities",
+        "d2_SetLabelText",
+        "io_AppendText"
+      ],
+      "doc": "The dialog stays open. Progress bars, installed notes and the count of remaining rooms are refreshed."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL are NEAR_MATCHING. The loop from 0x005c2d28 to 0x005c30c0 was read in the GOLDTL listing and agrees with the C body. The setup from 0x005c2a40 to 0x005c2d28 was compared through the decompile and the call order only.",
+    "The loop is a do while loop: the input checks run once before the first frame.",
+    "GOLDDETL uses other data addresses for the labels (0x14501c0, 0x14501c4, 0x14501c8). functions.tsv has no GOLD entry.",
+    "The row button test does not look at the enabled flag. The guard row_available models that the GUI does not report a press on a control whose field +0x5c is 0. That GUI rule lives outside this function."
+  ]
+}

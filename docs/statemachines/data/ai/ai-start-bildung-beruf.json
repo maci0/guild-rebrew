@@ -1,0 +1,388 @@
+{
+  "id": "ai-start-bildung-beruf",
+  "title": "AI method 5 Bildung (Beruf) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 5: education for the profession (Beruf). It trains one of the two talents the actor's profession weighs highest. Without a profession, or when neither talent can be trained, it passes a request to the method table. An actor without a home first asks for one.",
+  "sources": [
+    {
+      "function": "ai_StartBildungBeruf",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c",
+      "module": "GOLDTL",
+      "va": "0x00495fe0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The home building pointer at actor+0x170 is set."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity kind byte (+2) is 3."
+    },
+    {
+      "name": "training",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action 0x60 (training in progress) of the actor exists."
+    },
+    {
+      "name": "pick",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Index of the talent chosen for training (0..4)."
+    },
+    {
+      "name": "flag_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "For kind 3 entities: the bit of actor+0x1e8 for the chosen talent is set (2 for talent 2, 8 for talent 3, 4 for talent 4). Talents 0 and 1 need no bit."
+    },
+    {
+      "name": "item_present",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities finds the training item for the chosen talent in the home inventory (home+0x5d)."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod."
+    },
+    {
+      "name": "request_code",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "put an item or a home in place (code 1)",
+        "2": "profession request (code 0)"
+      },
+      "doc": "Request passed to ai_SelectBestMethod."
+    },
+    {
+      "name": "has_job",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The profession byte at actor+0x164 is not 0."
+    },
+    {
+      "name": "best_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The profession's most important talent is affordable and below 252."
+    },
+    {
+      "name": "second_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The profession's second most important talent is affordable and below 252."
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2), used when both talents qualify."
+    },
+    {
+      "name": "talent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "most important",
+        "2": "second"
+      },
+      "doc": "Which key talent was chosen."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBildungBeruf. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBildungBeruf()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level call?",
+      "doc": "Professional education is only evaluated with request code 0.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-job",
+      "label": "Profession and home present?",
+      "doc": "The profession's talent weights (gm_GetStatRecord) decide what to train, and training happens at home.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-key",
+      "label": "Which key talent can be trained?",
+      "doc": "Training a talent costs 1, 2, 4, 6, 9 or 12 points for talent values below 42, 84, 126, 168, 210 and from 210 up. A privilege (ids 0x3a, 0x1a, 0x17, 0x18, 0x19 for talents 0..4) makes it one point cheaper. A talent at 252 is at its maximum.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-means",
+      "label": "Can the talent be trained at home?",
+      "doc": "Talents 2, 3 and 4 need a training item in the home: object 0x14, 0x17 and 0x15. Entities of kind 3 have no home and need a flag bit at +0x1e8 for these talents.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate to sub-method",
+      "doc": "The request is offered to the method table. The answer of the method that takes it becomes the answer of this callback.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 5 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00495fe0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00495fe0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00495fe0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "phase != 0",
+      "returns": "0",
+      "src": "0x00495fe0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-job",
+      "src": "0x00495fe0",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-job",
+      "to": "c-sub",
+      "guard": "!has_job",
+      "actions": [
+        "request_code = 2"
+      ],
+      "doc": "An actor without a profession sends {type 0xe} with code 0 under parent id 5. Which method answers this request was not established.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-job",
+      "to": "c-sub",
+      "guard": "!has_home && !kind3",
+      "actions": [
+        "request_code = 1"
+      ],
+      "calls": [
+        "gm_GetStatRecord"
+      ],
+      "doc": "Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-job",
+      "to": "rejected",
+      "guard": "training",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "returns": "0",
+      "doc": "The actor is already in training (action 0x60).",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-job",
+      "to": "c-key",
+      "calls": [
+        "gm_RandomMod",
+        "gm_GetCitySkillAverage",
+        "gm_CheckPrivilege"
+      ],
+      "doc": "The two talents with the highest weight in the profession record are found and all talents are priced.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-key",
+      "to": "c-sub",
+      "guard": "!best_ok && !second_ok",
+      "actions": [
+        "request_code = 2"
+      ],
+      "doc": "Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. Which method answers this request was not established.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-key",
+      "to": "c-means",
+      "guard": "best_ok && second_ok && coin == 0",
+      "actions": [
+        "talent = 2"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "Both qualify and the coin picks the second talent.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-key",
+      "to": "c-means",
+      "guard": "best_ok",
+      "actions": [
+        "talent = 1"
+      ],
+      "doc": "The most important talent is trained.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-key",
+      "to": "c-means",
+      "actions": [
+        "talent = 2"
+      ],
+      "doc": "Only the second talent qualifies.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-means",
+      "to": "rejected",
+      "guard": "kind3 && pick >= 2 && !flag_ok",
+      "returns": "0",
+      "doc": "A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-means",
+      "to": "c-sub",
+      "guard": "!kind3 && pick >= 2 && !item_present",
+      "actions": [
+        "request_code = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-means",
+      "to": "selected",
+      "actions": [
+        "ret = 5"
+      ],
+      "returns": "5",
+      "doc": "The character will train the talent its profession needs. out1 = {type 0xe, talent index, cost in points at +0x10}.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A method takes the request. Both request records are copied out and its id is returned.",
+      "src": "0x00495fe0"
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No method takes the request.",
+      "src": "0x00495fe0"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL decompile at 0x00495fe0.",
+    "The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.",
+    "The point pool is the actor's action points at +0x194.",
+    "The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights."
+  ],
+  "findings": [
+    "ai_StartBildungBeruf.c:195 tests the eligibility of the second talent where the native (0x00495fe0, selection after the pricing loop) tests the first. The machine follows the native: the second talent is used when the first is not eligible."
+  ]
+}

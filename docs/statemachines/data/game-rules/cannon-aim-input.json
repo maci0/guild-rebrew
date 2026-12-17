@@ -1,0 +1,225 @@
+{
+  "id": "cannon-aim-input",
+  "title": "Cannon aim input",
+  "level": 3,
+  "parent": "map-game-rules-combat",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Polled once per frame. While Right Shift is held the cursor becomes an aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.",
+  "stateVar": "io_RightShiftKeyDown",
+  "sources": [
+    {
+      "function": "gm_HandleCannonAimInput",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
+      "module": "GOLDTL",
+      "va": "0x00536740",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "shift",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether the player holds Right Shift this frame. It arms the aiming mode."
+    },
+    {
+      "name": "left_pressed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether the left mouse button was pressed this frame, which fires a shot."
+    },
+    {
+      "name": "character_hovered",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether a character is under the mouse and can be hit."
+    },
+    {
+      "name": "right_released",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether the right mouse button was released this frame, which places a bomb."
+    },
+    {
+      "name": "ground_hit",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Whether the mouse ray meets the ground at a valid grid point."
+    },
+    {
+      "name": "shots",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Shots fired so far, each with the schuss_s (shot) sound."
+    },
+    {
+      "name": "hits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Characters that played their hit reaction."
+    },
+    {
+      "name": "bombs",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Bomb objects placed on the ground."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "gm_HandleCannonAimInput()",
+      "doc": "One frame passes. Active bombs are updated first, whatever the player does."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Normal cursor",
+      "value": "0",
+      "doc": "Right Shift is up. Only bombs already placed keep running."
+    },
+    {
+      "id": "aiming",
+      "label": "Aiming",
+      "value": "1",
+      "doc": "Right Shift is held. The aim cursor 0x21 is shown and mouse buttons fire or place bombs."
+    },
+    {
+      "id": "shoot",
+      "label": "Left click?",
+      "kind": "choice",
+      "doc": "Decides whether the left click fires a shot this frame."
+    },
+    {
+      "id": "bomb",
+      "label": "Right click?",
+      "kind": "choice",
+      "doc": "Decides whether the right click places a bomb this frame."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "shoot",
+      "event": "frame",
+      "guard": "shift",
+      "calls": [
+        "cut_UpdateActiveBombs"
+      ],
+      "doc": "The player presses Right Shift and the aiming cursor appears.",
+      "src": "gm_HandleCannonAimInput.c:24"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "frame",
+      "calls": [
+        "cut_UpdateActiveBombs"
+      ],
+      "doc": "Nothing to aim. Running bombs are still updated.",
+      "src": "gm_HandleCannonAimInput.c:23"
+    },
+    {
+      "from": "aiming",
+      "to": "shoot",
+      "event": "frame",
+      "guard": "shift",
+      "calls": [
+        "cut_UpdateActiveBombs"
+      ],
+      "doc": "The player keeps aiming; this frame's mouse buttons are checked.",
+      "src": "gm_HandleCannonAimInput.c:24"
+    },
+    {
+      "from": "aiming",
+      "to": "idle",
+      "event": "frame",
+      "calls": [
+        "cut_UpdateActiveBombs"
+      ],
+      "doc": "The player let go of Right Shift, so the mouse works normally again.",
+      "src": "gm_HandleCannonAimInput.c:24"
+    },
+    {
+      "from": "shoot",
+      "to": "bomb",
+      "guard": "left_pressed && character_hovered",
+      "actions": [
+        "shots++",
+        "hits++"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "cut_PlayHitReaction"
+      ],
+      "doc": "The shot is heard and the character under the mouse reacts to being hit. The selected person is cleared.",
+      "src": "gm_HandleCannonAimInput.c:26"
+    },
+    {
+      "from": "shoot",
+      "to": "bomb",
+      "guard": "left_pressed",
+      "actions": [
+        "shots++"
+      ],
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "The shot is heard but nobody is under the mouse. The selected person is cleared.",
+      "src": "gm_HandleCannonAimInput.c:26"
+    },
+    {
+      "from": "shoot",
+      "to": "bomb",
+      "doc": "The left button was not pressed, so no shot is fired.",
+      "src": "gm_HandleCannonAimInput.c:26"
+    },
+    {
+      "from": "bomb",
+      "to": "aiming",
+      "guard": "right_released && ground_hit",
+      "actions": [
+        "bombs++"
+      ],
+      "calls": [
+        "d3sm_RaycastScreenPoint",
+        "d3_GridPointToWorld",
+        "d3_SpawnBombObject",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "A bomb appears on the ground where the player pointed, and the click is consumed.",
+      "src": "gm_HandleCannonAimInput.c:33"
+    },
+    {
+      "from": "bomb",
+      "to": "aiming",
+      "guard": "right_released",
+      "calls": [
+        "d3sm_RaycastScreenPoint",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "The player pointed at nothing the bomb could land on. The click is consumed without effect.",
+      "src": "gm_HandleCannonAimInput.c:33"
+    },
+    {
+      "from": "bomb",
+      "to": "aiming",
+      "doc": "The right button was not released, so no bomb is placed.",
+      "src": "gm_HandleCannonAimInput.c:33"
+    }
+  ],
+  "notes": [
+    "The state is the key itself: the function keeps nothing between frames except the cursor id and the cleared selection."
+  ]
+}

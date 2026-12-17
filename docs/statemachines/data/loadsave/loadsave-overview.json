@@ -1,0 +1,242 @@
+{
+  "id": "loadsave-overview",
+  "title": "Saving and loading overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "loadsave",
+  "kind": "dispatcher",
+  "summary": "Savegames on disk and the transfer of a world between the players of a network game.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
+      "function": "ls_LoadNetworkGame",
+      "module": "GOLDTL",
+      "va": "0x00514a20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c",
+      "function": "ls_LoadNetworkSaveHeader",
+      "module": "GOLDTL",
+      "va": "0x00539600",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c",
+      "function": "ls_LoadSavegame",
+      "module": "GOLDTL",
+      "va": "0x00521920",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/vfs/ls_SaveGame.c",
+      "function": "ls_SaveGame",
+      "module": "GOLDTL",
+      "va": "0x0051e080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/vfs/ls_SaveNetworkGame.c",
+      "function": "ls_SaveNetworkGame",
+      "module": "GOLDTL",
+      "va": "0x005e41b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
+      "function": "ls_StartNetworkGame",
+      "module": "GOLD",
+      "va": "0x00510e80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "function": "srv_RecvGame",
+      "module": "SERVER",
+      "va": "0x10014260",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ls-load-network-game",
+      "label": "ls_LoadNetworkGame: client continues a",
+      "doc": "The lobby continues a saved network game: ls_LoadNetworkGame: client continues a saved network game."
+    },
+    {
+      "id": "to-ls-load-network-save-header",
+      "label": "ls_LoadNetworkSaveHeader: host picks a",
+      "doc": "The host picks a saved network game: ls_LoadNetworkSaveHeader: host picks a saved network game."
+    },
+    {
+      "id": "to-ls-load-savegame",
+      "label": "ls_LoadSavegame read sequence",
+      "doc": "A savegame or a city file is loaded: ls_LoadSavegame read sequence."
+    },
+    {
+      "id": "to-ls-save-game",
+      "label": "ls_SaveGame write sequence",
+      "doc": "The player saves or the round autosave is due: ls_SaveGame write sequence."
+    },
+    {
+      "id": "to-ls-save-network-game",
+      "label": "ls_SaveNetworkGame: saving a network game",
+      "doc": "A network game is saved: ls_SaveNetworkGame: saving a network game."
+    },
+    {
+      "id": "to-ls-start-network-game",
+      "label": "ls_StartNetworkGame: client start of a",
+      "doc": "The lobby starts a new network game: ls_StartNetworkGame: client start of a new network game."
+    },
+    {
+      "id": "to-ls-server-recv-game",
+      "label": "srv_RecvGame: server loads the uploaded",
+      "doc": "The host has uploaded a savegame to the server: srv_RecvGame: server loads the uploaded savegame."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No file access",
+      "doc": "The world is in memory and no save file is open."
+    },
+    {
+      "id": "ls-load-network-game",
+      "label": "ls_LoadNetworkGame: client continues a",
+      "doc": "How a client resumes a saved network game. The host uploads the server part of the save (.SRV) so that the server has the world. Every client then loads its own local copy (.SAV) instead of downloading, waits for the go command and syncs.",
+      "machine": "ls-load-network-game"
+    },
+    {
+      "id": "ls-load-network-save-header",
+      "label": "ls_LoadNetworkSaveHeader: host picks a",
+      "doc": "Runs the load network game dialog and, for the chosen save, reads its header to set up the session the host is about to publish: player count, names, save name and session settings.",
+      "machine": "ls-load-network-save-header"
+    },
+    {
+      "id": "ls-load-savegame",
+      "label": "ls_LoadSavegame read sequence",
+      "doc": "Loads a savegame file into the running client. The world is cleared first, then the blocks are read in the order ls_SaveGame wrote them. The save format version decides which blocks exist. A file with header flag 2 ends after the scene.",
+      "machine": "ls-load-savegame"
+    },
+    {
+      "id": "ls-save-game",
+      "label": "ls_SaveGame write sequence",
+      "doc": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With flag 2 the sequence stops after the scene snapshot, which gives the short file used for the server and for joining clients.",
+      "machine": "ls-save-game"
+    },
+    {
+      "id": "ls-save-network-game",
+      "label": "ls_SaveNetworkGame: saving a network game",
+      "doc": "Saving in a network game.",
+      "machine": "ls-save-network-game"
+    },
+    {
+      "id": "ls-start-network-game",
+      "label": "ls_StartNetworkGame: client start of a",
+      "doc": "What a client does between leaving the lobby and playing a new network game.",
+      "machine": "ls-start-network-game"
+    },
+    {
+      "id": "ls-server-recv-game",
+      "label": "srv_RecvGame: server loads the uploaded",
+      "doc": "The server parses the savegame the host uploaded into srv_DownloadState. It reads the same blocks as the client up to the Aemter and then turns saved ids into pointers. It reads no scene and no client only blocks.",
+      "machine": "ls-server-recv-game"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ls-load-network-game",
+      "event": "to-ls-load-network-game",
+      "doc": "The lobby continues a saved network game."
+    },
+    {
+      "from": "ls-load-network-game",
+      "to": "idle",
+      "event": "done",
+      "doc": "ls_LoadNetworkGame: client continues a has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ls-load-network-save-header",
+      "event": "to-ls-load-network-save-header",
+      "doc": "The host picks a saved network game."
+    },
+    {
+      "from": "ls-load-network-save-header",
+      "to": "idle",
+      "event": "done",
+      "doc": "ls_LoadNetworkSaveHeader: host picks a has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ls-load-savegame",
+      "event": "to-ls-load-savegame",
+      "doc": "A savegame or a city file is loaded."
+    },
+    {
+      "from": "ls-load-savegame",
+      "to": "idle",
+      "event": "done",
+      "doc": "ls_LoadSavegame read sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ls-save-game",
+      "event": "to-ls-save-game",
+      "doc": "The player saves or the round autosave is due."
+    },
+    {
+      "from": "ls-save-game",
+      "to": "idle",
+      "event": "done",
+      "doc": "ls_SaveGame write sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ls-save-network-game",
+      "event": "to-ls-save-network-game",
+      "doc": "A network game is saved."
+    },
+    {
+      "from": "ls-save-network-game",
+      "to": "idle",
+      "event": "done",
+      "doc": "ls_SaveNetworkGame: saving a network game has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ls-start-network-game",
+      "event": "to-ls-start-network-game",
+      "doc": "The lobby starts a new network game."
+    },
+    {
+      "from": "ls-start-network-game",
+      "to": "idle",
+      "event": "done",
+      "doc": "ls_StartNetworkGame: client start of a has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ls-server-recv-game",
+      "event": "to-ls-server-recv-game",
+      "doc": "The host has uploaded a savegame to the server."
+    },
+    {
+      "from": "ls-server-recv-game",
+      "to": "idle",
+      "event": "done",
+      "doc": "srv_RecvGame: server loads the uploaded has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

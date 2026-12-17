@@ -1,0 +1,687 @@
+{
+  "id": "runtime-vfs-stream-lifecycle",
+  "title": "Stream handle lifecycle",
+  "level": 4,
+  "parent": "runtime-vfs-lifecycle",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "A stream is a 0x140 byte record from the stream pool that stands for one open game file or one memory buffer. vfs_Tfopen opens a file by virtual path as a plain file, a gzip file or a zip member. vfs_OpenStream wraps a memory buffer for raw or deflate coded access. CloseVfsStream releases whatever the stream holds.",
+  "stateVar": "stream[0x13c]",
+  "sources": [
+    {
+      "function": "vfs_Tfopen",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042ff50",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "vfs_OpenStream",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x00430cb0",
+      "basis": "source"
+    },
+    {
+      "function": "CloseVfsStream",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x00430580",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_OpenMemoryStream",
+      "file": "src/Develop/Units/vfs/vfs_OpenMemoryStream.c",
+      "module": "GOLD",
+      "va": "0x004311d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "want_read",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Mode letter R (default) or W."
+    },
+    {
+      "name": "binary",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Mode letter B (default) or T for text."
+    },
+    {
+      "name": "packed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Mode letter Z (default) or N. Z selects the gzip functions, which also read plain files."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The path resolves to an entry of the directory tree."
+    },
+    {
+      "name": "in_archive",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entry is a member of an archive (source != 0)."
+    },
+    {
+      "name": "member_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The archive opens and the member is located and opened inside it."
+    },
+    {
+      "name": "handle_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "fopen or gzopen returns a handle."
+    },
+    {
+      "name": "dirs_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_MakeDirs can create the folders for a new file."
+    },
+    {
+      "name": "mem_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_OpenStream got a buffer pointer and a size above 0."
+    },
+    {
+      "name": "mem_size",
+      "role": "input",
+      "type": "int",
+      "init": 64,
+      "min": 0,
+      "doc": "Size of the memory buffer in bytes."
+    },
+    {
+      "name": "mem_auto",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Neither N nor Z was given to vfs_OpenStream, so a read stream detects gzip data by its header."
+    },
+    {
+      "name": "mem_gzip",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The buffer starts with the gzip magic bytes 0x1f 0x8b."
+    },
+    {
+      "name": "zlib_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "inflateInit2_ or deflateInit2_ succeeds."
+    },
+    {
+      "name": "open_count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "vfs_OpenStreamCount."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the open call returned a stream, 0 for a null result."
+    },
+    {
+      "name": "err",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no error",
+        "1": "text mode requested for an archive member",
+        "2": "file not found or not openable",
+        "3": "cannot create the file for writing",
+        "4": "bad buffer or zlib setup failed"
+      },
+      "doc": "Why an open failed."
+    }
+  ],
+  "events": [
+    {
+      "id": "fopen",
+      "label": "vfs_Tfopen(path, mode, root)",
+      "doc": "Game code opens a file by its path below the data root."
+    },
+    {
+      "id": "open-memory",
+      "label": "vfs_OpenStream(buf, size, mode)",
+      "doc": "Game code wraps a memory buffer as a stream, for example a network packet or a save block."
+    },
+    {
+      "id": "close",
+      "label": "CloseVfsStream(stream)",
+      "doc": "Game code is done with the stream."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No stream",
+      "doc": "The caller holds no stream. The mode string of the next open call decides which kind it gets.",
+      "machine": "runtime-vfs-open-mode-flags"
+    },
+    {
+      "id": "file-read",
+      "label": "Reading a plain file",
+      "value": "mode & 0x39 == 0x01",
+      "doc": "A file on disk opened with fopen in \"rb\" or \"rt\" mode.",
+      "machine": "runtime-vfs-read-dispatch"
+    },
+    {
+      "id": "gz-read",
+      "label": "Reading through gzip",
+      "value": "mode & 0x39 == 0x09",
+      "doc": "A file on disk opened with gzopen. Compressed files are inflated on the fly and plain files pass through unchanged. The 3D loader scans its asset files this way.",
+      "machine": "runtime-vfs-fast-chunk-scan"
+    },
+    {
+      "id": "zip-read",
+      "label": "Reading an archive member",
+      "value": "mode & 0x11 == 0x11",
+      "doc": "A member of one of the .BIN archives. The archive stays open for as long as the stream lives.",
+      "machine": "runtime-vfs-seek-dispatch"
+    },
+    {
+      "id": "file-write",
+      "label": "Writing a plain file",
+      "value": "mode & 0x29 == 0x00",
+      "doc": "A file on disk opened with fopen in \"wb\" or \"wt\" mode.",
+      "machine": "runtime-vfs-write-dispatch"
+    },
+    {
+      "id": "gz-write",
+      "label": "Writing through gzip",
+      "value": "mode & 0x29 == 0x08",
+      "doc": "A file on disk opened with gzopen for writing. Everything written is gzip compressed."
+    },
+    {
+      "id": "mem-read",
+      "label": "Reading a raw memory buffer",
+      "value": "mode & 0x29 == 0x21",
+      "doc": "Reads copy bytes out of the caller's buffer until it is used up."
+    },
+    {
+      "id": "mem-inflate",
+      "label": "Inflating a memory buffer",
+      "value": "mode & 0x29 == 0x29",
+      "doc": "The buffer holds gzip data. Reads run zlib inflate over it, starting after the 10 byte gzip header."
+    },
+    {
+      "id": "mem-write",
+      "label": "Writing a raw memory buffer",
+      "value": "mode & 0x29 == 0x20",
+      "doc": "Data is collected in memory instead of a file. Writes copy bytes into the caller's buffer until it is full. Closing returns the number of bytes written."
+    },
+    {
+      "id": "mem-deflate",
+      "label": "Deflating into a memory buffer",
+      "value": "mode & 0x29 == 0x28",
+      "doc": "Data is collected in memory in compressed form. Writes go into the caller's buffer behind a 10 byte gzip header. Closing appends checksum and length and returns the compressed size."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "fopen",
+      "guard": "want_read && !found",
+      "actions": [
+        "ret = 0",
+        "err = 2"
+      ],
+      "calls": [
+        "vfs_LookupPath",
+        "sprintf"
+      ],
+      "doc": "The path is not in the directory tree. The text \"vfs_Tfopen: Could not find ...\" is formatted and the caller gets no stream.",
+      "src": "0x00430018"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "fopen",
+      "guard": "want_read && in_archive && !binary",
+      "actions": [
+        "ret = 0",
+        "err = 1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Text mode is not supported for archive members. The message \"Unsupported Read-Mode in vfs:Open (textfile inside zip)\" is reported.",
+      "src": "0x00430031"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "fopen",
+      "guard": "want_read && in_archive && !member_ok",
+      "actions": [
+        "ret = 0",
+        "err = 2"
+      ],
+      "calls": [
+        "unzOpen",
+        "unzClose"
+      ],
+      "doc": "The archive cannot be opened or the member is not where the tree says. Treated as file not found.",
+      "src": "0x00430272"
+    },
+    {
+      "from": "closed",
+      "to": "zip-read",
+      "event": "fopen",
+      "guard": "want_read && in_archive",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "unzOpen",
+        "unzGoToFilePos",
+        "unzGetCurrentFileInfo",
+        "unzOpenCurrentFile",
+        "m_PoolAlloc"
+      ],
+      "doc": "The archive named by the entry is opened, the member is reached by its recorded position (or by walking the archive when no position is recorded) and a stream is created with the zip and first-read bits set.",
+      "src": "0x004301a0"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "fopen",
+      "guard": "want_read && !handle_ok",
+      "actions": [
+        "ret = 0",
+        "err = 2"
+      ],
+      "doc": "The file is listed in the tree but cannot be opened on disk. Treated as file not found.",
+      "src": "0x00430272"
+    },
+    {
+      "from": "closed",
+      "to": "gz-read",
+      "event": "fopen",
+      "guard": "want_read && packed",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "gzopen",
+        "m_PoolAlloc"
+      ],
+      "doc": "Default read mode: the file on disk is opened through the gzip layer.",
+      "src": "0x004302f3"
+    },
+    {
+      "from": "closed",
+      "to": "file-read",
+      "event": "fopen",
+      "guard": "want_read",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "fopen",
+        "m_PoolAlloc"
+      ],
+      "doc": "A file on disk is opened for reading without unpacking. Mode letter N selects the plain C file functions.",
+      "src": "0x004302fa"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "fopen",
+      "guard": "(!found || in_archive) && !dirs_ok",
+      "actions": [
+        "ret = 0",
+        "err = 3"
+      ],
+      "calls": [
+        "vfs_MakeDirs"
+      ],
+      "doc": "A new file needs folders that cannot be created. The caller gets no stream.",
+      "src": "0x00430408"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "fopen",
+      "guard": "!handle_ok",
+      "actions": [
+        "ret = 0",
+        "err = 3"
+      ],
+      "doc": "The file cannot be created on disk, for example because it is write protected.",
+      "src": "0x004304cf"
+    },
+    {
+      "from": "closed",
+      "to": "gz-write",
+      "event": "fopen",
+      "guard": "packed",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "vfs_AddFilePath",
+        "gzopen",
+        "m_PoolAlloc"
+      ],
+      "doc": "A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk and the file is created through the gzip layer.",
+      "src": "0x004304bc"
+    },
+    {
+      "from": "closed",
+      "to": "file-write",
+      "event": "fopen",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "vfs_AddFilePath",
+        "fopen",
+        "m_PoolAlloc"
+      ],
+      "doc": "A new file is created and written without compression. Mode letter N selects the plain C file functions.",
+      "src": "0x004304c3"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open-memory",
+      "guard": "!mem_valid",
+      "actions": [
+        "ret = 0",
+        "err = 4"
+      ],
+      "doc": "A null buffer or a size of 0 or less is refused before a stream is allocated.",
+      "src": "vfs.c:2841"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open-memory",
+      "guard": "!zlib_ok && ((want_read && ((mem_auto && mem_size > 10 && mem_gzip) || (!mem_auto && packed))) || (!want_read && packed && mem_size >= 18))",
+      "actions": [
+        "ret = 0",
+        "err = 4"
+      ],
+      "calls": [
+        "m_PoolAlloc",
+        "m_pool_free"
+      ],
+      "doc": "zlib cannot be set up, so the fresh stream record is returned to the pool.",
+      "src": "vfs.c:2939"
+    },
+    {
+      "from": "closed",
+      "to": "mem-inflate",
+      "event": "open-memory",
+      "guard": "want_read && ((mem_auto && mem_size > 10 && mem_gzip) || (!mem_auto && packed))",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "m_PoolAlloc",
+        "inflateInit2_"
+      ],
+      "doc": "The buffer holds gzip data, detected by its magic bytes or demanded with Z. Inflate starts behind the 10 byte header.",
+      "src": "vfs.c:2888"
+    },
+    {
+      "from": "closed",
+      "to": "mem-read",
+      "event": "open-memory",
+      "guard": "want_read",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "m_PoolAlloc"
+      ],
+      "doc": "The buffer is read as it is: mode N, a buffer of 10 bytes or less, or no gzip magic.",
+      "src": "vfs.c:2883"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open-memory",
+      "guard": "packed && mem_size < 18",
+      "actions": [
+        "ret = 0",
+        "err = 4"
+      ],
+      "calls": [
+        "m_PoolAlloc",
+        "m_pool_free"
+      ],
+      "doc": "A compressed write needs room for the 10 byte gzip header and the 8 byte trailer. A smaller buffer is refused.",
+      "src": "vfs.c:2900"
+    },
+    {
+      "from": "closed",
+      "to": "mem-deflate",
+      "event": "open-memory",
+      "guard": "packed",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "m_PoolAlloc",
+        "deflateInit2_"
+      ],
+      "doc": "Compressed write into memory: a gzip header is stored at the start of the buffer and deflate is set up for the rest.",
+      "src": "vfs.c:2899"
+    },
+    {
+      "from": "closed",
+      "to": "mem-write",
+      "event": "open-memory",
+      "actions": [
+        "open_count++",
+        "ret = 1",
+        "err = 0"
+      ],
+      "calls": [
+        "m_PoolAlloc"
+      ],
+      "doc": "Raw write into memory, mode letters W and N.",
+      "src": "vfs.c:2926"
+    },
+    {
+      "from": "file-read",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "fclose",
+        "m_pool_free"
+      ],
+      "doc": "The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:2006"
+    },
+    {
+      "from": "gz-read",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "gzclose",
+        "m_pool_free"
+      ],
+      "doc": "The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:2003"
+    },
+    {
+      "from": "zip-read",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "unzCloseCurrentFile",
+        "unzClose",
+        "m_pool_free"
+      ],
+      "doc": "The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:1999"
+    },
+    {
+      "from": "file-write",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "fclose",
+        "m_pool_free"
+      ],
+      "doc": "The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:2006"
+    },
+    {
+      "from": "gz-write",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "gzclose",
+        "m_pool_free"
+      ],
+      "doc": "The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:2003"
+    },
+    {
+      "from": "mem-read",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_pool_free"
+      ],
+      "doc": "The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:2010"
+    },
+    {
+      "from": "mem-inflate",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 0"
+      ],
+      "calls": [
+        "inflateEnd",
+        "m_pool_free"
+      ],
+      "doc": "The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:1964"
+    },
+    {
+      "from": "mem-write",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 1"
+      ],
+      "calls": [
+        "m_pool_free"
+      ],
+      "doc": "The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:1992"
+    },
+    {
+      "from": "mem-deflate",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "open_count--",
+        "ret = 1"
+      ],
+      "calls": [
+        "deflate",
+        "deflateEnd",
+        "m_pool_free"
+      ],
+      "doc": "Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one.",
+      "src": "vfs.c:1967"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Closing a null stream does nothing.",
+      "src": "vfs.c:1960"
+    }
+  ],
+  "notes": [
+    "vfs_Tfopen is SIZE_MISMATCH. The transitions of the fopen event cite the native code, which was compared with the C branch by branch: argument checks 0x0042ff69 to 0x0042ff90, lookup 0x0043000c, stream flag writes 0x004301b5 (zip), 0x0043032e (file), 0x00430346 (read streams) and 0x00430507 (write streams).",
+    "When the lookup still fails after the new name was added, the write branch reports \"vfs_Tfopen: Could write to ...\" through ReportClientMessage (0x0043050e). This case has no input in the model.",
+    "The \"Could not find\" text is formatted but not reported in the client build.",
+    "GOLD: the memory open function is vfs_OpenMemoryStream at 0x004311d0 (SIZE_MISMATCH). Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.",
+    "Mode byte at stream + 0x13c: bit 0 read, bit 1 binary, bit 2 first read not yet probed, bit 3 compressed, bit 4 zip member, bit 5 memory.",
+    "On close with ret = 1 the real return value is the byte count at stream + 0x114."
+  ]
+}

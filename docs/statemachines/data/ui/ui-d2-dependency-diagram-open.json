@@ -1,0 +1,116 @@
+{
+  "id": "ui-d2-dependency-diagram-open",
+  "title": "Dependency diagram open",
+  "level": 4,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Opens the diagram that shows which goods or buildings are needed for another one. It loads and centers the form, writes the title, lets d2_BuildDependencyDiagram lay out the nodes and draws a line from every parent node to its child.",
+  "sources": [
+    {
+      "function": "d2_OpenDependencyDiagram",
+      "file": "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c",
+      "module": "GOLDTL",
+      "va": "0x0050f780",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte *b is 0xfd. The title is then the building name, otherwise the name of the good."
+    },
+    {
+      "name": "build_failed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_BuildDependencyDiagram returned nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: the form id, or -1 on failure."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenDependencyDiagram(form, a, b)",
+      "doc": "The player asks what is needed to make a good or to build a building."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not shown",
+      "doc": "No diagram is on screen."
+    },
+    {
+      "id": "build",
+      "label": "Lay out the nodes",
+      "doc": "The form is centered and titled and the node layout is computed for the window size.",
+      "kind": "choice"
+    },
+    {
+      "id": "shown",
+      "label": "Diagram shown",
+      "doc": "The player sees the nodes connected by lines. The caller's loop handles input and closing.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "No diagram",
+      "doc": "The form was destroyed again and the caller gets -1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "build",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText",
+        "d2_BuildDependencyDiagram"
+      ],
+      "doc": "The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good.",
+      "src": "d2_OpenDependencyDiagram.c:62"
+    },
+    {
+      "from": "build",
+      "to": "failed",
+      "guard": "build_failed",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The node layout cannot be built, for example because nothing depends on the item. The form is removed at once.",
+      "src": "d2_OpenDependencyDiagram.c:75"
+    },
+    {
+      "from": "build",
+      "to": "shown",
+      "calls": [
+        "d2_UpdateDependencyDiagram",
+        "d2_DrawDependencyLine"
+      ],
+      "doc": "The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent.",
+      "src": "d2_OpenDependencyDiagram.c:104"
+    }
+  ],
+  "notes": [
+    "The node states themselves are documented by another machine (ui-d2-dependency-node-state)."
+  ]
+}

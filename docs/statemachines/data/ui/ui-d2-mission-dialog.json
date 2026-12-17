@@ -1,0 +1,325 @@
+{
+  "id": "ui-d2-mission-dialog",
+  "title": "Mission end dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog shown when the local player's mission job is found in gm_MissionJobs. It clears the job, replays the briefing, then offers up to three buttons: next mission (only for level 0 to 3), back to the game, and quit. After the loop it either allocates the next mission and shows its spec, exits to the game loop, or just returns.",
+  "sources": [
+    {
+      "function": "d2_RunMissionDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunMissionDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004b5df0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "job_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 128 gm_MissionJobs entries has op != 0 and the local player's entity id."
+    },
+    {
+      "name": "spec_level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "doc": "Field level of the mission spec returned by gm_LookupMissionSpec."
+    },
+    {
+      "name": "level",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "spec_level + 1, or -1 when no job was found. The next mission button exists only for 0 to 3."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "done",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Next mission was chosen."
+    },
+    {
+      "name": "cancel",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Quit was chosen."
+    },
+    {
+      "name": "sysmsg_x10",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "none sent",
+        "0": "0",
+        "1": "1"
+      },
+      "doc": "Field x10 of the last cm_RequestSysMessage(10) request."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "plain return",
+        "2": "gm_AllocRandomMissionJob and d2_ShowMissionSpecDialog",
+        "3": "main_ExitToGameLoop"
+      },
+      "doc": "What ran after the loop."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunMissionDialog(flags)",
+      "doc": "The game calls the function and the screen or dialog opens."
+    },
+    {
+      "id": "press-next",
+      "label": "Button text 0x1b98 pressed",
+      "doc": "The player presses the follow-up mission button. It only exists while the finished mission's level allows another one. d2_CurrentElementId equals b_ok."
+    },
+    {
+      "id": "press-back",
+      "label": "Button text 0x1b99 pressed",
+      "doc": "The player presses the button that returns to the running game. d2_CurrentElementId equals b_back."
+    },
+    {
+      "id": "press-quit",
+      "label": "Button text 0x1b9a pressed",
+      "doc": "The player presses the button that ends the game. d2_CurrentElementId equals b_quit."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen and the function has not been called."
+    },
+    {
+      "id": "job-scan",
+      "label": "Scan gm_MissionJobs",
+      "kind": "choice",
+      "doc": "The game looks for the mission job that belongs to the local player, to learn which mission just ended. A found job is zeroed with memset (0x24 bytes)."
+    },
+    {
+      "id": "briefing",
+      "label": "Briefing replay",
+      "kind": "choice",
+      "doc": "The briefing of the finished mission is shown once more before the player decides how to go on. d2_RunMissionBriefingDialog(spec, (flags & ~9) | 0x100) runs to completion before the form is loaded."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the mission result dialog and must choose: take a follow-up mission, keep playing, or leave the game. Form special\\mission, frame mask flags | 0x80. d2_DialogButtonAction is reset to -1 before the loop."
+    },
+    {
+      "id": "after",
+      "label": "After loop",
+      "kind": "choice",
+      "doc": "The dialog window is gone and the game acts on the player's choice. d2_DestroyForm has run."
+    },
+    {
+      "id": "next-mission",
+      "label": "Next mission started",
+      "kind": "final",
+      "doc": "A follow-up mission one level higher has been assigned and its description is shown to the player. gm_AllocRandomMissionJob(entity_id, level, 1), sys message 10 with x10 = 0, wait for the command, d2_ShowMissionSpecDialog."
+    },
+    {
+      "id": "exit-game",
+      "label": "Exit to game loop",
+      "kind": "final",
+      "doc": "The player quit, so the running game is left. main_ExitToGameLoop(flags)."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player chose to keep playing; the dialog is gone and the current game goes on without a new mission."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "job-scan",
+      "event": "enter",
+      "actions": [
+        "level = -1",
+        "done = 0",
+        "cancel = 0",
+        "close_requested = 0",
+        "sysmsg_x10 = -1",
+        "outcome = 0"
+      ],
+      "src": "d2_RunMissionDialog.c:74",
+      "doc": "The game opens the mission result dialog for the local player."
+    },
+    {
+      "from": "job-scan",
+      "to": "briefing",
+      "guard": "job_found",
+      "actions": [
+        "level = spec_level + 1"
+      ],
+      "src": "d2_RunMissionDialog.c:82",
+      "calls": [
+        "gm_LookupMissionSpec",
+        "memset"
+      ],
+      "doc": "The player's mission job is found. Its level decides whether a follow-up mission can be offered, and the job entry is erased so it is not reported twice."
+    },
+    {
+      "from": "job-scan",
+      "to": "briefing",
+      "src": "d2_RunMissionDialog.c:80",
+      "doc": "The player has no mission job on record, so no follow-up mission can be offered. No job: the spec pointer stays 0 and level stays -1."
+    },
+    {
+      "from": "briefing",
+      "to": "open",
+      "src": "d2_RunMissionDialog.c:89",
+      "calls": [
+        "d2_RunMissionBriefingDialog",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading with the player's name, texts 0x1b98, 0x1b99 and 0x1b9a label the three buttons. The button wording is not known from the code; the roles follow from what each button does."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-next",
+      "guard": "level > -1 && level < 4",
+      "actions": [
+        "done = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMissionDialog.c:103",
+      "doc": "The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-back",
+      "actions": [
+        "sysmsg_x10 = 0",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMissionDialog.c:107",
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player keeps playing without a new mission. The server is told through system message 10 with x10 = 0; the field's exact meaning is unknown beyond 0 for go on and 1 for quit. Sets gm_SelectedMissionIndex to -1 and blocks on the command queue until the request has a status."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-quit",
+      "actions": [
+        "sysmsg_x10 = 1",
+        "cancel = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMissionDialog.c:117",
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player leaves the game. The server is told through system message 10 with x10 = 1 and the game exits after the dialog closes."
+    },
+    {
+      "from": "open",
+      "to": "after",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunMissionDialog.c:129",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "A choice was made, so the dialog window is removed."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunMissionDialog.c:129",
+      "doc": "No button was pressed this frame; the dialog stays on screen."
+    },
+    {
+      "from": "after",
+      "to": "next-mission",
+      "guard": "done",
+      "actions": [
+        "sysmsg_x10 = 0",
+        "outcome = 2"
+      ],
+      "src": "d2_RunMissionDialog.c:131",
+      "calls": [
+        "gm_AllocRandomMissionJob",
+        "cm_RequestSysMessage",
+        "cm_StepCommandQueue",
+        "d2_ShowMissionSpecDialog"
+      ],
+      "doc": "A random follow-up mission of the next level is allocated for the player, announced to the server and its description is shown."
+    },
+    {
+      "from": "after",
+      "to": "exit-game",
+      "guard": "cancel",
+      "actions": [
+        "outcome = 3"
+      ],
+      "src": "d2_RunMissionDialog.c:142",
+      "calls": [
+        "main_ExitToGameLoop"
+      ],
+      "doc": "The player chose to quit, so control returns to the outer game loop."
+    },
+    {
+      "from": "after",
+      "to": "closed",
+      "actions": [
+        "outcome = 1"
+      ],
+      "src": "d2_RunMissionDialog.c:145",
+      "doc": "The player chose to keep playing; the function returns to the running game."
+    }
+  ],
+  "notes": [
+    "When no job is found the code still calls d2_RunMissionBriefingDialog with a null spec.",
+    "b_ok starts at -1 and is only assigned when level is 0 to 3, so the next mission button cannot match otherwise.",
+    "GOLD.d2_RunMissionDialog.c (GOLD 0x004b5c20) has the same body. Only include order and the cast in the main_ExitToGameLoop call differ.",
+    "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set. The loop can also end for reasons inside main_RunFrameLoop that this file does not show."
+  ]
+}

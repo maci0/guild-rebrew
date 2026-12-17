@@ -1,0 +1,336 @@
+{
+  "id": "ai-overview",
+  "title": "Computer players overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "How computer controlled characters and workshop masters decide what to do: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.",
+  "sources": [
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_PlayCardGameTurn",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c",
+      "module": "GOLDTL",
+      "va": "0x004a7900",
+      "basis": "source"
+    },
+    {
+      "function": "ai_UpdateEntityTurn",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
+      "module": "GOLDTL",
+      "va": "0x0047d810",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RollWirtshausDice",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c",
+      "module": "GOLDTL",
+      "va": "0x004929e0",
+      "basis": "native"
+    },
+    {
+      "function": "ai_UpdateEntityDrives",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c",
+      "module": "GOLDTL",
+      "va": "0x0047cf60",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_StepEntityTurns",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c",
+      "module": "GOLDTL",
+      "va": "0x0047da10",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_EvalBlackjackAction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c",
+      "module": "GOLDTL",
+      "va": "0x00492e50",
+      "basis": "native"
+    },
+    {
+      "function": "ai_EvaluateLaw0x09",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c",
+      "module": "GOLDTL",
+      "va": "0x00490c90",
+      "basis": "source"
+    },
+    {
+      "function": "ai_EvaluateMeister",
+      "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c",
+      "module": "GOLDTL",
+      "va": "0x0047de50",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_CalcMeisterWache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
+      "module": "GOLDTL",
+      "va": "0x00480330",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ai-meister-trade",
+      "label": "AI Meister trade pass",
+      "doc": "The workshop master gets his turn to buy and sell goods: AI Meister trade pass."
+    },
+    {
+      "id": "to-ai-card-game-turn",
+      "label": "AI card swap in the tavern card game",
+      "doc": "A computer opponent has to swap cards at the tavern table: AI card swap in the tavern card game."
+    },
+    {
+      "id": "to-ai-decision-cycle",
+      "label": "AI decision: choose and run one method",
+      "doc": "The turn scheduler reaches a computer controlled character: AI decision: choose and run one method."
+    },
+    {
+      "id": "to-ai-wirtshaus-dice",
+      "label": "AI dice roll in the Wirtshaus dice game",
+      "doc": "A computer opponent has to roll in the tavern dice game: AI dice roll in the Wirtshaus dice game."
+    },
+    {
+      "id": "to-ai-entity-drives",
+      "label": "AI entity drive selection",
+      "doc": "The drives of a character grow or fade, or the strongest one is asked for: AI entity drive selection."
+    },
+    {
+      "id": "to-ai-entity-turn-scheduler",
+      "label": "AI entity turn scheduler",
+      "doc": "Game time has passed and the next characters are due: AI entity turn scheduler."
+    },
+    {
+      "id": "to-ai-blackjack-action",
+      "label": "AI move in the Wirtshaus dice game",
+      "doc": "A computer opponent has to draw or stop in the tavern game to 17: AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)."
+    },
+    {
+      "id": "to-ai-law-rate-proposal",
+      "label": "AI proposal for the tax rate laws 9 and 10",
+      "doc": "A computer controlled office holder checks a law with a number in it: AI proposal for the tax rate laws 9 and 10."
+    },
+    {
+      "id": "to-ai-master-production",
+      "label": "Meister production planning pass",
+      "doc": "The workshop master plans what the workshop produces next: Meister production planning pass."
+    },
+    {
+      "id": "to-ai-meister-upkeep",
+      "label": "Upkeep pass of a service master",
+      "doc": "The master of a guard house, thieves den or robber camp looks after the building: Upkeep pass of a service master (Wache, Diebe, Raeuber)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Character not being processed",
+      "doc": "No computer controlled character is taking its turn."
+    },
+    {
+      "id": "ai-meister-trade",
+      "label": "AI Meister trade pass",
+      "doc": "Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message.",
+      "machine": "ai-meister-trade"
+    },
+    {
+      "id": "ai-card-game-turn",
+      "label": "AI card swap in the tavern card game",
+      "doc": "ai_PlayCardGameTurn plays the swap step for both seats of the tavern card game (step 6 of card-game-round).",
+      "machine": "ai-card-game-turn"
+    },
+    {
+      "id": "ai-decision-cycle",
+      "label": "AI decision: choose and run one method",
+      "doc": "How a computer controlled character picks its next deed. It lists the people it can act on, lets every registered method (Methode, one of 72 AI actions) score itself against the character's drives, stores the winner with its two order records, and runs it.",
+      "machine": "ai-decision-cycle"
+    },
+    {
+      "id": "ai-wirtshaus-dice",
+      "label": "AI dice roll in the Wirtshaus dice game",
+      "doc": "ai_RollWirtshausDice produces the dice of a computer player in the tavern dice game. The opening call rolls three dice from a table chosen by the player's skill 2 (five tiers) and may improve them by a bonus of 1 to 3 points.",
+      "machine": "ai-wirtshaus-dice"
+    },
+    {
+      "id": "ai-entity-drives",
+      "label": "AI entity drive selection",
+      "doc": "Each entity has 13 drives (desires) with a score that grows by its increment and decays by its damping every tick, limited to 0..1000.",
+      "machine": "ai-entity-drives"
+    },
+    {
+      "id": "ai-entity-turn-scheduler",
+      "label": "AI entity turn scheduler",
+      "doc": "Spreads the computer players' decision turns over game time. Each game tick it converts the elapsed game minutes into a number of entity slots to visit (12.8 per minute, so all 768 slots in one hour) and continues round robin from the saved cursor.",
+      "machine": "ai-entity-turn-scheduler"
+    },
+    {
+      "id": "ai-blackjack-action",
+      "label": "AI move in the Wirtshaus dice game",
+      "doc": "Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (tavern) dice game, where the dice sum should come close to 17.",
+      "machine": "ai-blackjack-action"
+    },
+    {
+      "id": "ai-law-rate-proposal",
+      "label": "AI proposal for the tax rate laws 9 and 10",
+      "doc": "ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether a tax rate should be changed.",
+      "machine": "ai-law-rate-proposal"
+    },
+    {
+      "id": "ai-master-production",
+      "label": "Meister production planning pass",
+      "doc": "One production planning pass of an AI Meister (workshop master), run from ai_EvaluateMeister.",
+      "machine": "ai-master-production"
+    },
+    {
+      "id": "ai-meister-upkeep",
+      "label": "Upkeep pass of a service master",
+      "doc": "The fixed order of housekeeping a workshop master (Meister) of the guard house, thieves' den or robber camp runs each time ai_EvaluateMeister visits its building: stock taking, supply planning, trade, staff, upgrades, upkeep purchases, worker training, and finally the duty specific to the trade.",
+      "machine": "ai-meister-upkeep"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ai-meister-trade",
+      "event": "to-ai-meister-trade",
+      "doc": "The workshop master gets his turn to buy and sell goods."
+    },
+    {
+      "from": "ai-meister-trade",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI Meister trade pass has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-card-game-turn",
+      "event": "to-ai-card-game-turn",
+      "doc": "A computer opponent has to swap cards at the tavern table."
+    },
+    {
+      "from": "ai-card-game-turn",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI card swap in the tavern card game has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-decision-cycle",
+      "event": "to-ai-decision-cycle",
+      "doc": "The turn scheduler reaches a computer controlled character."
+    },
+    {
+      "from": "ai-decision-cycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI decision: choose and run one method has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-wirtshaus-dice",
+      "event": "to-ai-wirtshaus-dice",
+      "doc": "A computer opponent has to roll in the tavern dice game."
+    },
+    {
+      "from": "ai-wirtshaus-dice",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI dice roll in the Wirtshaus dice game has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-entity-drives",
+      "event": "to-ai-entity-drives",
+      "doc": "The drives of a character grow or fade, or the strongest one is asked for."
+    },
+    {
+      "from": "ai-entity-drives",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI entity drive selection has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-entity-turn-scheduler",
+      "event": "to-ai-entity-turn-scheduler",
+      "doc": "Game time has passed and the next characters are due."
+    },
+    {
+      "from": "ai-entity-turn-scheduler",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI entity turn scheduler has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-blackjack-action",
+      "event": "to-ai-blackjack-action",
+      "doc": "A computer opponent has to draw or stop in the tavern game to 17."
+    },
+    {
+      "from": "ai-blackjack-action",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI move in the Wirtshaus dice game has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-law-rate-proposal",
+      "event": "to-ai-law-rate-proposal",
+      "doc": "A computer controlled office holder checks a law with a number in it."
+    },
+    {
+      "from": "ai-law-rate-proposal",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI proposal for the tax rate laws 9 and 10 has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-master-production",
+      "event": "to-ai-master-production",
+      "doc": "The workshop master plans what the workshop produces next."
+    },
+    {
+      "from": "ai-master-production",
+      "to": "idle",
+      "event": "done",
+      "doc": "Meister production planning pass has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-meister-upkeep",
+      "event": "to-ai-meister-upkeep",
+      "doc": "The master of a guard house, thieves den or robber camp looks after the building."
+    },
+    {
+      "from": "ai-meister-upkeep",
+      "to": "idle",
+      "event": "done",
+      "doc": "Upkeep pass of a service master has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

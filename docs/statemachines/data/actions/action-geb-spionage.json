@@ -1,0 +1,280 @@
+{
+  "id": "action-geb-spionage",
+  "title": "GebSpionage (building espionage) action, kind 0x40",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Sends up to 8 spies (entity ids at +0x8c) from their own building (+0xb0) to the target building (+0xac). State 0 starts the walk, state 1 waits for arrival and computes the observation time from the target's protection level and the spies' average skill 2, state 2 sends them home, reports the target's wealth and stock value as a war event (cm_RequestAllocWarEvent) and frees the record. Failed building lookups write -1; the -1 / -2 handler recalls the spies. Kind 0x40 is HE_GEB_SPIONAGE (building espionage) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c",
+      "function": "he_RunGebSpionage",
+      "module": "GOLDTL",
+      "va": "0x0056aef0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitGebSpionage.c",
+      "function": "he_InitGebSpionage",
+      "module": "GOLDTL",
+      "va": "0x0056aeb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the target building."
+    },
+    {
+      "name": "home_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: gm_StartFilteredEntitySearch(1, 1, +0xb0) found the spies' own building."
+    },
+    {
+      "name": "all_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 1: no spy with a character instance is both away from the target building and still has a nonzero field +0x128 in its character object."
+    },
+    {
+      "name": "spy_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Number of ids at +0x8c that resolve to an entity."
+    },
+    {
+      "name": "reported",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestAllocWarEvent was sent with the spy report."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunGebSpionage(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Send spies",
+      "value": "0",
+      "doc": "The spies have not left yet; the next call sends them to the target building."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for arrival",
+      "value": "1",
+      "doc": "Polls every 5 minutes."
+    },
+    {
+      "id": "s2",
+      "label": "2 Observe and report",
+      "value": "2",
+      "doc": "Entered with +0x52 set to the end of the observation time."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "Next call: cancels the spies' actions, walks them to their own building when it exists (tag \"GebSpionage\"), clears their action slots with he_AssignActionSlot(0, 0, index, 0) and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The spies are done, with or without a report. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!target_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "src": "0x0056af3a",
+      "doc": "The target building does not exist, so the mission is aborted before the spies leave."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "target_found",
+      "doc": "Each resolved spy: cancel actions, ch_StartMovement(spy, target id, -1, 0, 1, \"GebSpionage\"), he_AssignActionSlot(target, 0, index, action). +0x52 = now + 10 minutes.",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "gm_AddTime"
+      ],
+      "src": "0x0056afe8"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!target_found",
+      "doc": "Also reached at 0x56b12b when the second lookup of the target fails.",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "src": "0x0056b01d"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "target_found && !all_arrived",
+      "doc": "At least one spy is still walking to the target building. The action looks again in 5 minutes (+0x52 = now + 5 minutes).",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "src": "0x0056b1ff"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_found && all_arrived && spy_count == 0",
+      "doc": "No spy left: he_FreeAction (0x56b653).",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0056b0d8"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "target_found && all_arrived && spy_count > 0",
+      "doc": "Duration = min(2880, protection level * 120 * (252 / max(1, average skill 2)) / spy count). Copies gm_GameTime to +0x44 and +0x52 and adds the duration in minutes to +0x52.",
+      "calls": [
+        "gm_GetScaledEntitySkill",
+        "gm_GetBuildingProtLevel",
+        "gm_AddTime"
+      ],
+      "src": "0x0056b1ed"
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!home_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "src": "0x0056b25a",
+      "doc": "The spies' own building no longer exists, so the mission is aborted without a report."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "home_found && spy_count == 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0056b323",
+      "doc": "No spy is left when the observation ends, so the record is released without a report."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "home_found && spy_count > 0 && !target_found",
+      "doc": "The spies were already sent home and their slots released before this lookup.",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "gm_StartFilteredEntitySearch"
+      ],
+      "src": "0x0056b391"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "home_found && spy_count > 0 && target_found",
+      "actions": [
+        "reported = 1"
+      ],
+      "doc": "Sends the spies home, builds the report (target id, 10 percent of the owner's wealth capped at 1600000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag \"_NACHRICHTEN_HS_78\". Then he_FreeAction (0x56b5a9).",
+      "calls": [
+        "gm_SetupEntityQuery",
+        "gm_GetScaledEntitySkill",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "gm_QueryEntities",
+        "gm_CalcPersonWealth",
+        "gm_GetMsgField",
+        "gm_GetSeasonPrice",
+        "gm_GetBuildingProtLevel",
+        "gm_RandomMod",
+        "gm_GetBuildingTechEffect",
+        "cm_RequestAllocWarEvent",
+        "gm_FindBuildingOwner",
+        "io_FormatTextBuffer",
+        "gm_FindBuildingPrimarySlot",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "src": "0x0056b516"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_SetupEntityQuery",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x0056b5bc",
+      "doc": "Abort cleanup: the spies drop what they do, walk back to their own building when it still exists, lose their link to this action, and the record is released."
+    },
+    {
+      "from": "*",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "Jump table entries for -2 and -1 both point to 0x56b5bc.",
+      "src": "0x0056b668"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x0056aef0 and GOLDDETL 0x00550ef0 are NEAR_MATCHING (1932 bytes). There is no GOLD row in functions.tsv. Control flow, state writes and call order were checked in the GOLDTL disassembly and agree with the C body; the floating point formulas in the transition docs are taken from the C body and were not re-derived instruction by instruction.",
+    "The dispatch is a 5-entry jump table at 0x56b668 indexed by action_state + 2.",
+    "he_InitGebSpionage sets +0x52 to now + 1 second (he_InitGebSpionage.c:9).",
+    "-2 is never written by this function; the cancel event covers external writers."
+  ]
+}

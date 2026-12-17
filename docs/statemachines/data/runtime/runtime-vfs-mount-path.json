@@ -1,0 +1,300 @@
+{
+  "id": "runtime-vfs-mount-path",
+  "title": "Mount of one path",
+  "level": 4,
+  "parent": "runtime-vfs-lifecycle",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "vfs_MountPath decides what a path is. A name with an archive extension is opened as a zip archive and its members are added under a directory named after the archive. Anything else is listed as a folder: sub folders recurse, archive files recurse into the archive branch and plain files are added with their last write time.",
+  "sources": [
+    {
+      "function": "vfs_MountPath",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042f6d0",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_ScanArchive",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042fb20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_root",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "parent == 0: this is the outermost call made by vfs_init."
+    },
+    {
+      "name": "ends_with_slash",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The path ends in '/' or '\\', which marks it as a folder."
+    },
+    {
+      "name": "ext_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "archive (.BIN5 .BIN4 .BIN3 .BIN2 .BIN1 .BIN0 .BIN)",
+        "2": "other"
+      },
+      "doc": "Extension of the path."
+    },
+    {
+      "name": "dir_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "FindFirstFileA finds at least one entry in the folder."
+    },
+    {
+      "name": "zip_opens",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "unzOpen can read the archive."
+    },
+    {
+      "name": "entry_kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "values": {
+        "0": ". or ..",
+        "1": "sub folder",
+        "2": "archive file",
+        "3": "plain file"
+      },
+      "doc": "Kind of the folder entry delivered by the next entry event."
+    },
+    {
+      "name": "files",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Plain files added to this folder's node."
+    },
+    {
+      "name": "subdirs",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Sub folders mounted by recursion."
+    },
+    {
+      "name": "archives",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Archives scanned."
+    },
+    {
+      "name": "finished",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "vfs_FinishFiles ran over the whole tree, which makes every directory searchable."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when a directory node is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "mount",
+      "label": "vfs_MountPath(path, parent)",
+      "doc": "One path is to be added to the tree."
+    },
+    {
+      "id": "entry",
+      "label": "FindNextFileA entry",
+      "doc": "The folder listing delivers one more entry."
+    },
+    {
+      "id": "end-of-dir",
+      "label": "End of folder listing",
+      "doc": "FindNextFileA has no more entries."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No path is being mounted. The result of the last call is in ret."
+    },
+    {
+      "id": "classify",
+      "label": "Classify the path",
+      "doc": "The path is lower or upper cased by the compare mode and its last character and extension decide between archive and folder.",
+      "kind": "choice"
+    },
+    {
+      "id": "listing",
+      "label": "Listing a folder",
+      "doc": "A directory node exists for the folder and its entries are taken one at a time.",
+      "machine": "runtime-vfs-dir-node-lifecycle"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "classify",
+      "event": "mount",
+      "actions": [
+        "files = 0",
+        "subdirs = 0",
+        "archives = 0",
+        "finished = 0",
+        "ret = 0"
+      ],
+      "doc": "A path arrives, either the data root from vfs_init or a sub path from the recursion.",
+      "src": "vfs.c:1211"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "!ends_with_slash && ext_kind == 1 && zip_opens",
+      "actions": [
+        "archives = 1"
+      ],
+      "calls": [
+        "vfs_ScanArchive",
+        "unzOpen",
+        "vfs_GetSubDir",
+        "vfs_AddPath",
+        "unzClose"
+      ],
+      "doc": "The path is a game archive. Every member with a nonzero size is entered under a directory named like the archive without its extension, with its position in the zip and its DOS date.",
+      "src": "vfs.c:1221"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "!ends_with_slash && ext_kind == 1",
+      "doc": "The archive cannot be opened as a zip file and contributes nothing to the tree.",
+      "src": "vfs.c:1332"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "!ends_with_slash && ext_kind == 2",
+      "doc": "A path with some other extension is neither archive nor folder. Nothing is mounted.",
+      "src": "vfs.c:1218"
+    },
+    {
+      "from": "classify",
+      "to": "listing",
+      "guard": "dir_exists",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "FindFirstFileA",
+        "vfs_GetSubDir"
+      ],
+      "doc": "The path is a folder. Its node is found or created under the parent, named by the last path component (the full path for the root).",
+      "src": "vfs.c:1252"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "doc": "The folder does not exist or is unreadable. No node is returned.",
+      "src": "vfs.c:1233"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "entry",
+      "guard": "entry_kind == 0",
+      "doc": "The entries \".\" and \"..\" are skipped.",
+      "src": "vfs.c:1254"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "entry",
+      "guard": "entry_kind == 1",
+      "actions": [
+        "subdirs++"
+      ],
+      "calls": [
+        "vfs_MountPath"
+      ],
+      "doc": "A sub folder is mounted below this node by a recursive call.",
+      "src": "vfs.c:1261"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "entry",
+      "guard": "entry_kind == 2",
+      "actions": [
+        "archives++"
+      ],
+      "calls": [
+        "vfs_MountPath"
+      ],
+      "doc": "A file with an archive extension is not listed as a file. It is mounted as an archive below this node.",
+      "src": "vfs.c:1273"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "entry",
+      "actions": [
+        "files++"
+      ],
+      "calls": [
+        "FileTimeToLocalFileTime",
+        "FileTimeToSystemTime",
+        "vfs_AddFile"
+      ],
+      "doc": "A plain file on disk is added with its last write time packed as a DOS date, which later decides between this copy and a copy inside an archive.",
+      "src": "vfs.c:1283"
+    },
+    {
+      "from": "listing",
+      "to": "idle",
+      "event": "end-of-dir",
+      "guard": "is_root",
+      "actions": [
+        "finished = 1"
+      ],
+      "calls": [
+        "FindClose",
+        "vfs_FinishFiles"
+      ],
+      "doc": "The outermost call is done: all pending entry lists in the tree are turned into sorted file tables, so lookups start to work.",
+      "src": "vfs.c:1299"
+    },
+    {
+      "from": "listing",
+      "to": "idle",
+      "event": "end-of-dir",
+      "calls": [
+        "FindClose"
+      ],
+      "doc": "A nested folder is done. Its entries stay pending until the outermost call finishes the tree.",
+      "src": "vfs.c:1295"
+    }
+  ],
+  "notes": [
+    "Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is the archive number stored with each packed entry (0 for .BIN5, 6 for .BIN).",
+    "vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs.c:1290, vfs.c:1354). The field named offset therefore holds a DOS date and time.",
+    "The model handles one folder level. Recursive calls are shown as calls on the entry transitions."
+  ]
+}

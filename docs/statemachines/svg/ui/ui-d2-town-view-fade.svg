@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 650" width="550" height="650" role="img" aria-labelledby="t d" data-machine="ui-d2-town-view-fade" data-body="0 74 550 576">
+<title id="t">Town overview fade transition</title><desc id="d">Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition. Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="550" height="650" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Town overview fade transition</text>
+<line class="fa-rule" x1="24" y1="66" x2="259" y2="66"/><line class="fa-rule" x1="291" y1="66" x2="526" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="275.0" cy="66.0" r="7"/><circle cx="275.0" cy="66.0" r="2.4"/><line x1="282.0" y1="66.0" x2="285.0" y2="66.0"/><line x1="279.9" y1="70.9" x2="282.1" y2="73.1"/><line x1="275.0" y1="73.0" x2="275.0" y2="76.0"/><line x1="270.1" y1="70.9" x2="267.9" y2="73.1"/><line x1="268.0" y1="66.0" x2="265.0" y2="66.0"/><line x1="270.1" y1="61.1" x2="267.9" y2="58.9"/><line x1="275.0" y1="59.0" x2="275.0" y2="56.0"/><line x1="279.9" y1="61.1" x2="282.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M514.0,312.0 C514.0,312.0 509.7,334.0 471.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M514.0,312.0 C514.0,312.0 509.7,334.0 471.0,356.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M443.0,400.0 C213.0,422.0 213.0,433.0 213.0,442.0 C213.0,451.0 213.0,458.0 213.0,466.7 C213.0,475.5 213.0,486.0 213.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M443.0,400.0 C213.0,422.0 213.0,433.0 213.0,442.0 C213.0,451.0 213.0,458.0 213.0,466.7 C213.0,475.5 213.0,486.0 213.0,508.0"/>
+<rect class="fa-lbg" x="182.0" y="444.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="212.5" y="458.0" text-anchor="middle">to-town</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M118.0,508.0 C118.0,486.0 118.0,470.0 118.0,456.7 C118.0,443.3 118.0,432.7 118.0,412.7 C118.0,392.7 118.0,363.3 118.0,341.0 C118.0,318.7 118.0,303.3 118.0,288.0 C118.0,272.7 118.0,257.3 118.0,235.0 C118.0,212.7 118.0,183.3 118.0,163.3 C118.0,143.3 118.0,132.7 118.0,119.3 C118.0,106.0 118.0,90.0 118.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M118.0,508.0 C118.0,486.0 118.0,470.0 118.0,456.7 C118.0,443.3 118.0,432.7 118.0,412.7 C118.0,392.7 118.0,363.3 118.0,341.0 C118.0,318.7 118.0,303.3 118.0,288.0 C118.0,272.7 118.0,257.3 118.0,235.0 C118.0,212.7 118.0,183.3 118.0,163.3 C118.0,143.3 118.0,132.7 118.0,119.3 C118.0,106.0 118.0,90.0 118.0,68.0"/>
+<rect class="fa-lbg" x="34.0" y="271.0" width="168" height="34" rx="4"/>
+<text class="fa-ev" x="118.0" y="285.0" text-anchor="middle">fade-done</text>
+<text class="fa-ac" x="118.0" y="299.0" text-anchor="middle">/ loop_flags = 0x24087 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M183.0,68.0 C183.0,90.0 183.0,100.5 183.0,109.3 C183.0,118.0 183.0,125.0 183.0,134.0 C183.0,143.0 183.0,154.0 326.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M183.0,68.0 C183.0,90.0 183.0,100.5 183.0,109.3 C183.0,118.0 183.0,125.0 183.0,134.0 C183.0,143.0 183.0,154.0 326.0,176.0"/>
+<rect class="fa-lbg" x="155.0" y="112.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="182.5" y="126.0" text-anchor="middle">to-hud</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M278.0,220.0 C278.0,242.0 278.0,259.5 278.0,274.1 C278.0,288.7 278.0,300.3 278.0,311.7 C278.0,323.0 278.0,334.0 247.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,220.0 C278.0,242.0 278.0,259.5 278.0,274.1 C278.0,288.7 278.0,300.3 278.0,311.7 C278.0,323.0 278.0,334.0 247.0,356.0"/>
+<rect class="fa-lbg" x="216.0" y="264.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="277.5" y="278.0" text-anchor="middle">fade-done</text>
+<text class="fa-gd" x="277.5" y="292.0" text-anchor="middle">[exit_game]</text>
+<text class="fa-ac" x="277.5" y="306.0" text-anchor="middle">/ modal_count = 6</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M373.0,220.0 C415.0,242.0 415.0,253.0 415.0,264.3 C415.0,275.7 415.0,287.3 415.0,301.9 C415.0,316.5 415.0,334.0 415.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M373.0,220.0 C415.0,242.0 415.0,253.0 415.0,264.3 C415.0,275.7 415.0,287.3 415.0,301.9 C415.0,316.5 415.0,334.0 415.0,356.0"/>
+<rect class="fa-lbg" x="353.0" y="271.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="414.5" y="285.0" text-anchor="middle">fade-done</text>
+<text class="fa-ac" x="414.5" y="299.0" text-anchor="middle">/ hud_visible = 1</text>
+</g>
+<circle class="fa-dot" cx="514" cy="304" r="6"/>
+<g class="fa-state fa-initial" data-id="world-hud">
+<rect x="360" y="356" width="166" height="44" rx="22"/>
+<text x="443" y="383" text-anchor="middle">World HUD shown</text>
+</g>
+<g class="fa-state" data-id="fading-to-town">
+<rect x="24" y="508" width="283" height="44" rx="22"/>
+<text x="165.5" y="535" text-anchor="middle">Fading to black (to town view)</text>
+</g>
+<g class="fa-state" data-id="town-view">
+<rect x="52" y="24" width="197" height="44" rx="22"/>
+<text x="150.5" y="51" text-anchor="middle">Town overview shown</text>
+</g>
+<g class="fa-state" data-id="fading-to-hud">
+<rect x="184" y="176" width="283" height="44" rx="22"/>
+<text x="325.5" y="203" text-anchor="middle">Fading to black (to world HUD)</text>
+</g>
+<g class="fa-state fa-final" data-id="aborted">
+<rect x="164" y="356" width="166" height="44" rx="22"/>
+<rect class="fa-inner" x="167.5" y="359.5" width="159" height="37" rx="18.5"/>
+<text x="247" y="383" text-anchor="middle">Game is exiting</text>
+</g>
+</g></svg>

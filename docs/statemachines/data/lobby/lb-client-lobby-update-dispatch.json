@@ -1,0 +1,308 @@
+{
+  "id": "lb-client-lobby-update-dispatch",
+  "title": "Client lobby update dispatch (command 0x5f)",
+  "level": 2,
+  "parent": "lobby-overview",
+  "subsystem": "lobby",
+  "kind": "dispatcher",
+  "summary": "Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw.",
+  "stateVar": "*(int*) (rec + 0x10)",
+  "sources": [
+    {
+      "function": "d3_ApplyLobbySceneUpdate",
+      "module": "GOLDTL",
+      "va": "0x004ce430",
+      "basis": "source",
+      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c"
+    },
+    {
+      "function": "lb_DispatchLobbyCommand",
+      "module": "GOLDTL",
+      "va": "0x004cd980",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lb_DispatchLobbyCommand.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sub",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Request number at packet offset 0x10, the same numbering the server uses."
+    },
+    {
+      "name": "entry_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The list row for the player id exists (types 1, 3, 4, 5) or a free row exists (type 2)."
+    },
+    {
+      "name": "status",
+      "role": "output",
+      "type": "int",
+      "init": 2,
+      "doc": "Status byte written to the request's result record: 1 applied, 2 failed."
+    },
+    {
+      "name": "dirty",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_LobbySceneDirty: the lobby screen must be redrawn."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "0x5f packet executes on the client",
+      "doc": "cm_ExecCommand dispatches table slot 0x5f to lb_DispatchLobbyCommand, which forwards to d3_ApplyLobbySceneUpdate."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the command queue walker."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The client is not applying a lobby update. The lobby screen shows the last state."
+    },
+    {
+      "id": "u0",
+      "label": "0 player id table",
+      "value": "0",
+      "doc": "The answer to a player list query. The client replaces its table of lobby player ids with the server's."
+    },
+    {
+      "id": "u1",
+      "label": "1 ready changed",
+      "value": "1",
+      "doc": "A player's ready box changed. The matching list entry gets the new mark."
+    },
+    {
+      "id": "u2",
+      "label": "2 player joined",
+      "value": "2",
+      "doc": "A new player entered the lobby. Its entry is put into the first free row of the list."
+    },
+    {
+      "id": "u3",
+      "label": "3 player left",
+      "value": "3",
+      "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set, which signals that the session is over (its consumer was not traced)."
+    },
+    {
+      "id": "u4",
+      "label": "4 player record changed",
+      "value": "4",
+      "doc": "A player changed its entry (name, colour slot). The row is overwritten."
+    },
+    {
+      "id": "u5",
+      "label": "5 player record answer",
+      "value": "5",
+      "doc": "The answer to an entry query. The row is overwritten with the server's copy."
+    },
+    {
+      "id": "u6",
+      "label": "6 chat line",
+      "value": "6",
+      "doc": "A chat line arrived. It is appended to the lobby chat log the player sees."
+    },
+    {
+      "id": "failed",
+      "label": "Entry not found or list full",
+      "value": "2",
+      "doc": "The update names a player this client has no row for, or a new player does not fit into the list. Nothing changes and the request status stays 2 (failed)."
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown update type",
+      "doc": "A type this client does not know. It is ignored."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "u0",
+      "event": "update",
+      "guard": "sub == 0",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "The answer to a player list query. The client replaces its table of lobby player ids with the server's.",
+      "src": "d3_ApplyLobbySceneUpdate.c:43"
+    },
+    {
+      "from": "u0",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "u1",
+      "event": "update",
+      "guard": "sub == 1 && entry_ok",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "A player's ready box changed. The matching list entry gets the new mark.",
+      "src": "d3_ApplyLobbySceneUpdate.c:50"
+    },
+    {
+      "from": "u1",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "u2",
+      "event": "update",
+      "guard": "sub == 2 && entry_ok",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "A new player entered the lobby. Its entry is put into the first free row of the list.",
+      "src": "d3_ApplyLobbySceneUpdate.c:58"
+    },
+    {
+      "from": "u2",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "u3",
+      "event": "update",
+      "guard": "sub == 3 && entry_ok",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set, which signals that the session is over (its consumer was not traced).",
+      "src": "d3_ApplyLobbySceneUpdate.c:68"
+    },
+    {
+      "from": "u3",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "u4",
+      "event": "update",
+      "guard": "sub == 4 && entry_ok",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "A player changed its entry (name, colour slot). The row is overwritten.",
+      "src": "d3_ApplyLobbySceneUpdate.c:75"
+    },
+    {
+      "from": "u4",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "u5",
+      "event": "update",
+      "guard": "sub == 5 && entry_ok",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "The answer to an entry query. The row is overwritten with the server's copy.",
+      "src": "d3_ApplyLobbySceneUpdate.c:82"
+    },
+    {
+      "from": "u5",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "u6",
+      "event": "update",
+      "guard": "sub == 6",
+      "actions": [
+        "status = 1",
+        "dirty = 1"
+      ],
+      "doc": "A chat line arrived. It is appended to the lobby chat log the player sees.",
+      "src": "d3_ApplyLobbySceneUpdate.c:86"
+    },
+    {
+      "from": "u6",
+      "to": "idle",
+      "event": "return",
+      "doc": "The update is applied and the lobby screen is marked for redraw.",
+      "src": "d3_ApplyLobbySceneUpdate.c:95"
+    },
+    {
+      "from": "idle",
+      "to": "failed",
+      "event": "update",
+      "guard": "sub >= 1 && sub <= 5 && !entry_ok",
+      "actions": [
+        "status = 2"
+      ],
+      "doc": "The row lookup failed (returns -2), or for a join no free row exists (returns -1, d3_ApplyLobbySceneUpdate.c:56).",
+      "src": "d3_ApplyLobbySceneUpdate.c:48"
+    },
+    {
+      "from": "idle",
+      "to": "unknown",
+      "event": "update",
+      "guard": "sub > 6",
+      "actions": [
+        "status = 2"
+      ],
+      "doc": "The handler returns 1 without touching the list.",
+      "src": "d3_ApplyLobbySceneUpdate.c:89"
+    },
+    {
+      "from": "failed",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler returns an error code. The screen is not redrawn.",
+      "src": "d3_ApplyLobbySceneUpdate.c:48"
+    },
+    {
+      "from": "unknown",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler returns 1. The screen is not redrawn.",
+      "src": "d3_ApplyLobbySceneUpdate.c:89"
+    }
+  ],
+  "notes": [
+    "lb_DispatchLobbyCommand only forwards its two arguments (lb_DispatchLobbyCommand.c:8).",
+    "Types 4 and 5 run identical code (d3_ApplyLobbySceneUpdate.c:70-83).",
+    "A refusal from the server arrives as packet type 2, not 0x5f, and is handled by the command table's reject slot, so this function never sees it.",
+    "The function is listed for GOLD, GOLDTL and GOLDDETL with status RELOC. The file carries address comments for GOLDTL and GOLDDETL only."
+  ]
+}

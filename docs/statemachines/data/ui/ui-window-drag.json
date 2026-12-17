@@ -1,0 +1,234 @@
+{
+  "id": "ui-window-drag",
+  "title": "Window content drag with the right mouse button",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Pans a window's scroll offsets while the right mouse button is held. On the press it records the cursor and the window offsets and narrows the mouse bounds so the offsets cannot leave the map. Each held frame writes start offset plus cursor delta. On release it restores the bounds and puts the cursor back. Used by the city scroll map and two debug windows.",
+  "stateVar": "d2_WindowDragActive",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c",
+      "function": "d2_UpdateWindowDrag",
+      "module": "GOLDTL",
+      "va": "0x005b0f00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "middleHeld",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player is holding the right mouse button (code name io_MiddleButtonHeld, 0x14ce8e8)."
+    },
+    {
+      "name": "cursorX",
+      "role": "input",
+      "type": "int",
+      "init": 400,
+      "doc": "Cursor X. The start is read from io_ActiveCursorX (g_14ce8c0), later frames read io_PolledCursorState (g_14cf900)."
+    },
+    {
+      "name": "cursorY",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "doc": "Cursor Y (g_14ce8c2 at the start, g_14cf902 afterwards)."
+    },
+    {
+      "name": "mapWidth",
+      "role": "input",
+      "type": "int",
+      "init": 2048,
+      "doc": "d2_CityMapWidth (g_778d24)."
+    },
+    {
+      "name": "mapHeight",
+      "role": "input",
+      "type": "int",
+      "init": 1440,
+      "doc": "d2_CityMapHeight (g_778d20)."
+    },
+    {
+      "name": "startCursorX",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_WindowDragStartMouseX."
+    },
+    {
+      "name": "startCursorY",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_WindowDragStartMouseY."
+    },
+    {
+      "name": "startOffX",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_WindowDragStartWindowX, copied from window +0x268."
+    },
+    {
+      "name": "startOffY",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_WindowDragStartWindowY, copied from window +0x258."
+    },
+    {
+      "name": "offX",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Window field +0x268 (horizontal scroll offset)."
+    },
+    {
+      "name": "offY",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Window field +0x258 (vertical scroll offset)."
+    },
+    {
+      "name": "boundLeft",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "io_MouseLeftBound (g_6b5c80)."
+    },
+    {
+      "name": "boundRight",
+      "role": "output",
+      "type": "int",
+      "init": 799,
+      "doc": "io_MouseRightBound (g_6772bc)."
+    },
+    {
+      "name": "boundTop",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "io_MouseTopBound (g_6b5c84)."
+    },
+    {
+      "name": "boundBottom",
+      "role": "output",
+      "type": "int",
+      "init": 599,
+      "doc": "io_MouseBottomBound (g_6772c0)."
+    },
+    {
+      "name": "osBypass",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "CursorOsBypass (g_6772c4). 0 during the drag, 1 after it."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value. 1 when this call changed an offset."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateWindowDrag(window)",
+      "doc": "One call per frame of the owning window loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "0 Not dragging",
+      "value": "0",
+      "doc": "d2_WindowDragActive is 0."
+    },
+    {
+      "id": "dragging",
+      "label": "1 Dragging",
+      "value": "1",
+      "doc": "The saved bounds are in d2_WindowDragSavedLeftBound, RightBound, TopBound and BottomBound."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "middleHeld",
+      "actions": [
+        "osBypass = 0",
+        "startCursorX = cursorX",
+        "startCursorY = cursorY",
+        "startOffX = offX",
+        "startOffY = offY",
+        "boundLeft = startCursorX - startOffX",
+        "boundRight = mapWidth - startOffX - 0x200 + startCursorX",
+        "boundTop = startCursorY - startOffY",
+        "boundBottom = mapHeight - startOffY - 0x168 + startCursorY",
+        "ret = 0"
+      ],
+      "doc": "The player grabs the map. The cursor is limited so that the map cannot be pulled past its edges.",
+      "src": "d2_UpdateWindowDrag.c:111"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "frame",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "d2_UpdateWindowDrag.c:140",
+      "doc": "The player is not dragging, so the view stays where it is."
+    },
+    {
+      "from": "dragging",
+      "to": "idle",
+      "event": "frame",
+      "guard": "!middleHeld",
+      "actions": [
+        "boundLeft = 0",
+        "boundRight = 799",
+        "boundTop = 0",
+        "boundBottom = 599",
+        "startCursorX = 0",
+        "startCursorY = 0",
+        "osBypass = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "io_SetMouseCursorPos"
+      ],
+      "doc": "The player lets go. The map stays where it is and the cursor returns to a stored position.",
+      "src": "d2_UpdateWindowDrag.c:128"
+    },
+    {
+      "from": "dragging",
+      "to": "dragging",
+      "event": "frame",
+      "actions": [
+        "ret = (offX != startOffX + cursorX - startCursorX) || (offY != startOffY + cursorY - startCursorY)",
+        "offX = startOffX + cursorX - startCursorX",
+        "offY = startOffY + cursorY - startCursorY"
+      ],
+      "doc": "The map moves with the mouse.",
+      "src": "d2_UpdateWindowDrag.c:142"
+    }
+  ],
+  "notes": [
+    "The drag state is one set of globals, not per window. Only one window can be dragged at a time.",
+    "On the release call the model restores the bounds to fixed numbers. The game restores whatever was saved on the press.",
+    "GOLD (0x005a7b30): same logic with window offsets +0x258 (X) and +0x248 (Y) and GOLD globals (d2_GoldWindowDragActive and others).",
+    "The meaning of g_100f1e8 and g_100f1ec (cursor position restored on release) is not named in the data tables.",
+    "The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button stays down for more than 0xf ticks or moves more than 3 pixels."
+  ]
+}

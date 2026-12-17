@@ -1,0 +1,246 @@
+{
+  "id": "ui-d2-room-slot-dialog",
+  "title": "New storage slot dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for a new slot. The offered buttons depend on the room type and on the slot counts against the building prototype limits. It returns 0 for no purchase, 1 for the first button and 2 for the second.",
+  "sources": [
+    {
+      "function": "d2_RunRoomSlotDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunRoomSlotDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005bdfc0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "room_116",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "*room equals 0x116. Then only one button exists and it is limited by prototype field dimension_242."
+    },
+    {
+      "name": "a_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "slotCountA has reached the prototype limit (dimension_240, or dimension_242 for room 0x116)."
+    },
+    {
+      "name": "b_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "slotCountB has reached prototype field dimension_241."
+    },
+    {
+      "name": "has_a",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Button x_dlg exists (text 0x10c, or 0x10e for room 0x116)."
+    },
+    {
+      "name": "has_b",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Button y_dlg exists (text 0x10d)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing chosen",
+        "1": "first button",
+        "2": "second button"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRoomSlotDialog(room, building, slotCountA, slotCountB)",
+      "doc": "The player asked for a new slot in a storage room of a building."
+    },
+    {
+      "id": "press-a",
+      "label": "First purchase button pressed",
+      "doc": "The player accepts the first slot offer."
+    },
+    {
+      "id": "press-b",
+      "label": "Second purchase button pressed",
+      "doc": "The player accepts the second slot offer."
+    },
+    {
+      "id": "press-close",
+      "label": "Other button with action 1",
+      "doc": "The player presses the dialog's own close control. d2_DialogButtonAction equals 1 on an element that is neither purchase button."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The storage slot dialog is not shown."
+    },
+    {
+      "id": "setup",
+      "label": "Build form",
+      "kind": "choice",
+      "doc": "The dialog decides which kinds of new storage slot it can still offer for this room and building type. Text 0x10b is the header. A full slot kind gets text 0x110 or 0x111 instead of a button. Text 0x10f closes the list."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the offer for a new storage slot, with a button per slot kind that is still available and a notice for each kind that is full."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and the caller learns which slot kind the player bought, if any. d2_DestroyForm, then the result is returned."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "setup",
+      "event": "enter",
+      "actions": [
+        "result = 0",
+        "close_requested = 0",
+        "has_a = 0",
+        "has_b = 0"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:40",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText"
+      ],
+      "doc": "The form is loaded and gets its heading."
+    },
+    {
+      "from": "setup",
+      "to": "open",
+      "guard": "room_116",
+      "actions": [
+        "has_a = !a_full"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:58",
+      "calls": [
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached."
+    },
+    {
+      "from": "setup",
+      "to": "open",
+      "actions": [
+        "has_a = !a_full",
+        "has_b = !b_full"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:43",
+      "calls": [
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-a",
+      "guard": "has_a",
+      "actions": [
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:67",
+      "doc": "The player buys the first slot kind. The caller performs the purchase."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-b",
+      "guard": "has_b",
+      "actions": [
+        "result = 2",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:71",
+      "doc": "The player buys the second slot kind. The caller performs the purchase."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-close",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:75",
+      "doc": "The player closes the dialog without buying."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRoomSlotDialog.c:79",
+      "doc": "The player cancels without buying."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunRoomSlotDialog.c:82",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog is destroyed and the choice goes back to the caller."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunRoomSlotDialog.c:82",
+      "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
+    }
+  ],
+  "notes": [
+    "The button texts take the argument 0x1f40 (8000). The caller acts on the return value. This function sends no command.",
+    "GOLD, GOLDDETL and GOLDTL are RELOC. The source has no edition differences besides the function address."
+  ]
+}

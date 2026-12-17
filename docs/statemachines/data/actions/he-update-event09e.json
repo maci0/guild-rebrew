@@ -1,0 +1,124 @@
+{
+  "id": "he-update-event09e",
+  "title": "Zigeuner event 0x9e: two-step transfer of action points",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Run handler of action kind 0x9e. Each call increments action_state, moves the value of the source entity's field +0x194 to the receiver as action points (source loses all of it, receiver gains half, at least 2) and reschedules. After the second call the record is freed.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent09e.c",
+      "function": "he_UpdateEvent09e",
+      "module": "GOLDTL",
+      "va": "0x0057c7b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "source_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById finds the source entity (+0xb0)."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "handler call",
+      "doc": "One call of the run handler, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "cancel (-1 / -2)",
+      "doc": "action_state is set to -1 or -2 from outside (cm_ExSetHE or a cancel request)."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 First transfer pending",
+      "value": "0",
+      "doc": "A Zigeuner (gypsy camp) effect links two characters. The first transfer of life from the source to the receiver is due."
+    },
+    {
+      "id": "s1",
+      "label": "1 Second transfer pending",
+      "value": "1",
+      "doc": "The first transfer is done. One more follows a day-length delay later."
+    },
+    {
+      "id": "end",
+      "label": "-1 / -2 End requested",
+      "value": "-1, -2",
+      "doc": "End or cancel was requested. The next handler call cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The effect on the two characters is over. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!source_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_UpdateEvent09e.c:38",
+      "doc": "The source character no longer exists, so the effect ends early."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "gm_ModifyHealth",
+        "gm_AddTime"
+      ],
+      "doc": "Next call after 24 hours.",
+      "src": "he_UpdateEvent09e.c:52"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "gm_ModifyHealth",
+        "he_FreeAction"
+      ],
+      "doc": "The source loses life to the receiver a second time and the effect ends. action_state becomes 2. The transfer runs once more if the source still exists.",
+      "src": "he_UpdateEvent09e.c:56"
+    },
+    {
+      "from": "end",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_UpdateEvent09e.c:32",
+      "doc": "The cancelled effect is removed without a further transfer."
+    },
+    {
+      "from": "*",
+      "to": "end",
+      "event": "cancel",
+      "src": "he_UpdateEvent09e.c:31",
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+    }
+  ],
+  "notes": [
+    "The transfer is skipped when the source field +0x194 is 0. The receiver (+0xac) is optional.",
+    "Start handler he_InitEvent09e (he_RegisterZigeunerHandlers.c:20) belongs to another part; it sets the first due time with gm_AddTime(0x18, 0, 0) (24 hours).",
+    "The reading of this effect as a life link between two characters is inferred from the transfer of action points and the Zigeuner handler registration. No text id or string names the effect, so its in-game name is unknown."
+  ]
+}

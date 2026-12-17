@@ -1,0 +1,176 @@
+{
+  "id": "cut-combat-busy-loops",
+  "title": "Waiting for battle effects",
+  "level": 4,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Two small waiting loops for a battle. One runs until all movements, bombs and mines have finished. The other runs for a fixed time and can be ended with a right click.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunBattleFrameLoop.c",
+      "function": "cut_RunBattleFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x004d4640",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatTickLoop.c",
+      "function": "cut_RunCombatTickLoop",
+      "module": "GOLDTL",
+      "va": "0x004d45c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A fighter is still moving, or a bomb or mine is still active."
+    },
+    {
+      "name": "cancelled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One side has already lost."
+    },
+    {
+      "name": "left",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10000,
+      "doc": "Ticks left in the timed loop."
+    },
+    {
+      "name": "duration",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 10000,
+      "doc": "Requested waiting time in ticks."
+    }
+  ],
+  "events": [
+    {
+      "id": "settle",
+      "label": "Wait for quiet",
+      "doc": "The battle waits until all effects are over."
+    },
+    {
+      "id": "wait",
+      "label": "Wait for a time",
+      "doc": "The battle waits a fixed time."
+    },
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "One picture is drawn."
+    },
+    {
+      "id": "right-click",
+      "label": "Right click",
+      "doc": "The player wants to go on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No waiting",
+      "doc": "The code is not in one of these loops."
+    },
+    {
+      "id": "settling",
+      "label": "Waiting for quiet",
+      "doc": "The player watches the last blows and explosions."
+    },
+    {
+      "id": "timed",
+      "label": "Waiting a fixed time",
+      "doc": "The player can look around the map."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "settling",
+      "event": "settle",
+      "guard": "cancelled == 0",
+      "src": "cut_RunBattleFrameLoop.c:24",
+      "doc": "The last effects have to play out."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "settle",
+      "src": "cut_RunBattleFrameLoop.c:24",
+      "doc": "The fight is already lost, so nobody waits."
+    },
+    {
+      "from": "idle",
+      "to": "timed",
+      "event": "wait",
+      "actions": [
+        "left = duration"
+      ],
+      "src": "cut_RunCombatTickLoop.c:16",
+      "doc": "A pause of fixed length begins."
+    },
+    {
+      "from": "settling",
+      "to": "idle",
+      "event": "frame",
+      "guard": "busy == 0 || cancelled",
+      "src": "cut_RunBattleFrameLoop.c:44",
+      "doc": "Everything has come to rest, or a side gave up."
+    },
+    {
+      "from": "settling",
+      "to": "settling",
+      "event": "frame",
+      "calls": [
+        "cut_UpdateActiveBombs",
+        "d3_UpdateMineExplosions"
+      ],
+      "src": "cut_RunBattleFrameLoop.c:37",
+      "doc": "Something still moves or burns."
+    },
+    {
+      "from": "timed",
+      "to": "idle",
+      "event": "frame",
+      "guard": "left <= 1",
+      "src": "cut_RunCombatTickLoop.c:23",
+      "doc": "The time is over."
+    },
+    {
+      "from": "timed",
+      "to": "timed",
+      "event": "frame",
+      "actions": [
+        "left = left - 1"
+      ],
+      "calls": [
+        "cut_UpdateCombatHoverTarget"
+      ],
+      "src": "cut_RunCombatTickLoop.c:19",
+      "doc": "Time passes."
+    },
+    {
+      "from": "timed",
+      "to": "idle",
+      "event": "right-click",
+      "src": "cut_RunCombatTickLoop.c:23",
+      "doc": "The player skips the rest of the pause."
+    }
+  ],
+  "notes": [
+    "No caller of either loop exists in the recovered C; native callers were not searched."
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "action-night-watchman-announcements",
+  "title": "Night watchman announcements (action 0x73)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call between 22:30 and 22:49. Outside the awaited hour each tick only moves the due time one step past the current time.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c",
+      "function": "he_RunNightWatchmanAnnouncements",
+      "module": "GOLDTL",
+      "va": "0x0056e980",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c",
+      "function": "he_StartNightWatchmanAnnouncements",
+      "module": "GOLDTL",
+      "va": "0x0056e8e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "same_day",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "First dword of gm_GameTime equals f_44, the day the action was started."
+    },
+    {
+      "name": "open_hour",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Current hour is inside [gm_BuildingOpenHours[season], +1)."
+    },
+    {
+      "name": "close_hour",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Current hour is inside [gm_BuildingCloseHours[season], +1)."
+    },
+    {
+      "name": "night_window",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Hour >= 0x16 and minute in 0x1e..0x31."
+    },
+    {
+      "name": "hud",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud: the player is in the world view."
+    },
+    {
+      "name": "voice_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_OptNightWatchman is on and gm_RandomMod(10) > 7 (2 in 10)."
+    },
+    {
+      "name": "announced",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Announcements whose sounds were queued so far (the signal sound needs hud, the spoken lines need voice_roll too)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunNightWatchmanAnnouncements(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Wait for opening hour",
+      "value": "0",
+      "doc": "The night watchman waits to call out the start of the working day. he_StartNightWatchmanAnnouncements sets both timestamps to now, +0xac to gm_RandomMod(5) - 5 (the sound channel id) and the due hour to the season's opening hour."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for closing hour",
+      "value": "1",
+      "doc": "Due time is today at the closing hour."
+    },
+    {
+      "id": "s2",
+      "label": "2 Wait for night call",
+      "value": "2",
+      "doc": "Due time is today 22:30."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The night watchman has made his last call or the day has changed. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!same_day",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The day changed: the record is freed in any state.",
+      "src": "he_RunNightWatchmanAnnouncements.c:45"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "open_hour",
+      "actions": [
+        "announced += hud"
+      ],
+      "calls": [
+        "gm_GetSeason",
+        "d3snd_QueueSound",
+        "gm_RandomMod"
+      ],
+      "doc": "Signal sound, and with voice_roll the spoken morning lines chosen by the opening hour (7, 8 with a season 2 variant, 9) plus a 2 in 10 extra line. Due time = now with hour = closing hour, minute 0.",
+      "src": "he_RunNightWatchmanAnnouncements.c:121"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Not the opening hour: due time = now, then gm_AddTime(gm_GameTime, 0, 0, 1).",
+      "src": "he_RunNightWatchmanAnnouncements.c:56"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "close_hour",
+      "actions": [
+        "announced += hud"
+      ],
+      "calls": [
+        "gm_GetSeason",
+        "d3snd_QueueSound",
+        "gm_RandomMod"
+      ],
+      "doc": "Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e.",
+      "src": "he_RunNightWatchmanAnnouncements.c:194"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunNightWatchmanAnnouncements.c:129",
+      "doc": "It is not closing time yet. The watchman stays silent and the action checks again at once."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "night_window",
+      "actions": [
+        "announced += hud"
+      ],
+      "calls": [
+        "d3snd_QueueSound",
+        "gm_RandomMod",
+        "he_FreeAction"
+      ],
+      "doc": "Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE.",
+      "src": "he_RunNightWatchmanAnnouncements.c:213"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunNightWatchmanAnnouncements.c:199",
+      "doc": "It is not yet half past ten at night. The watchman stays silent and the action checks again at once."
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunNightWatchmanAnnouncements.c:217",
+      "doc": "The ended action is cleaned up and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunNightWatchmanAnnouncements.c:215",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunNightWatchmanAnnouncements.c:215",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunNightWatchmanAnnouncements.c:215",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "The sync_time path calls gm_AddTime on gm_GameTime itself (first argument is &gm_GameTime), not on the action's due time, as written in the C body (status RELOC).",
+    "Sound names are addressed as offsets from str_NACHTWAECHTER_NACHTS_ENDE; the individual names were not resolved.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
+    "GOLD 0x00566610 and GOLDDETL 0x00554980 have the same size (1208 bytes). he_StartNightWatchmanAnnouncements has no GOLD entry in the function table."
+  ]
+}

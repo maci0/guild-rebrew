@@ -1,0 +1,79 @@
+# Selecting fighters with the mouse
+
+Generated from [`data/cutscenes/cut-combat-selection-box.json`](../../data/cutscenes/cut-combat-selection-box.json). Do not edit.
+
+[Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md)
+
+Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-selection-box)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 3 (Component) | 3 | 7 |  |
+
+![Selecting fighters with the mouse](../../svg/cutscenes/cut-combat-selection-box.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Nobody selected" as s0
+    state "Pulling a frame" as s1
+    state "Fighters selected" as s2
+    [*] --> s0
+    s0 --> s1: press [free]
+    s2 --> s1: press [free]
+    s1 --> s2: release [caught ＞ 0]
+    s1 --> s0: release
+    s2 --> s0: click [accepted]
+    s2 --> s2: click
+    s2 --> s0: right-click
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Nobody selected |  | initial | Clicks have no effect on fighters. |  |
+| Pulling a frame |  | normal | The frame grows with the mouse. |  |
+| Fighters selected |  | normal | The selected fighters are tinted and wait for an order. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Nobody selected | press | `free` | Pulling a frame | The player starts a frame. | `selected = 0` | `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:38` |
+| 1 | Fighters selected | press | `free` | Pulling a frame | A new frame replaces the old selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:37` |
+| 2 | Pulling a frame | release | `caught > 0` | Fighters selected | The fighters inside the frame are selected. | `selected = caught` | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox.c:32` |
+| 3 | Pulling a frame | release |  | Nobody selected | The frame was empty. |  | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox.c:32` |
+| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, say so, and are no longer selected. | `selected = 0` | `cut_DispatchTacticalOrder` `d3snd_PlaySoundEffect` | `cut_UpdateCombatSelectionBox.c:60` |
+| 5 | Fighters selected | click |  | Fighters selected | The target makes no sense, so the selection stays. |  |  | `cut_UpdateCombatSelectionBox.c:61` |
+| 6 | Fighters selected | right-click |  | Nobody selected | The player drops the selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` | `cut_UpdateCombatSelectionBox.c:115` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `press` | Button held down | The left button is held long enough to start a frame. |
+| `release` | Button released | The left button is let go. |
+| `click` | Left click | A short click on the map. |
+| `right-click` | Right click | The right button is released. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `free` | input | bool | 1 |  | The mouse pointer is over the battle map and not over a button. |
+| `caught` | input | int | 2 | 0..32 | Own living fighters inside the frame when it is released. |
+| `accepted` | input | bool | 1 |  | The clicked target allows an order. |
+| `selected` | output | int | 0 | 0..32 | Selected fighters. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `cut_UpdateCombatSelectionBox` | C source | RELOC | GOLDTL `0x004d1790` | [`cut_UpdateCombatSelectionBox.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatSelectionBox.c) |
+
+## Notes
+
+- Which fighters the frame catches is decided in the frame drawing code, not here; the count is an input of the model.
+- The recovered name io_LeftButtonDoubleClicked is misleading: the code uses the flag as the held button.

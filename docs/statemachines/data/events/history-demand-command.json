@@ -1,0 +1,265 @@
+{
+  "id": "history-demand-command",
+  "title": "Chronicle demand change",
+  "level": 4,
+  "parent": "history-command-dispatch",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "The command NACHFRAGE-PLUS_WAFFEN_20 raises or lowers the demand for one class of goods in the active town. Every traded object of that class gets a new price, the given percentage above or below its base price.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c",
+      "function": "hst_AdjustMarketCategoryPrices",
+      "module": "GOLDTL",
+      "va": "0x004b1320",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "syntax_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Dash, PLUS or MINUS, a known goods class and the underscores are in place."
+    },
+    {
+      "name": "category",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "WAFFEN (weapons)",
+        "1": "BUECHER (books)",
+        "2": "ENDPRODUKTE (finished goods)"
+      },
+      "doc": "Class of goods whose demand changes."
+    },
+    {
+      "name": "percent",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "min": -100,
+      "max": 100,
+      "doc": "Change in percent, negative for MINUS."
+    },
+    {
+      "name": "traded",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The market place (one of 85) holds an object and is active."
+    },
+    {
+      "name": "in_class",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The object belongs to the goods class: a weapon table entry, object kind 8 (books) or kind 0x20 (finished goods)."
+    },
+    {
+      "name": "price_percent",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 200,
+      "doc": "New price of the last changed object in percent of its base price."
+    },
+    {
+      "name": "changed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 85,
+      "doc": "How many traded goods got a new price from this command."
+    }
+  ],
+  "events": [
+    {
+      "id": "command",
+      "label": "NACHFRAGE",
+      "doc": "A chronicle entry changes the demand for a class of goods."
+    },
+    {
+      "id": "slot",
+      "label": "next market place",
+      "doc": "The next of the 85 market places of the town is examined."
+    },
+    {
+      "id": "end",
+      "label": "market finished",
+      "doc": "All 85 market places of the town have been examined."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Normal market",
+      "doc": "No demand change is being applied."
+    },
+    {
+      "id": "weapons",
+      "label": "Weapons",
+      "value": "0",
+      "doc": "The market is searched for weapons."
+    },
+    {
+      "id": "books",
+      "label": "Books",
+      "value": "1",
+      "doc": "The market is searched for books."
+    },
+    {
+      "id": "products",
+      "label": "Finished goods",
+      "value": "2",
+      "doc": "The market is searched for finished goods."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "command",
+      "guard": "!syntax_ok",
+      "returns": "0",
+      "doc": "The command word is written wrongly and changes nothing.",
+      "src": "hst_AdjustMarketCategoryPrices.c:38"
+    },
+    {
+      "from": "idle",
+      "to": "weapons",
+      "event": "command",
+      "guard": "category == 0",
+      "actions": [
+        "changed = 0"
+      ],
+      "doc": "Demand for weapons changes, for example in times of war.",
+      "src": "hst_AdjustMarketCategoryPrices.c:84"
+    },
+    {
+      "from": "idle",
+      "to": "books",
+      "event": "command",
+      "guard": "category == 1",
+      "actions": [
+        "changed = 0"
+      ],
+      "doc": "Demand for books changes.",
+      "src": "hst_AdjustMarketCategoryPrices.c:105"
+    },
+    {
+      "from": "idle",
+      "to": "products",
+      "event": "command",
+      "actions": [
+        "changed = 0"
+      ],
+      "doc": "Demand for finished goods changes.",
+      "src": "hst_AdjustMarketCategoryPrices.c:126"
+    },
+    {
+      "from": "weapons",
+      "to": "weapons",
+      "event": "slot",
+      "guard": "traded && in_class",
+      "actions": [
+        "price_percent = 100 + percent",
+        "changed = changed + 1"
+      ],
+      "calls": [
+        "eval_ObjektPreis2Credits",
+        "cm_SendUpdateSlot80"
+      ],
+      "doc": "This object is a weapon. Its price and value are recalculated and sent to all players.",
+      "src": "hst_AdjustMarketCategoryPrices.c:99"
+    },
+    {
+      "from": "weapons",
+      "to": "weapons",
+      "event": "slot",
+      "doc": "The place is empty, not traded, or holds something other than a weapon.",
+      "src": "hst_AdjustMarketCategoryPrices.c:90"
+    },
+    {
+      "from": "weapons",
+      "to": "idle",
+      "event": "end",
+      "returns": "1",
+      "doc": "All prices of this class are adjusted.",
+      "src": "hst_AdjustMarketCategoryPrices.c:103"
+    },
+    {
+      "from": "books",
+      "to": "books",
+      "event": "slot",
+      "guard": "traded && in_class",
+      "actions": [
+        "price_percent = 100 + percent",
+        "changed = changed + 1"
+      ],
+      "calls": [
+        "eval_ObjektPreis2Credits",
+        "cm_SendUpdateSlot80"
+      ],
+      "doc": "This object is a book. Its price and value are recalculated and sent to all players.",
+      "src": "hst_AdjustMarketCategoryPrices.c:120"
+    },
+    {
+      "from": "books",
+      "to": "books",
+      "event": "slot",
+      "doc": "The place is empty, not traded, or holds something other than a book.",
+      "src": "hst_AdjustMarketCategoryPrices.c:111"
+    },
+    {
+      "from": "books",
+      "to": "idle",
+      "event": "end",
+      "returns": "1",
+      "doc": "All prices of this class are adjusted.",
+      "src": "hst_AdjustMarketCategoryPrices.c:124"
+    },
+    {
+      "from": "products",
+      "to": "products",
+      "event": "slot",
+      "guard": "traded && in_class",
+      "actions": [
+        "price_percent = 100 + percent",
+        "changed = changed + 1"
+      ],
+      "calls": [
+        "eval_ObjektPreis2Credits",
+        "cm_SendUpdateSlot80"
+      ],
+      "doc": "This object is a finished product. Its price and value are recalculated and sent to all players.",
+      "src": "hst_AdjustMarketCategoryPrices.c:141"
+    },
+    {
+      "from": "products",
+      "to": "products",
+      "event": "slot",
+      "doc": "The place is empty, not traded, or holds something other than a finished product.",
+      "src": "hst_AdjustMarketCategoryPrices.c:132"
+    },
+    {
+      "from": "products",
+      "to": "idle",
+      "event": "end",
+      "returns": "1",
+      "doc": "All prices of this class are adjusted.",
+      "src": "hst_AdjustMarketCategoryPrices.c:149"
+    }
+  ],
+  "notes": [
+    "The price is always calculated from the base price, so repeated commands do not add up.",
+    "What later brings the price back to normal is not part of this function."
+  ]
+}

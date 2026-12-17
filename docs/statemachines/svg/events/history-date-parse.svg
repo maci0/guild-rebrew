@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 684" width="821" height="684" role="img" aria-labelledby="t d" data-machine="history-date-parse" data-body="0 74 821 610">
+<title id="t">Chronicle date label</title><desc id="d">hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="821" height="684" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · events · 5 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Chronicle date label</text>
+<line class="fa-rule" x1="24" y1="66" x2="394.5" y2="66"/><line class="fa-rule" x1="426.5" y1="66" x2="797" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="410.5" cy="66.0" r="7"/><circle cx="410.5" cy="66.0" r="2.4"/><line x1="417.5" y1="66.0" x2="420.5" y2="66.0"/><line x1="415.4" y1="70.9" x2="417.6" y2="73.1"/><line x1="410.5" y1="73.0" x2="410.5" y2="76.0"/><line x1="405.6" y1="70.9" x2="403.4" y2="73.1"/><line x1="403.5" y1="66.0" x2="400.5" y2="66.0"/><line x1="405.6" y1="61.1" x2="403.4" y2="58.9"/><line x1="410.5" y1="59.0" x2="410.5" y2="56.0"/><line x1="415.4" y1="61.1" x2="417.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M569.0,40.0 C569.0,40.0 569.0,62.0 569.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M569.0,40.0 C569.0,40.0 569.0,62.0 569.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M611.0,128.0 C716.0,150.0 716.0,161.0 716.0,172.6 C716.0,184.2 716.0,196.3 716.0,211.5 C716.0,226.7 716.0,245.0 716.0,274.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M611.0,128.0 C716.0,150.0 716.0,161.0 716.0,172.6 C716.0,184.2 716.0,196.3 716.0,211.5 C716.0,226.7 716.0,245.0 716.0,274.0"/>
+<rect class="fa-lbg" x="635.0" y="177.0" width="162" height="34" rx="4"/>
+<text class="fa-gd" x="716.0" y="191.0" text-anchor="middle">[!enabled || !label_ok]</text>
+<text class="fa-ac" x="716.0" y="205.0" text-anchor="middle">/ return 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M569.0,128.0 C569.0,150.0 569.0,166.5 569.0,180.3 C569.0,194.0 569.0,205.0 569.0,217.7 C569.0,230.5 569.0,245.0 673.0,274.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M569.0,128.0 C569.0,150.0 569.0,166.5 569.0,180.3 C569.0,194.0 569.0,205.0 569.0,217.7 C569.0,230.5 569.0,245.0 673.0,274.0"/>
+<rect class="fa-lbg" x="517.0" y="177.0" width="104" height="34" rx="4"/>
+<text class="fa-gd" x="569.0" y="191.0" text-anchor="middle">[length != 10]</text>
+<text class="fa-ac" x="569.0" y="205.0" text-anchor="middle">/ return 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M528.0,128.0 C528.0,128.0 351.6,150.0 332.0,172.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M528.0,128.0 C528.0,128.0 351.6,150.0 332.0,172.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M297.0,216.0 C188.0,245.0 188.0,259.5 188.0,270.4 C188.0,281.3 188.0,288.7 188.0,296.0 C188.0,303.3 188.0,310.7 188.0,321.6 C188.0,332.5 188.0,347.0 302.0,376.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M297.0,216.0 C188.0,245.0 188.0,259.5 188.0,270.4 C188.0,281.3 188.0,288.7 188.0,296.0 C188.0,303.3 188.0,310.7 188.0,321.6 C188.0,332.5 188.0,347.0 302.0,376.0"/>
+<rect class="fa-lbg" x="123.0" y="279.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="188.0" y="293.0" text-anchor="middle">[(flags &amp; 4) != 0]</text>
+<text class="fa-ac" x="188.0" y="307.0" text-anchor="middle">/ style = 3</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M332.0,216.0 C332.0,245.0 332.0,270.5 332.0,296.0 C332.0,321.5 332.0,347.0 332.0,376.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M332.0,216.0 C332.0,245.0 332.0,270.5 332.0,296.0 C332.0,321.5 332.0,347.0 332.0,376.0"/>
+<rect class="fa-lbg" x="267.0" y="279.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="332.0" y="293.0" text-anchor="middle">[(flags &amp; 2) == 0]</text>
+<text class="fa-ac" x="332.0" y="307.0" text-anchor="middle">/ style = 4</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M366.0,216.0 C457.0,245.0 457.0,259.5 457.0,270.4 C457.0,281.3 457.0,288.7 457.0,296.0 C457.0,303.3 457.0,310.7 457.0,321.6 C457.0,332.5 457.0,347.0 362.0,376.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M366.0,216.0 C457.0,245.0 457.0,259.5 457.0,270.4 C457.0,281.3 457.0,288.7 457.0,296.0 C457.0,303.3 457.0,310.7 457.0,321.6 C457.0,332.5 457.0,347.0 362.0,376.0"/>
+<rect class="fa-lbg" x="411.0" y="279.0" width="91" height="34" rx="4"/>
+<text class="fa-gd" x="456.5" y="293.0" text-anchor="middle">[month == 0]</text>
+<text class="fa-ac" x="456.5" y="307.0" text-anchor="middle">/ style = 2</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M400.0,216.0 C559.0,245.0 559.0,259.5 559.0,270.4 C559.0,281.3 559.0,288.7 559.0,296.0 C559.0,303.3 559.0,310.7 559.0,321.6 C559.0,332.5 559.0,347.0 393.0,376.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M400.0,216.0 C559.0,245.0 559.0,259.5 559.0,270.4 C559.0,281.3 559.0,288.7 559.0,296.0 C559.0,303.3 559.0,310.7 559.0,321.6 C559.0,332.5 559.0,347.0 393.0,376.0"/>
+<rect class="fa-lbg" x="516.0" y="279.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="558.5" y="293.0" text-anchor="middle">[day == 0]</text>
+<text class="fa-ac" x="558.5" y="307.0" text-anchor="middle">/ style = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M263.0,216.0 C67.0,245.0 67.0,259.5 67.0,270.4 C67.0,281.3 67.0,288.7 67.0,296.0 C67.0,303.3 67.0,310.7 67.0,321.6 C67.0,332.5 67.0,347.0 271.0,376.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M263.0,216.0 C67.0,245.0 67.0,259.5 67.0,270.4 C67.0,281.3 67.0,288.7 67.0,296.0 C67.0,303.3 67.0,310.7 67.0,321.6 C67.0,332.5 67.0,347.0 271.0,376.0"/>
+<rect class="fa-lbg" x="24.0" y="286.0" width="85" height="20" rx="4"/>
+<text class="fa-ac" x="66.5" y="300.0" text-anchor="middle">/ style = 0</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M362.0,420.0 C420.0,442.0 420.0,453.0 420.0,461.3 C420.0,469.7 420.0,475.3 420.0,481.0 C420.0,486.7 420.0,492.3 420.0,500.7 C420.0,509.0 420.0,520.0 341.0,542.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M362.0,420.0 C420.0,442.0 420.0,453.0 420.0,461.3 C420.0,469.7 420.0,475.3 420.0,481.0 C420.0,486.7 420.0,492.3 420.0,500.7 C420.0,509.0 420.0,520.0 341.0,542.0"/>
+<rect class="fa-lbg" x="355.0" y="464.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="420.0" y="478.0" text-anchor="middle">[(flags &amp; 1) != 0]</text>
+<text class="fa-ac" x="420.0" y="492.0" text-anchor="middle">/ remembered = 1 …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M302.0,420.0 C302.0,442.0 302.0,461.5 302.0,481.0 C302.0,500.5 302.0,520.0 302.0,542.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,420.0 C302.0,442.0 302.0,461.5 302.0,481.0 C302.0,500.5 302.0,520.0 302.0,542.0"/>
+<rect class="fa-lbg" x="262.0" y="471.0" width="79" height="20" rx="4"/>
+<text class="fa-ac" x="301.5" y="485.0" text-anchor="middle">/ return 1</text>
+</g>
+<circle class="fa-dot" cx="569" cy="32" r="6"/>
+<g class="fa-state fa-initial fa-choice" data-id="check">
+<rect x="486" y="84" width="166" height="44" rx="22"/>
+<text x="569" y="111" text-anchor="middle">Check the label</text>
+</g>
+<g class="fa-state fa-choice" data-id="output">
+<rect x="229" y="172" width="205" height="44" rx="22"/>
+<text x="331.5" y="199" text-anchor="middle">Choose the date line</text>
+</g>
+<g class="fa-state fa-choice" data-id="remember">
+<rect x="241" y="376" width="182" height="44" rx="22"/>
+<text x="332" y="403" text-anchor="middle">Remember the date</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="631" y="274" width="127" height="44" rx="22"/>
+<rect class="fa-inner" x="634.5" y="277.5" width="120" height="37" rx="18.5"/>
+<text x="694.5" y="301" text-anchor="middle">Not a date</text>
+</g>
+<g class="fa-state fa-final" data-id="done">
+<rect x="262" y="542" width="119" height="44" rx="22"/>
+<rect class="fa-inner" x="265.5" y="545.5" width="112" height="37" rx="18.5"/>
+<text x="321.5" y="569" text-anchor="middle">Date read</text>
+</g>
+</g></svg>

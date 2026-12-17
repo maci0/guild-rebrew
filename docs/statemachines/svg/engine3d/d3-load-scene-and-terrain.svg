@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 1106" width="514" height="1106" role="img" aria-labelledby="t d" data-machine="d3-load-scene-and-terrain" data-body="0 74 514 1032">
+<title id="t">World scene and terrain load sequence</title><desc id="d">d3_LoadSceneAndTerrain replaces the world scene in context 0. It parks on context 1 so context 0 can be disposed, loads the stream, builds the path grid supermap and binds building objects. Each step event is the next statement group of the one call.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="514" height="1106" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · engine3d · 7 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">World scene and terrain load sequence</text>
+<line class="fa-rule" x1="24" y1="66" x2="241" y2="66"/><line class="fa-rule" x1="273" y1="66" x2="490" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="257.0" cy="66.0" r="7"/><circle cx="257.0" cy="66.0" r="2.4"/><line x1="264.0" y1="66.0" x2="267.0" y2="66.0"/><line x1="261.9" y1="70.9" x2="264.1" y2="73.1"/><line x1="257.0" y1="73.0" x2="257.0" y2="76.0"/><line x1="252.1" y1="70.9" x2="249.9" y2="73.1"/><line x1="250.0" y1="66.0" x2="247.0" y2="66.0"/><line x1="252.1" y1="61.1" x2="249.9" y2="58.9"/><line x1="257.0" y1="59.0" x2="257.0" y2="56.0"/><line x1="261.9" y1="61.1" x2="264.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M302.0,464.0 C302.0,464.0 299.1,486.0 273.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,464.0 C302.0,464.0 299.1,486.0 273.0,508.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M251.0,552.0 C251.0,574.0 251.0,590.0 251.0,606.0 C251.0,622.0 251.0,638.0 251.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M251.0,552.0 C251.0,574.0 251.0,590.0 251.0,606.0 C251.0,622.0 251.0,638.0 251.0,660.0"/>
+<rect class="fa-lbg" x="230.0" y="596.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="250.5" y="610.0" text-anchor="middle">load</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M251.0,704.0 C251.0,726.0 251.0,736.5 251.0,745.3 C251.0,754.0 251.0,761.0 251.0,770.0 C251.0,779.0 251.0,790.0 247.0,812.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M251.0,704.0 C251.0,726.0 251.0,736.5 251.0,745.3 C251.0,754.0 251.0,761.0 251.0,770.0 C251.0,779.0 251.0,790.0 247.0,812.0"/>
+<rect class="fa-lbg" x="230.0" y="748.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="250.5" y="762.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M247.0,856.0 C234.0,878.0 234.0,889.0 234.0,898.0 C234.0,907.0 234.0,914.0 234.0,922.8 C234.0,931.5 234.0,942.0 234.0,964.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M247.0,856.0 C234.0,878.0 234.0,889.0 234.0,898.0 C234.0,907.0 234.0,914.0 234.0,922.8 C234.0,931.5 234.0,942.0 234.0,964.0"/>
+<rect class="fa-lbg" x="213.0" y="900.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="233.5" y="914.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M129.0,964.0 C129.0,942.0 129.0,926.0 129.0,912.7 C129.0,899.3 129.0,888.7 129.0,868.7 C129.0,848.7 129.0,819.3 129.0,799.3 C129.0,779.3 129.0,768.7 129.0,758.0 C129.0,747.3 129.0,736.7 129.0,716.7 C129.0,696.7 129.0,667.3 129.0,647.3 C129.0,627.3 129.0,616.7 129.0,606.0 C129.0,595.3 129.0,584.7 129.0,564.7 C129.0,544.7 129.0,515.3 129.0,494.2 C129.0,473.0 129.0,460.0 129.0,447.0 C129.0,434.0 129.0,421.0 129.0,399.8 C129.0,378.7 129.0,349.3 129.0,329.3 C129.0,309.3 129.0,298.7 129.0,288.0 C129.0,277.3 129.0,266.7 129.0,246.7 C129.0,226.7 129.0,197.3 129.0,176.2 C129.0,155.0 129.0,142.0 129.0,125.7 C129.0,109.5 129.0,90.0 129.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M129.0,964.0 C129.0,942.0 129.0,926.0 129.0,912.7 C129.0,899.3 129.0,888.7 129.0,868.7 C129.0,848.7 129.0,819.3 129.0,799.3 C129.0,779.3 129.0,768.7 129.0,758.0 C129.0,747.3 129.0,736.7 129.0,716.7 C129.0,696.7 129.0,667.3 129.0,647.3 C129.0,627.3 129.0,616.7 129.0,606.0 C129.0,595.3 129.0,584.7 129.0,564.7 C129.0,544.7 129.0,515.3 129.0,494.2 C129.0,473.0 129.0,460.0 129.0,447.0 C129.0,434.0 129.0,421.0 129.0,399.8 C129.0,378.7 129.0,349.3 129.0,329.3 C129.0,309.3 129.0,298.7 129.0,288.0 C129.0,277.3 129.0,266.7 129.0,246.7 C129.0,226.7 129.0,197.3 129.0,176.2 C129.0,155.0 129.0,142.0 129.0,125.7 C129.0,109.5 129.0,90.0 129.0,68.0"/>
+<rect class="fa-lbg" x="108.0" y="520.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="128.5" y="534.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M226.0,68.0 C268.0,90.0 268.0,101.0 268.0,109.3 C268.0,117.7 268.0,123.3 268.0,129.0 C268.0,134.7 268.0,140.3 268.0,148.7 C268.0,157.0 268.0,168.0 270.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M226.0,68.0 C268.0,90.0 268.0,101.0 268.0,109.3 C268.0,117.7 268.0,123.3 268.0,129.0 C268.0,134.7 268.0,140.3 268.0,148.7 C268.0,157.0 268.0,168.0 270.0,190.0"/>
+<rect class="fa-lbg" x="152.0" y="112.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="268.0" y="126.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="268.0" y="140.0" text-anchor="middle">/ grid_res = floor_kind == 0x40 ?…</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M270.0,234.0 C321.0,256.0 321.0,267.0 321.0,276.0 C321.0,285.0 321.0,292.0 321.0,300.7 C321.0,309.5 321.0,320.0 321.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M270.0,234.0 C321.0,256.0 321.0,267.0 321.0,276.0 C321.0,285.0 321.0,292.0 321.0,300.7 C321.0,309.5 321.0,320.0 321.0,342.0"/>
+<rect class="fa-lbg" x="300.0" y="278.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="320.5" y="292.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M321.0,386.0 C228.0,408.0 228.0,419.0 228.0,429.2 C228.0,439.3 228.0,448.7 228.0,460.3 C228.0,472.0 228.0,486.0 228.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M321.0,386.0 C228.0,408.0 228.0,419.0 228.0,429.2 C228.0,439.3 228.0,448.7 228.0,460.3 C228.0,472.0 228.0,486.0 228.0,508.0"/>
+<rect class="fa-lbg" x="192.0" y="430.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="228.0" y="444.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="228.0" y="458.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="302" cy="456" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="183" y="508" width="135" height="44" rx="22"/>
+<text x="250.5" y="535" text-anchor="middle">Not loading</text>
+</g>
+<g class="fa-state" data-id="park">
+<rect x="152" y="660" width="197" height="44" rx="22"/>
+<text x="250.5" y="687" text-anchor="middle">Parked on context 1</text>
+</g>
+<g class="fa-state" data-id="disposed">
+<rect x="152" y="812" width="189" height="44" rx="22"/>
+<text x="246.5" y="839" text-anchor="middle">Context 0 disposed</text>
+</g>
+<g class="fa-state" data-id="loaded">
+<rect x="24" y="964" width="315" height="44" rx="22"/>
+<text x="181.5" y="991" text-anchor="middle">Scene stream loaded into context 0</text>
+</g>
+<g class="fa-state" data-id="reselected">
+<rect x="32" y="24" width="291" height="44" rx="22"/>
+<text x="177.5" y="51" text-anchor="middle">Context 1 then 0 selected again</text>
+</g>
+<g class="fa-state" data-id="pathgrid">
+<rect x="152" y="190" width="236" height="44" rx="22"/>
+<text x="270" y="217" text-anchor="middle">Path grid supermap built</text>
+</g>
+<g class="fa-state" data-id="bound">
+<rect x="152" y="342" width="338" height="44" rx="22"/>
+<text x="321" y="369" text-anchor="middle">Floor detail set, scene objects bound</text>
+</g>
+</g></svg>

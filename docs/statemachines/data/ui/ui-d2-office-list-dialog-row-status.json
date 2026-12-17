@@ -1,0 +1,180 @@
+{
+  "id": "ui-d2-office-list-dialog-row-status",
+  "title": "Office list row status texts",
+  "level": 4,
+  "parent": "ui-d2-office-list-dialog",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "For each listed person the rebuild picks the fourth status text (row field +0x28): text 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four texts by gm_GetEntityHealth thresholds.",
+  "sources": [
+    {
+      "function": "d2_RunOfficeListDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005cadc0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action_45",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A Handlung of type 0x45 has +0xac equal to the local player's entity id and +0xb0 equal to the person's id."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 500,
+      "min": 0,
+      "max": 1000,
+      "doc": "gm_GetEntityHealth(person) as an integer. Thresholds are the floats at 0x662cf8 (100.0), 0x664e88 (350.0 per the C source) and 0x6660d4 (650.0 per the C source)."
+    },
+    {
+      "name": "text4",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1739": "0x6cb",
+        "1743": "0x6cf",
+        "1744": "0x6d0",
+        "1745": "0x6d1",
+        "1746": "0x6d2"
+      },
+      "doc": "Row field +0x28."
+    }
+  ],
+  "events": [
+    {
+      "id": "compute",
+      "label": "Rebuild reaches the row",
+      "doc": "The list rebuild reaches this person's row."
+    }
+  ],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "Row not computed",
+      "doc": "The person's card does not yet have its fourth status line."
+    },
+    {
+      "id": "pick",
+      "label": "Pick text",
+      "kind": "choice",
+      "doc": "The game decides which status line describes the person for the local player."
+    },
+    {
+      "id": "t-6cb",
+      "label": "0x6cb blackmail running",
+      "value": "0x6cb",
+      "kind": "final",
+      "doc": "The card shows text 0x6cb: the local player is already blackmailing this person (action 0x45, HE_ERPRESSUNG; an interrogation uses the same action). The wording of the text is unknown."
+    },
+    {
+      "id": "t-6d2",
+      "label": "0x6d2 below 100",
+      "value": "0x6d2",
+      "kind": "final",
+      "doc": "The card shows text 0x6d2, the lowest of four grades of the value gm_GetEntityHealth returns. The wording is unknown."
+    },
+    {
+      "id": "t-6d1",
+      "label": "0x6d1 below 350",
+      "value": "0x6d1",
+      "kind": "final",
+      "doc": "The card shows text 0x6d1, the second lowest grade of that value. The wording is unknown."
+    },
+    {
+      "id": "t-6d0",
+      "label": "0x6d0 below 650",
+      "value": "0x6d0",
+      "kind": "final",
+      "doc": "The card shows text 0x6d0, the second highest grade of that value. The wording is unknown."
+    },
+    {
+      "id": "t-6cf",
+      "label": "0x6cf 650 or more",
+      "value": "0x6cf",
+      "kind": "final",
+      "doc": "The card shows text 0x6cf, the highest grade of that value. The wording is unknown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "pick",
+      "event": "compute",
+      "actions": [
+        "text4 = 0"
+      ],
+      "src": "0x005cb10a",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "doc": "While the list is rebuilt, the game checks whether the local player is already acting against this person."
+    },
+    {
+      "from": "pick",
+      "to": "t-6cb",
+      "guard": "action_45",
+      "actions": [
+        "text4 = 0x6cb"
+      ],
+      "src": "0x005cb10a",
+      "doc": "The player already has that action running against the person, and the card says so."
+    },
+    {
+      "from": "pick",
+      "to": "t-6d2",
+      "guard": "value < 100",
+      "actions": [
+        "text4 = 0x6d2"
+      ],
+      "src": "0x005cb15c",
+      "calls": [
+        "gm_GetEntityHealth"
+      ],
+      "doc": "No action is running and the person's value is below 100, the lowest grade."
+    },
+    {
+      "from": "pick",
+      "to": "t-6d1",
+      "guard": "value < 350",
+      "actions": [
+        "text4 = 0x6d1"
+      ],
+      "src": "0x005cb15c",
+      "doc": "No action is running and the person's value is below 350."
+    },
+    {
+      "from": "pick",
+      "to": "t-6d0",
+      "guard": "value < 650",
+      "actions": [
+        "text4 = 0x6d0"
+      ],
+      "src": "0x005cb15c",
+      "doc": "No action is running and the person's value is below 650."
+    },
+    {
+      "from": "pick",
+      "to": "t-6cf",
+      "actions": [
+        "text4 = 0x6cf"
+      ],
+      "src": "0x005cb15c",
+      "doc": "No action is running and the person's value is 650 or more, the highest grade."
+    }
+  ],
+  "notes": [
+    "The other row texts are independent flags and are not modeled as states: +0x1c is 0x6c9 when person byte +0xc is nonzero, else 0x6ca. +0x20 is 0x6cc when the person is of another family byte (+9), has bit 0x800000 in +0x1c8 and a Handlung of type 0x6f by the local player targets them. +0x24 is 0x6cd when CountMatchingStraftatEntries is above 0, else 0x6ce when a Handlung of type 0x18 by the local player targets them (+0xc4).",
+    "The float constants were not read from the binary. 100.0 comes from the C name flt_100_0, 350.0 and 650.0 from flt_350_0 and flt_650_0.",
+    "The exact compare instructions for the thresholds lie between 0x005cb15c and 0x005cb1c3. The src refs point at the gm_GetEntityHealth call."
+  ]
+}

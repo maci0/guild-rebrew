@@ -1,0 +1,226 @@
+{
+  "id": "cut-cutscene-ready",
+  "title": "Attendance check before a cutscene",
+  "level": 3,
+  "parent": "cut-cutscene-scheduler",
+  "subsystem": "cutscenes",
+  "kind": "protocol",
+  "summary": "The hosting machine checks that all participants of a planned cutscene can attend. Busy participants are struck off or make the event wait, an absent host is replaced, and at the end all machines have to confirm that they are ready.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_CutsceneReady.c",
+      "function": "cut_CutsceneReady",
+      "module": "GOLDTL",
+      "va": "0x004e64e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_CheckMaster.c",
+      "function": "cut_CheckMaster",
+      "module": "GOLDTL",
+      "va": "0x004e63e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 128 of the event: human participants are essential and may not be struck off."
+    },
+    {
+      "name": "busy_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A human participant is in another cutscene right now."
+    },
+    {
+      "name": "missing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A participant no longer exists."
+    },
+    {
+      "name": "host_present",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The host is on the participant list of the event."
+    },
+    {
+      "name": "substitute",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Another participant who can take over as host was found."
+    },
+    {
+      "name": "status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 2,
+      "values": {
+        "1": "accepted",
+        "2": "refused"
+      },
+      "doc": "Reply of the network command that asks all machines to get ready."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "max": 1,
+      "values": {
+        "-1": "new host requested, try again soon",
+        "0": "not possible now",
+        "1": "go ahead"
+      },
+      "doc": "Answer given to the scheduler."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "Start the check",
+      "doc": "The scheduler asks whether the event can take place."
+    },
+    {
+      "id": "reply",
+      "label": "Network reply",
+      "doc": "The command that was sent has been processed by the session."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not asked yet",
+      "doc": "No check is running for this event."
+    },
+    {
+      "id": "attendees",
+      "label": "Looking at the guest list",
+      "kind": "choice",
+      "doc": "Every participant is looked up to see whether he exists and is free."
+    },
+    {
+      "id": "strike",
+      "label": "Striking off",
+      "doc": "The absent or busy participants are removed from the event on all machines."
+    },
+    {
+      "id": "host",
+      "label": "Checking the host",
+      "kind": "choice",
+      "doc": "The event needs a host who takes part himself."
+    },
+    {
+      "id": "new-host",
+      "label": "Appointing a new host",
+      "doc": "Another participant is asked to lead the event."
+    },
+    {
+      "id": "confirm",
+      "label": "Waiting for confirmation",
+      "doc": "All machines are asked to reserve the participants for this event."
+    },
+    {
+      "id": "answered",
+      "label": "Answered",
+      "kind": "final",
+      "doc": "The scheduler has its answer."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "attendees",
+      "event": "check",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "cut_CutsceneReady.c:37",
+      "doc": "The check starts with the guest list."
+    },
+    {
+      "from": "attendees",
+      "to": "answered",
+      "guard": "locked && busy_human",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "cut_CutsceneReady.c:63",
+      "doc": "An essential player is still in another scene, so this event has to wait."
+    },
+    {
+      "from": "attendees",
+      "to": "strike",
+      "guard": "locked == 0 && (missing || busy_human)",
+      "calls": [
+        "cm_RequestRemoveCutsceneParticipant"
+      ],
+      "src": "cut_CutsceneReady.c:44",
+      "doc": "The event can do without this person, who is missing or busy elsewhere."
+    },
+    {
+      "from": "attendees",
+      "to": "host",
+      "src": "cut_CutsceneReady.c:68",
+      "doc": "Everybody on the list is available."
+    },
+    {
+      "from": "strike",
+      "to": "host",
+      "event": "reply",
+      "src": "cut_CutsceneReady.c:50",
+      "doc": "The shortened guest list is valid on all machines."
+    },
+    {
+      "from": "host",
+      "to": "new-host",
+      "guard": "host_present == 0 && substitute",
+      "calls": [
+        "cm_RequestSetCutsceneMaster"
+      ],
+      "src": "cut_CheckMaster.c:36",
+      "doc": "The host is not part of the event any more and somebody else can lead it."
+    },
+    {
+      "from": "host",
+      "to": "confirm",
+      "calls": [
+        "cm_RequestCutsceneReady"
+      ],
+      "src": "cut_CutsceneReady.c:74",
+      "doc": "The host is fine, or nobody better was found, and the final confirmation goes out."
+    },
+    {
+      "from": "new-host",
+      "to": "answered",
+      "event": "reply",
+      "actions": [
+        "result = -1"
+      ],
+      "src": "cut_CheckMaster.c:42",
+      "doc": "The new host is known everywhere. The scheduler has to ask again later."
+    },
+    {
+      "from": "confirm",
+      "to": "answered",
+      "event": "reply",
+      "actions": [
+        "result = status != 2 ? 1 : 0"
+      ],
+      "src": "cut_CutsceneReady.c:79",
+      "doc": "The session has replied and the scheduler learns whether the event may start."
+    }
+  ]
+}

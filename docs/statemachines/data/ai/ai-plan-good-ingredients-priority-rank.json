@@ -1,0 +1,133 @@
+{
+  "id": "ai-plan-good-ingredients-priority-rank",
+  "title": "Ingredient priority rank",
+  "level": 4,
+  "parent": "ai-plan-good-ingredients",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Each ingredient request carries a rank in state_30 (+0x30), and each plan row one in plan_index (+0x48). A table build resets it. ai_PlanGoodIngredients then lowers it to the rank of the best ranked product that needs the ingredient, so lower numbers mean a more profitable consumer.",
+  "stateVar": "ai_ResourceRequests[i].state_30",
+  "sources": [
+    {
+      "function": "ai_PlanGoodIngredients",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
+      "module": "GOLDTL",
+      "va": "0x004868d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectBuildingGoodsPlan",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+      "module": "GOLDTL",
+      "va": "0x004849b0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_CollectGoodsResources",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c",
+      "module": "GOLDTL",
+      "va": "0x00485650",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "consumer_rank",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "plan_index of the product whose ingredients are being planned. 0 is the most profitable good."
+    },
+    {
+      "name": "rank",
+      "role": "output",
+      "type": "int",
+      "init": 33,
+      "doc": "Current rank of the ingredient. 0x21 and 0x81 mean no consumer yet."
+    }
+  ],
+  "events": [
+    {
+      "id": "collect",
+      "label": "plan table build",
+      "doc": "ai_CollectBuildingGoodsPlan creates the request row."
+    },
+    {
+      "id": "collect-weapons",
+      "label": "weapon and armor request",
+      "doc": "ai_CollectGoodsResources creates the request row."
+    },
+    {
+      "id": "consumer-planned",
+      "label": "ai_PlanGoodIngredients for a consumer",
+      "doc": "A chosen product names this ingredient."
+    }
+  ],
+  "initial": "unranked",
+  "states": [
+    {
+      "id": "unranked",
+      "label": "No consumer yet",
+      "value": "0x21",
+      "doc": "The request was just created. Its rank is worse than any product rank, which run from 0 to 0x1f."
+    },
+    {
+      "id": "ranked",
+      "label": "Rank of best consumer",
+      "doc": "At least one chosen product needs the ingredient and the request carries the best of their ranks."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "unranked",
+      "event": "collect",
+      "actions": [
+        "rank = 0x21"
+      ],
+      "src": "ai_CollectBuildingGoodsPlan.c:117",
+      "doc": "A production building's request row starts at 0x21."
+    },
+    {
+      "from": "*",
+      "to": "unranked",
+      "event": "collect-weapons",
+      "actions": [
+        "rank = 0x81"
+      ],
+      "src": "ai_CollectGoodsResources.c:74",
+      "doc": "A weapon or armor request starts at 0x81, behind every production ingredient."
+    },
+    {
+      "from": "unranked",
+      "to": "ranked",
+      "event": "consumer-planned",
+      "guard": "consumer_rank < rank",
+      "actions": [
+        "rank = consumer_rank"
+      ],
+      "src": "0x0048690e",
+      "doc": "The first consumer hands its rank to the ingredient."
+    },
+    {
+      "from": "ranked",
+      "to": "ranked",
+      "event": "consumer-planned",
+      "guard": "consumer_rank < rank",
+      "actions": [
+        "rank = consumer_rank"
+      ],
+      "src": "0x0048690e",
+      "doc": "A better ranked consumer lowers the rank. A worse one leaves it alone."
+    }
+  ],
+  "notes": [
+    "The same minimum is applied to plan_index of a plan row that makes the ingredient (0x00486a2e). ai_CollectBuildingGoodsPlan.c:377 sets plan_index to the row's own rank before that.",
+    "No reader of state_30 exists in the five functions covered here. Who consumes the rank was not traced."
+  ]
+}

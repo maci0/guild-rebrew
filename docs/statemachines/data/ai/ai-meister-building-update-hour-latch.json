@@ -1,0 +1,125 @@
+{
+  "id": "ai-meister-building-update-hour-latch",
+  "title": "Meister product reset latch (bit 0x100)",
+  "level": 4,
+  "parent": "ai-meister-building-update",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.",
+  "stateVar": "meister+0x1b4 bit 0x100",
+  "sources": [
+    {
+      "function": "ai_UpdateMeisterBuilding",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c",
+      "module": "GOLDTL",
+      "va": "0x0047e270",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_StartMeisterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x0047ebc0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunWorkshopMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c",
+      "module": "GOLDTL",
+      "va": "0x00483f20",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_GameTimeHour."
+    },
+    {
+      "name": "reset",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when this pass cleared the remembered product."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "production pass",
+      "doc": "One call of the production pass for this Meister."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Open (bit clear)",
+      "value": "0",
+      "doc": "The clock is outside hours 8 and 13, or the first pass of such an hour has not happened yet."
+    },
+    {
+      "id": "latched",
+      "label": "Latched (bit set)",
+      "value": "0x100",
+      "doc": "The product was already reset in the current hour 8 or 13. Further passes in that hour keep the new choice."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "latched",
+      "event": "pass",
+      "guard": "hour == 8 || hour == 0xd",
+      "actions": [
+        "reset = 1"
+      ],
+      "doc": "First pass in hour 8 or 13: the remembered product is set to 0 so that the Meister chooses afresh, twice a day.",
+      "src": "0x0047e270"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pass",
+      "actions": [
+        "reset = 0"
+      ],
+      "doc": "An ordinary hour: nothing is reset.",
+      "src": "0x0047e270"
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "pass",
+      "guard": "hour == 8 || hour == 0xd",
+      "actions": [
+        "reset = 0"
+      ],
+      "doc": "Still the same reset hour: the product chosen after the reset is kept if it can be made.",
+      "src": "0x0047e270"
+    },
+    {
+      "from": "latched",
+      "to": "open",
+      "event": "pass",
+      "actions": [
+        "reset = 0"
+      ],
+      "doc": "The reset hour is over and the bit is cleared for the next one.",
+      "src": "0x0047e270"
+    }
+  ],
+  "notes": [
+    "Read from the GOLDTL decompile: ai_UpdateMeisterBuilding 0x0047e270, ai_StartMeisterProduction 0x0047ebc0, ai_RunWorkshopMaster 0x00483f20. The C sources agree.",
+    "The same bit is used by the graveyard pass, documented by the other part of this slice as ai-plan-master-hour-latch.",
+    "Bit 0x800 of the same flag word is the grave care latch (ai-meister-grabpflege-latch)."
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "ai-meister-grabpflege-latch",
+  "title": "Meister grave care trigger (Grabpflege)",
+  "level": 4,
+  "parent": "ai-plan-master-production",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a graveyard starts grave care (Grabpflege, action 0x8d) once. Bit 0x800 at entity+0x1b4 latches the hour so the order is sent only once per trigger hour.",
+  "stateVar": "entity+0x1b4 bit 0x800",
+  "sources": [
+    {
+      "function": "ai_StartGrabpflege",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c",
+      "module": "GOLDTL",
+      "va": "0x004831f0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_GameTime.b (the hour)."
+    },
+    {
+      "name": "care_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action 0x8d already runs for the Meister's building."
+    },
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gv_FindLowestCostSlot(building, gm_RandomMod(0x40)+0x80) returns a grave slot."
+    },
+    {
+      "name": "worker_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An employee of the building with a role, idle or in state 4 or 0x8c, whose third pointer at +0x17c names this building, exists."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the call sent action 0x8d."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ai_StartGrabpflege()",
+      "doc": "Called from ai_PlanMasterProduction for a Meister entity."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Armed (bit 0x800 clear)",
+      "value": "0",
+      "doc": "No grave care was tried in the current trigger hour. The next call in hour 7, 12 or 18 will try once."
+    },
+    {
+      "id": "latched",
+      "label": "Latched (bit 0x800 set)",
+      "value": "0x800",
+      "doc": "Grave care was already tried in this trigger hour. Further calls do nothing until the hour changes."
+    },
+    {
+      "id": "try",
+      "label": "Try to start grave care",
+      "doc": "The Meister checks whether care is already running, picks the grave that needs it most and an employee to do it.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "tick",
+      "guard": "hour != 7 && hour != 0xc && hour != 0x12",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "Outside the three care hours nothing happens and the latch stays clear.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "latched",
+      "to": "armed",
+      "event": "tick",
+      "guard": "hour != 7 && hour != 0xc && hour != 0x12",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "The trigger hour is over, so the latch is cleared for the next one.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "tick",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "Still the same trigger hour: the Meister does not try again.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "armed",
+      "to": "try",
+      "event": "tick",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "A trigger hour has come. The latch is set before anything else, so the attempt happens once whatever its result.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "try",
+      "to": "latched",
+      "guard": "care_active",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "Grave care is already under way on this graveyard.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "try",
+      "to": "latched",
+      "guard": "!slot_found",
+      "calls": [
+        "gv_FindLowestCostSlot",
+        "gm_RandomMod"
+      ],
+      "doc": "No grave on the graveyard needs care.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "try",
+      "to": "latched",
+      "guard": "!worker_found",
+      "doc": "No employee of the graveyard is free to do the work.",
+      "src": "0x004831f0"
+    },
+    {
+      "from": "try",
+      "to": "latched",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySlotIndex",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Action 0x8d is sent for the building owner with the grave slot and the chosen employee.",
+      "src": "0x004831f0"
+    }
+  ],
+  "notes": [
+    "GOLD, GOLDTL and GOLDDETL status is NEAR_MATCHING. The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege.c:35..92.",
+    "Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction.c:410."
+  ]
+}

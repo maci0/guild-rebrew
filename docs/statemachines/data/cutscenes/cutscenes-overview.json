@@ -1,0 +1,302 @@
+{
+  "id": "cutscenes-overview",
+  "title": "Cutscenes overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Scripted scenes that take over the screen: fights, court, council, duels and the test scene.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
+      "function": "cut_RunAuction",
+      "module": "GOLDTL",
+      "va": "0x004e33a0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c",
+      "function": "cut_RunPleiteCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e3020",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c",
+      "function": "cut_RunCombatCutscene",
+      "module": "GOLDTL",
+      "va": "0x004d77e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
+      "function": "cut_RunProzess",
+      "module": "GOLDTL",
+      "va": "0x004dcf50",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c",
+      "function": "cut_UpdateCutscenes",
+      "module": "GOLDTL",
+      "va": "0x004e6650",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c",
+      "function": "cut_PlayDeathCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e2b70",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_MainDuell.c",
+      "function": "cut_MainDuell",
+      "module": "GOLDTL",
+      "va": "0x004e0620",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",
+      "function": "cut_PlayHinrichtung",
+      "module": "GOLDTL",
+      "va": "0x004e1b00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c",
+      "function": "cut_RunTobyCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e1920",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-cut-auction",
+      "label": "Auction of a lease",
+      "doc": "A forest, a mine or a quarry is sold to the highest bidder: Auction of a lease (Auktion)."
+    },
+    {
+      "id": "to-cut-pleite-cutscene",
+      "label": "Bankruptcy scene",
+      "doc": "A family has run out of money: Bankruptcy scene (Pleite)."
+    },
+    {
+      "id": "to-cut-combat-cutscene",
+      "label": "Combat cutscene main sequence",
+      "doc": "Two parties meet and the fight scene starts: Combat cutscene (Kampf) main sequence."
+    },
+    {
+      "id": "to-cut-prozess-trial",
+      "label": "Court trial",
+      "doc": "A trial opens at the court: Court trial (Prozess)."
+    },
+    {
+      "id": "to-cut-cutscene-scheduler",
+      "label": "Cutscene queue scheduler",
+      "doc": "A cutscene is due and the players who take part are called: Cutscene queue scheduler."
+    },
+    {
+      "id": "to-cut-death-cutscene",
+      "label": "Death of a family head",
+      "doc": "The head of a player family dies: Death of a family head (Tod)."
+    },
+    {
+      "id": "to-cut-duel",
+      "label": "Duel",
+      "doc": "Two persons meet for their duel: Duel (Duell)."
+    },
+    {
+      "id": "to-cut-hinrichtung",
+      "label": "Execution",
+      "doc": "A death sentence is carried out: Execution (Hinrichtung)."
+    },
+    {
+      "id": "to-cut-toby-cutscene",
+      "label": "Toby test cutscene",
+      "doc": "The test cutscene is started: Toby test cutscene."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No cutscene",
+      "doc": "The player sees the normal game view."
+    },
+    {
+      "id": "cut-auction",
+      "label": "Auction of a lease",
+      "doc": "Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the highest bidder. Every bidder names one price per round, for at most five rounds. The machine that hosts the event moves the money and the property.",
+      "machine": "cut-auction"
+    },
+    {
+      "id": "cut-pleite-cutscene",
+      "label": "Bankruptcy scene",
+      "doc": "Shows the ruin of a family that has run out of money. In single player games the game ends, in network games the property is dissolved.",
+      "machine": "cut-pleite-cutscene"
+    },
+    {
+      "id": "cut-combat-cutscene",
+      "label": "Combat cutscene main sequence",
+      "doc": "Runs one fight between two parties (cart raid, building attack or ambush), registered as cutscene type 3.",
+      "machine": "cut-combat-cutscene"
+    },
+    {
+      "id": "cut-prozess-trial",
+      "label": "Court trial",
+      "doc": "Runs a whole trial in court, reversed from the native code.",
+      "machine": "cut-prozess-trial"
+    },
+    {
+      "id": "cut-cutscene-scheduler",
+      "label": "Cutscene queue scheduler",
+      "doc": "Follows one entry of the queue of 96 planned cutscenes (Prozess, Duell, Hinrichtung, Auktion and so on) from planning to removal. cut_UpdateCutscenes visits every entry once per frame while the player is in the world view.",
+      "machine": "cut-cutscene-scheduler"
+    },
+    {
+      "id": "cut-death-cutscene",
+      "label": "Death of a family head",
+      "doc": "Plays the death scene and decides how the family goes on. A character with a still unused second chance can be brought back to life. Otherwise an heir takes over, or the game ends for this player.",
+      "machine": "cut-death-cutscene"
+    },
+    {
+      "id": "cut-duel",
+      "label": "Duel",
+      "doc": "Two people settle a quarrel with pistols. Each may cheat by turning early. Then up to three rounds follow in which both choose to shoot, taunt or dodge. The loser also loses his office.",
+      "machine": "cut-duel"
+    },
+    {
+      "id": "cut-hinrichtung",
+      "label": "Execution",
+      "doc": "Shows the public execution of a condemned person on the Richtplatz (place of execution). One of five methods and one of three kinds of weather are used.",
+      "machine": "cut-hinrichtung"
+    },
+    {
+      "id": "cut-toby-cutscene",
+      "label": "Toby test cutscene",
+      "doc": "Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. It looks like a developer test scene.",
+      "machine": "cut-toby-cutscene"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "cut-auction",
+      "event": "to-cut-auction",
+      "doc": "A forest, a mine or a quarry is sold to the highest bidder."
+    },
+    {
+      "from": "cut-auction",
+      "to": "idle",
+      "event": "done",
+      "doc": "Auction of a lease has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-pleite-cutscene",
+      "event": "to-cut-pleite-cutscene",
+      "doc": "A family has run out of money."
+    },
+    {
+      "from": "cut-pleite-cutscene",
+      "to": "idle",
+      "event": "done",
+      "doc": "Bankruptcy scene has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-combat-cutscene",
+      "event": "to-cut-combat-cutscene",
+      "doc": "Two parties meet and the fight scene starts."
+    },
+    {
+      "from": "cut-combat-cutscene",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat cutscene main sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-prozess-trial",
+      "event": "to-cut-prozess-trial",
+      "doc": "A trial opens at the court."
+    },
+    {
+      "from": "cut-prozess-trial",
+      "to": "idle",
+      "event": "done",
+      "doc": "Court trial has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-cutscene-scheduler",
+      "event": "to-cut-cutscene-scheduler",
+      "doc": "A cutscene is due and the players who take part are called."
+    },
+    {
+      "from": "cut-cutscene-scheduler",
+      "to": "idle",
+      "event": "done",
+      "doc": "Cutscene queue scheduler has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-death-cutscene",
+      "event": "to-cut-death-cutscene",
+      "doc": "The head of a player family dies."
+    },
+    {
+      "from": "cut-death-cutscene",
+      "to": "idle",
+      "event": "done",
+      "doc": "Death of a family head has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-duel",
+      "event": "to-cut-duel",
+      "doc": "Two persons meet for their duel."
+    },
+    {
+      "from": "cut-duel",
+      "to": "idle",
+      "event": "done",
+      "doc": "Duel has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-hinrichtung",
+      "event": "to-cut-hinrichtung",
+      "doc": "A death sentence is carried out."
+    },
+    {
+      "from": "cut-hinrichtung",
+      "to": "idle",
+      "event": "done",
+      "doc": "Execution has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-toby-cutscene",
+      "event": "to-cut-toby-cutscene",
+      "doc": "The test cutscene is started."
+    },
+    {
+      "from": "cut-toby-cutscene",
+      "to": "idle",
+      "event": "done",
+      "doc": "Toby test cutscene has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

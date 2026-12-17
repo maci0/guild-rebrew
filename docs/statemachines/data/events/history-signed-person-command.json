@@ -1,0 +1,172 @@
+{
+  "id": "history-signed-person-command",
+  "title": "Chronicle gain or loss of a person",
+  "level": 4,
+  "parent": "history-command-dispatch",
+  "subsystem": "events",
+  "kind": "sequence",
+  "summary": "The commands VERMOEGEN (here: the cash a person holds) and ANSEHEN_BEI_AMTSTRAEGERN (reputation with office holders) give something to the person in the named slot or take it away. Both read -PLUS_<n> or -MINUS_<n>.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c",
+      "function": "hst_HandleVermoegen",
+      "module": "GOLDTL",
+      "va": "0x004b04a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c",
+      "function": "hst_HandleAnsehenBeiAmtstraegern",
+      "module": "GOLDTL",
+      "va": "0x004b05e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "person_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A group and a slot below 8 are given and the person still exists."
+    },
+    {
+      "name": "syntax_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The argument has the form -PLUS_<n> or -MINUS_<n>."
+    },
+    {
+      "name": "plus",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The word is PLUS (gain) and not MINUS (loss)."
+    },
+    {
+      "name": "reputation",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The command is ANSEHEN_BEI_AMTSTRAEGERN and not VERMOEGEN."
+    },
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 100,
+      "doc": "Number in the command: percent of the cash, or half the reputation points."
+    },
+    {
+      "name": "money_percent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": -100,
+      "max": 100,
+      "doc": "Percentage of his cash the person gains (positive) or loses."
+    },
+    {
+      "name": "reputation_change",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": -200,
+      "max": 200,
+      "doc": "Change of reputation with each office holder."
+    }
+  ],
+  "events": [],
+  "initial": "check",
+  "states": [
+    {
+      "id": "check",
+      "label": "Check person and argument",
+      "doc": "The person comes from the group that the chronicle text filled.",
+      "kind": "choice"
+    },
+    {
+      "id": "ignored",
+      "label": "No effect",
+      "doc": "Nobody gains or loses anything.",
+      "kind": "final"
+    },
+    {
+      "id": "money",
+      "label": "Cash changed",
+      "doc": "Money was paid to the person or taken from him.",
+      "kind": "final"
+    },
+    {
+      "id": "standing",
+      "label": "Reputation changed",
+      "doc": "All people in office now think better or worse of the person.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check",
+      "to": "ignored",
+      "guard": "!person_ok || !syntax_ok",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "returns": "0",
+      "doc": "The person is gone or the command word is written wrongly.",
+      "src": "hst_HandleVermoegen.c:23"
+    },
+    {
+      "from": "check",
+      "to": "standing",
+      "guard": "reputation",
+      "actions": [
+        "reputation_change = (plus ? n : -n) * 2"
+      ],
+      "calls": [
+        "gm_IsSlotActivePerson",
+        "cm_RequestCopyEntityData"
+      ],
+      "returns": "1",
+      "doc": "Every active person with a town or guild office changes his opinion of the person by twice the number.",
+      "src": "hst_HandleAnsehenBeiAmtstraegern.c:11"
+    },
+    {
+      "from": "check",
+      "to": "money",
+      "guard": "!plus",
+      "actions": [
+        "money_percent = -n"
+      ],
+      "calls": [
+        "gm_AccumulateTyped2",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "returns": "1",
+      "doc": "The person loses a share of his cash; the money goes to nobody (counterpart id -1).",
+      "src": "hst_HandleVermoegen.c:50"
+    },
+    {
+      "from": "check",
+      "to": "money",
+      "actions": [
+        "money_percent = n"
+      ],
+      "calls": [
+        "gm_AccumulateTyped2",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "returns": "1",
+      "doc": "The person receives new money in proportion to the cash he already has.",
+      "src": "hst_HandleVermoegen.c:53"
+    }
+  ],
+  "notes": [
+    "The direction of cm_RequestTransferCurrencyNoKill (first argument receives) is inferred from the PLUS and MINUS words; the wealth tax command passes the treasury first in the same way.",
+    "The cash is gm_AccumulateTyped2: the sum of the money objects the person holds.",
+    "Office holders are people with a nonzero byte at +0x166 (office) or +0x169 (guild office)."
+  ]
+}

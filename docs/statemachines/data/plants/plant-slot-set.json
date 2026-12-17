@@ -1,0 +1,291 @@
+{
+  "id": "plant-slot-set",
+  "title": "plt_SetPlantMapSlot slot search and write",
+  "level": 3,
+  "parent": "plant-slot-lifecycle",
+  "subsystem": "plants",
+  "kind": "sequence",
+  "summary": "One call of plt_SetPlantMapSlot. It looks for a used slot at the map cell, falls back to the first free slot, then writes the plant id and applies the mode. The result is the slot pointer or 0.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
+      "function": "plt_SetPlantMapSlot",
+      "module": "GOLDTL",
+      "va": "0x004bcda0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tab",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The plant map exists (its table pointer is not null)."
+    },
+    {
+      "name": "cell_used",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A slot with the same map_x and map_y and state != 0xff exists."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one of the 64 slots has state 0xff."
+    },
+    {
+      "name": "id",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Plant type to put into the cell; 0 clears the cell."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Mode argument. 0 writes the stage, nonzero rebuilds the object."
+    },
+    {
+      "name": "info",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "plt_FindPlantInfo(id) returned a record."
+    },
+    {
+      "name": "had_object",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cell already showed a 3D model before this call, which then has to be removed."
+    },
+    {
+      "name": "new_id",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A new slot id was taken from plt_NextPlantSlotId."
+    },
+    {
+      "name": "stage_write",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to slot->state: 1, 255, or 0 for no write."
+    },
+    {
+      "name": "destroyed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_DestroyObject ran on the old object."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a slot pointer is returned, 0 otherwise."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "plt_SetPlantMapSlot()",
+      "doc": "A caller asks to put a plant on one garden cell of a building."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No call is running. The garden table is unchanged."
+    },
+    {
+      "id": "find-cell",
+      "label": "Scan for the cell",
+      "doc": "The plant map is searched for an entry that already describes this garden cell.",
+      "kind": "choice"
+    },
+    {
+      "id": "find-free",
+      "label": "Scan for a free slot",
+      "doc": "The cell has no entry yet, so the first free entry of the plant map is looked for.",
+      "kind": "choice"
+    },
+    {
+      "id": "apply",
+      "label": "Write id and apply mode",
+      "doc": "The entry is written with the plant type, and depending on the mode its growth stage is set or its 3D model rebuilt.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Slot returned",
+      "doc": "The garden cell now has its new content and the caller gets the plant entry. map_x, map_y and footprint_width are written. footprint_width is PlantInfo[0x42], or 0 when no info record exists."
+    },
+    {
+      "id": "failed",
+      "label": "Returned 0",
+      "doc": "The call changed nothing: the building has no plant table, or all 64 slots are in use."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "find-cell",
+      "event": "call",
+      "guard": "tab",
+      "actions": [
+        "new_id = 0",
+        "stage_write = 0",
+        "destroyed = 0",
+        "ret = 0"
+      ],
+      "src": "plt_SetPlantMapSlot.c:31",
+      "doc": "A caller asks to set the plant at a garden cell and the building has a plant table."
+    },
+    {
+      "from": "idle",
+      "to": "failed",
+      "event": "call",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The building has no plant table, so nothing can be planted there and the call returns 0.",
+      "src": "plt_SetPlantMapSlot.c:92"
+    },
+    {
+      "from": "done",
+      "to": "find-cell",
+      "event": "call",
+      "guard": "tab",
+      "actions": [
+        "new_id = 0",
+        "stage_write = 0",
+        "destroyed = 0",
+        "ret = 0"
+      ],
+      "src": "plt_SetPlantMapSlot.c:31",
+      "doc": "The next request for the same garden arrives after a successful one."
+    },
+    {
+      "from": "done",
+      "to": "failed",
+      "event": "call",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "plt_SetPlantMapSlot.c:92",
+      "doc": "A request arrives for a building without a plant table. Nothing can be planted there."
+    },
+    {
+      "from": "failed",
+      "to": "find-cell",
+      "event": "call",
+      "guard": "tab",
+      "actions": [
+        "new_id = 0",
+        "stage_write = 0",
+        "destroyed = 0",
+        "ret = 0"
+      ],
+      "src": "plt_SetPlantMapSlot.c:31",
+      "doc": "A new request arrives after a failed one and the building has a plant table."
+    },
+    {
+      "from": "failed",
+      "to": "failed",
+      "event": "call",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "plt_SetPlantMapSlot.c:92",
+      "doc": "Another request for a building without a plant table fails the same way."
+    },
+    {
+      "from": "find-cell",
+      "to": "apply",
+      "guard": "cell_used",
+      "src": "plt_SetPlantMapSlot.c:42",
+      "doc": "The cell already holds a plant, so that slot is reused and keeps its slot id."
+    },
+    {
+      "from": "find-cell",
+      "to": "find-free",
+      "src": "plt_SetPlantMapSlot.c:45",
+      "doc": "Nothing grows on the cell yet, so the function looks for an unused slot."
+    },
+    {
+      "from": "find-free",
+      "to": "apply",
+      "guard": "free_slot",
+      "actions": [
+        "new_id = 1"
+      ],
+      "src": "plt_SetPlantMapSlot.c:57",
+      "doc": "An unused slot is taken for the cell and gets the next free slot id, which also names its 3D object."
+    },
+    {
+      "from": "find-free",
+      "to": "failed",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "plt_SetPlantMapSlot.c:54",
+      "doc": "The garden is full: all 64 slots hold plants, so the new plant is refused."
+    },
+    {
+      "from": "apply",
+      "to": "done",
+      "guard": "mode == 0 && id != 0",
+      "actions": [
+        "stage_write = 1",
+        "ret = 1"
+      ],
+      "doc": "Plain planting: the cell gets the plant type as a stage 1 seedling without an owner.",
+      "src": "plt_SetPlantMapSlot.c:66"
+    },
+    {
+      "from": "apply",
+      "to": "done",
+      "guard": "mode == 0",
+      "actions": [
+        "stage_write = 255",
+        "destroyed = had_object",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_DestroyObject"
+      ],
+      "doc": "Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more.",
+      "src": "plt_SetPlantMapSlot.c:69"
+    },
+    {
+      "from": "apply",
+      "to": "done",
+      "actions": [
+        "destroyed = had_object",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_DestroyObject",
+        "init_SetPflanzenMap"
+      ],
+      "src": "plt_SetPlantMapSlot.c:81",
+      "doc": "Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is."
+    }
+  ],
+  "notes": [
+    "GOLD.plt_SetPlantMapSlot.c is the same body at GOLD 0x004bc7c0."
+  ]
+}

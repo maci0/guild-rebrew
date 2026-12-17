@@ -1,0 +1,143 @@
+{
+  "id": "ui-d2-contact-menu",
+  "title": "Zigeuner contact menu",
+  "level": 2,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) contacts when bit 0x200 of d2_SelectedEntityUiFlags is set.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "function": "d2_RunContactMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunContactMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005e6840",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flags",
+      "role": "input",
+      "type": "int",
+      "init": 512,
+      "doc": "d2_SelectedEntityUiFlags."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunContactMenu()",
+      "doc": "The menu function is called."
+    },
+    {
+      "id": "click-blutrache",
+      "label": "Click contact_BLUTRACHE",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-ehrerbietung",
+      "label": "Click contact_EHRERBIETUNG",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "Each frame registers the contact texts, then tests sv_ClickedObjekt."
+    },
+    {
+      "id": "in-blutrache",
+      "label": "d2_RunZigeunerBlutracheDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-ehrerbietung",
+      "label": "d2_RunEhrerbietungDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "left",
+      "label": "Loop ended",
+      "kind": "final",
+      "doc": "The player is no longer at the Zigeuner (gypsies) and their contacts can no longer be clicked. main_RunFrameLoop returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "open",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunContactMenu.c:14"
+    },
+    {
+      "from": "menu",
+      "to": "in-blutrache",
+      "event": "click-blutrache",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunZigeunerBlutracheDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunContactMenu.c:21"
+    },
+    {
+      "from": "menu",
+      "to": "in-ehrerbietung",
+      "event": "click-ehrerbietung",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunEhrerbietungDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunContactMenu.c:24"
+    },
+    {
+      "from": "in-blutrache",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunContactMenu.c:14"
+    },
+    {
+      "from": "in-ehrerbietung",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunContactMenu.c:14"
+    },
+    {
+      "from": "menu",
+      "to": "left",
+      "event": "leave",
+      "doc": "The frame loop ends, for example because the player left the room.",
+      "src": "d2_RunContactMenu.c:14"
+    }
+  ],
+  "notes": [
+    "GoldTL and GoldDETL only. Loop flags 0x67fff."
+  ]
+}

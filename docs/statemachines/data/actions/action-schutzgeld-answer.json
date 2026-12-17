@@ -1,0 +1,181 @@
+{
+  "id": "action-schutzgeld-answer",
+  "title": "Schutzgeld answer field (f_b8)",
+  "level": 4,
+  "parent": "action-schutzgeld",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record. State 2 of the action writes it for computer owners, the owner's dialog action writes it for human owners, and state 3 and 4 read it. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) self)->f_b8",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitSchutzgeld.c",
+      "function": "he_InitSchutzgeld",
+      "module": "GOLDTL",
+      "va": "0x00553420",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c",
+      "function": "he_RunSchutzgeld",
+      "module": "GOLDTL",
+      "va": "0x00553490",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
+      "function": "he_RunSchutzgeldDialog",
+      "module": "GOLDTL",
+      "va": "0x00553110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "already_protected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building state flag 0x100 is set."
+    },
+    {
+      "name": "npc_gives_in",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot class is 11 or slot float +0x112 * 0.001 > gm_RandomFloat01()."
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2)."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "he_InitSchutzgeld",
+      "doc": "Action start."
+    },
+    {
+      "id": "demand-npc",
+      "label": "State 2, computer owner",
+      "doc": "he_RunSchutzgeld state 2 when the owner's slot kind is not 6 or 7."
+    },
+    {
+      "id": "demand-player",
+      "label": "State 2, human owner",
+      "doc": "he_RunSchutzgeld state 2 when the owner's slot kind is 6 or 7."
+    },
+    {
+      "id": "dialog-pay",
+      "label": "Dialog button 2",
+      "doc": "he_RunSchutzgeldDialog."
+    },
+    {
+      "id": "dialog-refuse",
+      "label": "Dialog button 1",
+      "doc": "he_RunSchutzgeldDialog."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Not initialised",
+      "doc": "The Schutzgeld record exists but its start handler has not run, so the field holds no meaningful value."
+    },
+    {
+      "id": "unset",
+      "label": "-1 Unset",
+      "value": "-1",
+      "doc": "No answer yet: the collector is still on his way to the building."
+    },
+    {
+      "id": "b0",
+      "label": "0 Refused",
+      "value": "0",
+      "doc": "State 3 posts text 0x1a8e."
+    },
+    {
+      "id": "b1",
+      "label": "1 Pays",
+      "value": "1",
+      "doc": "State 3 transfers the money, state 4 posts text 0x1a90."
+    },
+    {
+      "id": "b2",
+      "label": "2 No answer / already protected",
+      "value": "2",
+      "doc": "State 3 posts text 0x1a8f."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "unset",
+      "event": "init",
+      "doc": "The start handler marks the demand as unanswered before the collector sets out.",
+      "src": "he_InitSchutzgeld.c:14"
+    },
+    {
+      "from": "unset",
+      "to": "b2",
+      "event": "demand-npc",
+      "guard": "already_protected",
+      "doc": "A computer owner whose building already pays protection is not charged again; the demand counts as no deal.",
+      "src": "0x005536d3"
+    },
+    {
+      "from": "unset",
+      "to": "b1",
+      "event": "demand-npc",
+      "guard": "npc_gives_in",
+      "doc": "A computer owner gives in and will pay, because of his slot class or a successful chance roll.",
+      "src": "0x00553731"
+    },
+    {
+      "from": "unset",
+      "to": "b1",
+      "event": "demand-npc",
+      "guard": "coin == 1",
+      "doc": "A computer owner who did not give in outright still pays when the coin flip comes up 1.",
+      "src": "0x00553729"
+    },
+    {
+      "from": "unset",
+      "to": "b0",
+      "event": "demand-npc",
+      "doc": "The coin flip comes up 0 and the computer owner refuses to pay.",
+      "src": "0x00553729"
+    },
+    {
+      "from": "unset",
+      "to": "b2",
+      "event": "demand-player",
+      "doc": "Default while the dialog is open.",
+      "src": "0x005537f8"
+    },
+    {
+      "from": "b2",
+      "to": "b1",
+      "event": "dialog-pay",
+      "doc": "The human owner pressed the pay button in the Schutzgeld dialog.",
+      "src": "he_RunSchutzgeldDialog.c:87"
+    },
+    {
+      "from": "b2",
+      "to": "b0",
+      "event": "dialog-refuse",
+      "doc": "The human owner pressed the refuse button in the Schutzgeld dialog.",
+      "src": "he_RunSchutzgeldDialog.c:104"
+    }
+  ],
+  "notes": [
+    "The dialog handler does not check the current value of f_b8 before writing it; the b2 source state reflects the only path on which the dialog is created."
+  ]
+}

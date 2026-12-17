@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1147 256" width="1147" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanip-menu" data-body="0 74 1147 182">
+<title id="t">Zunft (guild) price manipulation menu</title><desc id="d">Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1147" height="256" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 3 states · 3 transitions</text>
+<text class="fa-title" x="24" y="53">Zunft (guild) price manipulation menu</text>
+<line class="fa-rule" x1="24" y1="66" x2="557.5" y2="66"/><line class="fa-rule" x1="589.5" y1="66" x2="1123" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="573.5" cy="66.0" r="7"/><circle cx="573.5" cy="66.0" r="2.4"/><line x1="580.5" y1="66.0" x2="583.5" y2="66.0"/><line x1="578.4" y1="70.9" x2="580.6" y2="73.1"/><line x1="573.5" y1="73.0" x2="573.5" y2="76.0"/><line x1="568.6" y1="70.9" x2="566.4" y2="73.1"/><line x1="566.5" y1="66.0" x2="563.5" y2="66.0"/><line x1="568.6" y1="61.1" x2="566.4" y2="58.9"/><line x1="573.5" y1="59.0" x2="573.5" y2="56.0"/><line x1="578.4" y1="61.1" x2="580.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M501.0,150.0 C501.0,150.0 523.0,144.9 545.0,99.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M501.0,150.0 C501.0,150.0 523.0,144.9 545.0,99.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M545.0,88.0 C523.0,88.0 493.7,88.0 469.4,88.0 C445.0,88.0 425.5,88.0 410.3,88.0 C395.0,88.0 384.0,88.0 362.0,53.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M545.0,88.0 C523.0,88.0 493.7,88.0 469.4,88.0 C445.0,88.0 425.5,88.0 410.3,88.0 C395.0,88.0 384.0,88.0 362.0,53.0"/>
+<rect class="fa-lbg" x="406.0" y="63.0" width="95" height="48" rx="4"/>
+<text class="fa-ev" x="453.5" y="77.0" text-anchor="middle">click-level1</text>
+<text class="fa-gd" x="453.5" y="91.0" text-anchor="middle">[canManip]</text>
+<text class="fa-ac" x="453.5" y="105.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M362.0,39.0 C384.0,39.0 413.3,39.0 437.6,39.0 C462.0,39.0 481.5,39.0 496.7,39.0 C512.0,39.0 523.0,39.0 545.0,77.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M362.0,39.0 C384.0,39.0 413.3,39.0 437.6,39.0 C462.0,39.0 481.5,39.0 496.7,39.0 C512.0,39.0 523.0,39.0 545.0,77.0"/>
+<rect class="fa-lbg" x="419.5" y="28.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="453.5" y="42.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M836.0,88.0 C858.0,88.0 879.3,88.0 900.5,88.0 C921.8,88.0 943.0,88.0 965.0,88.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M836.0,88.0 C858.0,88.0 879.3,88.0 900.5,88.0 C921.8,88.0 943.0,88.0 965.0,88.0"/>
+<rect class="fa-lbg" x="880.0" y="77.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="900.5" y="91.0" text-anchor="middle">exit</text>
+</g>
+<circle class="fa-dot" cx="493" cy="150" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="545" y="66" width="291" height="44" rx="22"/>
+<text x="690.5" y="93" text-anchor="middle">Frame loop: hotspots registered</text>
+</g>
+<g class="fa-state" data-id="in-level1">
+<rect x="24" y="24" width="338" height="44" rx="22"/>
+<text x="193" y="51" text-anchor="middle">In d2_RunZunftPreismanipulationDialog</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="965" y="66" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="968.5" y="69.5" width="151" height="37" rx="18.5"/>
+<text x="1044" y="93" text-anchor="middle">HUD loop ended</text>
+</g>
+</g></svg>

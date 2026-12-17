@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 590" width="630" height="590" role="img" aria-labelledby="t d" data-machine="d3-camera-control" data-body="0 74 630 516">
+<title id="t">Camera animation ownership</title><desc id="d">The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="630" height="590" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 2 · engine3d · 3 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Camera animation ownership</text>
+<line class="fa-rule" x1="24" y1="66" x2="299" y2="66"/><line class="fa-rule" x1="331" y1="66" x2="606" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="315.0" cy="66.0" r="7"/><circle cx="315.0" cy="66.0" r="2.4"/><line x1="322.0" y1="66.0" x2="325.0" y2="66.0"/><line x1="319.9" y1="70.9" x2="322.1" y2="73.1"/><line x1="315.0" y1="73.0" x2="315.0" y2="76.0"/><line x1="310.1" y1="70.9" x2="307.9" y2="73.1"/><line x1="308.0" y1="66.0" x2="305.0" y2="66.0"/><line x1="310.1" y1="61.1" x2="307.9" y2="58.9"/><line x1="315.0" y1="59.0" x2="315.0" y2="56.0"/><line x1="319.9" y1="61.1" x2="322.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M473.0,40.0 C473.0,40.0 473.0,62.0 473.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M473.0,40.0 C473.0,40.0 473.0,62.0 473.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M389.0,146.0 C217.0,175.0 217.0,189.5 217.0,199.6 C217.0,209.7 217.0,215.3 217.0,221.0 C217.0,226.7 217.0,232.3 217.0,240.7 C217.0,249.0 217.0,260.0 296.0,282.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M389.0,146.0 C217.0,175.0 217.0,189.5 217.0,199.6 C217.0,209.7 217.0,215.3 217.0,221.0 C217.0,226.7 217.0,232.3 217.0,240.7 C217.0,249.0 217.0,260.0 296.0,282.0"/>
+<rect class="fa-lbg" x="163.0" y="211.0" width="108" height="20" rx="4"/>
+<text class="fa-ev" x="217.0" y="225.0" text-anchor="middle">transform-anim</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M243.0,299.6 C233.0,299.6 230.0,301.8 230.0,304.0 C230.0,306.2 233.0,308.4 243.0,308.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M243.0,299.6 C233.0,299.6 230.0,301.8 230.0,304.0 C230.0,306.2 233.0,308.4 243.0,308.4"/>
+<rect class="fa-lbg" x="119.0" y="294.0" width="108" height="20" rx="4"/>
+<text class="fa-ev" x="173.0" y="308.0" text-anchor="middle">transform-anim</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M431.0,146.0 C350.0,175.0 350.0,189.5 350.0,201.4 C350.0,213.3 350.0,222.7 350.0,234.3 C350.0,246.0 350.0,260.0 350.0,282.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M431.0,146.0 C350.0,175.0 350.0,189.5 350.0,201.4 C350.0,213.3 350.0,222.7 350.0,234.3 C350.0,246.0 350.0,260.0 350.0,282.0"/>
+<rect class="fa-lbg" x="285.0" y="204.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="350.0" y="218.0" text-anchor="middle">level-key</text>
+<text class="fa-gd" x="350.0" y="232.0" text-anchor="middle">[key_ok &amp;&amp; tilted]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M347.0,104.7 C337.0,104.7 334.0,109.8 334.0,115.0 C334.0,120.2 337.0,125.3 347.0,125.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,104.7 C337.0,104.7 334.0,109.8 334.0,115.0 C334.0,120.2 337.0,125.3 347.0,125.3"/>
+<rect class="fa-lbg" x="256.0" y="105.0" width="75" height="20" rx="4"/>
+<text class="fa-ev" x="293.5" y="119.0" text-anchor="middle">level-key</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M243.0,290.8 C105.0,290.8 102.0,297.4 102.0,304.0 C102.0,310.6 105.0,317.2 243.0,317.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M243.0,290.8 C105.0,290.8 102.0,297.4 102.0,304.0 C102.0,310.6 105.0,317.2 243.0,317.2"/>
+<rect class="fa-lbg" x="24.0" y="294.0" width="75" height="20" rx="4"/>
+<text class="fa-ev" x="61.5" y="308.0" text-anchor="middle">level-key</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M403.0,282.0 C473.0,260.0 473.0,249.0 473.0,238.2 C473.0,227.5 473.0,217.0 473.0,203.9 C473.0,190.8 473.0,175.0 473.0,146.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M403.0,282.0 C473.0,260.0 473.0,249.0 473.0,238.2 C473.0,227.5 473.0,217.0 473.0,203.9 C473.0,190.8 473.0,175.0 473.0,146.0"/>
+<rect class="fa-lbg" x="429.0" y="204.0" width="88" height="34" rx="4"/>
+<text class="fa-ev" x="473.0" y="218.0" text-anchor="middle">end-ui-mode</text>
+<text class="fa-gd" x="473.0" y="232.0" text-anchor="middle">[at_target]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M314.0,326.0 C240.0,348.0 240.0,359.0 240.0,366.2 C240.0,373.3 240.0,376.7 240.0,380.0 C240.0,383.3 240.0,386.7 240.0,395.6 C240.0,404.5 240.0,419.0 357.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M314.0,326.0 C240.0,348.0 240.0,359.0 240.0,366.2 C240.0,373.3 240.0,376.7 240.0,380.0 C240.0,383.3 240.0,386.7 240.0,395.6 C240.0,404.5 240.0,419.0 357.0,448.0"/>
+<rect class="fa-lbg" x="196.0" y="370.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="240.0" y="384.0" text-anchor="middle">end-ui-mode</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M515.0,146.0 C539.0,175.0 539.0,189.5 539.0,201.4 C539.0,213.3 539.0,222.7 539.0,232.0 C539.0,241.3 539.0,250.7 539.0,270.0 C539.0,289.3 539.0,318.7 539.0,336.8 C539.0,355.0 539.0,362.0 539.0,369.0 C539.0,376.0 539.0,383.0 539.0,393.8 C539.0,404.5 539.0,419.0 458.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M515.0,146.0 C539.0,175.0 539.0,189.5 539.0,201.4 C539.0,213.3 539.0,222.7 539.0,232.0 C539.0,241.3 539.0,250.7 539.0,270.0 C539.0,289.3 539.0,318.7 539.0,336.8 C539.0,355.0 539.0,362.0 539.0,369.0 C539.0,376.0 539.0,383.0 539.0,393.8 C539.0,404.5 539.0,419.0 458.0,448.0"/>
+<rect class="fa-lbg" x="495.0" y="294.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="539.0" y="308.0" text-anchor="middle">end-ui-mode</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M408.0,448.0 C408.0,419.0 408.0,406.8 408.0,396.5 C408.0,386.3 408.0,378.2 408.0,368.6 C408.0,359.0 408.0,348.0 385.0,326.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M408.0,448.0 C408.0,419.0 408.0,406.8 408.0,396.5 C408.0,386.3 408.0,378.2 408.0,368.6 C408.0,359.0 408.0,348.0 385.0,326.0"/>
+<rect class="fa-lbg" x="298.0" y="370.0" width="219" height="20" rx="4"/>
+<text class="fa-gd" x="407.5" y="384.0" text-anchor="middle">[nested ? ui_owner : !at_stored]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M509.0,448.0 C605.0,419.0 605.0,404.5 605.0,393.8 C605.0,383.0 605.0,376.0 605.0,369.0 C605.0,362.0 605.0,355.0 605.0,336.8 C605.0,318.7 605.0,289.3 605.0,270.0 C605.0,250.7 605.0,241.3 605.0,232.0 C605.0,222.7 605.0,213.3 605.0,201.4 C605.0,189.5 605.0,175.0 557.0,146.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M509.0,448.0 C605.0,419.0 605.0,404.5 605.0,393.8 C605.0,383.0 605.0,376.0 605.0,369.0 C605.0,362.0 605.0,355.0 605.0,336.8 C605.0,318.7 605.0,289.3 605.0,270.0 C605.0,250.7 605.0,241.3 605.0,232.0 C605.0,222.7 605.0,213.3 605.0,201.4 C605.0,189.5 605.0,175.0 557.0,146.0"/>
+</g>
+<circle class="fa-dot" cx="473" cy="32" r="6"/>
+<g class="fa-state fa-initial fa-sub" data-id="free" data-child="d3-camera-edge-pan">
+<rect x="347" y="84" width="252" height="62" rx="31"/>
+<text x="473" y="111" text-anchor="middle">Player controls the camera</text>
+<text class="fa-child" x="473" y="129" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="animating">
+<rect x="243" y="282" width="213" height="44" rx="22"/>
+<text x="349.5" y="309" text-anchor="middle">Camera flight running</text>
+</g>
+<g class="fa-state fa-choice" data-id="return">
+<rect x="307" y="448" width="252" height="44" rx="22"/>
+<text x="433" y="475" text-anchor="middle">Decide whether to fly back</text>
+</g>
+</g></svg>

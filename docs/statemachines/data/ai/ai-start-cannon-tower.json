@@ -1,0 +1,335 @@
+{
+  "id": "ai-start-cannon-tower",
+  "title": "AI method 0x42 Cannon Tower (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Pick callback of computer player method 0x42: fire the cannon tower of the residence. It buys object 0x256 when missing, requests the tower slot once, and otherwise picks a disliked building as target and checks the shot.",
+  "stateVar": "entity+0x1cc bit 0x80000000",
+  "sources": [
+    {
+      "function": "ai_StartCannonTower",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartCannonTower.c",
+      "module": "GOLDTL",
+      "va": "0x0048e5b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "a0",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x42."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(2, 5, 0x1e, 4, entity) finds the building."
+    },
+    {
+      "name": "has_0x256",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building contains object 0x256."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(0x42, entity, 1, ...)."
+    },
+    {
+      "name": "slot_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_LookupSlot170ByKey(building id) != 0."
+    },
+    {
+      "name": "flag_31",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80000000 of entity+0x1cc."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindEntityInFavorRange(kind 6, filter 0xe07c43b4/1, 0..gm_RandomMod(0x20)+0x20) finds a target that resolves."
+    },
+    {
+      "name": "shot_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ComputeCannonShot(entity, tower, target) != 0."
+    },
+    {
+      "name": "slot_requested",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The call sent the slot request (cm_RequestChangeBits and cm_SendSlotAddNCta)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartCannonTower. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartCannonTower()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Not kind 3, parent 0 or 0x42?",
+      "kind": "choice",
+      "doc": "The cannon tower serves only itself and is not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+    },
+    {
+      "id": "c-building",
+      "label": "Category 0x1e building?",
+      "kind": "choice",
+      "doc": "The tower belongs to the actor's category 0x1e building (the residence)."
+    },
+    {
+      "id": "c-object",
+      "label": "Object 0x256 present?",
+      "kind": "choice",
+      "doc": "Object 0x256 is the cannon tower. Without it the actor first has to buy it."
+    },
+    {
+      "id": "c-buy",
+      "label": "Delegate: buy object 0x256",
+      "doc": "m1 = {type 2, 0x256, 1, f 0.22}, m2 = {type 4, building id, 1}, request code 1.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-slot",
+      "label": "Tower slot registered?",
+      "kind": "choice",
+      "doc": "A built tower must be registered in the slot table once before it can fire."
+    },
+    {
+      "id": "c-target",
+      "label": "Target found?",
+      "kind": "choice",
+      "doc": "The actor aims at a building of an entity it dislikes."
+    },
+    {
+      "id": "c-shot",
+      "label": "Shot possible?",
+      "kind": "choice",
+      "doc": "The shot is computed in advance. It must be possible from the tower to the target."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x42 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "slot_requested = 0"
+      ],
+      "src": "ai_StartCannonTower.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "slot_requested = 0"
+      ],
+      "src": "ai_StartCannonTower.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "slot_requested = 0"
+      ],
+      "src": "ai_StartCannonTower.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "kind3 || (a0 != 0x42 && a0 != 0)",
+      "returns": "0",
+      "src": "ai_StartCannonTower.c:53",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-building",
+      "src": "ai_StartCannonTower.c:53",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "!building_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "returns": "0",
+      "src": "ai_StartCannonTower.c:60",
+      "doc": "The actor does not own the building this action needs."
+    },
+    {
+      "from": "c-building",
+      "to": "c-object",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "src": "ai_StartCannonTower.c:63",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-object",
+      "to": "c-buy",
+      "guard": "!has_0x256",
+      "src": "ai_StartCannonTower.c:64",
+      "doc": "The tower is not built yet, so the actor plans to buy it."
+    },
+    {
+      "from": "c-object",
+      "to": "c-slot",
+      "calls": [
+        "gm_LookupSlot170ByKey"
+      ],
+      "src": "ai_StartCannonTower.c:79",
+      "doc": "The residence already has its cannon (object 0x256), so the character need not buy one."
+    },
+    {
+      "from": "c-buy",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartCannonTower.c:71",
+      "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
+    },
+    {
+      "from": "c-buy",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "r is 0 here and is returned through the result label.",
+      "src": "ai_StartCannonTower.c:77"
+    },
+    {
+      "from": "c-slot",
+      "to": "rejected",
+      "guard": "!slot_exists && !flag_31",
+      "actions": [
+        "slot_requested = 1"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_SendSlotAddNCta"
+      ],
+      "returns": "0",
+      "doc": "Requests bit 0x80000000 at offset 0x1e8 with width 4 and sends the slot add request. Returns 0 this turn.",
+      "src": "ai_StartCannonTower.c:80"
+    },
+    {
+      "from": "c-slot",
+      "to": "c-target",
+      "src": "ai_StartCannonTower.c:85",
+      "doc": "The tower is registered and ready."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_found",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_RandomMod",
+        "gm_ResolveEntityById"
+      ],
+      "returns": "0",
+      "src": "ai_StartCannonTower.c:88",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-target",
+      "to": "c-shot",
+      "src": "ai_StartCannonTower.c:88",
+      "doc": "A target building is chosen."
+    },
+    {
+      "from": "c-shot",
+      "to": "rejected",
+      "guard": "!shot_ok",
+      "calls": [
+        "gm_ComputeCannonShot"
+      ],
+      "returns": "0",
+      "src": "ai_StartCannonTower.c:95",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-shot",
+      "to": "selected",
+      "actions": [
+        "ret = 0x42"
+      ],
+      "doc": "The character will fire its cannon at the disliked owner's building. first = {type 4, tower id}, second = {type 4, target building id}.",
+      "src": "ai_StartCannonTower.c:98"
+    }
+  ],
+  "notes": [
+    "The guard reads bit 0x80000000 at +0x1cc while the request names offset 0x1e8 (line 79 against line 80). Which field the server changes was not verified, so flag_31 stays an input.",
+    "The third argument is not tested in this callback."
+  ]
+}

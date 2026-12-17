@@ -1,0 +1,186 @@
+{
+  "id": "server-save-relay",
+  "title": "Savegame relay to one client",
+  "level": 3,
+  "parent": "server-main-thread-phases",
+  "subsystem": "server",
+  "kind": "protocol",
+  "summary": "For each slot with flag 4 the server sends the uploaded savegame: one command 8 with the total size, then one command 9 with 0x80 bytes per loop pass. The slot's offset in srv_DownloadState.slots tracks the progress. Flag 4 is cleared when the offset reaches the total size.",
+  "stateVar": "srv_DownloadState.slots[n], slot flag 0x4",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 384,
+      "doc": "srv_DownloadState.total_size."
+    },
+    {
+      "name": "put_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "srv_PutConnSCommand did not return -1."
+    },
+    {
+      "name": "progress",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "srv_DownloadState.slots[n]. 0xffffffff means the size command was not sent yet."
+    },
+    {
+      "name": "chunks",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Command 9 packets queued."
+    },
+    {
+      "name": "flag4",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x4 of the slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "Send loop pass",
+      "doc": "One pass of the send loop reaches this client."
+    },
+    {
+      "id": "io-fail",
+      "label": "srv_LoadBuf or ProcessSendData returned -1",
+      "doc": "A client connection failed during the send loop."
+    }
+  ],
+  "initial": "announce",
+  "states": [
+    {
+      "id": "announce",
+      "label": "Size not sent",
+      "value": "0xffffffff",
+      "doc": "The client has not been told the size of the savegame yet."
+    },
+    {
+      "id": "streaming",
+      "label": "Sending chunks",
+      "doc": "The client receives the savegame in 128 byte pieces, one per loop pass."
+    },
+    {
+      "id": "done",
+      "label": "Relay complete",
+      "doc": "Flag 4 cleared.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "cleanup_and_exit",
+      "kind": "final",
+      "doc": "A connection or buffer failure ended the server thread."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "announce",
+      "to": "streaming",
+      "event": "pass",
+      "guard": "put_ok",
+      "actions": [
+        "progress = 0"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The client is told how large the world file is that it will receive. Command 8: byte 3 = 0xff, dword 4 = 0xffffffff, dword 0xc = 0, dword 0x10 = total_size.",
+      "src": "server.c:499"
+    },
+    {
+      "from": "announce",
+      "to": "failed",
+      "event": "pass",
+      "src": "server.c:506",
+      "doc": "The size message could not be queued to the client."
+    },
+    {
+      "from": "streaming",
+      "to": "done",
+      "event": "pass",
+      "guard": "put_ok && progress + 0x80 >= total",
+      "actions": [
+        "progress += 0x80",
+        "chunks++",
+        "flag4 = 0"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:534",
+      "doc": "The last chunk is queued and the client has the whole savegame."
+    },
+    {
+      "from": "streaming",
+      "to": "streaming",
+      "event": "pass",
+      "guard": "put_ok",
+      "actions": [
+        "progress += 0x80",
+        "chunks++"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "Command 9 with 0x80 bytes from buffer + offset at packet offset 0x10.",
+      "src": "server.c:522"
+    },
+    {
+      "from": "streaming",
+      "to": "done",
+      "event": "pass",
+      "guard": "progress >= total",
+      "actions": [
+        "flag4 = 0"
+      ],
+      "doc": "The put failed but the offset already covers total_size. Only possible when total_size is 0.",
+      "src": "server.c:534"
+    },
+    {
+      "from": "streaming",
+      "to": "streaming",
+      "event": "pass",
+      "doc": "Log \"Error is not critical!\". The same chunk is sent again on the next pass.",
+      "src": "server.c:525"
+    },
+    {
+      "from": "announce",
+      "to": "failed",
+      "event": "io-fail",
+      "src": "server.c:546",
+      "doc": "A connection failed during the relay."
+    },
+    {
+      "from": "streaming",
+      "to": "failed",
+      "event": "io-fail",
+      "src": "server.c:546",
+      "doc": "A connection failed during the relay."
+    }
+  ],
+  "notes": [
+    "The loop does not test srv_ShutdownRequested.",
+    "One chunk per slot is queued per pass, and each pass sleeps 30 ms (see server-transfer-sleep-throttle for SERVERDE).",
+    "When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (server.c:570).",
+    "The comparison with total_size is unsigned in the code."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "ui-d2-control-animation-state",
+  "title": "Control animation run flag",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Per animation slot run flag of a control of kind 4. Mode 0 rewinds and stops the animation, mode 1 jumps to the last frame and marks it running.",
+  "stateVar": "d2_AnimationSlots[control.value_088].running",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetControlAnimationState.c",
+      "function": "d2_SetControlAnimationState",
+      "module": "GOLDTL",
+      "va": "0x00473030",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slotOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Control index is at most 0x400 and the control kind is 4."
+    },
+    {
+      "name": "lastFrame",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 255,
+      "doc": "seq[0x16] - 1 of the animation slot."
+    },
+    {
+      "name": "frame",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_AnimationSlots[n].frame."
+    }
+  ],
+  "events": [
+    {
+      "id": "mode0",
+      "label": "d2_SetControlAnimationState(slot, 0)",
+      "doc": "A caller asks to stop and rewind the control animation."
+    },
+    {
+      "id": "mode1",
+      "label": "d2_SetControlAnimationState(slot, 1)",
+      "doc": "A caller asks to jump the control animation to its end and run it."
+    }
+  ],
+  "initial": "stopped",
+  "states": [
+    {
+      "id": "stopped",
+      "label": "running = 0",
+      "value": "0",
+      "doc": "The animated control is rewound to its first frame and stands still."
+    },
+    {
+      "id": "running",
+      "label": "running = 1",
+      "value": "1",
+      "doc": "The animated control was put on its last frame and is marked as playing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "stopped",
+      "event": "mode0",
+      "guard": "slotOk",
+      "actions": [
+        "frame = 0"
+      ],
+      "src": "d2_SetControlAnimationState.c:33",
+      "doc": "Game code resets an animated UI control, for example when a dialog is rebuilt."
+    },
+    {
+      "from": "*",
+      "to": "running",
+      "event": "mode1",
+      "guard": "slotOk",
+      "actions": [
+        "frame = lastFrame"
+      ],
+      "src": "d2_SetControlAnimationState.c:37",
+      "doc": "Game code switches an animated UI control to its end position and marks it active."
+    }
+  ],
+  "notes": [
+    "Other mode values change nothing. Only a GOLDTL address is recorded for this function."
+  ]
+}

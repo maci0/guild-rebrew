@@ -1,0 +1,299 @@
+{
+  "id": "ai-start-ehrerbietung",
+  "title": "AI Ehrerbietung (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of the computer player method Ehrerbietung (pay homage). It needs an owned category 0x1f building holding object 0x276 and a ranked target, and stakes 2 to 7 of the actor's action points (+0x194).",
+  "sources": [
+    {
+      "function": "ai_StartEhrerbietung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c",
+      "module": "GOLDTL",
+      "va": "0x004abe20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag_20",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of the byte at entity+0x1cc."
+    },
+    {
+      "name": "x194",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "doc": "Action points of the actor (field +0x194)."
+    },
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x47."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "stat_level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_CheckStatLevel(entity, 0xe)."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An owned category 0x1f building holds object 0x276."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "gm_RandomMod(min(action points, 8))."
+    },
+    {
+      "name": "stake",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to result+0x10: max(rnd, 2)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartEhrerbietung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartEhrerbietung()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-flag",
+      "label": "Flag 0x20 clear?",
+      "kind": "choice",
+      "doc": "Bit 0x20 at +0x1cc marks that the actor has already paid homage (set elsewhere, not traced)."
+    },
+    {
+      "id": "c-x194",
+      "label": "2 action points?",
+      "kind": "choice",
+      "doc": "Paying homage costs at least 2 action points (+0x194)."
+    },
+    {
+      "id": "c-parent",
+      "label": "Parent 0 or 0x47?",
+      "kind": "choice",
+      "doc": "The method serves only itself (0x47) and the top-level loop."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level, has stat 0xe, not kind 3?",
+      "kind": "choice",
+      "doc": "The actor needs skill 0xe and must not be entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+    },
+    {
+      "id": "c-building",
+      "label": "Building with object 0x276?",
+      "kind": "choice",
+      "doc": "Homage is paid from an own category 0x1f building that holds object 0x276."
+    },
+    {
+      "id": "c-target",
+      "label": "Target found?",
+      "kind": "choice",
+      "doc": "The recipient is drawn from the ranked relations of the actor."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x45)",
+      "value": "0x45",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartEhrerbietung.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartEhrerbietung.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartEhrerbietung.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-flag",
+      "to": "rejected",
+      "guard": "flag_20",
+      "calls": [
+        "gm_CheckStatLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartEhrerbietung.c:30",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-flag",
+      "to": "c-x194",
+      "src": "ai_StartEhrerbietung.c:30",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-x194",
+      "to": "rejected",
+      "guard": "x194 < 2",
+      "returns": "0",
+      "src": "ai_StartEhrerbietung.c:33",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-x194",
+      "to": "c-parent",
+      "src": "ai_StartEhrerbietung.c:33",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-parent",
+      "to": "rejected",
+      "guard": "a1 != 0x47 && a1 != 0",
+      "returns": "0",
+      "src": "ai_StartEhrerbietung.c:36",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-parent",
+      "to": "c-pre",
+      "src": "ai_StartEhrerbietung.c:36",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "busy != 0 || stat_level == 0 || kind3",
+      "returns": "0",
+      "src": "ai_StartEhrerbietung.c:39",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-building",
+      "src": "ai_StartEhrerbietung.c:39",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "!building_found",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "returns": "0",
+      "src": "ai_StartEhrerbietung.c:67",
+      "doc": "The actor does not own the building this action needs."
+    },
+    {
+      "from": "c-building",
+      "to": "c-target",
+      "src": "ai_StartEhrerbietung.c:67",
+      "doc": "A suitable building exists and a recipient is looked for."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_found",
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartEhrerbietung.c:48",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-target",
+      "to": "selected",
+      "actions": [
+        "stake = max(rnd, 2)",
+        "ret = 0x45"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}.",
+      "src": "ai_StartEhrerbietung.c:60"
+    }
+  ],
+  "notes": [
+    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (line 36 against line 64). It is registered in ai_RegisterSocialMethods.c:155 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.",
+    "The target search runs for the first matching building only; a failed search returns 0 without trying other buildings."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "ai-run-graveyard-owner",
+  "title": "Run: graveyard owner powers",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x3d for the owner of the graveyard. Field d of the first order selects one of four dark powers aimed at the building named in field c: Heimsuchung (haunting), necromancer fog, Hauch des Verfalls (breath of decay) or a death pact.",
+  "sources": [
+    {
+      "function": "ai_RunGraveyardOwner",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunGraveyardOwner.c",
+      "module": "GOLDTL",
+      "va": "0x0048fdd0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunDeathPact",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunDeathPact.c",
+      "module": "GOLDTL",
+      "va": "0x0048fba0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "home_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building named in the order resolves."
+    },
+    {
+      "name": "power",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field d of the first order.",
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "0 Heimsuchung",
+        "1": "1 Necromancer fog",
+        "2": "2 Hauch des Verfalls",
+        "3": "3 Death pact"
+      }
+    },
+    {
+      "name": "sent",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The selected send routine returned nonzero."
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunGraveyardOwner()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "haunting",
+      "label": "Heimsuchung sent",
+      "doc": "Ghosts are sent to haunt the building."
+    },
+    {
+      "id": "fog",
+      "label": "Necromancer fog sent",
+      "doc": "A necromancer's fog is laid on the building."
+    },
+    {
+      "id": "decay",
+      "label": "Hauch des Verfalls sent",
+      "doc": "The breath of decay is sent to the building."
+    },
+    {
+      "id": "death-pact",
+      "label": "Death pact sent",
+      "doc": "Action message 0x8a with actor, graveyard and the id from the second order."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "!home_ok || power > 3",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The target building is gone or the power is unknown.",
+      "src": "ai_RunGraveyardOwner.c:24"
+    },
+    {
+      "from": "*",
+      "to": "haunting",
+      "event": "run",
+      "guard": "power == 0 && sent",
+      "actions": [
+        "ret = 0x3d",
+        "msg = 0"
+      ],
+      "calls": [
+        "ai_SendHeimsuchung"
+      ],
+      "returns": "0x3d",
+      "doc": "The graveyard owner sends a haunting.",
+      "src": "ai_RunGraveyardOwner.c:27"
+    },
+    {
+      "from": "*",
+      "to": "fog",
+      "event": "run",
+      "guard": "power == 1 && sent",
+      "actions": [
+        "ret = 0x3d",
+        "msg = 0"
+      ],
+      "calls": [
+        "ai_SendNecromancerFog"
+      ],
+      "returns": "0x3d",
+      "doc": "The graveyard owner calls the fog.",
+      "src": "ai_RunGraveyardOwner.c:29"
+    },
+    {
+      "from": "*",
+      "to": "decay",
+      "event": "run",
+      "guard": "power == 2 && sent",
+      "actions": [
+        "ret = 0x3d",
+        "msg = 0"
+      ],
+      "calls": [
+        "ai_SendHauchDesVerfalls"
+      ],
+      "returns": "0x3d",
+      "doc": "The graveyard owner lets the building decay.",
+      "src": "ai_RunGraveyardOwner.c:31"
+    },
+    {
+      "from": "*",
+      "to": "death-pact",
+      "event": "run",
+      "guard": "power == 3",
+      "actions": [
+        "ret = 0x3d",
+        "msg = 0x8a"
+      ],
+      "calls": [
+        "ai_RunDeathPact",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x3d",
+      "doc": "The graveyard owner seals a death pact. This path cannot fail.",
+      "src": "ai_RunGraveyardOwner.c:33"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The dark power does not strike, because the routine that should send it refused. Nothing happens to the building.",
+      "src": "ai_RunGraveyardOwner.c:27"
+    }
+  ],
+  "notes": [
+    "The return values of the three send routines are passed through unchanged; they are assumed to be 0x3d or 0 like ai_RunDeathPact. They are not covered by this machine.",
+    "ai_RunDeathPact (GOLDTL 0x0048fba0) has no branch and is documented here."
+  ]
+}

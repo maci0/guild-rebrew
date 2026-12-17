@@ -1,0 +1,254 @@
+{
+  "id": "dice-game-state",
+  "title": "Tavern dice game state",
+  "level": 3,
+  "parent": "map-game-rules-games",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of gm_UpdateDiceGameState looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.",
+  "stateVar": "game + 8",
+  "sources": [
+    {
+      "function": "gm_UpdateDiceGameState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c",
+      "module": "GOLDTL",
+      "va": "0x00493000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "l_triple",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 18,
+      "doc": "Sum of the three left dice if all three are equal, else 0."
+    },
+    {
+      "name": "r_triple",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 18,
+      "doc": "Sum of the three right dice if all three are equal, else 0."
+    },
+    {
+      "name": "left",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 40,
+      "doc": "Sum of the dice the left side has thrown (count at +0x10, values from +0x18)."
+    },
+    {
+      "name": "right",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 40,
+      "doc": "Sum of the dice the right side has thrown (count at +0x34, values from +0x3c)."
+    },
+    {
+      "name": "l_status",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not started",
+        "1": "first stake",
+        "2": "raised",
+        "3": "stands",
+        "4": "gave up"
+      },
+      "min": 0,
+      "max": 4,
+      "doc": "Stage of the left side at +0x28, stepped by dice-game-player-stage. This function tests 3 and 4."
+    },
+    {
+      "name": "r_status",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not started",
+        "1": "first stake",
+        "2": "raised",
+        "3": "stands",
+        "4": "gave up"
+      },
+      "min": 0,
+      "max": 4,
+      "doc": "Stage of the right side at +0x4c, stepped by dice-game-player-stage. This function tests 3 and 4."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "gm_UpdateDiceGameState(game)",
+      "doc": "The dice dialog calls it after each throw or decision."
+    }
+  ],
+  "initial": "s1",
+  "states": [
+    {
+      "id": "s1",
+      "label": "1 Opening throw",
+      "value": "1",
+      "doc": "Start of a game. The next call moves on to the evaluation of the opening throws."
+    },
+    {
+      "id": "s2",
+      "label": "2 Evaluate opening throws",
+      "value": "2",
+      "doc": "Both sides have thrown three dice. A triple can decide the game at once."
+    },
+    {
+      "id": "s3",
+      "label": "3 Left side to act",
+      "value": "3",
+      "machine": "dice-game-player-stage",
+      "doc": "The left side may throw another die, stand or give up. The child machine holds the stages of one side."
+    },
+    {
+      "id": "s4",
+      "label": "4 Right side to act",
+      "value": "4",
+      "machine": "dice-game-player-stage",
+      "doc": "The right side may throw another die, stand or give up. The child machine holds the stages of one side."
+    },
+    {
+      "id": "s5",
+      "label": "5 Left side wins",
+      "value": "5",
+      "kind": "final",
+      "doc": "Result state. The function leaves it unchanged. Read as a win of the left side because a higher left triple and a right total above 17 lead here."
+    },
+    {
+      "id": "s6",
+      "label": "6 Right side wins",
+      "value": "6",
+      "kind": "final",
+      "doc": "Result state. The function leaves it unchanged. Read as a win of the right side because a right triple and a left total above 17 lead here."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "update",
+      "doc": "The opening throws are done and get evaluated on the next call.",
+      "src": "gm_UpdateDiceGameState.c:17"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "update",
+      "guard": "l_triple > r_triple",
+      "doc": "The left side threw the higher triple and wins outright.",
+      "src": "gm_UpdateDiceGameState.c:27"
+    },
+    {
+      "from": "s2",
+      "to": "s6",
+      "event": "update",
+      "guard": "r_triple > 0",
+      "doc": "The right side threw a triple at least as high and wins outright.",
+      "src": "gm_UpdateDiceGameState.c:31"
+    },
+    {
+      "from": "s2",
+      "to": "s6",
+      "event": "update",
+      "guard": "l_status == 4",
+      "doc": "The left side is out (status 4), so the right side wins.",
+      "src": "gm_UpdateDiceGameState.c:35"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "update",
+      "guard": "r_status == 4",
+      "doc": "The right side is out (status 4), so the left side wins.",
+      "src": "gm_UpdateDiceGameState.c:39"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "update",
+      "doc": "No triple: play continues with the left side.",
+      "src": "gm_UpdateDiceGameState.c:39"
+    },
+    {
+      "from": "s3",
+      "to": "s6",
+      "event": "update",
+      "guard": "left > 17 || l_status == 4",
+      "doc": "The left side went above 17 or is out and loses.",
+      "src": "gm_UpdateDiceGameState.c:49"
+    },
+    {
+      "from": "s3",
+      "to": "s6",
+      "event": "update",
+      "guard": "l_status == 3 && r_status == 3 && left <= right",
+      "doc": "Both sides stand: the right total is at least the left total, so the right side wins ties.",
+      "src": "gm_UpdateDiceGameState.c:53"
+    },
+    {
+      "from": "s3",
+      "to": "s5",
+      "event": "update",
+      "guard": "l_status == 3 && r_status == 3",
+      "doc": "Both sides stand and the left total is higher.",
+      "src": "gm_UpdateDiceGameState.c:53"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "update",
+      "doc": "The turn passes to the right side.",
+      "src": "gm_UpdateDiceGameState.c:56"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "update",
+      "guard": "right > 17 || r_status == 4",
+      "doc": "The right side went above 17 or is out and loses.",
+      "src": "gm_UpdateDiceGameState.c:60"
+    },
+    {
+      "from": "s4",
+      "to": "s6",
+      "event": "update",
+      "guard": "l_status == 3 && r_status == 3 && left <= right",
+      "doc": "Both sides stand: the right side wins with an equal or higher total.",
+      "src": "gm_UpdateDiceGameState.c:64"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "update",
+      "guard": "l_status == 3 && r_status == 3",
+      "doc": "Both sides stand and the left total is higher.",
+      "src": "gm_UpdateDiceGameState.c:64"
+    },
+    {
+      "from": "s4",
+      "to": "s3",
+      "event": "update",
+      "doc": "The turn passes back to the left side.",
+      "src": "gm_UpdateDiceGameState.c:67"
+    }
+  ],
+  "notes": [
+    "Which side is the player is not visible in this function; left and right follow the field order (+0x10 block, then +0x34 block).",
+    "The status fields are the player stages written by gm_ExecuteDiceStage (see dice-game-player-stage). The names stands and gave up follow from how stages 3 and 4 end the game; no string confirms them.",
+    "Other writers of game + 8, such as gm_AdvanceDiceStage and gm_ExecuteDiceStage, are covered by dice-game-player-stage or lie outside this file set."
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "id": "action-heimsuchung",
+  "title": "Heimsuchung (haunting) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x88, Heimsuchung (a Friedhof character haunts a building). State changes go through cm_SendSetHE and each call first waits for the pending command. The haunter walks to the target building (0 to 2), the haunting is announced and a wait is scheduled (2 to 3), the haunter walks home (3 to 4), is released (4 to 5) and the action ends (5 to -1).",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunHeimsuchung.c",
+      "function": "he_RunHeimsuchung",
+      "module": "GOLDTL",
+      "va": "0x005784d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x88.c",
+      "function": "he_StartAction0x88",
+      "module": "GOLDTL",
+      "va": "0x00578380",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_NotifyHeimsuchung.c",
+      "function": "he_NotifyHeimsuchung",
+      "module": "GOLDTL",
+      "va": "0x005b2ee0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "haunter_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb4) finds the haunting character."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of action->flags (+0x78) is set, or pending_command_id is not -1 and its command has not completed."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) finds the target building."
+    },
+    {
+      "name": "moving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x128 of the haunter's character instance is nonzero (still walking)."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The haunter has a home building."
+    },
+    {
+      "name": "victim_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb0) finds the victim."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Start only: another kind 0x88 action of the same house targets the same victim (+0xb0)."
+    },
+    {
+      "name": "notified",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_NotifyHeimsuchung was called."
+    },
+    {
+      "name": "slot_held",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The haunter is assigned to this action through he_AssignActionSlot."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartAction0x88(action)",
+      "doc": "Start handler of kind 0x88."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunHeimsuchung(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Depart",
+      "value": "0",
+      "doc": "The haunter is about to leave for the target building."
+    },
+    {
+      "id": "s2",
+      "label": "2 Walking to target",
+      "value": "2",
+      "doc": "The haunter is on the way to the target building."
+    },
+    {
+      "id": "s3",
+      "label": "3 Haunting",
+      "value": "3",
+      "doc": "Entered with +0x52 = now + 24 hours when the victim exists, otherwise now."
+    },
+    {
+      "id": "s4",
+      "label": "4 Walking home",
+      "value": "4",
+      "doc": "The haunting is over and the haunter walks back to its home building."
+    },
+    {
+      "id": "s5",
+      "label": "5 Done",
+      "value": "5",
+      "doc": "The haunter is back home and released; the next call ends the action."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Ending",
+      "value": "-1",
+      "doc": "The haunting is finished or was cancelled; the next call releases the haunter and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The haunting is over or was never started, and the action no longer exists. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "ending",
+      "event": "start",
+      "guard": "duplicate",
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_SendSetHE",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "Duplicate haunting: cm_SendSetHE(-1) and message 0x5fa with text 0x4096 to the house.",
+      "src": "he_StartAction0x88.c:28"
+    },
+    {
+      "from": "created",
+      "to": "ending",
+      "event": "start",
+      "guard": "!duplicate && !haunter_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "No haunting character was chosen, so the haunting ends before it begins. +0xb4 is -1: cm_SendSetHE(-1).",
+      "src": "he_StartAction0x88.c:44"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "guard": "!duplicate && haunter_found",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "gm_ModifyHealth"
+      ],
+      "doc": "First call at now + 1 minute, cm_SendSetHE(0), and the house entity pays action points: gm_ModifyHealth(house entity, -(+0xb8)).",
+      "src": "he_StartAction0x88.c:47"
+    },
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!haunter_found",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_FreeAction"
+      ],
+      "doc": "Checked first on every call, in every state.",
+      "src": "he_RunHeimsuchung.c:30"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Release the haunter from the action and free the record.",
+      "src": "he_RunHeimsuchung.c:36"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "blocked",
+      "doc": "A state change sent earlier has not been confirmed yet, so this call does nothing.",
+      "src": "he_RunHeimsuchung.c:40"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "blocked",
+      "doc": "A state change sent earlier has not been confirmed yet, so this call does nothing.",
+      "src": "he_RunHeimsuchung.c:40"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "blocked",
+      "doc": "A state change sent earlier has not been confirmed yet, so this call does nothing.",
+      "src": "he_RunHeimsuchung.c:40"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "blocked",
+      "doc": "A state change sent earlier has not been confirmed yet, so this call does nothing.",
+      "src": "he_RunHeimsuchung.c:40"
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "tick",
+      "guard": "blocked",
+      "doc": "A state change sent earlier has not been confirmed yet, so this call does nothing.",
+      "src": "he_RunHeimsuchung.c:40"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!target_found",
+      "actions": [
+        "slot_held = 1"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "gm_StartFilteredEntitySearch",
+        "cm_SendSetHE"
+      ],
+      "doc": "The target building no longer exists, so the haunting is called off before the haunter leaves.",
+      "src": "he_RunHeimsuchung.c:57"
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "tick",
+      "guard": "target_found",
+      "actions": [
+        "slot_held = 1"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "ch_StartMovement",
+        "cm_SendSetHE"
+      ],
+      "doc": "Assign the haunter to the action, start the walk to the target (tag \"HEIMSUCHUNG\", movement id kept at +0xbc), cm_SendSetHE(2). The command id is not stored on this path.",
+      "src": "he_RunHeimsuchung.c:62"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "moving",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Still walking: retry in 4 minutes, cm_SendSetHE(2).",
+      "src": "he_RunHeimsuchung.c:69"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!moving && target_found",
+      "actions": [
+        "notified = victim_found"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime",
+        "he_NotifyHeimsuchung",
+        "cm_SendSetHE"
+      ],
+      "doc": "Arrived. With a victim: +0x52 = now + 24 hours and he_NotifyHeimsuchung(house slot, victim, end time). cm_SendSetHE(3).",
+      "src": "he_RunHeimsuchung.c:83"
+    },
+    {
+      "from": "s2",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!moving && !target_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The haunter arrived but the target building is gone, so the haunting is called off.",
+      "src": "he_RunHeimsuchung.c:87"
+    },
+    {
+      "from": "s3",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!has_home",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The haunter has no home building to return to, so the action ends here.",
+      "src": "he_RunHeimsuchung.c:92"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "has_home",
+      "calls": [
+        "ch_StartMovement",
+        "cm_SendSetHE"
+      ],
+      "doc": "Walk to the home building, cm_SendSetHE(4).",
+      "src": "he_RunHeimsuchung.c:103"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!has_home",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The haunter lost its home building while walking back, so the action ends.",
+      "src": "he_RunHeimsuchung.c:108"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "has_home && moving",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Still walking: retry in 4 minutes.",
+      "src": "he_RunHeimsuchung.c:113"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "tick",
+      "guard": "has_home && !moving",
+      "actions": [
+        "slot_held = 0"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "cm_SendSetHE"
+      ],
+      "doc": "Release the haunter, cm_SendSetHE(5), and add max(1, (+0xb8) >> 1) + 1 to the day field of the +0x52 time.",
+      "src": "he_RunHeimsuchung.c:118"
+    },
+    {
+      "from": "s5",
+      "to": "ending",
+      "event": "tick",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Nothing is left to do; the action asks to be ended.",
+      "src": "he_RunHeimsuchung.c:126"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The haunting is called off before the haunter sets out. Code outside this function writes -1 or -2: he_AssignActionSlot sends -1 when the haunter is taken off the action, the scheduler writes -2 when the acting house is gone.",
+      "src": "he_RunHeimsuchung.c:34"
+    },
+    {
+      "from": "s2",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The haunting is called off while the haunter walks to the target building. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone).",
+      "src": "he_RunHeimsuchung.c:34"
+    },
+    {
+      "from": "s3",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The haunting is cut short while it is under way. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone).",
+      "src": "he_RunHeimsuchung.c:34"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The action is cancelled while the haunter walks home. Code outside this function writes -1 (haunter taken off the action) or -2 (acting house gone).",
+      "src": "he_RunHeimsuchung.c:34"
+    }
+  ],
+  "notes": [
+    "cm_SendSetHE(n, action) is a network command; the new action_state arrives when the command completes. The machine applies it at once and folds the wait into the blocked input.",
+    "State value 1 is never written or handled.",
+    "State 0 also returns when cm_GetCommandStatus(-1) is 0 (he_RunHeimsuchung.c:50); what that call reports for id -1 was not traced.",
+    "he_StartAction0x88 returns without doing anything when bit 4 of flags is set.",
+    "In the ending state he_AssignActionSlot(0, 0, haunter, action) is called with the action pointer, as in state 0, before the free (line 35).",
+    "GOLD has no he_RunHeimsuchung entry in functions.tsv; GOLDDETL 0x0055e3a0 and GOLDTL 0x005784d0 are RELOC."
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "id": "app-io-directinput-devices",
+  "title": "DirectInput device setup and acquisition",
+  "level": 3,
+  "parent": "app-io-input-frame-poll",
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "io_InitDirectInputMouse creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c",
+      "function": "io_InitDirectInputMouse",
+      "module": "GOLDTL",
+      "va": "0x00411820",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_AcquireKeyboard.c",
+      "function": "io_AcquireKeyboard",
+      "module": "GOLDTL",
+      "va": "0x004117c0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_AcquireMouse.c",
+      "function": "io_AcquireMouse",
+      "module": "GOLDTL",
+      "va": "0x004117f0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
+      "function": "main_WindowProc",
+      "module": "GOLDTL",
+      "va": "0x00538250",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The DirectInput call of the current step succeeded."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument. Bit 2 selects the mouse cooperative level 0xa instead of 5, bit 1 the keyboard level 0x15 instead of 0xa."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Return value of io_InitDirectInputMouse."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Next setup call",
+      "doc": "The next call of the input start-up sequence runs."
+    },
+    {
+      "id": "focus-lost",
+      "label": "Window deactivated",
+      "doc": "The player switched to another program, so the game loses the mouse and keyboard devices."
+    },
+    {
+      "id": "focus-gained",
+      "label": "Window activated",
+      "doc": "The player returned to the game window and the devices are acquired again."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Not created",
+      "doc": "No DirectInput object exists. The game cannot read mouse or keyboard."
+    },
+    {
+      "id": "dinput",
+      "label": "DirectInput object created",
+      "doc": "DirectInput8Create with version 0x800 succeeded (Gold: DirectInputCreateA, version 0x700)."
+    },
+    {
+      "id": "mouse-device",
+      "label": "Mouse device created",
+      "doc": "The system mouse device exists and gets the standard mouse data format."
+    },
+    {
+      "id": "mouse-config",
+      "label": "Mouse configured",
+      "doc": "Cooperative level, no event notification and a buffer of 0x80 events are set, so up to 128 mouse events can pile up between two frames."
+    },
+    {
+      "id": "keyboard-device",
+      "label": "Keyboard device created",
+      "doc": "The first acquire call ran, the start cursor is put at 200, 200 and the wheel total is zeroed. The system keyboard device exists."
+    },
+    {
+      "id": "keyboard-config",
+      "label": "Keyboard configured",
+      "doc": "Data format, cooperative level and a buffer of 0x80 key events are set."
+    },
+    {
+      "id": "acquired",
+      "label": "Devices acquired",
+      "doc": "The game owns mouse and keyboard and the scan code translation table is built. Input can be polled."
+    },
+    {
+      "id": "released",
+      "label": "Devices released",
+      "doc": "The game is in the background and has given the devices back to Windows."
+    },
+    {
+      "id": "failed",
+      "label": "Setup failed",
+      "doc": "A DirectInput call failed. Most failures show a formatted input error naming the call.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "dinput",
+      "event": "step",
+      "guard": "ok",
+      "doc": "The DirectInput interface is available.",
+      "src": "io_InitDirectInputMouse.c:100"
+    },
+    {
+      "from": "none",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "io_FormatInputError"
+      ],
+      "doc": "DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory.",
+      "src": "io_InitDirectInputMouse.c:102"
+    },
+    {
+      "from": "dinput",
+      "to": "mouse-device",
+      "event": "step",
+      "guard": "ok",
+      "doc": "The mouse device was created and its data format set.",
+      "src": "io_InitDirectInputMouse.c:120"
+    },
+    {
+      "from": "dinput",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "io_FormatInputError"
+      ],
+      "doc": "No mouse device or data format.",
+      "src": "io_InitDirectInputMouse.c:121"
+    },
+    {
+      "from": "mouse-device",
+      "to": "mouse-config",
+      "event": "step",
+      "guard": "ok",
+      "doc": "The mouse is configured. A failing cooperative level is only reported; setup continues.",
+      "src": "io_InitDirectInputMouse.c:147"
+    },
+    {
+      "from": "mouse-device",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "io_FormatInputError"
+      ],
+      "doc": "Event notification or buffer size could not be set.",
+      "src": "io_InitDirectInputMouse.c:148"
+    },
+    {
+      "from": "mouse-config",
+      "to": "keyboard-device",
+      "event": "step",
+      "guard": "ok",
+      "calls": [
+        "io_AcquireKeyboard"
+      ],
+      "doc": "The keyboard device was created.",
+      "src": "io_InitDirectInputMouse.c:166"
+    },
+    {
+      "from": "mouse-config",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "io_FormatInputError"
+      ],
+      "doc": "The keyboard could not be opened, so the game cannot read input and the setup fails.",
+      "src": "io_InitDirectInputMouse.c:167"
+    },
+    {
+      "from": "keyboard-device",
+      "to": "keyboard-config",
+      "event": "step",
+      "guard": "ok",
+      "doc": "The keyboard is set up for the game: data format, cooperative level and event buffer were accepted.",
+      "src": "io_InitDirectInputMouse.c:171"
+    },
+    {
+      "from": "keyboard-device",
+      "to": "failed",
+      "event": "step",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
+      "src": "io_InitDirectInputMouse.c:182"
+    },
+    {
+      "from": "keyboard-config",
+      "to": "acquired",
+      "event": "step",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "io_AcquireMouse",
+        "io_BuildKeyTranslateTable"
+      ],
+      "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
+      "src": "io_InitDirectInputMouse.c:193"
+    },
+    {
+      "from": "acquired",
+      "to": "released",
+      "event": "focus-lost",
+      "calls": [
+        "io_AcquireKeyboard",
+        "io_AcquireMouse"
+      ],
+      "doc": "The player switched to another program, so the game stops reading input.",
+      "src": "main_WindowProc.c:454"
+    },
+    {
+      "from": "released",
+      "to": "acquired",
+      "event": "focus-gained",
+      "calls": [
+        "io_AcquireKeyboard",
+        "io_AcquireMouse"
+      ],
+      "doc": "The player came back and input is read again.",
+      "src": "main_WindowProc.c:442"
+    },
+    {
+      "from": "acquired",
+      "to": "acquired",
+      "event": "focus-gained",
+      "doc": "Activation while the devices are already held changes nothing.",
+      "src": "main_WindowProc.c:407"
+    },
+    {
+      "from": "released",
+      "to": "released",
+      "event": "focus-lost",
+      "doc": "A repeated deactivation changes nothing.",
+      "src": "main_WindowProc.c:448"
+    }
+  ],
+  "notes": [
+    "The file's ADDRESS comments list GoldDETL 0x410480 and Gold 0x410770. functions.tsv lists GoldTL 0x411820 as RELOC with the same size as GoldDETL.",
+    "In the reconstructed helpers the names are crossed: io_AcquireKeyboard acquires or unacquires the object stored in io_MouseDevice and io_AcquireMouse the one in io_KeyboardDevice. Both are always called as a pair, so the effect is the same.",
+    "No release of the DirectInput objects is part of these files; shutdown is outside this slice.",
+    "The cooperative level constants are passed as numbers. In the DirectInput headers 5 is exclusive foreground, 0xa is non-exclusive background and 0x15 adds the no-Windows-key bit to exclusive foreground."
+  ]
+}

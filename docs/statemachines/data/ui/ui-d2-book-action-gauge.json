@@ -1,0 +1,174 @@
+{
+  "id": "ui-d2-book-action-gauge",
+  "title": "Book page person slot state",
+  "level": 4,
+  "parent": "ui-d2-worker-roster-book",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "A person slot on a book page (for example in the worker roster) shows who fills a post. Each refresh sets its state: busy while the building runs the related action, assigned when a person is in the slot, empty otherwise.",
+  "stateVar": "g->state",
+  "sources": [
+    {
+      "function": "d2_PopulateBookActionGauge",
+      "file": "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c",
+      "module": "GOLDTL",
+      "va": "0x005b5ce0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, type, 3, building id) found an action whose field +0xb0 + index * 4 is nonzero."
+    },
+    {
+      "name": "has_person",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "g->obj is not null and its byte +8 is nonzero."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_PopulateBookActionGauge(building, gauge, type, index)",
+      "doc": "The book page is drawn or updated."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "0",
+      "doc": "The slot shows the placeholder text and no value."
+    },
+    {
+      "id": "assigned",
+      "label": "Assigned",
+      "value": "1",
+      "doc": "The slot shows the person's title and name."
+    },
+    {
+      "id": "busy",
+      "label": "Busy",
+      "value": "2",
+      "doc": "The slot is blocked by a running action and shows the busy text."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "busy",
+      "event": "refresh",
+      "guard": "action_running",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_SetLabelText"
+      ],
+      "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
+      "src": "d2_PopulateBookActionGauge.c:68"
+    },
+    {
+      "from": "empty",
+      "to": "assigned",
+      "event": "refresh",
+      "guard": "has_person",
+      "calls": [
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText"
+      ],
+      "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
+      "src": "d2_PopulateBookActionGauge.c:80"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "refresh",
+      "calls": [
+        "d2_ClearGauge",
+        "d2_SetLabelText"
+      ],
+      "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
+      "src": "d2_PopulateBookActionGauge.c:88"
+    },
+    {
+      "from": "assigned",
+      "to": "busy",
+      "event": "refresh",
+      "guard": "action_running",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_SetLabelText"
+      ],
+      "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
+      "src": "d2_PopulateBookActionGauge.c:68"
+    },
+    {
+      "from": "assigned",
+      "to": "assigned",
+      "event": "refresh",
+      "guard": "has_person",
+      "calls": [
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText"
+      ],
+      "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
+      "src": "d2_PopulateBookActionGauge.c:80"
+    },
+    {
+      "from": "assigned",
+      "to": "empty",
+      "event": "refresh",
+      "calls": [
+        "d2_ClearGauge",
+        "d2_SetLabelText"
+      ],
+      "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
+      "src": "d2_PopulateBookActionGauge.c:88"
+    },
+    {
+      "from": "busy",
+      "to": "busy",
+      "event": "refresh",
+      "guard": "action_running",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_SetLabelText"
+      ],
+      "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
+      "src": "d2_PopulateBookActionGauge.c:68"
+    },
+    {
+      "from": "busy",
+      "to": "assigned",
+      "event": "refresh",
+      "guard": "has_person",
+      "calls": [
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText"
+      ],
+      "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
+      "src": "d2_PopulateBookActionGauge.c:80"
+    },
+    {
+      "from": "busy",
+      "to": "empty",
+      "event": "refresh",
+      "calls": [
+        "d2_ClearGauge",
+        "d2_SetLabelText"
+      ],
+      "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
+      "src": "d2_PopulateBookActionGauge.c:88"
+    }
+  ],
+  "notes": [
+    "The new state depends only on the two inputs, not on the old state. The busy check wins over an assigned person."
+  ]
+}

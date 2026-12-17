@@ -1,0 +1,305 @@
+{
+  "id": "ui-d2-show-blutrache-dialog",
+  "title": "Theaterstueck (theatre performance) booking dialog, action 0xa0",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "The player books a Theaterstueck (stage play) in the circus tent of the Zigeuner (travelling people). A slider picks one of the building's plays, which costs 2 to 4 action points and starts action 0xa0. While a performance is already booked or running for the building, a progress gauge replaces the slider and both buttons are disabled. The view refreshes every 0x8c game ticks or when the slider moves. The function name d2_ShowBlutracheDialog (blood feud) does not fit.",
+  "stateVar": "he_HasActiveAction0xa0(building), field +0x70",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowBlutracheDialog.c",
+      "function": "d2_ShowBlutracheDialog",
+      "module": "GOLDTL",
+      "va": "0x005e5ea0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_HasActiveAction0xa0(building) returned a record."
+    },
+    {
+      "name": "started",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x70 of the active record is nonzero."
+    },
+    {
+      "name": "slider",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "Slider value, 0 to gm_GetBuildingOptionCount(building) - 1."
+    },
+    {
+      "name": "blockerOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, cost) == 1."
+    },
+    {
+      "name": "idx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Option shown at the last refresh."
+    },
+    {
+      "name": "cost",
+      "role": "internal",
+      "type": "int",
+      "init": 2,
+      "doc": "Action point cost: 2 for options 0 to 3, 3 for 4 to 6, 4 for 7 and above."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Body text id."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Command 0xa0 was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "Refresh",
+      "doc": "More than 0x8c game ticks since the last refresh, or the slider value differs from idx."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-ok",
+      "label": "First button",
+      "doc": "The player presses the first button to book the selected option."
+    },
+    {
+      "id": "btn-cancel",
+      "label": "Second button",
+      "doc": "The player presses the second button."
+    }
+  ],
+  "initial": "init",
+  "states": [
+    {
+      "id": "init",
+      "label": "Form loaded, first refresh pending",
+      "doc": "last = 0, so the first frame always refreshes."
+    },
+    {
+      "id": "choose",
+      "label": "Choosing an option",
+      "doc": "Text 0x41f5 with cost and option name 0x41fb + idx. Slider visible, gauge hidden, buttons enabled."
+    },
+    {
+      "id": "pending",
+      "label": "Action scheduled, not started",
+      "doc": "Text 0x41f8. Gauge shows elapsed minutes over the time to the planned end plus 2 hours. Buttons disabled."
+    },
+    {
+      "id": "running",
+      "label": "Action running",
+      "doc": "Text 0x41f9. Gauge visible, buttons disabled."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "d2_DestroyForm and d3_EndCameraAndUiMode.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "init",
+      "to": "running",
+      "event": "refresh",
+      "guard": "active && started",
+      "actions": [
+        "textId = 0x41f9"
+      ],
+      "calls": [
+        "he_HasActiveAction0xa0",
+        "gm_GetElapsedMinutes",
+        "d2_SetElementValue"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:167",
+      "doc": "On opening, the action is already under way, so the player only sees its progress."
+    },
+    {
+      "from": "init",
+      "to": "pending",
+      "event": "refresh",
+      "guard": "active",
+      "actions": [
+        "textId = 0x41f8"
+      ],
+      "calls": [
+        "he_HasActiveAction0xa0",
+        "gm_GetElapsedMinutes",
+        "d2_SetElementValue"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:164",
+      "doc": "On opening, the action is booked but has not begun; the player sees the planned time."
+    },
+    {
+      "from": "init",
+      "to": "choose",
+      "event": "refresh",
+      "actions": [
+        "idx = slider",
+        "cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3",
+        "textId = 0x41f5"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "io_AppendText"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:171",
+      "doc": "On opening, nothing is booked, so the player can pick an option with the slider."
+    },
+    {
+      "from": "choose",
+      "to": "running",
+      "event": "refresh",
+      "guard": "active && started",
+      "actions": [
+        "textId = 0x41f9"
+      ],
+      "calls": [
+        "he_HasActiveAction0xa0"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:167",
+      "doc": "The booked action has begun since the last refresh."
+    },
+    {
+      "from": "choose",
+      "to": "pending",
+      "event": "refresh",
+      "guard": "active",
+      "actions": [
+        "textId = 0x41f8"
+      ],
+      "calls": [
+        "he_HasActiveAction0xa0"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:164",
+      "doc": "An action was booked since the last refresh, so the choice is locked."
+    },
+    {
+      "from": "choose",
+      "to": "choose",
+      "event": "refresh",
+      "actions": [
+        "idx = slider",
+        "cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "io_AppendText"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:171",
+      "doc": "The player moved the slider; the text shows the newly selected option and its action point cost."
+    },
+    {
+      "from": "pending",
+      "to": "running",
+      "event": "refresh",
+      "guard": "active && started",
+      "actions": [
+        "textId = 0x41f9"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:167",
+      "doc": "The booked action has now begun."
+    },
+    {
+      "from": "pending",
+      "to": "choose",
+      "event": "refresh",
+      "guard": "!active",
+      "actions": [
+        "idx = slider",
+        "cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3",
+        "textId = 0x41f5"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:171",
+      "doc": "The booked action is gone, so a new choice is possible."
+    },
+    {
+      "from": "running",
+      "to": "choose",
+      "event": "refresh",
+      "guard": "!active",
+      "actions": [
+        "idx = slider",
+        "cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3",
+        "textId = 0x41f5"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:171",
+      "doc": "The action has finished, so a new choice is possible."
+    },
+    {
+      "from": "choose",
+      "to": "closed",
+      "event": "btn-ok",
+      "guard": "blockerOk",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "gm_ModifyHealth",
+        "cm_SendCopyEntityData",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index.",
+      "src": "d2_ShowBlutracheDialog.c:191"
+    },
+    {
+      "from": "choose",
+      "to": "closed",
+      "event": "btn-cancel",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:204",
+      "doc": "The player cancels with the second button."
+    },
+    {
+      "from": "*",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_ShowBlutracheDialog.c:186",
+      "doc": "The player right clicks to leave the dialog."
+    }
+  ],
+  "notes": [
+    "The theatre HUD opens this dialog from contact_THEATERSTUECK, and the run handler of action 0xa0 announces and plays a performance at the Zirkuszelt (circus tent), see actions/he-update-event0a0. The texts 0x41f4 to 0x41fb were not read.",
+    "In the pending and running states the buttons are disabled through d2_SetElementEnabled, which the model expresses by having no button transitions there.",
+    "GOLD reads the window width as a short at +8, the other editions as an int at +0xc."
+  ]
+}

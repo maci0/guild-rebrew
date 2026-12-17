@@ -1,0 +1,241 @@
+{
+  "id": "msx-stream-handle",
+  "title": "Stream handle slot",
+  "level": 4,
+  "parent": "msx-wave-driver",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "A stream opened on a wave driver is recorded in msx_StreamHandles[driver][slot] and counted in the driver's active_handle_count. Every stream wrapper first checks that the handle is in that table.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_OpenStream.c",
+      "function": "msx_OpenStream",
+      "module": "GOLDTL",
+      "va": "0x0042abd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_CloseStream.c",
+      "function": "msx_CloseStream",
+      "module": "GOLDTL",
+      "va": "0x0042ac40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StartStream.c",
+      "function": "msx_StartStream",
+      "module": "GOLDTL",
+      "va": "0x0042ad60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_CloseWaveStreams.c",
+      "function": "msx_CloseWaveStreams",
+      "module": "GOLDTL",
+      "va": "0x0042aca0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_CloseAllStreams.c",
+      "function": "msx_CloseAllStreams",
+      "module": "GOLDTL",
+      "va": "0x0042ad00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ail_up",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_Initialized != 0 and the driver is registered."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_FindFreeStreamSlot found a zero entry."
+    },
+    {
+      "name": "ail_open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sound library could open the music file as a stream."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "active_handle_count contribution of this stream."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result reported to the caller of the last function."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "msx_OpenStream(driver, file, out)",
+      "doc": "The game opens a music or ambient file for streaming."
+    },
+    {
+      "id": "start",
+      "label": "msx_StartStream(handle)",
+      "doc": "The game starts playback of an open stream."
+    },
+    {
+      "id": "close",
+      "label": "msx_CloseStream(handle)",
+      "doc": "Also reached through msx_CloseWaveStreams and msx_CloseAllStreams."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No handle",
+      "doc": "No file stream exists in this table slot."
+    },
+    {
+      "id": "open",
+      "label": "Open, not started",
+      "doc": "A music or ambient file is open on the driver but has not been started."
+    },
+    {
+      "id": "started",
+      "label": "Started",
+      "doc": "AIL_start_stream was called. Pause state and playback status live in AIL."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open",
+      "guard": "!ail_up || !slot_free",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_OpenStream.c:33",
+      "doc": "The library is down, the driver is unknown or its stream table is full. No stream is opened."
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "open",
+      "guard": "!ail_open_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "AIL_open_stream",
+        "AIL_last_error"
+      ],
+      "src": "msx_OpenStream.c:28",
+      "doc": "The sound library could not open the file (missing or unsupported). No stream is opened."
+    },
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "count = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_open_stream"
+      ],
+      "src": "msx_OpenStream.c:25",
+      "doc": "The file is open for streaming and registered with its driver."
+    },
+    {
+      "from": "open",
+      "to": "started",
+      "event": "start",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_start_stream"
+      ],
+      "src": "msx_StartStream.c:15",
+      "doc": "Playback of the stream begins."
+    },
+    {
+      "from": "started",
+      "to": "started",
+      "event": "start",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_start_stream"
+      ],
+      "src": "msx_StartStream.c:15",
+      "doc": "Starting a running stream restarts it."
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "start",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_StartStream.c:18",
+      "doc": "Starting a handle the game does not know fails with -1."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "close",
+      "guard": "ail_up",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_close_stream"
+      ],
+      "src": "msx_CloseStream.c:21",
+      "doc": "The stream is closed before it was started and its table slot is freed."
+    },
+    {
+      "from": "started",
+      "to": "closed",
+      "event": "close",
+      "guard": "ail_up",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_close_stream"
+      ],
+      "src": "msx_CloseStream.c:21",
+      "doc": "The stream is closed and its table slot is freed. The music or ambient sound stops."
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_CloseStream.c:25",
+      "doc": "Closing a handle the game does not know fails with -1."
+    }
+  ],
+  "notes": [
+    "msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails."
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "id": "app-engine-open",
+  "title": "Engine open sequence (main_OpenEngine)",
+  "level": 3,
+  "parent": "app-winmain-program-flow",
+  "subsystem": "app",
+  "kind": "sequence",
+  "summary": "One pass that brings up the game subsystems behind the first loading form: text engine, static game tables, sound and music, frame timer, scene contexts, script engine. It ends with a fade to black driven by the frame loop.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_OpenEngine.c",
+      "function": "main_OpenEngine",
+      "module": "GOLDTL",
+      "va": "0x00538d00",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "compile_text",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_SoundEnabledInitFlag. Nonzero compiles die_gilde_add_on_text.def with txt_OpenText instead of loading the definition."
+    },
+    {
+      "name": "sound_enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3snd_SoundEnabled, from game.INI [Sound] sfx."
+    },
+    {
+      "name": "sb_init_failed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sb_Init(10000000, 0x30, 2, 0x10, 44100) returned nonzero."
+    },
+    {
+      "name": "music_enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_MusicEnabled, from game.INI [Sound] msx."
+    },
+    {
+      "name": "fade_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of the first byte of the fade overlay sprite."
+    },
+    {
+      "name": "sound_on",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3snd_SoundEnabled after the sound phase."
+    },
+    {
+      "name": "music_on",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "msx_MusicEnabled after the sound phase."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "next",
+      "label": "Phase done",
+      "doc": "The current start-up phase of the engine finished and the next one begins. The player sees the loading screen during this."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop(0, 0x24087)",
+      "doc": "One frame of the fade loop."
+    }
+  ],
+  "initial": "text",
+  "states": [
+    {
+      "id": "text",
+      "label": "Text engine",
+      "doc": "d2_SuppressOverlay is set to 1 first."
+    },
+    {
+      "id": "loading-form",
+      "label": "Loading form",
+      "doc": "Loads Misc\\Loading_main, positions it and prints text 0x73 (GoldDETL prints a fixed version string)."
+    },
+    {
+      "id": "tables",
+      "label": "Network stub and game tables",
+      "doc": "The game starts offline and loads its fixed data: buildings, objects, character names and the first prices. Calls nt_ConnectTcp(0, 0), cm_ResetCommandQueue, gm_InitGameData, the character name loader and eval_ObjektPreis2Credits seven times for objects 0x1d4 to 0x1da."
+    },
+    {
+      "id": "sound",
+      "label": "Sound",
+      "kind": "choice",
+      "doc": "Decides whether effect sound is started. It depends on the sfx switch in game.INI."
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "kind": "choice",
+      "doc": "Decides whether the music drivers are started. A failed sound start also switches music off."
+    },
+    {
+      "id": "subsystems",
+      "label": "Timers, scenes, AI, alchemy, history",
+      "machine": "app-frame-rate-timer",
+      "doc": "Starts the frame rate timer and resets scene contexts, the character action queue, AI goods lists, alchemy prototypes and the historical table."
+    },
+    {
+      "id": "fade",
+      "label": "Fade to black",
+      "doc": "d2_StartScreenFade(..., \"BLACK\", 0x5a, 1); frames run until the sprite reports done."
+    },
+    {
+      "id": "scripts",
+      "label": "Script engine",
+      "doc": "Clears d2_MenuPlayerSetup (0x8c bytes), sets main_WindowActivated to 1, registers core, scene, character and sound script commands, sets d3_AnimCacheBudget to 0x400000."
+    },
+    {
+      "id": "done",
+      "label": "Return 1",
+      "kind": "final",
+      "doc": "The engine is open and the main menu can be shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "text",
+      "to": "loading-form",
+      "event": "next",
+      "guard": "compile_text",
+      "calls": [
+        "txt_OpenText",
+        "txt_ResetHistoryTextBanks"
+      ],
+      "doc": "Developer path: the text definition is compiled from its source instead of being loaded.",
+      "src": "main_OpenEngine.c:259"
+    },
+    {
+      "from": "text",
+      "to": "loading-form",
+      "event": "next",
+      "calls": [
+        "txt_LoadTextFileDefinition",
+        "txt_ResetHistoryTextBanks"
+      ],
+      "doc": "A failed load only reports \"main_OpenEngine(): could not open txt-engine!\".",
+      "src": "main_OpenEngine.c:263"
+    },
+    {
+      "from": "loading-form",
+      "to": "tables",
+      "event": "next",
+      "calls": [
+        "d2_ClearScreen",
+        "d2_LoadForm",
+        "d2_PositionWindow",
+        "d2_PositionControl",
+        "io_AppendText"
+      ],
+      "doc": "The first loading picture appears with the version text at the bottom of the screen.",
+      "src": "main_OpenEngine.c:269"
+    },
+    {
+      "from": "tables",
+      "to": "sound",
+      "event": "next",
+      "calls": [
+        "nt_ConnectTcp",
+        "cm_ResetCommandQueue",
+        "main_ClearStartupBuffer",
+        "gm_InitGameData",
+        "gm_ResetSlot170Table",
+        "init_LoadCharacterNames",
+        "ls_FreeProdSettings",
+        "eval_ObjektPreis2Credits"
+      ],
+      "doc": "Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown.",
+      "src": "main_OpenEngine.c:282"
+    },
+    {
+      "from": "sound",
+      "to": "music",
+      "guard": "sound_enabled && sb_init_failed",
+      "actions": [
+        "sound_on = 0",
+        "music_on = 0"
+      ],
+      "calls": [
+        "msx_InitAIL",
+        "sb_Init",
+        "d3snd_InitSources",
+        "d3sndw_Init",
+        "sb_SetSampleBasePath",
+        "sb_LoadSampleBank",
+        "main_PreloadSound"
+      ],
+      "doc": "A failed sb_Init switches sound and music off but the remaining sound setup still runs.",
+      "src": "main_OpenEngine.c:299"
+    },
+    {
+      "from": "sound",
+      "to": "music",
+      "guard": "sound_enabled",
+      "actions": [
+        "sound_on = 1",
+        "music_on = music_enabled"
+      ],
+      "calls": [
+        "msx_InitAIL",
+        "sb_Init",
+        "d3snd_InitSources",
+        "d3sndw_Init",
+        "sb_SetSampleBasePath",
+        "sb_LoadSampleBank",
+        "main_PreloadSound"
+      ],
+      "doc": "Sound is enabled and the sound bank started, so effects and the system sample bank are loaded.",
+      "src": "main_OpenEngine.c:297"
+    },
+    {
+      "from": "sound",
+      "to": "music",
+      "actions": [
+        "sound_on = 0",
+        "music_on = music_enabled"
+      ],
+      "doc": "Sound is switched off in game.INI; no sound system is started.",
+      "src": "main_OpenEngine.c:297"
+    },
+    {
+      "from": "music",
+      "to": "subsystems",
+      "guard": "music_on",
+      "calls": [
+        "msx_InitDrivers",
+        "SetTrackPath",
+        "msx_ApplyAudioSettings"
+      ],
+      "doc": "Music is enabled; the music drivers start and the track path is set.",
+      "src": "main_OpenEngine.c:311"
+    },
+    {
+      "from": "music",
+      "to": "subsystems",
+      "calls": [
+        "msx_ApplyAudioSettings"
+      ],
+      "doc": "No music; only the stored volume settings are applied.",
+      "src": "main_OpenEngine.c:316"
+    },
+    {
+      "from": "subsystems",
+      "to": "fade",
+      "event": "next",
+      "calls": [
+        "main_InitFrameProfile",
+        "d3_ResetSceneContextIndices",
+        "ch_InitActionQueue",
+        "d3_InitRenderVertexBuffers",
+        "ai_InitContextAndGoodsLists",
+        "ahm_ReloadAlchemyPrototypes",
+        "hmt_CreateBinaryFile",
+        "gm_LoadHistoricalTable",
+        "cut_InitCombatActionWeights",
+        "d2_DestroyForm",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The last game data is prepared and the loading picture starts to fade to black. The table of historical persons is first rebuilt from historical.ini by hmt_CreateBinaryFile, but only when ahm_ReloadProtoFlag is set; the flag is then cleared.",
+      "src": "main_OpenEngine.c:317"
+    },
+    {
+      "from": "fade",
+      "to": "fade",
+      "event": "frame",
+      "guard": "!fade_done",
+      "calls": [
+        "main_RunFrameLoop"
+      ],
+      "doc": "The loading picture is still fading to black; another frame is drawn.",
+      "src": "main_OpenEngine.c:332"
+    },
+    {
+      "from": "fade",
+      "to": "scripts",
+      "event": "frame",
+      "guard": "fade_done",
+      "calls": [
+        "d2_ReleaseOverlaySprite"
+      ],
+      "doc": "The screen is black; the fade sprite is released.",
+      "src": "main_OpenEngine.c:334"
+    },
+    {
+      "from": "scripts",
+      "to": "done",
+      "event": "next",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "evt_AllocScriptEngineBuffers",
+        "evt_RegisterCoreCommands",
+        "evt_RegisterSceneCommands",
+        "ch_RegisterScriptCommands",
+        "evt_RegisterSoundCommands",
+        "gm_ApplyGameSettings",
+        "main_PumpWindowMessages"
+      ],
+      "doc": "Script commands are registered and settings applied; the function reports success.",
+      "src": "main_OpenEngine.c:358"
+    }
+  ],
+  "notes": [
+    "Gold (0x5321c0) runs the same phases with older helper names (txt_CompileTextResources, nt_ConnectToHost, main_InitFrameRateTimer, d3_InitSnowMipMaps, evt_InitScriptEngine, main_DrainWindowMessages).",
+    "GoldDETL (0x520500) prints the literal \"$ADie Gilde - Gold Edition - Version 2.05$X\" on the loading form instead of text 0x73.",
+    "The function always returns 1, so the engine_ok failure branch in WinMain is not reachable from this body."
+  ]
+}

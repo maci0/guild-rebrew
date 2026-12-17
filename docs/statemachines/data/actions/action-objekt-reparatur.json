@@ -1,0 +1,249 @@
+{
+  "id": "action-objekt-reparatur",
+  "title": "Objekt Reparatur (object repair) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x10. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself. Kind 0x10 is HE_REPARATUR (repair) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunObjektReparatur.c",
+      "function": "he_RunObjektReparatur",
+      "module": "GOLDTL",
+      "va": "0x0055f300",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocTimedFlagAction.c",
+      "function": "he_StartReparatur",
+      "module": "GOLDTL",
+      "va": "0x0055f1f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "object_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The object named by +0xac resolves (gm_ResolveEntityById in the start handler, gm_QueryEntities(0, 2, 7, 1, id) in state 0)."
+    },
+    {
+      "name": "already_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Start handler: bit 0x20 of the object's byte +0x13 is already set."
+    },
+    {
+      "name": "condition",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Object condition byte +0x12."
+    },
+    {
+      "name": "target",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "f_b4: min(condition at start + f_b0, 100)."
+    },
+    {
+      "name": "notify",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "f_d8 is nonzero: send the completion message."
+    },
+    {
+      "name": "busy_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of object field 0x13, as last requested through cm_RequestChangeBits."
+    },
+    {
+      "name": "message_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_MessageBoxQuickjump with text 0x1c49 and sound _NACHRICHTEN_HS_55."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartReparatur(action)",
+      "doc": "The start handler registered for this action kind runs once when the record is created."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunObjektReparatur(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "A repair of one object has been ordered but not started yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Repairing",
+      "value": "0",
+      "doc": "Each tick: gm_ChangeObjektZustand(id, elapsed minutes / f_b8), next tick in 2 * f_b8 minutes."
+    },
+    {
+      "id": "s1",
+      "label": "1 Finish",
+      "value": "1",
+      "doc": "The object has reached the planned condition. The next tick reports the repair and releases the object."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The repair is finished or was dropped. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "object_found && already_busy",
+      "calls": [
+        "gm_ResolveEntityById",
+        "he_FreeAction"
+      ],
+      "doc": "The object is already under repair.",
+      "src": "he_AllocTimedFlagAction.c:35"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "actions": [
+        "busy_bit = object_found",
+        "target = min(condition + 10, 100)"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_ResolveEntityById",
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The repair begins and the object is reserved for it. The busy bit and the target condition are set (the simulator uses 10 for f_b0). End time +0xc0 = start + f_b8 * f_b0 minutes.",
+      "src": "he_AllocTimedFlagAction.c:14"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!object_found",
+      "calls": [
+        "gm_QueryEntities",
+        "he_FreeAction"
+      ],
+      "src": "he_RunObjektReparatur.c:40",
+      "doc": "The object being repaired no longer exists, so the repair is dropped."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "condition < target",
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_ChangeObjektZustand",
+        "gm_AddTime"
+      ],
+      "src": "he_RunObjektReparatur.c:44",
+      "doc": "The repair goes on: the object's condition improves by the time worked since the last tick."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "condition >= target",
+      "src": "he_RunObjektReparatur.c:49",
+      "doc": "The object has reached the planned condition, so the work stops and the repair is wrapped up next."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "message_sent = notify",
+        "busy_bit = 0"
+      ],
+      "calls": [
+        "gm_ResolveEntityById",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_RequestChangeBits",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "he_FreeAction"
+      ],
+      "doc": "The repair is finished: the object has its planned condition and can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49.",
+      "src": "he_RunObjektReparatur.c:93"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "busy_bit = 0"
+      ],
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists.",
+      "src": "he_RunObjektReparatur.c:101"
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunObjektReparatur.c:95",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunObjektReparatur.c:95",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "he_StartReparatur dereferences the object pointer for the target computation even when the lookup failed (C body, status RELOC).",
+    "State 1 does not check the result of gm_ResolveEntityById.",
+    "The start handler lives in he_AllocTimedFlagAction.c and is registered for kind 0x10 in he_RegisterActionHandlers.c.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
+    "GOLDDETL 0x00545510, same size (656 bytes); no GOLD entry in the function table."
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "runtime-tb-timer-tick",
+  "title": "Time base tick",
+  "level": 4,
+  "parent": "runtime-tb-timer-lifecycle",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "One run of the multimedia timer callback. A busy flag drops overlapping ticks. A tick always counts the raw timer ticks. Unless the time base is paused it runs the registered callbacks, advances the animation and half rate counters and advances the game tick, which in slow motion happens only on every 20th tick.",
+  "stateVar": "tb_TimerInCallback",
+  "sources": [
+    {
+      "function": "tb_TimerCallback",
+      "file": "src/Develop/Units/m_alloc/tb_TimerCallback.c",
+      "module": "GOLDTL",
+      "va": "0x0042dcd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_TimerInCallback is set by a tick that has not returned yet."
+    },
+    {
+      "name": "paused",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_TimerPaused. Set by the pause menu, modal message boxes, tutorial cues and window deactivation."
+    },
+    {
+      "name": "slow_motion",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_SlowMotionEnabled."
+    },
+    {
+      "name": "oneshot",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_TimerOneshot."
+    },
+    {
+      "name": "timer_ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "tb_TimerTicks."
+    },
+    {
+      "name": "game_ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_GameTicks."
+    },
+    {
+      "name": "anim_ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "tb_AnimationTicks."
+    },
+    {
+      "name": "half_ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "tb_HalfRateTicks."
+    },
+    {
+      "name": "sub_ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "tb_SlowMotionSubTicks."
+    },
+    {
+      "name": "rearmed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The callback armed the next one-shot event."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "tb_TimerCallback()",
+      "doc": "Timer expiry on the multimedia timer thread."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "value": "tb_TimerInCallback == 0",
+      "doc": "Between two clock ticks. No timer code is running."
+    },
+    {
+      "id": "in-callback",
+      "label": "In callback",
+      "value": "tb_TimerInCallback == 1",
+      "kind": "choice",
+      "machine": "runtime-tb-callback-slots",
+      "doc": "A tick is being processed. The busy flag makes an overlapping tick give up."
+    },
+    {
+      "id": "advance",
+      "label": "Advance game tick",
+      "kind": "choice",
+      "doc": "The registered game callbacks have run. Now the game time itself moves forward, or stands still in slow motion."
+    },
+    {
+      "id": "rearm",
+      "label": "Rearm",
+      "kind": "choice",
+      "doc": "The tick is finished. In one-shot mode the next tick has to be requested by hand."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "tick",
+      "guard": "busy",
+      "doc": "Dropped: a tick is still running.",
+      "src": "tb_TimerCallback.c:40"
+    },
+    {
+      "from": "idle",
+      "to": "in-callback",
+      "event": "tick",
+      "actions": [
+        "timer_ticks++",
+        "rearmed = 0"
+      ],
+      "src": "tb_TimerCallback.c:45",
+      "doc": "A clock tick arrives and is counted, whether the game is paused or not."
+    },
+    {
+      "from": "in-callback",
+      "to": "rearm",
+      "guard": "paused",
+      "src": "tb_TimerCallback.c:46",
+      "doc": "The game is paused (pause menu, modal message box, lost window focus): no callbacks run and game time stands still."
+    },
+    {
+      "from": "in-callback",
+      "to": "advance",
+      "actions": [
+        "anim_ticks += (game_ticks % 3) == 0",
+        "half_ticks += game_ticks & 1"
+      ],
+      "doc": "Everything in the game that runs on time is called. This covers every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks.",
+      "src": "tb_TimerCallback.c:47"
+    },
+    {
+      "from": "advance",
+      "to": "rearm",
+      "guard": "slow_motion && ((sub_ticks + 1) % 20) == 0",
+      "actions": [
+        "sub_ticks++",
+        "game_ticks++"
+      ],
+      "src": "tb_TimerCallback.c:63",
+      "doc": "Slow motion: game time moves one step on every 20th clock tick, so the game runs at one twentieth of normal speed."
+    },
+    {
+      "from": "advance",
+      "to": "rearm",
+      "guard": "slow_motion",
+      "actions": [
+        "sub_ticks++"
+      ],
+      "src": "tb_TimerCallback.c:61",
+      "doc": "Slow motion between two steps: the clock tick is counted but game time does not move."
+    },
+    {
+      "from": "advance",
+      "to": "rearm",
+      "actions": [
+        "game_ticks++"
+      ],
+      "src": "tb_TimerCallback.c:67",
+      "doc": "Normal speed: game time moves one step per clock tick."
+    },
+    {
+      "from": "rearm",
+      "to": "idle",
+      "guard": "oneshot",
+      "actions": [
+        "rearmed = 1"
+      ],
+      "calls": [
+        "timeSetEvent"
+      ],
+      "src": "tb_TimerCallback.c:71",
+      "doc": "One-shot clock: the callback requests the next tick itself."
+    },
+    {
+      "from": "rearm",
+      "to": "idle",
+      "src": "tb_TimerCallback.c:73",
+      "doc": "Periodic clock: Windows delivers the next tick on its own."
+    }
+  ],
+  "notes": [
+    "While the game tick stands still in slow motion, the callbacks and the animation and half rate tests keep seeing the same gm_GameTicks value on each timer tick.",
+    "The busy input stands for a second timer thread entering while tb_TimerInCallback is 1. In the model a tick completes at once, so the flag is an input."
+  ]
+}

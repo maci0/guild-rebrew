@@ -1,0 +1,159 @@
+{
+  "id": "ai-run-stammtisch",
+  "title": "Run: Stammtisch (regulars' table)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x35: the character joins or leaves a Stammtisch (a tavern circle that votes together), or decides to stay as it is. The operation is a four character code in the order. In every case bit 0x2000000 of f_1c8 is set, which marks the decision as made.",
+  "sources": [
+    {
+      "function": "ai_RunStammtisch",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunStammtisch.c",
+      "module": "GOLDTL",
+      "va": "0x0049f5c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "op",
+      "role": "input",
+      "type": "int",
+      "init": 1785686382,
+      "doc": "Field +8 of the order: 'join' 0x6a6f696e, 'leav' 0x6c656176, 'noop' 0x6e6f6f70.",
+      "values": {
+        "1785686382": "join",
+        "1818583414": "leav",
+        "1852796784": "noop"
+      }
+    },
+    {
+      "name": "decided",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1c8 bit 0x2000000 was set."
+    },
+    {
+      "name": "request",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 join request sent, 2 leave request sent, 0 none."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunStammtisch()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "joined",
+      "label": "Joined",
+      "doc": "A join request for the meeting was sent (log tag stammtisch join AI Plr)."
+    },
+    {
+      "id": "left",
+      "label": "Left",
+      "doc": "A leave request was sent."
+    },
+    {
+      "id": "stayed",
+      "label": "No change",
+      "doc": "Only the decision flag was set."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "joined",
+      "event": "run",
+      "guard": "op == 0x6a6f696e",
+      "actions": [
+        "ret = 0x35",
+        "decided = 1",
+        "request = 1"
+      ],
+      "calls": [
+        "cm_RequestJoinLeaveElection",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x35",
+      "doc": "The character takes a seat at the table.",
+      "src": "ai_RunStammtisch.c:21"
+    },
+    {
+      "from": "*",
+      "to": "left",
+      "event": "run",
+      "guard": "op == 0x6c656176",
+      "actions": [
+        "ret = 0x35",
+        "decided = 1",
+        "request = 2"
+      ],
+      "calls": [
+        "cm_RequestJoinLeaveElection",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x35",
+      "doc": "The character leaves the table.",
+      "src": "ai_RunStammtisch.c:31"
+    },
+    {
+      "from": "*",
+      "to": "stayed",
+      "event": "run",
+      "guard": "op == 0x6e6f6f70",
+      "actions": [
+        "ret = 0x35",
+        "decided = 1",
+        "request = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x35",
+      "doc": "The character considered the Stammtisch and keeps its current seat.",
+      "src": "ai_RunStammtisch.c:41"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0",
+        "request = 0"
+      ],
+      "returns": "0",
+      "doc": "The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay.",
+      "src": "ai_RunStammtisch.c:45"
+    }
+  ],
+  "notes": [
+    "Source header lists only GOLDDETL; GOLD 0x0049fb80 and GOLDTL 0x0049f5c0 from functions.tsv.",
+    "f_1c8 bit 0x2000000 lasts for one round: gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset)."
+  ]
+}

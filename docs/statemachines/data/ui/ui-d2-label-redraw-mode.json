@@ -1,0 +1,83 @@
+{
+  "id": "ui-d2-label-redraw-mode",
+  "title": "Label first draw mode",
+  "level": 4,
+  "parent": "ui-d2-render-element-kinds",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.",
+  "stateVar": "control->mode",
+  "sources": [
+    {
+      "function": "d2_RenderAllElements",
+      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
+      "module": "GOLDTL",
+      "va": "0x0046a110",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suppressed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Control field +0x78 is nonzero. Such a label is not drawn."
+    }
+  ],
+  "events": [
+    {
+      "id": "draw",
+      "label": "Renderer reaches the label",
+      "doc": "The kind 0x43 case of d2_RenderAllElements runs for this control."
+    }
+  ],
+  "initial": "fresh",
+  "states": [
+    {
+      "id": "fresh",
+      "label": "Fresh (2)",
+      "value": "2",
+      "doc": "The label was created or its text changed. It has not been on screen yet."
+    },
+    {
+      "id": "drawn",
+      "label": "Drawn (1)",
+      "value": "1",
+      "doc": "The label has been drawn at least once with its current text."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "fresh",
+      "to": "drawn",
+      "event": "draw",
+      "guard": "!suppressed",
+      "calls": [
+        "d2_SelectFont",
+        "d2_DrawWordWrappedText"
+      ],
+      "doc": "The label is drawn for the first time and is no longer marked as fresh.",
+      "src": "0x0046a999"
+    },
+    {
+      "from": "fresh",
+      "to": "fresh",
+      "event": "draw",
+      "doc": "The label is suppressed, so it is skipped and stays marked as fresh.",
+      "src": "0x0046a935"
+    },
+    {
+      "from": "drawn",
+      "to": "drawn",
+      "event": "draw",
+      "doc": "The label is drawn again, or skipped when suppressed. Its mode does not change.",
+      "src": "0x0046a935"
+    }
+  ],
+  "notes": [
+    "Native: cmp edi, 2 at 0x0046a994 and the store of 1 at 0x0046a999.",
+    "The hidden modes (0 or less) are set by other code and are not modeled here. What else reads the fresh mark was not traced."
+  ]
+}

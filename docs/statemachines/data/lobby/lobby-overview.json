@@ -1,0 +1,182 @@
+{
+  "id": "lobby-overview",
+  "title": "Multiplayer lobby overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "lobby",
+  "kind": "dispatcher",
+  "summary": "The time between joining a network session and the start of the game: lobby requests, player states, chat and the ready protocol.",
+  "sources": [
+    {
+      "function": "lb_ExPlayerRecordBroadcast",
+      "module": "GOLD",
+      "va": "0x004f6f10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "d3_ApplyLobbySceneUpdate",
+      "module": "GOLDTL",
+      "va": "0x004ce430",
+      "basis": "source",
+      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c"
+    },
+    {
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "lb_RequestToggleReady",
+      "module": "GOLDTL",
+      "va": "0x004ce210",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c"
+    },
+    {
+      "function": "lb_ExLobbyServerCommand",
+      "module": "SERVER",
+      "va": "0x10014db0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-lb-client-hatred-reply-check",
+      "label": "Client function at the",
+      "doc": "Client code calls the function at this address: Client function at the lb_ExPlayerRecordBroadcast address."
+    },
+    {
+      "id": "to-lb-client-lobby-update-dispatch",
+      "label": "Client lobby update dispatch",
+      "doc": "An answer of the server reaches the client: Client lobby update dispatch (command 0x5f)."
+    },
+    {
+      "id": "to-lb-connection-lobby-state",
+      "label": "Connection slot: from connect to game",
+      "doc": "A player connects, joins or leaves: Connection slot: from connect to game start."
+    },
+    {
+      "id": "to-lb-ready-protocol",
+      "label": "Ready and game start protocol",
+      "doc": "A player clicks ready: Ready and game start protocol."
+    },
+    {
+      "id": "to-lb-server-lobby-command-dispatch",
+      "label": "Server lobby request dispatch",
+      "doc": "A lobby request from a client reaches the server: Server lobby request dispatch (command 0x5f)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Lobby waiting",
+      "doc": "The players of the session are listed and nobody has changed anything."
+    },
+    {
+      "id": "lb-client-hatred-reply-check",
+      "label": "Client function at the",
+      "doc": "The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby.",
+      "machine": "lb-client-hatred-reply-check"
+    },
+    {
+      "id": "lb-client-lobby-update-dispatch",
+      "label": "Client lobby update dispatch",
+      "doc": "Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw.",
+      "machine": "lb-client-lobby-update-dispatch"
+    },
+    {
+      "id": "lb-connection-lobby-state",
+      "label": "Connection slot: from connect to game",
+      "doc": "Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving.",
+      "machine": "lb-connection-lobby-state"
+    },
+    {
+      "id": "lb-ready-protocol",
+      "label": "Ready and game start protocol",
+      "doc": "How a click on 'ready' travels: the client sends lobby request 1 with its id, the server validates and stores it and broadcasts the change, every client updates the player's row, and the server's lobby loop starts the game once all seats are taken and all players are ready.",
+      "machine": "lb-ready-protocol"
+    },
+    {
+      "id": "lb-server-lobby-command-dispatch",
+      "label": "Server lobby request dispatch",
+      "doc": "While a connection is in the lobby, the server passes every packet of type 0x5f to lb_ExLobbyServerCommand. The dword at +0x10 selects one of seven lobby requests: player list, ready status, join, leave, record change, entry query and chat.",
+      "machine": "lb-server-lobby-command-dispatch"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lb-client-hatred-reply-check",
+      "event": "to-lb-client-hatred-reply-check",
+      "doc": "Client code calls the function at this address."
+    },
+    {
+      "from": "lb-client-hatred-reply-check",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client function at the has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "lb-client-lobby-update-dispatch",
+      "event": "to-lb-client-lobby-update-dispatch",
+      "doc": "An answer of the server reaches the client."
+    },
+    {
+      "from": "lb-client-lobby-update-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client lobby update dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "lb-connection-lobby-state",
+      "event": "to-lb-connection-lobby-state",
+      "doc": "A player connects, joins or leaves."
+    },
+    {
+      "from": "lb-connection-lobby-state",
+      "to": "idle",
+      "event": "done",
+      "doc": "Connection slot: from connect to game has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "lb-ready-protocol",
+      "event": "to-lb-ready-protocol",
+      "doc": "A player clicks ready."
+    },
+    {
+      "from": "lb-ready-protocol",
+      "to": "idle",
+      "event": "done",
+      "doc": "Ready and game start protocol has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "lb-server-lobby-command-dispatch",
+      "event": "to-lb-server-lobby-command-dispatch",
+      "doc": "A lobby request from a client reaches the server."
+    },
+    {
+      "from": "lb-server-lobby-command-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Server lobby request dispatch has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

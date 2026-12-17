@@ -1,0 +1,205 @@
+{
+  "id": "cm-fragment-reassembly",
+  "title": "Fragment chain completion and reassembly",
+  "level": 4,
+  "parent": "cm-exec-command",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Decides whether a queued command may run. A command that names a follow up tick must wait until every type 7 fragment of its chain is in the execute queue. The chain is then copied into cm_IncomingPacketData.",
+  "sources": [
+    {
+      "function": "cm_IsQueuedCommandComplete",
+      "module": "GOLDTL",
+      "va": "0x004c41c0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "cm_ReassembleQueuedCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4250",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "min": 0,
+      "max": 255,
+      "doc": "Packet type byte."
+    },
+    {
+      "name": "next_tick",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "next_fragment_tick of the command. 0 means no payload chain."
+    },
+    {
+      "name": "needed",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 1,
+      "max": 8,
+      "doc": "Fragments in the chain: 1 for the first 126 bytes, then one per 128."
+    },
+    {
+      "name": "present",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Fragments of the chain already in the execute queue."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of cm_IsQueuedCommandComplete."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "cm_IsQueuedCommandComplete(cmd)",
+      "doc": "The queue walker asks whether the command has all its pieces."
+    },
+    {
+      "id": "fragment",
+      "label": "a type 7 fragment is received",
+      "doc": "One piece of the attachment arrives from the network."
+    },
+    {
+      "id": "reassemble",
+      "label": "cm_ReassembleQueuedCommand(cmd)",
+      "doc": "The queue walker joins the pieces before it calls the handler."
+    }
+  ],
+  "initial": "pending",
+  "states": [
+    {
+      "id": "pending",
+      "label": "Queued, not yet checked",
+      "doc": "A command has arrived but it is not yet known whether its attachment is complete."
+    },
+    {
+      "id": "incomplete",
+      "label": "Chain incomplete",
+      "doc": "Pieces of the attachment are still on their way. The command must wait so that it never runs with half of its data. The command stays in the queue and is tested again on the next pass."
+    },
+    {
+      "id": "complete-plain",
+      "label": "Complete, no chain",
+      "doc": "The command has no attachment and can run as it is."
+    },
+    {
+      "id": "complete-chain",
+      "label": "Complete, chain present",
+      "doc": "Every piece of the attachment has arrived."
+    },
+    {
+      "id": "ready",
+      "label": "Ready for dispatch",
+      "doc": "The command and its full attachment are available to the handler. With a chain, cm_ReassembledCommandLen holds the payload length and every used fragment has type 0 and a cleared link.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "complete-plain",
+      "event": "check",
+      "guard": "type == 7 || next_tick == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:131).",
+      "src": "cm_IsQueuedCommandComplete.c:14"
+    },
+    {
+      "from": "pending",
+      "to": "incomplete",
+      "event": "check",
+      "guard": "present < needed",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:38).",
+      "src": "cm_IsQueuedCommandComplete.c:25"
+    },
+    {
+      "from": "pending",
+      "to": "complete-chain",
+      "event": "check",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:42",
+      "doc": "All pieces are already there on the first look."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "fragment",
+      "actions": [
+        "present++"
+      ],
+      "src": "cm_EnqueueCommand.c:28",
+      "doc": "Another piece of the attachment arrives from the network."
+    },
+    {
+      "from": "incomplete",
+      "to": "incomplete",
+      "event": "fragment",
+      "actions": [
+        "present++"
+      ],
+      "src": "cm_EnqueueCommand.c:28",
+      "doc": "Another piece arrives while the command is waiting."
+    },
+    {
+      "from": "incomplete",
+      "to": "complete-chain",
+      "event": "check",
+      "guard": "present >= needed",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:42",
+      "doc": "The last missing piece has arrived, so the command may run on this pass."
+    },
+    {
+      "from": "incomplete",
+      "to": "incomplete",
+      "event": "check",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:25",
+      "doc": "Still not all pieces. The command stays in the queue for the next step."
+    },
+    {
+      "from": "complete-plain",
+      "to": "ready",
+      "event": "reassemble",
+      "doc": "The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0.",
+      "src": "cm_ReassembleQueuedCommand.c:28"
+    },
+    {
+      "from": "complete-chain",
+      "to": "ready",
+      "event": "reassemble",
+      "doc": "Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered.",
+      "src": "cm_ReassembleQueuedCommand.c:46"
+    }
+  ],
+  "notes": [
+    "Fragments are matched by sender connection slot and command tick, not by queue position."
+  ]
+}

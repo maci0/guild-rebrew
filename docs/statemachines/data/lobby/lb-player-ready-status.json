@@ -1,0 +1,172 @@
+{
+  "id": "lb-player-ready-status",
+  "title": "Ready request handling",
+  "level": 3,
+  "parent": "lb-server-lobby-command-dispatch",
+  "subsystem": "lobby",
+  "kind": "sequence",
+  "summary": "Server handler of lobby request 1. It accepts a ready value of 0 or 1 from a joined player for its own id, stores it in the player's lobby record and the slot's flag 0x800, and tells every lobby member.",
+  "sources": [
+    {
+      "function": "lb_ExPlayerReadyStatus",
+      "module": "SERVER",
+      "va": "0x100146c0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_game_or_leaving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts."
+    },
+    {
+      "name": "own_id",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The id in the request equals the sender's connection id."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Requested ready value at +0x18."
+    },
+    {
+      "name": "ready",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player's ready mark: record field +0x264210 and flag 0x800."
+    },
+    {
+      "name": "reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nothing sent",
+        "1": "update sent to the lobby",
+        "2": "refusal sent to the sender"
+      },
+      "doc": "What the server sent in answer."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "lobby request 1",
+      "doc": "A player toggled its ready box."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the dispatcher."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No ready request is being handled."
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "doc": "The server checks who is asking and what for.",
+      "kind": "choice"
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "value": "2",
+      "doc": "The request is answered with a refusal to the sender only. The player's box does not change for anybody else."
+    },
+    {
+      "id": "stored",
+      "label": "Stored and broadcast",
+      "value": "1",
+      "doc": "The ready mark is recorded and every lobby member receives the update, so the box changes on all screens."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "request",
+      "doc": "A player says that he is ready, or no longer ready.",
+      "src": "lobbycommands.c:61"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "in_game_or_leaving",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "src": "lobbycommands.c:63"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "!own_id",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "A player tried to set somebody else's ready mark. Players may only change their own.",
+      "src": "lobbycommands.c:68"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "value > 1",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "The value is neither 'ready' nor 'not ready'. The server logs 'invalid client data'.",
+      "src": "lobbycommands.c:74"
+    },
+    {
+      "from": "validate",
+      "to": "stored",
+      "actions": [
+        "ready = value",
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "A valid request. The mark is stored and sent to every connection that is active and in the lobby.",
+      "src": "lobbycommands.c:78"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:65"
+    },
+    {
+      "from": "stored",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:99"
+    }
+  ],
+  "notes": [
+    "The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lobbycommands.c:86-98).",
+    "The source comment above the function describes it as sending the lobby configuration. The body does not do that."
+  ]
+}

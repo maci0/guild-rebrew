@@ -1,0 +1,269 @@
+{
+  "id": "server-send-framing",
+  "title": "Server packet send framing",
+  "level": 3,
+  "parent": "server-connection-slot",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Sends one outgoing command at a time from the slot's send buffer. ProcessSendData first continues a partly sent packet, then moves queued commands into the buffer while the buffer is idle (flag 0x100).",
+  "stateVar": "flag 0x100, *(unsigned short*)(conn + 0x14c) (bytes sent)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_SendPlayerData",
+      "module": "SERVER",
+      "va": "0x1000a490",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ProcessSendData",
+      "module": "SERVER",
+      "va": "0x1000a860",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": -1,
+      "max": 153,
+      "doc": "Result of send()."
+    },
+    {
+      "name": "len",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": 3,
+      "max": 153,
+      "doc": "Total length of the buffered command, word at conn + 0xb2."
+    },
+    {
+      "name": "would_block",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "WSAGetLastError() is 0x2733."
+    },
+    {
+      "name": "deadline_passed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "conn + 0x150 is below GetTickCount()."
+    },
+    {
+      "name": "queued",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Commands in the outgoing queue (head at conn + 0x2641f4)."
+    },
+    {
+      "name": "tx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Offset word at conn + 0x14c."
+    },
+    {
+      "name": "sent_packets",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Commands sent completely."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "ok",
+        "-1": "connection closed"
+      },
+      "doc": "Result of ProcessSendData for this slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "pump",
+      "label": "ProcessSendData visits the slot",
+      "doc": "Once per loop pass of every phase."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Send buffer idle",
+      "value": "0x100",
+      "doc": "Nothing is being sent to this client."
+    },
+    {
+      "id": "load-next",
+      "label": "Load next command",
+      "doc": "memcpy of 0x99 bytes from the queue head to conn + 0xb1, list_unlink_relink returns the node to the free list, flag 0x100 is cleared.",
+      "kind": "choice"
+    },
+    {
+      "id": "sending",
+      "label": "Sending",
+      "doc": "A command is partly on the wire and the rest waits for the socket (flag 0x100 clear)."
+    },
+    {
+      "id": "send-try",
+      "label": "send()",
+      "kind": "choice",
+      "doc": "The server hands the remaining bytes to the socket."
+    },
+    {
+      "id": "sent",
+      "label": "Packet sent",
+      "doc": "Offset reset to 0, flag 0x100 set.",
+      "kind": "choice"
+    },
+    {
+      "id": "closed",
+      "label": "Connection closed",
+      "kind": "final",
+      "doc": "The client was dropped because sending failed or timed out."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "load-next",
+      "event": "pump",
+      "guard": "queued > 0",
+      "src": "server.c:1488",
+      "doc": "A queued command is ready and the buffer is free."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "pump",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1238",
+      "doc": "There is nothing to tell this player at the moment."
+    },
+    {
+      "from": "sending",
+      "to": "send-try",
+      "event": "pump",
+      "src": "server.c:1483",
+      "doc": "The rest of a partly sent command is tried again."
+    },
+    {
+      "from": "load-next",
+      "to": "send-try",
+      "actions": [
+        "queued--",
+        "tx = 0"
+      ],
+      "calls": [
+        "list_unlink_relink",
+        "srv_SendPlayerData"
+      ],
+      "src": "server.c:1496",
+      "doc": "The next command is copied into the send buffer."
+    },
+    {
+      "from": "send-try",
+      "to": "closed",
+      "guard": "n == 0 && deadline_passed",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "Log \"Connection timed out.\".",
+      "src": "server.c:1251"
+    },
+    {
+      "from": "send-try",
+      "to": "sending",
+      "guard": "n == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1249",
+      "doc": "The socket took nothing and the client still has time."
+    },
+    {
+      "from": "send-try",
+      "to": "sending",
+      "guard": "n == -1 && would_block",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1258",
+      "doc": "The socket is full right now."
+    },
+    {
+      "from": "send-try",
+      "to": "closed",
+      "guard": "n == -1",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "No winsock error text is logged on this path.",
+      "src": "server.c:1261"
+    },
+    {
+      "from": "send-try",
+      "to": "sent",
+      "guard": "tx + n == len",
+      "actions": [
+        "tx = 0",
+        "sent_packets++"
+      ],
+      "src": "server.c:1268",
+      "doc": "The whole command is on its way to the player."
+    },
+    {
+      "from": "send-try",
+      "to": "sending",
+      "actions": [
+        "tx += n",
+        "ret = 0"
+      ],
+      "src": "server.c:1265",
+      "doc": "Only part of the command went out."
+    },
+    {
+      "from": "sent",
+      "to": "load-next",
+      "guard": "queued > 0",
+      "src": "server.c:1488",
+      "doc": "More commands wait, so the next one follows at once."
+    },
+    {
+      "from": "sent",
+      "to": "idle",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1489",
+      "doc": "The player has been sent everything that was waiting."
+    }
+  ],
+  "notes": [
+    "The send buffer is at conn + 0xb1. The length is the word at offset 1 of the command, written by srv_PutConnSCommand from ahm_GetCommandPayloadSize.",
+    "A partial send leaves flag 0x100 clear. Queued commands then wait for the next pump.",
+    "A return of -1 ends the server thread in every phase.",
+    "SERVERDE iterates the slots by index and passes the saved node pointer to list_unlink_relink (server.c:1493)."
+  ]
+}

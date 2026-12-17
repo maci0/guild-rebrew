@@ -1,0 +1,419 @@
+{
+  "id": "cut-prozess-prompt",
+  "title": "Questions to a human in court",
+  "level": 3,
+  "parent": "cut-prozess-trial",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Shows the decision dialog that fits the current phase of the trial to the human player who has to decide. A bar counts down 1500 ticks; when it runs out the default answer counts.",
+  "stateVar": "action[0]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_PromptProzessChoice.c",
+      "function": "cut_PromptProzessChoice",
+      "module": "GOLDTL",
+      "va": "0x004df1b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "plea of the defendant",
+        "1": "accuser may pay for torture",
+        "2": "accuser picks the instrument",
+        "3": "torturer may go easy",
+        "4": "vote of the three judges",
+        "5": "sentence by the judge",
+        "6": "unused question to the defendant"
+      },
+      "doc": "Phase of the trial."
+    },
+    {
+      "name": "role",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "defendant",
+        "1": "accuser",
+        "2": "judge",
+        "3": "assessor",
+        "4": "torturer"
+      },
+      "doc": "Part of the player in this trial."
+    },
+    {
+      "name": "pick",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 3,
+      "doc": "Number of the button or list line the player clicks."
+    },
+    {
+      "name": "base",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 7,
+      "doc": "Mildest of the three sentences the judge may choose."
+    },
+    {
+      "name": "drawn",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 6,
+      "doc": "First of the three instruments offered; the list is shuffled each time."
+    },
+    {
+      "name": "answer",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 9,
+      "values": {
+        "-1": "not asked"
+      },
+      "doc": "Answer handed to the court."
+    }
+  ],
+  "events": [
+    {
+      "id": "ask",
+      "label": "Question to everybody",
+      "doc": "The court starts a turn round and this player is called."
+    },
+    {
+      "id": "click",
+      "label": "Button clicked",
+      "doc": "The player picks an answer."
+    },
+    {
+      "id": "timeout",
+      "label": "Time is up",
+      "doc": "The countdown bar is empty."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not asked",
+      "doc": "The player listens to the trial."
+    },
+    {
+      "id": "route",
+      "label": "Is it my decision?",
+      "kind": "choice",
+      "doc": "Only the person concerned sees a dialog."
+    },
+    {
+      "id": "plea",
+      "label": "Guilty or not guilty",
+      "value": "0",
+      "entry": [
+        "answer = 0"
+      ],
+      "doc": "The defendant chooses his plea. Saying nothing counts as not guilty."
+    },
+    {
+      "id": "torture-fee",
+      "label": "Pay for torture?",
+      "value": "1",
+      "entry": [
+        "answer = 0"
+      ],
+      "doc": "The accuser decides about the torture fee. The default is no."
+    },
+    {
+      "id": "instrument",
+      "label": "Which instrument?",
+      "value": "2",
+      "entry": [
+        "answer = drawn"
+      ],
+      "doc": "The accuser sees three random instruments with prices that depend on the wealth of both parties. The default is one of them at random."
+    },
+    {
+      "id": "mercy",
+      "label": "Go easy?",
+      "value": "3",
+      "entry": [
+        "answer = 0"
+      ],
+      "doc": "The torturer may spare the defendant. The default is no."
+    },
+    {
+      "id": "vote",
+      "label": "Guilty or not?",
+      "value": "4",
+      "entry": [
+        "answer = 1"
+      ],
+      "doc": "Judge or assessor votes. Silence counts as not guilty."
+    },
+    {
+      "id": "sentence",
+      "label": "Which sentence?",
+      "value": "5",
+      "entry": [
+        "answer = base + 1"
+      ],
+      "doc": "The judge chooses between three levels. Sentences that make no sense for this person are greyed out. The default is the middle one."
+    },
+    {
+      "id": "question6",
+      "label": "Unknown question",
+      "value": "6",
+      "entry": [
+        "answer = 0"
+      ],
+      "doc": "The defendant is asked something with text 0x1512. The trial never reaches this phase."
+    },
+    {
+      "id": "answered",
+      "label": "Answer given",
+      "kind": "final",
+      "doc": "The decision is on its way to the court."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "ask",
+      "actions": [
+        "answer = -1"
+      ],
+      "src": "cut_PromptProzessChoice.c:59",
+      "doc": "The court waits for an answer."
+    },
+    {
+      "from": "route",
+      "to": "plea",
+      "guard": "phase == 0 && role == 0",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "cut_PromptProzessChoice.c:65",
+      "doc": "The player is the defendant."
+    },
+    {
+      "from": "route",
+      "to": "torture-fee",
+      "guard": "phase == 1 && role == 1",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "cut_PromptProzessChoice.c:94",
+      "doc": "The player is the accuser."
+    },
+    {
+      "from": "route",
+      "to": "instrument",
+      "guard": "phase == 2 && role == 1",
+      "calls": [
+        "gm_GenerateShuffledIndices",
+        "gm_CalcPersonWealth"
+      ],
+      "src": "cut_PromptProzessChoice.c:125",
+      "doc": "The player is the accuser and has paid."
+    },
+    {
+      "from": "route",
+      "to": "mercy",
+      "guard": "phase == 3 && role == 4",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "cut_PromptProzessChoice.c:162",
+      "doc": "The player is the torturer."
+    },
+    {
+      "from": "route",
+      "to": "vote",
+      "guard": "phase == 4 && (role == 2 || role == 3)",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "cut_PromptProzessChoice.c:222",
+      "doc": "The player sits on the bench."
+    },
+    {
+      "from": "route",
+      "to": "sentence",
+      "guard": "phase == 5 && role == 2",
+      "calls": [
+        "gm_CalcProzessBasePenalty",
+        "gm_ValidateProzessCharge"
+      ],
+      "src": "cut_PromptProzessChoice.c:257",
+      "doc": "The player is the judge."
+    },
+    {
+      "from": "route",
+      "to": "question6",
+      "guard": "phase == 6 && role == 0",
+      "src": "cut_PromptProzessChoice.c:192",
+      "doc": "The player is the defendant."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "src": "cut_PromptProzessChoice.c:61",
+      "doc": "Somebody else has to decide."
+    },
+    {
+      "from": "plea",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = pick == 2 ? 1 : 0"
+      ],
+      "src": "cut_PromptProzessChoice.c:80",
+      "doc": "Button 1 denies, button 2 confesses."
+    },
+    {
+      "from": "torture-fee",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = pick == 2 ? 1 : 0"
+      ],
+      "src": "cut_PromptProzessChoice.c:109",
+      "doc": "Button 1 refuses, button 2 pays."
+    },
+    {
+      "from": "instrument",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = (drawn + pick - 1) % 7"
+      ],
+      "src": "cut_PromptProzessChoice.c:149",
+      "doc": "The player picks one of the three instruments."
+    },
+    {
+      "from": "mercy",
+      "to": "answered",
+      "event": "click",
+      "guard": "pick == 2",
+      "actions": [
+        "answer = 1"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData"
+      ],
+      "src": "cut_PromptProzessChoice.c:180",
+      "doc": "Button 2 spares the defendant. The relation between the two improves by 35 points."
+    },
+    {
+      "from": "mercy",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = 0"
+      ],
+      "src": "cut_PromptProzessChoice.c:177",
+      "doc": "Button 1 shows no mercy."
+    },
+    {
+      "from": "vote",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = pick == 2 ? 0 : 1"
+      ],
+      "src": "cut_PromptProzessChoice.c:239",
+      "doc": "Button 1 says not guilty, button 2 guilty."
+    },
+    {
+      "from": "sentence",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = base + pick - 1"
+      ],
+      "src": "cut_PromptProzessChoice.c:291",
+      "doc": "The judge picks the mild, middle or hard sentence."
+    },
+    {
+      "from": "question6",
+      "to": "answered",
+      "event": "click",
+      "actions": [
+        "answer = pick == 1 ? 1 : 0"
+      ],
+      "src": "cut_PromptProzessChoice.c:207",
+      "doc": "Button 1 means yes, button 2 no."
+    },
+    {
+      "from": "plea",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:75",
+      "doc": "The player took too long and the default answer counts."
+    },
+    {
+      "from": "torture-fee",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:104",
+      "doc": "The player took too long and the default answer counts."
+    },
+    {
+      "from": "instrument",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:143",
+      "doc": "The player took too long and the default answer counts."
+    },
+    {
+      "from": "mercy",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:172",
+      "doc": "The player took too long and the default answer counts."
+    },
+    {
+      "from": "vote",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:234",
+      "doc": "The player took too long and the default answer counts."
+    },
+    {
+      "from": "sentence",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:286",
+      "doc": "The player took too long and the default answer counts."
+    },
+    {
+      "from": "question6",
+      "to": "answered",
+      "event": "timeout",
+      "src": "cut_PromptProzessChoice.c:202",
+      "doc": "The player took too long and the default answer counts."
+    }
+  ],
+  "notes": [
+    "In the GOLD edition the second button has the number 0 instead of 2 (cut_PromptProzessChoice.c:26).",
+    "The offered instruments are a shuffled list; the model continues from the first one instead.",
+    "The plea also stores the health of the defendant for the torture that may follow (line 64)."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "d3-free-camera-input",
+  "title": "Scene editor free camera input",
+  "level": 3,
+  "parent": "d3-camera-controller",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_UpdateFreeCameraInput lets the built-in scene editor move the selected debug node with the mouse. A left drag rotates it, a right drag moves it and the wheel pushes it along its view axis. During a drag the cursor is captured, and it is released when the buttons are up.",
+  "sources": [
+    {
+      "function": "d3_UpdateFreeCameraInput",
+      "file": "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c",
+      "module": "GOLDTL",
+      "va": "0x00449130",
+      "basis": "native"
+    },
+    {
+      "function": "d3_StepObjectBasisTransform",
+      "file": "src/Develop/Units/d3/d3_StepObjectBasisTransform.c",
+      "module": "GOLDTL",
+      "va": "0x00448cc0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_node",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_DebugSelectedNode is not null."
+    },
+    {
+      "name": "left",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Left button held."
+    },
+    {
+      "name": "right",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Right button held."
+    },
+    {
+      "name": "rotatable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The node kind is 1 to 4 and the node is not one of the fixed top, front or side editor cameras."
+    },
+    {
+      "name": "cursor_bypass",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "CursorOsBypass."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_UpdateFreeCameraInput()",
+      "doc": "Per frame call while the editor is active."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No drag",
+      "doc": "No button is held or nothing is selected. The cursor is free and only the wheel can move the node."
+    },
+    {
+      "id": "rotating",
+      "label": "Rotating node",
+      "doc": "Left drag: mouse movement turns the selected camera or model about its own axes."
+    },
+    {
+      "id": "moving",
+      "label": "Moving node",
+      "doc": "Right drag: mouse movement shifts the selected node in the plane of the view."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "frame",
+      "guard": "!has_node",
+      "actions": [
+        "cursor_bypass = 1"
+      ],
+      "doc": "Nothing is selected in the editor, which is always the case in normal play, so the routine does nothing.",
+      "src": "0x00449455"
+    },
+    {
+      "from": "*",
+      "to": "rotating",
+      "event": "frame",
+      "guard": "left && rotatable",
+      "actions": [
+        "cursor_bypass = 0"
+      ],
+      "calls": [
+        "d3_StepObjectBasisTransform"
+      ],
+      "doc": "The left button is held on a node that may be turned. The cursor is captured and the node rotates with the mouse.",
+      "src": "0x0044923f"
+    },
+    {
+      "from": "*",
+      "to": "moving",
+      "event": "frame",
+      "guard": "right",
+      "actions": [
+        "cursor_bypass = 0"
+      ],
+      "calls": [
+        "d3_StepObjectBasisTransform"
+      ],
+      "doc": "The right button is held. The cursor is captured and the node is dragged.",
+      "src": "0x00449311"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "frame",
+      "actions": [
+        "cursor_bypass = 1"
+      ],
+      "doc": "Both buttons are up: the cursor is released again.",
+      "src": "0x00449455"
+    }
+  ],
+  "notes": [
+    "C status NEAR_MATCHING; only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.",
+    "Unverified remainder: the wheel branch and the delta scaling were read from the C text only. d3_StepObjectBasisTransform (SIZE_MISMATCH, 1111 bytes) applies one rotation or translation step along the node's basis vectors and keeps no state; its bytes were not read.",
+    "The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras."
+  ]
+}

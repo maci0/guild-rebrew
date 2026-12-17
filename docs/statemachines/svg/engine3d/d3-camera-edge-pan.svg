@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2398 388" width="2398" height="388" role="img" aria-labelledby="t d" data-machine="d3-camera-edge-pan" data-body="0 74 2398 314">
+<title id="t">Camera edge scrolling and scroll cursor</title><desc id="d">d3_PanCameraFromInput runs every world frame. The mouse at a screen edge or corner, or an arrow key, picks a scroll direction, sets the matching scroll cursor (d2_CursorStateId 1 to 8) and accelerates the pan velocity; without input the velocity decays to 0.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="2398" height="388" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · engine3d · 9 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Camera edge scrolling and scroll cursor</text>
+<line class="fa-rule" x1="24" y1="66" x2="1183" y2="66"/><line class="fa-rule" x1="1215" y1="66" x2="2374" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="1199.0" cy="66.0" r="7"/><circle cx="1199.0" cy="66.0" r="2.4"/><line x1="1206.0" y1="66.0" x2="1209.0" y2="66.0"/><line x1="1203.9" y1="70.9" x2="1206.1" y2="73.1"/><line x1="1199.0" y1="73.0" x2="1199.0" y2="76.0"/><line x1="1194.1" y1="70.9" x2="1191.9" y2="73.1"/><line x1="1192.0" y1="66.0" x2="1189.0" y2="66.0"/><line x1="1194.1" y1="61.1" x2="1191.9" y2="58.9"/><line x1="1199.0" y1="59.0" x2="1199.0" y2="56.0"/><line x1="1203.9" y1="61.1" x2="1206.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M2104.0,202.0 C2104.0,202.0 2100.2,224.0 2066.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M2104.0,202.0 C2104.0,202.0 2100.2,224.0 2066.0,246.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1157.0,54.0 C2030.0,104.0 2030.0,129.0 2030.0,145.5 C2030.0,162.0 2030.0,170.0 2030.0,178.0 C2030.0,186.0 2030.0,194.0 2030.0,203.5 C2030.0,213.0 2030.0,224.0 2019.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1157.0,54.0 C2030.0,104.0 2030.0,129.0 2030.0,145.5 C2030.0,162.0 2030.0,170.0 2030.0,178.0 C2030.0,186.0 2030.0,194.0 2030.0,203.5 C2030.0,213.0 2030.0,224.0 2019.0,246.0"/>
+<rect class="fa-lbg" x="1994.0" y="161.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="2030.0" y="175.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="2030.0" y="189.0" text-anchor="middle">[blocked]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1164.0,54.0 C2258.0,104.0 2258.0,129.0 2258.0,147.3 C2258.0,165.7 2258.0,177.3 2258.0,191.9 C2258.0,206.5 2258.0,224.0 2258.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1164.0,54.0 C2258.0,104.0 2258.0,129.0 2258.0,147.3 C2258.0,165.7 2258.0,177.3 2258.0,191.9 C2258.0,206.5 2258.0,224.0 2258.0,246.0"/>
+<rect class="fa-lbg" x="2142.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="2258.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="2258.0" y="182.0" text-anchor="middle">[zone == 5]</text>
+<text class="fa-ac" x="2258.0" y="196.0" text-anchor="middle">/ vel_y = vel_y == 0 ? 10 : vel… …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M1096.0,54.0 C142.0,104.0 142.0,129.0 142.0,147.3 C142.0,165.7 142.0,177.3 142.0,191.9 C142.0,206.5 142.0,224.0 142.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,54.0 C142.0,104.0 142.0,129.0 142.0,147.3 C142.0,165.7 142.0,177.3 142.0,191.9 C142.0,206.5 142.0,224.0 142.0,246.0"/>
+<rect class="fa-lbg" x="26.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="142.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="142.0" y="182.0" text-anchor="middle">[zone == 6]</text>
+<text class="fa-ac" x="142.0" y="196.0" text-anchor="middle">/ vel_y = vel_y == 0 ? 10 : vel… …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1111.0,54.0 C634.0,104.0 634.0,129.0 634.0,147.3 C634.0,165.7 634.0,177.3 634.0,191.9 C634.0,206.5 634.0,224.0 634.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1111.0,54.0 C634.0,104.0 634.0,129.0 634.0,147.3 C634.0,165.7 634.0,177.3 634.0,191.9 C634.0,206.5 634.0,224.0 634.0,246.0"/>
+<rect class="fa-lbg" x="518.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="634.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="634.0" y="182.0" text-anchor="middle">[zone == 8]</text>
+<text class="fa-ac" x="634.0" y="196.0" text-anchor="middle">/ vel_y = vel_y == 0 ? -10 : ve… …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M1134.0,54.0 C1372.0,104.0 1372.0,129.0 1372.0,147.3 C1372.0,165.7 1372.0,177.3 1372.0,191.9 C1372.0,206.5 1372.0,224.0 1372.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1134.0,54.0 C1372.0,104.0 1372.0,129.0 1372.0,147.3 C1372.0,165.7 1372.0,177.3 1372.0,191.9 C1372.0,206.5 1372.0,224.0 1372.0,246.0"/>
+<rect class="fa-lbg" x="1256.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="1372.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="1372.0" y="182.0" text-anchor="middle">[zone == 7]</text>
+<text class="fa-ac" x="1372.0" y="196.0" text-anchor="middle">/ vel_y = vel_y == 0 ? -10 : ve… …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1141.0,54.0 C1618.0,104.0 1618.0,129.0 1618.0,147.3 C1618.0,165.7 1618.0,177.3 1618.0,191.9 C1618.0,206.5 1618.0,224.0 1618.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1141.0,54.0 C1618.0,104.0 1618.0,129.0 1618.0,147.3 C1618.0,165.7 1618.0,177.3 1618.0,191.9 C1618.0,206.5 1618.0,224.0 1618.0,246.0"/>
+<rect class="fa-lbg" x="1502.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="1618.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="1618.0" y="182.0" text-anchor="middle">[zone == 4]</text>
+<text class="fa-ac" x="1618.0" y="196.0" text-anchor="middle">/ vel_x = vel_x == 0 ? -10 : ve… …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1126.0,54.0 C1126.0,104.0 1126.0,134.0 1126.0,164.0 C1126.0,194.0 1126.0,224.0 1126.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1126.0,54.0 C1126.0,104.0 1126.0,134.0 1126.0,164.0 C1126.0,194.0 1126.0,224.0 1126.0,246.0"/>
+<rect class="fa-lbg" x="1010.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="1126.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="1126.0" y="182.0" text-anchor="middle">[zone == 3]</text>
+<text class="fa-ac" x="1126.0" y="196.0" text-anchor="middle">/ vel_x = vel_x == 0 ? 10 : vel… …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1103.0,54.0 C388.0,104.0 388.0,129.0 388.0,147.3 C388.0,165.7 388.0,177.3 388.0,191.9 C388.0,206.5 388.0,224.0 388.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1103.0,54.0 C388.0,104.0 388.0,129.0 388.0,147.3 C388.0,165.7 388.0,177.3 388.0,191.9 C388.0,206.5 388.0,224.0 388.0,246.0"/>
+<rect class="fa-lbg" x="272.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="388.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="388.0" y="182.0" text-anchor="middle">[zone == 1]</text>
+<text class="fa-ac" x="388.0" y="196.0" text-anchor="middle">/ vel_y = vel_y == 0 ? -10 : ve… …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1119.0,54.0 C880.0,104.0 880.0,129.0 880.0,147.3 C880.0,165.7 880.0,177.3 880.0,191.9 C880.0,206.5 880.0,224.0 880.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1119.0,54.0 C880.0,104.0 880.0,129.0 880.0,147.3 C880.0,165.7 880.0,177.3 880.0,191.9 C880.0,206.5 880.0,224.0 880.0,246.0"/>
+<rect class="fa-lbg" x="764.0" y="154.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="880.0" y="168.0" text-anchor="middle">poll</text>
+<text class="fa-gd" x="880.0" y="182.0" text-anchor="middle">[zone == 2]</text>
+<text class="fa-ac" x="880.0" y="196.0" text-anchor="middle">/ vel_y = vel_y == 0 ? 10 : vel… …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1149.0,54.0 C1864.0,104.0 1864.0,129.0 1864.0,145.5 C1864.0,162.0 1864.0,170.0 1864.0,178.0 C1864.0,186.0 1864.0,194.0 1864.0,203.5 C1864.0,213.0 1864.0,224.0 1971.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1149.0,54.0 C1864.0,104.0 1864.0,129.0 1864.0,145.5 C1864.0,162.0 1864.0,170.0 1864.0,178.0 C1864.0,186.0 1864.0,194.0 1864.0,203.5 C1864.0,213.0 1864.0,224.0 1971.0,246.0"/>
+<rect class="fa-lbg" x="1748.0" y="161.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="1864.0" y="175.0" text-anchor="middle">poll</text>
+<text class="fa-ac" x="1864.0" y="189.0" text-anchor="middle">/ vel_x = vel_x &gt; 0 ? (vel_x - … …</text>
+</g>
+<circle class="fa-dot" cx="2104" cy="194" r="6"/>
+<g class="fa-any"><rect x="1088" y="24" width="84" height="30" rx="15"/><text x="1130" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="c0">
+<rect x="1924" y="246" width="189" height="44" rx="22"/>
+<text x="2018.5" y="273" text-anchor="middle">0 No scroll cursor</text>
+</g>
+<g class="fa-state" data-id="c1">
+<rect x="301" y="246" width="174" height="44" rx="22"/>
+<text x="388" y="273" text-anchor="middle">1 Scrolling down</text>
+</g>
+<g class="fa-state" data-id="c2">
+<rect x="801" y="246" width="158" height="44" rx="22"/>
+<text x="880" y="273" text-anchor="middle">2 Scrolling up</text>
+</g>
+<g class="fa-state" data-id="c3">
+<rect x="1035" y="246" width="182" height="44" rx="22"/>
+<text x="1126" y="273" text-anchor="middle">3 Scrolling right</text>
+</g>
+<g class="fa-state" data-id="c4">
+<rect x="1531" y="246" width="174" height="44" rx="22"/>
+<text x="1618" y="273" text-anchor="middle">4 Scrolling left</text>
+</g>
+<g class="fa-state" data-id="c5">
+<rect x="2143" y="246" width="229" height="44" rx="22"/>
+<text x="2257.5" y="273" text-anchor="middle">5 Scrolling up and left</text>
+</g>
+<g class="fa-state" data-id="c6">
+<rect x="24" y="246" width="236" height="44" rx="22"/>
+<text x="142" y="273" text-anchor="middle">6 Scrolling up and right</text>
+</g>
+<g class="fa-state" data-id="c7">
+<rect x="1250" y="246" width="244" height="44" rx="22"/>
+<text x="1372" y="273" text-anchor="middle">7 Scrolling down and left</text>
+</g>
+<g class="fa-state" data-id="c8">
+<rect x="508" y="246" width="252" height="44" rx="22"/>
+<text x="634" y="273" text-anchor="middle">8 Scrolling down and right</text>
+</g>
+</g></svg>

@@ -1,0 +1,162 @@
+{
+  "id": "cm-raw-payload-staging",
+  "title": "Raw payload staging buffer",
+  "level": 4,
+  "parent": "cm-enqueue-client-packet",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Holds one variable length payload of up to 0x3fe bytes for the next queued command. The buffer is either empty or staged. Queuing the next command turns it into a chain of type 7 fragment packets and empties it.",
+  "stateVar": "cm_StagedRawPacketLen",
+  "sources": [
+    {
+      "function": "cm_StageRawPacketPayload",
+      "module": "GOLDTL",
+      "va": "0x004c4df0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_StageRawPacketPayload.c"
+    },
+    {
+      "function": "cm_FlushPendingDataPackets",
+      "module": "GOLDTL",
+      "va": "0x004c4090",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_FlushPendingDataPackets.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "size",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 65535,
+      "doc": "Payload size passed to cm_StageRawPacketPayload."
+    },
+    {
+      "name": "closed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ConnectionClosed."
+    },
+    {
+      "name": "len",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_StagedRawPacketLen: payload size plus the 2 byte length prefix."
+    },
+    {
+      "name": "ok",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of cm_StageRawPacketPayload."
+    },
+    {
+      "name": "fragments",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Type 7 packets produced by the last flush."
+    }
+  ],
+  "events": [
+    {
+      "id": "stage",
+      "label": "cm_StageRawPacketPayload(size, data)",
+      "doc": "Game code deposits a long attachment for the next command."
+    },
+    {
+      "id": "flush",
+      "label": "cm_FlushPendingDataPackets()",
+      "doc": "The next command is queued and takes the attachment along."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "0",
+      "doc": "No attachment is waiting. The next command goes out on its own."
+    },
+    {
+      "id": "staged",
+      "label": "Payload staged",
+      "value": "size + 2",
+      "doc": "An attachment (variable length data such as a text) waits to ride along with the next command."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "staged",
+      "event": "stage",
+      "guard": "size <= 0x3fe",
+      "actions": [
+        "len = size + 2",
+        "ok = 1"
+      ],
+      "src": "cm_StageRawPacketPayload.c:17",
+      "doc": "Game code deposits data that is too long for one packet. It will be attached to the next command."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "stage",
+      "guard": "size > 0x3fe",
+      "actions": [
+        "ok = 0"
+      ],
+      "src": "cm_StageRawPacketPayload.c:15",
+      "doc": "The data is larger than the buffer of 0x3fe bytes and is refused."
+    },
+    {
+      "from": "staged",
+      "to": "staged",
+      "event": "stage",
+      "actions": [
+        "ok = 0"
+      ],
+      "doc": "A second payload is refused until the first one is flushed.",
+      "src": "cm_StageRawPacketPayload.c:12"
+    },
+    {
+      "from": "staged",
+      "to": "staged",
+      "event": "flush",
+      "guard": "closed",
+      "actions": [
+        "fragments = 0"
+      ],
+      "src": "cm_FlushPendingDataPackets.c:35",
+      "doc": "The connection is lost, so the attachment is not sent. It stays staged."
+    },
+    {
+      "from": "staged",
+      "to": "empty",
+      "event": "flush",
+      "actions": [
+        "fragments = (len + 0x7f) / 0x80",
+        "len = 0"
+      ],
+      "doc": "Each fragment takes the next command tick, carries 0x80 bytes and links to the next one through next_fragment_tick. The function returns the tick of the first fragment.",
+      "src": "cm_FlushPendingDataPackets.c:69"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "flush",
+      "actions": [
+        "fragments = 0"
+      ],
+      "src": "cm_FlushPendingDataPackets.c:32",
+      "doc": "No extra data is waiting, so the command goes out alone."
+    }
+  ],
+  "notes": [
+    "Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets.c:53)."
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "ui-d2-building-panel-work-icon",
+  "title": "Building panel work icon",
+  "level": 4,
+  "parent": "ui-d2-selection-panel-refresh",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The work marker (element 0x4ff) on the building info panel shows that the selected building is being renovated, built or upgraded, or that one of its rooms is. It is created when one of four work bits is set and a matching Handlung (action) record exists, and destroyed when no bit is set.",
+  "stateVar": "d2_InfoPanelSlotIconIds[0]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanel.c",
+      "function": "d2_UpdateSelectionPanel",
+      "module": "GOLDTL",
+      "va": "0x0052ea30",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "f4",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of the word at building+0x5a: the building is renovated. Handlung kind 0x1c, HE_GEB_RENOVIEREN (renovate the building)."
+    },
+    {
+      "name": "f1",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of the word at building+0x5a: the building is built. Handlung kind 0xd, HE_GEBAEUDE_BAUEN (construct the building)."
+    },
+    {
+      "name": "f40",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x40 of the word at building+0x5a: the building is upgraded. Handlung kind 0x1e, HE_GEB_UPGRADEN (upgrade the building)."
+    },
+    {
+      "name": "f80",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80 of the word at building+0x5a: the building is getting a room upgrade. Handlung kind 0x1f, HE_GEB_RAUM_UPGRADEN (upgrade a room)."
+    },
+    {
+      "name": "handlung",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, kind, 3, building+1) found a record."
+    },
+    {
+      "name": "kind",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "13": "0xd construction",
+        "28": "0x1c renovation",
+        "30": "0x1e building upgrade",
+        "31": "0x1f room upgrade"
+      },
+      "doc": "Handlung kind whose progress the building icon shows."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "Building branch of d2_UpdateSelectionPanel()",
+      "doc": "See ui-d2-selection-panel-refresh."
+    },
+    {
+      "id": "cleared",
+      "label": "Another branch or panel teardown",
+      "doc": "The person, Transporter and empty branches and d2_DestroySelectionPanel destroy all four slot icons."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "-1 No marker",
+      "value": "-1",
+      "doc": "d2_InfoPanelSlotIconIds[0] is -1: no marker on the panel."
+    },
+    {
+      "id": "shown",
+      "label": "Marker element exists",
+      "doc": "Element 0x4ff at x = (window width - 0x30) / 2 + 0x2f, y = 0x4c on page 0 of the form."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "f4 && handlung",
+      "actions": [
+        "kind = 0x1c"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "he_StartHandlungSearch",
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "The building is renovated (work bit 4) and its Handlung record was found: add the marker and write the progress.",
+      "src": "0x0052ec14"
+    },
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "!f4 && f1 && handlung",
+      "actions": [
+        "kind = 0xd"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "he_StartHandlungSearch",
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "The building is built (work bit 1) and its Handlung record was found: add the marker and write the progress.",
+      "src": "0x0052ecc1"
+    },
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "!f4 && !f1 && f40 && handlung",
+      "actions": [
+        "kind = 0x1e"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "he_StartHandlungSearch",
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "The building is upgraded (work bit 0x40) and its Handlung record was found: add the marker and write the progress.",
+      "src": "0x0052edad"
+    },
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "!f4 && !f1 && !f40 && f80 && handlung",
+      "actions": [
+        "kind = 0x1f"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "he_StartHandlungSearch",
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "The building is getting a room upgrade (work bit 0x80) and its Handlung record was found: add the marker and write the progress.",
+      "src": "0x0052ee78"
+    },
+    {
+      "from": "shown",
+      "to": "absent",
+      "event": "refresh",
+      "guard": "!f4 && !f1 && !f40 && !f80",
+      "actions": [
+        "kind = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "No work is going on any more (no work bit is set): destroy the marker.",
+      "src": "0x0052ee9e"
+    },
+    {
+      "from": "shown",
+      "to": "absent",
+      "event": "cleared",
+      "actions": [
+        "kind = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "The slot icons are destroyed by another branch or together with the panel.",
+      "src": "0x0052f6e9"
+    }
+  ],
+  "notes": [
+    "Read from the GOLDTL bytes (0x0052eb5e to 0x0052eeb6); the C body is SIZE_MISMATCH.",
+    "A set bit without a record leaves the marker as it is. For bits 4, 0x40 and 0x80 the function returns before touching the progress field. For bit 1 the progress field is written 0.05 without a record; with a record in phase (+0x70) 4 or later it is +0xc8 / +0xc4, never below 0.01.",
+    "For the renovation (0x1c) and the upgrades (0x1e, 0x1f) the progress is elapsed minutes from +0x44 to now over the minutes from +0x44 to +0xb8 (kind 0x1c) or +0x52 (kinds 0x1e and 0x1f).",
+    "The meaning of the four bits of building+0x5a follows from the Handlung kind searched for each bit and its name in he_ActionNames.",
+    "The same array slot holds the first gear icon in the person branch and the first cargo image in the Transporter branch."
+  ]
+}

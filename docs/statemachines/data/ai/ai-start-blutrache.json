@@ -1,0 +1,323 @@
+{
+  "id": "ai-start-blutrache",
+  "title": "AI method 0x44 Blutrache (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x44: declare a blood feud (Blutrache). It needs an owned category 0x1f building holding object 0x27c, a ranked rival, and up to four allies whose cost fits the actor's action points (+0x194).",
+  "sources": [
+    {
+      "function": "ai_StartBlutrache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c",
+      "module": "GOLDTL",
+      "va": "0x004ab500",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag_8",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 8 of the byte at entity+0x1cc."
+    },
+    {
+      "name": "x194",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "doc": "Action points of the actor (field +0x194)."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x44."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "stat_level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_CheckStatLevel(entity, 0xe)."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "extensions",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "doc": "Largest gm_CountBuildingExtensions over own category 0x1f buildings that hold object 0x27c. 0 when none."
+    },
+    {
+      "name": "rival_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+25) finds a target."
+    },
+    {
+      "name": "target_cost",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "amt_GetRoleLevel(target office byte +0x166) / 3 + 2."
+    },
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "ai_CollectEligibleEntities(4, filter, 25..75, extensions) result count."
+    },
+    {
+      "name": "joined",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of eligible entities whose cost plus the running total is >= the action points at +0x194."
+    },
+    {
+      "name": "participants",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of ally ids written to the two request records."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBlutrache. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBlutrache()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Preconditions",
+      "kind": "choice",
+      "doc": "A blood feud needs skill 0xe, at least 5 action points (+0x194), no feud already declared (bit 8) and a top-level or own call."
+    },
+    {
+      "id": "c-building",
+      "label": "Building with object 0x27c?",
+      "kind": "choice",
+      "doc": "The feud is declared from an own category 0x1f building that holds object 0x27c. The number of building extensions limits how many allies can join."
+    },
+    {
+      "id": "c-rival",
+      "label": "Rival found?",
+      "kind": "choice",
+      "doc": "The most disliked entity becomes the target of the feud."
+    },
+    {
+      "id": "c-cost",
+      "label": "Target cost + 2 within action points?",
+      "kind": "choice",
+      "doc": "Each participant costs points by office level. The target's cost plus 2 must fit the actor's points."
+    },
+    {
+      "id": "c-allies",
+      "label": "Eligible allies?",
+      "kind": "choice",
+      "doc": "Friends with favor between 25 and 75 are collected as possible allies."
+    },
+    {
+      "id": "c-join",
+      "label": "Any ally selected?",
+      "doc": "An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at line 225).",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x44)",
+      "value": "0x44",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBlutrache.c:136",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBlutrache.c:136",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBlutrache.c:136",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "flag_8 || x194 < 5 || (action != 0x44 && action != 0) || busy != 0 || stat_level == 0 || kind3",
+      "calls": [
+        "gm_CheckStatLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartBlutrache.c:167",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-building",
+      "src": "ai_StartBlutrache.c:167",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "extensions == 0",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_CountBuildingExtensions"
+      ],
+      "returns": "0",
+      "src": "ai_StartBlutrache.c:189",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-building",
+      "to": "c-rival",
+      "src": "ai_StartBlutrache.c:189",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-rival",
+      "to": "rejected",
+      "guard": "!rival_found",
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartBlutrache.c:193",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-rival",
+      "to": "c-cost",
+      "src": "ai_StartBlutrache.c:193",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-cost",
+      "to": "rejected",
+      "guard": "target_cost + 2 > x194",
+      "calls": [
+        "amt_GetRoleLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartBlutrache.c:205",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-cost",
+      "to": "c-allies",
+      "src": "ai_StartBlutrache.c:205",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-allies",
+      "to": "rejected",
+      "guard": "eligible == 0",
+      "calls": [
+        "ai_CollectEligibleEntities"
+      ],
+      "returns": "0",
+      "src": "ai_StartBlutrache.c:217",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-allies",
+      "to": "c-join",
+      "src": "ai_StartBlutrache.c:217",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-join",
+      "to": "rejected",
+      "guard": "joined == 0",
+      "calls": [
+        "amt_GetRoleLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartBlutrache.c:230",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-join",
+      "to": "selected",
+      "actions": [
+        "participants = joined",
+        "ret = 0x44"
+      ],
+      "doc": "The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4.",
+      "src": "ai_StartBlutrache.c:233"
+    }
+  ],
+  "notes": [
+    "Line numbers refer to the GOLDTL and GOLDDETL body (lines 136..247). The GOLD body (lines 23..127) is the same logic with g_entity_ptr, g_entity_type_table and ai_GatherEligibleEntities in place of lpGebaeudeINST, lpGebaeudePROT and ai_CollectEligibleEntities.",
+    "Bit 8 at +0x1cc is the Blutrache counterpart of bit 0x10 used by Verfluchen. Its writer (ai_RunBlutrache) is outside this slice part."
+  ]
+}

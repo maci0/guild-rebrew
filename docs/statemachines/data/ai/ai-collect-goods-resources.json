@@ -1,0 +1,164 @@
+{
+  "id": "ai-collect-goods-resources",
+  "title": "Weapon and armor request list",
+  "level": 3,
+  "parent": "ai-master-production",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_CollectGoodsResources adds one ai_ResourceRequests row for every weapon and armor good the Meister of a guard house, thieves' or robbers' building should stock, then counts goods already on the way. The callers empty both planning tables first and run the trade pass afterwards.",
+  "stateVar": "ai_ResourceCount",
+  "sources": [
+    {
+      "function": "ai_CollectGoodsResources",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c",
+      "module": "GOLDTL",
+      "va": "0x00485650",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_CalcMeisterWache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
+      "module": "GOLDTL",
+      "va": "0x00480330",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CalcMeisterDiebe",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c",
+      "module": "GOLDTL",
+      "va": "0x004813b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CalcMeisterRaeuber",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c",
+      "module": "GOLDTL",
+      "va": "0x004823c0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "new_weapon_ids",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Entries of the zero terminated list ai_WeaponGoodsIds that have no request row yet."
+    },
+    {
+      "name": "new_armor_ids",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Entries of the zero terminated list ai_ArmorGoodsIds that have no request row yet."
+    },
+    {
+      "name": "request_count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_ResourceCount after the step."
+    },
+    {
+      "name": "incoming_counted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Goods carried or ordered by running trade actions were added to the allocated amounts."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_CollectGoodsResources(meister, store)",
+      "doc": "A security Meister starts his supply planning."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The function moves on to its next loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The caller has just set ai_ProductionGoodsCount and ai_ResourceCount to 0, or the function has returned."
+    },
+    {
+      "id": "weapons",
+      "label": "Weapon requests added",
+      "doc": "Each weapon good has a request row with the season price, the stock in the store and the capacity figure."
+    },
+    {
+      "id": "armor",
+      "label": "Armor requests added",
+      "doc": "Each armor good has a request row as well."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "weapons",
+      "event": "call",
+      "actions": [
+        "request_count = new_weapon_ids",
+        "incoming_counted = 0"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "gm_GetMsgObjektField",
+        "gm_eval_SlotVoll"
+      ],
+      "src": "ai_CollectGoodsResources.c:58",
+      "doc": "The weapon list is walked. A good without a request row gets one: no supplier, nothing requested, rank 0x81, flags 0."
+    },
+    {
+      "from": "weapons",
+      "to": "armor",
+      "event": "step",
+      "actions": [
+        "request_count += new_armor_ids"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "gm_GetMsgObjektField",
+        "gm_eval_SlotVoll"
+      ],
+      "src": "ai_CollectGoodsResources.c:81",
+      "doc": "The armor list is walked the same way."
+    },
+    {
+      "from": "armor",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "incoming_counted = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_FindRecordById",
+        "gm_CalcEntityInventoryStats"
+      ],
+      "src": "ai_CollectGoodsResources.c:104",
+      "doc": "For each running kind 0x0b action of the building, the carrier's cargo (except goods listed at +0xd0) and the ordered goods at +0xd6 are added to the allocated amount of the matching request."
+    }
+  ],
+  "notes": [
+    "RELOC match, so the C source is the evidence. The file's ADDRESS comments name GOLD and GOLDDETL only. The GOLDTL address 0x00485650 comes from the function list.",
+    "Line 94 prices an armor request with ai_WeaponGoodsIds[j], the weapon id at the same index, not with the armor id.",
+    "The function does not reset ai_ResourceCount and does not check the 0x80 row limit of ai_ResourceRequests.",
+    "Callers confirmed natively: ai_CalcMeisterWache 0x00480370 (after zeroing both counters at 0x00480364 and 0x0048036a, followed by ai_PlanMeisterSupplies, ai_ArmMeisterWorkers, ai_MeisterCollectTrans and ai_MeisterTrade at 0x00480395), ai_CalcMeisterDiebe 0x0048144b and ai_CalcMeisterRaeuber 0x00482407. Only these call sites were read in the three callers. The rest of those functions is not covered here.",
+    "ai_PlanMeisterSupplies rewrites entries of ai_WeaponGoodsIds (ai_PlanMeisterSupplies.c:46), so the lists are not constant. That function is outside this assignment."
+  ]
+}

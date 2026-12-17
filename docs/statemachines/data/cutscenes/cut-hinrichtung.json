@@ -1,0 +1,197 @@
+{
+  "id": "cut-hinrichtung",
+  "title": "Execution (Hinrichtung)",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Shows the public execution of a condemned person on the Richtplatz (place of execution). One of five methods and one of three kinds of weather are used.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",
+      "function": "cut_PlayHinrichtung",
+      "module": "GOLDTL",
+      "va": "0x004e1b00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The condemned person still exists."
+    },
+    {
+      "name": "weather",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "one of four fair skies",
+        "1": "rain",
+        "2": "one of three other skies"
+      },
+      "doc": "Weather, chosen at random."
+    },
+    {
+      "name": "method",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "beheading",
+        "1": "gallows",
+        "2": "gallows",
+        "3": "script hinrichtung-shaufen, not identified",
+        "4": "cannon"
+      },
+      "doc": "Method, chosen when the sentence was passed."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the event and changes the health."
+    },
+    {
+      "name": "alive",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The condemned person is alive."
+    },
+    {
+      "name": "wait_ms",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 20000,
+      "doc": "Length of the execution scene in milliseconds."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Execution day",
+      "doc": "The planned time has come."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The current part of the scene has finished playing and the code moves on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Awaiting the day",
+      "doc": "The condemned person sits in prison."
+    },
+    {
+      "id": "stage",
+      "label": "Place of execution",
+      "doc": "The condemned person and three other people take their places."
+    },
+    {
+      "id": "execute",
+      "label": "Execution",
+      "doc": "The sentence is carried out."
+    },
+    {
+      "id": "leave",
+      "label": "End of the scene",
+      "doc": "The screen turns black and the stage is cleared."
+    },
+    {
+      "id": "done",
+      "label": "Over",
+      "kind": "final",
+      "doc": "The town returns."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "done",
+      "event": "start",
+      "guard": "exists == 0",
+      "src": "cut_PlayHinrichtung.c:45",
+      "doc": "The condemned person died before the day came."
+    },
+    {
+      "from": "idle",
+      "to": "stage",
+      "event": "start",
+      "calls": [
+        "cut_StartSceneCutscene",
+        "evt_StartGfxScript",
+        "d3_CreateSceneRain"
+      ],
+      "src": "cut_PlayHinrichtung.c:53",
+      "doc": "The crowd gathers. In one of three cases it rains."
+    },
+    {
+      "from": "stage",
+      "to": "execute",
+      "event": "step",
+      "guard": "is_host",
+      "actions": [
+        "alive = 0",
+        "wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000"
+      ],
+      "calls": [
+        "gm_ApplyEntityHealthDelta",
+        "evt_StartGfxScript"
+      ],
+      "src": "cut_PlayHinrichtung.c:112",
+      "doc": "The host takes all health from the condemned person and the method is shown."
+    },
+    {
+      "from": "stage",
+      "to": "execute",
+      "event": "step",
+      "actions": [
+        "wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000"
+      ],
+      "calls": [
+        "evt_StartGfxScript"
+      ],
+      "src": "cut_PlayHinrichtung.c:114",
+      "doc": "Other machines only show the scene."
+    },
+    {
+      "from": "execute",
+      "to": "leave",
+      "event": "step",
+      "calls": [
+        "cut_FadeToBlack"
+      ],
+      "src": "cut_PlayHinrichtung.c:130",
+      "doc": "The player has seen enough."
+    },
+    {
+      "from": "leave",
+      "to": "done",
+      "event": "step",
+      "calls": [
+        "cut_CleanupCutscene",
+        "msx_RestoreMusicIfAllowed"
+      ],
+      "src": "cut_PlayHinrichtung.c:137",
+      "doc": "Music and weather return to normal."
+    }
+  ],
+  "notes": [
+    "The order of the actors comes from the trial code, which puts the Catholic and the Protestant judge (gm_RichterKatholisch, gm_RichterEvangelisch) at places two and three. Their parts in this scene are inferred from the script arguments.",
+    "Rain is created only for weather 1 but removed for weather 1 and 2 (line 132)."
+  ]
+}

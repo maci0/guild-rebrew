@@ -1,0 +1,105 @@
+{
+  "id": "ui-d2-right-click-dismiss-loop",
+  "title": "Right click dismiss loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Smallest modal loop of the 2D UI. It runs frames with mask 0x677c7 and requests the close when the right mouse button is released. Callers use it after they built a read only form.",
+  "sources": [
+    {
+      "function": "d2_RunRightClickDismissLoop",
+      "file": "src/Develop/Units/d2.v1/d2_RunRightClickDismissLoop.c",
+      "module": "GOLDTL",
+      "va": "0x005c8090",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRightClickDismissLoop()",
+      "doc": "A read only dialog hands control to this shared wait loop."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The loop is not running. A caller has just built a form that only shows information."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for dismissal",
+      "doc": "The player reads the form. Nothing can be chosen, only dismissed."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player dismissed the form. The caller destroys it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "waiting",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0"
+      ],
+      "src": "d2_RunRightClickDismissLoop.c:10",
+      "doc": "The wait for the player's dismissal begins."
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRightClickDismissLoop.c:11",
+      "doc": "The player dismisses the form with the right mouse button. Nothing is sent."
+    },
+    {
+      "from": "waiting",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunRightClickDismissLoop.c:14",
+      "doc": "The dismissal took effect and the loop returns to the caller."
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "frame",
+      "src": "d2_RunRightClickDismissLoop.c:14",
+      "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
+    }
+  ],
+  "notes": [
+    "The function does not clear d2_DialogCloseRequested itself. Any other code that sets it during the frame also ends the loop.",
+    "Only a GOLDTL address is recorded for this function."
+  ]
+}

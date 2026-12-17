@@ -1,0 +1,233 @@
+{
+  "id": "d3-camera-control",
+  "title": "Camera animation ownership",
+  "level": 2,
+  "parent": "map-engine3d-camera",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.",
+  "stateVar": "d3_ActiveCameraAnimation, d3_CameraAnimating",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/StartObjectTransformAnimation.c",
+      "function": "StartObjectTransformAnimation",
+      "module": "GOLDTL",
+      "va": "0x00412d30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_EndCameraAndUiMode.c",
+      "function": "d3_EndCameraAndUiMode",
+      "module": "GOLDTL",
+      "va": "0x00532ef0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_HandleCameraLevelKey.c",
+      "function": "d3_HandleCameraLevelKey",
+      "module": "GOLDTL",
+      "va": "0x0059a2a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_AnimateCameraToStoredTransform.c",
+      "function": "d3_AnimateCameraToStoredTransform",
+      "module": "GOLDTL",
+      "va": "0x0052d820",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_AnimateObjectTransform.c",
+      "function": "d3_AnimateObjectTransform",
+      "module": "GOLDTL",
+      "va": "0x00412cf0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "at_target",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_CameraTargetPos equals d3_SavedCameraPos within 0.1."
+    },
+    {
+      "name": "nested",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_FrameLoopDepth is above main_BaseFrameLoopDepth: a dialog or menu loop runs on top of the world loop."
+    },
+    {
+      "name": "ui_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CameraUiFrameLoopDepth is at or above the current loop depth minus the pending dialog close."
+    },
+    {
+      "name": "at_stored",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Camera position and rotation already equal the stored transform within 0.1."
+    },
+    {
+      "name": "key_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Last key scancode is '1', a camera exists and the world HUD loop is the active frame handler."
+    },
+    {
+      "name": "tilted",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The camera rotation component at +0x88 differs from 0 by more than 0.1."
+    }
+  ],
+  "events": [
+    {
+      "id": "transform-anim",
+      "label": "StartObjectTransformAnimation(active camera, ...)",
+      "doc": "Game code asks for a camera flight to a position and rotation, for example to focus a building or person."
+    },
+    {
+      "id": "level-key",
+      "label": "d3_HandleCameraLevelKey()",
+      "doc": "The per-frame key check of the world view runs."
+    },
+    {
+      "id": "end-ui-mode",
+      "label": "d3_EndCameraAndUiMode()",
+      "doc": "A dialog or focus mode that moved the camera closes and gives the camera back."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Player controls the camera",
+      "machine": "d3-camera-edge-pan",
+      "doc": "No camera flight is active. Edge scrolling, arrow keys and height following move the camera."
+    },
+    {
+      "id": "animating",
+      "label": "Camera flight running",
+      "doc": "The camera follows a two keyframe spline track to a target position and rotation. The player cannot scroll, and a second flight request for the camera is refused."
+    },
+    {
+      "id": "return",
+      "label": "Decide whether to fly back",
+      "kind": "choice",
+      "doc": "A focus mode ended without the camera being exactly at its stored place; the loop nesting decides whether a return flight starts."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "animating",
+      "event": "transform-anim",
+      "calls": [
+        "d3_CreateObjectAnimation"
+      ],
+      "doc": "A flight to the given position and rotation starts: a track with a zero first keyframe and the target as second, spline, last pass and running bits set. Both camera flags are set because the object is the active camera.",
+      "src": "StartObjectTransformAnimation.c:39"
+    },
+    {
+      "from": "animating",
+      "to": "animating",
+      "event": "transform-anim",
+      "doc": "A flight is already running for the camera, so the new request returns 0 and changes nothing.",
+      "src": "StartObjectTransformAnimation.c:16"
+    },
+    {
+      "from": "free",
+      "to": "animating",
+      "event": "level-key",
+      "guard": "key_ok && tilted",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d3_AnimateObjectTransform"
+      ],
+      "doc": "The player pressed '1' in the world view: the camera keeps its position and flies to a rotation whose +0x88 component is 0 (duration argument 0x1e, flag argument 0x28). The tutorial is told about input 0x16.",
+      "src": "d3_HandleCameraLevelKey.c:38"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "level-key",
+      "doc": "Another key, no camera, a different screen or an already level camera: nothing happens.",
+      "src": "d3_HandleCameraLevelKey.c:29"
+    },
+    {
+      "from": "animating",
+      "to": "animating",
+      "event": "level-key",
+      "doc": "The key handler does not test the flight flags itself. Whether its request is refused further down was not verified.",
+      "src": "d3_HandleCameraLevelKey.c:29"
+    },
+    {
+      "from": "animating",
+      "to": "free",
+      "event": "end-ui-mode",
+      "guard": "at_target",
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "The running flight was already heading for the stored place, so it is cut short: the track is freed and the camera is put exactly on the stored position and target rotation.",
+      "src": "d3_EndCameraAndUiMode.c:37"
+    },
+    {
+      "from": "animating",
+      "to": "return",
+      "event": "end-ui-mode",
+      "calls": [
+        "d3_FreeObjectAnimation"
+      ],
+      "doc": "A flight to some other place is cancelled where it is and both flags are cleared.",
+      "src": "d3_EndCameraAndUiMode.c:47"
+    },
+    {
+      "from": "free",
+      "to": "return",
+      "event": "end-ui-mode",
+      "doc": "No flight was running; the function goes on to check whether the camera has to return.",
+      "src": "d3_EndCameraAndUiMode.c:51"
+    },
+    {
+      "from": "return",
+      "to": "animating",
+      "guard": "nested ? ui_owner : !at_stored",
+      "calls": [
+        "d3_AnimateCameraToStoredTransform",
+        "sv_ResetSelectionState"
+      ],
+      "doc": "The camera flies back to the stored transform over d3_CameraAnimDuration. The scene object the camera was focused on gets its callback at +0x18c with code 3 and is forgotten, and a selected item is deselected. Inside a nested dialog loop this happens only when that loop owns the camera focus.",
+      "src": "d3_EndCameraAndUiMode.c:53"
+    },
+    {
+      "from": "return",
+      "to": "free",
+      "calls": [
+        "sv_ResetSelectionState"
+      ],
+      "doc": "The camera is already at its stored place, or a nested loop that does not own the focus is closing. Only a selected item is deselected.",
+      "src": "d3_EndCameraAndUiMode.c:81"
+    }
+  ],
+  "notes": [
+    "d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform, which was not read. That it ends in StartObjectTransformAnimation and so sets the two flags is assumed from the shared flag names.",
+    "The normal end of a flight (track finished) clears the flags somewhere outside the files of this part; only the two exits in d3_EndCameraAndUiMode are shown.",
+    "main_RunFrameLoop.c:431 and :464 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only)."
+  ]
+}

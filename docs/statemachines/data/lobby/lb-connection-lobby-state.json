@@ -1,0 +1,339 @@
+{
+  "id": "lb-connection-lobby-state",
+  "title": "Connection slot: from connect to game start",
+  "level": 2,
+  "parent": "lobby-overview",
+  "subsystem": "lobby",
+  "kind": "lifecycle",
+  "summary": "Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all of them are ready.",
+  "stateVar": "srv_ConnectionSlots[i] (flag word at offset 0, stride 0x264264)",
+  "sources": [
+    {
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "srv_AcceptConnections",
+      "module": "SERVER",
+      "va": "0x1000a080",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "lb_ExPlayerHasJoined",
+      "module": "SERVER",
+      "va": "0x100147b0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "lb_ExPlayerReadyStatus",
+      "module": "SERVER",
+      "va": "0x100146c0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "lb_BroadcastStateChange",
+      "module": "SERVER",
+      "va": "0x10014a50",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "cm_ClosePlayerConnection",
+      "module": "SERVER",
+      "va": "0x1000a2e0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x400: this is the first connection, the player who hosts."
+    },
+    {
+      "name": "want_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The ready value in a ready request (0 or 1)."
+    },
+    {
+      "name": "lobby_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The number of joined lobby players has reached srv_MaxPlayers when the join request arrives."
+    },
+    {
+      "name": "all_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Connected slots equal srv_MaxPlayers and every connected slot has flag 0x800."
+    },
+    {
+      "name": "session_over",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The server ends the whole session."
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "TCP connection accepted",
+      "doc": "A player's game connects to the server's listen socket."
+    },
+    {
+      "id": "hello",
+      "label": "type 3 packet received",
+      "doc": "The client's command queue introduces itself."
+    },
+    {
+      "id": "join",
+      "label": "lobby request 2",
+      "doc": "The client sends its player record to enter the lobby."
+    },
+    {
+      "id": "ready",
+      "label": "lobby request 1",
+      "doc": "The player toggles its ready box."
+    },
+    {
+      "id": "leave",
+      "label": "lobby request 3",
+      "doc": "The player leaves the lobby."
+    },
+    {
+      "id": "loop",
+      "label": "lobby loop pass",
+      "doc": "One pass of the server's lobby loop, about every SRV_LOOP_SLEEP_MS."
+    },
+    {
+      "id": "drop",
+      "label": "connection closed",
+      "doc": "The socket fails or the server closes the slot."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free slot",
+      "value": "0",
+      "doc": "No player uses this slot. It can take the next incoming connection."
+    },
+    {
+      "id": "awaiting-hello",
+      "label": "Connected, not introduced",
+      "value": "0x2103",
+      "doc": "A player has connected. The server waits for the client's first packet before it treats the connection as a lobby member. Flags: 0x1 active, 0x2 awaiting hello, 0x2000 not yet joined; the meaning of 0x100 is unknown. The first slot also gets 0x400, host."
+    },
+    {
+      "id": "in-lobby",
+      "label": "In lobby, not yet joined",
+      "value": "0x200 | 0x2000",
+      "doc": "The connection is introduced and now speaks the lobby protocol, but the player has not sent its name and colour yet, so other players do not see it."
+    },
+    {
+      "id": "joined",
+      "label": "Joined, not ready",
+      "value": "0x200",
+      "doc": "The player appears in everybody's lobby list and can change its entry, chat and set ready."
+    },
+    {
+      "id": "ready",
+      "label": "Joined and ready",
+      "value": "0x200 | 0x800",
+      "doc": "The player has ticked 'ready'. The game starts when all players are in this state."
+    },
+    {
+      "id": "leaving",
+      "label": "Leave requested",
+      "value": "0x1000 | 0x2000",
+      "doc": "The player has said goodbye. The lobby loop will close the slot on its next pass."
+    },
+    {
+      "id": "in-game",
+      "label": "In game",
+      "value": "0x4004",
+      "doc": "The game has started. The slot leaves the lobby protocol and its packets are game commands from now on. The meaning of flag 0x4 is unknown."
+    },
+    {
+      "id": "session-ended",
+      "label": "Session ended by host",
+      "doc": "The host left the lobby, so the server shuts the session down for all players.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "awaiting-hello",
+      "event": "accept",
+      "doc": "A player's game connects. The server gives it a slot and an id. The first player to connect becomes the host (server.c:1072).",
+      "src": "server.c:1067"
+    },
+    {
+      "from": "awaiting-hello",
+      "to": "in-lobby",
+      "event": "hello",
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The client introduces itself with a type 3 packet. The server answers with the connection id and whether this client is host (1) or guest (2), then switches the slot to lobby mode (server.c:1325-1341).",
+      "src": "server.c:1349"
+    },
+    {
+      "from": "in-lobby",
+      "to": "joined",
+      "event": "join",
+      "guard": "!lobby_full",
+      "calls": [
+        "lb_ExPlayerHasJoined"
+      ],
+      "doc": "The player's record is stored and announced to everybody in the lobby. The player is now visible.",
+      "src": "lobbycommands.c:242"
+    },
+    {
+      "from": "in-lobby",
+      "to": "free",
+      "event": "join",
+      "guard": "lobby_full",
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "The lobby already holds the configured number of players. The newcomer is told 'Game is full' and disconnected.",
+      "src": "lobbycommands.c:153"
+    },
+    {
+      "from": "joined",
+      "to": "ready",
+      "event": "ready",
+      "guard": "want_ready",
+      "doc": "The player ticks 'ready'. Everybody in the lobby sees the mark.",
+      "src": "lobbycommands.c:80"
+    },
+    {
+      "from": "joined",
+      "to": "joined",
+      "event": "ready",
+      "guard": "!want_ready",
+      "doc": "The player confirms 'not ready'. Nothing changes but the lobby is told again.",
+      "src": "lobbycommands.c:83"
+    },
+    {
+      "from": "ready",
+      "to": "joined",
+      "event": "ready",
+      "guard": "!want_ready",
+      "doc": "The player takes its 'ready' back, for example to change a setting.",
+      "src": "lobbycommands.c:83"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "ready",
+      "guard": "want_ready",
+      "doc": "The player repeats 'ready'. The lobby is told again.",
+      "src": "lobbycommands.c:80"
+    },
+    {
+      "from": "joined",
+      "to": "leaving",
+      "event": "leave",
+      "doc": "The player leaves. The others are told, and whether the leaver was the host.",
+      "src": "lobbycommands.c:277"
+    },
+    {
+      "from": "ready",
+      "to": "leaving",
+      "event": "leave",
+      "doc": "A ready player leaves. The others are told.",
+      "src": "lobbycommands.c:277"
+    },
+    {
+      "from": "leaving",
+      "to": "free",
+      "event": "loop",
+      "guard": "!is_host",
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again.",
+      "src": "server.c:379"
+    },
+    {
+      "from": "leaving",
+      "to": "session-ended",
+      "event": "loop",
+      "guard": "is_host",
+      "actions": [
+        "session_over = 1"
+      ],
+      "doc": "The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down.",
+      "src": "server.c:374"
+    },
+    {
+      "from": "ready",
+      "to": "in-game",
+      "event": "loop",
+      "guard": "all_ready",
+      "doc": "All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game.",
+      "src": "server.c:390"
+    },
+    {
+      "from": "awaiting-hello",
+      "to": "free",
+      "event": "drop",
+      "doc": "The connection breaks before the client introduced itself.",
+      "src": "server.c:1126"
+    },
+    {
+      "from": "in-lobby",
+      "to": "free",
+      "event": "drop",
+      "doc": "The connection breaks before the player joined.",
+      "src": "server.c:1126"
+    },
+    {
+      "from": "joined",
+      "to": "free",
+      "event": "drop",
+      "doc": "The connection breaks. The slot is cleared without a leave message from this function.",
+      "src": "server.c:1126"
+    },
+    {
+      "from": "ready",
+      "to": "free",
+      "event": "drop",
+      "doc": "The connection of a ready player breaks. The slot is cleared.",
+      "src": "server.c:1126"
+    }
+  ],
+  "notes": [
+    "Other flag bits in the same word are transport state and are not modelled: 0x80 packet ready, 0x20 and 0x40 set by system messages 1 and 0xe during the game.",
+    "The start condition reads the slot count, not the joined count: connected_players counts every slot whose flag word is nonzero (server.c:310-316), and each of them must have 0x800 (server.c:321-333). A connection that has not joined therefore blocks the start.",
+    "While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (server.c:341-345).",
+    "The start transition sets (flags & ~0x200) | 0x4004 on every slot with bit 1, including one that never set ready, although the condition before it excludes that case.",
+    "What notifies the other players when a connection drops without a leave request was not traced. cm_ClosePlayerConnection itself was only read for its effect on the slot.",
+    "The code after the lobby loop (map transfer and game loop) belongs to the server slice."
+  ]
+}

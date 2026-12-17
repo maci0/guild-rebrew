@@ -1,0 +1,298 @@
+{
+  "id": "ui-d2-raeuberlager-menu",
+  "title": "Raeuberlager menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu in the Raeuberlager (robber camp, also used for the thieves guild room). On entry it shows or hides the scene object ub_GROSSSCHWERT by building level, then each frame registers the status texts allowed by d2_SelectedEntityUiFlags and routes a click to one of seven dialogs.",
+  "sources": [
+    {
+      "function": "d2_RunRaeuberlagerMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunRaeuberlagerMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005ae1b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "level_ge_2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0x247 of the building's lpGebaeudePROT record (size 0x24d, index building[0]) is 2 or more."
+    },
+    {
+      "name": "sword_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindSceneObject(0, 0xc0, 0, ub_GROSSSCHWERT) found the object."
+    },
+    {
+      "name": "ui_flag_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x200."
+    },
+    {
+      "name": "ui_flag_400",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x400. Enables ob_PERSONALBUCH and ob_MEISTERBRIEF."
+    },
+    {
+      "name": "sword_visible",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "not touched",
+        "0": "hidden",
+        "1": "shown"
+      },
+      "doc": "Visibility set on ub_GROSSSCHWERT at entry."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_StartEinbruchTargetSelect",
+        "2": "d2_StartThievesGuildSpyPicker",
+        "3": "d2_OpenAngriffDialog",
+        "4": "d2_ShowTaschendiebstahlDialog",
+        "5": "d2_ShowPersonalbuch",
+        "6": "d2_RunDiebesgildeInfoDialog",
+        "7": "d2_OpenMeisterbriefDialog"
+      },
+      "doc": "Last dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRaeuberlagerMenu(building)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "click-einbruch",
+      "label": "Click contact_EINBRUCH",
+      "doc": "The player clicks Einbruch (burglary)."
+    },
+    {
+      "id": "click-ausspionieren",
+      "label": "Click contact_GEBAEUDE_AUSSPIONIEREN",
+      "doc": "The player clicks Gebaeude ausspionieren (spy on a building)."
+    },
+    {
+      "id": "click-angriff",
+      "label": "Click contact_ANGRIFF",
+      "doc": "The player clicks Angriff (attack), offered only from building level 2."
+    },
+    {
+      "id": "click-taschendiebstahl",
+      "label": "Click contact_TASCHENDIEBSTAHL",
+      "doc": "The player clicks Taschendiebstahl (pickpocketing)."
+    },
+    {
+      "id": "click-personalbuch",
+      "label": "Click ob_PERSONALBUCH",
+      "doc": "The player clicks the Personalbuch (staff book) object."
+    },
+    {
+      "id": "click-info",
+      "label": "Click ob_INFORMATIONSPERGAMENT",
+      "doc": "The player clicks the Informationspergament (information parchment)."
+    },
+    {
+      "id": "click-meisterbrief",
+      "label": "Click ob_MEISTERBRIEF",
+      "doc": "The player clicks the Meisterbrief (master certificate) on the wall."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "setup",
+      "label": "Scene setup",
+      "kind": "choice",
+      "doc": "Before the menu starts, the room is dressed for the building level: the great sword (ub_GROSSSCHWERT) is a decoration of level 2 and above."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "setup",
+      "event": "enter",
+      "actions": [
+        "opened = 0",
+        "sword_visible = -1"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:56",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player enters the Raeuberlager (robber camp) main room."
+    },
+    {
+      "from": "setup",
+      "to": "menu",
+      "guard": "sword_found",
+      "actions": [
+        "sword_visible = level_ge_2"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:58",
+      "calls": [
+        "d3_FindSceneObject",
+        "d3_SetSubtreeVisible"
+      ],
+      "doc": "The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp."
+    },
+    {
+      "from": "setup",
+      "to": "menu",
+      "src": "d2_RunRaeuberlagerMenu.c:70",
+      "calls": [
+        "d3_FindSceneObject"
+      ],
+      "doc": "The scene has no sword object, so nothing is changed."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-einbruch",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:87",
+      "calls": [
+        "d2_StartEinbruchTargetSelect"
+      ],
+      "doc": "Starts choosing the building to break into."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ausspionieren",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:90",
+      "calls": [
+        "d2_StartThievesGuildSpyPicker"
+      ],
+      "doc": "Opens the thieves guild spy picker to choose a building to scout."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-angriff",
+      "guard": "ui_flag_200 && level_ge_2",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:93",
+      "calls": [
+        "d2_OpenAngriffDialog"
+      ],
+      "doc": "Opens the attack dialog. A level 1 camp does not offer it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-taschendiebstahl",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:96",
+      "calls": [
+        "d2_ShowTaschendiebstahlDialog"
+      ],
+      "doc": "Opens the pickpocketing dialog."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-personalbuch",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:99",
+      "calls": [
+        "d2_ShowPersonalbuch"
+      ],
+      "doc": "Opens the staff book to hire, pay or dismiss workers."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-info",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 6"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:102",
+      "calls": [
+        "d2_RunDiebesgildeInfoDialog"
+      ],
+      "doc": "Opens the Diebesgilde (thieves guild) information dialog."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-meisterbrief",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 7"
+      ],
+      "src": "d2_RunRaeuberlagerMenu.c:105",
+      "calls": [
+        "d2_OpenMeisterbriefDialog"
+      ],
+      "doc": "Opens the master certificate dialog of this business."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunRaeuberlagerMenu.c:108",
+      "doc": "The player leaves the room and the menu ends."
+    }
+  ],
+  "notes": [
+    "Status text and scene object names were read from the GOLDTL string pushes at 0x005ae1d8 to 0x005ae365.",
+    "Handles are kept across frames. The guards model the currently registered case."
+  ]
+}

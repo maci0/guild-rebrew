@@ -1,0 +1,382 @@
+{
+  "id": "cm-exec-command",
+  "title": "Execute ready commands (client)",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Walks the execute queue once. A closed connection fails everything. Otherwise each node is held back while a group is open or its fragment chain is incomplete, or it is unlinked, reassembled, sequence checked and dispatched through the client command table.",
+  "sources": [
+    {
+      "function": "cm_ExecCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4b00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "cm_IsQueuedCommandComplete",
+      "module": "GOLDTL",
+      "va": "0x004c41c0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "cm_RecycleCommandQueueNode",
+      "module": "GOLDTL",
+      "va": "0x004c4aa0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_RecycleCommandQueueNode.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "closed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ConnectionClosed."
+    },
+    {
+      "name": "nodes",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 60,
+      "doc": "Nodes left to visit in this pass."
+    },
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "min": 0,
+      "max": 255,
+      "doc": "Type byte of the current node."
+    },
+    {
+      "name": "in_group",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 5 node is being held (prev != 0)."
+    },
+    {
+      "name": "complete",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_IsQueuedCommandComplete(node)."
+    },
+    {
+      "name": "handle",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": -1,
+      "max": 32767,
+      "doc": "Node field +4. -1 means another client issued the command."
+    },
+    {
+      "name": "seq",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Node field +8, the sender's command tick."
+    },
+    {
+      "name": "last_requ",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_LastRequCount."
+    },
+    {
+      "name": "lost",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The 'Lost a Command' branch was taken."
+    },
+    {
+      "name": "status",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Status slot value written before the handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "cm_ExecCommand()",
+      "doc": "The game loop or server loop calls the queue walker."
+    },
+    {
+      "id": "next",
+      "label": "advance to the next node",
+      "doc": "The current step is finished and the loop moves on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No pass over the execute queue is running."
+    },
+    {
+      "id": "drain-closed",
+      "label": "Connection closed: fail everything",
+      "doc": "Every queued node with a handle gets status 2 and is recycled, then all 0x8000 status slots are set to 2. If main_ExitGameLoopFlag was 0 it is set and main_ExitToFrameHandler is called."
+    },
+    {
+      "id": "scan",
+      "label": "Examine node",
+      "kind": "choice",
+      "doc": "Looks at one queued command and decides whether it may run now."
+    },
+    {
+      "id": "group",
+      "label": "Group handling",
+      "doc": "A type 5 node starts a hold. Nodes are skipped until the type 6 node arrives and the group is checked.",
+      "machine": "cm-command-group-check"
+    },
+    {
+      "id": "skipped",
+      "label": "Left in queue",
+      "doc": "Type 7 fragment, incomplete chain, or member of an open group."
+    },
+    {
+      "id": "unlinked",
+      "label": "Unlinked and reassembled",
+      "doc": "The node is already on the free list while its handler runs.",
+      "kind": "choice",
+      "machine": "cm-fragment-reassembly"
+    },
+    {
+      "id": "no-handle",
+      "label": "Foreign command (handle -1)",
+      "doc": "The command was issued by another player or by the server. Nobody here waits for its result. The handler gets a null result pointer."
+    },
+    {
+      "id": "own",
+      "label": "Own command: status preset to 2",
+      "doc": "The command is one this client issued. Its handle is set to 'failed' in advance, so a handler that gives up without a word leaves the right answer behind. Status 2, kind 0 and result 0 are written before the handler. The handler overwrites them on success.",
+      "kind": "choice"
+    },
+    {
+      "id": "dispatch",
+      "label": "Dispatch by id",
+      "machine": "cm-command-dispatch",
+      "doc": "The command's handler runs and changes the local world."
+    },
+    {
+      "id": "dropped",
+      "label": "Id 0x6a or above, no handler",
+      "doc": "The packet names a command that does not exist. It is thrown away."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "drain-closed",
+      "event": "call",
+      "guard": "closed",
+      "actions": [
+        "status = 2"
+      ],
+      "calls": [
+        "cm_RecycleCommandQueueNode",
+        "main_ExitToFrameHandler"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:86",
+      "doc": "The connection is lost. Every waiting request is answered with failure and the game leaves the running session."
+    },
+    {
+      "from": "drain-closed",
+      "to": "idle",
+      "event": "next",
+      "doc": "The queue is empty after the drain, so the walk does nothing.",
+      "src": "cm_IsQueuedCommandComplete.c:109"
+    },
+    {
+      "from": "idle",
+      "to": "scan",
+      "event": "call",
+      "guard": "nodes > 0",
+      "src": "cm_IsQueuedCommandComplete.c:110",
+      "doc": "The game loop asks for the ready commands to be applied."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "src": "cm_IsQueuedCommandComplete.c:109",
+      "doc": "No command is waiting, so nothing in the world changes."
+    },
+    {
+      "from": "scan",
+      "to": "group",
+      "guard": "in_group || type == 5",
+      "src": "cm_IsQueuedCommandComplete.c:114",
+      "doc": "The command is the start of an all-or-nothing group, or such a group is still being collected."
+    },
+    {
+      "from": "scan",
+      "to": "skipped",
+      "guard": "type == 7 || !complete",
+      "src": "cm_IsQueuedCommandComplete.c:131",
+      "doc": "The command is an attachment piece or still waits for pieces. It stays where it is."
+    },
+    {
+      "from": "scan",
+      "to": "unlinked",
+      "calls": [
+        "cm_ReassembleQueuedCommand"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:132",
+      "doc": "The command may run. It leaves the queue and its attachment is put together."
+    },
+    {
+      "from": "unlinked",
+      "to": "dropped",
+      "guard": "type >= 0x6a",
+      "src": "cm_IsQueuedCommandComplete.c:145",
+      "doc": "The packet names a command the game does not have (id 0x6a or above) and is thrown away."
+    },
+    {
+      "from": "unlinked",
+      "to": "no-handle",
+      "guard": "handle == -1",
+      "src": "cm_IsQueuedCommandComplete.c:147",
+      "doc": "Somebody else issued this command."
+    },
+    {
+      "from": "unlinked",
+      "to": "own",
+      "actions": [
+        "status = 2"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:151",
+      "doc": "This client issued the command and is waiting for the answer."
+    },
+    {
+      "from": "own",
+      "to": "dispatch",
+      "guard": "seq == last_requ + 1",
+      "actions": [
+        "last_requ = seq",
+        "lost = 0"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:157",
+      "doc": "The command is the next one this client sent, in order. Nothing was lost on the way."
+    },
+    {
+      "from": "own",
+      "to": "dispatch",
+      "actions": [
+        "last_requ = seq",
+        "lost = 1"
+      ],
+      "doc": "Any other count. Two cases only format a log line and leave cm_LastRequCount alone: count equal to cm_LastSyncCount (cm_IsQueuedCommandComplete.c:159) and a sync packet, type 0x20 sub type 0xe (cm_IsQueuedCommandComplete.c:168). The simulator does not model those two.",
+      "src": "cm_IsQueuedCommandComplete.c:183"
+    },
+    {
+      "from": "no-handle",
+      "to": "dispatch",
+      "event": "next",
+      "src": "cm_IsQueuedCommandComplete.c:186",
+      "doc": "The handler is called without a result record."
+    },
+    {
+      "from": "dispatch",
+      "to": "scan",
+      "event": "next",
+      "guard": "nodes > 1",
+      "actions": [
+        "nodes--"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:192",
+      "doc": "More commands are waiting in the queue. The walker looks at the next one."
+    },
+    {
+      "from": "dispatch",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "nodes = 0"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:195",
+      "doc": "That was the last queued command. The pass is over."
+    },
+    {
+      "from": "group",
+      "to": "scan",
+      "event": "next",
+      "guard": "nodes > 1",
+      "actions": [
+        "nodes--"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:192",
+      "doc": "More commands are waiting in the queue. The walker looks at the next one."
+    },
+    {
+      "from": "group",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "nodes = 0"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:195",
+      "doc": "That was the last queued command. The pass is over."
+    },
+    {
+      "from": "skipped",
+      "to": "scan",
+      "event": "next",
+      "guard": "nodes > 1",
+      "actions": [
+        "nodes--"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:192",
+      "doc": "More commands are waiting in the queue. The walker looks at the next one."
+    },
+    {
+      "from": "skipped",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "nodes = 0"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:195",
+      "doc": "That was the last queued command. The pass is over."
+    },
+    {
+      "from": "dropped",
+      "to": "scan",
+      "event": "next",
+      "guard": "nodes > 1",
+      "actions": [
+        "nodes--"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:192",
+      "doc": "More commands are waiting in the queue. The walker looks at the next one."
+    },
+    {
+      "from": "dropped",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "nodes = 0"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:195",
+      "doc": "That was the last queued command. The pass is over."
+    }
+  ],
+  "notes": [
+    "The three log strings are built with sprintf into local buffers and are not passed to a log call in this build.",
+    "cm_ExecCommand always returns 0."
+  ]
+}

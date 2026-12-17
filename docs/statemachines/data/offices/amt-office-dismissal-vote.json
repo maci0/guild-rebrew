@@ -1,0 +1,166 @@
+{
+  "id": "amt-office-dismissal-vote",
+  "title": "AI vote on a dismissal motion",
+  "level": 4,
+  "parent": "amt-office-application-resolve",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Vote on one slot with status 2. Every office holder of the group votes through ai_CompareOfficeCandidates. If more votes fall on index 0 than on index 1 the holder is removed and the seat opens, otherwise the holder is confirmed. Voters then change their relation to the holder.",
+  "sources": [
+    {
+      "function": "amt_ResolveOfficeApplications",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004e99e0",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "holder_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Holder record found."
+    },
+    {
+      "name": "setter_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Setter record found."
+    },
+    {
+      "name": "votes_0",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 6,
+      "doc": "Voters for whom ai_CompareOfficeCandidates returned 0."
+    },
+    {
+      "name": "votes_1",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "Voters for whom it returned 1."
+    },
+    {
+      "name": "cmd_status",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Status byte of the command sent: 3 seat vacated, 1 holder confirmed."
+    }
+  ],
+  "events": [
+    {
+      "id": "resolve",
+      "label": "Handle one status 2 slot",
+      "doc": "The AI vote on one dismissal motion (Amtsenthebung) is held."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No motion is being voted on."
+    },
+    {
+      "id": "lookup",
+      "label": "Look up holder and setter",
+      "kind": "choice",
+      "doc": "The challenged holder and the challenger are looked up."
+    },
+    {
+      "id": "skipped",
+      "label": "Skipped",
+      "doc": "A missing record leaves the slot unchanged.",
+      "kind": "final"
+    },
+    {
+      "id": "tally",
+      "label": "Tally",
+      "doc": "Voters are the slots of the snapshot whose holder exists, holds a city office (+0x166 nonzero) and has byte +0x1b1 zero. A voter that does not qualify has score 3 and counts nowhere.",
+      "kind": "choice"
+    },
+    {
+      "id": "dismissed",
+      "label": "Holder dismissed",
+      "kind": "final",
+      "doc": "The holder lost the vote. His office is vacant and open for applications."
+    },
+    {
+      "id": "kept",
+      "label": "Holder confirmed",
+      "kind": "final",
+      "doc": "The motion failed. The holder keeps the office and the motion is cleared."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lookup",
+      "event": "resolve",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The vote on one challenged office begins.",
+      "src": "0x004e9a48"
+    },
+    {
+      "from": "lookup",
+      "to": "skipped",
+      "guard": "!holder_ok || !setter_ok",
+      "doc": "Holder or challenger no longer exists, so no vote is held.",
+      "src": "0x004e9a63"
+    },
+    {
+      "from": "lookup",
+      "to": "tally",
+      "calls": [
+        "ai_CompareOfficeCandidates"
+      ],
+      "doc": "Each qualified office holder of the group casts a vote for or against the dismissal.",
+      "src": "0x004e9ab1"
+    },
+    {
+      "from": "tally",
+      "to": "dismissed",
+      "guard": "votes_0 > votes_1",
+      "actions": [
+        "cmd_status = 3"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "amt_SendOfficeCommand"
+      ],
+      "doc": "Relation change of each other voter toward the holder: score 0 gives -10 and then a further -4, score 1 gives +10, score 2 gives -4. Then a status 3 system command vacates the seat.",
+      "src": "0x004e9adc"
+    },
+    {
+      "from": "tally",
+      "to": "kept",
+      "actions": [
+        "cmd_status = 1"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "amt_SendOfficeCommand"
+      ],
+      "doc": "Relation change: score 0 gives -20, score 1 gives +20, score 2 gives +4. Then a status 1 system command with the holder clears the motion.",
+      "src": "0x004e9b83"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x004e9a31 to 0x004e9c05. The comparison is unsigned (jbe at 0x004e9ade). A tie keeps the holder.",
+    "In the dismissed branch the test for score 1 is not chained with else to the test for score 0 (0x004e9b04 to 0x004e9b28), so a score 0 voter gets two relation requests, -10 and -4.",
+    "The relation requests are cm_RequestCopyEntityData(voter id, holder id, delta, 1). They are skipped for the holder himself, for empty slots and for score 3.",
+    "The meaning of the three vote indices comes from ai_CompareOfficeCandidates in the ai slice. Here only the counts of index 0 and 1 matter."
+  ]
+}

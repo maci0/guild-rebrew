@@ -1,0 +1,147 @@
+{
+  "id": "ch-step-to-target",
+  "title": "Step to target position counter",
+  "level": 3,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Byte +0x110 of a character counts the remaining steps of a short glide to the target position at +0x114. Each ch_StepToTargetPosition call moves the node offset 0.4 units toward the target and decrements the counter.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c",
+      "function": "ch_StepToTargetPosition",
+      "module": "GOLDTL",
+      "va": "0x00405760",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "steps",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Counter byte (+0x110)."
+    },
+    {
+      "name": "arm_steps",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 1,
+      "max": 255,
+      "doc": "Step budget written by the caller that starts a glide."
+    },
+    {
+      "name": "reached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Position plus offset is within 0.4 units of the target."
+    },
+    {
+      "name": "snapped",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Offset cleared and node position set to the reached point."
+    }
+  ],
+  "events": [
+    {
+      "id": "arm",
+      "label": "counter set",
+      "doc": "The writer of +0x110 and +0x114 was not found in the reconstructed C."
+    },
+    {
+      "id": "step",
+      "label": "ch_StepToTargetPosition()",
+      "doc": "The per frame update moves a gliding character one small step toward its target."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No glide",
+      "value": "0",
+      "doc": "The character is not gliding."
+    },
+    {
+      "id": "gliding",
+      "label": "Gliding",
+      "value": "1..255",
+      "doc": "The character slides a short distance to a target position without a walk animation."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gliding",
+      "event": "arm",
+      "actions": [
+        "steps = arm_steps",
+        "snapped = 0"
+      ],
+      "doc": "External write; the source line is the gate that reads it.",
+      "src": "ch_StepToTargetPosition.c:20"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "step",
+      "src": "ch_StepToTargetPosition.c:20",
+      "doc": "No glide is active, so the step does nothing."
+    },
+    {
+      "from": "gliding",
+      "to": "idle",
+      "event": "step",
+      "guard": "reached",
+      "actions": [
+        "steps = 0",
+        "snapped = 1"
+      ],
+      "calls": [
+        "d3_SetObjectPosition",
+        "d3_SetNodePosition"
+      ],
+      "doc": "The target vector is reset to d3_ZeroVec4.",
+      "src": "ch_StepToTargetPosition.c:52"
+    },
+    {
+      "from": "gliding",
+      "to": "idle",
+      "event": "step",
+      "guard": "steps <= 1",
+      "actions": [
+        "steps = 0",
+        "snapped = 0"
+      ],
+      "calls": [
+        "d3_SetObjectPosition"
+      ],
+      "doc": "The budget ran out before the target was reached. The offset stays as it is.",
+      "src": "ch_StepToTargetPosition.c:47"
+    },
+    {
+      "from": "gliding",
+      "to": "gliding",
+      "event": "step",
+      "actions": [
+        "steps--"
+      ],
+      "calls": [
+        "d3_NormalizeVector",
+        "d3_SetObjectPosition"
+      ],
+      "src": "ch_StepToTargetPosition.c:47",
+      "doc": "The character slides one step closer and one step of its budget is used up."
+    }
+  ],
+  "notes": [
+    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller was found in the reconstructed C, and gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type."
+  ]
+}

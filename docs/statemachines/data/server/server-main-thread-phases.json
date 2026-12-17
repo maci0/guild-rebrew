@@ -1,0 +1,443 @@
+{
+  "id": "server-main-thread-phases",
+  "title": "ServerMainThread phases",
+  "level": 2,
+  "parent": "server-overview",
+  "subsystem": "server",
+  "kind": "sequence",
+  "summary": "The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to the other clients, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.",
+  "stateVar": "position in ServerMainThread (local phase_complete ends each loop)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_CleanupSockets",
+      "module": "SERVER",
+      "va": "0x1000a010",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "host_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A slot carries flag 0x400 when the lobby ends."
+    },
+    {
+      "name": "save_flag4",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_host_flags & 4. g_host_flags is the flag byte at offset 4 of the uploaded save header (g_save_info)."
+    },
+    {
+      "name": "sockets_cleaned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_CleanupSockets ran."
+    },
+    {
+      "name": "flag_cleared",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The thread wrote 0 to srv_ShutdownRequested."
+    }
+  ],
+  "events": [
+    {
+      "id": "advance",
+      "label": "Phase condition holds",
+      "doc": "The straight line code of the phase finished or its wait loop ended."
+    },
+    {
+      "id": "shutdown",
+      "label": "srv_ShutdownRequested is set",
+      "doc": "Exit raised the flag."
+    },
+    {
+      "id": "io-fail",
+      "label": "Transfer or queue error",
+      "doc": "srv_LoadBuf, ProcessSendData, cm_ProcessCommandQueue or srv_PutConnSCommand returned -1."
+    },
+    {
+      "id": "host-leaves",
+      "label": "Host slot has flag 0x1000",
+      "doc": "The lobby loop finds a slot with 0x1000 and 0x400."
+    }
+  ],
+  "initial": "config",
+  "states": [
+    {
+      "id": "config",
+      "label": "Read configuration",
+      "doc": "Reads Port (default 0x1d6b) and GamePath from game.ini next to the module. srv_MaxPlayers is 2 unless the session record has type 1 or 4, then it is the byte at +0x26."
+    },
+    {
+      "id": "init",
+      "label": "srv_Init",
+      "doc": "Logging, allocator, game files, listen socket. The result is not checked. Logs \"Waiting for %li Connection(s)\" and seeds rand with timeGetTime.",
+      "machine": "server-startup-init"
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby loop",
+      "doc": "Accepts connections and broadcasts the session until srv_MaxPlayers slots are connected and all have flag 0x800.",
+      "machine": "server-lobby-loop"
+    },
+    {
+      "id": "mark-ingame",
+      "label": "Mark slots in game",
+      "doc": "Every slot with bit 1 gets flag 0x200 cleared and 0x4004 set. Then the first slot with 0x400 is searched.",
+      "machine": "server-host-selection"
+    },
+    {
+      "id": "host-select",
+      "label": "Host found?",
+      "kind": "choice",
+      "doc": "The server checks whether a host seat exists."
+    },
+    {
+      "id": "start-commands",
+      "label": "Send start commands",
+      "doc": "Sleep(2000). Each connected slot gets command 4 with payload 9 (slot has flag 8) or 2, then command 0x20 sub 7 with a running index."
+    },
+    {
+      "id": "receive-save",
+      "label": "Receive savegame from host",
+      "doc": "Log \"Receiving Data\". Loops until no slot has flag 8.",
+      "machine": "server-save-upload"
+    },
+    {
+      "id": "load-save",
+      "label": "srv_RecvGame",
+      "doc": "Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log \"Initializing Client(s)\"."
+    },
+    {
+      "id": "relay-decision",
+      "label": "Saved network game?",
+      "kind": "choice",
+      "doc": "The server checks whether the uploaded save is a saved network game that the clients already have."
+    },
+    {
+      "id": "send-save",
+      "label": "Relay savegame to clients",
+      "doc": "Log \"Sending data...\". Loops until no slot has flag 4.",
+      "machine": "server-save-relay"
+    },
+    {
+      "id": "free-download",
+      "label": "Free download buffer",
+      "doc": "Every client has the world, so the server's copy of the savegame is thrown away. m_FreeTracked(srv_DownloadState.buffer), then buffer and total_size are set to 0."
+    },
+    {
+      "id": "wait-alloc",
+      "label": "Wait for player allocation",
+      "doc": "Log \"Waiting for allocation of Player(s)\". Every connected slot gets flag 0x10. Loops until no slot has 0x10. srv_LoadBuf clears it when the slot's next command is queued."
+    },
+    {
+      "id": "send-go",
+      "label": "Send go command",
+      "doc": "Each connected slot gets command 4 with payload 4. Log \"Let's go!\"."
+    },
+    {
+      "id": "game-loop",
+      "label": "Game loop",
+      "doc": "Clock advance, sync handling and network I/O every 30 ms.",
+      "machine": "server-game-loop-tick"
+    },
+    {
+      "id": "returned",
+      "label": "Thread returned",
+      "doc": "Normal end after a shutdown request. The sockets stay open.",
+      "kind": "final"
+    },
+    {
+      "id": "cleanup",
+      "label": "cleanup_and_exit",
+      "doc": "The server shuts down and all players are disconnected. srv_CleanupSockets closes every used slot socket and the listen socket, calls WSACleanup, clears the game world and shuts the allocator and the log down.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "config",
+      "to": "init",
+      "event": "advance",
+      "src": "server.c:268",
+      "doc": "Configuration is read and the server starts its subsystems."
+    },
+    {
+      "from": "init",
+      "to": "lobby",
+      "event": "advance",
+      "calls": [
+        "srv_Init",
+        "srand"
+      ],
+      "src": "server.c:297",
+      "doc": "The server is set up and opens the lobby."
+    },
+    {
+      "from": "lobby",
+      "to": "mark-ingame",
+      "event": "advance",
+      "doc": "All expected players are in the lobby and ready, so the game starts. phase_complete is 1.",
+      "src": "server.c:322"
+    },
+    {
+      "from": "lobby",
+      "to": "mark-ingame",
+      "event": "shutdown",
+      "doc": "The break leaves the loop. The thread continues with the next phase.",
+      "src": "server.c:307"
+    },
+    {
+      "from": "lobby",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "doc": "Log \"Datatransfer failed => terminating\".",
+      "src": "server.c:347"
+    },
+    {
+      "from": "lobby",
+      "to": "cleanup",
+      "event": "host-leaves",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "doc": "Log \"Terminating, serving host requested <<END OF SESSION>>\".",
+      "src": "server.c:370"
+    },
+    {
+      "from": "mark-ingame",
+      "to": "host-select",
+      "event": "advance",
+      "src": "server.c:387",
+      "doc": "All lobby players are marked as in game and the host is looked up."
+    },
+    {
+      "from": "host-select",
+      "to": "start-commands",
+      "guard": "host_found",
+      "doc": "The host slot gets flag 8 (uploader).",
+      "src": "server.c:455"
+    },
+    {
+      "from": "host-select",
+      "to": "start-commands",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "doc": "No slot has 0x400. srv_CleanupSockets runs and the code falls into send_start_commands.",
+      "src": "server.c:405"
+    },
+    {
+      "from": "start-commands",
+      "to": "receive-save",
+      "event": "advance",
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:437",
+      "doc": "Every client was told whether to upload or to wait for the world data, and its player index."
+    },
+    {
+      "from": "start-commands",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:419",
+      "doc": "A start command could not be queued to a client."
+    },
+    {
+      "from": "receive-save",
+      "to": "load-save",
+      "event": "advance",
+      "src": "server.c:444",
+      "doc": "The host finished uploading the savegame."
+    },
+    {
+      "from": "receive-save",
+      "to": "load-save",
+      "event": "shutdown",
+      "doc": "The break leaves the loop. srv_RecvGame still runs.",
+      "src": "server.c:440"
+    },
+    {
+      "from": "receive-save",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:462",
+      "doc": "A connection failed during the upload."
+    },
+    {
+      "from": "load-save",
+      "to": "relay-decision",
+      "event": "advance",
+      "calls": [
+        "srv_RecvGame"
+      ],
+      "src": "server.c:485",
+      "doc": "The uploaded savegame was read into the server's world."
+    },
+    {
+      "from": "relay-decision",
+      "to": "send-save",
+      "guard": "!save_flag4",
+      "src": "server.c:490",
+      "doc": "A new game: the clients need the world data from the server."
+    },
+    {
+      "from": "relay-decision",
+      "to": "free-download",
+      "doc": "Flag 4 is cleared on every slot without sending data.",
+      "src": "server.c:570"
+    },
+    {
+      "from": "send-save",
+      "to": "free-download",
+      "event": "advance",
+      "src": "server.c:493",
+      "doc": "Every client received the full savegame."
+    },
+    {
+      "from": "send-save",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:546",
+      "doc": "A connection failed during the relay."
+    },
+    {
+      "from": "free-download",
+      "to": "wait-alloc",
+      "event": "advance",
+      "guard": "!save_flag4",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "src": "server.c:586",
+      "doc": "A new game: the clients now create their player characters."
+    },
+    {
+      "from": "free-download",
+      "to": "send-go",
+      "event": "advance",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "src": "server.c:579",
+      "doc": "A saved network game already holds the players, so allocation is skipped."
+    },
+    {
+      "from": "wait-alloc",
+      "to": "send-go",
+      "event": "advance",
+      "src": "server.c:603",
+      "doc": "Every client created its player character."
+    },
+    {
+      "from": "wait-alloc",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:615",
+      "doc": "A connection failed while waiting for player creation."
+    },
+    {
+      "from": "send-go",
+      "to": "game-loop",
+      "event": "advance",
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:654",
+      "doc": "All clients were told to start and play begins."
+    },
+    {
+      "from": "send-go",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:647",
+      "doc": "The go command could not be queued to a client."
+    },
+    {
+      "from": "game-loop",
+      "to": "returned",
+      "event": "shutdown",
+      "actions": [
+        "flag_cleared = 1"
+      ],
+      "src": "server.c:657",
+      "doc": "The host game asked the server to stop during play."
+    },
+    {
+      "from": "game-loop",
+      "to": "cleanup",
+      "event": "io-fail",
+      "actions": [
+        "sockets_cleaned = 1"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:794",
+      "doc": "A connection or a command buffer failed during play."
+    }
+  ],
+  "notes": [
+    "A receive timeout or socket error on one client makes srv_LoadBuf or ProcessSendData return -1, which ends the whole thread through cleanup_and_exit in every phase.",
+    "In the no host path (server.c:405) srv_CleanupSockets runs and execution continues into send_start_commands. The code does not return there.",
+    "srv_Init has no checked result. If the listen socket could not be opened, srv_AcceptConnections returns -1 on every lobby pass.",
+    "SERVERDE: every loop pass sleeps 15 ms instead of 30 ms, and the receive, send and allocation loops sleep only on every 16th pass (server-transfer-sleep-throttle). The thread function returns void."
+  ]
+}

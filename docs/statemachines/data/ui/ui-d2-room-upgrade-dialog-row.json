@@ -1,0 +1,127 @@
+{
+  "id": "ui-d2-room-upgrade-dialog-row",
+  "title": "Room upgrade row state",
+  "level": 4,
+  "parent": "ui-d2-room-upgrade-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "State of one room row in the room upgrade dialog. It is recomputed every frame: a running action 0x1f for the room type turns the row into a progress gauge, an installed room of that type marks it as installed. Both disable the button.",
+  "stateVar": "d2_Controls[row button].value_05c and the row label",
+  "sources": [
+    {
+      "function": "d2_RunRoomUpgradeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c2a40",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action record of type 0x1f for this building has word +0xb0 equal to the room type."
+    },
+    {
+      "name": "installed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(building+0x5d, 1, 0, room type) is nonzero."
+    },
+    {
+      "name": "enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Control field +0x5c of the row button."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Loop pass",
+      "doc": "The dialog refreshes its rows once per frame from the game state. The refresh part of one dialog loop pass."
+    }
+  ],
+  "initial": "available",
+  "states": [
+    {
+      "id": "available",
+      "label": "Available",
+      "doc": "The room can be ordered. The player sees its name and price. Button enabled, label shows name and price (text 0x17d3)."
+    },
+    {
+      "id": "in-progress",
+      "label": "In progress",
+      "doc": "The room is being built. The player sees a progress bar and cannot order it again. Label is the text at 0x14ab264. Control float +0x1f4 = elapsed minutes / duration minutes."
+    },
+    {
+      "id": "installed",
+      "label": "Installed",
+      "doc": "The building has this room. The player sees that it is installed and cannot order it again. Label is the text at 0x14ab268."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "available",
+      "to": "installed",
+      "event": "frame",
+      "guard": "installed",
+      "actions": [
+        "enabled = 0"
+      ],
+      "src": "0x005c3034",
+      "calls": [
+        "gm_QueryEntities",
+        "d2_SetLabelText"
+      ],
+      "doc": "The room now exists in the building, so the row is marked as installed."
+    },
+    {
+      "from": "available",
+      "to": "in-progress",
+      "event": "frame",
+      "guard": "action_running",
+      "actions": [
+        "enabled = 0"
+      ],
+      "src": "0x005c2f6e",
+      "calls": [
+        "d2_SetLabelText",
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "A build order for this room is running, so the row turns into a progress display."
+    },
+    {
+      "from": "in-progress",
+      "to": "installed",
+      "event": "frame",
+      "guard": "installed",
+      "src": "0x005c3034",
+      "calls": [
+        "gm_QueryEntities",
+        "d2_SetLabelText"
+      ],
+      "doc": "Construction finished and the room now exists in the building."
+    },
+    {
+      "from": "in-progress",
+      "to": "in-progress",
+      "event": "frame",
+      "guard": "action_running",
+      "src": "0x005c2fd2",
+      "calls": [
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "Construction continues and the progress bar grows. The gauge value is updated."
+    }
+  ],
+  "notes": [
+    "Nothing in this function sets the button field +0x5c back to 1 or restores the price label, so a row cannot return to Available while the dialog is open.",
+    "When the action record disappears before the room is found by the query, the row keeps the in progress label and its gauge is reset to 0 at 0x005c2f5c on the next pass with any running action."
+  ]
+}

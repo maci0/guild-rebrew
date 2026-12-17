@@ -1,0 +1,284 @@
+{
+  "id": "alchemy-recipe-slot",
+  "title": "Alchemy recipe slot",
+  "level": 3,
+  "parent": "alchemy-lab-lifecycle",
+  "subsystem": "crafts",
+  "kind": "fsm",
+  "summary": "One of the six recipe slots of a laboratory record (8 bytes at +0xc + i*8: recipe object id and a float). The float is the research progress of the recipe from 0.0 to 1.0. A slot is filled when a recipe is learned and emptied when it is dropped or the alchemist is fired.",
+  "stateVar": "record + 0xc + i*8 (recipe id), + 0x10 + i*8 (progress float)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_AllocateEntitySlot",
+      "module": "GOLDTL",
+      "va": "0x004ee8c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_SlotClearMatch",
+      "module": "GOLDTL",
+      "va": "0x004ee9c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c",
+      "function": "ahm_SetMatchingSlotValue",
+      "module": "GOLDTL",
+      "va": "0x004eeb10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c",
+      "function": "ahm_HandleFireCommand",
+      "module": "GOLDTL",
+      "va": "0x004eec60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c",
+      "function": "ahm_CalcResearchStep",
+      "module": "GOLDTL",
+      "va": "0x004ecd50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c",
+      "function": "ahm_HasRecipeSlotCapacity",
+      "module": "GOLDTL",
+      "va": "0x004ec9a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c",
+      "function": "ahm_UnlockSlotRecipe",
+      "module": "GOLDTL",
+      "va": "0x004ee830",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c",
+      "function": "ahm_RequestSetMatchingSlotValue",
+      "module": "GOLDTL",
+      "va": "0x004eea30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "new_pct",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Fraction sent with the set value command, in percent. The request clamps it to 0..100."
+    },
+    {
+      "name": "start_pct",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Initial progress taken from the recipe prototype when the recipe is learned, in percent."
+    },
+    {
+      "name": "capacity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ahm_HasRecipeSlotCapacity: essence 2 times 6, rounded down, is greater than the number of used slots."
+    },
+    {
+      "name": "progress",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "How far the alchemist has got with this recipe, in percent."
+    }
+  ],
+  "events": [
+    {
+      "id": "learn",
+      "label": "ahm_ALLOCATE_ENTITY_SLOT",
+      "doc": "The alchemist takes up work on a new recipe."
+    },
+    {
+      "id": "set-progress",
+      "label": "ahm_SET_MATCHING_SLOT_VALUE",
+      "doc": "Research on the recipe has moved on and the new progress is stored."
+    },
+    {
+      "id": "forget",
+      "label": "ahm_SLOT_CLEAR_MATCH",
+      "doc": "The player drops the recipe and its place becomes free."
+    },
+    {
+      "id": "fire",
+      "label": "ahm_FIRE",
+      "doc": "The alchemist is dismissed and the recipe places of the laboratory are cleared."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "0 Empty",
+      "value": "0",
+      "doc": "The slot holds no recipe (object id 0)."
+    },
+    {
+      "id": "research",
+      "label": "Recipe in research",
+      "doc": "The recipe is known but its progress is below 1.0. ahm_CalcResearchStep still returns work to do for it."
+    },
+    {
+      "id": "complete",
+      "label": "Recipe fully researched",
+      "value": ">= 1.0",
+      "doc": "Progress reached 1.0. ahm_CalcResearchStep returns 0, so no more research time is spent on it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "learn",
+      "guard": "!capacity",
+      "doc": "The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent.",
+      "src": "ahm_UnlockSlotRecipe.c:32"
+    },
+    {
+      "from": "empty",
+      "to": "complete",
+      "event": "learn",
+      "guard": "start_pct >= 100",
+      "actions": [
+        "progress = start_pct"
+      ],
+      "calls": [
+        "gm_AddObjekt",
+        "gm_RefreshLocalMarketStock"
+      ],
+      "doc": "A recipe is learned that needs no research. It is added to the laboratory's product list at once.",
+      "src": "alchemistry_logic.c:650"
+    },
+    {
+      "from": "empty",
+      "to": "research",
+      "event": "learn",
+      "actions": [
+        "progress = start_pct"
+      ],
+      "calls": [
+        "gm_AddObjekt",
+        "gm_RefreshLocalMarketStock"
+      ],
+      "doc": "The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed.",
+      "src": "alchemistry_logic.c:649"
+    },
+    {
+      "from": "research",
+      "to": "complete",
+      "event": "set-progress",
+      "guard": "new_pct >= 100",
+      "actions": [
+        "progress = new_pct"
+      ],
+      "doc": "Research finished: the recipe reaches full progress.",
+      "src": "ahm_SetMatchingSlotValue.c:9"
+    },
+    {
+      "from": "research",
+      "to": "research",
+      "event": "set-progress",
+      "actions": [
+        "progress = new_pct"
+      ],
+      "doc": "Research advanced. The new fraction replaces the old one.",
+      "src": "ahm_SetMatchingSlotValue.c:9"
+    },
+    {
+      "from": "complete",
+      "to": "research",
+      "event": "set-progress",
+      "guard": "new_pct < 100",
+      "actions": [
+        "progress = new_pct"
+      ],
+      "doc": "The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified.",
+      "src": "ahm_SetMatchingSlotValue.c:9"
+    },
+    {
+      "from": "complete",
+      "to": "complete",
+      "event": "set-progress",
+      "actions": [
+        "progress = new_pct"
+      ],
+      "doc": "Full progress is written again. Nothing changes for the player.",
+      "src": "ahm_SetMatchingSlotValue.c:9"
+    },
+    {
+      "from": "research",
+      "to": "empty",
+      "event": "forget",
+      "actions": [
+        "progress = 0"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "doc": "The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again.",
+      "src": "alchemistry_logic.c:716"
+    },
+    {
+      "from": "complete",
+      "to": "empty",
+      "event": "forget",
+      "actions": [
+        "progress = 0"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "doc": "A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again.",
+      "src": "alchemistry_logic.c:716"
+    },
+    {
+      "from": "research",
+      "to": "empty",
+      "event": "fire",
+      "actions": [
+        "progress = 0"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "doc": "The alchemist is dismissed and takes the unfinished recipe along.",
+      "src": "ahm_HandleFireCommand.c:30"
+    },
+    {
+      "from": "complete",
+      "to": "empty",
+      "event": "fire",
+      "actions": [
+        "progress = 0"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "doc": "The alchemist is dismissed and the laboratory loses the finished recipe.",
+      "src": "ahm_HandleFireCommand.c:30"
+    }
+  ],
+  "notes": [
+    "Research time: ahm_CalcResearchDuration gives 0x3840 (14400) minus a recipe dependent part, reduced by up to half through essence 0. ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.",
+    "The unit of the 14400 base is not stated in the code.",
+    "The percent variables stand for floats. The game stores 0.0 to 1.0."
+  ]
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045 346" width="1045" height="346" role="img" aria-labelledby="t d" data-machine="ch-context-stealth-visibility" data-body="0 74 1045 272">
+<title id="t">Gear 0x172 visibility</title><desc id="d">GOLD only. A context character whose equipped combat gear has kind 0x172 is drawn half transparent for a player who controls it, fades in for others as an opposing character comes closer than 100 units, and is invisible otherwise. The state is recomputed on every call.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1045" height="346" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · characters · 4 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Gear 0x172 visibility</text>
+<line class="fa-rule" x1="24" y1="66" x2="506.5" y2="66"/><line class="fa-rule" x1="538.5" y1="66" x2="1021" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="522.5" cy="66.0" r="7"/><circle cx="522.5" cy="66.0" r="2.4"/><line x1="529.5" y1="66.0" x2="532.5" y2="66.0"/><line x1="527.4" y1="70.9" x2="529.6" y2="73.1"/><line x1="522.5" y1="73.0" x2="522.5" y2="76.0"/><line x1="517.6" y1="70.9" x2="515.4" y2="73.1"/><line x1="515.5" y1="66.0" x2="512.5" y2="66.0"/><line x1="517.6" y1="61.1" x2="515.4" y2="58.9"/><line x1="522.5" y1="59.0" x2="522.5" y2="56.0"/><line x1="527.4" y1="61.1" x2="529.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M576.0,160.0 C576.0,160.0 576.0,182.0 576.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M576.0,160.0 C576.0,160.0 576.0,182.0 576.0,204.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M398.0,54.0 C496.0,83.0 496.0,97.5 496.0,108.8 C496.0,120.0 496.0,128.0 496.0,136.0 C496.0,144.0 496.0,152.0 496.0,161.5 C496.0,171.0 496.0,182.0 524.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M398.0,54.0 C496.0,83.0 496.0,97.5 496.0,108.8 C496.0,120.0 496.0,128.0 496.0,136.0 C496.0,144.0 496.0,152.0 496.0,161.5 C496.0,171.0 496.0,182.0 524.0,204.0"/>
+<rect class="fa-lbg" x="453.0" y="119.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="495.5" y="133.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="495.5" y="147.0" text-anchor="middle">[!has_gear]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M415.0,54.0 C663.0,83.0 663.0,97.5 663.0,108.8 C663.0,120.0 663.0,128.0 663.0,136.0 C663.0,144.0 663.0,152.0 663.0,161.5 C663.0,171.0 663.0,182.0 840.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M415.0,54.0 C663.0,83.0 663.0,97.5 663.0,108.8 C663.0,120.0 663.0,128.0 663.0,136.0 C663.0,144.0 663.0,152.0 663.0,161.5 C663.0,171.0 663.0,182.0 840.0,204.0"/>
+<rect class="fa-lbg" x="614.0" y="112.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="663.0" y="126.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="663.0" y="140.0" text-anchor="middle">[controlled]</text>
+<text class="fa-ac" x="663.0" y="154.0" text-anchor="middle">/ alpha = 128</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M365.0,54.0 C224.0,83.0 224.0,97.5 224.0,108.8 C224.0,120.0 224.0,128.0 224.0,136.0 C224.0,144.0 224.0,152.0 224.0,161.5 C224.0,171.0 224.0,182.0 158.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M365.0,54.0 C224.0,83.0 224.0,97.5 224.0,108.8 C224.0,120.0 224.0,128.0 224.0,136.0 C224.0,144.0 224.0,152.0 224.0,161.5 C224.0,171.0 224.0,182.0 158.0,204.0"/>
+<rect class="fa-lbg" x="108.0" y="112.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="224.0" y="126.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="224.0" y="140.0" text-anchor="middle">[nearest &lt; 100]</text>
+<text class="fa-ac" x="224.0" y="154.0" text-anchor="middle">/ alpha = 255 - nearest * 255 / 1…</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M382.0,54.0 C382.0,83.0 382.0,107.8 382.0,132.5 C382.0,157.3 382.0,182.0 382.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M382.0,54.0 C382.0,83.0 382.0,107.8 382.0,132.5 C382.0,157.3 382.0,182.0 382.0,204.0"/>
+<rect class="fa-lbg" x="354.0" y="126.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="381.5" y="140.0" text-anchor="middle">update</text>
+</g>
+<circle class="fa-dot" cx="576" cy="152" r="6"/>
+<g class="fa-any"><rect x="348" y="24" width="84" height="30" rx="15"/><text x="390" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="normal">
+<rect x="471" y="204" width="158" height="44" rx="22"/>
+<text x="550" y="231" text-anchor="middle">No gear effect</text>
+</g>
+<g class="fa-state" data-id="owner-view">
+<rect x="659" y="204" width="362" height="44" rx="22"/>
+<text x="840" y="231" text-anchor="middle">Half transparent for the controlling pl…</text>
+</g>
+<g class="fa-state" data-id="revealed">
+<rect x="24" y="204" width="268" height="44" rx="22"/>
+<text x="158" y="231" text-anchor="middle">Revealed by a close opponent</text>
+</g>
+<g class="fa-state" data-id="hidden">
+<rect x="322" y="204" width="119" height="44" rx="22"/>
+<text x="381.5" y="231" text-anchor="middle">Invisible</text>
+</g>
+</g></svg>

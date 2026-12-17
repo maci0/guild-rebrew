@@ -1,0 +1,151 @@
+{
+  "id": "d3-building-interior-room-switch",
+  "title": "Building interior room switch",
+  "level": 3,
+  "parent": "d3-scene-view-context",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "While the player is inside a building, d3_UpdateBuildingInteriorState checks three requests to change the room: a clicked enterable object, a pending entry recorded earlier, and a selected interior item. Each one enters the object's interior, rebuilds the building view and sets up the interior scene.",
+  "sources": [
+    {
+      "function": "d3_UpdateBuildingInteriorState",
+      "file": "src/Develop/Units/d3/d3_UpdateBuildingInteriorState.c",
+      "module": "GOLDTL",
+      "va": "0x0059a0e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "clicked_room",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedObjekt is an object of kind 6 or 2 and the player's UI flags for it contain 0x4000 (may enter)."
+    },
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InsideBuildingActive and d2_EnteredBuildingObjekt are set for this building."
+    },
+    {
+      "name": "pending_is_current",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The pending object is the room already shown."
+    },
+    {
+      "name": "item_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedInteriorItem is set and no person is selected."
+    },
+    {
+      "name": "switches",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Room changes carried out."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateBuildingInteriorState()",
+      "doc": "Per frame while the interior UI is open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Showing current room",
+      "doc": "The player sees one room of the building. Shop type buildings also get their Einkauf (purchase) contact panel opened at the end of each call."
+    },
+    {
+      "id": "check",
+      "label": "Any room request?",
+      "doc": "The three request sources are checked in a fixed order.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "update",
+      "doc": "A new frame of the interior UI looks for room change requests.",
+      "src": "d3_UpdateBuildingInteriorState.c:37"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "clicked_room",
+      "actions": [
+        "switches++"
+      ],
+      "calls": [
+        "d2_EnterObjektInterior",
+        "d3_UpdateBuildingView",
+        "d3_SetupInteriorScene"
+      ],
+      "doc": "The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base.",
+      "src": "d3_UpdateBuildingInteriorState.c:42"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "pending && !pending_is_current",
+      "actions": [
+        "switches++"
+      ],
+      "calls": [
+        "d2_EnterObjektInterior",
+        "d3_UpdateBuildingView",
+        "d3_SetupInteriorScene"
+      ],
+      "doc": "An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it.",
+      "src": "d3_UpdateBuildingInteriorState.c:52"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "pending",
+      "doc": "The requested room is already on screen, so the pending entry is cleared.",
+      "src": "d3_UpdateBuildingInteriorState.c:57"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "item_selected",
+      "actions": [
+        "switches++"
+      ],
+      "calls": [
+        "d2_EnterObjektInterior",
+        "d3_UpdateBuildingView",
+        "d3_SetupInteriorScene"
+      ],
+      "doc": "An interior item was selected without a person: the view goes to the room that holds it.",
+      "src": "d3_UpdateBuildingInteriorState.c:64"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "calls": [
+        "d2_OpenContactEinkaufPanel"
+      ],
+      "doc": "The player asked for no other room, so the same room stays on screen.",
+      "src": "d3_UpdateBuildingInteriorState.c:68"
+    }
+  ],
+  "notes": [
+    "The three checks are separate if statements, so more than one can run in the same call; the simulator takes the first.",
+    "d2_OpenContactEinkaufPanel runs for building types 0x1e, 0x1f, 0x20 and categories 0x1d and 0x1f (line 70).",
+    "GOLD 0x005913a0 and GOLDDETL 0x0057f400 are RELOC twins."
+  ]
+}

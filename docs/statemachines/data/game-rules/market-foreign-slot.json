@@ -1,0 +1,233 @@
+{
+  "id": "market-foreign-slot",
+  "title": "Foreign town goods availability",
+  "level": 3,
+  "parent": "map-game-rules-economy",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "For towns other than the active one, each of the 85 goods slots of the market table has a byte counter that decides whether the good is on offer there. Every market update adds 24 to 31 to the counter with byte wrap around; the good is offered while the counter is at most 0x80.",
+  "stateVar": "slot.value, slot.active",
+  "sources": [
+    {
+      "function": "gm_UpdateMarketStockSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+      "module": "GOLDTL",
+      "va": "0x005017a0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "listed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The good is found in one of the two goods lists (objects 0x1db and 0x1dc) of the trading post of that town."
+    },
+    {
+      "name": "seed",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "min": 0,
+      "max": 254,
+      "doc": "gm_RandomMod(0xff) for a counter that is still 0."
+    },
+    {
+      "name": "step",
+      "role": "input",
+      "type": "int",
+      "init": 27,
+      "min": 24,
+      "max": 31,
+      "doc": "gm_RandomMod(8) + 0x18."
+    },
+    {
+      "name": "value",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "The counter byte."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The good can be bought in that town."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "gm_UpdateMarketStockSlots(town), town != active town",
+      "doc": "Called per town from the season price update, at map load and at network game start."
+    }
+  ],
+  "initial": "unseeded",
+  "states": [
+    {
+      "id": "unseeded",
+      "label": "Counter not seeded",
+      "value": "value == 0",
+      "doc": "A new slot: the counter has no value yet."
+    },
+    {
+      "id": "offered",
+      "label": "On offer",
+      "value": "value <= 0x80",
+      "doc": "The good is available in the foreign town."
+    },
+    {
+      "id": "withheld",
+      "label": "Not on offer",
+      "value": "value > 0x80",
+      "doc": "The good is temporarily unavailable in the foreign town."
+    },
+    {
+      "id": "unlisted",
+      "label": "Not traded there",
+      "doc": "The town does not trade this good at all."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unseeded",
+      "to": "unlisted",
+      "event": "update",
+      "guard": "!listed",
+      "actions": [
+        "active = 0"
+      ],
+      "doc": "The good is in neither list of the trading post.",
+      "src": "0x00501c6d"
+    },
+    {
+      "from": "unseeded",
+      "to": "offered",
+      "event": "update",
+      "guard": "seed <= 0x80",
+      "actions": [
+        "value = seed",
+        "active = 1"
+      ],
+      "doc": "First update: a random start value in the lower half puts the good on offer.",
+      "src": "0x00501c86"
+    },
+    {
+      "from": "unseeded",
+      "to": "withheld",
+      "event": "update",
+      "actions": [
+        "value = seed",
+        "active = 0"
+      ],
+      "doc": "First update: a random start value in the upper half withholds the good.",
+      "src": "0x00501c86"
+    },
+    {
+      "from": "offered",
+      "to": "unlisted",
+      "event": "update",
+      "guard": "!listed",
+      "actions": [
+        "active = 0"
+      ],
+      "doc": "The good left the lists of the trading post.",
+      "src": "0x00501c6d"
+    },
+    {
+      "from": "offered",
+      "to": "withheld",
+      "event": "update",
+      "guard": "value + step > 0x80",
+      "actions": [
+        "value += step",
+        "active = 0"
+      ],
+      "doc": "The counter crosses 0x80 and the good disappears from the offer.",
+      "src": "0x00501cad"
+    },
+    {
+      "from": "offered",
+      "to": "offered",
+      "event": "update",
+      "actions": [
+        "value += step"
+      ],
+      "doc": "The player can still buy the good in that town. The counter rises but stays at or below 0x80.",
+      "src": "0x00501cad"
+    },
+    {
+      "from": "withheld",
+      "to": "unlisted",
+      "event": "update",
+      "guard": "!listed",
+      "actions": [
+        "active = 0"
+      ],
+      "doc": "The good left the lists of the trading post.",
+      "src": "0x00501c6d"
+    },
+    {
+      "from": "withheld",
+      "to": "offered",
+      "event": "update",
+      "guard": "value + step > 255",
+      "actions": [
+        "value = value + step - 256",
+        "active = 1"
+      ],
+      "doc": "The byte wraps around and the good is on offer again.",
+      "src": "0x00501cad"
+    },
+    {
+      "from": "withheld",
+      "to": "withheld",
+      "event": "update",
+      "actions": [
+        "value += step"
+      ],
+      "doc": "The player still cannot buy the good in that town. The counter rises but does not wrap around yet.",
+      "src": "0x00501cad"
+    },
+    {
+      "from": "unlisted",
+      "to": "offered",
+      "event": "update",
+      "guard": "listed && value <= 0x80",
+      "actions": [
+        "active = 1"
+      ],
+      "doc": "The good is listed again and its old counter is in the lower half.",
+      "src": "0x00501c4f"
+    },
+    {
+      "from": "unlisted",
+      "to": "withheld",
+      "event": "update",
+      "guard": "listed",
+      "actions": [
+        "active = 0"
+      ],
+      "doc": "The good is listed again but its counter is in the upper half.",
+      "src": "0x00501c4f"
+    },
+    {
+      "from": "unlisted",
+      "to": "unlisted",
+      "event": "update",
+      "doc": "The town still does not trade this good, because neither goods list of its trading post names it.",
+      "src": "0x00501c6d"
+    }
+  ],
+  "notes": [
+    "gm_UpdateMarketStockSlots is SIZE_MISMATCH (GoldTL 0x005017a0). The foreign town branch (0x00501bbc to 0x00501cfd) was read natively and agrees with the C body: seed with rand(0xff) when the counter is 0, else add (byte) rand(8) + 0x18, active = value <= 0x80.",
+    "A wrap that lands exactly on 0 makes the slot look unseeded again and it is seeded anew on the next update.",
+    "With a mean step of 27.5 a full cycle takes about nine updates, a little more than half of them on offer.",
+    "The branch for the active town (0x00501835 to 0x00501bba) was read natively too and agrees with C: it marks a slot active when some production building of the town holds the good or a good made from it, creates or removes the matching sale objects at the market building, and trims the counters of the market stands 0x92 to 0x97 and 0x2db.",
+    "Changed slots are sent with cm_SendUpdateSlot80 inside a command sync block."
+  ]
+}

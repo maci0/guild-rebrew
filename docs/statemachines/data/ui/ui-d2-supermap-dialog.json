@@ -1,0 +1,115 @@
+{
+  "id": "ui-d2-supermap-dialog",
+  "title": "Supermap debug view",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Developer view that plots the terrain grid of a map as a grey image with coloured cell types and two white marker points. The game clock and character updates are frozen while it is open.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowSupermap.c",
+      "function": "d2_ShowSupermap",
+      "module": "GOLDTL",
+      "va": "0x005b5290",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "drawn",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The local frame counter. The image is plotted only while it is 0."
+    },
+    {
+      "name": "has_map",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A map pointer was passed in."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ShowSupermap(map, x0, y0, x1, y1)",
+      "doc": "Debug code opens the view for a map and two points."
+    },
+    {
+      "id": "frame",
+      "label": "frame",
+      "doc": "One frame of the dialog loop."
+    },
+    {
+      "id": "right-click",
+      "label": "right mouse button released",
+      "doc": "The player dismisses the view."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "View closed",
+      "doc": "The game runs normally."
+    },
+    {
+      "id": "open",
+      "label": "Map shown",
+      "doc": "The form misc\\ShowSupermap is centred on screen. tb_TimerPaused is 1 and ch_UpdateCharactersEnabled is 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "drawn = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm"
+      ],
+      "doc": "The form is loaded and the game clock and character updates are stopped.",
+      "src": "0x005b52a0"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "guard": "has_map && !drawn",
+      "actions": [
+        "drawn = 1"
+      ],
+      "calls": [
+        "d2_Plot"
+      ],
+      "doc": "First frame: every grid cell is plotted. Types 0, 10 and 13 are red tones (13 with blue), 11 and 12 green tones, others grey. The two points are plotted white.",
+      "src": "0x005b530e"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "doc": "Later frames plot nothing, because the frame counter only advances inside the plot branch.",
+      "src": "0x005b5465"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "right-click",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The form is destroyed and clock and character updates resume.",
+      "src": "0x005b5470"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005b5290 is NEAR_MATCHING. The loop flags 0x277c7, the modulo 8 test at 0x005b5302, the cell type compares and the counter increment at 0x005b5460 were read from the native code and agree with the C.",
+    "The meaning of the cell types is not named in the code."
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "id": "action-courtship",
+  "title": "Werbung (courtship) action 0x41",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Courtship (Werbung) of one character for another. Once per day at 08:00 the handler checks eligibility and advances a step counter. When the counter reaches the required steps the couple is engaged (mutual partner ids, bit 0x40000), then the wedding cutscene is scheduled and the record cancels itself after the cutscene time. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action_record)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunCourtship.c",
+      "function": "he_RunCourtship",
+      "module": "GOLDTL",
+      "va": "0x0054ca10",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
+      "function": "he_StartCourtship",
+      "module": "GOLDTL",
+      "va": "0x0054c800",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c",
+      "function": "gm_CanCourtEntity",
+      "module": "GOLDTL",
+      "va": "0x005d2950",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): the record is a replica on a peer that does not drive the action."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "creator",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78). he_StartCourtship only sets the action up when it is set."
+    },
+    {
+      "name": "actors_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both entities (+0xac suitor, +0xb0 target) exist and have different gender."
+    },
+    {
+      "name": "rival_action",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Create only: another action of kind 0x41 already targets the suitor (its +0xb0 equals the suitor id)."
+    },
+    {
+      "name": "elig",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "eligible",
+        "0": "role levels too far apart",
+        "-1024": "-0x400 entity missing",
+        "-1025": "-0x401 suitor dead",
+        "-1026": "-0x402 target dead",
+        "-1027": "-0x403 target promised to another",
+        "-1028": "-0x404 suitor promised to another",
+        "-1029": "-0x405 suitor blocked (+0x1b1)",
+        "-1030": "-0x406 target blocked (+0x1b1)"
+      },
+      "doc": "Result of gm_CanCourtEntity(suitor, target)."
+    },
+    {
+      "name": "calc_steps",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 127,
+      "doc": "gm_CalcWerbungSteps(suitor, target): required courtship steps."
+    },
+    {
+      "name": "suitor_state",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "values": {
+        "6": "6 gets text messages",
+        "5": "5 gets a random bonus of 1 or 2 steps",
+        "0": "other: 1 in 4 chance of one bonus step"
+      },
+      "doc": "entity_state (+2) of the suitor."
+    },
+    {
+      "name": "bonus_steps",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Random extra steps on a day that did not complete the courtship: gm_RandomMod(2) + 1 for suitor_state 5, 0 or 1 (gm_RandomMod(4) == 0) otherwise. Ignored for suitor_state 6."
+    },
+    {
+      "name": "mutual",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 5: suitor.spouse_entity_id == target id and target.spouse_entity_id == suitor id (entity field +0x5c)."
+    },
+    {
+      "name": "steps_done",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 127,
+      "doc": "+0xb8: completed courtship steps."
+    },
+    {
+      "name": "steps_required",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 127,
+      "doc": "+0xb9: required courtship steps."
+    },
+    {
+      "name": "message",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "17142": "0x42f6 suitor blocked",
+        "17143": "0x42f7 target blocked",
+        "7403": "0x1ceb rejection text",
+        "7411": "0x1cf3 steps remaining",
+        "7473": "0x1d31 accepted"
+      },
+      "doc": "Text id of the last message posted to the suitor."
+    },
+    {
+      "name": "engaged",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 1 wrote the mutual partner ids and set bit 0x40000 at entity +0x1c8 on both."
+    },
+    {
+      "name": "wedding_scheduled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 5 queued the cutscene packet (type 6, sub 0xb2) and set +0xbb = 1."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartCourtship()",
+      "doc": "Create handler called from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid."
+    },
+    {
+      "id": "set-he",
+      "label": "cm_ExSetHE with mode 2 or 3",
+      "doc": "External state write. No sender found in the reviewed code."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Courting, daily check",
+      "value": "0",
+      "doc": "Due every day at 08:00.",
+      "machine": "action-courtship-steps"
+    },
+    {
+      "id": "s1",
+      "label": "1 Engage",
+      "value": "1",
+      "doc": "The courtship succeeded. The two characters are about to be registered as partners."
+    },
+    {
+      "id": "s2",
+      "label": "2 Unused",
+      "value": "2",
+      "doc": "Handler returns without action."
+    },
+    {
+      "id": "s4",
+      "label": "4 Wait for wedding cutscene",
+      "value": "4",
+      "doc": "Due at the cutscene time."
+    },
+    {
+      "id": "s5",
+      "label": "5 Confirm engagement and schedule wedding",
+      "value": "5",
+      "doc": "The handler checks that both characters now name each other as partner and, if so, prepares the wedding."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action is over or was cancelled. The next dispatch only cleans up and frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled by framework",
+      "value": "-2",
+      "doc": "The framework cancelled the action because its owner entity is gone or dead. The next dispatch cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action record slot is empty again and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "!creator",
+      "doc": "This peer did not create the courtship, so it does not set it up. action_state = 0, nothing else.",
+      "src": "he_StartCourtship.c:25"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "creator && !actors_ok",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Due in 2 minutes, cm_SendSetHE(-1).",
+      "src": "he_StartCourtship.c:33"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "creator && rival_action",
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_SendSetHE"
+      ],
+      "doc": "Existing spouse entries of both entities are cleared first (lines 36-49).",
+      "src": "he_StartCourtship.c:55"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "creator",
+      "actions": [
+        "steps_done = 0",
+        "steps_required = calc_steps"
+      ],
+      "calls": [
+        "gm_CalcWerbungSteps",
+        "he_RollTripletEventScores",
+        "cm_SendSetHE"
+      ],
+      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
+      "src": "he_StartCourtship.c:70"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "Kind 0x41 is in the list of kinds cancelled when the owner is dead.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "With flags & 2: if exactly one of the two entities still exists and has bit 0x40000 set, the bit is cleared (0x0054d723..0x0054d775).",
+      "src": "0x0054d77e"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "src": "0x0054d77e",
+      "doc": "The framework cancelled the courtship. A leftover engagement mark on the remaining partner is removed and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && !actors_ok",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "An entity is gone or both have the same gender. Due in 2 minutes.",
+      "src": "0x0054d70e"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && !actors_ok",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054d70e",
+      "doc": "One partner vanished or both have the same gender, so the engagement step is abandoned."
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && !actors_ok",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054d70e",
+      "doc": "One partner vanished while waiting for the wedding cutscene, so the action ends."
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && !actors_ok",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054d70e",
+      "doc": "One partner vanished before the engagement was confirmed, so the action ends."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && elig == -1029",
+      "actions": [
+        "message = 0x42f6"
+      ],
+      "calls": [
+        "gm_CanCourtEntity",
+        "cm_SendSetHE",
+        "he_PostEntityMessage"
+      ],
+      "src": "0x0054cb10",
+      "doc": "The suitor is currently blocked from courting (entity field +0x1b1, meaning unknown). The suitor is told with text 0x42f6 and the courtship ends."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && elig == -1030",
+      "actions": [
+        "message = 0x42f7"
+      ],
+      "calls": [
+        "gm_CanCourtEntity",
+        "cm_SendSetHE",
+        "he_PostEntityMessage"
+      ],
+      "src": "0x0054cb96",
+      "doc": "The target is currently blocked from being courted (entity field +0x1b1, meaning unknown). The suitor is told with text 0x42f7 and the courtship ends."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && (elig == -1024 || elig == -1025 || elig == -1026)",
+      "calls": [
+        "gm_CanCourtEntity",
+        "cm_SendSetHE"
+      ],
+      "doc": "The suitor or the target is dead or missing, so the courtship ends and nobody gets a message. Covers the results -0x400, -0x401 and -0x402 of gm_CanCourtEntity; cm_SendSetHE(-1).",
+      "src": "0x0054d463"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && elig == -1027",
+      "actions": [
+        "message = suitor_state == 6 ? 0x1ceb : message"
+      ],
+      "calls": [
+        "gm_CanCourtEntity",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "Target is promised to someone else. A suitor with entity_state 6 gets a rejection text built from 0x1ceb, 0x1cee, 0x1cf1 or 0x1cf2, 0x1cef, 0x1cf0 (spoken by the target's parent at +0x60 when alive).",
+      "src": "0x0054d463"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && elig == 0",
+      "actions": [
+        "message = suitor_state == 6 ? 0x1ceb : message"
+      ],
+      "calls": [
+        "gm_CanCourtEntity",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "Role levels differ by 6 or more. Rejection text 0x1ceb, 0x1cec, 0x1cf1 or 0x1cf2, 0x1ced, 0x1cf0 for entity_state 6.",
+      "src": "0x0054d463"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && (elig == 1 ? steps_done + 1 >= calc_steps : steps_done >= steps_required)",
+      "actions": [
+        "steps_required = elig == 1 ? calc_steps : steps_required",
+        "steps_done += elig == 1"
+      ],
+      "calls": [
+        "gm_CalcWerbungSteps",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Enough steps. Due in 2 minutes.",
+      "src": "0x0054d01e"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && 1",
+      "actions": [
+        "steps_required = elig == 1 ? calc_steps : steps_required",
+        "steps_done += elig == 1",
+        "message = suitor_state == 6 ? 0x1cf3 : message",
+        "steps_done += suitor_state == 6 ? 0 : bonus_steps"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "gm_RandomMod",
+        "gm_AddTime",
+        "he_RollTripletEventScores",
+        "cm_SendSetHE"
+      ],
+      "doc": "The target is not won over yet and the suitor has to keep trying; a player is told how many steps remain. Due in 24 hours with the hour set to 8. +0xba = 1, new gift options are rolled. cm_SendSetHE(0) without storing a pending command.",
+      "src": "0x0054d13a"
+    },
+    {
+      "from": "s1",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && 1",
+      "actions": [
+        "engaged = 1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The two become engaged and each is entered as the other's partner. Writes the suitor id and the word at suitor +0x50 into the target (+0x5c, +0x50), the target id into the suitor (+0x5c), sets bit 0x40000 at +0x1c8 on both. Due in 1 minute.",
+      "src": "0x0054d215"
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && !mutual",
+      "actions": [
+        "message = suitor_state == 6 ? 0x1ceb : message"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "The partner ids did not stick. entity_state 6 gets the same rejection text as for -0x403.",
+      "src": "0x0054d463"
+    },
+    {
+      "from": "s5",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && mutual",
+      "actions": [
+        "wedding_scheduled = 1",
+        "message = (suitor_state == 6 || suitor_state == 5) ? 0x1d31 : message"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage",
+        "cm_RequestChangeFloat",
+        "gv_FindEntityGraveSlot",
+        "gv_SendSetGraveOwner",
+        "cm_SendSetHE",
+        "cm_EnqueueStagedPacket"
+      ],
+      "doc": "The engagement holds and the wedding is set for a suitable hour. Mirrors the relation values of both entities, hands over the target's grave slot if one exists, builds the cutscene packet for now + 2 hours (moved to 11:00, next day when the hour is above 22, same day when below 7). The record's due time becomes the cutscene time. +0xbb = 1.",
+      "src": "0x0054d6ab"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && 1",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Cutscene time reached. Due + 2 minutes, cm_SendSetHE(-1). Entry at 0x0054d6c6.",
+      "src": "0x0054d463"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!replica && actors_ok && cmd_done && 1",
+      "doc": "Cases 2 and 3 return. Shown for completeness; s2 stands for both values.",
+      "src": "0x0054d786"
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "set-he",
+      "doc": "Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found.",
+      "src": "command.c:5567"
+    }
+  ],
+  "notes": [
+    "he_RunCourtship is SIZE_MISMATCH in GOLDTL and GOLDDETL. The entry checks, the jump table at 0x0054d790, every cm_SendSetHE mode and the writes to +0xb8..+0xbb were checked against the GOLDTL disassembly at 0x0054ca10. They agree with the C body in he_RunCourtship.c.",
+    "States 2 and 3 are jump table entries that return (after pending_command_id was reset to -1). No writer of 2 or 3 was found in he_RunCourtship or he_StartCourtship.",
+    "GOLD has its own copy, he_StepCourtshipAction (0x00544a90, 3488 bytes, status STUB, file he_StepCourtshipAction.c). Its C shows the same states and modes but was not verified against GOLD native code.",
+    "gm_CanCourtEntity returns -0x400 (an entity is missing), -0x401 (suitor dead), -0x402 (target dead), -0x403 (target has another spouse entry), -0x404 (suitor has another spouse entry), -0x405 or -0x406 (suitor or target field +0x1b1 above 0), else 1 when the effective role levels differ by less than 6 and 0 otherwise. -0x404 is not tested by the handler and takes the same path as any other unlisted value: the step counter is compared without being advanced.",
+    "The meaning of entity_state 5 and 6 (entity field +2) is inferred from use only: 6 receives the text messages, 5 gets the random step bonus.",
+    "flags & 2 is tested by he_StartCourtship and by the cleanup path; its exact meaning (record created on this peer) is not established here."
+  ]
+}

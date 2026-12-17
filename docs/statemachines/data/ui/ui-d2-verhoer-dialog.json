@@ -1,0 +1,310 @@
+{
+  "id": "ui-d2-verhoer-dialog",
+  "title": "Verhoer (interrogation) privilege dialog",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "An office holder has another office holder interrogated and gets a hold over him for a day. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 1 here. Non player entities decide without UI and return a status code. The player picks a target from office group 4, then confirms in a two button dialog.",
+  "sources": [
+    {
+      "function": "d2_OpenVerhoerDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005db460",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity type byte e+2 is 6, the human player's character."
+    },
+    {
+      "name": "flag100",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Dword e+0x1c8 has bit 0x100 set: the character already blackmails or interrogates somebody."
+    },
+    {
+      "name": "action_points",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "doc": "Action points of the acting character (dword +0x194), compared with the cost of 4."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The requested target record exists and its byte +0x166 is nonzero."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunOfficeListDialog(4, ...) returned a target."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(e, 4) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "2": "0x02 no dialog result",
+        "16": "0x10 AI sent",
+        "32": "0x20 AI refused",
+        "96": "0x60 no target",
+        "129": "0x81 blocked",
+        "145": "0x91 player sent"
+      },
+      "doc": "Return code for the privilege system: tells it whether the interrogation was ordered, refused or had no target."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenVerhoerDialog(e, request)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "ok",
+      "label": "OK button pressed",
+      "doc": "The player presses the button that confirms the choice."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "route",
+      "label": "Player or AI",
+      "kind": "choice",
+      "doc": "The same handler serves the human player and computer dynasties. Only the human player gets dialogs."
+    },
+    {
+      "id": "ai",
+      "label": "AI decision",
+      "kind": "choice",
+      "doc": "A computer controlled office holder decides on its own whether to order the Verhoer (interrogation)."
+    },
+    {
+      "id": "player-check",
+      "label": "Player flag check",
+      "kind": "choice",
+      "doc": "The player may only order one interrogation at a time. Flag 0x100 on the character marks a running interrogation or blackmail."
+    },
+    {
+      "id": "pick",
+      "label": "Office list target picker",
+      "kind": "choice",
+      "doc": "The player chooses whom to interrogate from the list of office holders in office group 4."
+    },
+    {
+      "id": "open",
+      "label": "Confirm dialog open",
+      "doc": "The player sees a scroll with OK and cancel asking to confirm the interrogation of the picked person."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "enter",
+      "doc": "A character uses the interrogation privilege of its office.",
+      "src": "d2_OpenVerhoerDialog.c:52"
+    },
+    {
+      "from": "route",
+      "to": "ai",
+      "guard": "!is_player",
+      "doc": "The character is not the human player, so the decision is made without any UI.",
+      "src": "d2_OpenVerhoerDialog.c:52"
+    },
+    {
+      "from": "route",
+      "to": "player-check",
+      "doc": "The character is the human player, so the dialog path is taken.",
+      "src": "d2_OpenVerhoerDialog.c:69"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "guard": "flag100",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "The computer character already has an interrogation or blackmail running (flag 0x100), so the request is refused.",
+      "src": "d2_OpenVerhoerDialog.c:53"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "guard": "action_points < 4",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "The computer character has fewer than the 4 action points the interrogation costs, so the request is refused.",
+      "src": "d2_OpenVerhoerDialog.c:56"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "guard": "!target_ok",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The requested target does not exist or is not a valid person. The caller is told there is no target.",
+      "src": "d2_OpenVerhoerDialog.c:59"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "amt_SendAction0x45"
+      ],
+      "doc": "All checks pass. The computer character's interrogation order is sent.",
+      "src": "d2_OpenVerhoerDialog.c:66"
+    },
+    {
+      "from": "player-check",
+      "to": "closed",
+      "guard": "flag100",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked.",
+      "src": "d2_OpenVerhoerDialog.c:71"
+    },
+    {
+      "from": "player-check",
+      "to": "pick",
+      "calls": [
+        "d2_RunOfficeListDialog"
+      ],
+      "doc": "The player may use the privilege. The office list opens so a target can be picked.",
+      "src": "d2_OpenVerhoerDialog.c:78"
+    },
+    {
+      "from": "pick",
+      "to": "closed",
+      "guard": "!picked",
+      "actions": [
+        "ret = 2"
+      ],
+      "doc": "The player left the office list without picking anyone. Nothing is ordered.",
+      "src": "d2_OpenVerhoerDialog.c:79"
+    },
+    {
+      "from": "pick",
+      "to": "open",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player picked a target. The confirm scroll appears.",
+      "src": "d2_OpenVerhoerDialog.c:82"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "guard": "blocker_ok",
+      "actions": [
+        "ret = 0x91",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "amt_SendAction0x45",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it.",
+      "src": "d2_OpenVerhoerDialog.c:92"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "d2_OpenVerhoerDialog.c:100"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_OpenVerhoerDialog.c:104"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "src": "d2_OpenVerhoerDialog.c:107"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "id": "ui-gfx-create-surface",
+  "title": "Surface creation by storage flags and pixel format",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Allocates a 0x40 byte surface record from a template and gives it pixel storage. The flags argument routes the call: plain heap memory, an existing DirectDraw surface that the template already carries, or a new DirectDraw offscreen surface whose pixel format comes from the screen or from the requested bit depth.",
+  "stateVar": "flags argument, surf->external (+0x38), surf->ddSurface (+0x20), surf->bpp (+0x14)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
+      "function": "gfx_CreateSurface",
+      "module": "GOLD",
+      "va": "0x00478cb0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "allocOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc(0x40, \"gfx:gfx_CreateSurface:s\") returned a block."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Second argument. 0x01 take the bit depth from the screen, 0x02 create a DirectDraw surface, 0x04 mark the record as external, 0x08 request system memory for the DirectDraw surface. Callers pass 3, 0xb or a stored value."
+    },
+    {
+      "name": "templateDd",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The template's field +0x20 (DirectDraw surface pointer) is not null."
+    },
+    {
+      "name": "templateExternal",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The template's field +0x38 is nonzero."
+    },
+    {
+      "name": "templateBpp",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "values": {
+        "8": "8",
+        "15": "15",
+        "16": "16",
+        "24": "24",
+        "32": "32"
+      },
+      "doc": "The template's bit depth byte at +0x14."
+    },
+    {
+      "name": "screenBpp",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Byte at 0x63121c, the bit depth of the display mode."
+    },
+    {
+      "name": "ddCreated",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "IDirectDraw::CreateSurface (vtable +0x18) stored a surface pointer."
+    },
+    {
+      "name": "bpp",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "surf +0x14 while the call runs."
+    },
+    {
+      "name": "external",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The new record only borrows its pixel storage, so it must not be freed with the record (surface field +0x38)."
+    },
+    {
+      "name": "storage",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "heap pixels",
+        "2": "adopted DirectDraw surface",
+        "3": "new DirectDraw surface"
+      },
+      "doc": "Where the pixels live after the call."
+    },
+    {
+      "name": "pfFlags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not set",
+        "64": "0x40 RGB",
+        "96": "0x60 RGB, 8 bit palette",
+        "1": "copied from the primary surface"
+      },
+      "doc": "Pixel format flags put into the surface description (description +0x4c). 1 stands for the description copied from the primary surface."
+    },
+    {
+      "name": "redMask",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Red bit mask of the requested format."
+    },
+    {
+      "name": "greenMask",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Green bit mask of the requested format."
+    },
+    {
+      "name": "caps",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Surface caps requested: 0x40 (offscreen plain), plus 0x800 (system memory) when flag 0x08 is set."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a surface record is returned, 0 for a null result."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "gfx_CreateSurface(template, flags)",
+      "doc": "The game needs a new picture buffer, in normal memory or on the graphics card."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No creation call is in progress."
+    },
+    {
+      "id": "route",
+      "label": "Route by flags",
+      "kind": "choice",
+      "doc": "Storage route test at 0x00478d18 on the DirectDraw pointer, the external flag and flag 0x02."
+    },
+    {
+      "id": "dd-format",
+      "label": "Describe DirectDraw surface",
+      "kind": "choice",
+      "doc": "Fill the surface description at 0x00478dcd, from the screen or from the bit depth."
+    },
+    {
+      "id": "dd-create",
+      "label": "CreateSurface result",
+      "kind": "choice",
+      "doc": "Test at 0x00478f09 whether CreateSurface returned a surface."
+    },
+    {
+      "id": "finish",
+      "label": "Fill derived fields",
+      "kind": "choice",
+      "doc": "Common tail at 0x00478f6b that fills the derived fields."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "create",
+      "guard": "!allocOk",
+      "actions": [
+        "ret = 0",
+        "storage = 0"
+      ],
+      "doc": "No memory for the record: return null.",
+      "src": "0x00478cd9"
+    },
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "create",
+      "actions": [
+        "storage = 0",
+        "pfFlags = 0",
+        "redMask = 0",
+        "greenMask = 0",
+        "caps = 0",
+        "external = templateExternal || ((flags & 4) != 0)",
+        "bpp = (flags & 1) ? screenBpp : templateBpp"
+      ],
+      "doc": "Copy 16 dwords from the template. Flag 0x04 sets +0x38 to 1. Flag 0x01 replaces the bit depth with the screen depth.",
+      "src": "0x00478cf4"
+    },
+    {
+      "from": "route",
+      "to": "finish",
+      "guard": "!templateDd && !external && !(flags & 2)",
+      "actions": [
+        "storage = 1"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "Heap surface: pitch (+0x0c) = (bpp >> 3) * width (+0x04), pixel block of height (+0x08) * pitch bytes tagged \"gfx:gfx_CreateSurface:s->data\" goes to +0x1c.",
+      "src": "0x00478d2b"
+    },
+    {
+      "from": "route",
+      "to": "finish",
+      "guard": "external && templateDd",
+      "actions": [
+        "storage = 2"
+      ],
+      "doc": "Adopt the DirectDraw surface from the template: GetSurfaceDesc (vtable +0x58) supplies height, width, bit depth and pitch, and the pixel pointer +0x1c is cleared.",
+      "src": "0x00478d5b"
+    },
+    {
+      "from": "route",
+      "to": "dd-format",
+      "guard": "(flags & 2) && !external",
+      "actions": [
+        "caps = ((flags & 8) << 8) | 0x40"
+      ],
+      "doc": "New DirectDraw surface: description size 0x7c, flags 0x1007 (caps, height, width, pixel format), height and width from the record.",
+      "src": "0x00478db4"
+    },
+    {
+      "from": "route",
+      "to": "finish",
+      "doc": "No storage branch applies (for example external without a DirectDraw surface). The record keeps the template's pointers.",
+      "src": "0x00478da5"
+    },
+    {
+      "from": "dd-format",
+      "to": "dd-create",
+      "guard": "flags & 1",
+      "actions": [
+        "pfFlags = 1"
+      ],
+      "doc": "Screen format: the description is first filled by GetSurfaceDesc on the primary surface (pointer at 0x631208), so its pixel format is kept.",
+      "src": "0x00478dd1"
+    },
+    {
+      "from": "dd-format",
+      "to": "dd-create",
+      "guard": "bpp == 8",
+      "actions": [
+        "pfFlags = 0x60"
+      ],
+      "doc": "8 bit: pixel format flags 0x60, bit count 8.",
+      "src": "0x00478e97"
+    },
+    {
+      "from": "dd-format",
+      "to": "dd-create",
+      "guard": "bpp == 15",
+      "actions": [
+        "pfFlags = 0x40",
+        "redMask = 0x7c00",
+        "greenMask = 0x3e0"
+      ],
+      "doc": "15 bit: RGB 555, masks 0x7c00, 0x3e0, 0x1f, alpha mask 0.",
+      "src": "0x00478e76"
+    },
+    {
+      "from": "dd-format",
+      "to": "dd-create",
+      "guard": "bpp == 16",
+      "actions": [
+        "pfFlags = 0x40",
+        "redMask = 0xf800",
+        "greenMask = 0x7e0"
+      ],
+      "doc": "16 bit: RGB 565, masks 0xf800, 0x7e0, 0x1f, alpha mask 0.",
+      "src": "0x00478e55"
+    },
+    {
+      "from": "dd-format",
+      "to": "dd-create",
+      "doc": "Any other depth: only the pixel format size 0x20 and the bit count are set.",
+      "src": "0x00478e9f"
+    },
+    {
+      "from": "dd-create",
+      "to": "idle",
+      "guard": "!ddCreated",
+      "actions": [
+        "ret = 0",
+        "storage = 0"
+      ],
+      "calls": [
+        "d3d_LogResultError",
+        "dd_SetSurfaceStringTag",
+        "m_FreeTracked"
+      ],
+      "doc": "CreateSurface left the pointer null: free the record and return null. A nonzero HRESULT is logged with file GFX.C line 0x43f.",
+      "src": "0x00478f0f"
+    },
+    {
+      "from": "dd-create",
+      "to": "finish",
+      "actions": [
+        "storage = 3"
+      ],
+      "calls": [
+        "dd_SetSurfaceStringTag"
+      ],
+      "doc": "The surface is tagged \"gfx_CreateSurface\", stored at +0x20, and GetSurfaceDesc supplies the real height, width, bit depth and pitch.",
+      "src": "0x00478f25"
+    },
+    {
+      "from": "finish",
+      "to": "idle",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The new surface is ready to be drawn on and is returned to the caller. The last fields are set: +0x24 = 0, +0x10 = pitch / (bpp >> 3), +0x28 = 0, +0x2c = template +0x04, +0x30 = template +0x08 (clip rectangle 0, 0, width, height).",
+      "src": "0x00478f6b"
+    }
+  ],
+  "notes": [
+    "The C body is a STUB and only GOLD has an address row. Everything here was read from the GOLD bytes at 0x00478cb0 (target Europa1400Gold.exe).",
+    "After CreateSurface the code calls vtable slot +0x74 of the new surface with the arguments (8, pointer to a local). The interface method behind that slot was not identified.",
+    "The blue mask 0x1f is the same for 15 and 16 bit and is not shown as an output variable.",
+    "The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateGuiWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value."
+  ]
+}

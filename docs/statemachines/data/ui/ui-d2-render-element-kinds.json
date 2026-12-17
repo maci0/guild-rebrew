@@ -1,0 +1,292 @@
+{
+  "id": "ui-d2-render-element-kinds",
+  "title": "UI control drawing by kind",
+  "level": 2,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "The frame renderer of the 2D UI draws every control with the routine for its kind: pictures, animations, picture buttons, text buttons, window frames, input fields, labels, gauges and raw bitmaps. After all controls it draws the tooltip, the slider popup and the mouse cursor.",
+  "sources": [
+    {
+      "function": "d2_RenderAllElements",
+      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
+      "module": "GOLDTL",
+      "va": "0x0046a110",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RenderFormToTextures",
+      "file": "src/Develop/Units/d2.v1/d2_RenderFormToTextures.c",
+      "module": "GOLDTL",
+      "va": "0x00471490",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "1": "picture",
+        "4": "animation",
+        "5": "picture button",
+        "8": "picture button",
+        "9": "text button",
+        "64": "0x40 window",
+        "65": "0x41 input field",
+        "67": "0x43 label",
+        "69": "0x45 value gauge",
+        "71": "0x47 raw bitmap"
+      },
+      "doc": "Control kind (control field +0x20 in GOLDTL)."
+    }
+  ],
+  "events": [
+    {
+      "id": "element",
+      "label": "Next control in z order",
+      "doc": "The loop in d2_RenderAllElements reaches a control that must be drawn."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between controls",
+      "doc": "The renderer walks all controls in z order, back to front. Each visible control whose rectangle needs a redraw is handed to its draw routine."
+    },
+    {
+      "id": "dispatch",
+      "label": "Which kind of control?",
+      "doc": "The clip rectangle is set to the control's visible part. The control kind selects the draw routine through a jump table.",
+      "kind": "choice"
+    },
+    {
+      "id": "sprite",
+      "label": "Picture",
+      "doc": "Kind 1: a picture. It is drawn normal, highlighted, dimmed or scaled depending on the control's mode and flags."
+    },
+    {
+      "id": "animation",
+      "label": "Animation",
+      "doc": "Kind 4: an animated picture. The animation slot draws its current frame."
+    },
+    {
+      "id": "sprite-button",
+      "label": "Picture button",
+      "doc": "Kinds 5 and 8: a button made of a picture with an optional caption. Pressed, hovered and disabled looks are chosen here."
+    },
+    {
+      "id": "text-button",
+      "label": "Text button",
+      "doc": "Kind 9: a framed button with a text label."
+    },
+    {
+      "id": "window",
+      "label": "Window frame",
+      "doc": "Kind 0x40: a window background and border. It is skipped while its mode is 0 or less (hidden)."
+    },
+    {
+      "id": "field",
+      "label": "Input field",
+      "doc": "Kind 0x41: an edit field with its text and cursor."
+    },
+    {
+      "id": "label",
+      "label": "Text label",
+      "doc": "Kind 0x43: a text label drawn with word wrap in its own font. Hidden labels (mode 0 or less, or field +0x78 set) are skipped.",
+      "machine": "ui-d2-label-redraw-mode"
+    },
+    {
+      "id": "gauge",
+      "label": "Value gauge",
+      "doc": "Kind 0x45: a slider or bar. It is clipped to its own rectangle while drawing."
+    },
+    {
+      "id": "bitmap",
+      "label": "Raw bitmap",
+      "doc": "Kind 0x47: a picture from raw pixels, such as a savegame preview."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "dispatch",
+      "event": "element",
+      "calls": [
+        "d2_SetClipRect"
+      ],
+      "doc": "The next control in z order is due for drawing.",
+      "src": "0x0046a110"
+    },
+    {
+      "from": "dispatch",
+      "to": "sprite",
+      "guard": "kind == 1",
+      "calls": [
+        "d2_DrawSpriteFromSet",
+        "d2_DrawHighlightSprite",
+        "d2_DrawDimmedSpriteFrame",
+        "d2_DrawScaledSpriteQuad"
+      ],
+      "doc": "The control is of this kind, so the picture routine draws it.",
+      "src": "0x0046a380"
+    },
+    {
+      "from": "sprite",
+      "to": "idle",
+      "doc": "The picture is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "animation",
+      "guard": "kind == 4",
+      "calls": [
+        "d2_DrawAnimationSlot"
+      ],
+      "doc": "The control is of this kind, so the animation routine draws it.",
+      "src": "0x0046a514"
+    },
+    {
+      "from": "animation",
+      "to": "idle",
+      "doc": "The animation is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "sprite-button",
+      "guard": "kind == 5 || kind == 8",
+      "calls": [
+        "d2_DrawSpriteFromSet",
+        "d2_DrawHighlightSprite",
+        "d2_DrawDimmedSpriteFrame",
+        "d2_DrawWordWrappedText"
+      ],
+      "doc": "The control is of this kind, so the picture button routine draws it.",
+      "src": "0x0046a52b"
+    },
+    {
+      "from": "sprite-button",
+      "to": "idle",
+      "doc": "The picture button is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "text-button",
+      "guard": "kind == 9",
+      "calls": [
+        "d2_DrawTextButton"
+      ],
+      "doc": "The control is of this kind, so the text button routine draws it.",
+      "src": "0x0046aa7c"
+    },
+    {
+      "from": "text-button",
+      "to": "idle",
+      "doc": "The text button is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "window",
+      "guard": "kind == 0x40",
+      "calls": [
+        "d2_DrawWindow"
+      ],
+      "doc": "The control is of this kind, so the window frame routine draws it.",
+      "src": "0x0046a8fa"
+    },
+    {
+      "from": "window",
+      "to": "idle",
+      "doc": "The window frame is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "field",
+      "guard": "kind == 0x41",
+      "calls": [
+        "d2_DrawField"
+      ],
+      "doc": "The control is of this kind, so the input field routine draws it.",
+      "src": "0x0046a91d"
+    },
+    {
+      "from": "field",
+      "to": "idle",
+      "doc": "The input field is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "label",
+      "guard": "kind == 0x43",
+      "calls": [
+        "d2_SelectFont",
+        "d2_DrawWordWrappedText"
+      ],
+      "doc": "The control is of this kind, so the text label routine draws it.",
+      "src": "0x0046a935"
+    },
+    {
+      "from": "label",
+      "to": "idle",
+      "doc": "The text label is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "gauge",
+      "guard": "kind == 0x45",
+      "calls": [
+        "d2_SetSurfaceClipRect",
+        "d2_DrawValueGauge"
+      ],
+      "doc": "The control is of this kind, so the value gauge routine draws it.",
+      "src": "0x0046aa26"
+    },
+    {
+      "from": "gauge",
+      "to": "idle",
+      "doc": "The value gauge is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "bitmap",
+      "guard": "kind == 0x47",
+      "calls": [
+        "d2_DrawBitmapElement"
+      ],
+      "doc": "The control is of this kind, so the raw bitmap routine draws it.",
+      "src": "0x0046aa8d"
+    },
+    {
+      "from": "bitmap",
+      "to": "idle",
+      "doc": "The raw bitmap is on the screen surface. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    },
+    {
+      "from": "dispatch",
+      "to": "idle",
+      "doc": "Unknown kinds draw nothing. The renderer goes on to the next control.",
+      "src": "0x0046aaac"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status SIZE_MISMATCH). The switch at 0x0046a37x subtracts 1 from the kind, compares with 0x46 and uses the byte table at 0x0046abe4 and the jump table at 0x0046abbc. All ten case targets were decoded from those tables and match the C switch.",
+    "The code inside each case and the dirty rectangle logic before the switch were not read instruction by instruction. Their description follows the C body.",
+    "d2_RenderFormToTextures (0x00471490) draws one form into book page textures with the same kind switch (tables 0x004719e0 and 0x004719c4): kinds 1, 4, 5/8, 0x41, 0x43 and 0x45 are handled, windows, text buttons and bitmaps are not."
+  ]
+}

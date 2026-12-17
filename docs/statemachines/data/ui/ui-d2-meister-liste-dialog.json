@@ -1,0 +1,121 @@
+{
+  "id": "ui-d2-meister-liste-dialog",
+  "title": "Meisterliste form builder",
+  "level": 2,
+  "parent": "map-ui-books",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Builds the Meisterliste (list of masters) panel: one row with a wage slider per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.",
+  "sources": [
+    {
+      "function": "d2_RunMeisterListeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c89a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "masters",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 128,
+      "doc": "Buildings from gm_StartFilteredEntitySearch(1, 4, local slot) whose gm_FindBuildingOwner result is not the local player."
+    },
+    {
+      "name": "rows",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Rows stored in d2_MeisterListeRows."
+    },
+    {
+      "name": "ret_valid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A form handle was returned instead of -1."
+    }
+  ],
+  "events": [
+    {
+      "id": "build",
+      "label": "d2_RunMeisterListeDialog()",
+      "doc": "A caller such as the player statistics screen asks for the panel."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No form",
+      "doc": "The Meisterliste panel does not exist."
+    },
+    {
+      "id": "built",
+      "label": "Form built",
+      "kind": "choice",
+      "doc": "The panel was created and filled with one row per employed master. Form loaded, 128 row records reset to -1, scrollbar created, rows appended."
+    },
+    {
+      "id": "ready",
+      "label": "Handle returned",
+      "kind": "final",
+      "doc": "The panel is on screen and its handle goes back to the caller, which runs the input handling. Each row has a button, name text, value text and a slider from 0x3e8 to 0x2328 with the building's ai_budget_allowance."
+    },
+    {
+      "id": "empty",
+      "label": "Destroyed, returns -1",
+      "kind": "final",
+      "doc": "The player employs no masters, so the panel was removed again and the caller gets -1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "built",
+      "event": "build",
+      "actions": [
+        "rows = masters",
+        "ret_valid = 0"
+      ],
+      "src": "d2_RunMeisterListeDialog.c:60",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_CreateWindowScrollbar",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindBuildingOwner",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "The caller asks for the list of masters. Every business of the player that is run by a hired manager gets a row with its wage slider."
+    },
+    {
+      "from": "built",
+      "to": "empty",
+      "guard": "rows == 0",
+      "src": "d2_RunMeisterListeDialog.c:117",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "No business has a hired master. There is nothing to show."
+    },
+    {
+      "from": "built",
+      "to": "ready",
+      "actions": [
+        "ret_valid = 1"
+      ],
+      "src": "d2_RunMeisterListeDialog.c:121",
+      "doc": "At least one master is listed and the panel stays open."
+    }
+  ],
+  "notes": [
+    "Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by d2_InitMeisterListeDialog.c and d2_OpenPlayerStats.c, which are not covered by this machine.",
+    "Only GOLDTL and GOLDDETL addresses exist for this function."
+  ]
+}

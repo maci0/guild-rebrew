@@ -1,0 +1,481 @@
+{
+  "id": "amt-office-slot-status",
+  "title": "Office slot status",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "fsm",
+  "summary": "Status byte of one office slot (Amt). It tells whether the office is held, under a dismissal motion, vacant and open for applications, or vacant and closed. It changes when an office command is executed, when a character loses all offices, and in the daily synchronisation after the council session.",
+  "stateVar": "amt_OfficeSlots[i].status (OFFICE_SLOT +0x10)",
+  "sources": [
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8360",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ClearEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8940",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ReleaseEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e89e0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ValidateOfficeRequest",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e82d0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ValidateOfficeApplication",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004e7ff0",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "function": "amt_SyncAllOfficeSlots",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004ea350",
+      "status": "NEAR_MATCHING"
+    },
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "SERVER",
+      "va": "0x1000b4d0",
+      "status": "EXACT"
+    },
+    {
+      "function": "amt_ClearEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "SERVER",
+      "va": "0x1000b990",
+      "status": "EXACT"
+    },
+    {
+      "function": "amt_ReleaseEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "SERVER",
+      "va": "0x1000ba30",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "holder",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when mplayerid (+0x04) names a character, 0 when it is -1."
+    },
+    {
+      "name": "setter",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when msetter (+0x14) names the character who filed the dismissal motion."
+    },
+    {
+      "name": "pcount",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Applicant count (+0x0c)."
+    },
+    {
+      "name": "cmd_entity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 when the status 1 command carries a character id, 0 when it carries -1."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "Game hour when a holder is released."
+    },
+    {
+      "name": "holder_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Holder record exists and its byte +8 is nonzero. Read by the daily synchronisation."
+    }
+  ],
+  "events": [
+    {
+      "id": "cmd-status-1",
+      "label": "Execute office command, status 1",
+      "doc": "Appoint or confirm. Sent with a character by elections and fills, with -1 to empty a council or title slot."
+    },
+    {
+      "id": "cmd-status-2",
+      "label": "Execute office command, status 2",
+      "doc": "Dismissal motion: the holder stays, the setter is recorded."
+    },
+    {
+      "id": "cmd-status-3",
+      "label": "Execute office command, status 3",
+      "doc": "Vacate and open for applications (amt_VacateOfficeSlot)."
+    },
+    {
+      "id": "cmd-status-4",
+      "label": "Execute office command, status 4",
+      "doc": "Vacate and close."
+    },
+    {
+      "id": "application-accepted",
+      "label": "amt_ValidateOfficeApplication() accepts",
+      "doc": "An applicant is counted on this slot."
+    },
+    {
+      "id": "twin-seat-filled",
+      "label": "Other seat of the same role filled",
+      "doc": "Roles with two seats: one applicant was appointed to the other seat."
+    },
+    {
+      "id": "applicant-released",
+      "label": "Applicant loses all offices",
+      "doc": "A character who applied for this office dies, is blocked or changes identity, so his application is withdrawn."
+    },
+    {
+      "id": "holder-released",
+      "label": "Holder loses all offices",
+      "doc": "amt_ClearEntityOffices, or amt_ReleaseEntityOffices with a nonzero flag."
+    },
+    {
+      "id": "holder-took-other-office",
+      "label": "Holder appointed to another city office",
+      "doc": "The holder of this office was appointed to a different city office and leaves this one behind."
+    },
+    {
+      "id": "setter-released",
+      "label": "Setter loses all offices",
+      "doc": "The character who filed the dismissal motion dies or loses all offices, so the motion lapses."
+    },
+    {
+      "id": "daily-sync",
+      "label": "amt_SyncAllOfficeSlots()",
+      "doc": "Slots 0 to 29 only. Runs after the council session or when no session is needed."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Reset",
+      "value": "0",
+      "doc": "Value after the table reset. No code tests for 0. City slots leave it when amt_InitOfficeHolders appoints the first holders."
+    },
+    {
+      "id": "s1",
+      "label": "1 Held",
+      "value": "1",
+      "doc": "Normal state of an occupied office. Also written with holder -1 when a council or title slot is emptied by a status 1 command without a character."
+    },
+    {
+      "id": "s2",
+      "label": "2 Dismissal motion pending",
+      "value": "2",
+      "doc": "The holder keeps the slot, msetter names the challenger. Resolved by a vote in the next election round."
+    },
+    {
+      "id": "s3",
+      "label": "3 Vacant, open",
+      "value": "3",
+      "doc": "No holder. Up to 4 applicants are counted in pcount."
+    },
+    {
+      "id": "s4",
+      "label": "4 Vacant, closed",
+      "value": "4",
+      "doc": "No holder and no applications until the daily synchronisation reopens the slot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "s1",
+      "event": "cmd-status-1",
+      "actions": [
+        "holder = cmd_entity",
+        "setter = 0"
+      ],
+      "doc": "Slot holder = character or -1, setter = second id of the request, status = request byte 5. The applicant count is kept.",
+      "src": "aemter.c:1160"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "cmd-status-2",
+      "guard": "setter == 0",
+      "actions": [
+        "setter = 1"
+      ],
+      "doc": "User commands (mode byte not 0xff) pass amt_ValidateOfficeRequest only when the slot has status 1 and no setter. amt_AssignEntityOfficeDefault is the only sender of status 2.",
+      "src": "aemter.c:737"
+    },
+    {
+      "from": "*",
+      "to": "s3",
+      "event": "cmd-status-3",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "Status 3 also zeroes the applicant count.",
+      "src": "aemter.c:1163"
+    },
+    {
+      "from": "*",
+      "to": "s4",
+      "event": "cmd-status-4",
+      "actions": [
+        "holder = 0",
+        "setter = 0"
+      ],
+      "doc": "The holder is removed and the office is closed for the rest of the day. Used for dismissals by guild privilege and for council holders who no longer qualify.",
+      "src": "aemter.c:1162"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "application-accepted",
+      "guard": "holder == 0 && pcount < 4",
+      "actions": [
+        "pcount++"
+      ],
+      "doc": "Requires holder -1, status 3 and fewer than 4 applicants.",
+      "src": "0x004e8125"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "twin-seat-filled",
+      "guard": "pcount == 1",
+      "actions": [
+        "pcount = 0"
+      ],
+      "doc": "The count drops to 0 and the slot closes.",
+      "src": "aemter.c:1107"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "twin-seat-filled",
+      "guard": "pcount > 1",
+      "actions": [
+        "pcount--"
+      ],
+      "doc": "One of several applicants got the twin seat. The remaining applicants keep competing for this seat.",
+      "src": "aemter.c:1105"
+    },
+    {
+      "from": "*",
+      "to": "s3",
+      "event": "holder-released",
+      "guard": "holder && hour <= 11",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "Status becomes 3 up to hour 11.",
+      "src": "aemter.c:1503"
+    },
+    {
+      "from": "*",
+      "to": "s4",
+      "event": "holder-released",
+      "guard": "holder && hour > 11",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "After hour 11 the slot closes for the day.",
+      "src": "aemter.c:1503"
+    },
+    {
+      "from": "*",
+      "to": "s4",
+      "event": "holder-took-other-office",
+      "guard": "holder",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "When a character who already holds a city office is appointed to another one, the old slot is emptied with status 4.",
+      "src": "aemter.c:1068"
+    },
+    {
+      "from": "*",
+      "to": "s1",
+      "event": "setter-released",
+      "guard": "setter",
+      "actions": [
+        "setter = 0"
+      ],
+      "doc": "A slot whose setter is released goes back to status 1 and loses the setter.",
+      "src": "aemter.c:1507"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "applicant-released",
+      "guard": "pcount > 0",
+      "actions": [
+        "pcount--"
+      ],
+      "doc": "An applicant counted on a held seat is withdrawn. Normally a held seat has no applicants, the count is only lowered when above 0.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "applicant-released",
+      "guard": "pcount > 0",
+      "actions": [
+        "pcount--"
+      ],
+      "doc": "An applicant counted on a seat under a dismissal motion is withdrawn.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "applicant-released",
+      "guard": "pcount > 0",
+      "actions": [
+        "pcount--"
+      ],
+      "doc": "Every slot whose role equals the applied role of the released character loses one applicant. The status is not changed here.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "applicant-released",
+      "guard": "pcount > 0",
+      "actions": [
+        "pcount--"
+      ],
+      "doc": "An applicant counted on a closed seat is withdrawn.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "daily-sync",
+      "guard": "holder && holder_alive",
+      "actions": [
+        "setter = 0"
+      ],
+      "doc": "Holder alive and status not 1: status 1 command with the holder.",
+      "src": "0x004ea37b"
+    },
+    {
+      "from": "s4",
+      "to": "s3",
+      "event": "daily-sync",
+      "guard": "!(holder && holder_alive)",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "No living holder and status not 3: amt_VacateOfficeSlot (status 3 command).",
+      "src": "0x004ea399"
+    },
+    {
+      "from": "s1",
+      "to": "s3",
+      "event": "daily-sync",
+      "guard": "!(holder && holder_alive)",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "The holder died or vanished without a release: the daily clean-up opens the office for applications.",
+      "src": "0x004ea399"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "daily-sync",
+      "guard": "!(holder && holder_alive)",
+      "actions": [
+        "holder = 0",
+        "setter = 0",
+        "pcount = 0"
+      ],
+      "doc": "A dismissal motion was still pending but the holder is gone: the daily clean-up opens the office.",
+      "src": "0x004ea399"
+    },
+    {
+      "from": "s0",
+      "to": "s3",
+      "event": "daily-sync",
+      "guard": "!(holder && holder_alive)",
+      "actions": [
+        "pcount = 0"
+      ],
+      "doc": "An office that never had a holder is opened for applications by the daily clean-up.",
+      "src": "0x004ea399"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "daily-sync",
+      "guard": "holder && holder_alive",
+      "doc": "An office whose holder was written without a command is confirmed as held by the daily clean-up.",
+      "src": "0x004ea37b"
+    },
+    {
+      "from": "s4",
+      "to": "s1",
+      "event": "daily-sync",
+      "guard": "holder && holder_alive",
+      "doc": "A closed office that has a living holder again is confirmed as held by the daily clean-up.",
+      "src": "0x004ea37b"
+    }
+  ],
+  "notes": [
+    "amt_ApplyOfficeAssignment copies request byte 5 into the status without a range check. The game code in this slice only sends 1, 2, 3 and 4.",
+    "amt_ReleaseEntityOffices with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.",
+    "amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1403) and a GoldTL body (aemter.c:1448) that walks the same table through fixed addresses. Both write the same values.",
+    "The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.",
+    "Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.",
+    "amt_SyncAllOfficeSlots is NEAR_MATCHING and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
+  ]
+}

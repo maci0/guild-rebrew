@@ -1,0 +1,237 @@
+{
+  "id": "ui-d2-target-select-launch",
+  "title": "Building action target pickers",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry points of building actions that first need a target. Each one refuses when the building's owner is blocked, then opens a picker with its own filter and hands the pick to its own follow up dialog. Afterwards the HUD is restored.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartEinbruchTargetSelect.c",
+      "function": "d2_StartEinbruchTargetSelect",
+      "module": "GOLDTL",
+      "va": "0x005ad5a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartRaubzugTargetSelect.c",
+      "function": "d2_StartRaubzugTargetSelect",
+      "module": "GOLDTL",
+      "va": "0x0059dc50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartThievesGuildSpyPicker.c",
+      "function": "d2_StartThievesGuildSpyPicker",
+      "module": "GOLDTL",
+      "va": "0x005ad950",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartZollkasseTargetSelect.c",
+      "function": "d2_StartZollkasseTargetSelect",
+      "module": "GOLDTL",
+      "va": "0x005afca0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartGrabpflege.c",
+      "function": "d2_StartGrabpflege",
+      "module": "GOLDTL",
+      "va": "0x0058fb60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Which entry point was called.",
+      "values": {
+        "0": "Einbruch (burglary)",
+        "1": "Raubzug (raid)",
+        "2": "Spy",
+        "3": "Zollkasse (customs till)",
+        "4": "Grabpflege (grave care)"
+      }
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+    },
+    {
+      "name": "has_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building pointer is not null."
+    },
+    {
+      "name": "is_thieves_guild",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Spy only: the building's prototype category is 0x13."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d2_Start...(building)",
+      "doc": "The player presses the action button in a building panel."
+    },
+    {
+      "id": "picker-closed",
+      "label": "picker returns",
+      "doc": "The map or list picker and any follow up dialog have closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No picker",
+      "doc": "The building panel is in control."
+    },
+    {
+      "id": "check",
+      "label": "Owner check and routing",
+      "doc": "The owner check runs and the action picks its picker.",
+      "kind": "choice"
+    },
+    {
+      "id": "city-map",
+      "label": "City map picker",
+      "doc": "The scrollable city map is open as a target picker (see ui-d2-city-scroll-map-dialog).",
+      "machine": "ui-d2-city-scroll-map-dialog"
+    },
+    {
+      "id": "graveyard",
+      "label": "Graveyard picker",
+      "doc": "The grave list of the graveyard is open."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "start",
+      "doc": "An action entry point is called for a building.",
+      "src": "d2_StartEinbruchTargetSelect.c:33"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "blocked || !has_building",
+      "doc": "The owner is blocked or no building was given, so nothing opens.",
+      "src": "d2_StartEinbruchTargetSelect.c:33"
+    },
+    {
+      "from": "check",
+      "to": "city-map",
+      "guard": "action == 0",
+      "calls": [
+        "d2_InitPlayerBar",
+        "d2_RunCityScrollMapDialog",
+        "d2_ConfirmEinbruch"
+      ],
+      "doc": "Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch.",
+      "src": "d2_StartEinbruchTargetSelect.c:47"
+    },
+    {
+      "from": "check",
+      "to": "city-map",
+      "guard": "action == 1",
+      "calls": [
+        "d2_InitPlayerBar",
+        "d2_RunCityScrollMapDialog",
+        "d2_OpenRaubzugDialog"
+      ],
+      "doc": "Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog.",
+      "src": "d2_StartRaubzugTargetSelect.c:43"
+    },
+    {
+      "from": "check",
+      "to": "city-map",
+      "guard": "action == 2 && is_thieves_guild",
+      "calls": [
+        "d2_RunCityScrollMapDialog",
+        "d2_ShowThievesGuildSpyDialog"
+      ],
+      "doc": "Spy from a thieves' guild (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6, then d2_ShowThievesGuildSpyDialog.",
+      "src": "d2_StartThievesGuildSpyPicker.c:41"
+    },
+    {
+      "from": "check",
+      "to": "city-map",
+      "guard": "action == 2",
+      "calls": [
+        "d2_RunCityScrollMapDialog",
+        "d2_ShowThievesGuildSpyDialog"
+      ],
+      "doc": "Spy from another building: filter 0xa7fd43b4, title text 0x19f6, then d2_ShowThievesGuildSpyDialog.",
+      "src": "d2_StartThievesGuildSpyPicker.c:45"
+    },
+    {
+      "from": "check",
+      "to": "city-map",
+      "guard": "action == 3",
+      "calls": [
+        "d2_InitPlayerBar",
+        "d2_RunCityScrollMapDialog",
+        "d2_SelectBetriebsPruefungTarget"
+      ],
+      "doc": "Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target).",
+      "src": "d2_StartZollkasseTargetSelect.c:33"
+    },
+    {
+      "from": "check",
+      "to": "graveyard",
+      "guard": "action == 4",
+      "calls": [
+        "d2_RunGraveyardPickerDialog",
+        "d2_ConfirmGrabpflege"
+      ],
+      "doc": "Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege.",
+      "src": "d2_StartGrabpflege.c:21"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "doc": "Unknown action value: nothing opens.",
+      "src": "d2_StartEinbruchTargetSelect.c:33"
+    },
+    {
+      "from": "city-map",
+      "to": "idle",
+      "event": "picker-closed",
+      "calls": [
+        "d2_RestoreHudAfterDialog",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The HUD is restored and the object selection is cleared.",
+      "src": "d2_StartEinbruchTargetSelect.c:48"
+    },
+    {
+      "from": "graveyard",
+      "to": "idle",
+      "event": "picker-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "Camera and UI mode are ended.",
+      "src": "d2_StartGrabpflege.c:28"
+    }
+  ],
+  "notes": [
+    "The action variable is a modelling device; in the game these are five separate functions.",
+    "The filter words are bit masks over building categories whose bits were not decoded. Request field kind is 7 for Einbruch and Spy, 6 for Raubzug and Zollkasse, and id 0x727 in all four.",
+    "d2_StartGrabpflege does not test for a null building."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "d3-conquer-flag",
+  "title": "Battle flag point marker",
+  "level": 2,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps a flag model on it in step with the unit that holds the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the colours of the holder's home building, and a point without holder loses its flag.",
+  "sources": [
+    {
+      "function": "d3_UpdateConquerFlag",
+      "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
+      "module": "GOLDTL",
+      "va": "0x004d87f0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "orderRecord[1] is nonzero: the record is in use."
+    },
+    {
+      "name": "has_unit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "orderRecord[0] is not -1: a unit holds the point."
+    },
+    {
+      "name": "same_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit equals the owner stored at +0x204 of the point object."
+    },
+    {
+      "name": "flags_made",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Flag models created."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateConquerFlag(orderRecord)",
+      "doc": "Called by the battle code when a flag order is processed."
+    }
+  ],
+  "initial": "bare",
+  "states": [
+    {
+      "id": "bare",
+      "label": "No flag",
+      "value": "+0x208 = 0",
+      "doc": "Nobody holds the point and no flag model stands on it."
+    },
+    {
+      "id": "flagged",
+      "label": "Flag standing",
+      "value": "+0x208 = object",
+      "doc": "A flag named CONQUER_FLAG waves on the point and can be picked with the mouse."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "update",
+      "guard": "!active",
+      "doc": "An unused order record is ignored.",
+      "src": "0x004d87f0"
+    },
+    {
+      "from": "flagged",
+      "to": "flagged",
+      "event": "update",
+      "guard": "has_unit && same_owner",
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The same unit still holds the point. The status banner text 0x11b8 with the unit's name is shown again, but the flag model is kept.",
+      "src": "0x004d885e"
+    },
+    {
+      "from": "*",
+      "to": "flagged",
+      "event": "update",
+      "guard": "has_unit",
+      "actions": [
+        "flags_made++"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner",
+        "d3_DestroyObject",
+        "d3_CreateSceneModelObject",
+        "d3_ApplyObjectAnimation",
+        "SelectTextureSet"
+      ],
+      "doc": "A new unit took the point. The old flag is destroyed and a new one is raised at the point, textured by the holder's home building when that is of type 5, 6 or 7. The player sees a banner naming the unit.",
+      "src": "0x004d88c7"
+    },
+    {
+      "from": "flagged",
+      "to": "bare",
+      "event": "update",
+      "calls": [
+        "d3_DestroyObject"
+      ],
+      "doc": "The point is no longer held by anyone, so its flag is removed.",
+      "src": "0x004d899c"
+    },
+    {
+      "from": "bare",
+      "to": "bare",
+      "event": "update",
+      "doc": "Nobody holds the point, so it still shows no flag.",
+      "src": "0x004d89a6"
+    }
+  ],
+  "notes": [
+    "C status SIZE_MISMATCH in all editions (GOLD 0x004d7190, GOLDDETL 0x004c54e0). Read from GOLDTL bytes: the point lookup at 0x004d8815, the unit lookup at 0x004d8827, the banner calls at 0x004d884c and 0x004d8856, the owner compare at 0x004d885e, the old flag destroy at 0x004d8875, both object creations at 0x004d88c7 and 0x004d88df, the animation at 0x004d88f9, the texture set at 0x004d8940 and the owner and flag writes at 0x004d8986, 0x004d898c, 0x004d899c and 0x004d89a6.",
+    "The function also sets bit 4 of byte +0x8d of the holder's character instance and stores a second, unnamed helper object in d3_CombatFlagObjects[cut_CombatUnitCount] (0x004d88df). The purpose of both was not traced.",
+    "The reading of the record as a flag point held by a unit comes from the names CONQUER_FLAG and FLUCHTFLAGGE and the banner; which battle rule fills the record is not covered by this machine.",
+    "The animation file is sonstiges/anim_FLUCHTFLAGGE.baf."
+  ]
+}

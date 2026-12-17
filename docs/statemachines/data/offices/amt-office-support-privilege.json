@@ -1,0 +1,255 @@
+{
+  "id": "amt-office-support-privilege",
+  "title": "Office support privilege",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "A privilege used once per character: the actor publicly backs one office holder. The relation between the actor and that holder rises by 100 and the relation with every other holder of the same office group drops by 20. AI characters apply it directly, the local player picks the target and confirms in a dialog.",
+  "sources": [
+    {
+      "function": "amt_HandleOfficeSupport",
+      "file": "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005dac90",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ApplyOfficeSupportEffect",
+      "file": "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005dab30",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_local_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Actor type byte +2 is 6, the character played on this machine."
+    },
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80000 of the actor's flags at +0x1cc: the privilege was used."
+    },
+    {
+      "name": "ai_target_holds_office",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AI path: the character named at +0x214 of the action exists and holds a city office."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result code for the privilege handler: 0x10 done, 0x20 already used, 0x60 no valid target, 0x81 player told it is used, 0x91 player confirmed, 2 cancelled."
+    }
+  ],
+  "events": [
+    {
+      "id": "invoke",
+      "label": "amt_HandleOfficeSupport(actor, action)",
+      "doc": "gm_HandleOfficeSupportPrivilege runs the privilege for an AI or the local player."
+    },
+    {
+      "id": "pick-target",
+      "label": "Player picks a character",
+      "doc": "The target picker returned an office holder."
+    },
+    {
+      "id": "cancel-picker",
+      "label": "Player leaves the picker",
+      "doc": "The target picker was closed without a choice."
+    },
+    {
+      "id": "confirm",
+      "label": "Player clicks the first list entry",
+      "doc": "The confirm entry of the dialog was clicked."
+    },
+    {
+      "id": "cancel",
+      "label": "Player clicks the second entry or right clicks",
+      "doc": "The dialog was cancelled."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The privilege is not being used."
+    },
+    {
+      "id": "gate",
+      "label": "Who acts",
+      "doc": "AI characters and the local player take different paths.",
+      "kind": "choice"
+    },
+    {
+      "id": "picker",
+      "label": "Target picker open",
+      "doc": "The player chooses whom to support. The picker filter is the person type mask with range 0xc00."
+    },
+    {
+      "id": "dialog",
+      "label": "Confirmation dialog open",
+      "doc": "Form privillegien\\verhoer with two list entries built from text 0x1e09 and the target's name. The frame loop runs until the dialog closes."
+    },
+    {
+      "id": "applied",
+      "label": "Support given",
+      "doc": "The relations changed, player holders of the group got a message and the privilege is marked used.",
+      "kind": "final"
+    },
+    {
+      "id": "refused",
+      "label": "Not available",
+      "doc": "The privilege was already used or the AI had no valid target.",
+      "kind": "final"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled",
+      "doc": "The player backed out. The privilege stays unused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "invoke",
+      "doc": "The privilege handler starts for one character.",
+      "src": "amt_HandleOfficeSupport.c:48"
+    },
+    {
+      "from": "gate",
+      "to": "refused",
+      "guard": "!is_local_player && used",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "returns": "0x20",
+      "doc": "An AI character already used the privilege.",
+      "src": "amt_HandleOfficeSupport.c:50"
+    },
+    {
+      "from": "gate",
+      "to": "refused",
+      "guard": "!is_local_player && !ai_target_holds_office",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "returns": "0x60",
+      "doc": "The AI's chosen target is gone or holds no city office.",
+      "src": "amt_HandleOfficeSupport.c:54"
+    },
+    {
+      "from": "gate",
+      "to": "applied",
+      "guard": "!is_local_player",
+      "actions": [
+        "ret = 0x10",
+        "used = 1"
+      ],
+      "calls": [
+        "amt_ApplyOfficeSupportEffect"
+      ],
+      "returns": "0x10",
+      "doc": "The AI character backs its target at once.",
+      "src": "amt_HandleOfficeSupport.c:59"
+    },
+    {
+      "from": "gate",
+      "to": "refused",
+      "guard": "used",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "returns": "0x81",
+      "doc": "The player is told in a message box that the privilege was already used.",
+      "src": "amt_HandleOfficeSupport.c:66"
+    },
+    {
+      "from": "gate",
+      "to": "picker",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The player is asked to pick the office holder to support.",
+      "src": "amt_HandleOfficeSupport.c:71"
+    },
+    {
+      "from": "picker",
+      "to": "cancelled",
+      "event": "cancel-picker",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "doc": "No target was picked, so nothing happens.",
+      "src": "amt_HandleOfficeSupport.c:73"
+    },
+    {
+      "from": "picker",
+      "to": "dialog",
+      "event": "pick-target",
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The confirmation dialog opens for the picked character.",
+      "src": "amt_HandleOfficeSupport.c:75"
+    },
+    {
+      "from": "dialog",
+      "to": "applied",
+      "event": "confirm",
+      "actions": [
+        "ret = 0x91",
+        "used = 1"
+      ],
+      "calls": [
+        "amt_ApplyOfficeSupportEffect",
+        "d2_DestroyForm"
+      ],
+      "returns": "0x91",
+      "doc": "The player confirms and the support takes effect.",
+      "src": "amt_HandleOfficeSupport.c:86"
+    },
+    {
+      "from": "dialog",
+      "to": "cancelled",
+      "event": "cancel",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "returns": "2",
+      "doc": "The player cancels with the second entry or the right mouse button.",
+      "src": "amt_HandleOfficeSupport.c:91"
+    }
+  ],
+  "notes": [
+    "amt_ApplyOfficeSupportEffect walks the holders of the target's office group: the target gets relation +100 and, if a player, text 0x1e0a with sound tag _NACHRICHTEN_NEU_05. Every other holder gets -20 and, if a player, text 0x1e0b with _NACHRICHTEN_NEU_06. Then bit 0x80000 is set on the actor.",
+    "On the player path the picked character is not tested for holding an office in this function. The effect function then looks up the group of office byte 0, which is group 0 and yields no holders, so only the used bit is set.",
+    "No code that clears bit 0x80000 was found in this slice.",
+    "The form name privillegien\\verhoer is shared with the interrogation dialog."
+  ]
+}

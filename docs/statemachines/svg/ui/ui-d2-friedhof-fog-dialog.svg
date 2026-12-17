@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1066 774" width="1066" height="774" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-fog-dialog" data-body="0 74 1066 700">
+<title id="t">Friedhof (graveyard) fog order dialog</title><desc id="d">Orders action 0x90 from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges whose product sets the cost. The order button sends the packet.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1066" height="774" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Friedhof (graveyard) fog order dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="517" y2="66"/><line class="fa-rule" x1="549" y1="66" x2="1042" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="533.0" cy="66.0" r="7"/><circle cx="533.0" cy="66.0" r="2.4"/><line x1="540.0" y1="66.0" x2="543.0" y2="66.0"/><line x1="537.9" y1="70.9" x2="540.1" y2="73.1"/><line x1="533.0" y1="73.0" x2="533.0" y2="76.0"/><line x1="528.1" y1="70.9" x2="525.9" y2="73.1"/><line x1="526.0" y1="66.0" x2="523.0" y2="66.0"/><line x1="528.1" y1="61.1" x2="525.9" y2="58.9"/><line x1="533.0" y1="59.0" x2="533.0" y2="56.0"/><line x1="537.9" y1="61.1" x2="540.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M928.0,40.0 C928.0,40.0 928.0,62.0 928.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M928.0,40.0 C928.0,40.0 928.0,62.0 928.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M928.0,128.0 C928.0,150.0 928.0,166.0 928.0,182.0 C928.0,198.0 928.0,214.0 928.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M928.0,128.0 C928.0,150.0 928.0,166.0 928.0,182.0 C928.0,198.0 928.0,214.0 928.0,236.0"/>
+<rect class="fa-lbg" x="904.0" y="172.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="928.0" y="186.0" text-anchor="middle">enter</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M966.0,280.0 C966.0,302.0 966.0,324.0 966.0,342.3 C966.0,360.7 966.0,375.3 966.0,393.3 C966.0,411.3 966.0,432.7 966.0,451.0 C966.0,469.3 966.0,484.7 966.0,500.0 C966.0,515.3 966.0,530.7 966.0,545.3 C966.0,560.0 966.0,574.0 966.0,586.5 C966.0,599.0 966.0,610.0 907.0,632.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M966.0,280.0 C966.0,302.0 966.0,324.0 966.0,342.3 C966.0,360.7 966.0,375.3 966.0,393.3 C966.0,411.3 966.0,432.7 966.0,451.0 C966.0,469.3 966.0,484.7 966.0,500.0 C966.0,515.3 966.0,530.7 966.0,545.3 C966.0,560.0 966.0,574.0 966.0,586.5 C966.0,599.0 966.0,610.0 907.0,632.0"/>
+<rect class="fa-lbg" x="904.0" y="412.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="965.5" y="426.0" text-anchor="middle">[already_running]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M889.0,280.0 C889.0,280.0 839.5,302.0 834.0,324.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M889.0,280.0 C889.0,280.0 839.5,302.0 834.0,324.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M870.0,368.0 C881.0,390.0 881.0,401.0 881.0,410.0 C881.0,419.0 881.0,426.0 881.0,433.0 C881.0,440.0 881.0,447.0 881.0,465.8 C881.0,484.7 881.0,515.3 881.0,536.0 C881.0,556.7 881.0,567.3 881.0,580.7 C881.0,594.0 881.0,610.0 881.0,632.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M870.0,368.0 C881.0,390.0 881.0,401.0 881.0,410.0 C881.0,419.0 881.0,426.0 881.0,433.0 C881.0,440.0 881.0,447.0 881.0,465.8 C881.0,484.7 881.0,515.3 881.0,536.0 C881.0,556.7 881.0,567.3 881.0,580.7 C881.0,594.0 881.0,610.0 881.0,632.0"/>
+<rect class="fa-lbg" x="822.0" y="490.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="880.5" y="504.0" text-anchor="middle">[!target_picked]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M797.0,368.0 C743.0,390.0 743.0,401.0 743.0,408.2 C743.0,415.3 743.0,418.7 743.0,422.0 C743.0,425.3 743.0,428.7 743.0,435.8 C743.0,443.0 743.0,454.0 701.0,478.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M797.0,368.0 C743.0,390.0 743.0,401.0 743.0,408.2 C743.0,415.3 743.0,418.7 743.0,422.0 C743.0,425.3 743.0,428.7 743.0,435.8 C743.0,443.0 743.0,454.0 701.0,478.0"/>
+<rect class="fa-lbg" x="627.0" y="412.0" width="232" height="20" rx="4"/>
+<text class="fa-ac" x="743.0" y="426.0" text-anchor="middle">/ cost = (gauge2 + 2) * (gauge1 +…</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M610.0,496.9 C600.0,496.9 597.0,498.4 597.0,500.0 C597.0,501.6 600.0,503.1 610.0,503.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M610.0,496.9 C600.0,496.9 597.0,498.4 597.0,500.0 C597.0,501.6 600.0,503.1 610.0,503.1"/>
+<rect class="fa-lbg" x="362.0" y="476.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="478.0" y="490.0" text-anchor="middle">order</text>
+<text class="fa-gd" x="478.0" y="504.0" text-anchor="middle">[blocker_ok]</text>
+<text class="fa-ac" x="478.0" y="518.0" text-anchor="middle">/ cost = (gauge2 + 2) * (gauge1… …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M610.0,490.6 C348.0,490.6 345.0,495.3 345.0,500.0 C345.0,504.7 348.0,509.4 610.0,509.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M610.0,490.6 C348.0,490.6 345.0,495.3 345.0,500.0 C345.0,504.7 348.0,509.4 610.0,509.4"/>
+<rect class="fa-lbg" x="193.0" y="483.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="267.5" y="497.0" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="267.5" y="511.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M610.0,484.3 C179.0,484.3 176.0,492.1 176.0,500.0 C176.0,507.9 179.0,515.7 610.0,515.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M610.0,484.3 C179.0,484.3 176.0,492.1 176.0,500.0 C176.0,507.9 179.0,515.7 610.0,515.7"/>
+<rect class="fa-lbg" x="24.0" y="483.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="98.5" y="497.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="98.5" y="511.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M701.0,522.0 C798.0,546.0 798.0,557.0 798.0,564.2 C798.0,571.3 798.0,574.7 798.0,578.0 C798.0,581.3 798.0,584.7 798.0,591.8 C798.0,599.0 798.0,610.0 855.0,632.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M701.0,522.0 C798.0,546.0 798.0,557.0 798.0,564.2 C798.0,571.3 798.0,574.7 798.0,578.0 C798.0,581.3 798.0,584.7 798.0,591.8 C798.0,599.0 798.0,610.0 855.0,632.0"/>
+<rect class="fa-lbg" x="736.0" y="568.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="797.5" y="582.0" text-anchor="middle">[close_requested]</text>
+</g>
+<circle class="fa-dot" cx="928" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="860" y="84" width="135" height="44" rx="22"/>
+<text x="927.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="precheck">
+<rect x="813" y="236" width="229" height="44" rx="22"/>
+<text x="927.5" y="263" text-anchor="middle">Action already running?</text>
+</g>
+<g class="fa-state fa-choice" data-id="pick-target">
+<rect x="723" y="324" width="221" height="44" rx="22"/>
+<text x="833.5" y="351" text-anchor="middle">City map target picker</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="610" y="478" width="182" height="44" rx="22"/>
+<text x="701" y="505" text-anchor="middle">Gauge dialog open</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="829" y="632" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="832.5" y="635.5" width="97" height="37" rx="18.5"/>
+<text x="881" y="659" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

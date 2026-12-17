@@ -1,0 +1,246 @@
+{
+  "id": "ui-d2-friedhof-upgrade-worker-dialog",
+  "title": "Friedhof improve helper dialog",
+  "level": 3,
+  "parent": "ui-d2-friedhof-interior-hud",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Lets the graveyard owner raise one of three skills of a selected helper. Only possible in season 2 and while no such action runs for the building. Buttons for skills the helper has already maxed are disabled.",
+  "sources": [
+    {
+      "function": "d2_RunFriedhofUpgradeWorkerDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofUpgradeWorkerDialog.c",
+      "module": "GOLDTL",
+      "va": "0x00590070",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(who) is nonzero."
+    },
+    {
+      "name": "season_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetSeason is 2, or gm_AllEntitiesControllable is set."
+    },
+    {
+      "name": "running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A Handlung of type 0x8f already exists for this building."
+    },
+    {
+      "name": "helper_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An entity slot has its selected flag set (chosen on the player bar)."
+    },
+    {
+      "name": "cmd_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SendFriedhofUpgradeWorkerCmd returned nonzero."
+    },
+    {
+      "name": "skill",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Skill id sent: 1, 2 or 4."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunFriedhofUpgradeWorkerDialog(who)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-skill1",
+      "label": "First item (skill 1)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-skill2",
+      "label": "Second item (skill 2)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-skill4",
+      "label": "Third item (skill 4)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-pre",
+      "label": "Possible now?",
+      "kind": "choice",
+      "doc": "Owner, season and running action are checked before anything is shown."
+    },
+    {
+      "id": "refused",
+      "label": "Not opened",
+      "kind": "final",
+      "doc": "The owner is blocked, or a message explains the wrong season (0x413b) or the running action (0x413c)."
+    },
+    {
+      "id": "ask",
+      "label": "Skill choice shown",
+      "doc": "Form Locations\\Friedhof\\UpgradeWorker with text 0x4138, three skill items and the player bar for picking a helper."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "Form destroyed, HUD restored, selection cleared, camera mode ended."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "open",
+      "actions": [
+        "skill = 0"
+      ],
+      "calls": [
+        "gm_GetSeason",
+        "d2_CheckOwnerBlocked",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The owner clicks the improve helpers contact.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:58"
+    },
+    {
+      "from": "c-pre",
+      "to": "refused",
+      "guard": "owner_blocked || !season_ok || running",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "One of the three conditions fails.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:59"
+    },
+    {
+      "from": "c-pre",
+      "to": "ask",
+      "calls": [
+        "d2_LoadForm",
+        "d2_InitPlayerBar"
+      ],
+      "doc": "Owner, season and running action allow it, so the player can pick a helper and a skill to improve.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:74"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-skill1",
+      "guard": "!helper_selected",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No helper is selected; a message asks for one.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:131"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-skill2",
+      "guard": "!helper_selected",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No helper is selected; a message asks for one.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:131"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-skill4",
+      "guard": "!helper_selected",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No helper is selected; a message asks for one.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:131"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-skill1",
+      "guard": "cmd_ok",
+      "actions": [
+        "skill = 1"
+      ],
+      "calls": [
+        "d2_SendFriedhofUpgradeWorkerCmd"
+      ],
+      "doc": "The first skill of the helper is raised.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-skill2",
+      "guard": "cmd_ok",
+      "actions": [
+        "skill = 2"
+      ],
+      "calls": [
+        "d2_SendFriedhofUpgradeWorkerCmd"
+      ],
+      "doc": "The second skill of the helper is raised.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-skill4",
+      "guard": "cmd_ok",
+      "actions": [
+        "skill = 4"
+      ],
+      "calls": [
+        "d2_SendFriedhofUpgradeWorkerCmd"
+      ],
+      "doc": "The third skill of the helper is raised.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:88"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "A skill click for which d2_SendFriedhofUpgradeWorkerCmd returns 0 leaves the dialog open; that case has no transition because nothing changes.",
+    "The names of skills 1, 2 and 4 are not in this file. Which season number 2 is depends on gm_GetSeason. Loop flags 0x677c7."
+  ]
+}

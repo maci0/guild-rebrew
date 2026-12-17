@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 336" width="924" height="336" role="img" aria-labelledby="t d" data-machine="d3-child-anim-pose" data-body="0 74 924 262">
+<title id="t">Attach point binding and child pose</title><desc id="d">A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_StartChildAnimByName binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="924" height="336" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · engine3d · 2 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Attach point binding and child pose</text>
+<line class="fa-rule" x1="24" y1="66" x2="446" y2="66"/><line class="fa-rule" x1="478" y1="66" x2="900" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="462.0" cy="66.0" r="7"/><circle cx="462.0" cy="66.0" r="2.4"/><line x1="469.0" y1="66.0" x2="472.0" y2="66.0"/><line x1="466.9" y1="70.9" x2="469.1" y2="73.1"/><line x1="462.0" y1="73.0" x2="462.0" y2="76.0"/><line x1="457.1" y1="70.9" x2="454.9" y2="73.1"/><line x1="455.0" y1="66.0" x2="452.0" y2="66.0"/><line x1="457.1" y1="61.1" x2="454.9" y2="58.9"/><line x1="462.0" y1="59.0" x2="462.0" y2="56.0"/><line x1="466.9" y1="61.1" x2="469.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M302.0,146.0 C302.0,146.0 300.2,168.0 284.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,146.0 C302.0,146.0 300.2,168.0 284.0,192.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M256.0,54.0 C415.0,76.0 415.0,87.0 415.0,96.5 C415.0,106.0 415.0,114.0 415.0,122.0 C415.0,130.0 415.0,138.0 415.0,147.5 C415.0,157.0 415.0,168.0 794.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M256.0,54.0 C415.0,76.0 415.0,87.0 415.0,96.5 C415.0,106.0 415.0,114.0 415.0,122.0 C415.0,130.0 415.0,138.0 415.0,147.5 C415.0,157.0 415.0,168.0 794.0,192.0"/>
+<rect class="fa-lbg" x="340.0" y="98.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="414.5" y="112.0" text-anchor="middle">start</text>
+<text class="fa-gd" x="414.5" y="126.0" text-anchor="middle">[valid &amp;&amp; name_found]</text>
+<text class="fa-ac" x="414.5" y="140.0" text-anchor="middle">/ ret = 1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M228.0,54.0 C228.0,76.0 228.0,99.0 228.0,122.0 C228.0,145.0 228.0,168.0 228.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M228.0,54.0 C228.0,76.0 228.0,99.0 228.0,122.0 C228.0,145.0 228.0,168.0 228.0,192.0"/>
+<rect class="fa-lbg" x="192.0" y="98.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="228.0" y="112.0" text-anchor="middle">start</text>
+<text class="fa-gd" x="228.0" y="126.0" text-anchor="middle">[valid]</text>
+<text class="fa-ac" x="228.0" y="140.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M173.0,209.6 C163.0,209.6 160.0,211.8 160.0,214.0 C160.0,216.2 163.0,218.4 173.0,218.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M173.0,209.6 C163.0,209.6 160.0,211.8 160.0,214.0 C160.0,216.2 163.0,218.4 173.0,218.4"/>
+<rect class="fa-lbg" x="85.0" y="197.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="121.0" y="211.0" text-anchor="middle">start</text>
+<text class="fa-ac" x="121.0" y="225.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M687.0,210.9 C677.0,210.9 674.0,212.4 674.0,214.0 C674.0,215.6 677.0,217.1 687.0,217.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,210.9 C677.0,210.9 674.0,212.4 674.0,214.0 C674.0,215.6 677.0,217.1 687.0,217.1"/>
+<rect class="fa-lbg" x="599.0" y="197.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="635.0" y="211.0" text-anchor="middle">start</text>
+<text class="fa-ac" x="635.0" y="225.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M687.0,204.6 C585.0,204.6 582.0,209.3 582.0,214.0 C582.0,218.7 585.0,223.4 687.0,223.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,204.6 C585.0,204.6 582.0,209.3 582.0,214.0 C582.0,218.7 585.0,223.4 687.0,223.4"/>
+<rect class="fa-lbg" x="468.0" y="190.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="523.5" y="204.0" text-anchor="middle">pose</text>
+<text class="fa-gd" x="523.5" y="218.0" text-anchor="middle">[tracks_active]</text>
+<text class="fa-ac" x="523.5" y="232.0" text-anchor="middle">/ pose = 2</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M687.0,198.3 C454.0,198.3 451.0,206.1 451.0,214.0 C451.0,221.9 454.0,229.7 687.0,229.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,198.3 C454.0,198.3 451.0,206.1 451.0,214.0 C451.0,221.9 454.0,229.7 687.0,229.7"/>
+<rect class="fa-lbg" x="369.0" y="197.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="408.5" y="211.0" text-anchor="middle">pose</text>
+<text class="fa-ac" x="408.5" y="225.0" text-anchor="middle">/ pose = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M173.0,200.8 C71.0,200.8 68.0,207.4 68.0,214.0 C68.0,220.6 71.0,227.2 173.0,227.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M173.0,200.8 C71.0,200.8 68.0,207.4 68.0,214.0 C68.0,220.6 71.0,227.2 173.0,227.2"/>
+<rect class="fa-lbg" x="24.0" y="204.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="218.0" text-anchor="middle">pose</text>
+</g>
+<circle class="fa-dot" cx="302" cy="138" r="6"/>
+<g class="fa-any"><rect x="200" y="24" width="84" height="30" rx="15"/><text x="242" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="unbound">
+<rect x="173" y="192" width="166" height="44" rx="22"/>
+<text x="256" y="219" text-anchor="middle">No attach point</text>
+</g>
+<g class="fa-state" data-id="bound">
+<rect x="687" y="192" width="213" height="44" rx="22"/>
+<text x="793.5" y="219" text-anchor="middle">Bound to attach point</text>
+</g>
+</g></svg>

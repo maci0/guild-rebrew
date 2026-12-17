@@ -1,0 +1,422 @@
+{
+  "id": "cut-combat-start-dialog",
+  "title": "Combat start dialog and ransom offer",
+  "level": 3,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "The form cutscenes\\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then hand over 10, 50 or 90 percent of the goods instead of fighting; the aggressor accepts by a dice roll. A computer victim decides by dice.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c",
+      "function": "cut_RunCombatStartDialog",
+      "module": "GOLDTL",
+      "va": "0x004d5940",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Fight type byte at cutscene +0x7c.",
+      "min": 0,
+      "max": 15,
+      "values": {
+        "1": "cart raid",
+        "2": "building attack",
+        "4": "mountain pass ambush"
+      }
+    },
+    {
+      "name": "raider_human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Party one (the aggressor) has entity kind 6, a human player."
+    },
+    {
+      "name": "victim_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Party two (the attacked side) has entity kind 6, a human player."
+    },
+    {
+      "name": "escorts",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Number of fighters in party two's team list (+0x80).",
+      "min": 0,
+      "max": 16
+    },
+    {
+      "name": "escort_level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x110 of the cutscene. Dialog texts treat it as whether the carts are guarded; a computer victim fights when a 0..4 roll is not above it.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "ai_roll5",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(5) of the computer victim.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "ai_roll4",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(4) that picks the computer victim's offer.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "accept_roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(90). The offer is accepted when roll + 10 is not above the offered percent.",
+      "min": 0,
+      "max": 89
+    },
+    {
+      "name": "offer",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Percent of the cart goods offered as ransom.",
+      "min": 0,
+      "max": 90,
+      "values": {
+        "10": "smallest offer",
+        "50": "half",
+        "90": "nearly all"
+      }
+    },
+    {
+      "name": "resolved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatResolved: no battle will be fought."
+    },
+    {
+      "name": "plundered",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "cut_PlunderedAmount. 1 here stands for the value returned by cut_PlunderBuildingCarts, -1 for a refused computer offer.",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "name": "answer",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value: 1 fight, 0 no fight.",
+      "min": 0,
+      "max": 1,
+      "values": {
+        "0": "no fight",
+        "1": "fight"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "aggressor confirms",
+      "doc": "The accept button (action 2 in GOLDTL and GOLDDETL, 0 in GOLD)."
+    },
+    {
+      "id": "decline",
+      "label": "aggressor calls it off",
+      "doc": "Button action 1 or a right click."
+    },
+    {
+      "id": "pay10",
+      "label": "offer 10 percent",
+      "doc": "The victim clicks the first ransom line."
+    },
+    {
+      "id": "pay50",
+      "label": "offer 50 percent",
+      "doc": "The victim clicks the second ransom line."
+    },
+    {
+      "id": "pay90",
+      "label": "offer the third amount",
+      "doc": "The victim clicks the third ransom line."
+    },
+    {
+      "id": "fight",
+      "label": "refuse to pay",
+      "doc": "The victim clicks the fight line (hidden when there are no escorts)."
+    },
+    {
+      "id": "right-click",
+      "label": "right click",
+      "doc": "The victim closes the offer page without choosing."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Open form",
+      "doc": "The form is loaded and centered; cut_CombatResolved is cleared.",
+      "kind": "choice"
+    },
+    {
+      "id": "confirm",
+      "label": "Aggressor confirms",
+      "doc": "The human aggressor reads what is attacked (cart count, guard hint and skill estimate for a raid, building and owner otherwise) and party one's fighters are drawn."
+    },
+    {
+      "id": "route",
+      "label": "Who answers",
+      "doc": "Decides whether a ransom offer follows.",
+      "kind": "choice"
+    },
+    {
+      "id": "ransom",
+      "label": "Victim's ransom page",
+      "doc": "The human victim sees the cart goods and three amounts computed as 10, 50 and 80 percent of their seasonal value, plus a fight line."
+    },
+    {
+      "id": "ai-victim",
+      "label": "Computer victim decides",
+      "doc": "A computer owner rolls whether and how much to offer.",
+      "kind": "choice"
+    },
+    {
+      "id": "roll",
+      "label": "Aggressor weighs the offer",
+      "doc": "The dice decide whether the offer is enough.",
+      "kind": "choice"
+    },
+    {
+      "id": "battle",
+      "label": "Fight",
+      "doc": "The form closes and the battle follows.",
+      "kind": "final"
+    },
+    {
+      "id": "called-off",
+      "label": "Called off",
+      "doc": "The aggressor leaves without a fight.",
+      "kind": "final"
+    },
+    {
+      "id": "bought-off",
+      "label": "Bought off",
+      "doc": "Goods changed hands and nobody fights.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "confirm",
+      "guard": "raider_human",
+      "calls": [
+        "d2_LoadForm",
+        "d2_DrawCombatParticipants"
+      ],
+      "src": "cut_RunCombatStartDialog.c:94",
+      "doc": "A human aggressor must confirm first."
+    },
+    {
+      "from": "open",
+      "to": "route",
+      "src": "cut_RunCombatStartDialog.c:167",
+      "doc": "A computer aggressor never backs out."
+    },
+    {
+      "from": "confirm",
+      "to": "route",
+      "event": "accept",
+      "actions": [
+        "answer = 1"
+      ],
+      "src": "cut_RunCombatStartDialog.c:154",
+      "doc": "The aggressor wants to fight."
+    },
+    {
+      "from": "confirm",
+      "to": "called-off",
+      "event": "decline",
+      "actions": [
+        "resolved = 1",
+        "answer = 0"
+      ],
+      "src": "cut_RunCombatStartDialog.c:158",
+      "doc": "The aggressor backs out; the fight is marked resolved."
+    },
+    {
+      "from": "route",
+      "to": "ransom",
+      "guard": "(flags & 1) && victim_human",
+      "calls": [
+        "d2_DrawPartyStoreItems",
+        "gm_GetSeasonPrice"
+      ],
+      "src": "cut_RunCombatStartDialog.c:167",
+      "doc": "A raided human cart owner may bargain."
+    },
+    {
+      "from": "route",
+      "to": "ai-victim",
+      "guard": "flags & 1",
+      "src": "cut_RunCombatStartDialog.c:310",
+      "doc": "A raided computer cart owner decides by dice."
+    },
+    {
+      "from": "route",
+      "to": "battle",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "cut_RunCombatStartDialog.c:355",
+      "doc": "Building attacks and ambushes have no bargaining."
+    },
+    {
+      "from": "ransom",
+      "to": "roll",
+      "event": "pay10",
+      "actions": [
+        "offer = 10"
+      ],
+      "src": "cut_RunCombatStartDialog.c:275",
+      "doc": "The victim offers a tenth."
+    },
+    {
+      "from": "ransom",
+      "to": "roll",
+      "event": "pay50",
+      "actions": [
+        "offer = 50"
+      ],
+      "src": "cut_RunCombatStartDialog.c:278",
+      "doc": "The victim offers half."
+    },
+    {
+      "from": "ransom",
+      "to": "roll",
+      "event": "pay90",
+      "actions": [
+        "offer = 90"
+      ],
+      "src": "cut_RunCombatStartDialog.c:281",
+      "doc": "The victim offers the largest amount. The page shows 80 percent, the code hands over 90."
+    },
+    {
+      "from": "ransom",
+      "to": "battle",
+      "event": "fight",
+      "guard": "escorts > 0",
+      "actions": [
+        "answer = 1"
+      ],
+      "src": "cut_RunCombatStartDialog.c:268",
+      "doc": "The victim chooses to fight."
+    },
+    {
+      "from": "ransom",
+      "to": "bought-off",
+      "event": "right-click",
+      "actions": [
+        "answer = 0"
+      ],
+      "src": "cut_RunCombatStartDialog.c:262",
+      "doc": "The page is closed by right click. The return value is 0 but cut_CombatResolved stays clear."
+    },
+    {
+      "from": "ai-victim",
+      "to": "roll",
+      "guard": "(escorts == 0 || ai_roll5 > escort_level) && ai_roll4 == 0",
+      "actions": [
+        "offer = 10"
+      ],
+      "src": "cut_RunCombatStartDialog.c:327",
+      "doc": "No escorts, or the 0..4 roll is above the escort level: offer 10 percent."
+    },
+    {
+      "from": "ai-victim",
+      "to": "roll",
+      "guard": "(escorts == 0 || ai_roll5 > escort_level) && ai_roll4 == 1",
+      "actions": [
+        "offer = 90"
+      ],
+      "src": "cut_RunCombatStartDialog.c:330",
+      "doc": "Same test, roll 1: offer 90 percent."
+    },
+    {
+      "from": "ai-victim",
+      "to": "roll",
+      "guard": "escorts == 0 || ai_roll5 > escort_level",
+      "actions": [
+        "offer = 50"
+      ],
+      "src": "cut_RunCombatStartDialog.c:333",
+      "doc": "Same test, roll 2 or 3: offer 50 percent."
+    },
+    {
+      "from": "ai-victim",
+      "to": "battle",
+      "actions": [
+        "answer = 1"
+      ],
+      "src": "cut_RunCombatStartDialog.c:324",
+      "doc": "The computer owner trusts its escort and fights."
+    },
+    {
+      "from": "roll",
+      "to": "bought-off",
+      "guard": "accept_roll + 10 <= offer",
+      "actions": [
+        "resolved = 1",
+        "plundered = 1",
+        "answer = 0"
+      ],
+      "calls": [
+        "cut_PlunderBuildingCarts",
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunCombatStartDialog.c:283",
+      "doc": "Accepted. The carts are plundered at the offered share and a human victim reads message 0x1142."
+    },
+    {
+      "from": "roll",
+      "to": "battle",
+      "actions": [
+        "answer = 1",
+        "plundered = victim_human ? 0 : -1"
+      ],
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunCombatStartDialog.c:298",
+      "doc": "Refused. A human victim reads message 0x1143; for a computer victim the amount is set to -1."
+    }
+  ],
+  "notes": [
+    "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
+    "The ransom page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:242) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.",
+    "After a right click on the ransom page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round. The state name bought_off is kept only for the return value.",
+    "The return value is ignored by cut_RunCombatCutscene; only cut_CombatResolved and cut_PlunderedAmount are read.",
+    "Text ids 0x112e to 0x1143 were not read from the string table; meanings come from their arguments.",
+    "GOLD uses button action 0 for accept, GOLDTL and GOLDDETL use 2."
+  ]
+}

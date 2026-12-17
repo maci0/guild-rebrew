@@ -1,0 +1,258 @@
+{
+  "id": "d3-sun-rays-fade",
+  "title": "Sun rays fade in and out",
+  "level": 2,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The sun ray effect (Sonnenstrahlen) is one transparent model that follows the camera and turns slowly toward the scene light pLicht. SonnenstrahlenAktiv holds the fade direction: 1 while the rays appear, -1 while they vanish, 0 when steady. A fade takes 500 game ticks. After a fade out the model is destroyed.",
+  "stateVar": "SonnenstrahlenAktiv",
+  "sources": [
+    {
+      "function": "d3_UpdateSunRays",
+      "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
+      "module": "GOLDTL",
+      "va": "0x00418860",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "CreateSonnenstrahlen",
+      "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
+      "module": "GOLDTL",
+      "va": "0x00418710",
+      "basis": "source"
+    },
+    {
+      "function": "StartSonnenstrahlen",
+      "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
+      "module": "GOLDTL",
+      "va": "0x004186f0",
+      "basis": "source"
+    },
+    {
+      "function": "StopSonnenstrahlen",
+      "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
+      "module": "GOLDTL",
+      "va": "0x004186d0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateLightningAndThunder",
+      "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
+      "module": "GOLDTL",
+      "va": "0x00537080",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "gm_GameTicks minus SonnenstrahlenStartZeit, the time since the last start or stop."
+    },
+    {
+      "name": "ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The ray object has model data and a camera is active. Without both the update returns at once."
+    },
+    {
+      "name": "aktiv",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "max": 1,
+      "values": {
+        "-1": "fading out",
+        "0": "steady",
+        "1": "fading in"
+      },
+      "doc": "SonnenstrahlenAktiv."
+    },
+    {
+      "name": "alpha_pm",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000,
+      "doc": "Fade factor in thousandths before the view angle factors are applied."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "CreateSonnenstrahlen()",
+      "doc": "The weather code asks for sun rays. A new ray model is created at the camera and the fade in starts."
+    },
+    {
+      "id": "stop",
+      "label": "StopSonnenstrahlen()",
+      "doc": "The weather code asks the rays to disappear."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateSunRays()",
+      "doc": "Per frame update of the ray object."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No sun rays",
+      "value": "SonnenstrahlenObjekt == 0",
+      "doc": "No ray model exists. The sky shows no sun rays."
+    },
+    {
+      "id": "fading-in",
+      "label": "Fading in",
+      "value": "Aktiv == 1",
+      "doc": "The rays become visible over 500 ticks."
+    },
+    {
+      "id": "shown",
+      "label": "Shown",
+      "value": "Aktiv == 0",
+      "doc": "The rays are at full strength. How bright they look depends only on where the camera looks."
+    },
+    {
+      "id": "fading-out",
+      "label": "Fading out",
+      "value": "Aktiv == -1",
+      "doc": "The rays grow weaker over 500 ticks."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "fading-in",
+      "event": "create",
+      "actions": [
+        "aktiv = 1",
+        "elapsed = 0",
+        "alpha_pm = 0"
+      ],
+      "calls": [
+        "d3_FindSceneObject",
+        "d3_CreateSceneModelObject",
+        "StartSonnenstrahlen",
+        "d3_UpdateSunRays"
+      ],
+      "doc": "The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible.",
+      "src": "sonnenstrahlen.c:55"
+    },
+    {
+      "from": "fading-in",
+      "to": "fading-out",
+      "event": "stop",
+      "actions": [
+        "aktiv = -1",
+        "elapsed = 0"
+      ],
+      "doc": "The weather turns before the rays were fully visible. The fade out starts from full strength, so the rays can jump brighter for a moment.",
+      "src": "sonnenstrahlen.c:19"
+    },
+    {
+      "from": "shown",
+      "to": "fading-out",
+      "event": "stop",
+      "actions": [
+        "aktiv = -1",
+        "elapsed = 0"
+      ],
+      "doc": "The weather turns and the rays begin to vanish.",
+      "src": "sonnenstrahlen.c:19"
+    },
+    {
+      "from": "fading-in",
+      "to": "shown",
+      "event": "update",
+      "guard": "ready && elapsed >= 500",
+      "actions": [
+        "aktiv = 0",
+        "alpha_pm = 1000"
+      ],
+      "doc": "The fade in is complete (elapsed * 0.002 reached 1).",
+      "src": "0x00418a35"
+    },
+    {
+      "from": "fading-in",
+      "to": "fading-in",
+      "event": "update",
+      "guard": "ready",
+      "actions": [
+        "alpha_pm = elapsed * 2"
+      ],
+      "calls": [
+        "d3_ChangeObjectTransparency"
+      ],
+      "doc": "The rays are a little more visible than in the last frame.",
+      "src": "d3_UpdateSunRays.c:170"
+    },
+    {
+      "from": "fading-out",
+      "to": "absent",
+      "event": "update",
+      "guard": "ready && elapsed >= 500",
+      "actions": [
+        "aktiv = 0",
+        "alpha_pm = 0"
+      ],
+      "calls": [
+        "d3_DestroySunRayObject"
+      ],
+      "doc": "The rays are gone. The model is destroyed and its global pointer cleared.",
+      "src": "0x00418a7d"
+    },
+    {
+      "from": "fading-out",
+      "to": "fading-out",
+      "event": "update",
+      "guard": "ready",
+      "actions": [
+        "alpha_pm = 1000 - elapsed * 2"
+      ],
+      "calls": [
+        "d3_ChangeObjectTransparency"
+      ],
+      "doc": "The rays are a little weaker than in the last frame.",
+      "src": "d3_UpdateSunRays.c:176"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "update",
+      "guard": "ready",
+      "actions": [
+        "alpha_pm = 1000"
+      ],
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d3_ChangeObjectTransparency"
+      ],
+      "doc": "The rays follow the camera and turn toward the light by 0.0002 rad per update.",
+      "src": "d3_UpdateSunRays.c:185"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x00418860 (626 bytes, C status SIZE_MISMATCH). The three way test on SonnenstrahlenAktiv, both fade limits, the destroy call and the alpha product were checked and agree with the C text.",
+    "Final alpha byte = fade * smoothstep(-1.178, 0, camera pitch) * smoothstep(1.0996, pi, angle between rays and camera heading) * 128. The rays are invisible when the camera looks along them or down.",
+    "CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder.c lines 58 and 65 (not in this part). The weather condition that triggers them was not read.",
+    "A stop without a ray object leaves SonnenstrahlenAktiv at -1 because the update returns early. The model does not show that case.",
+    "SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.",
+    "Gold has d3_UpdateSunRays at 0x004172e0 as STUB. The Gold body was not read. GOLDDETL 0x00416660 not read.",
+    "d3_UpdateSunRays is SIZE_MISMATCH in GoldTL and GOLDDETL and a STUB in Gold. The state part of the GoldTL code (0x00418a02 to 0x00418ac4) was read natively and agrees with the C body: SonnenstrahlenAktiv at 0x006b5cfc, object pointer at 0x006b5cf8, start tick at 0x0067754c.",
+    "The part before 0x00418a02 was read natively too and agrees: the model follows the camera, turns toward pLicht by 0.0002 per frame while the angles differ by 0.01 or more, and two smoothstep factors are computed, from 1.0995574 to pi for the angle to the sun and from -1.1780972 to 0 for the camera pitch.",
+    "Final alpha byte = fade * smoothstep(camera pitch) * smoothstep(angle to sun) * 128.",
+    "Gold names the destroy function d3_DestroySonnenstrahlen; GoldTL and GOLDDETL name it d3_DestroySunRayObject. Both clear SonnenstrahlenAktiv.",
+    "The value 0 of SonnenstrahlenAktiv is also the idle value when no object exists; the object pointer tells the two apart."
+  ]
+}

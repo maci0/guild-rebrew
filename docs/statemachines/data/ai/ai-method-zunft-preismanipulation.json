@@ -1,0 +1,436 @@
+{
+  "id": "ai-method-zunft-preismanipulation",
+  "title": "AI method 0x36 Zunft Preismanipulation",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x36: a guild master manipulates prices (Preismanipulation). The pick callback rates up to seven trades by workshop levels in town and by the price ratio of their goods, takes the trade with the lowest score as target and decides the direction (-1 or +1). The run callback forwards the order to gm_ExecZunftPreismanipulation.",
+  "sources": [
+    {
+      "function": "ai_StartZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c",
+      "module": "GOLDTL",
+      "va": "0x0049f6d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c",
+      "module": "GOLDTL",
+      "va": "0x0049fa80",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "parent",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "allowed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckZunftPreismanipulation(actor) == 1."
+    },
+    {
+      "name": "pair_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Two different trades were rated: a lowest scoring one (k) and a highest scoring one (best)."
+    },
+    {
+      "name": "k_avg_gt1",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Average price ratio of trade k is above 1.0."
+    },
+    {
+      "name": "k_own",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 15,
+      "doc": "Summed levels of the actor's own workshops in trade k (capped at 15)."
+    },
+    {
+      "name": "best_avg_lt1",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Average price ratio of trade best is below 1.0."
+    },
+    {
+      "name": "best_minor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "In trade best the actor's own levels * 2 + 1 are below the total levels: the actor is a minor player there."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4)."
+    },
+    {
+      "name": "rec_type",
+      "role": "input",
+      "type": "int",
+      "init": 21,
+      "doc": "Run: first byte of the stored record."
+    },
+    {
+      "name": "tie",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Working direction value."
+    },
+    {
+      "name": "direction",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to order+0x10: -1 or 1. Which sign raises prices is not established."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartZunftPreismanipulation. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunZunftPreismanipulation. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartZunftPreismanipulation()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunZunftPreismanipulation()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level call by an entitled guild master?",
+      "doc": "Only the top-level loop may start this, and the guild rules must allow the actor to manipulate prices.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-pair",
+      "label": "Two rated trades?",
+      "doc": "All owned workshops in town (category mask 0x744180) are grouped into guild slots 1 to 7. Each slot with buildings and price data gets a score from the actor's share and the price ratio. The lowest and the highest scoring slots must differ.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-k",
+      "label": "Is the low trade weak ground?",
+      "doc": "When the low scoring trade has prices above normal, or the actor owns nothing in it, acting there only makes sense against the strong trade.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-best",
+      "label": "Is the high trade attractive?",
+      "doc": "A high trade with good prices where the actor is a minor player leaves the direction open. Otherwise the actor supports its own low trade.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-roll",
+      "label": "Roll the direction",
+      "doc": "With no fixed direction a four sided roll gives -1, 0, 1 or 2. Only -1 and 1 lead to an order.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x36)",
+      "value": "0x36",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-type",
+      "label": "Record type 0x15?",
+      "doc": "The stored request must be the price order written by the pick callback.",
+      "kind": "choice"
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x0049f6d0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x0049f6d0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x0049f6d0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x0049f6d0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x0049f6d0",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-type",
+      "event": "run",
+      "src": "ai_StartZunftAufruhr.c:32",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "parent != 0 || mode != 0 || !allowed",
+      "calls": [
+        "gm_CheckZunftPreismanipulation"
+      ],
+      "returns": "0",
+      "src": "0x0049f6d0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-pair",
+      "src": "0x0049f6d0",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-pair",
+      "to": "rejected",
+      "guard": "!pair_found",
+      "calls": [
+        "gm_MapBuildingCatToGuildSlot",
+        "ai_EvalRecipePriceRatios"
+      ],
+      "returns": "0",
+      "src": "0x0049f6d0",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pair",
+      "to": "c-k",
+      "actions": [
+        "tie = 0"
+      ],
+      "src": "0x0049f6d0",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-k",
+      "to": "rejected",
+      "guard": "(k_avg_gt1 || k_own == 0) && (best_avg_lt1 || !best_minor)",
+      "returns": "0",
+      "doc": "The actor has no stake in the low trade and the high trade is not one where it is a minor player with good prices.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-k",
+      "to": "c-best",
+      "guard": "k_avg_gt1 || k_own == 0",
+      "actions": [
+        "tie = -1"
+      ],
+      "doc": "The direction is fixed to -1.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-k",
+      "to": "c-best",
+      "doc": "The actor has a stake in the low trade and its prices are not above normal.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-best",
+      "to": "c-roll",
+      "guard": "!best_avg_lt1 && best_minor",
+      "doc": "The direction is taken from the earlier decision or rolled.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-best",
+      "to": "rejected",
+      "guard": "k_avg_gt1 || k_own == 0",
+      "returns": "0",
+      "doc": "Supporting the low trade is pointless without a stake or with prices already high.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-best",
+      "to": "selected",
+      "actions": [
+        "direction = 1",
+        "ret = 0x36"
+      ],
+      "returns": "0x36",
+      "doc": "The guild master will push the prices of his own weaker trade in direction +1. The order is {type 0x15, slot k + 1, +0x10 direction}.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "guard": "tie == -1",
+      "actions": [
+        "direction = -1",
+        "ret = 0x36"
+      ],
+      "returns": "0x36",
+      "doc": "Direction -1 was fixed earlier.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "guard": "rnd4 == 0",
+      "actions": [
+        "direction = -1",
+        "ret = 0x36"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0x36",
+      "doc": "The roll gives direction -1.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "guard": "rnd4 == 2",
+      "actions": [
+        "direction = 1",
+        "ret = 0x36"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0x36",
+      "doc": "The roll gives direction +1.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "c-roll",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "The roll gives 0 or 2, so the actor leaves prices alone this turn.",
+      "src": "0x0049f6d0"
+    },
+    {
+      "from": "r-type",
+      "to": "run-ok",
+      "guard": "rec_type == 0x15",
+      "actions": [
+        "run_ret = 0x36"
+      ],
+      "calls": [
+        "gm_ExecZunftPreismanipulation"
+      ],
+      "returns": "0x36",
+      "doc": "The order {3, guild slot, direction} is executed by the guild code.",
+      "src": "ai_StartZunftAufruhr.c:37"
+    },
+    {
+      "from": "r-type",
+      "to": "run-failed",
+      "returns": "0",
+      "doc": "The stored request is not a price order.",
+      "src": "ai_StartZunftAufruhr.c:43"
+    }
+  ],
+  "notes": [
+    "ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:60..234.",
+    "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, C line 188). The machine treats k as given.",
+    "Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.",
+    "ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr.c and has status RELOC."
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "id": "ai-start-buergermeister",
+  "title": "AI method 0x2e Buergermeister (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x2e: the mayor (Buergermeister, office code 0xf) develops the town's category 1 buildings from the town funds. When a city statistic exceeds a limit derived from the mayor's float at +0x100 he upgrades or builds one, otherwise he has the most damaged one repaired.",
+  "sources": [
+    {
+      "function": "ai_StartBuergermeister",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c",
+      "module": "GOLDTL",
+      "va": "0x0049d300",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a0",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "a2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Entity byte +0x166. Must be 0xf."
+    },
+    {
+      "name": "hall_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetGuildHall(1) returns the hall that holds fund object 0x115."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 200000,
+      "doc": "Value of fund object 0x115."
+    },
+    {
+      "name": "grow",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "(float at actor+0x100 - 2.0) * 0.4 < city_stats[3]. The decision to grow the town."
+    },
+    {
+      "name": "free_other",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A category 1 building of a type other than 2 and 3 exists with flag bits 0x45 clear."
+    },
+    {
+      "name": "free_type2",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 2 building exists with flag bits 0x45 clear."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 100000,
+      "doc": "gm_GetTypeProductValue of the target type (2, 3 or 1)."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite(0, actor, 1, ...) returns nonzero."
+    },
+    {
+      "name": "worst",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Lowest condition byte among category 1 buildings below 0x50 with flag bits 0x45 clear. 100 when none."
+    },
+    {
+      "name": "rnd32",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "gm_RandomMod(0x20)."
+    },
+    {
+      "name": "repair_ret",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Return value of ai_SelectBestMethod(0xf, actor, 0, ...)."
+    },
+    {
+      "name": "target_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "1 new building",
+        "2": "2 upgrade",
+        "3": "3 upgrade"
+      },
+      "doc": "Building type written to the order."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBuergermeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBuergermeister()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Mayor at top level?",
+      "doc": "Only the mayor acts here, and only from the top-level decision loop.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-hall",
+      "label": "Town hall with funds found?",
+      "doc": "The town funds are kept in object 0x115 of the hall.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-mode",
+      "label": "Grow the town or maintain it?",
+      "doc": "A city statistic (index 3 of the summary, meaning not established) is compared with a limit derived from the float at actor+0x100.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-grow",
+      "label": "What to build?",
+      "doc": "Preference: upgrade a plain building to type 2, else a type 2 building to type 3, else build a new type 1 building.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-pay",
+      "label": "Funds cover 40% of the value?",
+      "doc": "An upgrade is paid when the town funds reach 40% of the target type's value.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-repair",
+      "label": "Repair the worst building?",
+      "doc": "The most damaged building is repaired when its condition minus a random 0..31 is below 0x42. Repair level 50, 30 or 10 follows the condition.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x2e or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0049d300",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0049d300",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0049d300",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "a0 != 0 || a2 != 0 || office != 0xf",
+      "returns": "0",
+      "src": "0x0049d300",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-hall",
+      "src": "0x0049d300",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-hall",
+      "to": "rejected",
+      "guard": "!hall_found",
+      "calls": [
+        "gm_GetGuildHall",
+        "gm_QueryEntities",
+        "gm_SumQueryEntryValues"
+      ],
+      "returns": "0",
+      "src": "0x0049d300",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-hall",
+      "to": "c-mode",
+      "calls": [
+        "gm_GetCityStatsSummary"
+      ],
+      "doc": "The funds are read and all 0x100 building records are scanned for category 1 buildings.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-mode",
+      "to": "c-grow",
+      "guard": "grow",
+      "doc": "The statistic exceeds the limit, so the mayor wants more or bigger buildings.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-mode",
+      "to": "c-repair",
+      "guard": "worst < 100",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "No growth is wanted and a damaged building exists.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-mode",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No growth is wanted and nothing is damaged.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-grow",
+      "to": "c-pay",
+      "guard": "free_other",
+      "actions": [
+        "target_type = 2"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "doc": "A plain building is free and becomes type 2.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-grow",
+      "to": "c-pay",
+      "guard": "free_type2",
+      "actions": [
+        "target_type = 3"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "doc": "A type 2 building is free and becomes type 3.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-grow",
+      "to": "rejected",
+      "guard": "funds < price * 12 / 10",
+      "actions": [
+        "target_type = 1"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "returns": "0",
+      "doc": "A new building needs funds of 1.2 times its value (float at 0x664198, value taken from the C constant flt_1_2), which the town lacks.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-grow",
+      "to": "rejected",
+      "guard": "!site_ok",
+      "actions": [
+        "target_type = 1"
+      ],
+      "calls": [
+        "ai_PrepareBuildSite"
+      ],
+      "returns": "0",
+      "doc": "The town cannot grow, because there is no site for a new building. The mayor drops the plan for this turn.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-grow",
+      "to": "selected",
+      "actions": [
+        "target_type = 1",
+        "ret = 0x2e"
+      ],
+      "returns": "0x2e",
+      "doc": "A new type 1 building is ordered on the prepared site.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-pay",
+      "to": "rejected",
+      "guard": "funds < price * 4 / 10",
+      "returns": "0",
+      "doc": "The town funds are too low for the upgrade.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-pay",
+      "to": "selected",
+      "actions": [
+        "ret = 0x2e"
+      ],
+      "returns": "0x2e",
+      "doc": "The mayor will have a building of the town upgraded from the town funds. order = {type 4, target type, 1}, {type 4, building id, 1}.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-repair",
+      "to": "rejected",
+      "guard": "worst - rnd32 > 0x41",
+      "returns": "0",
+      "doc": "The damage is not bad enough this time.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-repair",
+      "to": "selected",
+      "guard": "repair_ret != 0",
+      "actions": [
+        "ret = repair_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The repair method accepts the job, paid from the town funds.",
+      "src": "0x0049d300"
+    },
+    {
+      "from": "c-repair",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "The repair method refuses, for example because the funds do not cover the cost.",
+      "src": "0x0049d300"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly and decompile at 0x0049d300.",
+    "Constants 0x662a48 (2.0), 0x664360 (0.4), 0x6628d8 (0.4) and 0x664198 (1.2) carry the values named in the C file; they were not read from the data section."
+  ],
+  "findings": [
+    "The C body tests the growth condition the other way round (ai_StartBuergermeister.c:84, buf[3] <= limit). The native code at 0x0049d421..0x0049d43c takes the growth branch when the limit is below city_stats[3]. The machine follows the native code."
+  ]
+}

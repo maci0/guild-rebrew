@@ -1,0 +1,191 @@
+{
+  "id": "ch-attached-model-follow",
+  "title": "Attached model follow (cart)",
+  "level": 3,
+  "parent": "ch-update-frame",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "A character can pull an attached model, referenced by the record at +0x124. The record caches the character's last position. ch_UpdateAttachedModelPosition moves the model behind the character at a distance of 70 units whenever the character left the cached position, and eases its height to the ground.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character_c/ch_UpdateAttachedModelPosition.c",
+      "function": "ch_UpdateAttachedModelPosition",
+      "module": "GOLDTL",
+      "va": "0x00403e20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_record",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Record pointer (+0x124) is not null."
+    },
+    {
+      "name": "force",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument: update even without movement and snap the height."
+    },
+    {
+      "name": "cell_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3sm_3D2SuperMap mapped the model position."
+    },
+    {
+      "name": "plain_cell",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cell type is 0 or 13 and the scene has no floor object (+0xac)."
+    },
+    {
+      "name": "height_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "unchanged",
+        "1": "snapped",
+        "2": "eased by 25 percent"
+      },
+      "doc": "How the model height was set."
+    }
+  ],
+  "events": [
+    {
+      "id": "owner-moved",
+      "label": "character moved",
+      "doc": "Position differs from the cache by more than 0.01."
+    },
+    {
+      "id": "update",
+      "label": "ch_UpdateAttachedModelPosition()",
+      "doc": "The per frame character update moves the pulled model, for example a cart, to follow its owner."
+    }
+  ],
+  "initial": "synced",
+  "states": [
+    {
+      "id": "synced",
+      "label": "Cache equals character position",
+      "doc": "The pulled model is where it belongs behind the character."
+    },
+    {
+      "id": "stale",
+      "label": "Character moved since the last update",
+      "doc": "The character has moved and the pulled model has not followed yet."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "synced",
+      "to": "stale",
+      "event": "owner-moved",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:101",
+      "doc": "The character moved away from the position the model was last placed for."
+    },
+    {
+      "from": "stale",
+      "to": "stale",
+      "event": "owner-moved",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:101",
+      "doc": "The character moved again before the model caught up."
+    },
+    {
+      "from": "synced",
+      "to": "synced",
+      "event": "update",
+      "guard": "!has_record || !force",
+      "actions": [
+        "height_mode = 0"
+      ],
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:103",
+      "doc": "The character did not move and no forced update was asked for, so the model stays."
+    },
+    {
+      "from": "stale",
+      "to": "stale",
+      "event": "update",
+      "guard": "!has_record",
+      "actions": [
+        "height_mode = 0"
+      ],
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:98",
+      "doc": "The character pulls nothing, so there is no model to move."
+    },
+    {
+      "from": "*",
+      "to": "synced",
+      "event": "update",
+      "guard": "cell_found && plain_cell",
+      "actions": [
+        "height_mode = 0"
+      ],
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_ComputeYawToTarget",
+        "d3_SetObjectRotation",
+        "d3sm_3D2SuperMap"
+      ],
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:141",
+      "doc": "The model is placed behind the character on flat ground and keeps its height."
+    },
+    {
+      "from": "*",
+      "to": "synced",
+      "event": "update",
+      "guard": "cell_found && force",
+      "actions": [
+        "height_mode = 1"
+      ],
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d3_GetFloorHeight"
+      ],
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:160",
+      "doc": "A forced update places the model and snaps it to the floor height at once."
+    },
+    {
+      "from": "*",
+      "to": "synced",
+      "event": "update",
+      "guard": "cell_found",
+      "actions": [
+        "height_mode = 2"
+      ],
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d3_GetFloorHeight"
+      ],
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:163",
+      "doc": "The model is placed behind the character and its height eases toward the floor."
+    },
+    {
+      "from": "*",
+      "to": "synced",
+      "event": "update",
+      "actions": [
+        "height_mode = 0"
+      ],
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:166",
+      "doc": "The model's place is outside the map grid, so it is moved without a height correction."
+    }
+  ],
+  "notes": [
+    "The model is turned to face the character.",
+    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition.c:153).",
+    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition.c:153); the code is modeled as written."
+  ]
+}

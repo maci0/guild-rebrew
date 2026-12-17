@@ -1,0 +1,118 @@
+{
+  "id": "game-clock-advance",
+  "title": "Game clock advance",
+  "level": 3,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.",
+  "stateVar": "gm_GameTimeHour, gm_LastGameTimeHour",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c",
+      "function": "gm_AdvanceGameClock",
+      "module": "GOLDTL",
+      "va": "0x00538060",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_GameTimeHour, the current hour of the game day."
+    },
+    {
+      "name": "last_hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_LastGameTimeHour, the hour seen at the previous check."
+    },
+    {
+      "name": "endless",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80 of gm_ClientModeFlags. With it the clock never stops at hour 23. The mode it belongs to was not established."
+    },
+    {
+      "name": "speed",
+      "role": "input",
+      "type": "int",
+      "init": 80,
+      "min": 0,
+      "max": 160,
+      "doc": "io_OptGameSpeed, the game speed option."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "gm_AdvanceGameClock()",
+      "doc": "The timer callback fires. tb_SetCallbackPaused can suspend it, as gm_BeginPlayerTurn does while the round scroll is shown."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Day running",
+      "doc": "Game time advances on every tick, faster with a higher game speed."
+    },
+    {
+      "id": "day-over",
+      "label": "Held at hour 23",
+      "doc": "The day has reached its last hour. The clock stands still until the next round resets the hour."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "running",
+      "event": "tick",
+      "guard": "(last_hour < 23 && hour < 23) || endless",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds.",
+      "src": "gm_AdvanceGameClock.c:25"
+    },
+    {
+      "from": "running",
+      "to": "day-over",
+      "event": "tick",
+      "doc": "The current or the previous hour is 23, so no more time is added today.",
+      "src": "gm_AdvanceGameClock.c:21"
+    },
+    {
+      "from": "day-over",
+      "to": "running",
+      "event": "tick",
+      "guard": "(last_hour < 23 && hour < 23) || endless",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "A new day has begun and both hour values are below 23 again, so the clock runs.",
+      "src": "gm_AdvanceGameClock.c:25"
+    },
+    {
+      "from": "day-over",
+      "to": "day-over",
+      "event": "tick",
+      "doc": "Still the end of the day. Nothing is added.",
+      "src": "gm_AdvanceGameClock.c:21"
+    }
+  ],
+  "notes": [
+    "The function has no state of its own. The two states are the two outcomes of its test on the hour globals.",
+    "The file lists only the GoldDETL address; functions.tsv has GoldTL 0x00538060 and Gold 0x005315f0 with status RELOC.",
+    "Who updates gm_LastGameTimeHour was not read."
+  ]
+}

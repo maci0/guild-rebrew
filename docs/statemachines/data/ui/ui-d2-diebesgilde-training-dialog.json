@@ -1,0 +1,194 @@
+{
+ "id": "ui-d2-diebesgilde-training-dialog",
+ "title": "Diebesgilde training dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "fsm",
+ "summary": "Training rows of the Diebesgilde. A right click first clears pending row selections and only closes the dialog when nothing is selected.",
+ "stateVar": "CountDisplayCounters() != 0",
+ "sources": [
+  {
+   "function": "d2_RunDiebesgildeTraining",
+   "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeTraining.c",
+   "module": "GOLDTL",
+   "va": "0x005ae4f0",
+   "status": "RELOC",
+   "basis": "source"
+  },
+  {
+   "function": "d2_RunDiebesgildeTrainierenDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeTrainierenDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005c7170",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "owner_blocked",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunDiebesgildeTraining(e)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "select-row",
+   "label": "A training row is ticked",
+   "doc": "The player ticks a row; d2_UpdateTrainingRows raises a display counter, so CountDisplayCounters is above 0."
+  },
+  {
+   "id": "click-reset",
+   "label": "Button action 0x113",
+   "doc": "The player presses the reset button of the form."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "c-owner",
+   "label": "Owner allowed?",
+   "kind": "choice",
+   "doc": "The owner check decides whether the dialog opens at all."
+  },
+  {
+   "id": "blocked",
+   "label": "Not opened",
+   "kind": "final",
+   "doc": "The owner may not act right now, so no dialog appears."
+  },
+  {
+   "id": "clean",
+   "label": "No row selected",
+   "doc": "The rows are shown and no selection is pending. A right click now closes the dialog."
+  },
+  {
+   "id": "marked",
+   "label": "Rows selected",
+   "doc": "At least one row is ticked. A right click or the reset button only clears the ticks."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "The form is destroyed and the camera mode ends."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "c-owner",
+   "event": "open",
+   "calls": [
+    "d2_CheckOwnerBlocked"
+   ],
+   "doc": "The player opens the training in the guild.",
+   "src": "d2_RunDiebesgildeTraining.c:32"
+  },
+  {
+   "from": "c-owner",
+   "to": "blocked",
+   "guard": "owner_blocked",
+   "doc": "The owner is blocked, for example by a running action.",
+   "src": "d2_RunDiebesgildeTraining.c:32"
+  },
+  {
+   "from": "c-owner",
+   "to": "clean",
+   "calls": [
+    "d2_LoadForm",
+    "d2_ResetTrainingRows",
+    "d2_SetOverlayAnimation"
+   ],
+   "doc": "The form locations\\diebesgilde\\diebesgilde_trainieren appears with fresh rows.",
+   "src": "d2_RunDiebesgildeTraining.c:33"
+  },
+  {
+   "from": "clean",
+   "to": "marked",
+   "event": "select-row",
+   "calls": [
+    "d2_UpdateTrainingRows"
+   ],
+   "doc": "The player ticks a training row.",
+   "src": "d2_RunDiebesgildeTraining.c:37"
+  },
+  {
+   "from": "marked",
+   "to": "marked",
+   "event": "select-row",
+   "calls": [
+    "d2_UpdateTrainingRows"
+   ],
+   "doc": "The player ticks another row.",
+   "src": "d2_RunDiebesgildeTraining.c:37"
+  },
+  {
+   "from": "marked",
+   "to": "clean",
+   "event": "right-click",
+   "calls": [
+    "CountDisplayCounters",
+    "d2_SetElementValue",
+    "ResetDisplayCounters"
+   ],
+   "doc": "The first right click only withdraws the pending selection.",
+   "src": "d2_RunDiebesgildeTraining.c:43"
+  },
+  {
+   "from": "marked",
+   "to": "clean",
+   "event": "click-reset",
+   "calls": [
+    "d2_SetElementValue",
+    "ResetDisplayCounters"
+   ],
+   "doc": "The reset button withdraws the pending selection.",
+   "src": "d2_RunDiebesgildeTraining.c:52"
+  },
+  {
+   "from": "clean",
+   "to": "clean",
+   "event": "click-reset",
+   "calls": [
+    "ResetDisplayCounters"
+   ],
+   "doc": "Nothing is selected, so the reset has no visible effect.",
+   "src": "d2_RunDiebesgildeTraining.c:52"
+  },
+  {
+   "from": "clean",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "With nothing selected the right click leaves the dialog.",
+   "src": "d2_RunDiebesgildeTraining.c:39"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "d2_RunDiebesgildeTrainierenDialog (GoldTL only, 0x005c7170) has the same loop without the owner check and also centers the form (d2_RunDiebesgildeTrainierenDialog.c:32 to 61).",
+  "The rows and counters are maintained by d2_UpdateTrainingRows, which is not covered by this machine. Loop flags 0x677c7."
+ ]
+}

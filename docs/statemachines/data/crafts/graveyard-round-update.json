@@ -1,0 +1,264 @@
+{
+  "id": "graveyard-round-update",
+  "title": "Graveyard (Friedhof) plot upkeep pass",
+  "level": 2,
+  "parent": "crafts-overview",
+  "subsystem": "crafts",
+  "kind": "sequence",
+  "summary": "gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
+      "function": "gv_UpdateGraveyardPlots",
+      "module": "GOLDTL",
+      "va": "0x004f3ef0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c",
+      "function": "gv_SendSpawnEntities",
+      "module": "GOLDTL",
+      "va": "0x004f2e80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_NotifyContractDefault.c",
+      "function": "he_NotifyContractDefault",
+      "module": "GOLDTL",
+      "va": "0x005b2c60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "plots",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 200,
+      "doc": "Number of valid plot entries still to visit."
+    },
+    {
+      "name": "occupied",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 16,
+      "doc": "cm_CountOccupiedBuildingStats(graveyard)."
+    },
+    {
+      "name": "owner_human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The graveyard has an owner other than the city and that owner's state byte is 6 or 7 (the states the message code treats as a human player)."
+    },
+    {
+      "name": "renewed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Plots whose rent was paid by their holder in this pass (count)."
+    },
+    {
+      "name": "neglect_hits",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Plots in poor condition that cost the owner standing in this pass (hits)."
+    },
+    {
+      "name": "spawned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A new occupant was ordered for the graveyard in this round."
+    },
+    {
+      "name": "told_renewals",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The human owner got a message about plots whose tenancy was renewed."
+    },
+    {
+      "name": "told_neglect",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The human owner got a message about neglected plots."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "gv_UpdateGraveyardPlots(graveyard)",
+      "doc": "The owner building update reaches a graveyard."
+    },
+    {
+      "id": "next-plot",
+      "label": "FindSlotEntryFiltered(...)",
+      "doc": "The plot loop moves to the next valid plot."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The graveyard is not being updated."
+    },
+    {
+      "id": "plots",
+      "label": "Visiting plots",
+      "doc": "Each valid grave plot is handled once. Commands are sent in batches of 0x40 (see graveyard-command-batch).",
+      "machine": "graveyard-plot-round-update"
+    },
+    {
+      "id": "occupants",
+      "label": "Check occupants",
+      "doc": "After the plots the graveyard's occupant count is compared with 4.",
+      "kind": "choice"
+    },
+    {
+      "id": "notify",
+      "label": "Tell the owner",
+      "doc": "A human graveyard owner gets a summary of this pass.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Pass finished",
+      "doc": "All plots were handled for this update."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "plots",
+      "event": "update",
+      "guard": "plots > 0",
+      "actions": [
+        "spawned = 0",
+        "told_renewals = 0",
+        "told_neglect = 0"
+      ],
+      "calls": [
+        "FindSlotEntryFiltered"
+      ],
+      "doc": "The graveyard has at least one valid plot, so the plot loop starts.",
+      "src": "0x004f3f59"
+    },
+    {
+      "from": "*",
+      "to": "occupants",
+      "event": "update",
+      "actions": [
+        "spawned = 0",
+        "told_renewals = 0",
+        "told_neglect = 0"
+      ],
+      "doc": "The graveyard has no valid plot. The pass goes straight to the occupant check.",
+      "src": "0x004f3f65"
+    },
+    {
+      "from": "plots",
+      "to": "plots",
+      "event": "next-plot",
+      "guard": "plots > 1",
+      "actions": [
+        "plots--"
+      ],
+      "calls": [
+        "FindSlotEntryFiltered"
+      ],
+      "doc": "The next plot is fetched and handled.",
+      "src": "0x004f432c"
+    },
+    {
+      "from": "plots",
+      "to": "occupants",
+      "event": "next-plot",
+      "actions": [
+        "plots = 0"
+      ],
+      "doc": "All graves have been looked after. Now the graveyard checks whether enough graves are occupied.",
+      "src": "0x004f4338"
+    },
+    {
+      "from": "occupants",
+      "to": "notify",
+      "guard": "occupied < 4",
+      "actions": [
+        "spawned = 1"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gv_SendSpawnEntities"
+      ],
+      "doc": "Fewer than 4 occupied places: a command asks for 1 or 2 new entities for the graveyard. The SERVER build executes it with gv_SpawnEntities, the clients with gm_AssignBuildingResidents; what kind of entity appears was not established.",
+      "src": "0x004f4360"
+    },
+    {
+      "from": "occupants",
+      "to": "notify",
+      "doc": "The graveyard has enough occupants. Nothing is spawned.",
+      "src": "0x004f434f"
+    },
+    {
+      "from": "notify",
+      "to": "done",
+      "guard": "owner_human && renewed > 0 && neglect_hits != 0",
+      "actions": [
+        "told_renewals = 1",
+        "told_neglect = 1"
+      ],
+      "calls": [
+        "he_NotifyContractBatch",
+        "he_NotifyContractDefault"
+      ],
+      "doc": "The human owner is told how many plot rents were renewed and the total paid, and gets the neglect message (text id 0x4154) because badly kept plots cost standing.",
+      "src": "0x004f4399"
+    },
+    {
+      "from": "notify",
+      "to": "done",
+      "guard": "owner_human && renewed > 0",
+      "actions": [
+        "told_renewals = 1"
+      ],
+      "calls": [
+        "he_NotifyContractBatch"
+      ],
+      "doc": "The human owner is told how many plot rents were renewed and the total paid.",
+      "src": "0x004f4387"
+    },
+    {
+      "from": "notify",
+      "to": "done",
+      "guard": "owner_human && neglect_hits != 0",
+      "actions": [
+        "told_neglect = 1"
+      ],
+      "calls": [
+        "he_NotifyContractDefault"
+      ],
+      "doc": "The human owner gets the neglect message (text id 0x4154).",
+      "src": "0x004f4399"
+    },
+    {
+      "from": "notify",
+      "to": "done",
+      "doc": "The graveyard belongs to the city or to a computer player, or nothing happened. No message is posted.",
+      "src": "0x004f43a1"
+    }
+  ],
+  "notes": [
+    "gv_UpdateGraveyardPlots is NEAR_MATCHING, so the flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were not disassembled.",
+    "The meaning of entity state 6 and 7 as human player is inferred from he_NotifyContractDefault, which only posts its message for those states."
+  ]
+}

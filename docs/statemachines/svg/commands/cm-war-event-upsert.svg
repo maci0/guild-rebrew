@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 664" width="875" height="664" role="img" aria-labelledby="t d" data-machine="cm-war-event-upsert" data-body="0 74 875 590">
+<title id="t">War event record create or update (command 0x5e)</title><desc id="d">Command 0x5e keeps one object of prototype 0xca per attacker in the target building's object list. The handler reuses the object that already names the attacker or allocates a new one, copies the event data and adds to a level byte capped at 100.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="875" height="664" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · commands · 6 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">War event record create or update (command 0x5e)</text>
+<line class="fa-rule" x1="24" y1="66" x2="421.5" y2="66"/><line class="fa-rule" x1="453.5" y1="66" x2="851" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="437.5" cy="66.0" r="7"/><circle cx="437.5" cy="66.0" r="2.4"/><line x1="444.5" y1="66.0" x2="447.5" y2="66.0"/><line x1="442.4" y1="70.9" x2="444.6" y2="73.1"/><line x1="437.5" y1="73.0" x2="437.5" y2="76.0"/><line x1="432.6" y1="70.9" x2="430.4" y2="73.1"/><line x1="430.5" y1="66.0" x2="427.5" y2="66.0"/><line x1="432.6" y1="61.1" x2="430.4" y2="58.9"/><line x1="437.5" y1="59.0" x2="437.5" y2="56.0"/><line x1="442.4" y1="61.1" x2="444.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M309.0,478.0 C309.0,478.0 310.0,500.0 319.0,522.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M309.0,478.0 C309.0,478.0 310.0,500.0 319.0,522.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M339.0,522.0 C339.0,500.0 339.0,484.0 339.0,470.7 C339.0,457.3 339.0,446.7 339.0,426.7 C339.0,406.7 339.0,377.3 339.0,356.2 C339.0,335.0 339.0,322.0 339.0,309.0 C339.0,296.0 339.0,283.0 339.0,261.8 C339.0,240.7 339.0,211.3 339.0,189.6 C339.0,167.8 339.0,153.7 339.0,136.0 C339.0,118.3 339.0,97.0 339.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M339.0,522.0 C339.0,500.0 339.0,484.0 339.0,470.7 C339.0,457.3 339.0,446.7 339.0,426.7 C339.0,406.7 339.0,377.3 339.0,356.2 C339.0,335.0 339.0,322.0 339.0,309.0 C339.0,296.0 339.0,283.0 339.0,261.8 C339.0,240.7 339.0,211.3 339.0,189.6 C339.0,167.8 339.0,153.7 339.0,136.0 C339.0,118.3 339.0,97.0 339.0,68.0"/>
+<rect class="fa-lbg" x="318.0" y="299.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="338.5" y="313.0" text-anchor="middle">exec</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M285.0,68.0 C220.0,97.0 220.0,111.5 220.0,123.4 C220.0,135.3 220.0,144.7 220.0,156.3 C220.0,168.0 220.0,182.0 220.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M285.0,68.0 C220.0,97.0 220.0,111.5 220.0,123.4 C220.0,135.3 220.0,144.7 220.0,156.3 C220.0,168.0 220.0,182.0 220.0,204.0"/>
+<rect class="fa-lbg" x="123.0" y="126.0" width="194" height="34" rx="4"/>
+<text class="fa-gd" x="220.0" y="140.0" text-anchor="middle">[!attacker_ok || !target_ok]</text>
+<text class="fa-ac" x="220.0" y="154.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M392.0,68.0 C489.0,97.0 489.0,111.5 489.0,123.4 C489.0,135.3 489.0,144.7 489.0,156.3 C489.0,168.0 489.0,182.0 489.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M392.0,68.0 C489.0,97.0 489.0,111.5 489.0,123.4 C489.0,135.3 489.0,144.7 489.0,156.3 C489.0,168.0 489.0,182.0 489.0,204.0"/>
+<rect class="fa-lbg" x="456.0" y="133.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="489.0" y="147.0" text-anchor="middle">[exists]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M231.0,68.0 C67.0,97.0 67.0,111.5 67.0,121.6 C67.0,131.7 67.0,137.3 67.0,143.0 C67.0,148.7 67.0,154.3 67.0,162.7 C67.0,171.0 67.0,182.0 155.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M231.0,68.0 C67.0,97.0 67.0,111.5 67.0,121.6 C67.0,131.7 67.0,137.3 67.0,143.0 C67.0,148.7 67.0,154.3 67.0,162.7 C67.0,171.0 67.0,182.0 155.0,204.0"/>
+<rect class="fa-lbg" x="24.0" y="126.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="66.5" y="140.0" text-anchor="middle">[!alloc_ok]</text>
+<text class="fa-ac" x="66.5" y="154.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M446.0,68.0 C579.0,97.0 579.0,111.5 579.0,121.6 C579.0,131.7 579.0,137.3 579.0,143.0 C579.0,148.7 579.0,154.3 579.0,162.7 C579.0,171.0 579.0,182.0 735.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M446.0,68.0 C579.0,97.0 579.0,111.5 579.0,121.6 C579.0,131.7 579.0,137.3 579.0,143.0 C579.0,148.7 579.0,154.3 579.0,162.7 C579.0,171.0 579.0,182.0 735.0,204.0"/>
+<rect class="fa-lbg" x="536.0" y="133.0" width="85" height="20" rx="4"/>
+<text class="fa-ac" x="578.5" y="147.0" text-anchor="middle">/ level = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M735.0,248.0 C735.0,270.0 735.0,284.0 735.0,295.7 C735.0,307.3 735.0,316.7 735.0,326.8 C735.0,337.0 735.0,348.0 541.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M735.0,248.0 C735.0,270.0 735.0,284.0 735.0,295.7 C735.0,307.3 735.0,316.7 735.0,326.8 C735.0,337.0 735.0,348.0 541.0,370.0"/>
+<rect class="fa-lbg" x="619.0" y="292.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="735.0" y="306.0" text-anchor="middle">return</text>
+<text class="fa-ac" x="735.0" y="320.0" text-anchor="middle">/ level = min(level + delta, 10… …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M489.0,248.0 C489.0,270.0 489.0,289.5 489.0,309.0 C489.0,328.5 489.0,348.0 489.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M489.0,248.0 C489.0,270.0 489.0,289.5 489.0,309.0 C489.0,328.5 489.0,348.0 489.0,370.0"/>
+<rect class="fa-lbg" x="373.0" y="292.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="489.0" y="306.0" text-anchor="middle">return</text>
+<text class="fa-ac" x="489.0" y="320.0" text-anchor="middle">/ level = min(level + delta, 10… …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M515.0,414.0 C390.0,436.0 390.0,447.0 390.0,454.2 C390.0,461.3 390.0,464.7 390.0,468.0 C390.0,471.3 390.0,474.7 390.0,481.8 C390.0,489.0 390.0,500.0 360.0,522.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M515.0,414.0 C390.0,436.0 390.0,447.0 390.0,454.2 C390.0,461.3 390.0,464.7 390.0,468.0 C390.0,471.3 390.0,474.7 390.0,481.8 C390.0,489.0 390.0,500.0 360.0,522.0"/>
+<rect class="fa-lbg" x="362.0" y="458.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="389.5" y="472.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M188.0,248.0 C278.0,270.0 278.0,281.0 278.0,291.2 C278.0,301.3 278.0,310.7 278.0,320.0 C278.0,329.3 278.0,338.7 278.0,358.0 C278.0,377.3 278.0,406.7 278.0,424.8 C278.0,443.0 278.0,450.0 278.0,457.0 C278.0,464.0 278.0,471.0 278.0,480.0 C278.0,489.0 278.0,500.0 298.0,522.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M188.0,248.0 C278.0,270.0 278.0,281.0 278.0,291.2 C278.0,301.3 278.0,310.7 278.0,320.0 C278.0,329.3 278.0,338.7 278.0,358.0 C278.0,377.3 278.0,406.7 278.0,424.8 C278.0,443.0 278.0,450.0 278.0,457.0 C278.0,464.0 278.0,471.0 278.0,480.0 C278.0,489.0 278.0,500.0 298.0,522.0"/>
+<rect class="fa-lbg" x="250.0" y="382.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="277.5" y="396.0" text-anchor="middle">return</text>
+</g>
+<circle class="fa-dot" cx="309" cy="470" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="277" y="522" width="104" height="44" rx="22"/>
+<text x="329" y="549" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="lookup">
+<rect x="177" y="24" width="323" height="44" rx="22"/>
+<text x="338.5" y="51" text-anchor="middle">Look up attacker, target and record</text>
+</g>
+<g class="fa-state" data-id="rejected">
+<rect x="89" y="204" width="197" height="44" rx="22"/>
+<text x="187.5" y="231" text-anchor="middle">Rejected, returns 1</text>
+</g>
+<g class="fa-state" data-id="created">
+<rect x="632" y="204" width="205" height="44" rx="22"/>
+<text x="734.5" y="231" text-anchor="middle">New record allocated</text>
+</g>
+<g class="fa-state" data-id="reused">
+<rect x="378" y="204" width="221" height="44" rx="22"/>
+<text x="488.5" y="231" text-anchor="middle">Existing record reused</text>
+</g>
+<g class="fa-state" data-id="updated">
+<rect x="436" y="370" width="158" height="44" rx="22"/>
+<text x="515" y="397" text-anchor="middle">Record updated</text>
+</g>
+</g></svg>

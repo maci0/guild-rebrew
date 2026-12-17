@@ -1,0 +1,342 @@
+{
+  "id": "amt-office-election-round",
+  "title": "Daily office election round",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Runs once per day from the game loop. It walks the six city office groups from 6 down to 1, drops dismissal motions whose parties are gone, and decides per group whether a human player is involved. Groups without humans are resolved at once by AI votes. If any group involves a human the function returns 1 and the caller starts the council session instead.",
+  "sources": [
+    {
+      "function": "amt_ProcessOfficeElections",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e9ee0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_GetOfficeGroupHumanFlags",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004ea130",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "function": "amt_IsCandidateInOffice",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ea2b0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "group",
+      "role": "internal",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 6,
+      "doc": "Office group being processed (order[i])."
+    },
+    {
+      "name": "flags",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Bit 1: the group has something to decide. Bit 2: a human player is involved."
+    },
+    {
+      "name": "slot_status",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 4,
+      "doc": "Status of the slot being scanned."
+    },
+    {
+      "name": "setter_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Status 2: setter record exists and its byte +8 is nonzero."
+    },
+    {
+      "name": "holder_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Status 2: holder record exists and its byte +8 is nonzero."
+    },
+    {
+      "name": "pcount",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "doc": "Status 3: applicant count of the slot."
+    },
+    {
+      "name": "applicant_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Status 3: some character has the role in +0x168."
+    },
+    {
+      "name": "human_applicant",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Status 3: an applicant has type 6 or 7 and byte +0x1b1 is 0."
+    },
+    {
+      "name": "human_holder",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A holder in the group has type 6 or 7 and byte +0x1b1 is 0."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value. 1 means a council session with human players is needed."
+    },
+    {
+      "name": "resolved_groups",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of groups handed to amt_ResolveOfficeApplications."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "amt_ProcessOfficeElections()",
+      "doc": "Called from main_RunGameLoop when the game is not a network client or the host flag is set, and from d2_SendTutorialTownMsgA0."
+    },
+    {
+      "id": "scan-slot",
+      "label": "Scan one slot of the group",
+      "doc": "The next office of the group is inspected for a motion or applicants."
+    },
+    {
+      "id": "end-group",
+      "label": "All slots of the group scanned",
+      "doc": "All offices of the group were inspected and the group is judged."
+    },
+    {
+      "id": "resolved",
+      "label": "amt_ResolveOfficeApplications() returned",
+      "doc": "The AI votes for the group are finished and their commands were executed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No election round is running."
+    },
+    {
+      "id": "scanning",
+      "label": "Scanning slots of the group",
+      "doc": "The game looks for dismissals and vacant offices to decide in this group of city offices. amt_FindOfficeSlotsByKind(group, 6) returns copies of up to 6 slots."
+    },
+    {
+      "id": "group-end",
+      "label": "Group result",
+      "kind": "choice",
+      "doc": "Decides whether the group needs the council session, an AI vote, or nothing."
+    },
+    {
+      "id": "ai-resolve",
+      "label": "AI resolution",
+      "doc": "Only reached while result is still 0.",
+      "machine": "amt-office-application-resolve"
+    },
+    {
+      "id": "next",
+      "label": "Next group",
+      "kind": "choice",
+      "doc": "Moves to the next lower office group or ends the round."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "doc": "result 1: the caller queues the council session packet (type 0x61). result 0: the caller runs amt_SyncAllOfficeSlots.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "scanning",
+      "event": "start",
+      "actions": [
+        "group = 6",
+        "flags = 0",
+        "result = 0",
+        "resolved_groups = 0"
+      ],
+      "doc": "The daily election round begins with the highest office group.",
+      "src": "aemter.c:3202"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "scan-slot",
+      "guard": "slot_status == 2 && setter_alive && holder_alive",
+      "actions": [
+        "flags |= 1"
+      ],
+      "doc": "Someone wants an office holder dismissed, and both are alive, so the group has to vote.",
+      "src": "aemter.c:3210"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "scan-slot",
+      "guard": "slot_status == 2 && setter_alive",
+      "calls": [
+        "amt_SendOfficeCommand",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Holder dead or missing: status 4 command empties and closes the slot. The function waits for the command.",
+      "src": "aemter.c:3213"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "scan-slot",
+      "guard": "slot_status == 2",
+      "calls": [
+        "amt_SendOfficeCommand",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The person who asked for the dismissal is dead or missing, so the motion is dropped and the holder stays. Sends a status 1 command with the holder.",
+      "src": "aemter.c:3219"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "scan-slot",
+      "guard": "slot_status == 3 && pcount > 0 && applicant_found && human_applicant",
+      "actions": [
+        "flags |= 3"
+      ],
+      "doc": "A vacant office has a human applicant, so the players must attend the session for this group.",
+      "src": "aemter.c:3229"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "scan-slot",
+      "guard": "slot_status == 3 && pcount > 0 && applicant_found",
+      "actions": [
+        "flags |= 1"
+      ],
+      "doc": "A vacant office has only AI applicants and can be decided without the players.",
+      "src": "aemter.c:3229"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "scan-slot",
+      "doc": "Held, closed or empty of applicants: nothing to do.",
+      "src": "aemter.c:3225"
+    },
+    {
+      "from": "scanning",
+      "to": "group-end",
+      "event": "end-group",
+      "guard": "(flags & 1) && human_holder",
+      "actions": [
+        "flags |= 2"
+      ],
+      "doc": "Something is to be decided and a human holder of the group can vote.",
+      "src": "aemter.c:3239"
+    },
+    {
+      "from": "scanning",
+      "to": "group-end",
+      "event": "end-group",
+      "doc": "No human can vote in this group, so its decisions stay with the AI.",
+      "src": "aemter.c:3248"
+    },
+    {
+      "from": "group-end",
+      "to": "next",
+      "guard": "flags & 2",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "A human player applies or votes in this group: the council session must be played.",
+      "src": "aemter.c:3249"
+    },
+    {
+      "from": "group-end",
+      "to": "ai-resolve",
+      "guard": "(flags & 1) && result == 0",
+      "actions": [
+        "resolved_groups++"
+      ],
+      "calls": [
+        "amt_ResolveOfficeApplications"
+      ],
+      "doc": "Only AI characters are involved and no session is needed so far: the group is decided at once.",
+      "src": "aemter.c:3252"
+    },
+    {
+      "from": "group-end",
+      "to": "next",
+      "doc": "Nothing to decide, or a higher group already needs a session: the group is left for the session.",
+      "src": "aemter.c:3251"
+    },
+    {
+      "from": "ai-resolve",
+      "to": "next",
+      "event": "resolved",
+      "doc": "The group's seats were decided by AI votes and the round goes on.",
+      "src": "aemter.c:3252"
+    },
+    {
+      "from": "next",
+      "to": "done",
+      "guard": "group == 1",
+      "actions": [
+        "group = 0"
+      ],
+      "returns": "result",
+      "doc": "All six groups were handled. The caller either starts the council session or runs the daily clean-up.",
+      "src": "aemter.c:3255"
+    },
+    {
+      "from": "next",
+      "to": "scanning",
+      "actions": [
+        "group--",
+        "flags = 0"
+      ],
+      "doc": "The round continues with the next lower office group.",
+      "src": "aemter.c:3202"
+    }
+  ],
+  "notes": [
+    "Groups are processed in the fixed order 6, 5, 4, 3, 2, 1. Once one group needs a session, lower groups are no longer resolved by AI in this call, even if no human is involved in them.",
+    "The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. The meaning of +0x1b1 is not established in this slice. A nonzero value excludes the character from voting and from the human test.",
+    "amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, SIZE_MISMATCH in C, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The server twin is amt_GetGroupVacancyFlags. That server copy carries no address in the source and was not compared with the server binary. No transition here cites it.",
+    "amt_IsCandidateInOffice(group, slot) applies that motion test to a single slot.",
+    "This function exists in GoldTL and GoldDETL. Gold has no body at this address range in aemter.c."
+  ]
+}

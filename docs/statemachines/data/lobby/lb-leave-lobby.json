@@ -1,0 +1,187 @@
+{
+  "id": "lb-leave-lobby",
+  "title": "Leave request handling",
+  "level": 3,
+  "parent": "lb-server-lobby-command-dispatch",
+  "subsystem": "lobby",
+  "kind": "sequence",
+  "summary": "Server handler of lobby request 3 (lb_BroadcastStateChange). It marks the sender's slot for closing, tells every lobby member who left and whether it was the host, and leaves the actual disconnect to the lobby loop.",
+  "sources": [
+    {
+      "function": "lb_BroadcastStateChange",
+      "module": "SERVER",
+      "va": "0x10014a50",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "lb_RequestLeaveLobby",
+      "module": "GOLDTL",
+      "va": "0x004ce260",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lb_RequestLeaveLobby.c"
+    },
+    {
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_game_or_leaving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Sender flag 0x400."
+    },
+    {
+      "name": "host_left",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Value at +0x18 of the broadcast. Clients that see 1 know the session is over."
+    },
+    {
+      "name": "reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nothing sent",
+        "1": "update sent to the lobby",
+        "2": "refusal sent to the sender"
+      },
+      "doc": "What the server sent in answer."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "lobby request 3",
+      "doc": "The player pressed 'leave' in the lobby. The client sends its id with lb_RequestLeaveLobby."
+    },
+    {
+      "id": "loop",
+      "label": "lobby loop pass",
+      "doc": "The server's lobby loop looks at all slots."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the dispatcher."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No leave request is being handled."
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "doc": "The server checks that the sender is a joined lobby player.",
+      "kind": "choice"
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "value": "2",
+      "doc": "Only the sender is told. Nothing changes."
+    },
+    {
+      "id": "announced",
+      "label": "Marked and announced",
+      "value": "0x3000",
+      "doc": "The slot carries the leave mark (flags 0x1000 and 0x2000) and all lobby members have been told to remove this player from their list."
+    },
+    {
+      "id": "closed",
+      "label": "Connection closed",
+      "doc": "A guest's slot has been closed and is free for a new player.",
+      "kind": "final"
+    },
+    {
+      "id": "session-ended",
+      "label": "Session ended",
+      "doc": "The host left. The server terminates and every client drops out of the lobby.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "request",
+      "doc": "A player wants to leave the lobby.",
+      "src": "lobbycommands.c:271"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "in_game_or_leaving",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "src": "lobbycommands.c:273"
+    },
+    {
+      "from": "validate",
+      "to": "announced",
+      "actions": [
+        "host_left = is_host",
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The leave is accepted. The broadcast names the leaver and says whether the host is gone (lobbycommands.c:279-294).",
+      "src": "lobbycommands.c:277"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:275"
+    },
+    {
+      "from": "announced",
+      "to": "closed",
+      "event": "loop",
+      "guard": "!is_host",
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "The lobby loop closes the guest's connection.",
+      "src": "server.c:379"
+    },
+    {
+      "from": "announced",
+      "to": "session-ended",
+      "event": "loop",
+      "guard": "is_host",
+      "doc": "The lobby loop sees that the host asked to leave and ends the whole session.",
+      "src": "server.c:374"
+    }
+  ],
+  "notes": [
+    "The function name lb_BroadcastStateChange is inherited. The declared signature has three parameters but the dispatcher calls it with two (lobbycommands.c:265 and lobbycommands.c:539).",
+    "On the client, d3_ApplyLobbySceneUpdate case 3 removes the entry and sets g_9baa08 when the host left (d3_ApplyLobbySceneUpdate.c:60-68). What the client does with g_9baa08 was not traced.",
+    "Setting flag 0x2000 also makes any later lobby request from this slot fail the state test."
+  ]
+}

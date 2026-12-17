@@ -1,0 +1,178 @@
+{
+  "id": "amt-office-applicant-count",
+  "title": "Applicant counter of an office seat",
+  "level": 4,
+  "parent": "amt-office-application",
+  "subsystem": "offices",
+  "kind": "fsm",
+  "summary": "Counter of applicants on one vacant office seat. It is raised by each accepted application up to 4, lowered when an applicant is released or appointed to the twin seat, and zeroed when the seat is vacated.",
+  "stateVar": "amt_OfficeSlots[i].pcount (OFFICE_SLOT +0x0c)",
+  "sources": [
+    {
+      "function": "amt_ValidateOfficeApplication",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004e7ff0",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8360",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ClearEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8940",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_FindOfficeWantingApplicants",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e9530",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_RankAvailableOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8ee0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "pcount (+0x0c)."
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "Application accepted",
+      "doc": "An application for this seat passed the check."
+    },
+    {
+      "id": "applicant-gone",
+      "label": "Applicant released or appointed to the twin seat",
+      "doc": "One applicant no longer competes for this seat."
+    },
+    {
+      "id": "reset",
+      "label": "Seat vacated",
+      "doc": "The seat is vacated or reopened and starts with no applicants."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "0 applicants",
+      "value": "0",
+      "doc": "Nobody applies for the vacant office, so it cannot be filled yet. amt_ProcessOfficeElections ignores the seat. amt_FindOfficeWantingApplicants treats it as wanting applicants."
+    },
+    {
+      "id": "some",
+      "label": "1 to 3 applicants",
+      "doc": "With exactly 1 applicant amt_FindOfficeWantingApplicants still reports the role."
+    },
+    {
+      "id": "full",
+      "label": "4 applicants",
+      "value": "4",
+      "doc": "Further applications are refused. amt_RankAvailableOffices reports the role as full instead of listing it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "some",
+      "event": "accept",
+      "actions": [
+        "n++"
+      ],
+      "doc": "The first applicant is counted. The seat now takes part in the next election.",
+      "src": "0x004e8185"
+    },
+    {
+      "from": "some",
+      "to": "full",
+      "event": "accept",
+      "guard": "n == 3",
+      "actions": [
+        "n++"
+      ],
+      "doc": "The fourth applicant is counted and the seat stops taking applications.",
+      "src": "0x004e8185"
+    },
+    {
+      "from": "some",
+      "to": "some",
+      "event": "accept",
+      "actions": [
+        "n++"
+      ],
+      "doc": "Another applicant is counted and the seat stays open for more.",
+      "src": "0x004e8185"
+    },
+    {
+      "from": "full",
+      "to": "some",
+      "event": "applicant-gone",
+      "actions": [
+        "n--"
+      ],
+      "doc": "A full seat loses one applicant and can take applications again.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "some",
+      "to": "empty",
+      "event": "applicant-gone",
+      "guard": "n == 1",
+      "actions": [
+        "n--"
+      ],
+      "doc": "When the cause is an appointment to the twin seat the slot status also changes from 3 to 4.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "some",
+      "to": "some",
+      "event": "applicant-gone",
+      "actions": [
+        "n--"
+      ],
+      "doc": "One of several applicants leaves and the others remain.",
+      "src": "aemter.c:1522"
+    },
+    {
+      "from": "*",
+      "to": "empty",
+      "event": "reset",
+      "actions": [
+        "n = 0"
+      ],
+      "doc": "Status 3 command, holder release, or the holder moving to another office.",
+      "src": "aemter.c:1164"
+    }
+  ],
+  "notes": [
+    "The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.",
+    "The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1103)."
+  ]
+}

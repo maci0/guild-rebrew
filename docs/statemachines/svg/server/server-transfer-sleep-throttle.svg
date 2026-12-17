@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591 364" width="591" height="364" role="img" aria-labelledby="t d" data-machine="server-transfer-sleep-throttle" data-body="0 74 591 290">
+<title id="t">Transfer loop sleep throttle (German server)</title><desc id="d">In server_de.dll the receive, send and allocation loops call Sleep(15) only when a pass counter is a multiple of 16. The English server.dll sleeps 30 ms on every pass and has no counter.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="591" height="364" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · server · 2 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Transfer loop sleep throttle (German server)</text>
+<line class="fa-rule" x1="24" y1="66" x2="279.5" y2="66"/><line class="fa-rule" x1="311.5" y1="66" x2="567" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="295.5" cy="66.0" r="7"/><circle cx="295.5" cy="66.0" r="2.4"/><line x1="302.5" y1="66.0" x2="305.5" y2="66.0"/><line x1="300.4" y1="70.9" x2="302.6" y2="73.1"/><line x1="295.5" y1="73.0" x2="295.5" y2="76.0"/><line x1="290.6" y1="70.9" x2="288.4" y2="73.1"/><line x1="288.5" y1="66.0" x2="285.5" y2="66.0"/><line x1="290.6" y1="61.1" x2="288.4" y2="58.9"/><line x1="295.5" y1="59.0" x2="295.5" y2="56.0"/><line x1="300.4" y1="61.1" x2="302.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M307.0,160.0 C307.0,160.0 311.0,189.0 347.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M307.0,160.0 C307.0,160.0 311.0,189.0 347.0,220.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M281.0,237.6 C271.0,237.6 268.0,239.8 268.0,242.0 C268.0,244.2 271.0,246.4 281.0,246.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M281.0,237.6 C271.0,237.6 268.0,239.8 268.0,242.0 C268.0,244.2 271.0,246.4 281.0,246.4"/>
+<rect class="fa-lbg" x="129.0" y="218.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="197.0" y="232.0" text-anchor="middle">pass</text>
+<text class="fa-gd" x="197.0" y="246.0" text-anchor="middle">[count % 0x10 == 0]</text>
+<text class="fa-ac" x="197.0" y="260.0" text-anchor="middle">/ count++ …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M381.0,220.0 C381.0,189.0 381.0,164.3 381.0,139.5 C381.0,114.8 381.0,90.0 381.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M381.0,220.0 C381.0,189.0 381.0,164.3 381.0,139.5 C381.0,114.8 381.0,90.0 381.0,68.0"/>
+<rect class="fa-lbg" x="345.0" y="119.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="381.0" y="133.0" text-anchor="middle">pass</text>
+<text class="fa-ac" x="381.0" y="147.0" text-anchor="middle">/ count++</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M428.0,68.0 C499.0,90.0 499.0,101.0 499.0,110.5 C499.0,120.0 499.0,128.0 499.0,136.0 C499.0,144.0 499.0,152.0 499.0,163.3 C499.0,174.5 499.0,189.0 414.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M428.0,68.0 C499.0,90.0 499.0,101.0 499.0,110.5 C499.0,120.0 499.0,128.0 499.0,136.0 C499.0,144.0 499.0,152.0 499.0,163.3 C499.0,174.5 499.0,189.0 414.0,220.0"/>
+<rect class="fa-lbg" x="431.0" y="112.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="499.0" y="126.0" text-anchor="middle">pass</text>
+<text class="fa-gd" x="499.0" y="140.0" text-anchor="middle">[count % 0x10 == 0]</text>
+<text class="fa-ac" x="499.0" y="154.0" text-anchor="middle">/ count++ …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M286.0,38.7 C276.0,38.7 273.0,42.3 273.0,46.0 C273.0,49.7 276.0,53.3 286.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M286.0,38.7 C276.0,38.7 273.0,42.3 273.0,46.0 C273.0,49.7 276.0,53.3 286.0,53.3"/>
+<rect class="fa-lbg" x="198.0" y="29.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="234.0" y="43.0" text-anchor="middle">pass</text>
+<text class="fa-ac" x="234.0" y="57.0" text-anchor="middle">/ count++</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M281.0,228.8 C115.0,228.8 112.0,235.4 112.0,242.0 C112.0,248.6 115.0,255.2 281.0,255.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M281.0,228.8 C115.0,228.8 112.0,235.4 112.0,242.0 C112.0,248.6 115.0,255.2 281.0,255.2"/>
+<rect class="fa-lbg" x="24.0" y="225.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="66.5" y="239.0" text-anchor="middle">reset</text>
+<text class="fa-ac" x="66.5" y="253.0" text-anchor="middle">/ count = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M333.0,68.0 C227.0,90.0 227.0,101.0 227.0,110.5 C227.0,120.0 227.0,128.0 227.0,136.0 C227.0,144.0 227.0,152.0 227.0,163.3 C227.0,174.5 227.0,189.0 314.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M333.0,68.0 C227.0,90.0 227.0,101.0 227.0,110.5 C227.0,120.0 227.0,128.0 227.0,136.0 C227.0,144.0 227.0,152.0 227.0,163.3 C227.0,174.5 227.0,189.0 314.0,220.0"/>
+<rect class="fa-lbg" x="184.0" y="119.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="226.5" y="133.0" text-anchor="middle">reset</text>
+<text class="fa-ac" x="226.5" y="147.0" text-anchor="middle">/ count = 0</text>
+</g>
+<circle class="fa-dot" cx="307" cy="152" r="6"/>
+<g class="fa-state fa-initial" data-id="slept">
+<rect x="281" y="220" width="166" height="44" rx="22"/>
+<text x="364" y="247" text-anchor="middle">Pass with sleep</text>
+</g>
+<g class="fa-state" data-id="skipped">
+<rect x="286" y="24" width="189" height="44" rx="22"/>
+<text x="380.5" y="51" text-anchor="middle">Pass without sleep</text>
+</g>
+</g></svg>

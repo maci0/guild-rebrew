@@ -1,0 +1,236 @@
+{
+  "id": "ui-d2-seance-price-dialog",
+  "title": "Seance price dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog (form Locations\\Friedhof\\Seance) with three seance levels costing 4, 6 and 8 action points and a cancel button. The chosen level and cost are written to the result record.",
+  "sources": [
+    {
+      "function": "d2_OpenSeanceDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenSeanceDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058dfb0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag8",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The local player's entity flags have bit 8 set."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, cost) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "kind",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "level 1",
+        "2": "level 2",
+        "3": "level 3"
+      },
+      "doc": "out->kind: the seance level the player picked, read by the caller that starts the seance."
+    },
+    {
+      "name": "cost",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "out->cost: action points the chosen seance costs, 4, 6 or 8."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when the player picked a seance level, 0 when they backed out."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenSeanceDialog(a1, s, out)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "pick-4",
+      "label": "Button for cost 4 pressed",
+      "doc": "Player input: button for cost 4 pressed."
+    },
+    {
+      "id": "pick-6",
+      "label": "Button for cost 6 pressed",
+      "doc": "Player input: button for cost 6 pressed."
+    },
+    {
+      "id": "pick-8",
+      "label": "Button for cost 8 pressed",
+      "doc": "Player input: button for cost 8 pressed."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Player flag check",
+      "kind": "choice",
+      "doc": "A player entity flag (bit 8, exact meaning unknown) blocks the seance. The game tests it before showing prices."
+    },
+    {
+      "id": "open",
+      "label": "Dialog open",
+      "doc": "The player sees three seance levels with their action point costs of 4, 6 and 8 and a cancel button."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "doc": "The player asks for a seance at the Friedhof (graveyard).",
+      "src": "d2_OpenSeanceDialog.c:63"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "flag8",
+      "calls": [
+        "d2_ShowGreenMessageBox"
+      ],
+      "doc": "The player's flag 8 is set. A green message box explains that no seance is possible and nothing is chosen.",
+      "src": "d2_OpenSeanceDialog.c:74"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The seance is possible. The price list appears.",
+      "src": "d2_OpenSeanceDialog.c:78"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-4",
+      "guard": "blocker_ok",
+      "actions": [
+        "kind = 1",
+        "cost = 4",
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player picks the cheapest seance and has the 4 action points. Level 1 is recorded for the caller and the dialog closes.",
+      "src": "d2_OpenSeanceDialog.c:100"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-6",
+      "guard": "blocker_ok",
+      "actions": [
+        "kind = 2",
+        "cost = 6",
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player picks the middle seance and has the 6 action points. Level 2 is recorded for the caller and the dialog closes.",
+      "src": "d2_OpenSeanceDialog.c:103"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-8",
+      "guard": "blocker_ok",
+      "actions": [
+        "kind = 3",
+        "cost = 8",
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes.",
+      "src": "d2_OpenSeanceDialog.c:106"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "d2_OpenSeanceDialog.c:96"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_OpenSeanceDialog.c:92"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "src": "d2_OpenSeanceDialog.c:120"
+    }
+  ]
+}

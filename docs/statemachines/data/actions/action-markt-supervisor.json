@@ -1,0 +1,206 @@
+{
+  "id": "action-markt-supervisor",
+  "title": "Markt supervisor (market stock and price tick)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x3b. Runs the city market once per hour of game time between its start and hour 0x14: refills and sells stock, moves the price pressure of every market slot and reprices slots. A negative state (-1 or -2) is not a cancel here: it binds the action to the city entity and switches to state 0. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMarktSupervisor.c",
+      "function": "he_RunMarktSupervisor",
+      "module": "GOLDTL",
+      "va": "0x00568060",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartMarktSupervisor.c",
+      "function": "he_StartMarktSupervisor",
+      "module": "GOLDTL",
+      "va": "0x00567ff0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "market_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_MarketEntity (0x773d78) is nonzero."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "Hour word of gm_GameTime (0x7f4c04)."
+    },
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetElapsedMinutes(action+0x60, gm_GameTime) is nonzero. The timestamp at +0x60 is then set to now."
+    },
+    {
+      "name": "passes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Market passes run."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMarktSupervisor(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "set-negative",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function writes -1 or -2."
+    },
+    {
+      "id": "set-other",
+      "label": "action_state > 0 or < -2",
+      "doc": "Code outside this function writes any other value."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Hourly market pass",
+      "value": "0",
+      "doc": "One tick runs the whole pass (see child machine) and schedules the next tick one hour later.",
+      "machine": "action-markt-supervisor-pass"
+    },
+    {
+      "id": "sneg",
+      "label": "-1 / -2 Rebind to city",
+      "value": "-1",
+      "doc": "0x005680f2: values -2 and -1 take the branch at 0x00568dc1."
+    },
+    {
+      "id": "sidle",
+      "label": "Other value: idle",
+      "doc": "State > 0 or < -2: the function returns after the gates (0x005680f9, 0x00568107)."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The market day is over, or the town has no market. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!market_exists",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00568072",
+      "doc": "The town has no market, so there is nothing to supervise and the action ends."
+    },
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "hour > 0x14",
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "he_FreeAction"
+      ],
+      "doc": "After hour 0x14 the supervisor ends for the day.",
+      "src": "0x005680a6"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!elapsed",
+      "doc": "No game minute has passed since the last pass.",
+      "src": "0x005680c7"
+    },
+    {
+      "from": "sneg",
+      "to": "sneg",
+      "event": "tick",
+      "guard": "!elapsed",
+      "src": "0x005680c7",
+      "doc": "No game time has passed since the last tick, so the rebinding to the city waits for the next tick."
+    },
+    {
+      "from": "sidle",
+      "to": "sidle",
+      "event": "tick",
+      "src": "0x00568107",
+      "doc": "The state holds a value this function has no work for, so the market stands still. Purpose of such values is not clear from the code."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "passes++"
+      ],
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "cm_RequestMoveCredits",
+        "gm_FindCityItemHolder",
+        "cm_SendSellObjekt",
+        "gm_CalcMarketSlotPrice",
+        "cm_SendMarktSlotDelta",
+        "gm_FindKind47ByOwner",
+        "gm_AddTime"
+      ],
+      "doc": "The market restocks, sells surplus and reprices its goods, then rests for an hour. Due time = now + 1 hour and action_state = 0 (0x00568db0). The exit test 'hour >= 0x16 frees the action' at 0x00568d61 cannot fire in the call that passed the hour <= 0x14 gate unless the clock moved.",
+      "src": "0x00568db0"
+    },
+    {
+      "from": "sneg",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "he_SetActionSubject"
+      ],
+      "doc": "The supervisor is tied to the city again and market work resumes. he_SetActionSubject(action, city entity index), action_state = 0.",
+      "src": "0x00568dc1"
+    },
+    {
+      "from": "s0",
+      "to": "sneg",
+      "event": "set-negative",
+      "doc": "The market's supervisor has to be tied to the city again before the next pass. Code outside this function writes -1 or -2; the writer was not traced.",
+      "src": "0x005680ff"
+    },
+    {
+      "from": "s0",
+      "to": "sidle",
+      "event": "set-other",
+      "doc": "The market stops working. Code outside this function writes a state above 0 or below -2; who does this and why is unknown.",
+      "src": "0x00568107"
+    },
+    {
+      "from": "sidle",
+      "to": "sneg",
+      "event": "set-negative",
+      "doc": "A stopped market can start again by being tied to the city first. Code outside this function writes -1 or -2; the writer was not traced.",
+      "src": "0x005680ff"
+    }
+  ],
+  "notes": [
+    "he_RunMarktSupervisor is SIZE_MISMATCH in all three editions (3459 bytes each). Gates, state tests and state writes were read from GOLDTL 0x00568060.",
+    "he_StartMarktSupervisor does not write action_state; the machine assumes the record starts at 0. It sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60.",
+    "Who writes a negative state for this action was not traced."
+  ]
+}

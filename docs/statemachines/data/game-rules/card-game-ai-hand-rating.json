@@ -1,0 +1,158 @@
+{
+  "id": "card-game-ai-hand-rating",
+  "title": "Card game AI hand rating",
+  "level": 4,
+  "parent": "card-game-round",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_EvaluateCardGameBoard rates the hand of each of the two AI players (index 1 and 2) from the 24 slot card table and stores 0 to 3 in the player record. ai_EvaluateCardGameFold switches on this value.",
+  "stateVar": "gm_CardGameState + 0x30 + i * 0x34 (player record +0x2c), i = 1, 2",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c",
+      "function": "gm_EvaluateCardGameBoard",
+      "module": "GOLDTL",
+      "va": "0x004a7be0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cards",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 5,
+      "doc": "Byte +0xb5 of the card game state, the number of cards each player holds so far."
+    },
+    {
+      "name": "round",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 11,
+      "doc": "Dword +0 of the card game state, the round sequencer state."
+    },
+    {
+      "name": "dup_groups",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Number of the 6 groups of 4 slots in which the player holds more than one slot."
+    },
+    {
+      "name": "max_group",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "doc": "Largest slot count of the player in one group."
+    },
+    {
+      "name": "best_col",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "Largest slot count of the player in one of the 4 columns of 6 slots."
+    },
+    {
+      "name": "col_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Every slot of that column is held by the player or has a nonzero dword +0x0c."
+    }
+  ],
+  "events": [
+    {
+      "id": "evaluate",
+      "label": "gm_EvaluateCardGameBoard()",
+      "doc": "The round sequencer asks the AI players to judge their hands."
+    }
+  ],
+  "initial": "unrated",
+  "states": [
+    {
+      "id": "unrated",
+      "label": "Not rated yet",
+      "doc": "The AI player has not judged its hand in this game. The stored value before the first evaluation was not read."
+    },
+    {
+      "id": "r0",
+      "label": "0",
+      "value": "0",
+      "doc": "Worst rating: a full hand of five cards with no two cards in the same group. The AI folds readily."
+    },
+    {
+      "id": "r1",
+      "label": "1",
+      "value": "1",
+      "doc": "Default rating: an ordinary hand with some matching cards."
+    },
+    {
+      "id": "r2",
+      "label": "2",
+      "value": "2",
+      "doc": "Strong hand: all cards in one column, or one short of it early in the round with the column still open."
+    },
+    {
+      "id": "r3",
+      "label": "3",
+      "value": "3",
+      "doc": "Unformed hand: fewer than five cards and nothing matching yet. The AI almost never folds on it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "r3",
+      "event": "evaluate",
+      "guard": "cards < 5 && dup_groups <= 1 && max_group < 2",
+      "doc": "The hand is still incomplete and holds no pair, so it is too early to judge.",
+      "src": "0x004a7c9e"
+    },
+    {
+      "from": "*",
+      "to": "r2",
+      "event": "evaluate",
+      "guard": "cards == best_col",
+      "doc": "Every card the player holds lies in the same column of the card table, the strongest pattern this function knows.",
+      "src": "0x004a7cb7"
+    },
+    {
+      "from": "*",
+      "to": "r2",
+      "event": "evaluate",
+      "guard": "round < 6 && cards - best_col <= 1 && col_open",
+      "doc": "Early in the round the player is one card short of a full column and the missing slots can still be won.",
+      "src": "0x004a7cf3"
+    },
+    {
+      "from": "*",
+      "to": "r0",
+      "event": "evaluate",
+      "guard": "cards == 5 && max_group < 2",
+      "doc": "The hand is complete and has no pair at all.",
+      "src": "0x004a7d08"
+    },
+    {
+      "from": "*",
+      "to": "r1",
+      "event": "evaluate",
+      "doc": "Anything else counts as an average hand.",
+      "src": "0x004a7d16"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x004a7be0 (C status SIZE_MISMATCH in all three editions). The card table is at 0x01007ce0, 16 bytes per slot, holder index at +8.",
+    "The meaning of groups and columns as rank and suit is not confirmed by this function. The words pair and strong in the docs follow from how ai_EvaluateCardGameFold treats each rating.",
+    "card-game-round calls this function in states 1, 3, 4 and 8. That file belongs to another author and does not link here."
+  ]
+}

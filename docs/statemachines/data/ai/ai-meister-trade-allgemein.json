@@ -1,0 +1,459 @@
+{
+  "id": "ai-meister-trade-allgemein",
+  "title": "AI Meister general trade (request type 0x116)",
+  "level": 3,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_MeisterTradeAllgemein (general Meister trade) is the variant of the trade pass that ai_MeisterTrade delegates to when the request word is 0x116. It stages surplus resources, runs the pricing pass once per odd hour, then handles every trade cart of the home building: unload, load sale goods, list purchases, send a kind 0x0b trade message.",
+  "sources": [
+    {
+      "function": "ai_MeisterTradeAllgemein",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c",
+      "module": "GOLDTL",
+      "va": "0x0048b220",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_GameTimeHour (0x7f4c04)."
+    },
+    {
+      "name": "price_latch",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x200 of the Meister entity field +0x1b4."
+    },
+    {
+      "name": "cart_for_this_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Cart field +0x1c equals the entity id of the home building."
+    },
+    {
+      "name": "cart_byte12",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Unsigned byte +0x12 of the cart object."
+    },
+    {
+      "name": "unload_action_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action record found by he_StartHandlungSearch(2, 0, 0xb, 3, building id) has this cart's entity id at +0xac."
+    },
+    {
+      "name": "active_trades",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "Result of he_CountActiveTradeActions."
+    },
+    {
+      "name": "max_trades",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 5,
+      "max": 16,
+      "doc": "Result of ai_GetMaxActiveTradeActions."
+    },
+    {
+      "name": "sale_lines",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Sale lines loaded onto the cart."
+    },
+    {
+      "name": "purchase_lines",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Resource requests with requested (+0x14) nonzero and a supplier."
+    },
+    {
+      "name": "abort_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_MeisterTradeAbortFlag (0x100b0a4)."
+    },
+    {
+      "name": "priced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The pricing pass ran in this call."
+    },
+    {
+      "name": "msg_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "16": "0x10 cart message",
+        "11": "0x0b trade"
+      },
+      "doc": "Byte +4 of the last message sent for the current cart."
+    },
+    {
+      "name": "msg_skip",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x9d of the trade message."
+    },
+    {
+      "name": "dispatched",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_DispatchedTradeCount (0x772620)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_MeisterTradeAllgemein(o, bld)",
+      "doc": "Called from ai_MeisterTrade at 0x489a8e."
+    },
+    {
+      "id": "next-cart",
+      "label": "next cart found",
+      "doc": "The cart query returns another object."
+    },
+    {
+      "id": "no-more-carts",
+      "label": "cart query returns 0",
+      "doc": "The query for the building's carts finds no further cart; the trade pass ends."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No general trade pass is running for this building."
+    },
+    {
+      "id": "stage-surplus",
+      "label": "Stage surplus resources",
+      "doc": "For each ai_ResourceRequests record with (flags & 6) == 0 and (flags & 8) != 0 whose stock (+0x28) is above gm_GetStorageSlotCapacity / 3: sell quantity (+0x18) = stock."
+    },
+    {
+      "id": "price-gate",
+      "label": "Odd hour and latch clear?",
+      "kind": "choice",
+      "machine": "ai-meister-trade-price-latch",
+      "doc": "Sale amounts are decided only once in every odd game hour; the latch remembers that it was done."
+    },
+    {
+      "id": "price-pass",
+      "label": "Pricing pass",
+      "machine": "ai-meister-trade-price-pass",
+      "doc": "The master decides how much of each produced good it offers for sale, by margin, need of money and full storage."
+    },
+    {
+      "id": "collect-stock",
+      "label": "Collect store lanes",
+      "doc": "One gm_CollectBuildingStock call with mode 0, then the first cart query."
+    },
+    {
+      "id": "cart-loop",
+      "label": "Cart loop",
+      "doc": "Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot)."
+    },
+    {
+      "id": "cart-check",
+      "label": "Check cart",
+      "kind": "choice",
+      "doc": "One cart of the query is examined: it must belong to this building, be in good condition and not be on a trip already."
+    },
+    {
+      "id": "cart-service",
+      "label": "Send kind 0x10 message",
+      "entry": [
+        "msg_type = 0x10"
+      ],
+      "doc": "Same message as in ai_MeisterTrade: type 0x10, +0x58 cart id, +0x64 = 5, +0x5c = 100 minus cart byte +0x12."
+    },
+    {
+      "id": "unload-cart",
+      "label": "Unload cart",
+      "machine": "ai-meister-trade-cart-unload",
+      "doc": "Goods brought back are put into the store, or sold when the workshop has no use or room for them."
+    },
+    {
+      "id": "route-stock",
+      "label": "Route other store goods",
+      "doc": "Store goods found in neither goods table are loaded onto the cart as sale lines while fewer than 3 exist. An emptied lane is cleared with cm_RequestClearLagerslot."
+    },
+    {
+      "id": "load-staged",
+      "label": "Load staged sell quantities",
+      "machine": "ai-meister-trade-sell-quantity",
+      "doc": "Goods plan sell quantities (+0x44), then resource request sell quantities (+0x18). A resource good without a city holder is sold directly."
+    },
+    {
+      "id": "collect-purchases",
+      "label": "List purchases",
+      "doc": "Resource requests with requested (+0x14) != 0 and a supplier become purchase lines, at most 3. requested is zeroed."
+    },
+    {
+      "id": "send-gate",
+      "label": "Anything to send?",
+      "kind": "choice",
+      "machine": "ai-meister-trade-dispatch-counter",
+      "doc": "The cart has been filled and its purchases listed. A trip is only worth sending when there is at least one line."
+    },
+    {
+      "id": "send-trade",
+      "label": "Send kind 0x0b trade message",
+      "entry": [
+        "msg_type = 0x0b",
+        "dispatched++"
+      ],
+      "doc": "The cart leaves on a trade trip (Handelsroute) with up to three goods to sell and three to buy."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "stage-surplus",
+      "event": "call",
+      "actions": [
+        "msg_type = 0",
+        "msg_skip = 0",
+        "priced = 0",
+        "ret = 0"
+      ],
+      "src": "0x0048b22c",
+      "doc": "A master starts the general trade pass."
+    },
+    {
+      "from": "stage-surplus",
+      "to": "price-gate",
+      "calls": [
+        "gm_GetStorageSlotCapacity"
+      ],
+      "src": "0x0048b28f",
+      "doc": "Every resource with stock above a third of its storage space is now up for sale."
+    },
+    {
+      "from": "price-gate",
+      "to": "price-pass",
+      "guard": "hour % 2 == 1 && !price_latch",
+      "src": "0x0048b2ba",
+      "doc": "An odd hour whose pricing has not been done: decide what to sell."
+    },
+    {
+      "from": "price-gate",
+      "to": "collect-stock",
+      "guard": "hour % 2 == 1",
+      "actions": [
+        "price_latch = 1"
+      ],
+      "src": "0x0048b5d2",
+      "doc": "The pricing was already done in this odd hour; the amounts still stand."
+    },
+    {
+      "from": "price-gate",
+      "to": "collect-stock",
+      "actions": [
+        "price_latch = 0"
+      ],
+      "src": "0x0048b5e6",
+      "doc": "Even hour: no pricing, and the latch is released for the next odd hour."
+    },
+    {
+      "from": "price-pass",
+      "to": "collect-stock",
+      "actions": [
+        "price_latch = 1",
+        "priced = 1"
+      ],
+      "src": "0x0048b5d2",
+      "doc": "Sale amounts are set and the latch blocks another pricing this hour."
+    },
+    {
+      "from": "collect-stock",
+      "to": "cart-loop",
+      "calls": [
+        "gm_CollectBuildingStock",
+        "gm_QueryEntities"
+      ],
+      "src": "0x0048b620",
+      "doc": "The master knows what lies in the store; the carts can be handled."
+    },
+    {
+      "from": "cart-loop",
+      "to": "idle",
+      "event": "no-more-carts",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "src": "0x0048b630",
+      "doc": "Every cart of the building was handled; the pass ends."
+    },
+    {
+      "from": "cart-loop",
+      "to": "cart-check",
+      "event": "next-cart",
+      "actions": [
+        "msg_type = 0",
+        "msg_skip = 0"
+      ],
+      "src": "0x0048c58f",
+      "doc": "The next cart is looked at with an empty message."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-loop",
+      "guard": "!cart_for_this_building",
+      "src": "0x0048b647",
+      "doc": "The cart belongs to another building of the owner and is left alone."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-service",
+      "guard": "cart_byte12 < 0x21",
+      "src": "0x0048b651",
+      "doc": "The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-loop",
+      "guard": "unload_action_exists",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "src": "0x0048b72b",
+      "doc": "The cart already has a running trade trip for this building; it is left alone."
+    },
+    {
+      "from": "cart-check",
+      "to": "unload-cart",
+      "actions": [
+        "msg_skip = active_trades > max_trades"
+      ],
+      "calls": [
+        "he_CountActiveTradeActions",
+        "ai_GetMaxActiveTradeActions",
+        "gm_CalcEntityInventoryStats"
+      ],
+      "src": "0x0048b75d",
+      "doc": "The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows."
+    },
+    {
+      "from": "cart-service",
+      "to": "cart-loop",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048b6fe",
+      "doc": "The repair is ordered; the next cart follows."
+    },
+    {
+      "from": "unload-cart",
+      "to": "route-stock",
+      "src": "0x0048be0d",
+      "doc": "The cart is empty; it can be filled with goods to sell."
+    },
+    {
+      "from": "route-stock",
+      "to": "load-staged",
+      "calls": [
+        "cm_SendSellObjekt",
+        "cm_RequestClearLagerslot"
+      ],
+      "src": "0x0048c024",
+      "doc": "Goods the workshop neither makes nor needs are on the cart; next come the planned sales."
+    },
+    {
+      "from": "load-staged",
+      "to": "collect-purchases",
+      "calls": [
+        "cm_SendSellObjekt",
+        "gm_FindCityItemHolder"
+      ],
+      "src": "0x0048c376",
+      "doc": "The cart holds up to three goods to sell; next come the purchases."
+    },
+    {
+      "from": "collect-purchases",
+      "to": "send-gate",
+      "src": "0x0048c3f7",
+      "doc": "Up to three purchases are listed for the trip."
+    },
+    {
+      "from": "send-gate",
+      "to": "cart-loop",
+      "guard": "sale_lines + purchase_lines == 0",
+      "src": "0x0048c3fd",
+      "doc": "Nothing was loaded and nothing is to be bought; the cart stays at home."
+    },
+    {
+      "from": "send-gate",
+      "to": "cart-loop",
+      "guard": "abort_flag",
+      "src": "0x0048c52f",
+      "doc": "The global abort flag is set, so the prepared trip is not sent."
+    },
+    {
+      "from": "send-gate",
+      "to": "send-trade",
+      "src": "0x0048c531",
+      "doc": "The trip is released; the message is filled in and sent."
+    },
+    {
+      "from": "send-trade",
+      "to": "cart-loop",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048c536",
+      "doc": "The trade trip (action 0x0b, HE_AI_WATCH_TRANSPORT) is ordered and counted; the next cart follows."
+    }
+  ],
+  "notes": [
+    "The control skeleton was read from GOLDTL 0x48b220 to 0x48c5a0: branches, call targets, global references and constant stores. Arithmetic between the branches was read only where a threshold is quoted.",
+    "Differences from ai_MeisterTrade seen in the native code: the surplus step has no halving for building category 0x16 (plain store at 0x48b276), there is no store lane marking step, gm_CollectBuildingStock is called once, and the route step runs over one lane set.",
+    "GOLD holds the function at 0x0048bc70 and GOLDDETL at 0x0047a0f0. Only the GOLDTL body was read."
+  ],
+  "findings": [
+    "ai_MeisterTradeAllgemein.c clears the sent flag before the purchase list. Native code does not: the flag at [esp+0x24] is set by cart loads (0x48bfb3, 0x48c12c, 0x48c336) and by purchase lines (0x48c3de), so a cart with sale lines only is still sent.",
+    "ai_MeisterTradeAllgemein.c:327 compares with a quarter of the storage slot capacity before the emergency sale. The native threshold is capacity * 3 / 4 (0x48b541)."
+  ]
+}

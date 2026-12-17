@@ -1,0 +1,199 @@
+{
+  "id": "d3-texture-bank-reload",
+  "title": "Texture bank reload and shutdown",
+  "level": 2,
+  "parent": "map-engine3d-loading",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.",
+  "sources": [
+    {
+      "function": "d3_ReloadSceneTextureSurfaces",
+      "file": "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c",
+      "module": "GOLDTL",
+      "va": "0x0045cfa0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ReloadAllTextures",
+      "file": "src/Develop/Units/d3/d3_ReloadAllTextures.c",
+      "module": "GOLD",
+      "va": "0x00461080",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ShutdownTextures",
+      "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
+      "module": "GOLDTL",
+      "va": "0x0045c110",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slots",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 8,
+      "doc": "Slots with level > 0 and without flag bit 1."
+    },
+    {
+      "name": "has_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A progress callback was passed."
+    },
+    {
+      "name": "done",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Slots reloaded so far in this pass."
+    },
+    {
+      "name": "total",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Total reported to the callback."
+    },
+    {
+      "name": "reset_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d3_TextureReloadResetState."
+    }
+  ],
+  "events": [
+    {
+      "id": "reload",
+      "label": "d3_ReloadSceneTextureSurfaces(cb) / d3_ReloadAllTextures(selector, cb)",
+      "doc": "A scene load or a changed graphics option requires all texture surfaces to be created again."
+    },
+    {
+      "id": "next",
+      "label": "Next slot",
+      "doc": "One slot has been reloaded; the loading screen progress callback is told."
+    },
+    {
+      "id": "shutdown",
+      "label": "d3_ShutdownTextures()",
+      "doc": "The engine shuts down or the scene is torn down, and all textures are released."
+    }
+  ],
+  "initial": "loaded",
+  "states": [
+    {
+      "id": "loaded",
+      "label": "Bank in use",
+      "doc": "Textures are registered and their surfaces are in video memory. This is the normal state while a scene is shown."
+    },
+    {
+      "id": "reloading",
+      "label": "Reloading surfaces",
+      "doc": "Each eligible slot goes through d3_LoadTextureSurface, then the callback gets (1, done, total)."
+    },
+    {
+      "id": "empty",
+      "label": "Bank cleared",
+      "doc": "All references released, bank memory zeroed, d3_TextureCount and d3_NextTextureId 0, scroll offsets 0, scroll tick = gm_GameTicks."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "loaded",
+      "to": "reloading",
+      "event": "reload",
+      "guard": "slots > 0",
+      "actions": [
+        "done = 0",
+        "total = has_callback ? slots : 0"
+      ],
+      "src": "d3_ReloadSceneTextureSurfaces.c:39",
+      "doc": "There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled."
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "reload",
+      "actions": [
+        "reset_state = 0"
+      ],
+      "src": "d3_ReloadSceneTextureSurfaces.c:50",
+      "doc": "No texture qualifies for a reload: the call ends at once."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "reload",
+      "actions": [
+        "reset_state = 0"
+      ],
+      "doc": "No slot qualifies in a cleared bank.",
+      "src": "d3_ReloadSceneTextureSurfaces.c:50"
+    },
+    {
+      "from": "reloading",
+      "to": "reloading",
+      "event": "next",
+      "guard": "done + 1 < slots",
+      "actions": [
+        "done++"
+      ],
+      "calls": [
+        "d3_LoadTextureSurfaceTl"
+      ],
+      "src": "d3_ReloadSceneTextureSurfaces.c:43",
+      "doc": "More slots remain: reload the next one and advance the loading bar."
+    },
+    {
+      "from": "reloading",
+      "to": "loaded",
+      "event": "next",
+      "actions": [
+        "done++",
+        "reset_state = 0"
+      ],
+      "calls": [
+        "d3_LoadTextureSurfaceTl"
+      ],
+      "src": "d3_ReloadSceneTextureSurfaces.c:50",
+      "doc": "The last slot is reloaded: the bank is usable again."
+    },
+    {
+      "from": "loaded",
+      "to": "empty",
+      "event": "shutdown",
+      "actions": [
+        "reset_state = 0"
+      ],
+      "calls": [
+        "d3_ReleaseTexture"
+      ],
+      "src": "0x0045c1c8",
+      "doc": "Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down."
+    },
+    {
+      "from": "empty",
+      "to": "loaded",
+      "event": "reload",
+      "guard": "slots > 0",
+      "actions": [
+        "done = 0",
+        "total = has_callback ? slots : 0"
+      ],
+      "doc": "Slots registered again by a scene load.",
+      "src": "d3_ReloadSceneTextureSurfaces.c:39"
+    }
+  ],
+  "notes": [
+    "d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.",
+    "GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.",
+    "d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the nine global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
+    "The last transition out of empty is listed second for that event on purpose: the simulator takes the first enabled transition, so with slots = 0 the bank stays empty."
+  ]
+}

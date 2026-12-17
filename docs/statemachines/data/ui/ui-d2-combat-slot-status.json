@@ -1,0 +1,168 @@
+{
+  "id": "ui-d2-combat-slot-status",
+  "title": "Combat slot status banner",
+  "level": 4,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Formats the status banner for one fighter from the state field +4 of its combat entity slot. State 2 also tints the opponent red when it maps onto the super map.",
+  "stateVar": "rec->f_4",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c",
+      "function": "d2_ShowCombatSlotStatus",
+      "module": "GOLDTL",
+      "va": "0x004cfe60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "state",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 5,
+      "doc": "rec->f_4 of the slot from gm_FindOrCreateEntitySlot."
+    },
+    {
+      "name": "haveSlot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindOrCreateEntitySlot returned a record."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Banner text id."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Read slot state",
+      "doc": "A fighter is hovered or selected during a battle and its status line is about to be composed."
+    },
+    {
+      "id": "s1",
+      "label": "1: banner 0x1174",
+      "value": "1",
+      "doc": "Combat slot state 1. The banner shows text 0x1174 with the fighter's weapon and name; the wording of that text was not read."
+    },
+    {
+      "id": "s2",
+      "label": "2: banner 0x1177 with opponent",
+      "value": "2",
+      "doc": "Combat slot state 2: the fighter has an opponent. The banner names both fighters and their weapons and the opponent model is tinted red."
+    },
+    {
+      "id": "s3",
+      "label": "3: banner 0x1175",
+      "value": "3",
+      "doc": "Combat slot state 3. The banner shows text 0x1175; its wording was not read."
+    },
+    {
+      "id": "s4",
+      "label": "4: banner 0x117c",
+      "value": "4",
+      "doc": "Combat slot state 4. The banner shows text 0x117c; its wording was not read."
+    },
+    {
+      "id": "none",
+      "label": "No banner",
+      "kind": "final",
+      "doc": "The fighter has no combat slot or is in a state without a status text, so no banner is shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "none",
+      "event": "call",
+      "guard": "!haveSlot",
+      "src": "d2_ShowCombatSlotStatus.c:29",
+      "doc": "No combat slot could be found or created for this fighter, so there is nothing to report."
+    },
+    {
+      "from": "entry",
+      "to": "s1",
+      "event": "call",
+      "guard": "state == 1",
+      "actions": [
+        "textId = 0x1174"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "src": "d2_ShowCombatSlotStatus.c:33",
+      "doc": "The fighter is in slot state 1 and the matching one line status is shown."
+    },
+    {
+      "from": "entry",
+      "to": "s2",
+      "event": "call",
+      "guard": "state == 2",
+      "actions": [
+        "textId = 0x1177"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordIn32SlotTable",
+        "d3sm_3D2SuperMap",
+        "d3_SetObjectColorRgb",
+        "d2_ShowStatusBanner"
+      ],
+      "src": "d2_ShowCombatSlotStatus.c:37",
+      "doc": "The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red."
+    },
+    {
+      "from": "entry",
+      "to": "s3",
+      "event": "call",
+      "guard": "state == 3",
+      "actions": [
+        "textId = 0x1175"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "src": "d2_ShowCombatSlotStatus.c:56",
+      "doc": "The fighter is in slot state 3 and the matching status line is shown."
+    },
+    {
+      "from": "entry",
+      "to": "s4",
+      "event": "call",
+      "guard": "state == 4",
+      "actions": [
+        "textId = 0x117c"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "src": "d2_ShowCombatSlotStatus.c:60",
+      "doc": "The fighter is in slot state 4 and the matching status line is shown."
+    },
+    {
+      "from": "entry",
+      "to": "none",
+      "event": "call",
+      "src": "d2_ShowCombatSlotStatus.c:32",
+      "doc": "The slot is in a state that has no banner text (0 or above 4)."
+    }
+  ],
+  "notes": [
+    "This function only reads the combat slot state; the writers are not covered by this machine. The meaning of values 1 to 4 was not derived here beyond the texts they select."
+  ]
+}

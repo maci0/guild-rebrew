@@ -1,0 +1,422 @@
+{
+  "id": "amt-office-holder-flags",
+  "title": "Office bytes and title bits of a character",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "flags",
+  "summary": "Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits. They are written by office commands, releases, the daily synchronisation and privileges, and read by salary, favour and election code.",
+  "stateVar": "entity bytes +0x166, +0x167, +0x168, +0x169 and bits of the dword at +0x1cc",
+  "sources": [
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8360",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ClearEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8940",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ReleaseEntityOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e89e0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_SwapOfficeOccupants",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8810",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ValidateOfficeApplication",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004e7ff0",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "function": "amt_SyncAllOfficeSlots",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004ea350",
+      "status": "NEAR_MATCHING"
+    },
+    {
+      "function": "amt_ProcessPrivilegeIncome",
+      "file": "src/Develop/DieGildeAddOn/game/amt_ProcessPrivilegeIncome.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004fcda0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_InitRulerEntity",
+      "file": "src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004adcd0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_NominateSpecialOfficeCandidates",
+      "file": "src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ad2e0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ApplyOfficeSupportEffect",
+      "file": "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005dab30",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_CalcRoleFavor",
+      "file": "src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c",
+      "basis": "source",
+      "module": "GOLD",
+      "va": "0x004e5e50",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "role",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 39,
+      "doc": "Office role used by the next event."
+    },
+    {
+      "name": "rank_not_lower",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Rank of the new role is not lower than the rank of the held office."
+    },
+    {
+      "name": "f166",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0x166 held city office (1 to 0x1b), 0 none."
+    },
+    {
+      "name": "f167",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0x167 highest city office reached."
+    },
+    {
+      "name": "f168",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0x168 city office applied for, 0 none."
+    },
+    {
+      "name": "f169",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0x169 council office (0x1c to 0x22), 0 none."
+    },
+    {
+      "name": "bits",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Office bits of the flags dword at +0x1cc."
+    },
+    {
+      "name": "title",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Title role decoded from the bits, in the priority used by the salary and favour code."
+    }
+  ],
+  "events": [
+    {
+      "id": "application-accepted",
+      "label": "Application accepted",
+      "doc": "The character's application for a city office was counted on a seat."
+    },
+    {
+      "id": "appointed",
+      "label": "Office command names this character",
+      "doc": "Routes on the role as in amt_ApplyOfficeAssignment."
+    },
+    {
+      "id": "superseded",
+      "label": "Another character gets the slot with role",
+      "doc": "The office the character held is given to somebody else or emptied."
+    },
+    {
+      "id": "swapped",
+      "label": "amt_SwapOfficeOccupants()",
+      "doc": "Two holders of the same group and rank exchange their seats."
+    },
+    {
+      "id": "released-all",
+      "label": "amt_ClearEntityOffices() or release with flag",
+      "doc": "The character dies, is removed or changes identity and loses every office."
+    },
+    {
+      "id": "released-application",
+      "label": "amt_ReleaseEntityOffices(flag 0)",
+      "doc": "The character is blocked but keeps his offices. Only his application is withdrawn."
+    },
+    {
+      "id": "daily-sync",
+      "label": "amt_SyncAllOfficeSlots()",
+      "doc": "The daily clean-up after the council session withdraws all pending applications."
+    },
+    {
+      "id": "nominated",
+      "label": "Nominated for a title",
+      "doc": "The character is put on the short list for a title."
+    },
+    {
+      "id": "nominations-cleared",
+      "label": "Nomination bits cleared",
+      "doc": "The short list for a title is dissolved after the award or when no ruler exists."
+    },
+    {
+      "id": "ruler-created",
+      "label": "amt_InitRulerEntity()",
+      "doc": "The character is created as one of the two historical rulers."
+    },
+    {
+      "id": "support-used",
+      "label": "Office support privilege used",
+      "doc": "The character used the office support privilege."
+    }
+  ],
+  "initial": "eval",
+  "states": [
+    {
+      "id": "eval",
+      "label": "Evaluate",
+      "kind": "choice",
+      "entry": [
+        "title = (bits & 0x1000) ? 0x26 : ((bits & 0x2000) ? 0x27 : ((bits & 0x800) ? 0x25 : ((bits & 0x400) ? 0x24 : ((bits & 0x200) ? 0x23 : 0))))"
+      ],
+      "doc": "Recomputes whether the character counts as an office holder and which title he carries."
+    },
+    {
+      "id": "none",
+      "label": "No office",
+      "doc": "No city office, no council office and none of the bits 0xe00. amt_ProcessPrivilegeIncome reports no salary."
+    },
+    {
+      "id": "holder",
+      "label": "Holds an office or title",
+      "doc": "Salary is the sum of three parts: city office, council office and title, each base pay units << 5 times the multiplier of law 0xf."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "eval",
+      "to": "holder",
+      "guard": "f166 != 0 || f169 != 0 || (bits & 0xe00) != 0",
+      "doc": "The character holds a city office, a council seat or a title and draws an office salary.",
+      "src": "amt_ProcessPrivilegeIncome.c:59"
+    },
+    {
+      "from": "eval",
+      "to": "none",
+      "doc": "The character holds nothing and gets no office salary.",
+      "src": "amt_ProcessPrivilegeIncome.c:59"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "application-accepted",
+      "guard": "f168 == 0",
+      "actions": [
+        "f168 = role"
+      ],
+      "doc": "Only a character with no pending application passes the check.",
+      "src": "0x004e8125"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "appointed",
+      "guard": "role <= 0x1b",
+      "actions": [
+        "f167 = rank_not_lower ? role : f167",
+        "f166 = role",
+        "f168 = f168 == role ? 0 : f168",
+        "bits |= role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))"
+      ],
+      "doc": "Appointment to a city office: the character holds it, his best office is updated and a matching application ends.",
+      "src": "aemter.c:1084"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "appointed",
+      "guard": "role <= 0x22",
+      "actions": [
+        "f169 = role"
+      ],
+      "doc": "Appointment to a council seat, stored apart from the city office so both can be held together.",
+      "src": "aemter.c:1132"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "appointed",
+      "actions": [
+        "bits = (bits & ~0xe00) | (role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))"
+      ],
+      "doc": "A title is granted. A character carries at most one of the three titles.",
+      "src": "aemter.c:1135"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "superseded",
+      "guard": "f166 == role",
+      "actions": [
+        "f166 = 0"
+      ],
+      "doc": "The character loses his city office because the seat went to somebody else.",
+      "src": "aemter.c:1045"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "superseded",
+      "guard": "f169 == role",
+      "actions": [
+        "f169 = 0"
+      ],
+      "doc": "The character loses his council seat because it went to somebody else.",
+      "src": "aemter.c:1048"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "superseded",
+      "actions": [
+        "bits &= ~(role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))"
+      ],
+      "doc": "The character loses his title because the title slot was emptied or given away.",
+      "src": "aemter.c:1051"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "swapped",
+      "actions": [
+        "f166 = role"
+      ],
+      "doc": "Each of the two holders takes the role of the other slot. +0x167 is not updated.",
+      "src": "aemter.c:1391"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "released-all",
+      "actions": [
+        "f166 = 0",
+        "f169 = 0",
+        "f168 = 0"
+      ],
+      "doc": "The title bits in +0x1cc are not touched.",
+      "src": "aemter.c:1529"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "released-application",
+      "actions": [
+        "f168 = 0"
+      ],
+      "doc": "A blocked character stops being an applicant but keeps office and council seat.",
+      "src": "aemter.c:1584"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "daily-sync",
+      "actions": [
+        "f168 = 0"
+      ],
+      "doc": "Sent as an attribute change for every character with a nonzero byte.",
+      "src": "0x004ea404"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "nominated",
+      "actions": [
+        "bits |= role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000)"
+      ],
+      "doc": "The character is marked as nominee for the title of this year.",
+      "src": "amt_NominateSpecialOfficeCandidates.c:109"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "nominations-cleared",
+      "actions": [
+        "bits &= ~0x1c000"
+      ],
+      "doc": "One of the three bits is cleared on all characters when the title is assigned, or by amt_AssignSpecialOffices when no ruler exists.",
+      "src": "aemter.c:1154"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "ruler-created",
+      "actions": [
+        "bits |= role == 0x26 ? 0x1000 : 0x2000"
+      ],
+      "doc": "The new ruler is marked as holder of ruler office 0x26 or 0x27.",
+      "src": "amt_InitRulerEntity.c:67"
+    },
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "support-used",
+      "actions": [
+        "bits |= 0x80000"
+      ],
+      "doc": "The office support privilege is marked as used so it cannot be used again.",
+      "src": "amt_ApplyOfficeSupportEffect.c:46"
+    }
+  ],
+  "notes": [
+    "Bit map of +0x1cc as used in this slice: 0x40, 0x80, 0x100 top city office of groups 4, 5, 6 (roles 0xf, 0x15, 0x1b). 0x200, 0x400, 0x800 titles 0x23, 0x24, 0x25. 0x1000, 0x2000 rulers 0x26, 0x27. 0x4000, 0x8000, 0x10000 nominated for title 0x23, 0x24, 0x25. 0x80000 office support privilege used.",
+    "amt_InitOfficeHolders sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.",
+    "Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.",
+    "No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.",
+    "amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcRoleFavor (Gold only) uses the same order.",
+    "amt_ProcessPrivilegeIncome pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the role level (cm_RequestModifyHealth)."
+  ]
+}

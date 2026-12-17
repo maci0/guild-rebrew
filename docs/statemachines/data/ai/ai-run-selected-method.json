@@ -1,0 +1,171 @@
+{
+  "id": "ai-run-selected-method",
+  "title": "Execute the stored method and book its effects",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "ai_RunSelectedMethod calls the run routine of the stored method. On success it lowers the character's drives by half of the effect values of the goal method and of the executed method, raises drive 0xd by 500 (goal reached) or 250 (only a prerequisite done), and restores the executed method's working effect table. When the entity belongs to the same relationship as the published feud target, byte attribute 0x215 records the outcome.",
+  "sources": [
+    {
+      "function": "ai_RunSelectedMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495690",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "saved_method",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "doc": "Method to execute, 0 when none is stored.",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "name": "current_method",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "doc": "Goal method the plan belongs to.",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "name": "run_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The run routine exists and returned nonzero."
+    },
+    {
+      "name": "watched",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_FeudTargetEntity is set and its field +4 equals the entity's relationship_id."
+    },
+    {
+      "name": "attr215",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to entity attribute 0x215 when watched: 1 prerequisite done, 2 goal done, 3 nothing done.",
+      "values": {
+        "0": "not written",
+        "1": "1 prerequisite executed",
+        "2": "2 goal executed",
+        "3": "3 failed"
+      }
+    },
+    {
+      "name": "drive_d_bonus",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount added to drive 0xd."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a method ran."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunSelectedMethod(entity)",
+      "doc": "Called by ai_UpdateEntityTurn after a new plan was stored."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "Plan stored",
+      "doc": "The entity holds a method id and two order records."
+    },
+    {
+      "id": "goal-done",
+      "label": "Goal method executed",
+      "doc": "The character did exactly what it wanted. Its drives drop by half of the method's effects and drive 0xd gets the full bonus."
+    },
+    {
+      "id": "step-done",
+      "label": "Prerequisite executed",
+      "doc": "The character did a preparatory step (for example bought the item it needs). Drive 0xd gets half the bonus."
+    },
+    {
+      "id": "failed",
+      "label": "Nothing executed",
+      "doc": "No method stored, no run routine, or the run routine refused."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "goal-done",
+      "event": "run",
+      "guard": "saved_method != 0 && run_ok && current_method == saved_method",
+      "actions": [
+        "drive_d_bonus = 500",
+        "attr215 = watched ? 2 : 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_AppendDesireDelta",
+        "cm_SendChangeDesire",
+        "cm_RequestChangeAttribute"
+      ],
+      "returns": "1",
+      "doc": "The executed method is the goal itself.",
+      "src": "ai_RunSelectedMethod.c:45"
+    },
+    {
+      "from": "*",
+      "to": "step-done",
+      "event": "run",
+      "guard": "saved_method != 0 && run_ok",
+      "actions": [
+        "drive_d_bonus = 250",
+        "attr215 = watched ? 1 : 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_AppendDesireDelta",
+        "cm_SendChangeDesire",
+        "cm_RequestChangeAttribute"
+      ],
+      "returns": "1",
+      "doc": "The executed method only prepares the goal.",
+      "src": "ai_RunSelectedMethod.c:54"
+    },
+    {
+      "from": "*",
+      "to": "failed",
+      "event": "run",
+      "actions": [
+        "drive_d_bonus = 0",
+        "attr215 = watched ? 3 : 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "returns": "0",
+      "doc": "Nothing happened in the game world; only the outcome byte is updated for a watched entity.",
+      "src": "ai_RunSelectedMethod.c:73"
+    }
+  ],
+  "notes": [
+    "Run routines scale am_Methods[n].saved_effects before returning (for example ai_RunBeatUp, ai_RunSabotieren, the use object routines). ai_RunSelectedMethod applies saved_effects of the executed method and then copies effects back over saved_effects (0x20 bytes), so the scaling lasts for one run.",
+    "The second loop tests effects[i].type < 0xe but sends saved_effects[i] (ai_RunSelectedMethod.c:38).",
+    "What drive 0xd and attribute 0x215 are called in the game is not established from this file. The condition on ai_FeudTargetEntity suggests 0x215 reports to the feud logic what a family member of the feud target did last.",
+    "Run routines of this part are documented in the ai-run-* machines; ai-run-unconditional-methods collects those without any branch."
+  ]
+}

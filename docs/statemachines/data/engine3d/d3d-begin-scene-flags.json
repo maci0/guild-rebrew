@@ -1,0 +1,176 @@
+{
+  "id": "d3d-begin-scene-flags",
+  "title": "Frame start render switches (Gold)",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in g_633432 and g_5f9448 for later draw code.",
+  "stateVar": "g_633432 (fog), g_5f9448 (depth)",
+  "sources": [
+    {
+      "function": "d3d_BeginScene",
+      "file": "src/Develop/Units/d3/d3d_BeginScene.c",
+      "module": "GOLD",
+      "va": "0x004385a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fog_arg",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "First argument: the frame uses distance fog."
+    },
+    {
+      "name": "depth_arg",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Third argument (named light in the C text): the frame uses the depth buffer."
+    },
+    {
+      "name": "no_zwrite",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_63342e: depth writes are disabled globally."
+    },
+    {
+      "name": "fog",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_633432, the remembered fog switch."
+    },
+    {
+      "name": "depth",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_5f9448, the remembered depth switch."
+    },
+    {
+      "name": "zwrite",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Render state 0xe (D3DRENDERSTATE_ZWRITEENABLE) as set."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "d3d_BeginScene(fog, colour, depth)",
+      "doc": "The renderer starts a frame or a render pass."
+    }
+  ],
+  "initial": "plain",
+  "states": [
+    {
+      "id": "plain",
+      "label": "No fog, no depth",
+      "doc": "A flat pass such as 2D overlays: nothing fades with distance and draw order decides what is on top."
+    },
+    {
+      "id": "depth",
+      "label": "Depth only",
+      "doc": "A 3D pass without fog."
+    },
+    {
+      "id": "fog",
+      "label": "Fog only",
+      "doc": "Fog without depth testing. The code allows it. Whether any caller uses it is unknown."
+    },
+    {
+      "id": "fog-depth",
+      "label": "Fog and depth",
+      "doc": "The normal outdoor 3D pass: far objects fade into the fog colour and the depth buffer sorts the scene."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "fog-depth",
+      "event": "begin",
+      "guard": "fog_arg && depth_arg",
+      "actions": [
+        "fog = 1",
+        "depth = 1",
+        "zwrite = !no_zwrite"
+      ],
+      "calls": [
+        "BeginScene",
+        "SetTexture",
+        "SetRenderState",
+        "d3d_LogResultError"
+      ],
+      "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0.",
+      "src": "d3d_BeginScene.c:47"
+    },
+    {
+      "from": "*",
+      "to": "fog",
+      "event": "begin",
+      "guard": "fog_arg",
+      "actions": [
+        "fog = 1",
+        "depth = 0",
+        "zwrite = 0"
+      ],
+      "calls": [
+        "BeginScene",
+        "SetTexture",
+        "SetRenderState",
+        "d3d_LogResultError"
+      ],
+      "doc": "Fog is switched on, depth testing and depth writes are switched off.",
+      "src": "d3d_BeginScene.c:57"
+    },
+    {
+      "from": "*",
+      "to": "depth",
+      "event": "begin",
+      "guard": "depth_arg",
+      "actions": [
+        "fog = 0",
+        "depth = 1",
+        "zwrite = !no_zwrite"
+      ],
+      "calls": [
+        "BeginScene",
+        "SetTexture",
+        "SetRenderState",
+        "d3d_LogResultError"
+      ],
+      "doc": "Fog is switched off and the fog colour left as it was. The depth buffer is on.",
+      "src": "d3d_BeginScene.c:64"
+    },
+    {
+      "from": "*",
+      "to": "plain",
+      "event": "begin",
+      "actions": [
+        "fog = 0",
+        "depth = 0",
+        "zwrite = 0"
+      ],
+      "calls": [
+        "BeginScene",
+        "SetTexture",
+        "SetRenderState",
+        "d3d_LogResultError"
+      ],
+      "doc": "The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing.",
+      "src": "d3d_BeginScene.c:78"
+    }
+  ],
+  "notes": [
+    "Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.",
+    "Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.",
+    "Each failing call is logged through d3d_LogResultError with original line numbers 0x4cb to 0x4d5.",
+    "Readers of g_633432 and g_5f9448 are not covered by this machine."
+  ]
+}

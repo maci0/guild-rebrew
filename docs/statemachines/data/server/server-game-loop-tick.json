@@ -1,0 +1,398 @@
+{
+  "id": "server-game-loop-tick",
+  "title": "Server game loop pass (sync and clock)",
+  "level": 3,
+  "parent": "server-main-thread-phases",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "One pass of the server game loop. It forwards held sync commands once every connected slot has one, starts the clock when every slot reported ready, advances the game clock by one minute per tick interval, sends the clock to all clients, ends the round at hour 23 and then moves network data and executes queued commands.",
+  "stateVar": "srv_AllPlayersSynced, srv_NextSimulationTickTime",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "function": "sim_AdvanceGameClock",
+      "module": "SERVER",
+      "va": "0x100155c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "function": "sim_SetSyncParams",
+      "module": "SERVER",
+      "va": "0x10015690",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "function": "cm_ExSysMessage",
+      "module": "SERVER",
+      "va": "0x1000efb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "shutdown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_ShutdownRequested."
+    },
+    {
+      "name": "any_sync_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At least one connected slot has flag 0x40."
+    },
+    {
+      "name": "all_sync_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Every connected slot has flag 0x40."
+    },
+    {
+      "name": "all_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Every connected slot has flag 0x20."
+    },
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "GetTickCount() in ms."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_CurrentHour after the advance."
+    },
+    {
+      "name": "tick_ms",
+      "role": "input",
+      "type": "int",
+      "init": 770,
+      "doc": "cm_SimulationTickIntervalMs. System message 0x12 selects it from cm_GameSpeedTickMs."
+    },
+    {
+      "name": "put_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "srv_PutConnSCommand did not return -1."
+    },
+    {
+      "name": "io_fail",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_LoadBuf, ProcessSendData or cm_ProcessCommandQueue returned -1."
+    },
+    {
+      "name": "hold",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local phase_complete: some but not all slots hold a sync command."
+    },
+    {
+      "name": "synced",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_AllPlayersSynced."
+    },
+    {
+      "name": "next_tick",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "srv_NextSimulationTickTime."
+    },
+    {
+      "name": "minutes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Clock advances since the start."
+    },
+    {
+      "name": "year",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Increments of gm_CurrentYear."
+    },
+    {
+      "name": "forwards",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Passes that sent held sync commands back."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "Game loop pass",
+      "doc": "After Sleep(0x1e)."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Waiting for all players",
+      "value": "0",
+      "doc": "The game time stands still until every player is ready for the new round. srv_AllPlayersSynced is 0."
+    },
+    {
+      "id": "running",
+      "label": "Clock running",
+      "value": "1",
+      "doc": "The day goes on for all players. srv_AllPlayersSynced is 1."
+    },
+    {
+      "id": "sync-check",
+      "label": "Held sync commands",
+      "kind": "choice",
+      "doc": "The server looks at which clients have reached a common sync point."
+    },
+    {
+      "id": "gate",
+      "label": "Tick due?",
+      "kind": "choice",
+      "doc": "The server decides whether the game clock may move in this pass."
+    },
+    {
+      "id": "advance",
+      "label": "Advance clock",
+      "doc": "One more minute passes in the game, and every player is told the new time. Calls sim_AdvanceGameClock(&gm_CurrentYear, 0, 1, 0), then sends command 0x1e with the 14 byte clock to every connected slot.",
+      "kind": "choice",
+      "entry": [
+        "minutes++"
+      ]
+    },
+    {
+      "id": "io",
+      "label": "Network and commands",
+      "doc": "The server receives what the players did, sends out what is waiting and carries out the commands. Calls srv_LoadBuf, ProcessSendData and cm_ProcessCommandQueue.",
+      "kind": "choice",
+      "machine": "cm-server-process-command-queue"
+    },
+    {
+      "id": "stopped",
+      "label": "Returned",
+      "doc": "The server has followed the request to stop and the game loop is over. srv_ShutdownRequested was cleared.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "cleanup_and_exit",
+      "kind": "final",
+      "doc": "A command could not be queued or a client connection failed, which ends the server thread."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "stopped",
+      "event": "pass",
+      "guard": "shutdown",
+      "src": "server.c:657",
+      "doc": "The host game asked the server to stop, and the thread ends."
+    },
+    {
+      "from": "running",
+      "to": "stopped",
+      "event": "pass",
+      "guard": "shutdown",
+      "src": "server.c:657",
+      "doc": "The host game asked the server to stop, and the thread ends."
+    },
+    {
+      "from": "waiting",
+      "to": "sync-check",
+      "event": "pass",
+      "src": "server.c:666",
+      "doc": "A new pass starts while the clock is stopped."
+    },
+    {
+      "from": "running",
+      "to": "sync-check",
+      "event": "pass",
+      "src": "server.c:666",
+      "doc": "A new pass starts while the clock runs."
+    },
+    {
+      "from": "sync-check",
+      "to": "gate",
+      "guard": "any_sync_held && !all_sync_held",
+      "actions": [
+        "hold = 1"
+      ],
+      "src": "server.c:682",
+      "doc": "Only some clients have reached the sync point, so the clock is held until the rest arrive."
+    },
+    {
+      "from": "sync-check",
+      "to": "failed",
+      "guard": "any_sync_held && !put_ok",
+      "src": "server.c:695",
+      "doc": "A held sync command could not be returned to its client."
+    },
+    {
+      "from": "sync-check",
+      "to": "gate",
+      "guard": "any_sync_held",
+      "actions": [
+        "hold = 0",
+        "forwards++",
+        "any_sync_held = 0",
+        "all_sync_held = 0"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "Log \"Usefull Sync\". Flag 0x40 is cleared and the command stored at slot + 0x264154 is queued back to its own slot.",
+      "src": "server.c:692"
+    },
+    {
+      "from": "sync-check",
+      "to": "gate",
+      "actions": [
+        "hold = 0"
+      ],
+      "src": "server.c:676",
+      "doc": "No client waits at a sync point."
+    },
+    {
+      "from": "gate",
+      "to": "io",
+      "guard": "!synced && hold",
+      "src": "server.c:704",
+      "doc": "The clock stays stopped while some clients still wait at a sync point."
+    },
+    {
+      "from": "gate",
+      "to": "io",
+      "guard": "!synced && !all_ready",
+      "src": "server.c:717",
+      "doc": "The clock stays stopped until every client reported ready for the round."
+    },
+    {
+      "from": "gate",
+      "to": "advance",
+      "guard": "!synced",
+      "actions": [
+        "synced = 1",
+        "all_ready = 0",
+        "next_tick = now"
+      ],
+      "doc": "Flag 0x20 is cleared on every connected slot.",
+      "src": "server.c:721"
+    },
+    {
+      "from": "gate",
+      "to": "io",
+      "guard": "hold || next_tick > now",
+      "src": "server.c:730",
+      "doc": "It is not yet time for the next game minute, or clients wait at a sync point."
+    },
+    {
+      "from": "gate",
+      "to": "advance",
+      "src": "server.c:734",
+      "doc": "The tick interval has passed and one game minute goes by."
+    },
+    {
+      "from": "advance",
+      "to": "failed",
+      "guard": "!put_ok",
+      "src": "server.c:754",
+      "doc": "The new clock time could not be queued to a client."
+    },
+    {
+      "from": "advance",
+      "to": "io",
+      "guard": "hour >= 0x17",
+      "actions": [
+        "synced = 0",
+        "year++",
+        "next_tick += tick_ms"
+      ],
+      "calls": [
+        "srv_PutConnSCommand",
+        "sim_SetSyncParams"
+      ],
+      "doc": "Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6.",
+      "src": "server.c:761"
+    },
+    {
+      "from": "advance",
+      "to": "io",
+      "actions": [
+        "next_tick += tick_ms"
+      ],
+      "src": "server.c:791",
+      "doc": "A normal minute within the day. The next tick is scheduled."
+    },
+    {
+      "from": "io",
+      "to": "failed",
+      "guard": "io_fail",
+      "calls": [
+        "srv_LoadBuf",
+        "ProcessSendData",
+        "cm_ProcessCommandQueue"
+      ],
+      "src": "server.c:794",
+      "doc": "Network transfer or command execution failed."
+    },
+    {
+      "from": "io",
+      "to": "running",
+      "guard": "synced",
+      "calls": [
+        "srv_LoadBuf",
+        "ProcessSendData",
+        "cm_ProcessCommandQueue"
+      ],
+      "src": "server.c:814",
+      "doc": "The pass ends with the clock running."
+    },
+    {
+      "from": "io",
+      "to": "waiting",
+      "calls": [
+        "srv_LoadBuf",
+        "ProcessSendData",
+        "cm_ProcessCommandQueue"
+      ],
+      "src": "server.c:814",
+      "doc": "The pass ends with the clock stopped until all clients are ready."
+    }
+  ],
+  "notes": [
+    "Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (command.c:5588, command.c:5592).",
+    "The tick time comparison is unsigned in the code. The simulator compares signed 32 bit values.",
+    "After a round end srv_AllPlayersSynced is 0 again, so the next round starts only when every slot sent system message 1 again.",
+    "The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (command.c:5682). See ls-net-sync-flags in the loadsave slice.",
+    "SERVERDE sleeps 15 ms per pass."
+  ]
+}

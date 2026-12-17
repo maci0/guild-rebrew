@@ -1,0 +1,361 @@
+{
+  "id": "cut-death-cutscene",
+  "title": "Death of a family head (Tod)",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Plays the death scene and decides how the family goes on. A character with a still unused second chance can be brought back to life. Otherwise an heir takes over, or the game ends for this player.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c",
+      "function": "cut_PlayDeathCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e2b70",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "heir",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The dead person has at least one child on record."
+    },
+    {
+      "name": "second_chance",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of the entity flags is set and bit 2 is not: a return to life is prepared and has not been used."
+    },
+    {
+      "name": "accepts",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player answers yes when asked whether to use the second chance. He is only asked when there is an heir."
+    },
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player game."
+    },
+    {
+      "name": "alive",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person lives again with full health."
+    },
+    {
+      "name": "game_over",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The game of this player is over."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Scene starts",
+      "doc": "The planned death scene begins."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The current part of the scene has run its time."
+    },
+    {
+      "id": "right-click",
+      "label": "Right click",
+      "doc": "The player wants to skip the rest of the scene."
+    },
+    {
+      "id": "heir-chosen",
+      "label": "Heir chosen",
+      "doc": "The player has picked the next family head in the family tree."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Before the scene",
+      "doc": "The person has died, but nobody has seen the scene."
+    },
+    {
+      "id": "enter",
+      "label": "Deathbed",
+      "doc": "Three seconds of silence. The light matches the time of day."
+    },
+    {
+      "id": "monologue",
+      "label": "Last words",
+      "doc": "A speaker talks for eleven seconds."
+    },
+    {
+      "id": "fog",
+      "label": "Fog rises",
+      "doc": "Fog covers the picture within 825 ticks."
+    },
+    {
+      "id": "rest",
+      "label": "Silence in the fog",
+      "doc": "The fog stays for eleven and a half seconds."
+    },
+    {
+      "id": "bell",
+      "label": "Bell tolls",
+      "kind": "choice",
+      "doc": "The bell rings and the future of the family is decided."
+    },
+    {
+      "id": "ask",
+      "label": "Second chance?",
+      "doc": "The player is asked whether the dead person shall return."
+    },
+    {
+      "id": "ask-route",
+      "label": "Answer",
+      "kind": "choice",
+      "doc": "The answer decides between return and succession."
+    },
+    {
+      "id": "tree",
+      "label": "Family tree",
+      "doc": "The player chooses the heir who leads the family from now on."
+    },
+    {
+      "id": "end",
+      "label": "Scene ends",
+      "doc": "Picture and sound are cleaned up."
+    },
+    {
+      "id": "menu",
+      "label": "Game over",
+      "kind": "final",
+      "doc": "A message tells the player that the family has died out, and the main menu appears."
+    },
+    {
+      "id": "done",
+      "label": "Over",
+      "kind": "final",
+      "doc": "The town returns."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "enter",
+      "event": "start",
+      "calls": [
+        "cut_StartSceneCutscene",
+        "d3_InitSkyLayer"
+      ],
+      "src": "0x004e2c19",
+      "doc": "The scene opens with music and a blue sky."
+    },
+    {
+      "from": "enter",
+      "to": "monologue",
+      "event": "step",
+      "calls": [
+        "d3snd_QueueSoundIfAllowed"
+      ],
+      "src": "0x004e2c72",
+      "doc": "The speaker begins."
+    },
+    {
+      "from": "monologue",
+      "to": "fog",
+      "event": "step",
+      "src": "0x004e2cef",
+      "doc": "The last words are spoken."
+    },
+    {
+      "from": "fog",
+      "to": "rest",
+      "event": "step",
+      "calls": [
+        "d3_InterpolateSceneFog"
+      ],
+      "src": "0x004e2db4",
+      "doc": "The picture has vanished in the fog."
+    },
+    {
+      "from": "rest",
+      "to": "bell",
+      "event": "step",
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "src": "0x004e2dda",
+      "doc": "The silence ends."
+    },
+    {
+      "from": "enter",
+      "to": "bell",
+      "event": "right-click",
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "src": "0x004e2c62",
+      "doc": "The player skips the scene."
+    },
+    {
+      "from": "monologue",
+      "to": "bell",
+      "event": "right-click",
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "src": "0x004e2cf1",
+      "doc": "The player skips the scene."
+    },
+    {
+      "from": "fog",
+      "to": "rest",
+      "event": "right-click",
+      "calls": [
+        "d3_InterpolateSceneFog"
+      ],
+      "src": "0x004e2d13",
+      "doc": "The player cuts the rising fog short."
+    },
+    {
+      "from": "rest",
+      "to": "bell",
+      "event": "right-click",
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "src": "0x004e2dc2",
+      "doc": "The player cuts the silence short."
+    },
+    {
+      "from": "bell",
+      "to": "ask",
+      "guard": "heir && second_chance",
+      "calls": [
+        "gm_CountChildren",
+        "d2_ShowMessageBox"
+      ],
+      "src": "0x004e2e2a",
+      "doc": "There is an heir, but the dead person could also return."
+    },
+    {
+      "from": "bell",
+      "to": "tree",
+      "guard": "heir",
+      "calls": [
+        "gm_CountChildren",
+        "d2_RunStammbaumDialog"
+      ],
+      "src": "0x004e2e5e",
+      "doc": "There is an heir and no way back."
+    },
+    {
+      "from": "bell",
+      "to": "end",
+      "guard": "second_chance",
+      "actions": [
+        "alive = 1",
+        "second_chance = 0"
+      ],
+      "calls": [
+        "d2_ShowMessageBox",
+        "cm_RequestChangeAttribute",
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x004e2f02",
+      "doc": "Without an heir the second chance is used without asking."
+    },
+    {
+      "from": "bell",
+      "to": "menu",
+      "guard": "single",
+      "actions": [
+        "game_over = 1"
+      ],
+      "calls": [
+        "d2_ShowMessageBox",
+        "main_ExitToFrameHandler"
+      ],
+      "src": "0x004e2fb0",
+      "doc": "Nobody is left to carry on the name."
+    },
+    {
+      "from": "bell",
+      "to": "end",
+      "actions": [
+        "game_over = 1"
+      ],
+      "calls": [
+        "gm_LiquidateEntityAssets",
+        "d2_ShowMessageBox"
+      ],
+      "src": "0x004e2fc5",
+      "doc": "In a network game the property of the dead family is dissolved and the others play on."
+    },
+    {
+      "from": "ask",
+      "to": "ask-route",
+      "event": "step",
+      "src": "0x004e2e32",
+      "doc": "The player has answered."
+    },
+    {
+      "from": "ask-route",
+      "to": "end",
+      "guard": "accepts",
+      "actions": [
+        "alive = 1",
+        "second_chance = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x004e2ea5",
+      "doc": "The dead person returns with full health. This works only once."
+    },
+    {
+      "from": "ask-route",
+      "to": "tree",
+      "calls": [
+        "d2_RunStammbaumDialog"
+      ],
+      "src": "0x004e2e34",
+      "doc": "The player lets the dead rest."
+    },
+    {
+      "from": "tree",
+      "to": "end",
+      "event": "heir-chosen",
+      "src": "0x004e2e66",
+      "doc": "The heir takes over."
+    },
+    {
+      "from": "end",
+      "to": "done",
+      "event": "step",
+      "calls": [
+        "cut_FadeToBlack",
+        "cut_CleanupCutscene",
+        "msx_RestoreMusicIfAllowed"
+      ],
+      "src": "0x004e2fdc",
+      "doc": "The scene is put away and the music returns."
+    }
+  ],
+  "notes": [
+    "Calls and branches of the native code agree with the C body. Register moves and constants were not compared one by one.",
+    "What gives a character the second chance (entity flag bit 1) was not traced.",
+    "Whether the network player leaves the session after the liquidation is decided elsewhere and was not read."
+  ]
+}

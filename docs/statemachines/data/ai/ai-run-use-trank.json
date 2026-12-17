@@ -1,0 +1,211 @@
+{
+  "id": "ai-run-use-trank",
+  "title": "AI method 0x24 Use Trank (run)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Run callback of computer player method 0x24. It finds the item in the inventory, uses it through gm_UseSpecialObject and stores four scaled effect values in g_1009a64.",
+  "sources": [
+    {
+      "function": "ai_RunUseTrank",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
+      "module": "GOLDTL",
+      "va": "0x0049be10",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "item_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities finds the item named in args[1] in the entity inventory (entity+0x178)."
+    },
+    {
+      "name": "def_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupSpecialObject returns a definition."
+    },
+    {
+      "name": "use_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_UseSpecialObject returns 1."
+    },
+    {
+      "name": "effect_direction",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "doc": "Req.effect_direction after gm_UseSpecialObject. The function does not initialise it."
+    },
+    {
+      "name": "effect_scale_x2",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Twice the factor applied to am_MethodEffectValues[ctx[4]*37 + 0,2,4,6] * def[3]: 2 for +1.0, -1 for -0.5, 0 when the globals stay unchanged."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunUseTrank."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunUseTrank()",
+      "doc": "ai_RunSelectedMethod calls the run callback of method 0x24."
+    }
+  ],
+  "initial": "selected",
+  "states": [
+    {
+      "id": "selected",
+      "label": "Method 0x24 stored",
+      "doc": "The pick callback of method 0x24 is cm_StartUseTrank, outside this slice part."
+    },
+    {
+      "id": "r-item",
+      "label": "Item and definition present?",
+      "kind": "choice",
+      "doc": "The run step looks for the chosen object in the actor's inventory and for its special object definition."
+    },
+    {
+      "id": "r-use",
+      "label": "gm_UseSpecialObject",
+      "doc": "The character uses a potion (Trank) from its inventory. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2].",
+      "kind": "choice"
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "selected",
+      "to": "r-item",
+      "event": "run",
+      "actions": [
+        "run_ret = 0"
+      ],
+      "src": "ai_RunUseTrank.c:20",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "r-item",
+      "to": "run-failed",
+      "guard": "!item_found",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseTrank.c:28",
+      "doc": "The object is no longer in the actor's inventory, so nothing is used."
+    },
+    {
+      "from": "r-item",
+      "to": "run-failed",
+      "guard": "!def_found",
+      "calls": [
+        "gm_LookupSpecialObject"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseTrank.c:52",
+      "doc": "The object has no special object definition, so nothing is used."
+    },
+    {
+      "from": "r-item",
+      "to": "r-use",
+      "src": "ai_RunUseTrank.c:32",
+      "doc": "Object and definition are present, so the actor uses the object."
+    },
+    {
+      "from": "r-use",
+      "to": "run-failed",
+      "guard": "!use_ok",
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseTrank.c:52",
+      "doc": "The object could not be used, so the action fails."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "guard": "effect_direction == 1",
+      "actions": [
+        "run_ret = 0x24",
+        "effect_scale_x2 = 2"
+      ],
+      "returns": "0x24",
+      "src": "ai_RunUseTrank.c:37",
+      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "guard": "effect_direction == -1",
+      "actions": [
+        "run_ret = 0x24",
+        "effect_scale_x2 = -1"
+      ],
+      "returns": "0x24",
+      "src": "ai_RunUseTrank.c:44",
+      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "actions": [
+        "run_ret = 0x24",
+        "effect_scale_x2 = 0"
+      ],
+      "returns": "0x24",
+      "src": "ai_RunUseTrank.c:49",
+      "doc": "The object was used without a reported direction. The action still counts as executed."
+    },
+    {
+      "from": "run-ok",
+      "to": "r-item",
+      "event": "run",
+      "actions": [
+        "run_ret = 0"
+      ],
+      "src": "ai_RunUseTrank.c:20",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "run-failed",
+      "to": "r-item",
+      "event": "run",
+      "actions": [
+        "run_ret = 0"
+      ],
+      "src": "ai_RunUseTrank.c:20",
+      "doc": "The decision loop executes the stored method for the entity."
+    }
+  ],
+  "notes": [
+    "ai_RunUseTrank exists in GOLDTL and GOLDDETL only. Its body equals ai_RunUseParfuem apart from the return value and the output global."
+  ]
+}

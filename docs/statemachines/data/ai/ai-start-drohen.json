@@ -1,0 +1,262 @@
+{
+  "id": "ai-start-drohen",
+  "title": "AI method 0x28 Drohen (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x28: threaten someone (Drohen). Entities without a residence first get one through a sub-method, a residence without object 0x15 buys it, and with a target chosen a failed skill roll delegates to a preparation sub-method.",
+  "sources": [
+    {
+      "function": "ai_StartDrohen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartDrohen.c",
+      "module": "GOLDTL",
+      "va": "0x0049c880",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+0x170 is set."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "flag_4",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of the byte at entity+0x1e8 (needed by kind 3 entities)."
+    },
+    {
+      "name": "has_0x15",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The residence contains object 0x15."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Return value of ai_SelectBestMethod(0x28, ...)."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectDrohenTarget returns nonzero."
+    },
+    {
+      "name": "roll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() + gm_CalcSkillDuelScore(actor, target, 4) >= 1.0."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartDrohen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartDrohen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-a2",
+      "label": "a2 == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-home",
+      "label": "Residence and object 0x15?",
+      "kind": "choice",
+      "doc": "Threatening is done from the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 4 instead."
+    },
+    {
+      "id": "c-target",
+      "label": "Target chosen?",
+      "kind": "choice",
+      "doc": "The victim is chosen and the actor's skill is measured against it."
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate to sub-method",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x28 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-a2",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartDrohen.c:14",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-a2",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartDrohen.c:14",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-a2",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartDrohen.c:14",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-a2",
+      "to": "rejected",
+      "guard": "a2 != 0",
+      "returns": "0",
+      "src": "ai_StartDrohen.c:94",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-a2",
+      "to": "c-home",
+      "src": "ai_StartDrohen.c:27",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!has_home && !kind3",
+      "doc": "Request {type 5, a 4, b 1} with request code 1: get a residence.",
+      "src": "ai_StartDrohen.c:35"
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "kind3 && !flag_4",
+      "returns": "0",
+      "doc": "A character of kind 3 cannot threaten anyone without flag bit 4, which stands in for a residence with object 0x15. See lines 42 and 47.",
+      "src": "ai_StartDrohen.c:43"
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "has_home && !kind3 && !has_0x15",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1}, request code 1.",
+      "src": "ai_StartDrohen.c:59"
+    },
+    {
+      "from": "c-home",
+      "to": "c-target",
+      "src": "ai_StartDrohen.c:68",
+      "doc": "The actor is equipped and chooses a victim."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_ok",
+      "calls": [
+        "ai_SelectDrohenTarget"
+      ],
+      "returns": "0",
+      "src": "ai_StartDrohen.c:69",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-target",
+      "to": "selected",
+      "guard": "roll_ok",
+      "actions": [
+        "ret = 0x28"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01"
+      ],
+      "returns": "0x28",
+      "src": "ai_StartDrohen.c:92",
+      "doc": "The skill roll succeeds, so the threat itself is selected."
+    },
+    {
+      "from": "c-target",
+      "to": "c-sub",
+      "doc": "Request {type 4, a 3, b 1, f 0.0} with request code 0.",
+      "src": "ai_StartDrohen.c:83"
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The character first gets what it lacks: a residence, object 0x15 or, after a failed skill roll, a preparation for the threat. The records are copied at lines 37, 61 or 85.",
+      "src": "ai_StartDrohen.c:36"
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartDrohen.c:40",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    }
+  ]
+}

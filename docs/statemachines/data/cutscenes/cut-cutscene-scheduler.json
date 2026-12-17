@@ -1,0 +1,290 @@
+{
+  "id": "cut-cutscene-scheduler",
+  "title": "Cutscene queue scheduler",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "lifecycle",
+  "summary": "Follows one entry of the queue of 96 planned cutscenes (Prozess, Duell, Hinrichtung, Auktion and so on) from planning to removal. cut_UpdateCutscenes visits every entry once per frame while the player is in the world view. From 60 minutes before the due time the owning machine checks that everybody is free, may postpone or cancel the event, and at the due time the cutscene is played and its entry released.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c",
+      "function": "cut_UpdateCutscenes",
+      "module": "GOLDTL",
+      "va": "0x004e6650",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cutscene.c",
+      "function": "cut_FreeCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e6b10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "0": "no special handling",
+        "1": "played by the round change instead of the clock",
+        "2": "must run on the owner even if no local player takes part",
+        "4": "already running",
+        "32": "widescreen scene",
+        "128": "human participants are locked to this event"
+      },
+      "doc": "Flag byte +0x26 of the queue entry."
+    },
+    {
+      "name": "is_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The local player owns (hosts) the event and therefore decides about it. In a single player game an entry without owner is given to the local player first."
+    },
+    {
+      "name": "ready",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "values": {
+        "-1": "the owner had to be replaced",
+        "0": "a participant is busy in another cutscene",
+        "1": "everybody can attend"
+      },
+      "doc": "Answer of cut_CutsceneReady, which asks whether all participants can attend."
+    },
+    {
+      "name": "check_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Result of the check function registered for the event type, for example cut_NotifyProzess for a trial. 0 means the event has lost its point."
+    },
+    {
+      "name": "has_check",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The event type has a check function. Hinrichtung, Prozess and most others have one, the bankruptcy scene and the office session do not."
+    },
+    {
+      "name": "locked_here",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The local player takes part, the entry has flag 128, and the player record already names this cutscene."
+    },
+    {
+      "name": "late_hour",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The postponed time falls at or after 22:00, so the event would take place at night."
+    },
+    {
+      "name": "invited",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entry field +0x28. Set through the network once the event was announced to the participants."
+    },
+    {
+      "name": "delay",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "Minutes by which the event was postponed in total."
+    }
+  ],
+  "events": [
+    {
+      "id": "hour-before",
+      "label": "60 minutes before due",
+      "doc": "The game clock passes the moment one hour before the planned time."
+    },
+    {
+      "id": "due",
+      "label": "Due time reached",
+      "doc": "The game clock passes the planned time of the event."
+    },
+    {
+      "id": "played",
+      "label": "Scene finished",
+      "doc": "The cutscene has ended and the player is back in the world."
+    }
+  ],
+  "initial": "planned",
+  "states": [
+    {
+      "id": "planned",
+      "label": "Planned",
+      "doc": "The event is in the calendar and nobody has to do anything yet."
+    },
+    {
+      "id": "owner-check",
+      "label": "Checking participants",
+      "kind": "choice",
+      "doc": "The host machine asks whether everybody can attend and whether the event still makes sense."
+    },
+    {
+      "id": "invited-state",
+      "label": "Announced",
+      "doc": "The participants know about the event and the game waits for the planned time."
+    },
+    {
+      "id": "due-check",
+      "label": "Deciding at the due time",
+      "kind": "choice",
+      "doc": "The time has come and each machine decides whether it has to show or compute this event."
+    },
+    {
+      "id": "running",
+      "label": "Playing",
+      "machine": "cut-execute-cutscene",
+      "doc": "The scene is on screen, or is computed without being shown."
+    },
+    {
+      "id": "removed",
+      "label": "Removed",
+      "kind": "final",
+      "doc": "The entry is empty and can be used for a new event."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "planned",
+      "to": "owner-check",
+      "event": "hour-before",
+      "guard": "is_owner && (flags & 5) == 0 && invited == 0",
+      "calls": [
+        "cut_CutsceneReady"
+      ],
+      "src": "cut_UpdateCutscenes.c:62",
+      "doc": "One hour before the event the hosting machine starts the attendance check."
+    },
+    {
+      "from": "owner-check",
+      "to": "planned",
+      "guard": "ready == -1",
+      "actions": [
+        "delay = delay + 5 + (late_hour ? 540 : 0)"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "cut_UpdateCutscenes.c:65",
+      "doc": "The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later."
+    },
+    {
+      "from": "owner-check",
+      "to": "planned",
+      "guard": "ready == 0",
+      "actions": [
+        "delay = delay + 30 + (late_hour ? 540 : 0)"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "cut_UpdateCutscenes.c:72",
+      "doc": "Somebody is still busy in another scene. The event moves by half an hour, and by nine more hours if that would be at night."
+    },
+    {
+      "from": "owner-check",
+      "to": "removed",
+      "guard": "has_check && check_ok == 0",
+      "calls": [
+        "cm_RequestRemoveCutscene"
+      ],
+      "src": "cut_UpdateCutscenes.c:79",
+      "doc": "The event has lost its point, for example because the defendant died. It is cancelled on all machines."
+    },
+    {
+      "from": "owner-check",
+      "to": "invited-state",
+      "actions": [
+        "invited = 1"
+      ],
+      "src": "cut_UpdateCutscenes.c:79",
+      "doc": "Everybody can attend, so the event stays on the calendar."
+    },
+    {
+      "from": "planned",
+      "to": "due-check",
+      "event": "due",
+      "guard": "(flags & 5) == 0",
+      "src": "cut_UpdateCutscenes.c:91",
+      "doc": "The time has come on a machine that does not host the event, or the host check was never needed."
+    },
+    {
+      "from": "invited-state",
+      "to": "due-check",
+      "event": "due",
+      "src": "cut_UpdateCutscenes.c:91",
+      "doc": "The planned time of an announced event is reached."
+    },
+    {
+      "from": "due-check",
+      "to": "running",
+      "guard": "has_check == 0",
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "cut_UpdateCutscenes.c:87",
+      "doc": "Event types without a check are always played when their time comes."
+    },
+    {
+      "from": "due-check",
+      "to": "running",
+      "guard": "locked_here && (flags & 0x80) != 0",
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "cut_UpdateCutscenes.c:97",
+      "doc": "The local player is bound to this event and has to watch it."
+    },
+    {
+      "from": "due-check",
+      "to": "running",
+      "guard": "is_owner && (flags & 2) != 0",
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "cut_UpdateCutscenes.c:104",
+      "doc": "Nobody here takes part, but the host must work out the result."
+    },
+    {
+      "from": "due-check",
+      "to": "removed",
+      "calls": [
+        "cut_FreeCutscene"
+      ],
+      "src": "cut_UpdateCutscenes.c:110",
+      "doc": "The event does not concern this machine, so it is dropped without being shown."
+    },
+    {
+      "from": "running",
+      "to": "removed",
+      "event": "played",
+      "calls": [
+        "cut_FreeCutscene"
+      ],
+      "src": "cut_UpdateCutscenes.c:116",
+      "doc": "The event is over and its calendar entry is released."
+    }
+  ],
+  "notes": [
+    "The model shows one entry. The real function handles all 96 entries in one call.",
+    "An entry with field +4 (done) already set starts 60 minutes early, because line 113 compares with the shifted time. This field can also be set over the network; that path is not modelled.",
+    "Who sets field +0x28 was not traced. The model sets it directly after a successful check."
+  ]
+}

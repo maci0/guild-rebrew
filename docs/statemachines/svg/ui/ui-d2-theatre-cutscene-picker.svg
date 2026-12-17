@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 723 671" width="723" height="671" role="img" aria-labelledby="t d" data-machine="ui-d2-theatre-cutscene-picker" data-body="0 74 723 597">
+<title id="t">Theatre cutscene picker (test menu)</title><desc id="d">List form misc\theatre with ten entries that each trigger one cutscene or city event for testing. Only the duel entry closes the form; every other entry leaves it open for another pick.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="723" height="671" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 2 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Theatre cutscene picker (test menu)</text>
+<line class="fa-rule" x1="24" y1="66" x2="345.5" y2="66"/><line class="fa-rule" x1="377.5" y1="66" x2="699" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="361.5" cy="66.0" r="7"/><circle cx="361.5" cy="66.0" r="2.4"/><line x1="368.5" y1="66.0" x2="371.5" y2="66.0"/><line x1="366.4" y1="70.9" x2="368.6" y2="73.1"/><line x1="361.5" y1="73.0" x2="361.5" y2="76.0"/><line x1="356.6" y1="70.9" x2="354.4" y2="73.1"/><line x1="354.5" y1="66.0" x2="351.5" y2="66.0"/><line x1="356.6" y1="61.1" x2="354.4" y2="58.9"/><line x1="361.5" y1="59.0" x2="361.5" y2="56.0"/><line x1="366.4" y1="61.1" x2="368.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,528.0 C40.0,528.0 62.0,528.0 84.0,528.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,528.0 C40.0,528.0 62.0,528.0 84.0,528.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M336.0,535.0 C358.0,563.0 369.0,563.0 384.3,563.0 C399.5,563.0 419.0,563.0 438.5,563.0 C458.0,563.0 477.5,563.0 492.8,563.0 C508.0,563.0 519.0,563.0 541.0,535.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M336.0,535.0 C358.0,563.0 369.0,563.0 384.3,563.0 C399.5,563.0 419.0,563.0 438.5,563.0 C458.0,563.0 477.5,563.0 492.8,563.0 C508.0,563.0 519.0,563.0 541.0,535.0"/>
+<rect class="fa-lbg" x="421.0" y="552.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="438.5" y="566.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M203.4,506.0 C203.4,496.0 206.7,493.0 210.0,493.0 C213.3,493.0 216.6,496.0 216.6,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M203.4,506.0 C203.4,496.0 206.7,493.0 210.0,493.0 C213.3,493.0 216.6,496.0 216.6,506.0"/>
+<rect class="fa-lbg" x="151.5" y="456.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="470.0" text-anchor="middle">pick-hochzeit</text>
+<text class="fa-ac" x="210.0" y="484.0" text-anchor="middle">/ lastType = 6 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M190.1,506.0 C190.1,442.0 200.1,439.0 210.0,439.0 C219.9,439.0 229.9,442.0 229.9,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.1,506.0 C190.1,442.0 200.1,439.0 210.0,439.0 C219.9,439.0 229.9,442.0 229.9,506.0"/>
+<rect class="fa-lbg" x="151.5" y="402.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="416.0" text-anchor="middle">pick-tod</text>
+<text class="fa-ac" x="210.0" y="430.0" text-anchor="middle">/ lastType = 8 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M176.8,506.0 C176.8,388.0 193.4,385.0 210.0,385.0 C226.6,385.0 243.2,388.0 243.2,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M176.8,506.0 C176.8,388.0 193.4,385.0 210.0,385.0 C226.6,385.0 243.2,388.0 243.2,506.0"/>
+<rect class="fa-lbg" x="151.5" y="348.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="362.0" text-anchor="middle">pick-pleite</text>
+<text class="fa-ac" x="210.0" y="376.0" text-anchor="middle">/ lastType = 9 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M163.6,506.0 C163.6,334.0 186.8,331.0 210.0,331.0 C233.2,331.0 256.4,334.0 256.4,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M163.6,506.0 C163.6,334.0 186.8,331.0 210.0,331.0 C233.2,331.0 256.4,334.0 256.4,506.0"/>
+<rect class="fa-lbg" x="149.5" y="294.0" width="121" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="308.0" text-anchor="middle">pick-hinrichtung</text>
+<text class="fa-ac" x="210.0" y="322.0" text-anchor="middle">/ lastType = 5 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M150.3,506.0 C150.3,280.0 180.2,277.0 210.0,277.0 C239.8,277.0 269.7,280.0 269.7,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M150.3,506.0 C150.3,280.0 180.2,277.0 210.0,277.0 C239.8,277.0 269.7,280.0 269.7,506.0"/>
+<rect class="fa-lbg" x="148.5" y="240.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="254.0" text-anchor="middle">pick-pacht</text>
+<text class="fa-ac" x="210.0" y="268.0" text-anchor="middle">/ lastType = 10 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M137.1,506.0 C137.1,226.0 173.5,223.0 210.0,223.0 C246.5,223.0 282.9,226.0 282.9,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M137.1,506.0 C137.1,226.0 173.5,223.0 210.0,223.0 C246.5,223.0 282.9,226.0 282.9,506.0"/>
+<rect class="fa-lbg" x="151.5" y="186.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="200.0" text-anchor="middle">pick-geburt</text>
+<text class="fa-ac" x="210.0" y="214.0" text-anchor="middle">/ lastType = 7 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M123.8,506.0 C123.8,172.0 166.9,169.0 210.0,169.0 C253.1,169.0 296.2,172.0 296.2,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M123.8,506.0 C123.8,172.0 166.9,169.0 210.0,169.0 C253.1,169.0 296.2,172.0 296.2,506.0"/>
+<rect class="fa-lbg" x="148.5" y="132.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="146.0" text-anchor="middle">pick-pest</text>
+<text class="fa-ac" x="210.0" y="160.0" text-anchor="middle">/ lastType = 89 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M110.5,506.0 C110.5,118.0 160.3,115.0 210.0,115.0 C259.7,115.0 309.5,118.0 309.5,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M110.5,506.0 C110.5,118.0 160.3,115.0 210.0,115.0 C259.7,115.0 309.5,118.0 309.5,506.0"/>
+<rect class="fa-lbg" x="148.5" y="78.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="92.0" text-anchor="middle">pick-brand</text>
+<text class="fa-ac" x="210.0" y="106.0" text-anchor="middle">/ lastType = 78 …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M97.3,506.0 C97.3,64.0 153.6,61.0 210.0,61.0 C266.4,61.0 322.7,64.0 322.7,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M97.3,506.0 C97.3,64.0 153.6,61.0 210.0,61.0 C266.4,61.0 322.7,64.0 322.7,506.0"/>
+<rect class="fa-lbg" x="148.5" y="24.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="210.0" y="38.0" text-anchor="middle">pick-sturm</text>
+<text class="fa-ac" x="210.0" y="52.0" text-anchor="middle">/ lastType = 80 …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M336.0,521.0 C358.0,521.0 398.3,521.0 438.5,521.0 C478.8,521.0 519.0,521.0 541.0,521.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M336.0,521.0 C358.0,521.0 398.3,521.0 438.5,521.0 C478.8,521.0 519.0,521.0 541.0,521.0"/>
+<rect class="fa-lbg" x="380.0" y="503.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="438.5" y="517.0" text-anchor="middle">pick-duell</text>
+<text class="fa-ac" x="438.5" y="531.0" text-anchor="middle">/ lastType = 4 …</text>
+</g>
+<circle class="fa-dot" cx="32" cy="528" r="6"/>
+<g class="fa-state fa-initial" data-id="open">
+<rect x="84" y="506" width="252" height="44" rx="22"/>
+<text x="210" y="533" text-anchor="middle">Form open with ten entries</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="541" y="506" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="544.5" y="509.5" width="151" height="37" rx="18.5"/>
+<text x="620" y="533" text-anchor="middle">Form destroyed</text>
+</g>
+</g></svg>

@@ -1,0 +1,152 @@
+{
+  "id": "ui-d2-produktion-stock-slot",
+  "title": "Produktion stock grid slot",
+  "level": 4,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile.",
+  "stateVar": "d2_StockUiSlots[i].x0",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c",
+      "function": "d2_UpdateProduktionSlotGrid",
+      "module": "GOLDTL",
+      "va": "0x00597bb0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c",
+      "function": "d2_SyncWareProduktionSlotGrid",
+      "module": "GOLDTL",
+      "va": "0x00595e20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c",
+      "function": "d2_ResetBuildingUiSlots",
+      "module": "GOLDTL",
+      "va": "0x00594340",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stored",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The storage query (container ep+0x14, filter 5) returns an item of this slot's type, or for a free slot a type that has no slot yet."
+    },
+    {
+      "name": "slider",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 99,
+      "doc": "Value of the slot's control (x10) when that control has kind 0x41."
+    },
+    {
+      "name": "pending",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value of d2_UpdateProduktionSlotGrid: some slot has a kind 0x41 control with a nonzero value."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateProduktionSlotGrid()",
+      "doc": "One grid refresh."
+    },
+    {
+      "id": "sync",
+      "label": "d2_SyncWareProduktionSlotGrid()",
+      "doc": "The ware grid sync, which also releases slots."
+    },
+    {
+      "id": "reset",
+      "label": "d2_ResetBuildingUiSlots()",
+      "doc": "Dialog setup."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 Free",
+      "value": "0",
+      "doc": "x0 is 0: the tile is unused and may be claimed by a new item type."
+    },
+    {
+      "id": "claimed",
+      "label": "Item type id",
+      "doc": "x0 holds the Objekt type. x30 is the stored amount (gm_GetMsgField) and x34 the capacity (gm_GetStorageSlotCapacity)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "claimed",
+      "event": "refresh",
+      "guard": "stored",
+      "actions": [
+        "pending = slider != 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetMsgField",
+        "gm_GetStorageSlotCapacity"
+      ],
+      "doc": "x2c, x30 and x34 are zeroed, then the second loop fills x30 and x34.",
+      "src": "d2_UpdateProduktionSlotGrid.c:54"
+    },
+    {
+      "from": "claimed",
+      "to": "claimed",
+      "event": "refresh",
+      "actions": [
+        "pending = slider != 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetMsgField",
+        "gm_GetStorageSlotCapacity"
+      ],
+      "doc": "Refresh the stored amount and the capacity of the claimed type.",
+      "src": "d2_UpdateProduktionSlotGrid.c:70"
+    },
+    {
+      "from": "claimed",
+      "to": "free",
+      "event": "sync",
+      "guard": "!stored",
+      "actions": [
+        "pending = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "The type is no longer in storage: x0 is cleared.",
+      "src": "d2_SyncWareProduktionSlotGrid.c:119"
+    },
+    {
+      "from": "claimed",
+      "to": "free",
+      "event": "reset",
+      "actions": [
+        "pending = 0"
+      ],
+      "doc": "Dialog setup clears all 16 slots and sets their element ids to -1.",
+      "src": "d2_ResetBuildingUiSlots.c:85"
+    }
+  ],
+  "notes": [
+    "d2_UpdateProduktionSlotGrid never frees a slot. A slot whose type left the storage keeps its id and its last x30 and x34 until d2_SyncWareProduktionSlotGrid or the reset clears it.",
+    "A new type is dropped silently when all 16 slots are claimed (line 53).",
+    "The function also fills the four lane kinds g_778d4c[i].kind from a constant 17 by 4 table indexed by the byte ep+0x1c (line 34). That part is a pure lookup.",
+    "Only GOLDTL has a row for d2_UpdateProduktionSlotGrid (RELOC). d2_BuildProduktionSlotGrid claims slots in the same way and was not modelled."
+  ]
+}

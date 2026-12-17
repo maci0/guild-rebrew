@@ -1,0 +1,323 @@
+{
+  "id": "amt-zunft-master-selection",
+  "title": "Guild master selection (amt_calc_zuenfte)",
+  "level": 3,
+  "parent": "amt-council-office-reconcile",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Fills one guild master office (Zunftmeister, roles 0x1e to 0x21). It needs at least three buildings of the guild trade. If the guild house does not exist yet it orders its construction for the city. Otherwise the richest eligible building owner replaces the current master when richer.",
+  "sources": [
+    {
+      "function": "amt_calc_zuenfte",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eab40",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 28,
+      "max": 34,
+      "doc": "Office role passed in."
+    },
+    {
+      "name": "any_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The search for trade buildings returned at least one building."
+    },
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 64,
+      "doc": "Trade buildings with an owner and bit 1 of +0x5a clear."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 16,
+      "doc": "Distinct owners whose profession byte +0x164 lies in the range of the guild."
+    },
+    {
+      "name": "guild_house",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "none",
+        "1": "exists",
+        "2": "exists, bit 1 of +0x5a set"
+      },
+      "doc": "Whether the guild house (Zunfthaus) of this guild stands in town, and whether its bit 1 of byte +0x5a is set."
+    },
+    {
+      "name": "plot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A free building plot object was found."
+    },
+    {
+      "name": "richer_candidate",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A candidate is richer than the current master (or has wealth above 0 when there is none) and is not the master."
+    },
+    {
+      "name": "has_master",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The guild master seat currently has a holder."
+    },
+    {
+      "name": "trade_category",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Building category searched for members."
+    },
+    {
+      "name": "house_category",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Building category of the guild house."
+    },
+    {
+      "name": "house_proto",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Building prototype row built as guild house."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "guild house ordered",
+        "2": "no plot",
+        "3": "master appointed"
+      },
+      "doc": "What the call did: nothing, ordered the guild house, found no building plot, or appointed a guild master."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "amt_calc_zuenfte(kind)",
+      "doc": "The guild master seat of one guild is reviewed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No guild is being reviewed."
+    },
+    {
+      "id": "params",
+      "label": "Parameters by role",
+      "doc": "0x1e: trade 0xe, house 0x17, professions 0x22 to 0x27, prototype 0x38. 0x1f: 0x12, 0x18, 0x2e to 0x33, 0x3b. 0x20: 0x14, 0x19, 0x3a to 0x3f, 0x3e. 0x21: 0x15, 0x1a, 0x40 to 0x45, 0x41.",
+      "kind": "choice"
+    },
+    {
+      "id": "count",
+      "label": "Count buildings and candidates",
+      "kind": "choice",
+      "doc": "Counts the workshops of the guild's trade and their owners with a matching profession."
+    },
+    {
+      "id": "house",
+      "label": "Guild house",
+      "kind": "choice",
+      "doc": "Checks whether the guild already has its guild house."
+    },
+    {
+      "id": "build",
+      "label": "Order guild house",
+      "kind": "choice",
+      "doc": "The guild has members but no guild house, so the city is asked to build one."
+    },
+    {
+      "id": "select",
+      "label": "Compare wealth",
+      "kind": "choice",
+      "doc": "The richest member is compared with the current guild master."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "kind": "final",
+      "doc": "The review of this guild is finished."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "params",
+      "event": "run",
+      "actions": [
+        "outcome = 0"
+      ],
+      "doc": "The review of one guild starts.",
+      "src": "aemter.c:3943"
+    },
+    {
+      "from": "params",
+      "to": "done",
+      "guard": "kind < 0x1e || kind > 0x21",
+      "doc": "The office is not that of a guild master, so there is nothing to choose.",
+      "src": "aemter.c:3972"
+    },
+    {
+      "from": "params",
+      "to": "count",
+      "actions": [
+        "trade_category = kind == 0x1e ? 0xe : (kind == 0x1f ? 0x12 : (kind == 0x20 ? 0x14 : 0x15))",
+        "house_category = kind - 7",
+        "house_proto = kind == 0x1e ? 0x38 : (kind == 0x1f ? 0x3b : (kind == 0x20 ? 0x3e : 0x41))"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "The trade, guild house type and profession range of the guild are chosen from its office role.",
+      "src": "aemter.c:3943"
+    },
+    {
+      "from": "count",
+      "to": "done",
+      "guard": "!any_building",
+      "doc": "The town has no workshop of this trade, so there is no guild.",
+      "src": "aemter.c:3978"
+    },
+    {
+      "from": "count",
+      "to": "done",
+      "guard": "total < 3 || candidates == 0",
+      "doc": "Fewer than three workshops or no owner of the right profession: the guild is too small for a master.",
+      "src": "aemter.c:4002"
+    },
+    {
+      "from": "count",
+      "to": "house",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "The guild is large enough. Its guild house is looked for.",
+      "src": "aemter.c:4003"
+    },
+    {
+      "from": "house",
+      "to": "build",
+      "guard": "guild_house == 0",
+      "doc": "No guild house stands yet, so one is ordered before a master can be named.",
+      "src": "aemter.c:4004"
+    },
+    {
+      "from": "house",
+      "to": "done",
+      "guard": "guild_house == 2",
+      "doc": "The guild house exists but is flagged (meaning of the flag unknown, likely unfinished), so no master is named.",
+      "src": "aemter.c:4050"
+    },
+    {
+      "from": "house",
+      "to": "select",
+      "calls": [
+        "gm_CalcPersonWealth"
+      ],
+      "doc": "The guild house stands. The master is chosen by wealth.",
+      "src": "aemter.c:4052"
+    },
+    {
+      "from": "build",
+      "to": "done",
+      "guard": "plot_found",
+      "actions": [
+        "outcome = 1"
+      ],
+      "calls": [
+        "lc_GetBauplatzPrefix",
+        "d3_CollectUnusedSceneObjects",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw.",
+      "src": "aemter.c:4043"
+    },
+    {
+      "from": "build",
+      "to": "done",
+      "actions": [
+        "outcome = 2"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Text: amt_calc_zuenfte(): could not find a free place...",
+      "src": "aemter.c:4046"
+    },
+    {
+      "from": "select",
+      "to": "done",
+      "guard": "richer_candidate && has_master",
+      "actions": [
+        "outcome = 3"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "amt_NotifyOfficeLost",
+        "amt_NotifyOfficeAppointed"
+      ],
+      "doc": "A richer member replaces the current guild master. Players are told who lost and who got the office.",
+      "src": "aemter.c:4082"
+    },
+    {
+      "from": "select",
+      "to": "done",
+      "guard": "richer_candidate",
+      "actions": [
+        "outcome = 3"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "amt_NotifyOfficeAppointed"
+      ],
+      "doc": "The seat was empty and the richest member becomes guild master. Players are told.",
+      "src": "aemter.c:4087"
+    },
+    {
+      "from": "select",
+      "to": "done",
+      "doc": "The current guild master is still the richest member, so nothing changes.",
+      "src": "aemter.c:4080"
+    }
+  ],
+  "notes": [
+    "The candidate list holds at most 16 owners. The building scan stops once 16 candidates are collected, so total can undercount in large towns.",
+    "The appointment is a status 1 system command for the council slot of the role. The function does not wait for it.",
+    "The slot of the role is found by scanning slots 36 down to 0.",
+    "The meaning of bit 1 of building byte +0x5a is not established in this slice. Buildings with the bit set are ignored as members and a guild house with the bit set blocks the selection."
+  ]
+}

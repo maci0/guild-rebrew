@@ -1,0 +1,147 @@
+{
+  "id": "lb-entity-sync",
+  "title": "Lobby entry query",
+  "level": 4,
+  "parent": "lb-server-lobby-command-dispatch",
+  "subsystem": "lobby",
+  "kind": "sequence",
+  "summary": "Server handler of lobby request 5. The sender names a player id and gets that player's stored lobby record back. Only the sender receives the answer.",
+  "sources": [
+    {
+      "function": "lb_HandleEntitySync",
+      "module": "SERVER",
+      "va": "0x10014bf0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_game_or_leaving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A connection with the asked id exists."
+    },
+    {
+      "name": "reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nothing sent",
+        "1": "update sent to the lobby",
+        "2": "refusal sent to the sender"
+      },
+      "doc": "What the server sent in answer."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "lobby request 5",
+      "doc": "A client wants the current entry of one player, for example to fill its list after joining."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the dispatcher."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No query is being handled."
+    },
+    {
+      "id": "lookup",
+      "label": "Look up the player",
+      "doc": "The server searches its connections for the id.",
+      "kind": "choice"
+    },
+    {
+      "id": "answered",
+      "label": "Record sent",
+      "value": "1",
+      "doc": "The sender receives the 0x57 byte record of that player."
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "value": "2",
+      "doc": "The sender is told that the query failed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lookup",
+      "event": "request",
+      "doc": "A client wants to know the lobby entry of a player.",
+      "src": "lobbycommands.c:439"
+    },
+    {
+      "from": "lookup",
+      "to": "refused",
+      "guard": "in_game_or_leaving",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "src": "lobbycommands.c:441"
+    },
+    {
+      "from": "lookup",
+      "to": "answered",
+      "guard": "found",
+      "actions": [
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The player exists. Its record is copied into the answer.",
+      "src": "lobbycommands.c:460"
+    },
+    {
+      "from": "lookup",
+      "to": "refused",
+      "actions": [
+        "reply = 2"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "No player has this id, for example because it just left.",
+      "src": "lobbycommands.c:466"
+    },
+    {
+      "from": "answered",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:465"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:467"
+    }
+  ],
+  "notes": [
+    "The name lb_HandleEntitySync is inherited. The function deals with lobby player records, not game entities."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "meisterpruefung-trigger",
+  "title": "Meisterpruefung (master exam) trigger",
+  "level": 3,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "In the hourly character update gm_UpdateEntityAgingAndTraining lets non player craftsmen rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+  "sources": [
+    {
+      "function": "gm_UpdateEntityAgingAndTraining",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c",
+      "module": "GOLDTL",
+      "va": "0x00541ff0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 20,
+      "doc": "Character kind byte."
+    },
+    {
+      "name": "has_trade",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "stat_category is not 0: the character has a trade."
+    },
+    {
+      "name": "grade",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "gm_GetOppositeStatIndex of the trade level; must be 1 to 5 for a further exam."
+    },
+    {
+      "name": "exam_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch finds an action of kind 0x24 for this character."
+    },
+    {
+      "name": "trained",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CalcActionCompletionTime returned at least 1.0: the training for the next grade is complete."
+    },
+    {
+      "name": "ap",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "min": -8,
+      "max": 16,
+      "doc": "Action points of the character (+0x194); must not be negative."
+    },
+    {
+      "name": "exams",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Exams started."
+    }
+  ],
+  "events": [
+    {
+      "id": "hour",
+      "label": "gm_UpdateEntityAgingAndTraining(index)",
+      "doc": "Called per character from gm_ApplyHourlyEntityUpdates."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "Nothing is pending for this character."
+    },
+    {
+      "id": "check",
+      "label": "Ready for the exam?",
+      "kind": "choice",
+      "doc": "Only AI characters with a trade, finished training and no running exam qualify."
+    },
+    {
+      "id": "started",
+      "label": "Exam started",
+      "doc": "Action 0x24 was sent for the character and 4 action points were deducted. A debug text \"MeisterPruefung started: player_id beruf grad\" is formatted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "hour",
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established.",
+      "src": "gm_UpdateEntityAgingAndTraining.c:54"
+    },
+    {
+      "from": "started",
+      "to": "check",
+      "event": "hour",
+      "doc": "An hour has passed, and it is checked again whether the craftsman can take an exam.",
+      "src": "gm_UpdateEntityAgingAndTraining.c:54"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "kind == 6 || kind == 7 || kind >= 10",
+      "doc": "Human players take the exam by their own choice, and non person kinds are skipped.",
+      "src": "gm_UpdateEntityAgingAndTraining.c:111"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "!has_trade || exam_running || grade == 0 || grade >= 6 || !trained || ap < 0",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_CalcActionCompletionTime"
+      ],
+      "doc": "No trade, an exam already under way, the top grade reached, training not finished or no action points.",
+      "src": "gm_UpdateEntityAgingAndTraining.c:86"
+    },
+    {
+      "from": "check",
+      "to": "started",
+      "actions": [
+        "ap -= 4",
+        "exams++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "gm_ModifyHealth"
+      ],
+      "doc": "The exam action for the next grade is started.",
+      "src": "gm_UpdateEntityAgingAndTraining.c:91"
+    }
+  ],
+  "notes": [
+    "The call named gm_ModifyHealth(id, -4) takes 4 action points (+0x194).",
+    "The exam itself is an action of kind 0x24 in the actions slice.",
+    "Field +0x174 is set to 1 for player characters, and for other characters when they have a workplace or are of kind 1, 2, 4 or 5."
+  ]
+}

@@ -1,0 +1,952 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerHe.c",
+    "verdict": "part-of",
+    "machine": "action-slot-assignment",
+    "reason": "Clears a character's assignment on player command."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Command that creates a record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetHE.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Sends the state change packet 0x1d."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "cm_ExSetHE writes action_state from the packet mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunBardeEvent.c",
+    "verdict": "part-of",
+    "machine": "action-barde-event",
+    "reason": "GOLD edition of he_RunBardeEvent; same body, different includes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c",
+    "verdict": "part-of",
+    "machine": "action-captive-release-offer",
+    "reason": "GOLD edition; differs in one button value (selection 0 instead of 2)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunHireWorkerJob.c",
+    "verdict": "part-of",
+    "machine": "action-hire-worker-job",
+    "reason": "GOLD edition copy of he_RunHireWorkerJob.c. The two files differ only in the ADDRESS annotation (GOLD 0x00554570)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunTransport.c",
+    "verdict": "part-of",
+    "machine": "he-run-transport",
+    "reason": "GOLD edition copy of he_RunTransport (status STUB in GOLD); the machine he-run-transport covers the function."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
+    "verdict": "part-of",
+    "machine": "action-daily-routine-worker-flags"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c",
+    "verdict": "part-of",
+    "machine": "action-courtship",
+    "reason": "Supplies the eligibility codes that select the state 0 exits; not in the part 1 candidate list."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c",
+    "verdict": "part-of",
+    "machine": "action-daily-routine-worker-flags"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
+    "verdict": "part-of",
+    "machine": "action-death-pact-prompt"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AcceptDuell.c",
+    "verdict": "part-of",
+    "machine": "action-duell-cutscene",
+    "reason": "Sends state 2 to the kind 0x47 record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AddEventDeal.c",
+    "verdict": "part-of",
+    "machine": "he-tick-event-deals",
+    "reason": "Adds an entry with state 2 to he_EventDeals, the table that he_TickEventDeals steps."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocAction0x7f.c",
+    "verdict": "part-of",
+    "machine": "action-0x7f-offer"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocApTraitAction.c",
+    "verdict": "part-of",
+    "machine": "action-ap-trait",
+    "reason": "Create handler of kind 0x5f: duplicate check, clears the round counter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocBetriebsPruefung.c",
+    "verdict": "part-of",
+    "machine": "action-betriebs-pruefung",
+    "reason": "Create handler of kind 0x64, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocBuildingDamageEvent.c",
+    "verdict": "part-of",
+    "machine": "action-building-damage-event",
+    "reason": "Create handler of kind 0x58, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocDailyCouncilEvent.c",
+    "verdict": "part-of",
+    "machine": "action-daily-council-event",
+    "reason": "Create handler of action 0x86; schedules 17:00 and sends cm_SendSetHE(0)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocDiePlayer.c",
+    "verdict": "part-of",
+    "machine": "action-death-animation"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocGebaeudeBauen.c",
+    "verdict": "part-of",
+    "machine": "hausbau-action",
+    "reason": "Create handler of kind 0xd, whose run handler gm_HandleHausbau is that machine (slice game-rules). Rejects a second running house build and picks the building site."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocKillPlayer.c",
+    "verdict": "part-of",
+    "machine": "action-character-death",
+    "reason": "Create handler of kind 0x72: target and duplicate checks, field reset."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c",
+    "verdict": "part-of",
+    "machine": "action-level-training",
+    "reason": "Create handler of kind 0x5e."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocMultiActorAction.c",
+    "verdict": "part-of",
+    "machine": "he-run-umland-patrol",
+    "reason": "Create handler of kind 0x65: initial fields, due time and SetHE(0)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c",
+    "verdict": "part-of",
+    "machine": "action-plague-event",
+    "reason": "Create handler of kind 0x59."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c",
+    "verdict": "part-of",
+    "machine": "action-predigt",
+    "reason": "Create handler of kind 0x2b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocSmokeEffect.c",
+    "verdict": "part-of",
+    "machine": "he-run-timed-effect-action",
+    "reason": "Create handler of kind 0x76: sets the end time at +0xb4 or frees the record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c",
+    "verdict": "part-of",
+    "machine": "he-run-talent-boost",
+    "reason": "Create handler of kind 0x60: rejects a maxed talent or a second boost, sets the first due time."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AllocTransport.c",
+    "verdict": "part-of",
+    "machine": "he-run-transport",
+    "reason": "Create handler of kind 0xf."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c",
+    "verdict": "machine",
+    "machine": "action-slot-assignment",
+    "reason": "Native basis (SIZE_MISMATCH). Also feeds two cancel transitions of action-record-lifecycle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_BroadcastLeaderboard.c",
+    "verdict": "machine",
+    "machine": "action-0x79-leaderboard",
+    "reason": "Run handler of kind 0x79."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c",
+    "verdict": "machine",
+    "machine": "action-record-lifecycle",
+    "reason": "Owner check that writes action_state -2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c",
+    "verdict": "machine",
+    "machine": "action-record-lifecycle",
+    "reason": "Claims a free record and runs the create handler."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_CreateEventGfxInfo.c",
+    "verdict": "machine",
+    "machine": "action-event-gfx-marker",
+    "reason": "Creates the per-record info icon by kind."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_CreateGfxInfo.c",
+    "verdict": "part-of",
+    "machine": "action-event-gfx-marker",
+    "reason": "Allocates the marker entry."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c",
+    "verdict": "part-of",
+    "machine": "action-death-pact-prompt"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_DeclineDuell.c",
+    "verdict": "part-of",
+    "machine": "action-duell-cutscene",
+    "reason": "Sends state -1 to the kind 0x47 record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_DispatchEntityInteractReturn.c",
+    "verdict": "stateless",
+    "reason": "One-shot click handler: if the hovered character has bit 1 at +0x1b4 and the left button was clicked, it clears the script flag, sends one copy command and attaches the friedhof schlag script. No state compare across calls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_DispatchFlaggedEvents.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Round update dispatch pass for records with flag 0x10."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_DispatchZigeunerEvent.c",
+    "verdict": "machine",
+    "machine": "action-zigeuner-event-dispatch",
+    "reason": "If chain routing the effect number to six functions."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_FinishCourtAction.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Run handler of kind 45; it only calls he_FreeAction, which is the handler-frees step of the lifecycle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_FreeAction.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Releases a record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_FreeActionsByKind.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Re-runs the owner check on an estate transfer."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c",
+    "verdict": "lookup",
+    "reason": "Maps the kind of the first linked action (4, 149, 150, 151) to a return code and a progress fraction. Pure read."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",
+    "verdict": "part-of",
+    "machine": "action-daily-routine"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleAccidentOutcome.c",
+    "verdict": "stateless",
+    "reason": "Called once per accident with the victim's health as argument. Branches on that argument (dead, below half health, lighter), sends the matching commands and messages, and keeps nothing between calls. It reads only the house field of the passed action record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x2e.c",
+    "verdict": "machine",
+    "machine": "action-0x2e"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x4b.c",
+    "verdict": "machine",
+    "machine": "action-0x4b"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x82SkillModifier.c",
+    "verdict": "machine",
+    "machine": "action-0x82-skill-modifier"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleBeweiseSichtenRequest.c",
+    "verdict": "machine",
+    "machine": "action-request-mode-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleDeathPactPrompt.c",
+    "verdict": "machine",
+    "machine": "action-death-pact-prompt"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleDivorceRequest.c",
+    "verdict": "machine",
+    "machine": "action-request-mode-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleEntlassen.c",
+    "verdict": "machine",
+    "machine": "action-entlassen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleErpressungRequest.c",
+    "verdict": "machine",
+    "machine": "action-request-mode-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleExpelWorkersRequest.c",
+    "verdict": "machine",
+    "machine": "action-request-mode-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c",
+    "verdict": "machine",
+    "machine": "action-request-mode-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x17.c",
+    "verdict": "part-of",
+    "machine": "action-0x17-geheim-treffen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x52.c",
+    "verdict": "part-of",
+    "machine": "action-0x52-evt-kommentare"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x5d.c",
+    "verdict": "part-of",
+    "machine": "action-child-birth",
+    "reason": "Create handler of kind 0x5d, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x6bGedicht.c",
+    "verdict": "part-of",
+    "machine": "action-barde-event",
+    "reason": "Create handler of kind 0x6b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x6d.c",
+    "verdict": "part-of",
+    "machine": "action-city-population-event",
+    "reason": "Create handler of action 0x6d; sends the initial cm_SendSetHE(0)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x79Report.c",
+    "verdict": "part-of",
+    "machine": "action-0x79-leaderboard",
+    "reason": "Create handler of kind 0x79."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitAngriff.c",
+    "verdict": "part-of",
+    "machine": "action-angriff",
+    "reason": "Create handler of kind 0x49, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitDuellIntro.c",
+    "verdict": "part-of",
+    "machine": "action-duell-intro",
+    "reason": "Create handler of kind 0x46: sets the 2 hour deadline."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c",
+    "verdict": "part-of",
+    "machine": "action-dunkle-ecke",
+    "reason": "Create handler of action 0x74; seeds the counters, spawns the informant, sends mode 0 or -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitEntlassen.c",
+    "verdict": "part-of",
+    "machine": "action-entlassen",
+    "reason": "Create handler of kind 0x31."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitEvent0a0.c",
+    "verdict": "part-of",
+    "machine": "he-update-event0a0",
+    "reason": "Create handler of kind 0xa0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitEvent0a1.c",
+    "verdict": "part-of",
+    "machine": "he-update-event0a1",
+    "reason": "Create handler of kind 0xa1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungPassed.c",
+    "verdict": "part-of",
+    "machine": "action-meisterpruefung-passed",
+    "reason": "Create handler of kind 0x26; also writes -1 into the kind 0x25 record of the same house."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitPoliticians.c",
+    "verdict": "part-of",
+    "machine": "action-politicians",
+    "reason": "Create handler of kind 0x7a."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitSchutzgeld.c",
+    "verdict": "part-of",
+    "machine": "action-schutzgeld",
+    "reason": "Create handler of kind 0x62."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitSpionage.c",
+    "verdict": "part-of",
+    "machine": "he-run-spionage",
+    "reason": "Create handler of kind 0x18: chooses start state 0 (spy sent) or 4 (waiting), or cancels with -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_InitStreife.c",
+    "verdict": "part-of",
+    "machine": "he-update-robbery-action",
+    "reason": "Create handler of kind 0x43."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_LeaveActionStateUnchanged.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_LeaveBuildingActionUnchanged.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_LeaveZigeunerStateUnchanged.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyFriedhofEvent08.c",
+    "verdict": "stateless",
+    "reason": "Formats one message per language (switch on main_GetLanguage) and posts it with he_PostEntityMessage. No state is kept."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyFriedhofEvent0x414f.c",
+    "verdict": "stateless",
+    "reason": "Formats one message per language and posts it. No state is kept."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyHeimsuchung.c",
+    "verdict": "part-of",
+    "machine": "action-heimsuchung",
+    "reason": "Posts the Heimsuchung (haunting) message for that action."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyStorageTransfer.c",
+    "verdict": "stateless",
+    "reason": "Formats one message per language and posts it. No state is kept."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_OpenHelpEvents.c",
+    "verdict": "part-of",
+    "machine": "action-event-0x83-text-queue",
+    "reason": "Loads the help event table (tutorial ini file) that the kind 0x83 queue reads; called by he_OpenProfessionHelpEvents."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_OpenProfessionHelpEvents.c",
+    "verdict": "part-of",
+    "machine": "action-event-0x83-text-queue",
+    "reason": "Create handler of kind 0x83."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c",
+    "verdict": "machine",
+    "machine": "action-trade-cart-route-step",
+    "reason": "Also holds he_RunRouteSupervisor, the primary source of action-route-supervisor."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RedirectStreifeSelection.c",
+    "verdict": "machine",
+    "machine": "action-streife-redirect-scan"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterHandler.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Stores the create and run handler per kind."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c",
+    "verdict": "part-of",
+    "machine": "action-delayed-entity-demotion"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAbbau.c",
+    "verdict": "machine",
+    "machine": "action-abbau"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x0c.c",
+    "verdict": "machine",
+    "machine": "action-0x0c-objekt-bauen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x17.c",
+    "verdict": "machine",
+    "machine": "action-0x17-geheim-treffen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x27.c",
+    "verdict": "machine",
+    "machine": "action-0x27-geldbote"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x2c.c",
+    "verdict": "machine",
+    "machine": "action-0x2c-prozess"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x42EntityMsg.c",
+    "verdict": "machine",
+    "machine": "action-0x42-random-event"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x52.c",
+    "verdict": "machine",
+    "machine": "action-0x52-evt-kommentare"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x5a.c",
+    "verdict": "machine",
+    "machine": "action-0x5a-eskorte-verhindern"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c",
+    "verdict": "machine",
+    "machine": "action-0x6f-geliebte"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x7f.c",
+    "verdict": "machine",
+    "machine": "action-0x7f-offer"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x90.c",
+    "verdict": "machine",
+    "machine": "action-0x90-building-aura"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x93.c",
+    "verdict": "machine",
+    "machine": "action-0x93-friedhof-worker-cycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9b.c",
+    "verdict": "machine",
+    "machine": "action-0x9b-delayed-notice"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9d.c",
+    "verdict": "machine",
+    "machine": "action-0x9d-zigeuner-visit"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9f.c",
+    "verdict": "machine",
+    "machine": "action-0x9f-zigeuner-cooldown"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAction53.c",
+    "verdict": "machine",
+    "machine": "action-0x35-pamphlet"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAhmAction0x98.c",
+    "verdict": "machine",
+    "machine": "action-0x98-ahm-daily-lab"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAhmBoostEssence.c",
+    "verdict": "machine",
+    "machine": "action-0x97-ahm-boost-essence"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAhmRefineRecipe.c",
+    "verdict": "machine",
+    "machine": "action-0x96-ahm-refine-recipe"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAhmUnlockRecipe.c",
+    "verdict": "machine",
+    "machine": "action-0x95-ahm-unlock-recipe"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAngriff.c",
+    "verdict": "machine",
+    "machine": "action-angriff",
+    "reason": "Dispatch handler of kind 0x49; read from native GoldTL 0x0056bfd0 because the C is SIZE_MISMATCH."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunApTraitAction.c",
+    "verdict": "machine",
+    "machine": "action-ap-trait"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunAssassinAction.c",
+    "verdict": "machine",
+    "machine": "action-assassin"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c",
+    "verdict": "machine",
+    "machine": "action-barde-event"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunBefoerdern.c",
+    "verdict": "machine",
+    "machine": "action-befoerdern"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunBetriebsPruefung.c",
+    "verdict": "machine",
+    "machine": "action-betriebs-pruefung"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunBuildingDamageEvent.c",
+    "verdict": "machine",
+    "machine": "action-building-damage-event"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunBuildingExpansion.c",
+    "verdict": "machine",
+    "machine": "action-building-expansion"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunBuildingOfferAction.c",
+    "verdict": "machine",
+    "machine": "action-building-offer"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c",
+    "verdict": "machine",
+    "machine": "action-captive-release-offer"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunCharacterDeath.c",
+    "verdict": "machine",
+    "machine": "action-character-death"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c",
+    "verdict": "machine",
+    "machine": "action-child-birth",
+    "reason": "Dispatch handler of kind 0x5d; read from native GoldTL 0x005513d0 because the C is SIZE_MISMATCH."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c",
+    "verdict": "machine",
+    "machine": "action-city-population-event",
+    "reason": "Dispatch handler of action 0x6d; switch on action_state, verified against GOLDTL native 0x00556170."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunCountdownAction.c",
+    "verdict": "machine",
+    "machine": "action-countdown"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunCourtship.c",
+    "verdict": "machine",
+    "machine": "action-courtship",
+    "reason": "Dispatch handler of action 0x41; switch on action_state, verified against GOLDTL native 0x0054ca10. Step counter detailed in action-courtship-steps."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDailyActionMaintenance.c",
+    "verdict": "stateless",
+    "reason": "Calls seven daily maintenance functions in fixed order and keeps no state of its own."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c",
+    "verdict": "machine",
+    "machine": "action-daily-council-event",
+    "reason": "Dispatch handler of action 0x86; switch on action_state. Candidate slots detailed in action-daily-council-candidate-slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDailyRoutine.c",
+    "verdict": "machine",
+    "machine": "action-daily-routine"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c",
+    "verdict": "machine",
+    "machine": "action-death-animation"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPact.c",
+    "verdict": "machine",
+    "machine": "action-death-pact"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPactCollection.c",
+    "verdict": "machine",
+    "machine": "action-death-pact-collection"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDelayedEntityDemotion.c",
+    "verdict": "machine",
+    "machine": "action-delayed-entity-demotion"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDueActions.c",
+    "verdict": "machine",
+    "machine": "action-record-lifecycle",
+    "reason": "Timed dispatch pass over he_ActionSlots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDuellChallenge.c",
+    "verdict": "machine",
+    "machine": "action-duell-challenge"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c",
+    "verdict": "machine",
+    "machine": "action-duell-cutscene"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDuellIntro.c",
+    "verdict": "machine",
+    "machine": "action-duell-intro"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDummyEvent.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c",
+    "verdict": "machine",
+    "machine": "action-dunkle-ecke",
+    "reason": "Dispatch handler of action 0x74; switch on action_state, verified against GOLDTL native 0x00557460. Counters detailed in action-dunkle-ecke-evidence."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c",
+    "verdict": "machine",
+    "machine": "action-einbruch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c",
+    "verdict": "part-of",
+    "machine": "action-0x7f-offer",
+    "reason": "Only its write of +0xb0 on the linked 0x7f record (lines 60-61) is used; the prompt action itself (kind 0x7e) belongs to another part."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
+    "verdict": "part-of",
+    "machine": "action-death-pact-prompt"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Every-frame dispatch pass for the active list; detailed in action-queued-dispatch."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ScheduleDelayedAction.c",
+    "verdict": "part-of",
+    "machine": "action-0x5a-eskorte-verhindern"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ScheduleZigeunerActionExpiry.c",
+    "verdict": "part-of",
+    "machine": "action-0x9f-zigeuner-cooldown"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAbbau.c",
+    "verdict": "part-of",
+    "machine": "action-abbau"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c",
+    "verdict": "part-of",
+    "machine": "action-0x0c-objekt-bauen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x1b.c",
+    "verdict": "part-of",
+    "machine": "action-building-offer",
+    "reason": "Create handler of kind 0x1b, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x27.c",
+    "verdict": "part-of",
+    "machine": "action-0x27-geldbote"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x2e.c",
+    "verdict": "part-of",
+    "machine": "action-0x2e",
+    "reason": "Create handler of kind 0x2e."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x42EntityMsg.c",
+    "verdict": "part-of",
+    "machine": "action-0x42-random-event"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c",
+    "verdict": "part-of",
+    "machine": "action-0x4b",
+    "reason": "Create handler of kind 0x4b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x82SkillModifier.c",
+    "verdict": "part-of",
+    "machine": "action-0x82-skill-modifier",
+    "reason": "Create handler of kind 0x82."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x8e.c",
+    "verdict": "part-of",
+    "machine": "action-death-pact-collection"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x90.c",
+    "verdict": "part-of",
+    "machine": "action-0x90-building-aura"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x93.c",
+    "verdict": "part-of",
+    "machine": "action-0x93-friedhof-worker-cycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9b.c",
+    "verdict": "part-of",
+    "machine": "action-0x9b-delayed-notice"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9d.c",
+    "verdict": "part-of",
+    "machine": "action-0x9d-zigeuner-visit"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmAction0x98.c",
+    "verdict": "part-of",
+    "machine": "action-0x98-ahm-daily-lab"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmBoostEssence.c",
+    "verdict": "part-of",
+    "machine": "action-0x97-ahm-boost-essence"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmRefineRecipe.c",
+    "verdict": "part-of",
+    "machine": "action-0x96-ahm-refine-recipe"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAhmUnlockRecipe.c",
+    "verdict": "part-of",
+    "machine": "action-0x95-ahm-unlock-recipe"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
+    "verdict": "part-of",
+    "machine": "action-0x6f-geliebte"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c",
+    "verdict": "part-of",
+    "machine": "action-assassin",
+    "reason": "Create handler of kind 0x99, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c",
+    "verdict": "part-of",
+    "machine": "action-befoerdern",
+    "reason": "Create handler of kind 0x32, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartBuildingExpansion.c",
+    "verdict": "part-of",
+    "machine": "action-building-expansion",
+    "reason": "Create handler of kind 0x12, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c",
+    "verdict": "part-of",
+    "machine": "action-captive-release-offer",
+    "reason": "Create handler of kind 0x39, used as a machine source (not in the part1 candidate list)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartCountdownAction.c",
+    "verdict": "part-of",
+    "machine": "action-countdown"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c",
+    "verdict": "part-of",
+    "machine": "action-0x2c-prozess"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
+    "verdict": "part-of",
+    "machine": "action-courtship",
+    "reason": "Create handler of action 0x41; not in the part 1 candidate list, used as a source."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
+    "verdict": "part-of",
+    "machine": "action-death-pact"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartDuellChallenge.c",
+    "verdict": "part-of",
+    "machine": "action-duell-challenge",
+    "reason": "Create handler of kind 0x45: writes state 2 and sets the marker bits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartDuellCutscene.c",
+    "verdict": "part-of",
+    "machine": "action-duell-cutscene",
+    "reason": "Create handler of kind 0x47: picks state 1, 2 or -1 and spawns the kind 0x46 prompt."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c",
+    "verdict": "part-of",
+    "machine": "action-einbruch",
+    "reason": "Create handler of kind 0x3f: rejects a duplicate burglary with state -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
+    "verdict": "part-of",
+    "machine": "action-0x35-pamphlet"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_StartTradeCartRoutes.c",
+    "verdict": "part-of",
+    "machine": "action-route-supervisor",
+    "reason": "Create handler of kind 0xa6."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c",
+    "verdict": "part-of",
+    "machine": "action-0x6f-geliebte"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_FreeEventGfxSlot.c",
+    "verdict": "part-of",
+    "machine": "action-event-gfx-marker",
+    "reason": "Destroys one marker."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_PruneEventGfxSlots.c",
+    "verdict": "part-of",
+    "machine": "action-event-gfx-marker",
+    "reason": "Removes orphaned markers."
+  }
+]

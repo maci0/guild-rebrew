@@ -1,0 +1,152 @@
+{
+  "id": "map-game-rules-missions",
+  "title": "Missions, scripts and debug keys",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Missions, scripts and debug keys: the 4 machines of this part of the game and what activates them. A mission, a script command or a debug key is checked, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
+      "function": "gm_DispatchDebugMode",
+      "module": "GOLDTL",
+      "va": "0x005365d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c",
+      "function": "gm_CheckMissionCondition",
+      "module": "GOLDTL",
+      "va": "0x004b5070",
+      "basis": "source"
+    },
+    {
+      "function": "gm_IncrementMissionActionCount",
+      "file": "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c",
+      "module": "GOLDTL",
+      "va": "0x004b4650",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/AttachAnim.c",
+      "function": "AttachAnim",
+      "module": "GOLDTL",
+      "va": "0x0040ed40",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-debug-key-mode",
+      "label": "Debug key mode",
+      "doc": "A mission, a script command or a debug key is checked: Debug key mode."
+    },
+    {
+      "id": "to-mission-condition-check",
+      "label": "Mission condition check",
+      "doc": "A mission, a script command or a debug key is checked: Mission condition check."
+    },
+    {
+      "id": "to-mission-action-counter",
+      "label": "Mission deed counter",
+      "doc": "A mission, a script command or a debug key is checked: Mission deed counter."
+    },
+    {
+      "id": "to-script-attach-anim-wait",
+      "label": "Script command AttachAnim wait",
+      "doc": "A mission, a script command or a debug key is checked: Script command AttachAnim wait."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "debug-key-mode",
+      "label": "Debug key mode",
+      "doc": "gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys.",
+      "machine": "debug-key-mode"
+    },
+    {
+      "id": "mission-condition-check",
+      "label": "Mission condition check",
+      "doc": "gm_CheckMissionCondition decides whether one victory condition of a mission is fulfilled. The condition number selects one of 24 tests on the player, the dynasty, its buildings or the town.",
+      "machine": "mission-condition-check"
+    },
+    {
+      "id": "mission-action-counter",
+      "label": "Mission deed counter",
+      "doc": "Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.",
+      "machine": "mission-action-counter"
+    },
+    {
+      "id": "script-attach-anim-wait",
+      "label": "Script command AttachAnim wait",
+      "doc": "The scene script commands AttachAnim and AttachAnimLooped start an animation on a character. In blocking script mode the script then sleeps and the same function is called again as a poll until none of the character's three animation slots is busy.",
+      "machine": "script-attach-anim-wait"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "debug-key-mode",
+      "event": "to-debug-key-mode",
+      "doc": "A mission, a script command or a debug key is checked."
+    },
+    {
+      "from": "debug-key-mode",
+      "to": "idle",
+      "event": "done",
+      "doc": "Debug key mode has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "mission-condition-check",
+      "event": "to-mission-condition-check",
+      "doc": "A mission, a script command or a debug key is checked."
+    },
+    {
+      "from": "mission-condition-check",
+      "to": "idle",
+      "event": "done",
+      "doc": "Mission condition check has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "mission-action-counter",
+      "event": "to-mission-action-counter",
+      "doc": "A mission, a script command or a debug key is checked."
+    },
+    {
+      "from": "mission-action-counter",
+      "to": "idle",
+      "event": "done",
+      "doc": "Mission deed counter has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "script-attach-anim-wait",
+      "event": "to-script-attach-anim-wait",
+      "doc": "A mission, a script command or a debug key is checked."
+    },
+    {
+      "from": "script-attach-anim-wait",
+      "to": "idle",
+      "event": "done",
+      "doc": "Script command AttachAnim wait has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

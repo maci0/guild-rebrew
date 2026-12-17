@@ -1,0 +1,304 @@
+{
+  "id": "map-engine3d-effects",
+  "title": "Effects and battle objects",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Effects and battle objects: the 9 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d3_UpdateCannonProjectiles",
+      "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
+      "module": "GOLDTL",
+      "va": "0x004efde0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateMineExplosions",
+      "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
+      "module": "GOLDTL",
+      "va": "0x004cf6b0",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateAndRenderEffect",
+      "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
+      "module": "GOLDTL",
+      "va": "0x00452740",
+      "basis": "native"
+    },
+    {
+      "function": "d3_CreateParticleEmitter",
+      "file": "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c",
+      "module": "GOLDTL",
+      "va": "0x00454460",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateRockDebrisParticles",
+      "file": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+      "module": "GOLDTL",
+      "va": "0x00418210",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/EvtSensenmann.c",
+      "function": "EvtSensenmann",
+      "module": "GOLDTL",
+      "va": "0x00558e80",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateSmokeParticles",
+      "file": "src/Develop/Units/d3/d3_UpdateSmokeParticles.c",
+      "module": "GOLDTL",
+      "va": "0x00417f00",
+      "basis": "source"
+    },
+    {
+      "function": "d3_CreateSnowEffect",
+      "file": "src/Develop/Units/m_alloc/d3_CreateSnowEffect.c",
+      "module": "GOLDTL",
+      "va": "0x00416060",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/cut_UpdateActiveBombs.c",
+      "function": "cut_UpdateActiveBombs",
+      "module": "GOLDTL",
+      "va": "0x004cf180",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-cannon-projectile-slots",
+      "label": "Cannon tower volley slots",
+      "doc": "Game code starts an effect: Cannon tower volley slots."
+    },
+    {
+      "id": "to-d3-mine-explosion",
+      "label": "Mine slot fuse and explosion",
+      "doc": "Game code starts an effect: Mine slot fuse and explosion."
+    },
+    {
+      "id": "to-d3-particle-effect-lifecycle",
+      "label": "Particle effect object lifecycle",
+      "doc": "Game code starts an effect: Particle effect object lifecycle."
+    },
+    {
+      "id": "to-d3-particle-emitter-lifecycle",
+      "label": "Particle emitter lifecycle",
+      "doc": "Game code starts an effect: Particle emitter lifecycle."
+    },
+    {
+      "id": "to-d3-rock-debris-particles",
+      "label": "Rock debris particles",
+      "doc": "Game code starts an effect: Rock debris particles."
+    },
+    {
+      "id": "to-evt-sensenmann",
+      "label": "Sensenmann event",
+      "doc": "Game code starts an effect: Sensenmann (grim reaper) event."
+    },
+    {
+      "id": "to-d3-smoke-particle-window",
+      "label": "Smoke puff activity window",
+      "doc": "Game code starts an effect: Smoke puff activity window."
+    },
+    {
+      "id": "to-d3-snow-effect",
+      "label": "Snow effect lifecycle",
+      "doc": "Game code starts an effect: Snow effect lifecycle."
+    },
+    {
+      "id": "to-cut-active-bombs",
+      "label": "Thrown bomb slot",
+      "doc": "Game code starts an effect: Thrown bomb slot."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-cannon-projectile-slots",
+      "label": "Cannon tower volley slots",
+      "doc": "gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley bit is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest.",
+      "machine": "d3-cannon-projectile-slots"
+    },
+    {
+      "id": "d3-mine-explosion",
+      "label": "Mine slot fuse and explosion",
+      "doc": "d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a mine object whose fuse is an object animation.",
+      "machine": "d3-mine-explosion"
+    },
+    {
+      "id": "d3-particle-effect-lifecycle",
+      "label": "Particle effect object lifecycle",
+      "doc": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished.",
+      "machine": "d3-particle-effect-lifecycle"
+    },
+    {
+      "id": "d3-particle-emitter-lifecycle",
+      "label": "Particle emitter lifecycle",
+      "doc": "Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped).",
+      "machine": "d3-particle-emitter-lifecycle"
+    },
+    {
+      "id": "d3-rock-debris-particles",
+      "label": "Rock debris particles",
+      "doc": "One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle.",
+      "machine": "d3-rock-debris-particles"
+    },
+    {
+      "id": "evt-sensenmann",
+      "label": "Sensenmann event",
+      "doc": "The Sensenmann (grim reaper) event sends a reaper figure through the town while the track 'Der Seuchenzug' (the plague procession) plays.",
+      "machine": "evt-sensenmann"
+    },
+    {
+      "id": "d3-smoke-particle-window",
+      "label": "Smoke puff activity window",
+      "doc": "One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration).",
+      "machine": "d3-smoke-particle-window"
+    },
+    {
+      "id": "d3-snow-effect",
+      "label": "Snow effect lifecycle",
+      "doc": "The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3_SetSnowEffectOptions changes count, wind and size targets. d3_UpdateSnowFlakes moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.",
+      "machine": "d3-snow-effect"
+    },
+    {
+      "id": "cut-active-bombs",
+      "label": "Thrown bomb slot",
+      "doc": "A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
+      "machine": "cut-active-bombs"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-cannon-projectile-slots",
+      "event": "to-d3-cannon-projectile-slots",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-cannon-projectile-slots",
+      "to": "idle",
+      "event": "done",
+      "doc": "Cannon tower volley slots has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-mine-explosion",
+      "event": "to-d3-mine-explosion",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-mine-explosion",
+      "to": "idle",
+      "event": "done",
+      "doc": "Mine slot fuse and explosion has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-particle-effect-lifecycle",
+      "event": "to-d3-particle-effect-lifecycle",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-particle-effect-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Particle effect object lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-particle-emitter-lifecycle",
+      "event": "to-d3-particle-emitter-lifecycle",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-particle-emitter-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Particle emitter lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-rock-debris-particles",
+      "event": "to-d3-rock-debris-particles",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-rock-debris-particles",
+      "to": "idle",
+      "event": "done",
+      "doc": "Rock debris particles has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "evt-sensenmann",
+      "event": "to-evt-sensenmann",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "evt-sensenmann",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sensenmann event has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-smoke-particle-window",
+      "event": "to-d3-smoke-particle-window",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-smoke-particle-window",
+      "to": "idle",
+      "event": "done",
+      "doc": "Smoke puff activity window has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-snow-effect",
+      "event": "to-d3-snow-effect",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "d3-snow-effect",
+      "to": "idle",
+      "event": "done",
+      "doc": "Snow effect lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cut-active-bombs",
+      "event": "to-cut-active-bombs",
+      "doc": "Game code starts an effect."
+    },
+    {
+      "from": "cut-active-bombs",
+      "to": "idle",
+      "event": "done",
+      "doc": "Thrown bomb slot has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

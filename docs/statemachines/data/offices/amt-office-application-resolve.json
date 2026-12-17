@@ -1,0 +1,163 @@
+{
+  "id": "amt-office-application-resolve",
+  "title": "AI resolution of one office group",
+  "level": 3,
+  "parent": "amt-office-election-round",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Resolves all open decisions of one office group without a council session. Pass 1 votes on every dismissal motion, pass 2 fills every vacant seat that has applicants. Each decision sends an office command and waits for it.",
+  "sources": [
+    {
+      "function": "amt_ResolveOfficeApplications",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004e99e0",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "motions",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "Slots of the group snapshot with status 2."
+    },
+    {
+      "name": "vacancies",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "Slots of the group snapshot with status 3."
+    },
+    {
+      "name": "left",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Remaining slots of the current pass."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "amt_ResolveOfficeApplications(group, count, slots)",
+      "doc": "The election round hands over one office group that involves no human player."
+    },
+    {
+      "id": "slot-done",
+      "label": "One slot of the pass handled",
+      "doc": "One motion or one vacant seat was decided and its command has finished."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No group is being resolved."
+    },
+    {
+      "id": "pass1-check",
+      "label": "Any motions",
+      "kind": "choice",
+      "doc": "Checks whether dismissal motions are left to vote on."
+    },
+    {
+      "id": "pass1",
+      "label": "Pass 1: dismissal motions",
+      "machine": "amt-office-dismissal-vote",
+      "doc": "The office holders of the group vote on a dismissal motion against one of them."
+    },
+    {
+      "id": "pass2-check",
+      "label": "Any vacancies",
+      "kind": "choice",
+      "doc": "Checks whether vacant seats are left to fill."
+    },
+    {
+      "id": "pass2",
+      "label": "Pass 2: vacant seats",
+      "machine": "amt-office-applicant-vote",
+      "doc": "The office holders of the group choose among the applicants of a vacant seat."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "kind": "final",
+      "doc": "Every motion and every vacancy of the group was handled for today."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pass1-check",
+      "event": "start",
+      "actions": [
+        "left = motions"
+      ],
+      "doc": "Resolution starts with the dismissal motions of the group.",
+      "src": "0x004e99e0"
+    },
+    {
+      "from": "pass1-check",
+      "to": "pass1",
+      "guard": "left > 0",
+      "doc": "A dismissal motion is still open and is voted on.",
+      "src": "0x004e9a29"
+    },
+    {
+      "from": "pass1-check",
+      "to": "pass2-check",
+      "actions": [
+        "left = vacancies"
+      ],
+      "doc": "All motions are settled. The vacant seats come next.",
+      "src": "0x004e9c27"
+    },
+    {
+      "from": "pass1",
+      "to": "pass1-check",
+      "event": "slot-done",
+      "actions": [
+        "left--"
+      ],
+      "doc": "The motion was settled and the next one is looked for.",
+      "src": "0x004e9c05"
+    },
+    {
+      "from": "pass2-check",
+      "to": "pass2",
+      "guard": "left > 0",
+      "doc": "A vacant seat is still open and gets its election.",
+      "src": "0x004e9c66"
+    },
+    {
+      "from": "pass2-check",
+      "to": "done",
+      "doc": "No vacant seat is left and the group is finished.",
+      "src": "0x004e9ed3"
+    },
+    {
+      "from": "pass2",
+      "to": "pass2-check",
+      "event": "slot-done",
+      "actions": [
+        "left--"
+      ],
+      "doc": "The seat was handled and the next vacancy is looked for.",
+      "src": "0x004e9eb3"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH. All transitions were read from GoldTL 0x004e99e0 to 0x004e9eda. The C body agrees with the native control flow.",
+    "The slot list is the snapshot taken by the caller. A seat vacated in pass 1 still has status 2 in the snapshot and is not filled in pass 2 of the same call.",
+    "Each pass ends early once its counter reaches 0. In pass 2 the counter is only lowered for status 3 slots with a nonzero applicant count (0x004e9c9e to 0x004e9caf), so the early exit only triggers when every vacant seat had applicants.",
+    "Every command is followed by a loop on cm_GetCommandStatus and cm_StepCommandQueue unless amt_SendOfficeCommand returned -1."
+  ]
+}

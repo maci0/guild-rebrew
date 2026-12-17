@@ -1,0 +1,201 @@
+{
+  "id": "ui-d2-personalbuch-dialog-row-state",
+  "title": "Personalbuch worker row state",
+  "level": 4,
+  "parent": "ui-d2-personalbuch-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "State byte of one worker row in the Personalbuch (offset +0x20 of the 0x5c byte row record). Every frame the dialog reassigns the building's object slots with occupation code 0 to rows and then sets each row to occupied, hire pending or empty.",
+  "stateVar": "rows[i].row_state",
+  "sources": [
+    {
+      "function": "d2_RunPersonalbuchDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005b88b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_record",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A worker is assigned to this place after the per frame scan: a slot from gm_CollectBuildingObjectSlots (index 0xd..0x18, not 0xffff) whose occupation code byte (0x7f4e04 + slot * 0x21c) is 0."
+    },
+    {
+      "name": "record_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A different worker (or none) occupies this place than in the previous frame."
+    },
+    {
+      "name": "hire_action",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A hire for this place is in progress: he_StartHandlungSearch(2, 0, 6, 3, building id) returned a record with byte +0xac == 0x13 and a nonzero dword at +0xb0 + 4 * row."
+    },
+    {
+      "name": "has_portrait",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The worker's portrait is on the page (portrait_element is not -1)."
+    },
+    {
+      "name": "relation_value",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How the worker stands toward the player, shown as a bar in percent: (relation + 128) * 100 / 255, written each frame while occupied."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Row refresh",
+      "doc": "The dialog refreshes this worker place once per frame (pass at 0x005b935a to 0x005b9779)."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Empty",
+      "value": "0",
+      "doc": "The place is vacant. Name label shows the text at 0x14abc28, value label is empty, no portrait, no gauge."
+    },
+    {
+      "id": "s1",
+      "label": "1 Occupied",
+      "value": "1",
+      "doc": "A worker is employed here. Portrait (entity field +0x18c), name and relation gauge (resource 0x75) exist."
+    },
+    {
+      "id": "s2",
+      "label": "2 Hire pending",
+      "value": "2",
+      "doc": "A worker is being hired for this place; the name label shows the placeholder text at 0x14abbb0 (wording not resolved)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "frame",
+      "guard": "has_record",
+      "actions": [
+        "has_portrait = 1",
+        "relation_value = 50"
+      ],
+      "src": "0x005b95dc",
+      "calls": [
+        "d2_AddElementToWindow",
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText",
+        "d2_AddWindowValueGauge",
+        "gm_GetEntityRelation",
+        "d2_SetElementValue"
+      ],
+      "doc": "A worker now fills the vacant place: portrait, name and relation bar appear."
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "frame",
+      "guard": "hire_action",
+      "src": "0x005b967c",
+      "calls": [
+        "d2_SetLabelText"
+      ],
+      "doc": "A hire for this vacant place has started; the row shows the pending text."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "frame",
+      "src": "0x005b9720",
+      "calls": [
+        "d2_SetLabelText"
+      ],
+      "doc": "The place stays vacant and keeps the no name text."
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "frame",
+      "guard": "has_record",
+      "actions": [
+        "has_portrait = 1"
+      ],
+      "src": "0x005b95dc",
+      "doc": "The hired worker has arrived and takes the place."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "frame",
+      "guard": "hire_action",
+      "src": "0x005b967c",
+      "doc": "The hire is still in progress; the pending text stays."
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "frame",
+      "src": "0x005b9720",
+      "doc": "The hire action ended without a worker arriving; the place is shown vacant again."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "frame",
+      "guard": "has_record",
+      "actions": [
+        "has_portrait = 1"
+      ],
+      "src": "0x005b9522",
+      "calls": [
+        "d2_DestroyElement",
+        "gm_GetEntityRelation",
+        "d2_SetElementValue"
+      ],
+      "doc": "The place stays filled and the relation bar is updated. If another worker moved into this place, the old portrait, gauge and extra elements are destroyed first (0x005b9448) and rebuilt."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "frame",
+      "guard": "hire_action",
+      "actions": [
+        "has_portrait = 0"
+      ],
+      "src": "0x005b967c",
+      "doc": "The worker left and a replacement hire is already running; the row switches to the pending text. The old elements were destroyed by the changed record check at 0x005b9448."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "frame",
+      "actions": [
+        "has_portrait = 0",
+        "relation_value = 0"
+      ],
+      "src": "0x005b9720",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_SetLabelText"
+      ],
+      "doc": "The worker left (dismissed, died or reassigned); portrait and bar are removed and the place is vacant."
+    }
+  ],
+  "notes": [
+    "Evidence is the GOLDTL listing of d2_RunPersonalbuchDialog, 0x005b935a to 0x005b9779.",
+    "record_changed is declared for documentation; the destroy step it triggers is folded into the s1 transitions.",
+    "The relation_value 50 in the simulator is a placeholder for the computed gauge value."
+  ]
+}

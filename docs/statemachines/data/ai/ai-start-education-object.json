@@ -1,0 +1,241 @@
+{
+  "id": "ai-start-education-object",
+  "title": "AI method 0x1e UseObject (Bildung) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x1e: use an education object (Bildung). Four object ids (0x168, 0x16c, 0x297, 0x2b7) are checked against the inventory; an owned one is selected for use, otherwise a missing one is requested through a buy sub-method.",
+  "sources": [
+    {
+      "function": "ai_StartEducationObject",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c",
+      "module": "GOLDTL",
+      "va": "0x0049a880",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). 0 is replaced by 0x1e."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total from gm_CheckEntityObjectSlots."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Counts.blocked over the 4 slots."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Counts.free: owned usable objects."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(kind, entity, 2, ...)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartEducationObject. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartEducationObject()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-busy",
+      "label": "busy == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory usable?",
+      "kind": "choice",
+      "doc": "The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked."
+    },
+    {
+      "id": "c-own",
+      "label": "Owns an education object?",
+      "kind": "choice",
+      "doc": "An owned education object is used. Otherwise the actor tries to buy one when a slot is free."
+    },
+    {
+      "id": "c-buy",
+      "label": "Delegate: buy a missing object",
+      "doc": "m1 = {type 2, id of a random slot with availability 0, 1, f 0.05}, m2 = {type 7, entity id, 1}, request code 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x1e or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartEducationObject.c:105",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartEducationObject.c:105",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartEducationObject.c:105",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "busy != 0",
+      "returns": "0",
+      "src": "ai_StartEducationObject.c:116",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-slots",
+      "src": "ai_StartEducationObject.c:116",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 4",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "src": "ai_StartEducationObject.c:123",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slots",
+      "to": "c-own",
+      "src": "ai_StartEducationObject.c:124",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-own",
+      "to": "selected",
+      "guard": "cnt_free != 0",
+      "actions": [
+        "ret = 0x1e"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0x1e",
+      "doc": "The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}.",
+      "src": "ai_StartEducationObject.c:126"
+    },
+    {
+      "from": "c-own",
+      "to": "c-buy",
+      "guard": "cnt_total < 6",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartEducationObject.c:143",
+      "doc": "The actor owns none and has a free slot, so it plans to buy one."
+    },
+    {
+      "from": "c-own",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartEducationObject.c:163",
+      "doc": "No free slot for a purchase."
+    },
+    {
+      "from": "c-buy",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartEducationObject.c:154",
+      "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
+    },
+    {
+      "from": "c-buy",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartEducationObject.c:159",
+      "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
+    }
+  ],
+  "notes": [
+    "ai_StartEducationObject.c also holds ai_RunUseObjectAps (GOLDTL 0x0049a7b0), modelled in ai-method-use-object-aps.",
+    "GOLD has one function at 0x0049ae40 (505 bytes) for this file; GOLDTL and GOLDDETL have both."
+  ]
+}

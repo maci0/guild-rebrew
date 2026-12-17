@@ -1,0 +1,354 @@
+{
+  "id": "app-game-speed-hotkeys",
+  "title": "Game speed level keys (main_HandleHotkeyAction)",
+  "level": 4,
+  "parent": "app-frame-hotkeys",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "Numpad plus (0x4e) and minus (0x4a) change the game speed. In a local game the level derived from io_OptGameSpeed (steps of 40, levels 0 to 4) moves by one and the settings are applied. A network host only sends the speed command; a network guest gets a status banner.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c",
+      "function": "main_HandleHotkeyAction",
+      "module": "GOLDTL",
+      "va": "0x005924d0",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "network",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Mode bit 0x04."
+    },
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Mode bit 0x10."
+    },
+    {
+      "name": "speed",
+      "role": "output",
+      "type": "int",
+      "init": 80,
+      "doc": "io_OptGameSpeed."
+    },
+    {
+      "name": "banner",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Status banner g_14a5538 shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "plus",
+      "label": "Key 0x4e",
+      "doc": "The player presses plus on the numeric keypad (scan code 0x4e) to make game time run faster."
+    },
+    {
+      "id": "minus",
+      "label": "Key 0x4a",
+      "doc": "The player presses minus on the numeric keypad (scan code 0x4a) to make game time run slower."
+    }
+  ],
+  "initial": "l2",
+  "states": [
+    {
+      "id": "l0",
+      "label": "Level 0",
+      "value": "0",
+      "doc": "Slowest game speed (io_OptGameSpeed 0)."
+    },
+    {
+      "id": "l1",
+      "label": "Level 1",
+      "value": "1",
+      "doc": "Slow game speed (io_OptGameSpeed 40)."
+    },
+    {
+      "id": "l2",
+      "label": "Level 2",
+      "value": "2",
+      "doc": "Middle game speed (io_OptGameSpeed 80)."
+    },
+    {
+      "id": "l3",
+      "label": "Level 3",
+      "value": "3",
+      "doc": "Fast game speed (io_OptGameSpeed 120)."
+    },
+    {
+      "id": "l4",
+      "label": "Level 4",
+      "value": "4",
+      "doc": "Fastest game speed (io_OptGameSpeed 160)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "l0",
+      "event": "plus",
+      "guard": "network && host && speed == 0",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed"
+      ],
+      "doc": "Network host: the speed-up request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:49"
+    },
+    {
+      "from": "*",
+      "to": "l1",
+      "event": "plus",
+      "guard": "network && host && speed == 40",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed"
+      ],
+      "doc": "Network host: the speed-up request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:49"
+    },
+    {
+      "from": "*",
+      "to": "l2",
+      "event": "plus",
+      "guard": "network && host && speed == 80",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed"
+      ],
+      "doc": "Network host: the speed-up request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:49"
+    },
+    {
+      "from": "*",
+      "to": "l3",
+      "event": "plus",
+      "guard": "network && host && speed == 120",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed"
+      ],
+      "doc": "Network host: the speed-up request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:49"
+    },
+    {
+      "from": "*",
+      "to": "l4",
+      "event": "plus",
+      "guard": "network && host",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed"
+      ],
+      "doc": "Network host: the speed-up request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:49"
+    },
+    {
+      "from": "*",
+      "to": "l0",
+      "event": "minus",
+      "guard": "network && host && speed == 0",
+      "calls": [
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "Network host: the slow-down request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:52"
+    },
+    {
+      "from": "*",
+      "to": "l1",
+      "event": "minus",
+      "guard": "network && host && speed == 40",
+      "calls": [
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "Network host: the slow-down request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:52"
+    },
+    {
+      "from": "*",
+      "to": "l2",
+      "event": "minus",
+      "guard": "network && host && speed == 80",
+      "calls": [
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "Network host: the slow-down request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:52"
+    },
+    {
+      "from": "*",
+      "to": "l3",
+      "event": "minus",
+      "guard": "network && host && speed == 120",
+      "calls": [
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "Network host: the slow-down request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:52"
+    },
+    {
+      "from": "*",
+      "to": "l4",
+      "event": "minus",
+      "guard": "network && host",
+      "calls": [
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "Network host: the slow-down request goes to the server and the local setting is left alone.",
+      "src": "main_HandleHotkeyAction.c:52"
+    },
+    {
+      "from": "l0",
+      "to": "l1",
+      "event": "plus",
+      "guard": "!network",
+      "actions": [
+        "speed = 40"
+      ],
+      "calls": [
+        "cm_RequestIncreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game runs one step faster.",
+      "src": "main_HandleHotkeyAction.c:32"
+    },
+    {
+      "from": "l1",
+      "to": "l2",
+      "event": "plus",
+      "guard": "!network",
+      "actions": [
+        "speed = 80"
+      ],
+      "calls": [
+        "cm_RequestIncreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game runs one step faster.",
+      "src": "main_HandleHotkeyAction.c:32"
+    },
+    {
+      "from": "l2",
+      "to": "l3",
+      "event": "plus",
+      "guard": "!network",
+      "actions": [
+        "speed = 120"
+      ],
+      "calls": [
+        "cm_RequestIncreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game runs one step faster.",
+      "src": "main_HandleHotkeyAction.c:32"
+    },
+    {
+      "from": "l3",
+      "to": "l4",
+      "event": "plus",
+      "guard": "!network",
+      "actions": [
+        "speed = 160"
+      ],
+      "calls": [
+        "cm_RequestIncreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game reaches its fastest speed.",
+      "src": "main_HandleHotkeyAction.c:32"
+    },
+    {
+      "from": "l4",
+      "to": "l4",
+      "event": "plus",
+      "guard": "!network",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed"
+      ],
+      "doc": "At level 4 only the command is sent.",
+      "src": "main_HandleHotkeyAction.c:32"
+    },
+    {
+      "from": "l4",
+      "to": "l3",
+      "event": "minus",
+      "guard": "!network",
+      "actions": [
+        "speed = 120"
+      ],
+      "calls": [
+        "cm_SendDecreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game runs one step slower.",
+      "src": "main_HandleHotkeyAction.c:40"
+    },
+    {
+      "from": "l3",
+      "to": "l2",
+      "event": "minus",
+      "guard": "!network",
+      "actions": [
+        "speed = 80"
+      ],
+      "calls": [
+        "cm_SendDecreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game runs one step slower.",
+      "src": "main_HandleHotkeyAction.c:40"
+    },
+    {
+      "from": "l2",
+      "to": "l1",
+      "event": "minus",
+      "guard": "!network",
+      "actions": [
+        "speed = 40"
+      ],
+      "calls": [
+        "cm_SendDecreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game runs one step slower.",
+      "src": "main_HandleHotkeyAction.c:40"
+    },
+    {
+      "from": "l1",
+      "to": "l0",
+      "event": "minus",
+      "guard": "!network",
+      "actions": [
+        "speed = 0"
+      ],
+      "calls": [
+        "cm_SendDecreaseGameSpeed",
+        "gm_ApplyGameSettings"
+      ],
+      "doc": "Single player: the game reaches its slowest speed.",
+      "src": "main_HandleHotkeyAction.c:40"
+    },
+    {
+      "from": "l0",
+      "to": "l0",
+      "event": "minus",
+      "guard": "!network",
+      "calls": [
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "At level 0 only the command is sent.",
+      "src": "main_HandleHotkeyAction.c:40"
+    }
+  ],
+  "notes": [
+    "The level is not stored. Each call computes it as io_OptGameSpeed / 40 + 0.5 truncated, so the states mirror io_OptGameSpeed, which the options menu can also change.",
+    "A network guest (bit 0x04 without 0x10) gets d2_ShowStatusBanner(g_14a5538) for either key and no state change (line 55). The simulator has no transition for that case, so the state stays.",
+    "The file's ADDRESS comment lists GoldDETL 0x578180 only. functions.tsv lists GoldTL 0x5924d0 and Gold 0x589fc0 as RELOC.",
+    "Nothing happens while d2_InsideBuildingActive == 1 or without a key (line 21)."
+  ]
+}

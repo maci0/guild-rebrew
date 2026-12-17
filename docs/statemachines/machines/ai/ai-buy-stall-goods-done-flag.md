@@ -1,0 +1,69 @@
+# Upkeep purchase done bit (f_1c8 bit 8)
+
+Generated from [`data/ai/ai-buy-stall-goods-done-flag.json`](../../data/ai/ai-buy-stall-goods-done-flag.json). Do not edit.
+
+[Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI Meister trade pass](ai-meister-trade.md) / [AI Meister building upkeep purchases](ai-buy-stall-goods.md)
+
+Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGoods and set when a pass reaches the component purchase step. While it is set every call returns at once.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-buy-stall-goods-done-flag)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| flags | 4 (Micro) | 2 | 5 | `actor->f_1c8 & 8` |
+
+![Upkeep purchase done bit (f_1c8 bit 8)](../../svg/ai/ai-buy-stall-goods-done-flag.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Bit clear" as s0
+    state "Bit set" as s1
+    [*] --> s0
+    s0 --> s0: call
+    s0 --> s1: pass-complete
+    s1 --> s1: call
+    s1 --> s1: pass-complete
+    s1 --> s0: round-change
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Bit clear | `0` | initial | The master has not completed its building purchases in this round. |  |
+| Bit set | `8` | normal | The master has completed its building purchases; ai_BuyStallGoods returns at once. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Bit clear | call |  | Bit clear | The call did not find anything to decide about; the master may try again. | `skipped = 0` |  | `ai_BuyStallGoods.c:67` |
+| 1 | Bit clear | pass-complete |  | Bit set | The master bought a component, or decided it could not. | `skipped = 0` |  | `ai_BuyStallGoods.c:217` |
+| 2 | Bit set | call |  | Bit set | The master is done for this round; the call returns at once. | `skipped = 1` |  | `ai_BuyStallGoods.c:67` |
+| 3 | Bit set | pass-complete |  | Bit set | Cannot be reached in the game: the call returns at the bit test first. | `skipped = 1` |  | `ai_BuyStallGoods.c:67` |
+| 4 | Bit set | round-change |  | Bit clear | The new round clears the bit; the master may buy again. | `skipped = 0` |  | `gm_RunRoundUpdate.c:110` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `call` | ai_BuyStallGoods(actor) | A call that ends before the component purchase step. |
+| `pass-complete` | component step reached | A call found a missing component and got past the purchase decision, with or without buying. |
+| `round-change` | gm_RunRoundUpdate() | A new round (game year turn) begins. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `skipped` | output | bool | 0 |  | The last call returned at the bit test. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `ai_BuyStallGoods` | C source | RELOC | GOLDTL `0x00487470` | [`ai_BuyStallGoods.c`](../../../../src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c) |
+
+## Notes
+
+- The same bit is set by ai_CalcMeisterBank.c:178, ai_MeisterCollectTrans.c:188, 221 and 277, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:48. Those functions are not sources of this machine.
+- gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round.

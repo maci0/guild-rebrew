@@ -1,0 +1,287 @@
+{
+  "id": "ai-master-production-flag-produce",
+  "title": "Goods plan flag 8: produce now",
+  "level": 4,
+  "parent": "ai-master-production",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Flag 8 in ai_ProductionGoodsPlans[i].flags marks the good a Meister will have produced in the current pass. The choice phase sets it, the prune step removes it when the store does not hold what is needed, and the dispatch loop turns each surviving mark into a worker action. The table build clears it on every pass.",
+  "stateVar": "ai_ProductionGoodsPlans[i].flags & 8",
+  "sources": [
+    {
+      "function": "ai_PlanMasterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x00483480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_PlanGoodIngredients",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
+      "module": "GOLDTL",
+      "va": "0x004868d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectBuildingGoodsPlan",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+      "module": "GOLDTL",
+      "va": "0x004849b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "graveyard",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The graveyard pass (ai_PlanMasterProduction) is running, otherwise the resource pass."
+    },
+    {
+      "name": "special",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The plan row has class flag 0x400."
+    },
+    {
+      "name": "crop",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The good has object kind 0x17."
+    },
+    {
+      "name": "category_b",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building prototype category is 0xb."
+    },
+    {
+      "name": "crop_in_store",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The third store holds a batch of the crop."
+    },
+    {
+      "name": "ingredients_in_store",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Every ingredient request holds at least the recipe amount."
+    },
+    {
+      "name": "fetch_instead",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The prune step replaced the mark with flag 0x10."
+    },
+    {
+      "name": "action",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "3": "kind 3",
+        "4": "kind 4",
+        "40": "kind 0x28"
+      },
+      "doc": "Action kind dispatched for the row."
+    }
+  ],
+  "events": [
+    {
+      "id": "collect",
+      "label": "plan table build",
+      "doc": "ai_CollectBuildingGoodsPlan recreates the row with flags 0."
+    },
+    {
+      "id": "choose",
+      "label": "chosen as product",
+      "doc": "The choice phase of either pass settles on this good with everything in stock."
+    },
+    {
+      "id": "needed-as-ingredient",
+      "label": "needed by a chosen product",
+      "doc": "ai_PlanGoodIngredients finds this locally made good running low."
+    },
+    {
+      "id": "prune",
+      "label": "prune step",
+      "doc": "The pass checks its marks against the store."
+    },
+    {
+      "id": "dispatch",
+      "label": "dispatch loop",
+      "doc": "The pass walks the plan table and dispatches actions."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Not in production",
+      "value": "0",
+      "doc": "The good is not marked. ai_RequestProductionGoods clears its storage slot if the stock is 0."
+    },
+    {
+      "id": "set",
+      "label": "Produce now",
+      "value": "8",
+      "doc": "The good is marked for production in this pass and counts as one task."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "collect",
+      "actions": [
+        "fetch_instead = 0",
+        "action = 0"
+      ],
+      "src": "ai_CollectBuildingGoodsPlan.c:86",
+      "doc": "Every pass starts from a fresh row without marks."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "choose",
+      "guard": "graveyard",
+      "src": "0x004835ab",
+      "doc": "Graveyard pass: remembered product (0x004835ab, 0x004836de), owner wish (0x00483811) or random scan (0x00483aad)."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "choose",
+      "src": "0x0047fbdf",
+      "doc": "Resource pass: owner wish (0x0047fbdf) or ranked scan (0x0047fc4e)."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "needed-as-ingredient",
+      "src": "0x00486a87",
+      "doc": "A chosen product needs this good, its stock is under a quarter of capacity and capacity exceeds one batch."
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "prune",
+      "guard": "graveyard && special",
+      "src": "0x00483bde",
+      "doc": "Graveyard pass: special goods are never produced with action 4, so the mark is removed."
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "prune",
+      "guard": "graveyard && !ingredients_in_store",
+      "src": "0x00483bac",
+      "doc": "Graveyard pass: an ingredient request holds less than the recipe amount."
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "prune",
+      "guard": "!graveyard && crop && !category_b && !crop_in_store",
+      "actions": [
+        "fetch_instead = 1"
+      ],
+      "src": "0x0047fdf9",
+      "doc": "Resource pass: the crop is not in the store, so it must be fetched first. The mark becomes flag 0x10."
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "prune",
+      "guard": "!graveyard && !crop && !ingredients_in_store",
+      "src": "0x0047fe1e",
+      "doc": "Resource pass: an ingredient request holds less than the recipe amount."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "prune",
+      "src": "0x0047fe2a",
+      "doc": "The store holds everything, so the mark stays."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "guard": "graveyard",
+      "actions": [
+        "action = 4"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "src": "0x00483e74",
+      "doc": "Graveyard pass: kind 4 is dispatched, unless the same row also has flag 0x10."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "guard": "crop && category_b",
+      "actions": [
+        "action = 0x28"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "src": "0x00480236",
+      "doc": "Resource pass, crop in a category 0xb building: kind 0x28 is dispatched."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "guard": "crop",
+      "actions": [
+        "action = 3"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "src": "0x00480228",
+      "doc": "Resource pass, crop in another building: kind 3 is dispatched."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "actions": [
+        "action = 4"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "src": "0x00480270",
+      "doc": "Resource pass, ordinary good: kind 4 is dispatched."
+    }
+  ],
+  "notes": [
+    "The prune loops test all four ingredient slots through the stock field of ai_ResourceRequests (0x100b0e8) indexed by the slot value, without skipping unused slots that hold -1 (0x00483ba4, 0x0047fe16). The C source does the same.",
+    "In a category 0xb building a chosen crop keeps flag 8 and also gets flag 0x10 (0x0047fdb9).",
+    "Reader outside the two passes: ai_RequestProductionGoods.c tests flag 8 before clearing an empty storage slot. Other Meister functions (ai_StartMeisterProduction, ai_RunWorkshopMaster, ai_UpdateMeisterBuilding) are outside this assignment."
+  ]
+}

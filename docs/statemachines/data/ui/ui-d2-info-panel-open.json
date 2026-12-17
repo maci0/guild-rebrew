@@ -1,0 +1,327 @@
+{
+  "id": "ui-d2-info-panel-open",
+  "title": "Info panel slot (right side panel)",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions fill the slot only while it is empty, and d2_DestroySelectionPanel empties it.",
+  "stateVar": "d2_InfoPanelFormId",
+  "sources": [
+    {
+      "function": "d2_OpenBuildingInfoPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c",
+      "module": "GOLDTL",
+      "va": "0x0052e5a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenPersonInfoPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenPersonInfoPanel.c",
+      "module": "GOLDTL",
+      "va": "0x0052e7b0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenTransporterInfoPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTransporterInfoPanel.c",
+      "module": "GOLDTL",
+      "va": "0x0052e450",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_DestroySelectionPanel",
+      "file": "src/Develop/Units/d2.v1/d2_DestroySelectionPanel.c",
+      "module": "GOLDTL",
+      "va": "0x0052f710",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "interior",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InteriorBuilding is not null: the camera is inside a building."
+    },
+    {
+      "name": "visiting",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding is not null: the player is visiting a building."
+    },
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The interior building's owner slot is the local player."
+    },
+    {
+      "name": "has_parent",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveParentEntity found the building that owns the cart."
+    }
+  ],
+  "events": [
+    {
+      "id": "open-building",
+      "label": "d2_OpenBuildingInfoPanel()",
+      "doc": "The HUD wants the building or standard panel."
+    },
+    {
+      "id": "open-person",
+      "label": "d2_OpenPersonInfoPanel(e)",
+      "doc": "The HUD wants the panel for the selected person or persons."
+    },
+    {
+      "id": "open-transporter",
+      "label": "d2_OpenTransporterInfoPanel(e)",
+      "doc": "The HUD wants the panel for the selected cart."
+    },
+    {
+      "id": "destroy",
+      "label": "d2_DestroySelectionPanel()",
+      "doc": "The HUD drops the current panel."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No panel",
+      "value": "-1",
+      "doc": "The slot is empty. The right edge of the HUD shows nothing."
+    },
+    {
+      "id": "standard",
+      "label": "Standard panel",
+      "doc": "Form panel\\infopanel_standard with the build and picker buttons, shown on the town map."
+    },
+    {
+      "id": "building",
+      "label": "Gebaeude (building) panel",
+      "doc": "Form panel\\infopanel_gebaeude for the player's own building the camera is in."
+    },
+    {
+      "id": "person",
+      "label": "Personen (person) panel",
+      "doc": "Form panel\\infopanel_personen for the selected person or group."
+    },
+    {
+      "id": "transporter",
+      "label": "Transporter (cart) panel",
+      "doc": "Form panel\\infopanel_transporter for the selected cart."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "standard",
+      "event": "open-building",
+      "guard": "!interior && !visiting",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CreateWindowTextButton"
+      ],
+      "doc": "The player is on the town map and in no building. The standard panel with the build button and the picker button appears.",
+      "src": "d2_OpenBuildingInfoPanel.c:57"
+    },
+    {
+      "from": "none",
+      "to": "building",
+      "event": "open-building",
+      "guard": "interior && own_building",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_AddWindowValueGauge",
+        "d2_CreateWindowTextButton"
+      ],
+      "doc": "The player is inside one of their own buildings. The panel shows owner, building name, picture and a mood gauge. Building type 0x1e gets a planting button, others the picker button.",
+      "src": "d2_OpenBuildingInfoPanel.c:67"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "open-building",
+      "doc": "The player visits a foreign building or one without interior data. No panel is shown.",
+      "src": "d2_OpenBuildingInfoPanel.c:55"
+    },
+    {
+      "from": "none",
+      "to": "person",
+      "event": "open-person",
+      "calls": [
+        "d2_LoadForm",
+        "gm_GetEntityRelation",
+        "d2_AddWindowValueGauge",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count.",
+      "src": "d2_OpenPersonInfoPanel.c:135"
+    },
+    {
+      "from": "none",
+      "to": "transporter",
+      "event": "open-transporter",
+      "guard": "has_parent",
+      "calls": [
+        "gm_ResolveParentEntity",
+        "d2_LoadForm",
+        "d2_AddWindowValueGauge",
+        "d2_CreateWindowTextButton"
+      ],
+      "doc": "The player selected a cart. The panel shows its owner, type picture and a condition gauge. The owner also gets a trade route button.",
+      "src": "d2_OpenTransporterInfoPanel.c:68"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "open-transporter",
+      "doc": "The cart has no owning building record, so no panel is shown.",
+      "src": "d2_OpenTransporterInfoPanel.c:67"
+    },
+    {
+      "from": "standard",
+      "to": "standard",
+      "event": "open-building",
+      "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
+      "src": "d2_OpenBuildingInfoPanel.c:50"
+    },
+    {
+      "from": "standard",
+      "to": "standard",
+      "event": "open-person",
+      "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
+      "src": "d2_OpenPersonInfoPanel.c:132"
+    },
+    {
+      "from": "standard",
+      "to": "standard",
+      "event": "open-transporter",
+      "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
+      "src": "d2_OpenTransporterInfoPanel.c:65"
+    },
+    {
+      "from": "standard",
+      "to": "none",
+      "event": "destroy",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_DestroyForm"
+      ],
+      "doc": "The selection changed or was cleared. The outdoor build panel is removed and all its button ids are forgotten.",
+      "src": "d2_DestroySelectionPanel.c:31"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "open-building",
+      "doc": "A panel is already on screen (the building panel), so the request is ignored.",
+      "src": "d2_OpenBuildingInfoPanel.c:50"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "open-person",
+      "doc": "A panel is already on screen (the building panel), so the request is ignored.",
+      "src": "d2_OpenPersonInfoPanel.c:132"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "open-transporter",
+      "doc": "A panel is already on screen (the building panel), so the request is ignored.",
+      "src": "d2_OpenTransporterInfoPanel.c:65"
+    },
+    {
+      "from": "building",
+      "to": "none",
+      "event": "destroy",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_DestroyForm"
+      ],
+      "doc": "The selection changed or was cleared. The building panel is removed and all its button ids are forgotten.",
+      "src": "d2_DestroySelectionPanel.c:31"
+    },
+    {
+      "from": "person",
+      "to": "person",
+      "event": "open-building",
+      "doc": "A panel is already on screen (the person panel), so the request is ignored.",
+      "src": "d2_OpenBuildingInfoPanel.c:50"
+    },
+    {
+      "from": "person",
+      "to": "person",
+      "event": "open-person",
+      "doc": "A panel is already on screen (the person panel), so the request is ignored.",
+      "src": "d2_OpenPersonInfoPanel.c:132"
+    },
+    {
+      "from": "person",
+      "to": "person",
+      "event": "open-transporter",
+      "doc": "A panel is already on screen (the person panel), so the request is ignored.",
+      "src": "d2_OpenTransporterInfoPanel.c:65"
+    },
+    {
+      "from": "person",
+      "to": "none",
+      "event": "destroy",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_DestroyForm"
+      ],
+      "doc": "The selection changed or was cleared. The person panel is removed and all its button ids are forgotten.",
+      "src": "d2_DestroySelectionPanel.c:31"
+    },
+    {
+      "from": "transporter",
+      "to": "transporter",
+      "event": "open-building",
+      "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
+      "src": "d2_OpenBuildingInfoPanel.c:50"
+    },
+    {
+      "from": "transporter",
+      "to": "transporter",
+      "event": "open-person",
+      "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
+      "src": "d2_OpenPersonInfoPanel.c:132"
+    },
+    {
+      "from": "transporter",
+      "to": "transporter",
+      "event": "open-transporter",
+      "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
+      "src": "d2_OpenTransporterInfoPanel.c:65"
+    },
+    {
+      "from": "transporter",
+      "to": "none",
+      "event": "destroy",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_DestroyForm"
+      ],
+      "doc": "The selection changed or was cleared. The transporter panel is removed and all its button ids are forgotten.",
+      "src": "d2_DestroySelectionPanel.c:31"
+    }
+  ],
+  "notes": [
+    "The four panel states all store a form id in d2_InfoPanelFormId. Which panel it is follows from the function that created it.",
+    "Line numbers of d2_OpenPersonInfoPanel are for the GOLDTL body (lines 132-174)."
+  ]
+}

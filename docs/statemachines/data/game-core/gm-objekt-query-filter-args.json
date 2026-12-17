@@ -1,0 +1,304 @@
+{
+  "id": "gm-objekt-query-filter-args",
+  "title": "gm_ff_Objekt filter tag dispatcher",
+  "level": 4,
+  "parent": "gm-objekt-query-iterator",
+  "subsystem": "game-core",
+  "kind": "dispatcher",
+  "summary": "gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. Each tag byte selects one filter global. Tags 0, 1, 3 and 4 consume one more argument word as the value.",
+  "sources": [
+    {
+      "function": "gm_ff_Objekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10016460",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tag",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Low byte of the next argument."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "The argument word after the tag."
+    },
+    {
+      "name": "id_filter",
+      "role": "output",
+      "type": "int",
+      "init": 32767,
+      "doc": "gm_ObjectQueryIdFilter: object type id, 0x7fff = off."
+    },
+    {
+      "name": "inst_filter",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "gm_ObjectQueryOwnerFilter: compared with the record's instance id at +2, -1 = off."
+    },
+    {
+      "name": "slot_filter",
+      "role": "output",
+      "type": "int",
+      "init": 65535,
+      "doc": "gm_ObjectQueryTypeFilter: compared with gm_GetEntityType(record), the owning character slot index, 0xffff = off."
+    },
+    {
+      "name": "kind_filter",
+      "role": "output",
+      "type": "int",
+      "init": 255,
+      "doc": "gm_QueryFilterState: prototype kind byte, 0xff = off."
+    },
+    {
+      "name": "allow_any",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ObjectQueryAllowUnfilteredMatch."
+    },
+    {
+      "name": "children",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ObjectQueryIncludeChildren (stored after the loop)."
+    },
+    {
+      "name": "scan_array",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ObjectQueryScanArray (stored after the loop)."
+    }
+  ],
+  "events": [
+    {
+      "id": "arg",
+      "label": "next tagged argument",
+      "doc": "The next tag in the caller's argument list is read."
+    }
+  ],
+  "initial": "parse",
+  "states": [
+    {
+      "id": "parse",
+      "label": "Read tag",
+      "doc": "Before the loop all filters are reset to their off values."
+    },
+    {
+      "id": "t0",
+      "label": "0 Type id",
+      "value": "0",
+      "doc": "Only objects of one type are wanted, for example the market storage 0x116 or the room container 0xff."
+    },
+    {
+      "id": "t1",
+      "label": "1 Instance id",
+      "value": "1",
+      "doc": "One specific object is wanted, identified by its instance id."
+    },
+    {
+      "id": "t2",
+      "label": "2 No-op",
+      "value": "2",
+      "doc": "Tag 2 is accepted and does nothing."
+    },
+    {
+      "id": "t3",
+      "label": "3 Owner slot",
+      "value": "3",
+      "doc": "Only objects whose owning character slot equals the value are wanted."
+    },
+    {
+      "id": "t4",
+      "label": "4 Prototype kind",
+      "value": "4",
+      "doc": "Only objects of one prototype kind are wanted, for example kind 9 for the money items summed as treasury or kind 2 for rooms."
+    },
+    {
+      "id": "t5",
+      "label": "5 Allow any",
+      "value": "5",
+      "doc": "Every object matches unless another filter rejects it. Used to list a whole container."
+    },
+    {
+      "id": "t6",
+      "label": "6 Include children",
+      "value": "6",
+      "doc": "The search also looks inside the objects it meets, so nested rooms and stores are covered."
+    },
+    {
+      "id": "t7",
+      "label": "7 Scan whole array",
+      "value": "7",
+      "doc": "The search covers the whole object table, not one container."
+    },
+    {
+      "id": "ignored",
+      "label": "Other tag",
+      "doc": "No case and no default. The tag is skipped without consuming a value."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "parse",
+      "to": "t0",
+      "event": "arg",
+      "guard": "tag == 0",
+      "actions": [
+        "id_filter = value & 0xffff"
+      ],
+      "doc": "The caller restricts the search to one object type.",
+      "src": "spiel.c:1904"
+    },
+    {
+      "from": "parse",
+      "to": "t1",
+      "event": "arg",
+      "guard": "tag == 1",
+      "actions": [
+        "inst_filter = value"
+      ],
+      "doc": "The caller looks for one object by instance id.",
+      "src": "spiel.c:1908"
+    },
+    {
+      "from": "parse",
+      "to": "t2",
+      "event": "arg",
+      "guard": "tag == 2",
+      "doc": "The caller passes the unused tag 2.",
+      "src": "spiel.c:1912"
+    },
+    {
+      "from": "parse",
+      "to": "t3",
+      "event": "arg",
+      "guard": "tag == 3",
+      "actions": [
+        "slot_filter = value & 0xffff"
+      ],
+      "doc": "The caller restricts the search to one character slot's objects.",
+      "src": "spiel.c:1914"
+    },
+    {
+      "from": "parse",
+      "to": "t4",
+      "event": "arg",
+      "guard": "tag == 4",
+      "actions": [
+        "kind_filter = value & 0xff"
+      ],
+      "doc": "The caller restricts the search to one kind of object.",
+      "src": "spiel.c:1918"
+    },
+    {
+      "from": "parse",
+      "to": "t5",
+      "event": "arg",
+      "guard": "tag == 5",
+      "actions": [
+        "allow_any = 1"
+      ],
+      "doc": "The caller wants everything in the container.",
+      "src": "spiel.c:1922"
+    },
+    {
+      "from": "parse",
+      "to": "t6",
+      "event": "arg",
+      "guard": "tag == 6",
+      "actions": [
+        "children = 1"
+      ],
+      "doc": "The caller wants nested objects too.",
+      "src": "spiel.c:1925"
+    },
+    {
+      "from": "parse",
+      "to": "t7",
+      "event": "arg",
+      "guard": "tag == 7",
+      "actions": [
+        "scan_array = 1"
+      ],
+      "doc": "The caller wants to scan all objects in the game.",
+      "src": "spiel.c:1928"
+    },
+    {
+      "from": "parse",
+      "to": "ignored",
+      "event": "arg",
+      "doc": "The caller passed an unknown search condition (tag above 7), which is ignored.",
+      "src": "spiel.c:1931"
+    },
+    {
+      "from": "t0",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1907"
+    },
+    {
+      "from": "t1",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1911"
+    },
+    {
+      "from": "t2",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1913"
+    },
+    {
+      "from": "t3",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1917"
+    },
+    {
+      "from": "t4",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1921"
+    },
+    {
+      "from": "t5",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1924"
+    },
+    {
+      "from": "t6",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1927"
+    },
+    {
+      "from": "t7",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1930"
+    },
+    {
+      "from": "ignored",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:1932"
+    }
+  ],
+  "notes": [
+    "Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:1936)."
+  ]
+}

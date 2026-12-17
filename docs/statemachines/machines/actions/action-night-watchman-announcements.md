@@ -1,0 +1,97 @@
+# Night watchman announcements (action 0x73)
+
+Generated from [`data/actions/action-night-watchman-announcements.json`](../../data/actions/action-night-watchman-announcements.json). Do not edit.
+
+[Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
+
+Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call between 22:30 and 22:49. Outside the awaited hour each tick only moves the due time one step past the current time.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-night-watchman-announcements)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
+
+![Night watchman announcements (action 0x73)](../../svg/actions/action-night-watchman-announcements.svg)
+
+```mermaid
+stateDiagram-v2
+    state "0 Wait for opening hour" as s0
+    state "1 Wait for closing hour" as s1
+    state "2 Wait for night call" as s2
+    state "-1 / -2 Cancelled" as s3
+    state "Freed" as s4
+    state "any state" as any_state
+    [*] --> s0
+    any_state --> s4: tick [!same_day]
+    s0 --> s1: tick [open_hour]
+    s0 --> s0: tick
+    s1 --> s2: tick [close_hour]
+    s1 --> s1: tick
+    s2 --> s4: tick [night_window]
+    s2 --> s2: tick
+    s3 --> s4: tick
+    s0 --> s3: cancel
+    s1 --> s3: cancel
+    s2 --> s3: cancel
+    s4 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| 0 Wait for opening hour | `0` | initial | The night watchman waits to call out the start of the working day. he_StartNightWatchmanAnnouncements sets both timestamps to now, +0xac to gm_RandomMod(5) - 5 (the sound channel id) and the due hour to the season's opening hour. |  |
+| 1 Wait for closing hour | `1` | normal | Due time is today at the closing hour. |  |
+| 2 Wait for night call | `2` | normal | Due time is today 22:30. |  |
+| -1 / -2 Cancelled | `-1` | normal | The action has ended or was called off. It has no further effect on the game and the next tick releases its record. |  |
+| Freed |  | final | The night watchman has made his last call or the day has changed. he_FreeAction released the record. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | any state | tick | `!same_day` | Freed | The day changed: the record is freed in any state. |  | `he_FreeAction` | `he_RunNightWatchmanAnnouncements.c:45` |
+| 1 | 0 Wait for opening hour | tick | `open_hour` | 1 Wait for closing hour | Signal sound, and with voice_roll the spoken morning lines chosen by the opening hour (7, 8 with a season 2 variant, 9) plus a 2 in 10 extra line. Due time = now with hour = closing hour, minute 0. | `announced += hud` | `gm_GetSeason` `d3snd_QueueSound` `gm_RandomMod` | `he_RunNightWatchmanAnnouncements.c:121` |
+| 2 | 0 Wait for opening hour | tick |  | 0 Wait for opening hour | Not the opening hour: due time = now, then gm_AddTime(gm_GameTime, 0, 0, 1). |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements.c:56` |
+| 3 | 1 Wait for closing hour | tick | `close_hour` | 2 Wait for night call | Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e. | `announced += hud` | `gm_GetSeason` `d3snd_QueueSound` `gm_RandomMod` | `he_RunNightWatchmanAnnouncements.c:194` |
+| 4 | 1 Wait for closing hour | tick |  | 1 Wait for closing hour | It is not closing time yet. The watchman stays silent and the action checks again at once. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements.c:129` |
+| 5 | 2 Wait for night call | tick | `night_window` | Freed | Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE. | `announced += hud` | `d3snd_QueueSound` `gm_RandomMod` `he_FreeAction` | `he_RunNightWatchmanAnnouncements.c:213` |
+| 6 | 2 Wait for night call | tick |  | 2 Wait for night call | It is not yet half past ten at night. The watchman stays silent and the action checks again at once. |  | `gm_AddTime` | `he_RunNightWatchmanAnnouncements.c:199` |
+| 7 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up and its record is released. |  | `he_FreeAction` | `he_RunNightWatchmanAnnouncements.c:217` |
+| 8 | 0 Wait for opening hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements.c:215` |
+| 9 | 1 Wait for closing hour | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements.c:215` |
+| 10 | 2 Wait for night call | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNightWatchmanAnnouncements.c:215` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `tick` | he_RunNightWatchmanAnnouncements(action) | One call from the action scheduler. |
+| `cancel` | action_state = -1 / -2 | Code outside this function marks the action as cancelled. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `same_day` | input | bool | 1 |  | First dword of gm_GameTime equals f_44, the day the action was started. |
+| `open_hour` | input | bool | 0 |  | Current hour is inside [gm_BuildingOpenHours[season], +1). |
+| `close_hour` | input | bool | 0 |  | Current hour is inside [gm_BuildingCloseHours[season], +1). |
+| `night_window` | input | bool | 0 |  | Hour >= 0x16 and minute in 0x1e..0x31. |
+| `hud` | input | bool | 1 |  | gm_InWorldHud: the player is in the world view. |
+| `voice_roll` | input | bool | 0 |  | io_OptNightWatchman is on and gm_RandomMod(10) > 7 (2 in 10). |
+| `announced` | output | int | 0 | 0..3 | Announcements whose sounds were queued so far (the signal sound needs hud, the spoken lines need voice_roll too). |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `he_RunNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e980` | [`he_RunNightWatchmanAnnouncements.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c) |
+| `he_StartNightWatchmanAnnouncements` | C source | RELOC | GOLDTL `0x0056e8e0` | [`he_RunNightWatchmanAnnouncements.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunNightWatchmanAnnouncements.c) |
+
+## Notes
+
+- The sync_time path calls gm_AddTime on gm_GameTime itself (first argument is &gm_GameTime), not on the action's due time, as written in the C body (status RELOC).
+- Sound names are addressed as offsets from str_NACHTWAECHTER_NACHTS_ENDE; the individual names were not resolved.
+- Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.
+- GOLD 0x00566610 and GOLDDETL 0x00554980 have the same size (1208 bytes). he_StartNightWatchmanAnnouncements has no GOLD entry in the function table.

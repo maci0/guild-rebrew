@@ -1,0 +1,285 @@
+{
+  "id": "ambient-audio",
+  "title": "Outdoor ambient sound",
+  "level": 3,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.",
+  "stateVar": "gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice",
+  "sources": [
+    {
+      "function": "gm_UpdateAmbientAudio",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
+      "module": "GOLDTL",
+      "va": "0x004c16c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "outdoor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A terrain floor is loaded (d3_CurrentFloor) and ambient sound is enabled."
+    },
+    {
+      "name": "season",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_GetSeason. The table at 0x681820 has one 100 byte row per season. Season 1 has the densest cricket settings and is the only one with the second loop; 3 is winter."
+    },
+    {
+      "name": "season_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The season differs from gm_AmbientLastSeason."
+    },
+    {
+      "name": "rain",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000,
+      "doc": "Strength of the rain effect, 0 without rain."
+    },
+    {
+      "name": "cricket_due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cricket timer of the season row ran out (base interval plus up to 2000 ticks) and rain is below 100."
+    },
+    {
+      "name": "cricket_luck",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "rand01 plus the cricket probability of the season exceeds 1."
+    },
+    {
+      "name": "voices",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Play count field +0xc of the primary voice; above 2 no further cricket voice is started."
+    },
+    {
+      "name": "primary",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AmbientPrimaryVoice is playing (sample Grillen_l, crickets)."
+    },
+    {
+      "name": "secondary",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AmbientSecondaryVoice is playing (the base cricket loop at half volume)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "gm_UpdateAmbientAudio()",
+      "doc": "Called from main_RunFrameLoop every frame."
+    }
+  ],
+  "initial": "silent",
+  "states": [
+    {
+      "id": "silent",
+      "label": "No cricket loop",
+      "doc": "No loop voice plays. One shot sounds may still fire outdoors."
+    },
+    {
+      "id": "crickets",
+      "label": "Cricket voice",
+      "doc": "A random cricket variation plays; its volume follows the camera height."
+    },
+    {
+      "id": "crickets-full",
+      "label": "Cricket voice and base loop",
+      "doc": "Season 1 only: the base cricket loop runs under the random variation."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "silent",
+      "to": "silent",
+      "event": "frame",
+      "guard": "!outdoor",
+      "doc": "Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out.",
+      "src": "gm_UpdateAmbientAudio.c:289"
+    },
+    {
+      "from": "crickets",
+      "to": "silent",
+      "event": "frame",
+      "guard": "!outdoor || season_changed",
+      "actions": [
+        "primary = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player went indoors or the season changed: the cricket voice stops.",
+      "src": "gm_UpdateAmbientAudio.c:82"
+    },
+    {
+      "from": "crickets-full",
+      "to": "silent",
+      "event": "frame",
+      "guard": "!outdoor || season_changed",
+      "actions": [
+        "primary = 0",
+        "secondary = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player went indoors or the season changed: both loops stop.",
+      "src": "gm_UpdateAmbientAudio.c:87"
+    },
+    {
+      "from": "crickets",
+      "to": "silent",
+      "event": "frame",
+      "guard": "rain > 100 || (season == 3 && !cricket_due)",
+      "actions": [
+        "primary = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "Heavy rain or winter silences the crickets.",
+      "src": "gm_UpdateAmbientAudio.c:132"
+    },
+    {
+      "from": "crickets-full",
+      "to": "silent",
+      "event": "frame",
+      "guard": "rain > 100 || (season == 3 && !cricket_due)",
+      "actions": [
+        "primary = 0",
+        "secondary = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "Heavy rain or winter silences both loops.",
+      "src": "gm_UpdateAmbientAudio.c:132"
+    },
+    {
+      "from": "silent",
+      "to": "crickets-full",
+      "event": "frame",
+      "guard": "cricket_due && cricket_luck && season == 1",
+      "actions": [
+        "primary = 1",
+        "secondary = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "The cricket timer fires in season 1: a variation and the base loop start together.",
+      "src": "gm_UpdateAmbientAudio.c:190"
+    },
+    {
+      "from": "silent",
+      "to": "crickets",
+      "event": "frame",
+      "guard": "cricket_due && cricket_luck",
+      "actions": [
+        "primary = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "The cricket timer fires: a random variation of Grillen_l starts.",
+      "src": "gm_UpdateAmbientAudio.c:176"
+    },
+    {
+      "from": "crickets",
+      "to": "crickets-full",
+      "event": "frame",
+      "guard": "cricket_due && season == 1",
+      "actions": [
+        "secondary = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "In season 1 the base loop is added on the next timer.",
+      "src": "gm_UpdateAmbientAudio.c:190"
+    },
+    {
+      "from": "crickets-full",
+      "to": "crickets",
+      "event": "frame",
+      "guard": "cricket_due && season != 1",
+      "actions": [
+        "secondary = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "Outside season 1 the base loop is dropped on the next timer.",
+      "src": "gm_UpdateAmbientAudio.c:210"
+    },
+    {
+      "from": "crickets",
+      "to": "crickets",
+      "event": "frame",
+      "guard": "cricket_due && cricket_luck && voices <= 2",
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "Another variation replaces the current one, as long as fewer than three have played on this voice.",
+      "src": "gm_UpdateAmbientAudio.c:168"
+    },
+    {
+      "from": "crickets",
+      "to": "crickets",
+      "event": "frame",
+      "calls": [
+        "sb_SetVoiceVolume"
+      ],
+      "doc": "Between timers only the volume is adjusted to the camera height.",
+      "src": "gm_UpdateAmbientAudio.c:149"
+    },
+    {
+      "from": "crickets-full",
+      "to": "crickets-full",
+      "event": "frame",
+      "calls": [
+        "sb_SetVoiceVolume"
+      ],
+      "doc": "Between timers only the volumes are adjusted to the camera height.",
+      "src": "gm_UpdateAmbientAudio.c:6"
+    },
+    {
+      "from": "silent",
+      "to": "silent",
+      "event": "frame",
+      "doc": "The player hears no crickets, and it is not yet time for them to start.",
+      "src": "gm_UpdateAmbientAudio.c:76"
+    }
+  ],
+  "notes": [
+    "One shot sounds, each with its own timer and probability in the season row: Voegel_s (birds, only when rain is below 350, sometimes doubled), Bellt_s (dog bark), Wiehern_s or Schnauben_s (horse), Gackern_s (chickens). They have no state besides the timer.",
+    "Season rows of the table (GoldTL 0x00681820): bird probability 0.9, 0.7, 0.3, 0.15 and cricket probability 0.45, 0.9, 0.2, 0.0 for seasons 0 to 3. The numbers fit 0 spring, 1 summer, 2 autumn, 3 winter; the names are inferred from them.",
+    "The market crowd voice volume is set from the number of characters near the market (20 per character, capped at 127).",
+    "In the branch that drops the base loop the original code clears the pointer first and then writes through it (kept in the source with a comment).",
+    "Height factor: (2000 - camera height - average terrain height) * 0.0005."
+  ]
+}

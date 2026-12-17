@@ -1,0 +1,119 @@
+{
+  "id": "server-overflow-slot",
+  "title": "Server overflow connection slot",
+  "level": 3,
+  "parent": "server-connection-slot",
+  "subsystem": "server",
+  "kind": "lifecycle",
+  "summary": "The ninth slot takes a connection when all 8 player slots are used. Its first complete packet is answered with a type 2 command and the connection is closed.",
+  "stateVar": "srv_OverflowConnectionFlags",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_AcceptConnections",
+      "module": "SERVER",
+      "va": "0x1000a080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "recv_fail",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_ReceivePacketHeader returned -1."
+    },
+    {
+      "name": "packet_complete",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x80 is set after the receive call."
+    },
+    {
+      "name": "refusals",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Type 2 replies queued."
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "Connection accepted with all slots used",
+      "doc": "A client connects while all eight seats are taken."
+    },
+    {
+      "id": "poll",
+      "label": "srv_LoadBuf tail loop",
+      "doc": "The receive pass checks the spare slot after the eight seats."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "0",
+      "doc": "No surplus client is connected."
+    },
+    {
+      "id": "connected",
+      "label": "Connected",
+      "value": "0x2103",
+      "doc": "A surplus client is connected and will be turned away."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "connected",
+      "event": "accept",
+      "src": "server.c:1046",
+      "doc": "A client connects while the game is full and is parked in the spare slot."
+    },
+    {
+      "from": "connected",
+      "to": "free",
+      "event": "poll",
+      "guard": "recv_fail",
+      "doc": "The surplus client has gone by itself or its connection broke. srv_ReceivePacketHeader already closed the slot. srv_LoadBuf returns 0 on this path.",
+      "src": "server.c:1445"
+    },
+    {
+      "from": "connected",
+      "to": "free",
+      "event": "poll",
+      "guard": "packet_complete",
+      "actions": [
+        "refusals++"
+      ],
+      "calls": [
+        "srv_PutConnSCommand",
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:1449",
+      "doc": "The surplus client sent a packet, gets a refusal and is disconnected."
+    },
+    {
+      "from": "connected",
+      "to": "connected",
+      "event": "poll",
+      "src": "server.c:1444",
+      "doc": "The surplus client has not sent a full packet yet."
+    }
+  ],
+  "notes": [
+    "The type 2 reply is queued with srv_PutConnSCommand and the slot is closed in the next statement, before ProcessSendData could send it. ProcessSendData also visits only the 8 player slots (server.c:1514). Whether the client ever receives the reply was not verified.",
+    "The loop at server.c:1444 repeats while bit 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent. srv_ReceivePacketHeader returns 0 without data in that case, which keeps the loop running until data, an error or the 300000 ms deadline."
+  ]
+}

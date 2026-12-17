@@ -1,0 +1,211 @@
+{
+  "id": "action-request-mode-dispatch",
+  "title": "Action request handlers: query and execute modes",
+  "level": 2,
+  "parent": "actions-overview",
+  "subsystem": "actions",
+  "kind": "dispatcher",
+  "summary": "Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 executes it by opening the action's dialog. The handler returns 1 when the action is not available and 2 (or the dialog's result) when it is.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c",
+      "function": "he_HandleMedicusRequest",
+      "module": "GOLDTL",
+      "va": "0x004f7460",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleBeweiseSichtenRequest.c",
+      "function": "he_HandleBeweiseSichtenRequest",
+      "module": "GOLDTL",
+      "va": "0x004f74e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleErpressungRequest.c",
+      "function": "he_HandleErpressungRequest",
+      "module": "GOLDTL",
+      "va": "0x004f7580",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleDivorceRequest.c",
+      "function": "he_HandleDivorceRequest",
+      "module": "GOLDTL",
+      "va": "0x004f7bf0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleExpelWorkersRequest.c",
+      "function": "he_HandleExpelWorkersRequest",
+      "module": "GOLDTL",
+      "va": "0x004fa530",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "precondition",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The handler's own availability test passes (see notes for each handler)."
+    },
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity[2] == 6: the acting character is the local human player's."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 not available, 2 available. In dialog state the real value may come from the dialog.",
+      "values": {
+        "1": "not available",
+        "2": "available"
+      }
+    },
+    {
+      "name": "tooltip_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The text id was formatted into request + 0x14."
+    },
+    {
+      "name": "dialog_opened",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The action's dialog function was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "query",
+      "label": "request mode 1",
+      "doc": "Availability and tooltip query."
+    },
+    {
+      "id": "execute",
+      "label": "request mode 3",
+      "doc": "Carry out the action."
+    },
+    {
+      "id": "other",
+      "label": "any other mode",
+      "doc": "Modes other than 1 and 3."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No request is being handled. The game has not asked about this action for the character."
+    },
+    {
+      "id": "unavailable",
+      "label": "Not available (returns 1)",
+      "value": "1",
+      "doc": "The action is not offered to this character right now, so its button is not usable."
+    },
+    {
+      "id": "offered",
+      "label": "Offered (returns 2)",
+      "value": "2",
+      "doc": "Tooltip text written for the human player."
+    },
+    {
+      "id": "dialog",
+      "label": "Dialog opened",
+      "value": "3",
+      "doc": "d2_ShowMedicusDialog, d2_RunBeweiseSichtenDialog, d2_RunErpressungDialog, d2_RunDivorceAction or d2_ShowExpelWorkersDialog."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "unavailable",
+      "event": "other",
+      "actions": [
+        "ret = 1",
+        "tooltip_set = 0",
+        "dialog_opened = 0"
+      ],
+      "src": "he_HandleMedicusRequest.c:14",
+      "doc": "The request is neither a query nor an execute order, so the handler reports the action as not offered."
+    },
+    {
+      "from": "*",
+      "to": "unavailable",
+      "event": "query",
+      "guard": "!precondition",
+      "actions": [
+        "ret = 1",
+        "tooltip_set = 0",
+        "dialog_opened = 0"
+      ],
+      "src": "he_HandleMedicusRequest.c:28",
+      "doc": "The character does not meet the action's condition, so the action is reported as not offered and nothing opens."
+    },
+    {
+      "from": "*",
+      "to": "unavailable",
+      "event": "execute",
+      "guard": "!precondition",
+      "actions": [
+        "ret = 1",
+        "tooltip_set = 0",
+        "dialog_opened = 0"
+      ],
+      "src": "he_HandleMedicusRequest.c:28",
+      "doc": "The character does not meet the action's condition, so the action is reported as not offered and nothing opens."
+    },
+    {
+      "from": "*",
+      "to": "offered",
+      "event": "query",
+      "actions": [
+        "ret = 2",
+        "tooltip_set = is_player",
+        "dialog_opened = 0"
+      ],
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "Text ids: Medicus 0x1d3a, Beweise sichten 0x1d44, Erpressung 0x1d54, divorce 0x1d8e, expel workers 0x1e23.",
+      "src": "he_HandleMedicusRequest.c:22"
+    },
+    {
+      "from": "*",
+      "to": "dialog",
+      "event": "execute",
+      "actions": [
+        "ret = 2",
+        "tooltip_set = 0",
+        "dialog_opened = 1"
+      ],
+      "calls": [
+        "d2_ShowMedicusDialog",
+        "d2_RunBeweiseSichtenDialog",
+        "d2_RunErpressungDialog",
+        "d2_RunDivorceAction",
+        "d2_ShowExpelWorkersDialog"
+      ],
+      "doc": "Medicus, divorce and expel workers return the dialog function's result; Beweise sichten and Erpressung return 2.",
+      "src": "he_HandleMedicusRequest.c:19"
+    }
+  ],
+  "notes": [
+    "No state persists between calls. The machine shows the routing of one call; every event may fire from any state.",
+    "Preconditions. Medicus (doctor), he_HandleMedicusRequest.c:15-17: entity flag 0x40 at +0x1c8 clear, and the int at +0x24 below -20 or any bit above the low four set at +0x2c. Beweise sichten (review evidence), he_HandleBeweiseSichtenRequest.c:18-27: entity class byte +0x166 is not 0xd and no kind 0x2c action record has +0xac equal to this entity id. Erpressung (blackmail), he_HandleErpressungRequest.c:14: entity flag 0x100 at +0x1c8 clear. Divorce, he_HandleDivorceRequest.c:20-42: entity[0xd] >= 5, spouse id at +0x5c is not -1, the spouse record exists and its byte +8 is not 0, and a scan of the entity table ends before slot 0x300. Expel workers, he_HandleExpelWorkersRequest.c:14: entity class byte +0x166 is 1 to 0x1b.",
+    "he_HandleExpelWorkersRequest opens its dialog only when entity[2] == 6; for other entities mode 3 returns 2 without a dialog.",
+    "The loop condition in he_HandleDivorceRequest.c:23-28 is true for every used slot (class != 0x12 || class <= 0x15), so the scan stops at the first used slot. It is quoted as written.",
+    "No caller of these handlers was found in the C source under src/Develop; they are presumably reached through a data table. The meaning of return value 2 as 'available' is inferred from the tooltip path."
+  ]
+}

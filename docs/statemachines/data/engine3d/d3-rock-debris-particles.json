@@ -1,0 +1,173 @@
+{
+  "id": "d3-rock-debris-particles",
+  "title": "Rock debris particles",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle. A flying particle falls under gravity, bounces on the floor height with damped velocity, comes to rest once its vertical speed after a bounce is below 0.2, and loses alpha every update until it is switched off.",
+  "stateVar": "particle+0x51 bit 0x01",
+  "sources": [
+    {
+      "function": "d3_UpdateRockDebrisParticles",
+      "file": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+      "module": "GOLDTL",
+      "va": "0x00418210",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "below_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "After integration the particle's y (+0x3c) is below the floor value emitter+0x0c."
+    },
+    {
+      "name": "slow",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "abs(vy * -0.34) < 0.2 after the bounce."
+    },
+    {
+      "name": "fade",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "min": 0,
+      "doc": "dt * emitter+0x08, the alpha lost in this update."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 63,
+      "doc": "rand() & 0x3f."
+    },
+    {
+      "name": "alpha",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Float alpha at particle+0x10, written to byte +0x4f while positive."
+    }
+  ],
+  "events": [
+    {
+      "id": "burst",
+      "label": "update with bit 0x01 of emitter+0x20 set",
+      "doc": "The bit is cleared by the update. The spawner that sets it is not covered by this machine."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateRockDebrisParticles(emitter, now)",
+      "doc": "One frame of the debris effect."
+    }
+  ],
+  "initial": "inactive",
+  "states": [
+    {
+      "id": "inactive",
+      "label": "Inactive",
+      "doc": "The stone chip is not shown. Bit 0x01 of particle+0x51 clear."
+    },
+    {
+      "id": "flying",
+      "label": "Flying",
+      "doc": "The stone chip is in the air or bouncing."
+    },
+    {
+      "id": "resting",
+      "label": "Resting",
+      "doc": "The chip lies on the ground. All three velocity components are 0. The particle keeps fading."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "inactive",
+      "to": "flying",
+      "event": "burst",
+      "actions": [
+        "alpha = rnd + 0xc0"
+      ],
+      "calls": [
+        "rand"
+      ],
+      "doc": "A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled.",
+      "src": "d3_UpdateRockDebrisParticles.c:71"
+    },
+    {
+      "from": "flying",
+      "to": "inactive",
+      "event": "update",
+      "guard": "alpha - fade <= 0",
+      "actions": [
+        "alpha = alpha - fade"
+      ],
+      "src": "d3_UpdateRockDebrisParticles.c:153",
+      "doc": "The chip has faded out completely while still moving and is removed."
+    },
+    {
+      "from": "flying",
+      "to": "resting",
+      "event": "update",
+      "guard": "below_floor && slow",
+      "actions": [
+        "alpha = alpha - fade"
+      ],
+      "src": "d3_UpdateRockDebrisParticles.c:136",
+      "doc": "The chip hit the ground with too little bounce left and stays where it landed."
+    },
+    {
+      "from": "flying",
+      "to": "flying",
+      "event": "update",
+      "guard": "below_floor",
+      "actions": [
+        "alpha = alpha - fade"
+      ],
+      "doc": "The chip hits the ground and bounces back up, losing most of its speed. y is clamped to the floor, vx *= 0.71, vy *= -0.34, vz *= 0.69.",
+      "src": "d3_UpdateRockDebrisParticles.c:130"
+    },
+    {
+      "from": "flying",
+      "to": "flying",
+      "event": "update",
+      "actions": [
+        "alpha = alpha - fade"
+      ],
+      "doc": "The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0.",
+      "src": "d3_UpdateRockDebrisParticles.c:143"
+    },
+    {
+      "from": "resting",
+      "to": "inactive",
+      "event": "update",
+      "guard": "alpha - fade <= 0",
+      "actions": [
+        "alpha = alpha - fade"
+      ],
+      "src": "d3_UpdateRockDebrisParticles.c:153",
+      "doc": "The lying chip has faded out completely and is removed."
+    },
+    {
+      "from": "resting",
+      "to": "resting",
+      "event": "update",
+      "actions": [
+        "alpha = alpha - fade"
+      ],
+      "src": "d3_UpdateRockDebrisParticles.c:148",
+      "doc": "The chip lies still and keeps getting fainter."
+    }
+  ],
+  "notes": [
+    "The function returns 0 when every particle is inactive and bit 0x02 of emitter+0x20 is clear, otherwise 1 (line 160).",
+    "dt is (now - particle+0x30) / 3.",
+    "Gold reads the particle capacity at emitter+0xd0 and the texture info at +0xd4. GoldTL and GOLDDETL use +0xd8 and +0xdc. Same logic."
+  ]
+}

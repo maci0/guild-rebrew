@@ -1,0 +1,175 @@
+{
+  "id": "ai-run-buergermeister-upgrade",
+  "title": "Run: Buergermeister upgrades Kerker or Rathaus",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes methods 0x3c (Kerker, dungeon) and 0x31 (Rathaus, town hall) for the holder of office 0x0f (Buergermeister, mayor). Both routines are the same code with a different log tag and return value: an upgrade action for the public building is sent and 30 percent of its type value is taken from the public treasury.",
+  "sources": [
+    {
+      "function": "ai_RunBuergermeisterKerker",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterKerker.c",
+      "module": "GOLDTL",
+      "va": "0x0049e0c0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunBuergermeisterRathaus",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterRathaus.c",
+      "module": "GOLDTL",
+      "va": "0x0049dc70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The public treasury exists."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Office id of the character (+0x166).",
+      "min": 0,
+      "max": 40
+    },
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Kind of the second order: 4 names the building.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "level_arg",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +0x10 of the first order. A nonzero value is only accepted together with a building order.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Executed method id or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "run-kerker",
+      "label": "ai_RunBuergermeisterKerker()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-rathaus",
+      "label": "ai_RunBuergermeisterRathaus()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The character is not mayor, the town has no treasury, or the order is incomplete."
+    },
+    {
+      "id": "kerker-upgraded",
+      "label": "Kerker upgrade ordered",
+      "doc": "The dungeon is being extended at the town's expense."
+    },
+    {
+      "id": "rathaus-upgraded",
+      "label": "Rathaus upgrade ordered",
+      "doc": "The town hall is being extended at the town's expense."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run-kerker",
+      "guard": "!treasury || office != 0x0f || (o2_kind != 4 && level_arg != 0)",
+      "actions": [
+        "ret = 0",
+        "msg = 0"
+      ],
+      "returns": "0",
+      "doc": "Only the mayor may spend the treasury on the dungeon.",
+      "src": "ai_RunBuergermeisterKerker.c:26"
+    },
+    {
+      "from": "*",
+      "to": "kerker-upgraded",
+      "event": "run-kerker",
+      "actions": [
+        "ret = 0x3c",
+        "msg = 0x1e"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x3c",
+      "doc": "The mayor orders the dungeon upgrade (log tag upgr_kerker).",
+      "src": "ai_RunBuergermeisterKerker.c:35"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run-rathaus",
+      "guard": "!treasury || office != 0x0f || (o2_kind != 4 && level_arg != 0)",
+      "actions": [
+        "ret = 0",
+        "msg = 0"
+      ],
+      "returns": "0",
+      "doc": "Only the mayor may spend the treasury on the town hall.",
+      "src": "ai_RunBuergermeisterRathaus.c:33"
+    },
+    {
+      "from": "*",
+      "to": "rathaus-upgraded",
+      "event": "run-rathaus",
+      "actions": [
+        "ret = 0x31",
+        "msg = 0x1e"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x31",
+      "doc": "The mayor orders the town hall upgrade (log tag upgr_rathaus).",
+      "src": "ai_RunBuergermeisterRathaus.c:42"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "The comment block above ai_RunBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.",
+    "Editions: Kerker GOLD 0x0049e680, GOLDDETL 0x0048caf0; Rathaus GOLDDETL 0x0048c6a0 (no GOLD row)."
+  ]
+}

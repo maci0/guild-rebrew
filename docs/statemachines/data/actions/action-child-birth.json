@@ -1,0 +1,262 @@
+{
+  "id": "action-child-birth",
+  "title": "Child birth cycle (kind 0x5d)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs the recurring pregnancy cycle of a married entity, kind 0x5d. In state 0 each dispatch raises a conception value (float at +0xac) and rolls against it; the chance shrinks with the number of living children and stops at 5. In state 1 a counter in the same float runs to 3, then a child is requested with cm_RequestAllocSpieler and the cycle restarts. The record ends when either spouse is missing or dead. Kind 0x5d is HE_NACHWUCHS (offspring) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "function": "he_RunChildBirth",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c",
+      "module": "GOLDTL",
+      "va": "0x005513d0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x5d.c",
+      "function": "he_InitAction0x5d",
+      "module": "GOLDTL",
+      "va": "0x005513c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "couple_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The spouse (owner slot's spouse id) exists, and health (+8) of both spouse and owner is not 0."
+    },
+    {
+      "name": "children",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Living children among the 5 ids at owner+0x68.",
+      "min": 0,
+      "max": 5
+    },
+    {
+      "name": "conceive_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "(1 - f) + gm_RandomFloat01() < f * (+0xac), with f = (0.2 * (5 - children)) squared."
+    },
+    {
+      "name": "owner_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Owner entity type byte (+2) == 6."
+    },
+    {
+      "name": "gestation",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Float at +0xac while in state 1, counted 0 to 3.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "births",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cm_RequestAllocSpieler(8, ...) requests sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Trying to conceive",
+      "value": "0",
+      "doc": "The couple is trying for a child. Each dispatch the chance grows a little and is rolled."
+    },
+    {
+      "id": "s1",
+      "label": "1 Pregnant",
+      "value": "1",
+      "machine": "action-child-birth-gestation",
+      "doc": "The wife is pregnant. After three more steps the child is born."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled (not handled)",
+      "value": "-1",
+      "doc": "Only -2, 0 and 1 are tested. A record in state -1 is freed only when the couple check fails."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "gestation = 0"
+      ],
+      "doc": "A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0.",
+      "src": "he_InitAction0x5d.c:6"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!couple_ok",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_FreeAction"
+      ],
+      "doc": "Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeAction at 0x0055163b.",
+      "src": "0x00551413"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00551435",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "doc": "The cancelled cycle brings no more children, but its record stays while both spouses live. The handler returns without freeing.",
+      "src": "0x00551446"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "children == 5",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x005515ad",
+      "doc": "The family already has five living children, the maximum. The cycle ends for good."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "conceive_roll",
+      "actions": [
+        "gestation = 0"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "doc": "The wife becomes pregnant. action_state = 1, day field of the due time (+0x52) += 1, +0xac = 0.",
+      "src": "0x005515fd"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "doc": "No pregnancy this time, but the chance grows for the next try. +0xac += f * 0.1. The due time is not changed.",
+      "src": "0x0055161a"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "gestation < 3",
+      "actions": [
+        "gestation++"
+      ],
+      "doc": "The pregnancy goes on for another day. +0xac += 1.0 and day field of the due time += 1.",
+      "src": "0x00551559"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "gestation = 0",
+        "births++"
+      ],
+      "calls": [
+        "cm_EnqueueStagedPacket",
+        "cm_RequestAllocSpieler",
+        "gm_RandomMod"
+      ],
+      "doc": "The child is born and the couple can try again after 1 to 8 days. For a type 6 owner a birth packet (byte 8 = 7, byte 0x26 = 0x20) is staged, due in 30 minutes. +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1.",
+      "src": "0x0055152f"
+    }
+  ],
+  "notes": [
+    "he_RunChildBirth is SIZE_MISMATCH in GoldTL and GoldDETL. The machine was read from GoldTL 0x005513d0 and agrees with he_RunChildBirth.c in every branch and state write.",
+    "The thresholds 3.0 (0x00662930), 1.0 (0x006629c8) and 0.1 (0x006629f8) are taken from the C source; the native double constants were not decoded.",
+    "The due time field at +0x52 is the day, so a pregnancy step in state 1 lasts one day.",
+    "GoldDETL 0x00537780 was not disassembled. No GOLD row exists for this function in functions.tsv.",
+    "All state changes are direct writes; no cm_SendSetHE and no replica check."
+  ],
+  "findings": [
+    "Difference found: the native code passes 0x1e as the minute argument of gm_AddTime for the staged packet (0x005514ab); he_RunChildBirth.c:77 has 0x16."
+  ]
+}

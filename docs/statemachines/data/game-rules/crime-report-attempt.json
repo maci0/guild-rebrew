@@ -1,0 +1,224 @@
+{
+  "id": "crime-report-attempt",
+  "title": "Crime report attempt",
+  "level": 3,
+  "parent": "map-game-rules-law",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). The law table entry for the deed kind compares its value with the deed parameter, then the culprit can escape notice by a chance roll, and an alibi object halves what is left. A recorded crime is sent to all machines.",
+  "sources": [
+    {
+      "function": "gm_TryRecordCrime",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
+      "module": "GOLDTL",
+      "va": "0x004f4f60",
+      "basis": "source"
+    },
+    {
+      "function": "gm_SubmitCrimeReport",
+      "file": "src/Develop/DieGildeAddOn/game/gm_SubmitCrimeReport.c",
+      "module": "GOLD",
+      "va": "0x004f2e30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "law_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetLawEntry(idx) found an entry for the deed kind."
+    },
+    {
+      "name": "cmp",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "value == param",
+        "2": "value != param",
+        "3": "value > param",
+        "4": "value >= param",
+        "5": "value < param",
+        "6": "value <= param",
+        "7": "value != param and value != 2"
+      },
+      "min": 0,
+      "max": 7,
+      "doc": "Comparison code of the law entry."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1000,
+      "max": 1000,
+      "doc": "Value of the law entry."
+    },
+    {
+      "name": "param",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1000,
+      "max": 1000,
+      "doc": "Deed parameter passed by the caller, usually 1, for a loan the interest figure."
+    },
+    {
+      "name": "unnoticed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CalcCrimeReportChance(culprit) > rand01: the culprit is not noticed."
+    },
+    {
+      "name": "has_22a",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The culprit has an active special object 0x22a."
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "rand01 > 0.5."
+    },
+    {
+      "name": "recorded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendAddStraftat was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "deed",
+      "label": "gm_TryRecordCrime(kind, param, culprit, victim, place)",
+      "doc": "An action that may be illegal was carried out (burglary, brawl, duel, sabotage, usury and others)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No deed is being judged."
+    },
+    {
+      "id": "law",
+      "label": "Is it against the law?",
+      "kind": "choice",
+      "doc": "The law entry of the deed kind is compared with the deed parameter. Laws can be changed by office holders, so the same deed is not always a crime."
+    },
+    {
+      "id": "notice",
+      "label": "Was it noticed?",
+      "kind": "choice",
+      "doc": "The culprit can get away unseen."
+    },
+    {
+      "id": "recorded",
+      "label": "Straftat recorded",
+      "doc": "The crime is on record with time, culprit, victim, place and the initial evidence count of the law entry. The id of the request is returned."
+    },
+    {
+      "id": "dropped",
+      "label": "Nothing recorded",
+      "doc": "The deed has no consequences. The function returned -1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "law",
+      "event": "deed",
+      "calls": [
+        "gm_GetLawEntry",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "A deed is reported to the law.",
+      "src": "gm_TryRecordCrime.c:28"
+    },
+    {
+      "from": "recorded",
+      "to": "law",
+      "event": "deed",
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "doc": "Somebody has done another deed that may be a crime, and it is judged anew.",
+      "src": "gm_TryRecordCrime.c:28"
+    },
+    {
+      "from": "dropped",
+      "to": "law",
+      "event": "deed",
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "doc": "Somebody has done another deed that may be a crime. That the last one had no consequences does not matter for it.",
+      "src": "gm_TryRecordCrime.c:28"
+    },
+    {
+      "from": "law",
+      "to": "dropped",
+      "guard": "!law_found || cmp < 1 || cmp > 7",
+      "doc": "No law covers this kind of deed.",
+      "src": "gm_TryRecordCrime.c:35"
+    },
+    {
+      "from": "law",
+      "to": "dropped",
+      "guard": "(cmp == 1 && value != param) || (cmp == 2 && value == param) || (cmp == 6 && value > param) || (cmp == 5 && value >= param) || (cmp == 4 && value < param) || (cmp == 3 && value <= param) || (cmp == 7 && (value == param || value == 2))",
+      "doc": "The comparison of the law entry fails, so the deed is legal under the current laws.",
+      "src": "gm_TryRecordCrime.c:44"
+    },
+    {
+      "from": "law",
+      "to": "notice",
+      "calls": [
+        "gm_CalcCrimeReportChance"
+      ],
+      "doc": "The deed is illegal; now it depends on whether anyone noticed.",
+      "src": "gm_TryRecordCrime.c:83"
+    },
+    {
+      "from": "notice",
+      "to": "dropped",
+      "guard": "unnoticed",
+      "doc": "The culprit was not noticed.",
+      "src": "gm_TryRecordCrime.c:84"
+    },
+    {
+      "from": "notice",
+      "to": "dropped",
+      "guard": "has_22a && coin",
+      "doc": "Special object 0x22a saves the culprit half of the time.",
+      "src": "gm_TryRecordCrime.c:88"
+    },
+    {
+      "from": "notice",
+      "to": "recorded",
+      "actions": [
+        "recorded = 1"
+      ],
+      "calls": [
+        "cm_SendAddStraftat"
+      ],
+      "doc": "The crime is recorded and broadcast.",
+      "src": "gm_TryRecordCrime.c:103"
+    }
+  ],
+  "notes": [
+    "gm_SubmitCrimeReport is the Gold edition body of the same function (GOLD 0x004f2e30, name inferred). It differs only in how the time stamp is copied and in reading the 0.5 from a global double.",
+    "The Straftat record itself and its later states are documented in gs-straftat-record-state (offices slice). The record is created with field h = 1, which that machine treats as active.",
+    "Callers pass the deed kind as law index, for example 4 insult (action 0x47, HE_BELEIDIGUNG), 0x16 blackmail (action 0x45, HE_ERPRESSUNG), 0x14 duel (cut_NotifyDuell), 0xe loan (param is a loan figure), 0x13 threat (action 0x2e, HE_DROHEN) and 0x1c from action 0x9d.",
+    "The name of special object 0x22a is not established here.",
+    "The function name gm_CalcCrimeReportChance suggests a report chance, but a higher value makes the drop more likely; it is modelled as the chance to stay unnoticed."
+  ]
+}

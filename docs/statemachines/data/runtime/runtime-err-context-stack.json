@@ -1,0 +1,340 @@
+{
+  "id": "runtime-err-context-stack",
+  "title": "Error context stack",
+  "level": 3,
+  "parent": "runtime-engine-lifecycle",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "A fixed array of 0x84 byte frames that records what the game is doing (message, module, line). Code pushes a frame before a risky step and pops it after. Overflow, underflow and freeing a non-empty stack hit a breakpoint instruction.",
+  "stateVar": "err_TraceStackTop",
+  "sources": [
+    {
+      "function": "tr_AllocTraceBuffer",
+      "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
+      "module": "GOLDTL",
+      "va": "0x0042dfb0",
+      "basis": "source"
+    },
+    {
+      "function": "tr_FreeStartupBuffer",
+      "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
+      "module": "GOLDTL",
+      "va": "0x0042e0e0",
+      "basis": "source"
+    },
+    {
+      "function": "PushErrorContext",
+      "file": "src/Develop/Units/Error/ErrorContext.c",
+      "module": "GOLDTL",
+      "va": "0x0042e120",
+      "basis": "source"
+    },
+    {
+      "function": "PopErrorContext",
+      "file": "src/Develop/Units/Error/ErrorContext.c",
+      "module": "GOLDTL",
+      "va": "0x0042e180",
+      "basis": "source"
+    },
+    {
+      "function": "DumpErrorContext",
+      "file": "src/Develop/Units/Error/ErrorContext.c",
+      "module": "GOLDTL",
+      "va": "0x0042e220",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 128,
+      "min": 0,
+      "doc": "Frame count requested from tr_AllocTraceBuffer. The client passes 0x80."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc returns a buffer."
+    },
+    {
+      "name": "capacity",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "(err_TraceStackEnd - err_TraceStackBase) / 0x84."
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "(err_TraceStackTop - err_TraceStackBase) / 0x84."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "ok",
+        "-1": "count is 0",
+        "-2": "already allocated",
+        "-3": "out of memory"
+      },
+      "doc": "Return value of tr_AllocTraceBuffer."
+    },
+    {
+      "name": "trap",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The call executed int 3."
+    },
+    {
+      "name": "dumped",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Frames written by DumpErrorContext."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "tr_AllocTraceBuffer(count)",
+      "doc": "Client start reserves the stack once."
+    },
+    {
+      "id": "push",
+      "label": "PushErrorContext(msg, module, line)",
+      "doc": "Game code notes what it is about to do, with the source module and line."
+    },
+    {
+      "id": "pop",
+      "label": "PopErrorContext()",
+      "doc": "Game code finished the step it had noted."
+    },
+    {
+      "id": "dump",
+      "label": "DumpErrorContext()",
+      "doc": "A developer aid: writes all open notes to the tracker log to show what the game was doing."
+    },
+    {
+      "id": "free",
+      "label": "tr_FreeStartupBuffer()",
+      "doc": "Client exit releases the stack."
+    }
+  ],
+  "initial": "unallocated",
+  "states": [
+    {
+      "id": "unallocated",
+      "label": "No buffer",
+      "value": "err_TraceStackBase == 0",
+      "doc": "No context stack exists (before client start and after exit). Pushing or popping here stops in the debugger."
+    },
+    {
+      "id": "ready",
+      "label": "Buffer allocated",
+      "value": "err_TraceStackBase != 0",
+      "doc": "Game code can push a note about what it is about to do and pop it when done. The depth shows how many notes are open."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unallocated",
+      "to": "unallocated",
+      "event": "alloc",
+      "guard": "count == 0",
+      "actions": [
+        "ret = -1",
+        "trap = 0"
+      ],
+      "src": "tr_AllocTraceBuffer.c:24",
+      "doc": "A request for zero frames is refused."
+    },
+    {
+      "from": "unallocated",
+      "to": "unallocated",
+      "event": "alloc",
+      "guard": "!alloc_ok",
+      "actions": [
+        "ret = -3",
+        "trap = 0"
+      ],
+      "src": "tr_AllocTraceBuffer.c:31",
+      "doc": "The allocator has no memory for the frames, so the game runs without a context stack."
+    },
+    {
+      "from": "unallocated",
+      "to": "ready",
+      "event": "alloc",
+      "actions": [
+        "capacity = count",
+        "depth = 0",
+        "ret = 0",
+        "trap = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74.",
+      "src": "tr_AllocTraceBuffer.c:34"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "alloc",
+      "guard": "count == 0",
+      "actions": [
+        "ret = -1",
+        "trap = 0"
+      ],
+      "src": "tr_AllocTraceBuffer.c:24",
+      "doc": "A request for zero frames is refused, also when a stack already exists."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "alloc",
+      "actions": [
+        "ret = -2",
+        "trap = 0"
+      ],
+      "src": "tr_AllocTraceBuffer.c:27",
+      "doc": "A second allocation is refused. The existing stack stays in use."
+    },
+    {
+      "from": "unallocated",
+      "to": "unallocated",
+      "event": "push",
+      "actions": [
+        "trap = 1"
+      ],
+      "doc": "Top and end are both 0, so the full check fires.",
+      "src": "ErrorContext.c:9"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "push",
+      "guard": "depth >= capacity",
+      "actions": [
+        "trap = 1"
+      ],
+      "src": "ErrorContext.c:9",
+      "doc": "More than the reserved number of notes are open at once. This is a programming error and stops in the debugger."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "push",
+      "actions": [
+        "depth++",
+        "trap = 0"
+      ],
+      "doc": "The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e.",
+      "src": "ErrorContext.c:16"
+    },
+    {
+      "from": "unallocated",
+      "to": "unallocated",
+      "event": "pop",
+      "actions": [
+        "trap = 1"
+      ],
+      "src": "ErrorContext.c:55",
+      "doc": "A pop without any stack is a programming error and stops in the debugger."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "pop",
+      "guard": "depth > 0",
+      "actions": [
+        "depth--",
+        "trap = 0"
+      ],
+      "doc": "The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame.",
+      "src": "ErrorContext.c:49"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "pop",
+      "actions": [
+        "trap = 1"
+      ],
+      "src": "ErrorContext.c:55",
+      "doc": "A pop without a matching push is a programming error and stops in the debugger."
+    },
+    {
+      "from": "unallocated",
+      "to": "unallocated",
+      "event": "dump",
+      "actions": [
+        "dumped = 0",
+        "trap = 0"
+      ],
+      "src": "ErrorContext.c:65",
+      "doc": "With no stack there is nothing to write to the tracker log."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "dump",
+      "actions": [
+        "dumped = depth",
+        "trap = 0"
+      ],
+      "calls": [
+        "LogMessageInternal"
+      ],
+      "doc": "Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log).",
+      "src": "ErrorContext.c:67"
+    },
+    {
+      "from": "unallocated",
+      "to": "unallocated",
+      "event": "free",
+      "actions": [
+        "trap = 1"
+      ],
+      "src": "tr_AllocTraceBuffer.c:93",
+      "doc": "Freeing a stack that was never allocated is a programming error and stops in the debugger."
+    },
+    {
+      "from": "ready",
+      "to": "unallocated",
+      "event": "free",
+      "guard": "depth == 0",
+      "actions": [
+        "capacity = 0",
+        "trap = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "src": "tr_AllocTraceBuffer.c:87",
+      "doc": "At client exit all notes are closed, so the stack memory is returned to the allocator."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "free",
+      "actions": [
+        "trap = 1"
+      ],
+      "doc": "Frames are still pushed (base < top). Nothing is freed.",
+      "src": "tr_AllocTraceBuffer.c:93"
+    }
+  ],
+  "notes": [
+    "The stack exists only in the client builds (error.h:26).",
+    "tr_AllocTraceBuffer.c is filed under Units/m_alloc by address. It belongs to the error context code."
+  ]
+}

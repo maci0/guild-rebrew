@@ -1,0 +1,266 @@
+{
+ "id": "ui-d2-new-cart-dialog",
+ "title": "New cart purchase dialog",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Offers three cart types (object types 0x134 to 0x136) as radio options. The confirm button shows name and price of the current choice; confirming checks the money, asks a yes/no question and then pays and requests the cart.",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c",
+   "function": "d2_ShowNewCartDialog",
+   "module": "GOLDTL",
+   "va": "0x005b9980",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "carts",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 3,
+   "doc": "gm_CollectEntityCarts(building, 0)."
+  },
+  {
+   "name": "choice",
+   "role": "internal",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 2,
+   "doc": "Chosen option 0 to 2."
+  },
+  {
+   "name": "fundsOk",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_CheckEntityStock(player, price, town) != 0."
+  },
+  {
+   "name": "yes",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_ShowModalMessageBox(text 0xd9, 0x101) != 0."
+  },
+  {
+   "name": "bought",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Object type requested, 0 for none."
+  }
+ ],
+ "events": [
+  {
+   "id": "call",
+   "label": "Dialog function called",
+   "doc": "The function is called."
+  },
+  {
+   "id": "opt0",
+   "label": "Option 0 clicked",
+   "doc": "The player clicks the first cart type."
+  },
+  {
+   "id": "opt1",
+   "label": "Option 1 clicked",
+   "doc": "The player clicks the second cart type."
+  },
+  {
+   "id": "opt2",
+   "label": "Option 2 clicked",
+   "doc": "The player clicks the third cart type."
+  },
+  {
+   "id": "btn-buy",
+   "label": "Confirm button (action 2)",
+   "doc": "The player presses the button that shows the cart name and price."
+  },
+  {
+   "id": "answer",
+   "label": "Yes/no box answered",
+   "doc": "The player answers the yes/no message box."
+  },
+  {
+   "id": "rmb",
+   "label": "Right mouse button released",
+   "doc": "io_RightButtonReleased is nonzero in a frame."
+  },
+  {
+   "id": "ok",
+   "label": "Message box dismissed",
+   "doc": "The player acknowledges the message box."
+  }
+ ],
+ "initial": "entry",
+ "states": [
+  {
+   "id": "entry",
+   "label": "Cart count check",
+   "doc": "The player wants to buy a cart for a business; a business may own at most three."
+  },
+  {
+   "id": "msg-max",
+   "label": "Message 0xf1: already 3 carts",
+   "doc": "The player is told that the business already has the maximum of three carts."
+  },
+  {
+   "id": "rejected",
+   "label": "Returned without a form",
+   "kind": "final",
+   "doc": "No purchase is possible, so the dialog is not shown."
+  },
+  {
+   "id": "open",
+   "label": "Form open",
+   "doc": "Text 0xd8, confirm text 0xda refreshed every frame with eval_ObjektPreis2Credits(choice + 0x134, 100). Loop flags 0x677c7. Option clicks arrive as button actions 0x5e2 to 0x5e4."
+  },
+  {
+   "id": "confirm",
+   "label": "Yes/no box 0xd9",
+   "doc": "The player is asked to confirm the purchase of the chosen cart at the shown price."
+  },
+  {
+   "id": "closed",
+   "label": "Form destroyed",
+   "doc": "d2_DestroyForm and d2_ClearRadioGroup.",
+   "kind": "final"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "entry",
+   "to": "msg-max",
+   "event": "call",
+   "guard": "carts >= 3",
+   "calls": [
+    "gm_CollectEntityCarts",
+    "d2_ShowModalMessageBox"
+   ],
+   "src": "d2_ShowNewCartDialog.c:59",
+   "doc": "The business already owns three carts, so the purchase is refused with a message."
+  },
+  {
+   "from": "msg-max",
+   "to": "rejected",
+   "event": "ok",
+   "src": "d2_ShowNewCartDialog.c:62",
+   "doc": "The player closes the message."
+  },
+  {
+   "from": "entry",
+   "to": "open",
+   "event": "call",
+   "actions": [
+    "choice = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_CreateRadioGroup",
+    "d2_SelectRadioGroup"
+   ],
+   "src": "d2_ShowNewCartDialog.c:64",
+   "doc": "Fewer than three carts exist, so the three cart types are offered."
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "opt0",
+   "actions": [
+    "choice = 0"
+   ],
+   "src": "d2_ShowNewCartDialog.c:82",
+   "doc": "The player selects the first cart type."
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "opt1",
+   "actions": [
+    "choice = 1"
+   ],
+   "src": "d2_ShowNewCartDialog.c:82",
+   "doc": "The player selects the second cart type."
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "opt2",
+   "actions": [
+    "choice = 2"
+   ],
+   "src": "d2_ShowNewCartDialog.c:82",
+   "doc": "The player selects the third cart type."
+  },
+  {
+   "from": "open",
+   "to": "confirm",
+   "event": "btn-buy",
+   "guard": "fundsOk",
+   "calls": [
+    "eval_ObjektPreis2Credits",
+    "gm_CheckEntityStock",
+    "d2_ShowModalMessageBox"
+   ],
+   "src": "d2_ShowNewCartDialog.c:95",
+   "doc": "The player can pay for the chosen cart and is asked to confirm."
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "btn-buy",
+   "calls": [
+    "eval_ObjektPreis2Credits",
+    "gm_CheckEntityStock"
+   ],
+   "doc": "Not enough money: nothing visible happens in this function.",
+   "src": "d2_ShowNewCartDialog.c:96"
+  },
+  {
+   "from": "confirm",
+   "to": "closed",
+   "event": "answer",
+   "guard": "yes",
+   "actions": [
+    "bought = 0x134 + choice"
+   ],
+   "calls": [
+    "cm_RequestTransferCurrencyNoKill",
+    "gm_GetEntityTableEntry",
+    "cm_SendSellObjekt",
+    "d2_DestroyForm",
+    "d2_ClearRadioGroup"
+   ],
+   "doc": "The price is also added to the player table entry field +0x50.",
+   "src": "d2_ShowNewCartDialog.c:110"
+  },
+  {
+   "from": "confirm",
+   "to": "open",
+   "event": "answer",
+   "guard": "!yes",
+   "src": "d2_ShowNewCartDialog.c:109",
+   "doc": "The player answers no and returns to the cart selection."
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d2_ClearRadioGroup"
+   ],
+   "src": "d2_ShowNewCartDialog.c:138",
+   "doc": "The player right clicks to leave without buying."
+  }
+ ],
+ "notes": [
+  "The confirm action code is 0 in GOLD and 2 in GOLDTL and GOLDDETL. GOLDDETL (0x0059c180) has status NEAR_MATCHING; GOLDTL and GOLD match, so the C body was used."
+ ]
+}

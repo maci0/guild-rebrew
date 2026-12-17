@@ -1,0 +1,252 @@
+{
+  "id": "ui-d2-schwarzes-brett-dialog",
+  "title": "Schwarzes Brett (notice board) dialog: take down a pamphlet",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "The player reads the Schwarzes Brett (public notice board) and can take down pamphlets. It lists up to 4 running pamphlet campaigns (action kind 0x35, HE_PAMPHLET) with a button each. Pressing a button costs 2 action points: the action gets the current game time as its due time and is sent with cm_SendSetHE and state -1, which ends it. The list is rebuilt every 500 game ticks. A right click closes.",
+  "sources": [
+    {
+      "function": "d2_RunSchwarzesBrettDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c1110",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entries",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of pamphlet actions (kind 0x35) with state >= 0 whose character record exists, capped at 4."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Row of the pressed button."
+    },
+    {
+      "name": "action_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_StartHandlungSearch(1, 1, id) still finds the action."
+    },
+    {
+      "name": "points_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(local slot, 2) is nonzero."
+    },
+    {
+      "name": "cmd_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus returns 1 after the wait."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "rows_shown",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Rows visible after the last rebuild."
+    },
+    {
+      "name": "accepted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of pamphlets taken down (2 action points each)."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSchwarzesBrettDialog()",
+      "doc": "The player reads the Schwarzes Brett (public notice board)."
+    },
+    {
+      "id": "refresh-due",
+      "label": "Refresh time reached",
+      "doc": "The stored tick value is not above gm_GameTicks."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "accept",
+      "label": "Button of a row pressed",
+      "doc": "The player presses the button of one pamphlet. d2_DialogButtonAction and the current element id are not -1 and the id matches a stored row handle."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus is nonzero or the command id is -1",
+      "doc": "The server answered the request to end the pamphlet campaign."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Board loop",
+      "doc": "The player sees up to four pamphlets, each with a button to take it down. Form misc\\pamphlet_brett, header text 0x1912, frame mask 0x677c7. Each entry uses two windows: description text 0x1913 with variant 0x1916 + n, and button text 0x1914. Unused rows are hidden."
+    },
+    {
+      "id": "sending",
+      "label": "Waiting for command status",
+      "doc": "The player takes down a pamphlet; the game waits for the server to confirm it. Frames with mask 0x677c7 until cm_GetCommandStatus is nonzero."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The notice board is removed and the camera and UI return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "rows_shown = 0",
+        "accepted = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005c114c",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The board opens and is filled on its first frame. The refresh time starts at the current tick, so the first loop pass rebuilds the list."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "refresh-due",
+      "actions": [
+        "rows_shown = entries"
+      ],
+      "src": "0x005c1188",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_LookupEntityRecordById",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The board is brought up to date, so pamphlets added or ended in the meantime appear or vanish. Clears the handle and id arrays, sets the next refresh to ticks + 500, fills rows (loop 0x5c11e5 to 0x5c12ca) and hides the rest (0x5c12fc to 0x5c1334)."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c1340",
+      "doc": "The player dismisses the dialog with the right mouse button. Nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "sending",
+      "event": "accept",
+      "guard": "picked < rows_shown && action_exists && points_ok",
+      "src": "0x005c13c7",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_CheckActionBlocker",
+        "cm_SendSetHE"
+      ],
+      "doc": "The player takes down a pamphlet and has the action points for it. Its due time is set to the current game time and state -1 is sent to the server, which ends the campaign. Row match at 0x5c136d, action lookup at 0x5c1390, blocker check at 0x5c13bd, game time copy to action+0x52, send at 0x5c13f5."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "src": "0x005c139c",
+      "doc": "The pamphlet is gone in the meantime or the player lacks action points. Nothing happens."
+    },
+    {
+      "from": "sending",
+      "to": "open",
+      "event": "command-done",
+      "guard": "cmd_ok",
+      "actions": [
+        "accepted++"
+      ],
+      "src": "0x005c142c",
+      "calls": [
+        "cm_GetCommandStatus",
+        "gm_ModifyHealth"
+      ],
+      "doc": "The server accepted. Taking down the pamphlet costs the player 2 action points, and the board is refreshed at once. gm_ModifyHealth(local entity, -2) at 0x5c1449. The refresh time is set to the current tick, so the list is rebuilt on the next pass."
+    },
+    {
+      "from": "sending",
+      "to": "open",
+      "event": "command-done",
+      "src": "0x005c142c",
+      "doc": "The server refused. The board is refreshed and nothing is charged."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005c146f",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005c1465",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "SIZE_MISMATCH in GOLDDETL and GOLDTL, no GOLD row. All transitions were read from the GOLDTL listing and decompile of 0x005c1110 (890 bytes).",
+    "The row loop stops after 4 stored rows (byte offset 0x10 at 0x5c11e5). When 4 rows were filled the hide pass is skipped (0x5c12d7).",
+    "A right click is tested first and skips the button handling of that frame."
+  ]
+}

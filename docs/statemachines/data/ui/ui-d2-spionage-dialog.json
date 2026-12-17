@@ -1,0 +1,293 @@
+{
+  "id": "ui-d2-spionage-dialog",
+  "title": "Spionage dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog that hires a spy on one person (action type 0x18). Prechecks walk the local player's running type 0x18 actions: an existing one on the same target leads to a cancel question, five or more lead to a refusal. In the loop a three step gauge sets the intensity and the price, confirm sends the action packet and returns 1.",
+  "sources": [
+    {
+      "function": "d2_RunSpionageDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005bf580",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "same_target_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One of the player's type 0x18 actions has field +0xc4 equal to the target id at rec+4."
+    },
+    {
+      "name": "running_count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Number of the player's type 0x18 actions found by he_StartHandlungSearch(2, 2, slot, 0, 0x18) and he_fn_Handlung."
+    },
+    {
+      "name": "cancel_yes",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ShowModalMessageBox(text 0x42c1, 0x101) returned nonzero."
+    },
+    {
+      "name": "target_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The word at rec is not 0xffff."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(local slot, price, town) is nonzero."
+    },
+    {
+      "name": "gauge",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Gauge control value. Price factor is gauge * 0.33 + 1.0."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "cancelled_old",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The existing action got the current game time at +0x52 and was sent with cm_SendSetHE."
+    },
+    {
+      "name": "sent_level",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "doc": "Gauge value sent in packet field +0x94, -1 when nothing was sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSpionageDialog(rec)",
+      "doc": "The player wants to set a spy on a person from the Wohnsitz (residence)."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "confirm",
+      "label": "Button sel[0] pressed",
+      "doc": "The player presses the first button of the row to order the spying."
+    },
+    {
+      "id": "cancel",
+      "label": "Button sel[1] pressed",
+      "doc": "The player presses the second button of the row to abort."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "precheck",
+      "label": "Running action check",
+      "kind": "choice",
+      "doc": "The game checks the player's spy missions that are already running."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player chooses one of three spying intensities and sees the price, which grows with the wealth of both persons. Form locations\\wohnsitz\\spy, frame mask 0x677c7. Each frame recomputes the price (int)((wealth(self) * 0.005 + wealth(target) * 0.005) truncated, times the factor) and shows text 0x42b8."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The spy dialog is gone; the caller learns whether a spy was hired. d2_DestroyForm and d3_EndCameraAndUiMode, returns ret."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "No spy dialog was shown because of the running missions. Returns 0 without loading the form."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "cancelled_old = 0",
+        "sent_level = -1",
+        "ret = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005bf5a3",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The request starts and the running spy missions are searched."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "same_target_running",
+      "actions": [
+        "cancelled_old = cancel_yes"
+      ],
+      "src": "0x005bf5c5",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox",
+        "cm_SendSetHE"
+      ],
+      "doc": "This person is already being spied on. The player is asked whether to end that mission, and on yes it is ended. Question text 0x42c1 with flags 0x101. On yes the action's time field is set to gm_GameTime and its pending command id is the cm_SendSetHE(-1, action) result (0x005bf66d)."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "running_count >= 5",
+      "src": "0x005bf5d5",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already runs five spy missions, the maximum, and is told so. Text 0x42c0 with the limit 5, flags 0x104."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "0x005bf691",
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "d2_InitWindowBounds",
+        "d2_ShowTxt",
+        "d2_AddWindowValueGauge",
+        "d2_SetValueGaugeStepLabels",
+        "d2_CreateButtonRow"
+      ],
+      "doc": "The spy dialog opens with the intensity gauge and two buttons."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005bf7b9",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "target_valid && can_pay",
+      "actions": [
+        "sent_level = gauge",
+        "ret = 1",
+        "close_requested = 1"
+      ],
+      "src": "0x005bf8b2",
+      "calls": [
+        "gm_CheckEntityStock",
+        "cm_SendLogAction",
+        "d2_GetControlValue",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player can afford the price: the spy order goes to the server and a confirmation message is shown. Packet: type 0x18, +8 local entity id, +0xc -1, +0x36 2, +0x70 target id, +0x58 id of the building at slot +0x170 or -1, +0x90 price, +0x94 gauge. Then message text 0x42bf with flags 0x100."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "!target_valid",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005bf7bf",
+      "doc": "The target person no longer exists, so the dialog is closed instead."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005bf991",
+      "doc": "The player aborts without hiring a spy."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested || !target_valid",
+      "src": "0x005bf9ba",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog closes after an order, an abort or the loss of the target. An invalid target sets d2_DialogCloseRequested at 0x005bf995 in the frame, the next main_RunFrameLoop call returns 0."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005bf9a9",
+      "doc": "Nothing was decided this frame; the dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL are NEAR_MATCHING. The GOLDTL listing of 0x005bf580 was read in full and has the same control flow as the C body.",
+    "A confirm press without enough money does nothing visible in this function: the confirm branch falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock may show its own message; that was not checked.",
+    "The float constants 0.33, 1.0 and 0.005 are taken from the C source. The native code loads them from 0x664188, 0x6628a0 and 0x664138."
+  ]
+}

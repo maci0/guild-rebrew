@@ -1,0 +1,226 @@
+{
+  "id": "cut-gfx-combat-intro",
+  "title": "Combat intro flight and battle music",
+  "level": 3,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunGfxCutscene.c",
+      "function": "cut_RunGfxCutscene",
+      "module": "GOLDTL",
+      "va": "0x004d2e60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "music_enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_MusicEnabled, the player's music option."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(100), a roll from 0 to 99 that picks the track.",
+      "min": 0,
+      "max": 99
+    },
+    {
+      "name": "script_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The intro script file could be loaded."
+    },
+    {
+      "name": "track",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Battle track that was started.",
+      "values": {
+        "0": "none",
+        "1": "cd2 Krieg",
+        "2": "cd1 RuestetEuch",
+        "3": "cd1 Flucht",
+        "4": "cd2 DerSeuchenzug",
+        "5": "cd2 AmKuehlenGrabe"
+      }
+    },
+    {
+      "name": "overlay_hidden",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SuppressOverlay: the 2D interface is hidden during the flight."
+    }
+  ],
+  "events": [
+    {
+      "id": "advance",
+      "label": "next step",
+      "doc": "The current step returns."
+    }
+  ],
+  "initial": "begin",
+  "states": [
+    {
+      "id": "begin",
+      "label": "Hide overlay",
+      "doc": "The interface is hidden so only the 3D scene shows."
+    },
+    {
+      "id": "music",
+      "label": "Pick music",
+      "doc": "A battle track is chosen when music is on.",
+      "kind": "choice"
+    },
+    {
+      "id": "prepare",
+      "label": "Weather and light",
+      "doc": "Frame loop flags are set to 0x7d6c6 and sky, weather and daylight are refreshed."
+    },
+    {
+      "id": "flight",
+      "label": "Intro flight",
+      "doc": "The script cutscenes\\kampf\\Kampf_Intro_Fluege.esc moves the camera; the player can cancel it."
+    },
+    {
+      "id": "done",
+      "label": "Overlay back",
+      "doc": "The interface is shown again.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "begin",
+      "to": "music",
+      "event": "advance",
+      "actions": [
+        "overlay_hidden = 1"
+      ],
+      "src": "cut_RunGfxCutscene.c:25",
+      "doc": "The overlay is switched off."
+    },
+    {
+      "from": "music",
+      "to": "prepare",
+      "guard": "!music_enabled",
+      "src": "cut_RunGfxCutscene.c:26",
+      "doc": "Music is switched off in the options, so no track is forced."
+    },
+    {
+      "from": "music",
+      "to": "prepare",
+      "guard": "roll < 20",
+      "actions": [
+        "track = 1"
+      ],
+      "calls": [
+        "msx_OverrideMusicTrack"
+      ],
+      "src": "cut_RunGfxCutscene.c:28",
+      "doc": "Roll below 20: Krieg."
+    },
+    {
+      "from": "music",
+      "to": "prepare",
+      "guard": "roll < 40",
+      "actions": [
+        "track = 2"
+      ],
+      "calls": [
+        "msx_OverrideMusicTrack"
+      ],
+      "src": "cut_RunGfxCutscene.c:31",
+      "doc": "Roll 20 to 39: Ruestet Euch."
+    },
+    {
+      "from": "music",
+      "to": "prepare",
+      "guard": "roll < 60",
+      "actions": [
+        "track = 3"
+      ],
+      "calls": [
+        "msx_OverrideMusicTrack"
+      ],
+      "src": "cut_RunGfxCutscene.c:34",
+      "doc": "Roll 40 to 59: Flucht."
+    },
+    {
+      "from": "music",
+      "to": "prepare",
+      "guard": "roll < 80",
+      "actions": [
+        "track = 4"
+      ],
+      "calls": [
+        "msx_OverrideMusicTrack"
+      ],
+      "src": "cut_RunGfxCutscene.c:37",
+      "doc": "Roll 60 to 79: Der Seuchenzug."
+    },
+    {
+      "from": "music",
+      "to": "prepare",
+      "actions": [
+        "track = 5"
+      ],
+      "calls": [
+        "msx_OverrideMusicTrack"
+      ],
+      "src": "cut_RunGfxCutscene.c:40",
+      "doc": "Roll 80 to 99: Am kuehlen Grabe."
+    },
+    {
+      "from": "prepare",
+      "to": "flight",
+      "event": "advance",
+      "guard": "script_found",
+      "calls": [
+        "d3_UpdateWeatherAndSkyBlend",
+        "d3_UpdateDaylightPhase",
+        "evt_LoadGfxScript",
+        "evt_RunScript"
+      ],
+      "src": "cut_RunGfxCutscene.c:47",
+      "doc": "The intro script was loaded and starts."
+    },
+    {
+      "from": "prepare",
+      "to": "done",
+      "event": "advance",
+      "actions": [
+        "overlay_hidden = 0"
+      ],
+      "src": "cut_RunGfxCutscene.c:48",
+      "doc": "The script is missing, so the flight is skipped."
+    },
+    {
+      "from": "flight",
+      "to": "done",
+      "event": "advance",
+      "actions": [
+        "overlay_hidden = 0"
+      ],
+      "calls": [
+        "evt_WaitAndCancelScript"
+      ],
+      "src": "cut_RunGfxCutscene.c:50",
+      "doc": "The flight ended or was cancelled."
+    }
+  ],
+  "notes": [
+    "The matching outro (cut_RunCombatFlightOutro) is a transition of cut-combat-cutscene.",
+    "Track names are the mp3 symbol names; the files were not opened."
+  ]
+}

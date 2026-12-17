@@ -1,0 +1,136 @@
+{
+  "id": "worker-hour-latch",
+  "title": "Shift hour latch",
+  "level": 4,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "flags",
+  "summary": "gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.",
+  "stateVar": "entity + 0x1b4 & 0x1000",
+  "sources": [
+    {
+      "function": "gm_UpdateWorkerArrival",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c",
+      "module": "GOLDTL",
+      "va": "0x004833a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Hour of the game clock."
+    },
+    {
+      "name": "servant_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14, flag bit 1 set and a job at that home exists."
+    },
+    {
+      "name": "lucky",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() > 0.75."
+    },
+    {
+      "name": "latched",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x1000 is set."
+    },
+    {
+      "name": "triggers",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Times he_SetEntityScriptFlag(found, 0) was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "gm_UpdateWorkerArrival(entity)",
+      "doc": "Per character update."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Armed",
+      "value": "0",
+      "doc": "The next shift hour has not been handled yet."
+    },
+    {
+      "id": "done",
+      "label": "Handled this hour",
+      "value": "4096",
+      "doc": "The shift hour was handled; further calls in the same hour do nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "armed",
+      "to": "done",
+      "event": "update",
+      "guard": "(hour == 7 || hour == 12 || hour == 18) && servant_found && lucky",
+      "actions": [
+        "latched = 1",
+        "triggers++"
+      ],
+      "calls": [
+        "he_SetEntityScriptFlag"
+      ],
+      "doc": "At a shift hour a servant of the same household is picked and, one time in four, its script flag is set to 0. What the servant then does is decided by its script and was not read here.",
+      "src": "gm_UpdateWorkerArrival.c:51"
+    },
+    {
+      "from": "armed",
+      "to": "done",
+      "event": "update",
+      "guard": "hour == 7 || hour == 12 || hour == 18",
+      "actions": [
+        "latched = 1"
+      ],
+      "doc": "A shift hour without a servant or without luck still sets the latch.",
+      "src": "gm_UpdateWorkerArrival.c:41"
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "update",
+      "doc": "No shift begins at this hour, so nobody is called. Shift hours are 7:00, 12:00 and 18:00.",
+      "src": "gm_UpdateWorkerArrival.c:35"
+    },
+    {
+      "from": "done",
+      "to": "done",
+      "event": "update",
+      "guard": "hour == 7 || hour == 12 || hour == 18",
+      "doc": "Same hour again: nothing happens.",
+      "src": "gm_UpdateWorkerArrival.c:38"
+    },
+    {
+      "from": "done",
+      "to": "armed",
+      "event": "update",
+      "actions": [
+        "latched = 0"
+      ],
+      "doc": "The hour has passed and the latch is cleared for the next shift hour.",
+      "src": "gm_UpdateWorkerArrival.c:35"
+    }
+  ],
+  "notes": [
+    "The function name is inferred. Role 0x1c with kind 0x14 is read as a household servant because kind 0x14 records are aged like people but take no AI turns; this is an inference."
+  ]
+}

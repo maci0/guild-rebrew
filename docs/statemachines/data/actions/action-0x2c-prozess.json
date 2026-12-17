@@ -1,0 +1,278 @@
+{
+  "id": "action-0x2c-prozess",
+  "title": "Action 0x2c (HE_PROZESS) court trial filing",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at least 24 hours ahead and files the charge with cm_RequestUpdateStraftatState. The handler waits for that command, announces the trial date to accuser, accused, judges and witnesses, then stages the request for the court session action (kind 0xa2 packet) and ends.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x2c.c",
+      "function": "he_RunAction0x2c",
+      "module": "GOLDTL",
+      "va": "0x0054ac70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtTrial.c",
+      "function": "he_StartCourtTrial",
+      "module": "GOLDTL",
+      "va": "0x0054aa70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a replica and does not drive the action."
+    },
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78): this peer created the action and files the charge."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x2c record of the same court (+0xc4) has the same accuser (+0xac)."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(pending_command_id) != 0, or no command pending."
+    },
+    {
+      "name": "charge_status",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(f_d4), the cm_RequestUpdateStraftatState command: 0 pending, 1 accepted, 2 rejected.",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "pending",
+        "1": "accepted",
+        "2": "rejected"
+      }
+    },
+    {
+      "name": "announced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after the trial date messages (texts 0x1bc0, 0x1bbf, 0x1bc1, 0x1bc2) were posted."
+    },
+    {
+      "name": "rejected_msg",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after text 0x1bbe told the accuser the charge was not accepted."
+    },
+    {
+      "name": "session_requested",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after the court session request packet was staged."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartCourtTrial",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "Trial date (+0xc5) = now + 24 h, hour (+0xc9) = 10, or 24 h after the latest trial already filed at the same court."
+    },
+    {
+      "id": "s0",
+      "label": "0 Charge filed",
+      "value": "0",
+      "doc": "Waiting for the Straftat (offence) update command stored in +0xd4."
+    },
+    {
+      "id": "s1",
+      "label": "1 Trial announced",
+      "value": "1",
+      "doc": "The parties know the date and the lawsuit waits for that day. due_time = trial date."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The lawsuit has been handed to the court session, or it was turned down. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who brought the lawsuit no longer exists, so it is void. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The filing is closed. A trial that was announced goes on in the court session action. he_FreeAction cleared this record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "!host",
+      "doc": "Not the creating peer: only the dates are initialised.",
+      "src": "he_StartCourtTrial.c:34"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "duplicate",
+      "actions": [
+        "rejected_msg = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "The accuser already has a trial pending at this court.",
+      "src": "he_StartCourtTrial.c:48"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "cm_RequestUpdateStraftatState",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartCourtTrial.c:65",
+      "doc": "The accuser's peer registers the charge with the server and tells all peers that the lawsuit is waiting for an answer."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica || !cmd_done || charge_status == 0",
+      "src": "he_RunAction0x2c.c:42",
+      "doc": "Either this peer is not in charge, or the server has not answered the charge yet."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "charge_status == 1",
+      "actions": [
+        "announced = 1"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "The court accepts the charge and sets the trial date (due_time). Each party that is a player (entity_state 6 or 7) gets a message with the date.",
+      "src": "he_RunAction0x2c.c:118"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "charge_status == 2",
+      "actions": [
+        "rejected_msg = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x2c.c:130",
+      "doc": "The court does not accept the charge. The accuser is told and the lawsuit is dropped."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "replica || !cmd_done",
+      "src": "he_RunAction0x2c.c:42",
+      "doc": "The trial date has not come yet, or this peer is not in charge."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "actions": [
+        "session_requested = 1"
+      ],
+      "calls": [
+        "cm_EnqueueStagedPacket",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Stages a request with byte 0xa2 at +0x26, the six party ids and the court at +0x74, due in 45 minutes, then schedules its own removal 2 minutes later.",
+      "src": "he_RunAction0x2c.c:153"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x2c is not checked for a dead owner."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x2c.c:39",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x2c.c:39",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "Lines 77 and 124 test b->entity_state == 6 || a->entity_state == 7 (accuser and accused mixed). This is the matched code, not a transcription error.",
+    "The staged packet layout at he_RunAction0x2c.c:134-151 was not traced to its consumer; the value 0xa2 at +0x26 matches the kind registered by he_RegisterAction0xa2Handler (he_InitSpecialOffices, he_RunSpecialOffices)."
+  ]
+}

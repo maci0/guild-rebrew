@@ -1,0 +1,301 @@
+{
+  "id": "runtime-display-setup",
+  "title": "Game window and display device setup",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "sequence",
+  "summary": "main_CreateGameWindowAndDevice brings the game window to its final size, creates the Direct3D device for the configured resolution, starts the 3D engine, hides the cursor, sets up the mouse and opens the 2D interface layer. Each stage that fails ends the function with 0, and a failed device creation also tears down the allocator and the error handler.",
+  "sources": [
+    {
+      "function": "main_CreateGameWindowAndDevice",
+      "file": "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",
+      "module": "GOLDTL",
+      "va": "0x00538850",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "windowed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "full screen",
+        "1": "windowed"
+      },
+      "doc": "The only argument. 1 is passed on as the windowed flag of the device; 0 means exclusive full screen use."
+    },
+    {
+      "name": "device_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CreateGraphicsDevice finds a usable adapter and mode."
+    },
+    {
+      "name": "d3_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_Init succeeds."
+    },
+    {
+      "name": "d2_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_Open loads the interface graphics project for the configured language."
+    },
+    {
+      "name": "is_nt",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_IsWindowsNT: the game runs on an NT based Windows."
+    },
+    {
+      "name": "screensaver_on",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The Windows screen saver is enabled (only asked on Windows 9x)."
+    },
+    {
+      "name": "mouse_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not set up",
+        "1": "full screen mode value 1, sensitivity 0x50",
+        "6": "windowed mode value 6"
+      },
+      "doc": "Cooperative mode value given to io_InitDirectInputMouse."
+    },
+    {
+      "name": "screensaver_disabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The game switched the screen saver off and remembers to restore it."
+    },
+    {
+      "name": "runtime_torn_down",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Allocator and error handler were shut down by the failure path."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the game can start drawing."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "main_CreateGameWindowAndDevice(windowed)",
+      "doc": "Client start, after the runtime services are up and the window exists."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No display yet",
+      "doc": "The window exists but nothing can be drawn."
+    },
+    {
+      "id": "window-placed",
+      "label": "Window sized and centred",
+      "doc": "The INI settings are loaded, the 3D viewport leaves a 0x6a pixel strip at the right for the interface, and the window is centred on the work area. In full screen it is made topmost. GOLD chooses its resolution here, see the linked machine.",
+      "kind": "choice",
+      "machine": "runtime-gold-resolution-fallback"
+    },
+    {
+      "id": "device",
+      "label": "Direct3D device created",
+      "doc": "The display adapters were listed and a device was created for the configured width and height with 16 bit colour.",
+      "kind": "choice"
+    },
+    {
+      "id": "engine",
+      "label": "3D engine started",
+      "doc": "d3_Init took the device settings and the scene cameras exist. The mouse cursor of Windows is hidden.",
+      "kind": "choice"
+    },
+    {
+      "id": "input",
+      "label": "Mouse set up",
+      "doc": "DirectInput owns the mouse. Game settings and the asset folders (textures, animations/, objects, groups/, scripts/, forms) are set.",
+      "kind": "choice"
+    },
+    {
+      "id": "ready",
+      "label": "Interface open",
+      "doc": "The 2D interface layer is open and the mouse limits are set. The game can show its first screen.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Setup failed",
+      "doc": "The function returned 0 and the client cannot start.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "window-placed",
+      "event": "create",
+      "actions": [
+        "ret = 0",
+        "mouse_mode = 0",
+        "screensaver_disabled = 0",
+        "runtime_torn_down = 0"
+      ],
+      "calls": [
+        "io_LoadIniSettings",
+        "SystemParametersInfoA",
+        "AdjustWindowRectEx",
+        "SetWindowPos",
+        "main_PumpWindowMessages"
+      ],
+      "doc": "The player's saved settings are read and the window takes the configured resolution.",
+      "src": "main_CreateGameWindowAndDevice.c:102"
+    },
+    {
+      "from": "window-placed",
+      "to": "failed",
+      "guard": "!device_ok",
+      "actions": [
+        "runtime_torn_down = 1"
+      ],
+      "calls": [
+        "d3_EnumerateDisplayAdapters",
+        "d3_CreateGraphicsDevice",
+        "ReportClientMessage",
+        "d3_ClearDisplayAdapterList",
+        "m_ShutdownAllocator",
+        "ShutdownClientLogAndErrorHandler"
+      ],
+      "doc": "No Direct3D 8.1 device can be created, for example on a machine without a suitable graphics card. The failure text is reported and the base services are shut down at once.",
+      "src": "main_CreateGameWindowAndDevice.c:152"
+    },
+    {
+      "from": "window-placed",
+      "to": "device",
+      "calls": [
+        "d3_EnumerateDisplayAdapters",
+        "d3_CreateGraphicsDevice",
+        "d3_ClearDisplayAdapterList"
+      ],
+      "doc": "A device exists for the wanted mode and the adapter list is no longer needed.",
+      "src": "main_CreateGameWindowAndDevice.c:158"
+    },
+    {
+      "from": "device",
+      "to": "failed",
+      "guard": "!d3_ok",
+      "calls": [
+        "d3_Init"
+      ],
+      "doc": "The 3D engine cannot start on the device. The function returns 0 without tearing anything down.",
+      "src": "main_CreateGameWindowAndDevice.c:160"
+    },
+    {
+      "from": "device",
+      "to": "engine",
+      "calls": [
+        "d3_Init",
+        "d3_CreateSceneCameras",
+        "ShowCursor"
+      ],
+      "doc": "The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own.",
+      "src": "main_CreateGameWindowAndDevice.c:162"
+    },
+    {
+      "from": "engine",
+      "to": "input",
+      "guard": "windowed == 0 && !is_nt && screensaver_on",
+      "actions": [
+        "mouse_mode = 1",
+        "screensaver_disabled = 1"
+      ],
+      "calls": [
+        "main_IsScreensaverActive",
+        "main_SetScreensaverActive",
+        "io_InitDirectInputMouse",
+        "io_SetMouseSensitivity"
+      ],
+      "doc": "Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken.",
+      "src": "main_CreateGameWindowAndDevice.c:169"
+    },
+    {
+      "from": "engine",
+      "to": "input",
+      "guard": "windowed == 0",
+      "actions": [
+        "mouse_mode = 1"
+      ],
+      "calls": [
+        "io_InitDirectInputMouse",
+        "io_SetMouseSensitivity"
+      ],
+      "doc": "Full screen: the mouse is opened with mode value 1 and sensitivity 0x50.",
+      "src": "main_CreateGameWindowAndDevice.c:172"
+    },
+    {
+      "from": "engine",
+      "to": "input",
+      "actions": [
+        "mouse_mode = 6"
+      ],
+      "calls": [
+        "io_InitDirectInputMouse"
+      ],
+      "doc": "Windowed: the mouse is opened with mode value 6, so other windows keep working.",
+      "src": "main_CreateGameWindowAndDevice.c:176"
+    },
+    {
+      "from": "input",
+      "to": "failed",
+      "guard": "!d2_ok",
+      "calls": [
+        "gm_ApplyGameSettings",
+        "d3_ApplyGraphicsOptions",
+        "d2_Open"
+      ],
+      "doc": "The interface graphics cannot be opened. The function returns 0.",
+      "src": "main_CreateGameWindowAndDevice.c:188"
+    },
+    {
+      "from": "input",
+      "to": "ready",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_ApplyGameSettings",
+        "d3_ApplyGraphicsOptions",
+        "d2_Open",
+        "d2_InitOverlayState",
+        "main_PumpWindowMessages"
+      ],
+      "doc": "The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height.",
+      "src": "main_CreateGameWindowAndDevice.c:190"
+    }
+  ],
+  "notes": [
+    "The parameter is named topmost in the C source. A nonzero value selects HWND_TOP and 0 selects HWND_TOPMOST (main_CreateGameWindowAndDevice.c:120 to main_CreateGameWindowAndDevice.c:124), and `topmost == 1` is the windowed argument of the device calls, so this document calls it windowed.",
+    "Device settings filled before creation: 16 bit format value 0x10, texture format DXT1 (0x31545844), texture divider from the INI file, LOD mode 2 (main_CreateGameWindowAndDevice.c:127 to main_CreateGameWindowAndDevice.c:149).",
+    "The device failure path shuts down the allocator and the error handler but not the VFS or the timer (main_CreateGameWindowAndDevice.c:153 to main_CreateGameWindowAndDevice.c:155).",
+    "GOLD uses DirectDraw and main_InitGraphicsAndUi (0x00531cb0) for this step. Its resolution choice is the machine runtime-gold-resolution-fallback.",
+    "The file sits under Units/m_alloc by address. It is client start code."
+  ]
+}

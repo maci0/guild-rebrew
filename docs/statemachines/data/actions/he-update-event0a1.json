@@ -1,0 +1,263 @@
+{
+  "id": "he-update-event0a1",
+  "title": "Zigeuner Betteln (begging tour), action 0xa1: travelling circus troupe",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A begging tour ordered at contact_BETTELN (begging) in the camp of the Zigeuner (travelling people). Run handler of action kind 0xa1. Up to four actors walk to a target building, perform there, collect a yield and move on while the time budget in +0xb0 lasts, then walk home and the yield is paid out.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a1.c",
+      "function": "he_UpdateEvent0a1",
+      "module": "GOLDTL",
+      "va": "0x0057d0d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "actors",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Number of actor ids at +0x8c that still resolve.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target building lookup succeeds."
+    },
+    {
+      "name": "all_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_IsEntityAtBuilding is nonzero for every actor."
+    },
+    {
+      "name": "remaining",
+      "role": "internal",
+      "type": "int",
+      "init": 240,
+      "doc": "Time budget at +0xb0. he_InitEvent0a1 sets 0xf0; each performance costs 0x78."
+    },
+    {
+      "name": "visits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Counter at +0xbc, incremented for every performance place picked."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "handler call",
+      "doc": "One call of the run handler, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "cancel (-1 / -2)",
+      "doc": "action_state is set to -1 or -2 from outside (cm_ExSetHE or a cancel request)."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Pick target and send troupe",
+      "value": "0",
+      "doc": "The circus troupe is between performances. It either picks the next building to perform at or, when its time is used up, heads home."
+    },
+    {
+      "id": "s1",
+      "label": "1 Walk to target",
+      "value": "1",
+      "doc": "The troupe members are walking to the chosen building. The game waits until all of them have arrived."
+    },
+    {
+      "id": "s2",
+      "label": "2 Perform",
+      "value": "2",
+      "doc": "The troupe performs its tricks in front of the building. After the show the takings are added up."
+    },
+    {
+      "id": "end",
+      "label": "-1 / -2 End requested",
+      "value": "-1, -2",
+      "doc": "End or cancel was requested. The next handler call cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The troupe's tour is over. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "actors == 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "None of the four actor ids at +0x8c resolves.",
+      "src": "he_UpdateEvent0a1.c:61"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "actors == 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "None of the four actor ids at +0x8c resolves.",
+      "src": "he_UpdateEvent0a1.c:61"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "guard": "actors == 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "None of the four actor ids at +0x8c resolves.",
+      "src": "he_UpdateEvent0a1.c:61"
+    },
+    {
+      "from": "end",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Releases the action slot of every remaining actor.",
+      "src": "he_UpdateEvent0a1.c:61"
+    },
+    {
+      "from": "s0",
+      "to": "end",
+      "event": "step",
+      "guard": "!target_found",
+      "doc": "The troupe has no building to go to, so the tour ends. action_state = -1, due now.",
+      "src": "he_UpdateEvent0a1.c:82"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "remaining > 0",
+      "actions": [
+        "visits++"
+      ],
+      "calls": [
+        "he_FindNextTargetBuilding0a1",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "Next performance place. All actors walk there (movement name Bettler). Next call after 10 minutes.",
+      "src": "he_UpdateEvent0a1.c:93"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "gm_ResolveEntityById",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "Time budget used up: the actors walk back to the building in +0x10.",
+      "src": "he_UpdateEvent0a1.c:93"
+    },
+    {
+      "from": "s1",
+      "to": "end",
+      "event": "step",
+      "guard": "!target_found",
+      "doc": "The target id in +0xd0 no longer resolves.",
+      "src": "he_UpdateEvent0a1.c:100"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!all_arrived",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "doc": "Checks again after 5 minutes.",
+      "src": "he_UpdateEvent0a1.c:120"
+    },
+    {
+      "from": "s1",
+      "to": "end",
+      "event": "step",
+      "guard": "remaining <= 0",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_AwardEvent0a1Yield"
+      ],
+      "doc": "The troupe is back home and the owner gets the takings of the tour. The actors are released, the collected yield is paid out and action_state = -1.",
+      "src": "he_UpdateEvent0a1.c:131"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "calls": [
+        "cm_RequestPlayAnimation",
+        "gm_AddTime"
+      ],
+      "doc": "Each actor with a character instance queues eight random zirkus/* animations. Next call after 2 hours.",
+      "src": "he_UpdateEvent0a1.c:137"
+    },
+    {
+      "from": "s2",
+      "to": "end",
+      "event": "step",
+      "guard": "!target_found",
+      "src": "he_UpdateEvent0a1.c:100",
+      "doc": "The building the troupe performs at was removed during the show, so the tour ends."
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "step",
+      "actions": [
+        "remaining -= 0x78"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "he_AccumulateEvent0a1Yield"
+      ],
+      "src": "he_UpdateEvent0a1.c:161",
+      "doc": "The show is over: the members stop their animations, the takings of this stop are added and the tour time is reduced."
+    },
+    {
+      "from": "*",
+      "to": "end",
+      "event": "cancel",
+      "src": "he_UpdateEvent0a1.c:57",
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+    }
+  ],
+  "notes": [
+    "The function writes action_state directly and sets the due time at +0x52 itself; it does not use cm_SendSetHE.",
+    "Start handler he_InitEvent0a1 (he_RegisterZigeunerHandlers.c:23) belongs to another part."
+  ]
+}

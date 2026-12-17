@@ -1,0 +1,303 @@
+{
+  "id": "map-engine3d-terrain",
+  "title": "Terrain, sky and light",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Terrain, sky and light: the 9 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d3_UpdateDaylightPhase",
+      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
+      "module": "GOLDTL",
+      "va": "0x0052a960",
+      "basis": "source"
+    },
+    {
+      "function": "GOLD 0x00451f00 (flicker and apply, no source file)",
+      "module": "GOLD",
+      "va": "0x00451f00",
+      "basis": "native"
+    },
+    {
+      "function": "d3_SelectFloorChunkLod",
+      "file": "src/Develop/Units/d3/d3_SelectFloorChunkLod.c",
+      "module": "GOLDTL",
+      "va": "0x0043bc30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_BuildFloorTileTextures.c",
+      "function": "d3_BuildFloorTileTextures",
+      "module": "GOLD",
+      "va": "0x00446180",
+      "status": "STUB",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateWeatherAndSkyBlend",
+      "file": "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c",
+      "module": "GOLD",
+      "va": "0x005301d0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateAndRenderSky",
+      "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+      "module": "GOLDTL",
+      "va": "0x00459530",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateSunRays",
+      "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
+      "module": "GOLDTL",
+      "va": "0x00418860",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateSceneDetailLevel",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c",
+      "module": "GOLDTL",
+      "va": "0x00516de0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateTerrainSeasonTextures",
+      "file": "src/Develop/Units/d3/d3_UpdateTerrainSeasonTextures.c",
+      "module": "GOLDTL",
+      "va": "0x00516040",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-daylight-phase",
+      "label": "Daylight phase and scene lighting",
+      "doc": "Time, season or the camera position changes: Daylight phase and scene lighting."
+    },
+    {
+      "id": "to-d3-light-flicker",
+      "label": "Flickering lights",
+      "doc": "Time, season or the camera position changes: Flickering lights."
+    },
+    {
+      "id": "to-d3-floor-chunk-lod",
+      "label": "Floor chunk LOD step with hysteresis",
+      "doc": "Time, season or the camera position changes: Floor chunk LOD step with hysteresis."
+    },
+    {
+      "id": "to-d3-gold-floor-tile-texture-build",
+      "label": "Floor tile texture build",
+      "doc": "Time, season or the camera position changes: Floor tile texture build (GOLD)."
+    },
+    {
+      "id": "to-d3-weather-sky-blend",
+      "label": "Hourly weather and sky blend",
+      "doc": "Time, season or the camera position changes: Hourly weather and sky blend."
+    },
+    {
+      "id": "to-d3-sky-dome-update",
+      "label": "Sky dome update and draw",
+      "doc": "Time, season or the camera position changes: Sky dome update and draw."
+    },
+    {
+      "id": "to-d3-sun-rays-fade",
+      "label": "Sun rays fade in and out",
+      "doc": "Time, season or the camera position changes: Sun rays fade in and out."
+    },
+    {
+      "id": "to-d3-floor-detail-level",
+      "label": "Terrain mesh detail step",
+      "doc": "Time, season or the camera position changes: Terrain mesh detail step."
+    },
+    {
+      "id": "to-d3-terrain-season-textures",
+      "label": "Terrain textures by season",
+      "doc": "Time, season or the camera position changes: Terrain textures by season."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-daylight-phase",
+      "label": "Daylight phase and scene lighting",
+      "doc": "d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeline with six thresholds between night, dawn, day, dusk and night. The position selects one of seven lighting presets and a blend fraction toward the next one.",
+      "machine": "d3-daylight-phase"
+    },
+    {
+      "id": "d3-light-flicker",
+      "label": "Flickering lights",
+      "doc": "Torches and fires flicker: every light of this kind fades between two random brightness values. When the period of the light is over, the reached value becomes the start and a new random target is drawn.",
+      "machine": "d3-light-flicker"
+    },
+    {
+      "id": "d3-floor-chunk-lod",
+      "label": "Floor chunk LOD step with hysteresis",
+      "doc": "Each of the 64 floor chunks draws at LOD step 1, 2 or 4. d3_SelectFloorChunkLod derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.",
+      "machine": "d3-floor-chunk-lod"
+    },
+    {
+      "id": "d3-gold-floor-tile-texture-build",
+      "label": "Floor tile texture build",
+      "doc": "GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).",
+      "machine": "d3-gold-floor-tile-texture-build"
+    },
+    {
+      "id": "d3-weather-sky-blend",
+      "label": "Hourly weather and sky blend",
+      "doc": "d3_UpdateWeatherAndSkyBlend applies the weather slot of the current game hour.",
+      "machine": "d3-weather-sky-blend"
+    },
+    {
+      "id": "d3-sky-dome-update",
+      "label": "Sky dome update and draw",
+      "doc": "Per frame sky work: rebuild the dome mesh when it was invalidated, advance the alpha fade and texture scroll of every layer, find the last fully opaque layer and draw from it to the end of the list.",
+      "machine": "d3-sky-dome-update"
+    },
+    {
+      "id": "d3-sun-rays-fade",
+      "label": "Sun rays fade in and out",
+      "doc": "The sun ray effect (Sonnenstrahlen) is one transparent model that follows the camera and turns slowly toward the scene light pLicht. SonnenstrahlenAktiv holds the fade direction: 1 while the rays appear, -1 while they vanish, 0 when steady.",
+      "machine": "d3-sun-rays-fade"
+    },
+    {
+      "id": "d3-floor-detail-level",
+      "label": "Terrain mesh detail step",
+      "doc": "Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4.",
+      "machine": "d3-floor-detail-level"
+    },
+    {
+      "id": "d3-terrain-season-textures",
+      "label": "Terrain textures by season",
+      "doc": "The eight terrain texture slots of the floor carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter).",
+      "machine": "d3-terrain-season-textures"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-daylight-phase",
+      "event": "to-d3-daylight-phase",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-daylight-phase",
+      "to": "idle",
+      "event": "done",
+      "doc": "Daylight phase and scene lighting has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-light-flicker",
+      "event": "to-d3-light-flicker",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-light-flicker",
+      "to": "idle",
+      "event": "done",
+      "doc": "Flickering lights has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-floor-chunk-lod",
+      "event": "to-d3-floor-chunk-lod",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-floor-chunk-lod",
+      "to": "idle",
+      "event": "done",
+      "doc": "Floor chunk LOD step with hysteresis has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-gold-floor-tile-texture-build",
+      "event": "to-d3-gold-floor-tile-texture-build",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-gold-floor-tile-texture-build",
+      "to": "idle",
+      "event": "done",
+      "doc": "Floor tile texture build has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-weather-sky-blend",
+      "event": "to-d3-weather-sky-blend",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-weather-sky-blend",
+      "to": "idle",
+      "event": "done",
+      "doc": "Hourly weather and sky blend has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-sky-dome-update",
+      "event": "to-d3-sky-dome-update",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-sky-dome-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sky dome update and draw has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-sun-rays-fade",
+      "event": "to-d3-sun-rays-fade",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-sun-rays-fade",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sun rays fade in and out has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-floor-detail-level",
+      "event": "to-d3-floor-detail-level",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-floor-detail-level",
+      "to": "idle",
+      "event": "done",
+      "doc": "Terrain mesh detail step has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-terrain-season-textures",
+      "event": "to-d3-terrain-season-textures",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-terrain-season-textures",
+      "to": "idle",
+      "event": "done",
+      "doc": "Terrain textures by season has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

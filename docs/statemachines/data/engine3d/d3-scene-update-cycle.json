@@ -1,0 +1,240 @@
+{
+  "id": "d3-scene-update-cycle",
+  "title": "Scene update cycle (d3_UpdateScene)",
+  "level": 2,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "One call of d3_UpdateScene. It takes the scene render lock, and when the force argument is set it advances the texture scroll offsets, walks the active scene with the animation callback, optionally walks the object lists of every other scene context, and refreshes both frame rate counters. It always ends with d3_IncrementScenePass and releases the lock.",
+  "stateVar": "d3_SceneRenderLock",
+  "sources": [
+    {
+      "function": "d3_UpdateScene",
+      "file": "src/Develop/Units/d3/d3_UpdateScene.c",
+      "module": "GOLDTL",
+      "va": "0x0043b170",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "initialized",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_Initialized."
+    },
+    {
+      "name": "camera",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ActiveCamera is not null."
+    },
+    {
+      "name": "force",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Second argument. Zero skips every phase except the scene pass."
+    },
+    {
+      "name": "deep",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Fourth argument. Nonzero also walks the other scene contexts."
+    },
+    {
+      "name": "lock",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d3_SceneRenderLock."
+    },
+    {
+      "name": "walked_contexts",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The other scene contexts were walked in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "d3_UpdateScene(flags, force, mode, deep)",
+      "doc": "One request from the game loop to animate the 3D world."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The phases run back to back inside one call. The event only splits them for viewing."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The world is not being animated at this moment. No update is running. A negative lock value is reset to 0 on entry of the next call."
+    },
+    {
+      "id": "gate",
+      "label": "Entry gate",
+      "kind": "choice",
+      "doc": "Decides whether the 3D world may be animated right now: the engine must be started, a camera must exist and nobody else may be editing the scene."
+    },
+    {
+      "id": "locked",
+      "label": "Lock taken",
+      "value": "1",
+      "doc": "The scene belongs to this update. Other code that wants to change it must wait. d3_SceneRenderLock is set to 1.",
+      "machine": "d3-scene-render-lock"
+    },
+    {
+      "id": "scroll",
+      "label": "Texture scroll offsets",
+      "machine": "d3-texture-scroll-offsets",
+      "doc": "Moving textures such as water and smoke are shifted by the time that passed since the last update."
+    },
+    {
+      "id": "walk-active",
+      "label": "Walk active scene",
+      "doc": "Models, cameras and effects of the scene the player sees are animated. d3_VisitSceneObjects(d3_ActiveScene, 0, flags | 0x181, d3_UpdateSceneObjectAnimCallback, now).",
+      "machine": "d3-anim-slot-playback"
+    },
+    {
+      "id": "walk-contexts",
+      "label": "Walk other scene contexts",
+      "doc": "Scenes the player does not see right now (other rooms, the town while indoors) are animated as well. For each context entry from 0x1043340 (stride 0x3dc) except d3_CurrentContextIndex, every node of its list is visited with the tick ORed with 0x80000000. The high bit makes the callback skip d3_UpdateAnimatedTextures.",
+      "machine": "d3-path-anim-playback"
+    },
+    {
+      "id": "frame-stats",
+      "label": "Frame rate counters",
+      "machine": "d3-scene-frame-rate-counters",
+      "doc": "The two updates-per-second figures of the scene are refreshed."
+    },
+    {
+      "id": "scene-pass",
+      "label": "Scene pass",
+      "doc": "The update is closed: the pass counter moves on and the scene is given back. d3_IncrementScenePass(mode), then the lock is decremented."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "call",
+      "actions": [
+        "lock = lock < 0 ? 0 : lock",
+        "walked_contexts = 0"
+      ],
+      "src": "0x0043b170",
+      "doc": "The game loop asks the engine to animate the world for the current game tick."
+    },
+    {
+      "from": "gate",
+      "to": "idle",
+      "guard": "!initialized || lock != 0 || !camera",
+      "doc": "The engine is not ready, has no camera, or the scene is in use, so this update is skipped entirely. Returns without touching the lock. A call made while the lock is held is dropped.",
+      "src": "0x0043b180"
+    },
+    {
+      "from": "gate",
+      "to": "locked",
+      "actions": [
+        "lock = 1"
+      ],
+      "src": "0x0043b1ab",
+      "doc": "The scene is claimed so that loading, saving or lighting code cannot change it while it is animated."
+    },
+    {
+      "from": "locked",
+      "to": "scene-pass",
+      "event": "step",
+      "guard": "!force",
+      "src": "0x0043b1b5",
+      "doc": "The caller only wants the pass counter advanced, so all animation work is skipped."
+    },
+    {
+      "from": "locked",
+      "to": "scroll",
+      "event": "step",
+      "calls": [
+        "d3_UpdateTextureScrollOffsets"
+      ],
+      "src": "0x0043b1c4",
+      "doc": "Animation starts with the scrolling textures."
+    },
+    {
+      "from": "scroll",
+      "to": "walk-active",
+      "event": "step",
+      "calls": [
+        "d3_VisitSceneObjects",
+        "d3_UpdateSceneObjectAnimCallback"
+      ],
+      "src": "0x0043b1e2",
+      "doc": "Every object of the visible scene gets its animations and path movement advanced."
+    },
+    {
+      "from": "walk-active",
+      "to": "walk-contexts",
+      "event": "step",
+      "guard": "deep",
+      "actions": [
+        "walked_contexts = 1"
+      ],
+      "calls": [
+        "d3_VisitSceneObjects",
+        "d3_UpdateSceneObjectAnimCallback"
+      ],
+      "src": "0x0043b236",
+      "doc": "The caller asked for a deep update, so scenes that are not shown (other rooms and maps) keep animating too."
+    },
+    {
+      "from": "walk-active",
+      "to": "frame-stats",
+      "event": "step",
+      "src": "0x0043b1f0",
+      "doc": "Only the visible scene is animated. Hidden scenes stay frozen."
+    },
+    {
+      "from": "walk-contexts",
+      "to": "frame-stats",
+      "event": "step",
+      "src": "0x0043b269",
+      "doc": "All hidden scenes are done. The statistics follow."
+    },
+    {
+      "from": "frame-stats",
+      "to": "scene-pass",
+      "event": "step",
+      "src": "0x0043b2fd",
+      "doc": "Statistics are done. The scene pass is advanced next."
+    },
+    {
+      "from": "scene-pass",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "lock--"
+      ],
+      "calls": [
+        "d3_IncrementScenePass"
+      ],
+      "src": "0x0043b302",
+      "doc": "The update is over and the scene is released for other code."
+    }
+  ],
+  "notes": [
+    "The Gold build (0x0043e4d0) is a stub in C and was not read.",
+    "GOLDDETL uses the context table at 0xfe8240 and its own counter addresses. Same flow."
+  ],
+  "findings": [
+    "Read from GoldTL 0x0043b170 because the C body is NEAR_MATCHING. The native flow matches the C text. The C header comment that re-entrant calls still run the trailing mode hook is wrong: the native code returns before d3_IncrementScenePass when the lock is nonzero."
+  ]
+}

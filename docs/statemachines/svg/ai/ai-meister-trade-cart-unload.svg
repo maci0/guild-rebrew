@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1697 417" width="1697" height="417" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-cart-unload" data-body="0 74 1697 343">
+<title id="t">Meister trade: unload one cart position</title><desc id="d">Decides what happens to one goods position of a returned trade cart. Goods the building uses as a resource go into a store lane that already holds them, else into an empty lane, else into a lane freed by selling its content. Whatever is left on the cart is sold at the season price and credited to the Meister's spending budget.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1697" height="417" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ai · 7 states · 13 transitions</text>
+<text class="fa-title" x="24" y="53">Meister trade: unload one cart position</text>
+<line class="fa-rule" x1="24" y1="66" x2="832.5" y2="66"/><line class="fa-rule" x1="864.5" y1="66" x2="1673" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="848.5" cy="66.0" r="7"/><circle cx="848.5" cy="66.0" r="2.4"/><line x1="855.5" y1="66.0" x2="858.5" y2="66.0"/><line x1="853.4" y1="70.9" x2="855.6" y2="73.1"/><line x1="848.5" y1="73.0" x2="848.5" y2="76.0"/><line x1="843.6" y1="70.9" x2="841.4" y2="73.1"/><line x1="841.5" y1="66.0" x2="838.5" y2="66.0"/><line x1="843.6" y1="61.1" x2="841.4" y2="58.9"/><line x1="848.5" y1="59.0" x2="848.5" y2="56.0"/><line x1="853.4" y1="61.1" x2="855.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1433.0,79.0 C1433.0,79.0 1462.0,84.3 1491.0,132.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1433.0,79.0 C1433.0,79.0 1462.0,84.3 1491.0,132.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1491.0,124.0 C1462.0,42.0 1447.5,42.0 1416.8,42.0 C1386.0,42.0 1339.0,42.0 1292.0,42.0 C1245.0,42.0 1198.0,42.0 1153.0,42.0 C1108.0,42.0 1065.0,42.0 1018.3,42.0 C971.5,42.0 921.0,42.0 870.5,42.0 C820.0,42.0 769.5,42.0 692.4,42.0 C615.3,42.0 511.7,42.0 445.1,42.0 C378.5,42.0 349.0,42.0 319.5,42.0 C290.0,42.0 260.5,42.0 236.8,42.0 C213.0,42.0 195.0,42.0 159.0,141.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1491.0,124.0 C1462.0,42.0 1447.5,42.0 1416.8,42.0 C1386.0,42.0 1339.0,42.0 1292.0,42.0 C1245.0,42.0 1198.0,42.0 1153.0,42.0 C1108.0,42.0 1065.0,42.0 1018.3,42.0 C971.5,42.0 921.0,42.0 870.5,42.0 C820.0,42.0 769.5,42.0 692.4,42.0 C615.3,42.0 511.7,42.0 445.1,42.0 C378.5,42.0 349.0,42.0 319.5,42.0 C290.0,42.0 260.5,42.0 236.8,42.0 C213.0,42.0 195.0,42.0 159.0,141.0"/>
+<rect class="fa-lbg" x="822.0" y="24.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="874.0" y="38.0" text-anchor="middle">position</text>
+<text class="fa-ac" x="874.0" y="52.0" text-anchor="middle">/ left = qty …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M159.0,174.0 C195.0,309.0 213.0,309.0 236.8,309.0 C260.5,309.0 290.0,309.0 319.5,309.0 C349.0,309.0 378.5,309.0 445.1,309.0 C511.7,309.0 615.3,309.0 692.4,309.0 C769.5,309.0 820.0,309.0 870.5,309.0 C921.0,309.0 971.5,309.0 1018.3,309.0 C1065.0,309.0 1108.0,309.0 1153.0,309.0 C1198.0,309.0 1245.0,309.0 1292.0,309.0 C1339.0,309.0 1386.0,309.0 1416.8,309.0 C1447.5,309.0 1462.0,309.0 1491.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,174.0 C195.0,309.0 213.0,309.0 236.8,309.0 C260.5,309.0 290.0,309.0 319.5,309.0 C349.0,309.0 378.5,309.0 445.1,309.0 C511.7,309.0 615.3,309.0 692.4,309.0 C769.5,309.0 820.0,309.0 870.5,309.0 C921.0,309.0 971.5,309.0 1018.3,309.0 C1065.0,309.0 1108.0,309.0 1153.0,309.0 C1198.0,309.0 1245.0,309.0 1292.0,309.0 C1339.0,309.0 1386.0,309.0 1416.8,309.0 C1447.5,309.0 1462.0,309.0 1491.0,154.0"/>
+<rect class="fa-lbg" x="818.5" y="298.0" width="111" height="20" rx="4"/>
+<text class="fa-gd" x="874.0" y="312.0" text-anchor="middle">[goods_id == 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M159.0,152.0 C195.0,125.0 213.0,125.0 234.9,125.0 C256.8,125.0 282.7,125.0 308.5,125.0 C334.3,125.0 360.2,125.0 376.8,125.0 C393.3,125.0 400.7,125.0 404.3,126.0 C408.0,127.0 408.0,129.0 411.7,130.0 C415.3,131.0 422.7,131.0 469.7,131.0 C516.7,131.0 603.3,131.0 653.9,131.0 C704.5,131.0 719.0,131.0 748.0,139.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,152.0 C195.0,125.0 213.0,125.0 234.9,125.0 C256.8,125.0 282.7,125.0 308.5,125.0 C334.3,125.0 360.2,125.0 376.8,125.0 C393.3,125.0 400.7,125.0 404.3,126.0 C408.0,127.0 408.0,129.0 411.7,130.0 C415.3,131.0 422.7,131.0 469.7,131.0 C516.7,131.0 603.3,131.0 653.9,131.0 C704.5,131.0 719.0,131.0 748.0,139.0"/>
+<rect class="fa-lbg" x="247.0" y="114.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="308.5" y="128.0" text-anchor="middle">[!resource_flag2]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M159.0,163.0 C195.0,191.0 213.0,191.0 236.8,191.0 C260.5,191.0 290.0,191.0 326.9,191.0 C363.7,191.0 408.0,191.0 430.0,191.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,163.0 C195.0,191.0 213.0,191.0 236.8,191.0 C260.5,191.0 290.0,191.0 326.9,191.0 C363.7,191.0 408.0,191.0 430.0,191.0"/>
+<rect class="fa-lbg" x="247.0" y="180.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="308.5" y="194.0" text-anchor="middle">[store_has_goods]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M159.0,168.0 C195.0,265.0 213.0,265.0 236.8,265.0 C260.5,265.0 290.0,265.0 326.9,265.0 C363.7,265.0 408.0,265.0 465.5,265.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,168.0 C195.0,265.0 213.0,265.0 236.8,265.0 C260.5,265.0 290.0,265.0 326.9,265.0 C363.7,265.0 408.0,265.0 465.5,265.0"/>
+<rect class="fa-lbg" x="231.0" y="254.0" width="155" height="20" rx="4"/>
+<text class="fa-gd" x="308.5" y="268.0" text-anchor="middle">[store_has_empty_lane]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M159.0,146.0 C195.0,87.0 213.0,87.0 236.8,87.0 C260.5,87.0 290.0,87.0 326.9,87.0 C363.7,87.0 408.0,87.0 438.0,87.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,146.0 C195.0,87.0 213.0,87.0 236.8,87.0 C260.5,87.0 290.0,87.0 326.9,87.0 C363.7,87.0 408.0,87.0 438.0,87.0"/>
+<rect class="fa-lbg" x="247.0" y="76.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="308.5" y="90.0" text-anchor="middle">[swap_lane_found]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M159.0,157.0 C195.0,157.0 242.7,157.0 282.5,157.0 C322.3,157.0 354.2,157.0 373.8,157.0 C393.3,157.0 400.7,157.0 404.3,155.2 C408.0,153.3 408.0,149.7 411.7,147.8 C415.3,146.0 422.7,146.0 498.6,146.0 C574.5,146.0 719.0,146.0 748.0,146.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,157.0 C195.0,157.0 242.7,157.0 282.5,157.0 C322.3,157.0 354.2,157.0 373.8,157.0 C393.3,157.0 400.7,157.0 404.3,155.2 C408.0,153.3 408.0,149.7 411.7,147.8 C415.3,146.0 422.7,146.0 498.6,146.0 C574.5,146.0 719.0,146.0 748.0,146.0"/>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M690.0,191.0 C690.0,191.0 719.0,187.2 748.0,153.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M690.0,191.0 C690.0,191.0 719.0,187.2 748.0,153.0"/>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M654.5,265.0 C654.5,265.0 719.0,254.6 748.0,161.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M654.5,265.0 C654.5,265.0 719.0,254.6 748.0,161.0"/>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M682.0,87.0 C682.0,87.0 719.0,91.4 748.0,131.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M682.0,87.0 C682.0,87.0 719.0,91.4 748.0,131.0"/>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1000.0,139.0 C1022.0,139.0 1054.3,139.0 1086.5,139.0 C1118.8,139.0 1151.0,139.0 1173.0,139.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1000.0,139.0 C1022.0,139.0 1054.3,139.0 1086.5,139.0 C1118.8,139.0 1151.0,139.0 1173.0,139.0"/>
+<rect class="fa-lbg" x="1044.0" y="128.0" width="85" height="20" rx="4"/>
+<text class="fa-gd" x="1086.5" y="142.0" text-anchor="middle">[left != 0]</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M1000.0,153.0 C1022.0,183.0 1033.0,183.0 1047.4,183.0 C1061.8,183.0 1079.7,183.0 1097.5,183.0 C1115.3,183.0 1133.2,183.0 1189.1,183.0 C1245.0,183.0 1339.0,183.0 1393.3,183.0 C1447.5,183.0 1462.0,183.0 1491.0,146.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1000.0,153.0 C1022.0,183.0 1033.0,183.0 1047.4,183.0 C1061.8,183.0 1079.7,183.0 1097.5,183.0 C1115.3,183.0 1133.2,183.0 1189.1,183.0 C1245.0,183.0 1339.0,183.0 1393.3,183.0 C1447.5,183.0 1462.0,183.0 1491.0,146.0"/>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M1433.0,139.0 C1433.0,139.0 1462.0,139.0 1491.0,139.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1433.0,139.0 C1433.0,139.0 1462.0,139.0 1491.0,139.0"/>
+</g>
+<circle class="fa-dot" cx="1425" cy="79" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="1491" y="117" width="182" height="44" rx="22"/>
+<text x="1582" y="144" text-anchor="middle">Between positions</text>
+</g>
+<g class="fa-state fa-choice" data-id="pick">
+<rect x="24" y="135" width="135" height="44" rx="22"/>
+<text x="91.5" y="162" text-anchor="middle">Pick target</text>
+</g>
+<g class="fa-state" data-id="to-existing-lane">
+<rect x="430" y="169" width="260" height="44" rx="22"/>
+<text x="560" y="196" text-anchor="middle">Add to lane with same goods</text>
+</g>
+<g class="fa-state" data-id="to-empty-lane">
+<rect x="465.5" y="243" width="189" height="44" rx="22"/>
+<text x="560" y="270" text-anchor="middle">Fill an empty lane</text>
+</g>
+<g class="fa-state" data-id="free-a-lane">
+<rect x="438" y="65" width="244" height="44" rx="22"/>
+<text x="560" y="92" text-anchor="middle">Sell a lane, then fill it</text>
+</g>
+<g class="fa-state fa-choice" data-id="leftover">
+<rect x="748" y="124" width="252" height="44" rx="22"/>
+<text x="874" y="151" text-anchor="middle">Anything left on the cart?</text>
+</g>
+<g class="fa-state" data-id="fake-sale">
+<rect x="1173" y="117" width="260" height="44" rx="22"/>
+<text x="1303" y="144" text-anchor="middle">Sell the rest from the cart</text>
+</g>
+</g></svg>

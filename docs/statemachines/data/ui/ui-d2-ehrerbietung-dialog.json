@@ -1,0 +1,220 @@
+{
+  "id": "ui-d2-ehrerbietung-dialog",
+  "title": "Ehrerbietung (homage) dialog",
+  "level": 3,
+  "parent": "ui-d2-contact-menu",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Zigeuner (gypsy camp) action that pays homage to a chosen person. The player picks a target, sets 2 to 8 points on a gauge and confirms; the target gains five times that in favour.",
+  "sources": [
+    {
+      "function": "d2_RunEhrerbietungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunEhrerbietungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e6360",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building owner slot is not 0xffff."
+    },
+    {
+      "name": "already_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of the local player's entity flags."
+    },
+    {
+      "name": "target_picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker returned a person."
+    },
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 2,
+      "max": 8,
+      "doc": "Gauge value."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(local player, amount) == 1."
+    },
+    {
+      "name": "favour",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value passed to cm_RequestCopyEntityData."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunEhrerbietungDialog(entity)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-ok",
+      "label": "First row button",
+      "doc": "The player presses the OK entry."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Second row button",
+      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-pre",
+      "label": "Allowed?",
+      "kind": "choice",
+      "doc": "The building needs an owner and the player must not have used the action already."
+    },
+    {
+      "id": "c-target",
+      "label": "Target picked?",
+      "kind": "choice",
+      "doc": "The target picker has run."
+    },
+    {
+      "id": "refused",
+      "label": "Not opened",
+      "kind": "final",
+      "doc": "No dialog: no owner, already used (a green message box says so) or no target picked."
+    },
+    {
+      "id": "ask",
+      "label": "Gauge shown",
+      "doc": "Form Locations\\zigeuner\\blutrache. The text 0x420a is rewritten every frame with the target name and the current amount."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The form is destroyed and the camera mode ends."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "open",
+      "actions": [
+        "favour = 0"
+      ],
+      "doc": "The player clicks the homage contact.",
+      "src": "d2_RunEhrerbietungDialog.c:66"
+    },
+    {
+      "from": "c-pre",
+      "to": "refused",
+      "guard": "!has_owner || already_done",
+      "calls": [
+        "d2_ShowGreenMessageBox"
+      ],
+      "doc": "The action is not available right now.",
+      "src": "d2_RunEhrerbietungDialog.c:70"
+    },
+    {
+      "from": "c-pre",
+      "to": "c-target",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The player is asked to pick a person.",
+      "src": "d2_RunEhrerbietungDialog.c:81"
+    },
+    {
+      "from": "c-target",
+      "to": "refused",
+      "guard": "!target_picked",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player picked nobody to pay homage to, so the dialog does not open.",
+      "src": "d2_RunEhrerbietungDialog.c:82"
+    },
+    {
+      "from": "c-target",
+      "to": "ask",
+      "calls": [
+        "d2_LoadForm",
+        "d2_AddWindowValueGauge",
+        "d2_CreateButtonRow"
+      ],
+      "doc": "The player picked a person and now sets how many points to spend on the homage.",
+      "src": "d2_RunEhrerbietungDialog.c:86"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-ok",
+      "guard": "can_pay",
+      "actions": [
+        "favour = amount * 5"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "cm_RequestChangeBits",
+        "gm_ModifyHealth",
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage"
+      ],
+      "doc": "The player spends the points. The used flag is set and a player controlled target gets message 0x420e.",
+      "src": "d2_RunEhrerbietungDialog.c:106"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-ok",
+      "doc": "The player lacks the points; the dialog stays.",
+      "src": "d2_RunEhrerbietungDialog.c:106"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-cancel",
+      "doc": "The player presses the cancel button.",
+      "src": "d2_RunEhrerbietungDialog.c:136"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunEhrerbietungDialog.c:101"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The points are action points (+0x194): d2_CheckActionBlocker tests them and gm_ModifyHealth takes them off.",
+    "GoldTL and GoldDETL at these addresses; GOLD has its own copy (0x005d96f0). Loop flags 0x677c7."
+  ]
+}

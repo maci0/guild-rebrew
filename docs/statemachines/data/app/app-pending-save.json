@@ -1,0 +1,212 @@
+{
+  "id": "app-pending-save",
+  "title": "Deferred save requests in the frame loop",
+  "level": 4,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in g_774988 with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "cm_SaveRequestSlot."
+    },
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_LoopFlags & 0x200000."
+    },
+    {
+      "name": "ticks",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Value written to main_FrameCountdownTicks by the requester."
+    },
+    {
+      "name": "countdown",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "main_FrameCountdownTicks."
+    },
+    {
+      "name": "name_kind",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "none",
+        "0": "AUTOSAVE",
+        "1": "QUICKSAVE",
+        "2": "GILDE_SAVEGAME_<slot>"
+      },
+      "doc": "Save file name used."
+    },
+    {
+      "name": "waits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cm_SaveGameAndWait calls."
+    }
+  ],
+  "events": [
+    {
+      "id": "request-save",
+      "label": "Title stored in g_774988",
+      "doc": "Code outside this slice stored a save title in g_774988; the frame loop saves at the end of a frame."
+    },
+    {
+      "id": "request-wait",
+      "label": "main_FrameCountdownTicks set",
+      "doc": "Code outside this slice set a positive frame countdown; the save-and-wait routine then runs on that many frame ends."
+    },
+    {
+      "id": "frame",
+      "label": "End of a frame",
+      "doc": "A frame ends and the frame loop checks whether a save is waiting."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Nothing pending",
+      "doc": "No save is waiting."
+    },
+    {
+      "id": "save-pending",
+      "label": "Save title pending",
+      "doc": "A save was requested with a title and waits for a frame that allows saving."
+    },
+    {
+      "id": "counting",
+      "label": "Countdown running",
+      "doc": "A save-and-wait is repeated for a few frames; the count says how many remain."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "save-pending",
+      "event": "request-save",
+      "doc": "A command asked for a named save; it will be written at the end of a frame.",
+      "src": "main_RunFrameLoop.c:600"
+    },
+    {
+      "from": "counting",
+      "to": "save-pending",
+      "event": "request-save",
+      "doc": "A named save is requested while a countdown already runs.",
+      "src": "main_RunFrameLoop.c:600"
+    },
+    {
+      "from": "idle",
+      "to": "counting",
+      "event": "request-wait",
+      "guard": "ticks > 0",
+      "actions": [
+        "countdown = ticks"
+      ],
+      "doc": "A command asked for a save-and-wait that lasts the given number of frames.",
+      "src": "main_RunFrameLoop.c:617"
+    },
+    {
+      "from": "save-pending",
+      "to": "save-pending",
+      "event": "request-wait",
+      "guard": "ticks > 0",
+      "actions": [
+        "countdown = ticks"
+      ],
+      "doc": "A countdown is started while a named save is still waiting.",
+      "src": "main_RunFrameLoop.c:617"
+    },
+    {
+      "from": "save-pending",
+      "to": "counting",
+      "event": "frame",
+      "guard": "!hold && countdown > 1",
+      "actions": [
+        "name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)",
+        "countdown--",
+        "waits++"
+      ],
+      "calls": [
+        "ls_SaveNetworkGame",
+        "cm_SaveGameAndWait"
+      ],
+      "doc": "Saving is allowed: the named save is written and the countdown continues.",
+      "src": "main_RunFrameLoop.c:601"
+    },
+    {
+      "from": "save-pending",
+      "to": "idle",
+      "event": "frame",
+      "guard": "!hold",
+      "actions": [
+        "name_kind = slot == 1 ? 1 : (slot == 0 ? 0 : 2)",
+        "waits += countdown > 0 ? 1 : 0",
+        "countdown = 0"
+      ],
+      "calls": [
+        "ls_SaveNetworkGame",
+        "cm_SaveGameAndWait"
+      ],
+      "doc": "The title is copied and g_774988[0] is zeroed before the save.",
+      "src": "main_RunFrameLoop.c:601"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "frame",
+      "guard": "!hold && countdown > 1",
+      "actions": [
+        "countdown--",
+        "waits++"
+      ],
+      "calls": [
+        "cm_SaveGameAndWait"
+      ],
+      "doc": "One more save-and-wait frame; more remain.",
+      "src": "main_RunFrameLoop.c:618"
+    },
+    {
+      "from": "counting",
+      "to": "idle",
+      "event": "frame",
+      "guard": "!hold",
+      "actions": [
+        "countdown = 0",
+        "waits++"
+      ],
+      "calls": [
+        "cm_SaveGameAndWait"
+      ],
+      "doc": "The last save-and-wait frame ran.",
+      "src": "main_RunFrameLoop.c:618"
+    }
+  ],
+  "notes": [
+    "Who writes g_774988, cm_SaveRequestSlot and main_FrameCountdownTicks is outside this slice (command handlers).",
+    "cm_SaveGameAndWait(flags, g_14ac5e8) is called on every counted frame, not only when the countdown ends."
+  ]
+}

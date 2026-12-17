@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 558" width="446" height="558" role="img" aria-labelledby="t d" data-machine="ai-collect-goods-resources" data-body="0 74 446 484">
+<title id="t">Weapon and armor request list</title><desc id="d">ai_CollectGoodsResources adds one ai_ResourceRequests row for every weapon and armor good the Meister of a guard house, thieves' or robbers' building should stock, then counts goods already on the way. The callers empty both planning tables first and run the trade pass afterwards.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="446" height="558" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ai · 3 states · 3 transitions</text>
+<text class="fa-title" x="24" y="53">Weapon and armor request list</text>
+<line class="fa-rule" x1="24" y1="66" x2="207" y2="66"/><line class="fa-rule" x1="239" y1="66" x2="422" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="223.0" cy="66.0" r="7"/><circle cx="223.0" cy="66.0" r="2.4"/><line x1="230.0" y1="66.0" x2="233.0" y2="66.0"/><line x1="227.9" y1="70.9" x2="230.1" y2="73.1"/><line x1="223.0" y1="73.0" x2="223.0" y2="76.0"/><line x1="218.1" y1="70.9" x2="215.9" y2="73.1"/><line x1="216.0" y1="66.0" x2="213.0" y2="66.0"/><line x1="218.1" y1="61.1" x2="215.9" y2="58.9"/><line x1="223.0" y1="59.0" x2="223.0" y2="56.0"/><line x1="227.9" y1="61.1" x2="230.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M125.0,40.0 C125.0,40.0 125.0,62.0 125.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M125.0,40.0 C125.0,40.0 125.0,62.0 125.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M147.0,128.0 C241.0,150.0 241.0,161.0 241.0,169.3 C241.0,177.7 241.0,183.3 241.0,189.0 C241.0,194.7 241.0,200.3 241.0,208.7 C241.0,217.0 241.0,228.0 316.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M147.0,128.0 C241.0,150.0 241.0,161.0 241.0,169.3 C241.0,177.7 241.0,183.3 241.0,189.0 C241.0,194.7 241.0,200.3 241.0,208.7 C241.0,217.0 241.0,228.0 316.0,250.0"/>
+<rect class="fa-lbg" x="125.0" y="172.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="241.0" y="186.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="241.0" y="200.0" text-anchor="middle">/ request_count = new_weapon_ids …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M316.0,294.0 C235.0,316.0 235.0,327.0 235.0,335.3 C235.0,343.7 235.0,349.3 235.0,355.0 C235.0,360.7 235.0,366.3 235.0,374.7 C235.0,383.0 235.0,394.0 171.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,294.0 C235.0,316.0 235.0,327.0 235.0,335.3 C235.0,343.7 235.0,349.3 235.0,355.0 C235.0,360.7 235.0,366.3 235.0,374.7 C235.0,383.0 235.0,394.0 171.0,416.0"/>
+<rect class="fa-lbg" x="125.0" y="338.0" width="219" height="34" rx="4"/>
+<text class="fa-ev" x="234.5" y="352.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="234.5" y="366.0" text-anchor="middle">/ request_count += new_armor_ids</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M102.0,416.0 C102.0,394.0 102.0,374.5 102.0,358.3 C102.0,342.0 102.0,329.0 102.0,307.8 C102.0,286.7 102.0,257.3 102.0,236.2 C102.0,215.0 102.0,202.0 102.0,185.8 C102.0,169.5 102.0,150.0 102.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M102.0,416.0 C102.0,394.0 102.0,374.5 102.0,358.3 C102.0,342.0 102.0,329.0 102.0,307.8 C102.0,286.7 102.0,257.3 102.0,236.2 C102.0,215.0 102.0,202.0 102.0,185.8 C102.0,169.5 102.0,150.0 102.0,128.0"/>
+<rect class="fa-lbg" x="24.0" y="255.0" width="155" height="34" rx="4"/>
+<text class="fa-ev" x="101.5" y="269.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="101.5" y="283.0" text-anchor="middle">/ incoming_counted = 1</text>
+</g>
+<circle class="fa-dot" cx="125" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="57" y="84" width="135" height="44" rx="22"/>
+<text x="124.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state" data-id="weapons">
+<rect x="209" y="250" width="213" height="44" rx="22"/>
+<text x="315.5" y="277" text-anchor="middle">Weapon requests added</text>
+</g>
+<g class="fa-state" data-id="armor">
+<rect x="34" y="416" width="205" height="44" rx="22"/>
+<text x="136.5" y="443" text-anchor="middle">Armor requests added</text>
+</g>
+</g></svg>

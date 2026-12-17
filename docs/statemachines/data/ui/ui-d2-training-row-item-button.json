@@ -1,0 +1,139 @@
+{
+  "id": "ui-d2-training-row-item-button",
+  "title": "Training row item button",
+  "level": 4,
+  "parent": "ui-d2-training-row",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Lifetime of one of the six item amount buttons of a training row. A button appears for each Objekt (item) type in the unit's inventory and is destroyed when the unit no longer holds that type.",
+  "stateVar": "d2_TrainingRows[i].item[j].objekt_id",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
+      "function": "d2_UpdateTrainingRows",
+      "module": "GOLDTL",
+      "va": "0x005c6a10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit's container (entity+0x178) holds this type. For a free button: a held type without a button whose prototype kind is not 9."
+    },
+    {
+      "name": "quantity",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 99,
+      "doc": "Amount of the held item."
+    },
+    {
+      "name": "chosen",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 99,
+      "doc": "Value the player set on the button."
+    },
+    {
+      "name": "value",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 99,
+      "doc": "Button value after the range update."
+    },
+    {
+      "name": "built",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "This button made d2_UpdateTrainingRows return 1 and added (objekt_id + 0xdf, value) to the display counters."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateTrainingRows(dialog, form)",
+      "doc": "One refresh of the owning row."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "0 No button",
+      "value": "0",
+      "doc": "No item type is shown at this place of the unit's row. objekt_id is 0 and button is -1."
+    },
+    {
+      "id": "shown",
+      "label": "Button for an item type",
+      "doc": "The unit holds an item of this type and the player can set an amount of it. The field element sits at (j * 0x36 + 0x50, i * 0x78 + 0x28) with resource type + 0xdf and style 10."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "held",
+      "actions": [
+        "value = min(chosen, quantity)",
+        "built = value != 0"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddWindowField",
+        "d2_SetElementValue"
+      ],
+      "doc": "A held item type without a button takes the first free slot of the row.",
+      "src": "d2_UpdateTrainingRows.c:117"
+    },
+    {
+      "from": "shown",
+      "to": "none",
+      "event": "refresh",
+      "guard": "!held",
+      "actions": [
+        "value = 0",
+        "built = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "d2_DestroyElement"
+      ],
+      "doc": "The unit no longer holds the type: destroy the button and clear the slot.",
+      "src": "d2_UpdateTrainingRows.c:86"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "refresh",
+      "actions": [
+        "value = min(chosen, quantity)",
+        "built = value != 0"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetElementValue",
+        "d2_AddDisplayCounter"
+      ],
+      "doc": "The unit still holds this item, so its button follows the amount. The range is set to 0..quantity and a nonzero value is reported.",
+      "src": "d2_UpdateTrainingRows.c:122"
+    }
+  ],
+  "notes": [
+    "The range update is d2_SetElementValue(button, 0, quantity, current value). That the element clamps the value to the range is assumed here; the clamp itself is in d2_SetElementValue.",
+    "When a held type has no button and all six are taken, line 115 jumps to the value update with j == 6, which reads the button field one entry past the row's item array. This is what the RELOC body does.",
+    "Item types whose Objekt prototype kind byte is 9 never get a button (line 103)."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "ai-plan-master-hour-latch",
+  "title": "Product reset latch at hours 8 and 13",
+  "level": 4,
+  "parent": "ai-plan-master-production",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared and the remembered product is kept as long as it can be produced.",
+  "stateVar": "meister->f_1b4 & 0x100",
+  "sources": [
+    {
+      "function": "ai_PlanMasterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x00483480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 23,
+      "doc": "Current game hour."
+    },
+    {
+      "name": "kept_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The remembered good can still be produced from stock."
+    },
+    {
+      "name": "new_good",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "max": 1023,
+      "doc": "Goods id a fresh choice would settle on, 0 when nothing can be made."
+    },
+    {
+      "name": "f_1bc",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "meister->f_1bc: remembered product, 0 for none."
+    },
+    {
+      "name": "fresh_choice",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "This pass ran the owner wish and random scans."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "ai_PlanMasterProduction pass",
+      "doc": "One planning pass of the graveyard Meister."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Bit 0x100 clear",
+      "value": "0",
+      "doc": "The clock is outside hours 8 and 13, or the first pass of such an hour has not happened yet."
+    },
+    {
+      "id": "latched",
+      "label": "Bit 0x100 set",
+      "value": "0x100",
+      "doc": "The product was already reset in the current hour 8 or 13. Further passes in that hour do not reset it again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "latched",
+      "event": "pass",
+      "guard": "hour == 8 || hour == 13",
+      "actions": [
+        "f_1bc = new_good",
+        "fresh_choice = 1"
+      ],
+      "src": "0x00483642",
+      "doc": "First pass in hour 8 or 13: the remembered product is dropped and a fresh choice is made."
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "pass",
+      "guard": "(hour == 8 || hour == 13) && f_1bc != 0 && kept_ok",
+      "actions": [
+        "fresh_choice = 0"
+      ],
+      "src": "0x00483654",
+      "doc": "Later pass in the same hour with a product that still works: it is kept."
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "pass",
+      "guard": "hour == 8 || hour == 13",
+      "actions": [
+        "f_1bc = new_good",
+        "fresh_choice = 1"
+      ],
+      "src": "0x0048365e",
+      "doc": "Later pass in the same hour without a working product: a fresh choice is made."
+    },
+    {
+      "from": "*",
+      "to": "open",
+      "event": "pass",
+      "guard": "f_1bc != 0 && kept_ok",
+      "actions": [
+        "fresh_choice = 0"
+      ],
+      "src": "0x004835d2",
+      "doc": "Any other hour with a product that still works: it is kept and the bit is cleared."
+    },
+    {
+      "from": "*",
+      "to": "open",
+      "event": "pass",
+      "actions": [
+        "f_1bc = new_good",
+        "fresh_choice = 1"
+      ],
+      "src": "0x004835dd",
+      "doc": "Any other hour without a working product: the bit is cleared and a fresh choice is made."
+    }
+  ],
+  "notes": [
+    "ai_StartGrabpflege uses a separate latch of the same kind, bit 0x800 of f_1b4, for hours 7, 12 and 18. It is not part of this machine.",
+    "The effect of the latch is that a graveyard changes product at most at two fixed times a day unless the product stops being producible."
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "id": "action-hauch-des-verfalls",
+  "title": "Hauch des Verfalls (breath of decay) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x89, Hauch des Verfalls (a Friedhof character curses a victim). The agent at +0xb4 is bound to the action (0), walks to the building at +0xac (1), on arrival a skill duel against the victim at +0xb0 decides whether the curse lands (2), the agent walks home (3) and on arrival a second roll decides whether the house is identified, then the result is reported (4). The function writes -1 itself; the next call releases the agent and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunHauchDesVerfalls.c",
+      "function": "he_RunHauchDesVerfalls",
+      "module": "GOLDTL",
+      "va": "0x00578a10",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",
+      "function": "he_StartHauchDesVerfalls",
+      "module": "GOLDTL",
+      "va": "0x00578860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_NotifyHauchDesVerfalls.c",
+      "function": "he_NotifyHauchDesVerfalls",
+      "module": "GOLDTL",
+      "va": "0x005b3000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Start only: another kind 0x89 action of the same house targets the same victim."
+    },
+    {
+      "name": "agent_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb4) finds the agent."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) finds the target building."
+    },
+    {
+      "name": "moving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x128 of the agent's character instance is nonzero."
+    },
+    {
+      "name": "victim_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb0) finds the victim."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The agent has a home building (+0x16c)."
+    },
+    {
+      "name": "curse_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CalcSkillDuelScore(agent, victim, 2) + gm_RandomFloat01() > 1.0."
+    },
+    {
+      "name": "escape_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "(1.0 - gm_GetEntitySkill(agent, 1)) + gm_RandomFloat01() > 1.0. Selects the last argument of he_NotifyHauchDesVerfalls."
+    },
+    {
+      "name": "success",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "+0xbc: the curse landed. he_StartHauchDesVerfalls sets 0."
+    },
+    {
+      "name": "report",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Final report.",
+      "values": {
+        "0": "none",
+        "1": "success report (text 0x40ad)",
+        "2": "success report with role detail (texts 0x40ad and 0x40ae)",
+        "3": "he_ShowFriedhofMessage (curse failed)"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartHauchDesVerfalls(action)",
+      "doc": "Start handler of kind 0x89."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunHauchDesVerfalls(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Bind agent",
+      "value": "0",
+      "doc": "The first call ties the agent to this action so it cannot take other work."
+    },
+    {
+      "id": "s1",
+      "label": "1 Depart",
+      "value": "1",
+      "doc": "The agent is about to leave for the target building."
+    },
+    {
+      "id": "s2",
+      "label": "2 Walking to target",
+      "value": "2",
+      "doc": "The agent is on the way to the target; on arrival the curse is attempted."
+    },
+    {
+      "id": "s3",
+      "label": "3 Return",
+      "value": "3",
+      "doc": "The curse attempt is over and the agent is about to walk home."
+    },
+    {
+      "id": "s4",
+      "label": "4 Walking home",
+      "value": "4",
+      "doc": "The agent walks home; on arrival the house learns the outcome."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Ending",
+      "value": "-1",
+      "doc": "The curse is finished or was cancelled; the next call releases the agent and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The curse is over and the agent is free again. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "duplicate",
+      "calls": [
+        "he_StartHandlungSearch",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "doc": "Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free.",
+      "src": "he_StartHauchDesVerfalls.c:45"
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "!duplicate && !agent_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The agent does not exist, so the curse is never started.",
+      "src": "he_StartHauchDesVerfalls.c:50"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "guard": "!duplicate && agent_found",
+      "actions": [
+        "success = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_ModifyHealth",
+        "gm_TryRecordCrime"
+      ],
+      "doc": "The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house.",
+      "src": "he_StartHauchDesVerfalls.c:60"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Release the agent if it exists (he_AssignActionSlot(0, 0, agent, 0)), free.",
+      "src": "0x00578dc8"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!agent_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The agent no longer exists, so the curse is dropped.",
+      "src": "0x00578a40"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!agent_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The agent no longer exists, so the curse is dropped.",
+      "src": "0x00578a40"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!agent_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The agent no longer exists, so the curse is dropped.",
+      "src": "0x00578a40"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!agent_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The agent no longer exists, so the curse is dropped.",
+      "src": "0x00578a40"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!agent_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The agent no longer exists, so the curse is dropped.",
+      "src": "0x00578a40"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot"
+      ],
+      "doc": "The agent takes on the curse and is no longer free for other work. he_AssignActionSlot(0, 0, agent, action); pending_command_id = -1; action_state++.",
+      "src": "0x00578a73"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!target_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "The building where the victim should be cursed is gone, so the agent does not leave. action_state = -1.",
+      "src": "0x00578a92"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "target_found",
+      "calls": [
+        "ch_StartMovement"
+      ],
+      "doc": "Walk to the target building (tag \"HAUCH DES VERFALLS\", flag 1); action_state++.",
+      "src": "0x00578c75"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "moving",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Still walking: +0x52 = now + 4 minutes.",
+      "src": "0x00578b10"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!moving && victim_found && curse_roll",
+      "actions": [
+        "success = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "gm_RandomMod",
+        "gm_IncreaseEntityStat",
+        "he_NotifyFriedhof12"
+      ],
+      "doc": "The agent has reached the target and the curse lands on the victim, who is told. +0x52 = now + 1 hour; +0xbc = 1; gm_IncreaseEntityStat(victim, gm_RandomMod(3) + 2 * prototype byte 0x247 of the agent's home building + its condition / 50, 3); he_NotifyFriedhof12(victim); action_state++.",
+      "src": "0x00578c08"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!moving && victim_found && !curse_roll",
+      "actions": [
+        "success = 0"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "he_NotifyFriedhof13"
+      ],
+      "doc": "The victim withstands the curse and is told about the attempt. he_NotifyFriedhof13(victim), +0xbc = 0, action_state++.",
+      "src": "0x00578c28"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!moving && !victim_found",
+      "doc": "No victim record: action_state++ with +0xbc unchanged.",
+      "src": "0x00578c28"
+    },
+    {
+      "from": "s3",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!has_home",
+      "doc": "The agent has no home building to return to, so the action ends without a report. action_state = -1.",
+      "src": "0x00578c40"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "has_home",
+      "calls": [
+        "ch_StartMovement"
+      ],
+      "doc": "Walk to the home building (flag 0); action_state++.",
+      "src": "0x00578c75"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!has_home",
+      "doc": "The agent lost its home building while walking back, so the action ends without a report.",
+      "src": "0x00578c9c"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "has_home && moving",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Still walking: +0x52 = now + 4 minutes.",
+      "src": "0x00578ce1"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "tick",
+      "guard": "has_home && !moving && !victim_found",
+      "doc": "The victim no longer exists when the agent gets home, so the action ends without a report.",
+      "src": "0x00578dbc"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "tick",
+      "guard": "has_home && !moving && victim_found && success && escape_roll",
+      "actions": [
+        "report = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01",
+        "he_NotifyHauchDesVerfalls"
+      ],
+      "doc": "The agent is home and the house learns that the curse worked, without the extra detail about the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 0); action_state = -1.",
+      "src": "0x00578da5"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "tick",
+      "guard": "has_home && !moving && victim_found && success && !escape_roll",
+      "actions": [
+        "report = 2"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01",
+        "he_NotifyHauchDesVerfalls"
+      ],
+      "doc": "The agent is home and the house learns that the curse worked; the report also names the agent's role. he_NotifyHauchDesVerfalls(house slot, agent, victim, 1); action_state = -1.",
+      "src": "0x00578d8b"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "tick",
+      "guard": "has_home && !moving && victim_found && !success",
+      "actions": [
+        "report = 3"
+      ],
+      "calls": [
+        "he_ShowFriedhofMessage"
+      ],
+      "doc": "The agent is home and the house learns that the curse failed. he_ShowFriedhofMessage(house slot, agent, victim); action_state = -1.",
+      "src": "0x00578dbc"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The curse is called off before the agent takes it on. Other code writes -1 or -2.",
+      "src": "0x00578a2f"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The curse is called off before the agent leaves. Other code writes -1 or -2.",
+      "src": "0x00578a2f"
+    },
+    {
+      "from": "s2",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The curse is called off while the agent walks to the target, so the victim is spared. Other code writes -1 or -2.",
+      "src": "0x00578a2f"
+    },
+    {
+      "from": "s3",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The action is stopped after the attempt, before the agent turns home. Other code writes -1 or -2; a curse that landed stays.",
+      "src": "0x00578a2f"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The action is stopped while the agent walks home, so the house gets no report. Other code writes -1 or -2.",
+      "src": "0x00578a2f"
+    }
+  ],
+  "notes": [
+    "he_RunHauchDesVerfalls is SIZE_MISMATCH in GOLDTL and GOLDDETL; all run transitions were read from the GOLDTL disassembly at 0x00578a10 (jump table at 0x00578df0, five cases). The C body in he_RunHauchDesVerfalls.c has the same control flow.",
+    "he_NotifyHauchDesVerfalls posts text 0x40ad as message 0x5fa (sound str_NACHRICHTEN_FRIEDHOF_00) to the house; a nonzero last argument appends text 0x40ae with the agent role title.",
+    "In state 2 a second lookup of the agent failing writes -1 (0x00578ac9); the machine covers this with the per-call agent check.",
+    "he_StartHauchDesVerfalls returns without doing anything when bit 4 of flags is set.",
+    "GOLD has no he_RunHauchDesVerfalls entry in functions.tsv."
+  ]
+}

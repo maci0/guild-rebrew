@@ -1,0 +1,186 @@
+{
+  "id": "ui-d2-wirtshaus-dice-step",
+  "title": "Tavern dice game display step",
+  "level": 3,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The mode picks the text and how the dice are drawn: rolling animations that slow down for modes 1 and 2, a still result for modes 3 and 4. The fast flag skips the animation.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDiceStep.c",
+      "function": "d2_ShowWirtshausDiceStep",
+      "module": "GOLDTL",
+      "va": "0x005a0cd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Step kind 1 to 4. Text ids 0x1883 to 0x1886.",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "fast",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Seventh argument: nonzero shows the still dice for every mode."
+    },
+    {
+      "name": "time_up",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTicks reached start + duration."
+    },
+    {
+      "name": "player_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The local player's entity byte +4 is 0 (the player slot is no longer active)."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "d2_ShowWirtshausDiceStep(...)",
+      "doc": "The dice game asks for one step to be displayed."
+    },
+    {
+      "id": "frame",
+      "label": "frame",
+      "doc": "One frame of the wait loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not displaying",
+      "doc": "The dice game logic is running between display steps."
+    },
+    {
+      "id": "pick",
+      "label": "Pick display",
+      "doc": "The step kind and the fast flag choose the presentation.",
+      "kind": "choice"
+    },
+    {
+      "id": "rolling-text",
+      "label": "Mode 1 text animation",
+      "doc": "The announcement with the roller's name is redrawn at growing intervals, which reads as a roll that slows down."
+    },
+    {
+      "id": "rolling-dice",
+      "label": "Mode 2 dice animation",
+      "doc": "Dice icons are redrawn with new faces at growing intervals."
+    },
+    {
+      "id": "still",
+      "label": "Still dice",
+      "doc": "The final dice of the player are shown and held."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "show",
+      "doc": "A step is requested with a duration in game ticks.",
+      "src": "d2_ShowWirtshausDiceStep.c:29"
+    },
+    {
+      "from": "pick",
+      "to": "still",
+      "guard": "fast || mode == 3 || mode == 4",
+      "calls": [
+        "d2_RenderPlayerDiceIcons"
+      ],
+      "doc": "Fast display, or mode 3 or 4: the result dice are drawn once.",
+      "src": "d2_ShowWirtshausDiceStep.c:66"
+    },
+    {
+      "from": "pick",
+      "to": "rolling-text",
+      "guard": "mode == 1",
+      "doc": "The game announces who rolls the dice. Mode 1, text 0x1883.",
+      "src": "d2_ShowWirtshausDiceStep.c:33"
+    },
+    {
+      "from": "pick",
+      "to": "rolling-dice",
+      "guard": "mode == 2",
+      "doc": "The dice roll on the table. Mode 2, text 0x1884.",
+      "src": "d2_ShowWirtshausDiceStep.c:50"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "doc": "Any other mode shows nothing.",
+      "src": "d2_ShowWirtshausDiceStep.c:31"
+    },
+    {
+      "from": "rolling-text",
+      "to": "idle",
+      "event": "frame",
+      "guard": "time_up || player_gone",
+      "doc": "The time is over or the player left the game.",
+      "src": "d2_ShowWirtshausDiceStep.c:36"
+    },
+    {
+      "from": "rolling-text",
+      "to": "rolling-text",
+      "event": "frame",
+      "calls": [
+        "d2_RenderDialogIconsAndText"
+      ],
+      "doc": "When the current interval has passed the text is redrawn and the interval grows by half.",
+      "src": "d2_ShowWirtshausDiceStep.c:41"
+    },
+    {
+      "from": "rolling-dice",
+      "to": "idle",
+      "event": "frame",
+      "guard": "time_up || player_gone",
+      "doc": "The time is over or the player left the game.",
+      "src": "d2_ShowWirtshausDiceStep.c:53"
+    },
+    {
+      "from": "rolling-dice",
+      "to": "rolling-dice",
+      "event": "frame",
+      "calls": [
+        "d2_RenderDiceRollIcons"
+      ],
+      "doc": "When the current interval has passed the dice are redrawn and the interval grows by half.",
+      "src": "d2_ShowWirtshausDiceStep.c:58"
+    },
+    {
+      "from": "still",
+      "to": "idle",
+      "event": "frame",
+      "guard": "time_up || player_gone",
+      "doc": "The time is over or the player left the game.",
+      "src": "d2_ShowWirtshausDiceStep.c:72"
+    },
+    {
+      "from": "still",
+      "to": "still",
+      "event": "frame",
+      "doc": "The result stays on screen while frames run.",
+      "src": "d2_ShowWirtshausDiceStep.c:76"
+    }
+  ],
+  "notes": [
+    "The redraw interval starts at 2 ticks and is multiplied by 1.5 after every redraw.",
+    "The wait loops call main_RunFrameLoop(0, 0x777c7) with no handler, so this is not a dialog of its own; it runs inside the dice game dialog.",
+    "Modes 3 and 4 differ only in the text id (0x1885, 0x1886). What each text says was not looked up."
+  ]
+}

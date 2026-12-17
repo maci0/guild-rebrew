@@ -1,0 +1,272 @@
+{
+  "id": "ai-run-unconditional-methods",
+  "title": "Run routines without branches",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Run routines that do not inspect their orders: they send their request and return their method id, or are empty stubs that return 0. Collected in one machine, one event per routine.",
+  "sources": [
+    {
+      "function": "ai_RunBildung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBildung.c",
+      "module": "GOLDTL",
+      "va": "0x00495f80",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunBildungBeruf",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBildungBeruf.c",
+      "module": "GOLDTL",
+      "va": "0x00496480",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunRepairBuilding",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunRepairBuilding.c",
+      "module": "GOLDTL",
+      "va": "0x004978d0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunTheater",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunTheater.c",
+      "module": "GOLDTL",
+      "va": "0x004abd80",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunDummyVergnuegen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunDummyVergnuegen.c",
+      "module": "GOLDTL",
+      "va": "0x00495a70",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunEhrerbietung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c",
+      "module": "GOLDTL",
+      "va": "0x004abf80",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunBetriebUpgraden",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebUpgraden.c",
+      "module": "GOLDTL",
+      "va": "0x00498f40",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunBetriebUpgradenAP",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebUpgradenAP.c",
+      "module": "GOLDTL",
+      "va": "0x00498e10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "person_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Ehrerbietung only: the honoured person exists."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Executed method id or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "run-bildung",
+      "label": "ai_RunBildung()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-bildung-beruf",
+      "label": "ai_RunBildungBeruf()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-repair",
+      "label": "ai_RunRepairBuilding()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-theater",
+      "label": "ai_RunTheater()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-vergnuegen",
+      "label": "ai_RunDummyVergnuegen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-ehrerbietung",
+      "label": "ai_RunEhrerbietung()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-upgrade",
+      "label": "ai_RunBetriebUpgraden()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-upgrade-ap",
+      "label": "ai_RunBetriebUpgradenAP()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "done",
+      "label": "Request sent",
+      "doc": "The routine sent its request and reported its method id."
+    },
+    {
+      "id": "nothing",
+      "label": "Nothing done",
+      "doc": "The routine returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-bildung",
+      "actions": [
+        "ret = 4"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "4",
+      "doc": "The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent.",
+      "src": "ai_RunBildung.c:26"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-bildung-beruf",
+      "actions": [
+        "ret = 5"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "5",
+      "doc": "The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself.",
+      "src": "ai_RunBildungBeruf.c:12"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-repair",
+      "actions": [
+        "ret = 0x0f"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "gm_GetEntityTableEntry"
+      ],
+      "returns": "0x0f",
+      "doc": "The owner has a building renovated (log tag renovieren): message 0x1c is sent and the cost in the order is taken from the paying entity. The cost is also added to field +0x44 of the owner's table entry.",
+      "src": "ai_RunRepairBuilding.c:22"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-theater",
+      "actions": [
+        "ret = 0x46"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x46",
+      "doc": "The character stages or visits a play: it pays action points and action message 0xa0 is sent for the theatre building.",
+      "src": "ai_RunTheater.c:21"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-vergnuegen",
+      "actions": [
+        "ret = 3"
+      ],
+      "returns": "3",
+      "doc": "Placeholder pleasure method: nothing happens in the world, but returning 3 lets the selector relieve the character's pleasure drive.",
+      "src": "ai_RunDummyVergnuegen.c:5"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-ehrerbietung",
+      "guard": "person_ok",
+      "actions": [
+        "ret = 0x47"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "gm_ModifyHealth",
+        "cm_RequestCopyEntityData"
+      ],
+      "returns": "0x47",
+      "doc": "The character pays respect (Ehrerbietung) to a person: it gets bit 0x20 of flags_1cc, pays action points, and the person's favor rises by five times the points paid.",
+      "src": "ai_RunEhrerbietung.c:17"
+    },
+    {
+      "from": "*",
+      "to": "nothing",
+      "event": "run-ehrerbietung",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The person to honour no longer exists.",
+      "src": "ai_RunEhrerbietung.c:14"
+    },
+    {
+      "from": "*",
+      "to": "nothing",
+      "event": "run-upgrade",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Upgrading a business with credits has no run routine body: it always fails, so the method can be planned but never executed.",
+      "src": "ai_RunBetriebUpgraden.c:4"
+    },
+    {
+      "from": "*",
+      "to": "nothing",
+      "event": "run-upgrade-ap",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Upgrading a business with action points has no run routine body either.",
+      "src": "ai_RunBetriebUpgradenAP.c:4"
+    }
+  ],
+  "notes": [
+    "ai_RunBetriebUpgraden and ai_RunBetriebUpgradenAP are EXACT matches of a 3 byte 'return 0' in GOLDTL (0x00498f40, 0x00498e10). ai_RunDummyVergnuegen is an EXACT 6 byte 'return 3'.",
+    "ai_RunBildung and ai_RunBildungBeruf do not clear the message buffer before sending.",
+    "ai_RunVerfluchen and its GOLD variant are documented in ai-method-verfluchen (part 2)."
+  ]
+}

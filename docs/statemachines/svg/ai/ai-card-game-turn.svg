@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 541" width="657" height="541" role="img" aria-labelledby="t d" data-machine="ai-card-game-turn" data-body="0 74 657 467">
+<title id="t">AI card swap in the tavern card game</title><desc id="d">ai_PlayCardGameTurn plays the swap step for both seats of the tavern card game (step 6 of card-game-round). It counts how many cards of each rank and suit a seat holds on the 6 by 4 board and, depending on the seat's strategy (0 to 3), replaces the first hand card, the second, or none.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="657" height="541" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · ai · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">AI card swap in the tavern card game</text>
+<line class="fa-rule" x1="24" y1="66" x2="312.5" y2="66"/><line class="fa-rule" x1="344.5" y1="66" x2="633" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="328.5" cy="66.0" r="7"/><circle cx="328.5" cy="66.0" r="2.4"/><line x1="335.5" y1="66.0" x2="338.5" y2="66.0"/><line x1="333.4" y1="70.9" x2="335.6" y2="73.1"/><line x1="328.5" y1="73.0" x2="328.5" y2="76.0"/><line x1="323.6" y1="70.9" x2="321.4" y2="73.1"/><line x1="321.5" y1="66.0" x2="318.5" y2="66.0"/><line x1="323.6" y1="61.1" x2="321.4" y2="58.9"/><line x1="328.5" y1="59.0" x2="328.5" y2="56.0"/><line x1="333.4" y1="61.1" x2="335.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M108.0,230.0 C144.0,113.0 162.0,113.0 191.4,113.0 C220.8,113.0 261.7,113.0 302.5,113.0 C343.3,113.0 384.2,113.0 411.8,113.0 C439.5,113.0 454.0,113.0 483.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,230.0 C144.0,113.0 162.0,113.0 191.4,113.0 C220.8,113.0 261.7,113.0 302.5,113.0 C343.3,113.0 384.2,113.0 411.8,113.0 C439.5,113.0 454.0,113.0 483.0,224.0"/>
+<rect class="fa-lbg" x="247.0" y="88.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="302.5" y="102.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="302.5" y="116.0" text-anchor="middle">[strategy == 0]</text>
+<text class="fa-ac" x="302.5" y="130.0" text-anchor="middle">/ move = rnd3</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M108.0,235.0 C144.0,176.0 162.0,176.0 191.4,176.0 C220.8,176.0 261.7,176.0 302.5,176.0 C343.3,176.0 384.2,176.0 411.8,176.0 C439.5,176.0 454.0,176.0 483.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,235.0 C144.0,176.0 162.0,176.0 191.4,176.0 C220.8,176.0 261.7,176.0 302.5,176.0 C343.3,176.0 384.2,176.0 411.8,176.0 C439.5,176.0 454.0,176.0 483.0,232.0"/>
+<rect class="fa-lbg" x="180.0" y="151.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="302.5" y="165.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="302.5" y="179.0" text-anchor="middle">[((strategy == 1 &amp;&amp; (pairs == 1 ||…]</text>
+<text class="fa-ac" x="302.5" y="193.0" text-anchor="middle">/ move = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M108.0,239.0 C144.0,239.0 221.5,239.0 299.0,239.0 C376.5,239.0 454.0,239.0 483.0,239.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,239.0 C144.0,239.0 221.5,239.0 299.0,239.0 C376.5,239.0 454.0,239.0 483.0,239.0"/>
+<rect class="fa-lbg" x="180.0" y="214.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="302.5" y="228.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="302.5" y="242.0" text-anchor="middle">[((strategy == 1 &amp;&amp; (pairs == 1 ||…]</text>
+<text class="fa-ac" x="302.5" y="256.0" text-anchor="middle">/ move = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M108.0,243.0 C144.0,302.0 162.0,302.0 191.4,302.0 C220.8,302.0 261.7,302.0 302.5,302.0 C343.3,302.0 384.2,302.0 411.8,302.0 C439.5,302.0 454.0,302.0 483.0,246.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,243.0 C144.0,302.0 162.0,302.0 191.4,302.0 C220.8,302.0 261.7,302.0 302.5,302.0 C343.3,302.0 384.2,302.0 411.8,302.0 C439.5,302.0 454.0,302.0 483.0,246.0"/>
+<rect class="fa-lbg" x="180.0" y="277.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="302.5" y="291.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="302.5" y="305.0" text-anchor="middle">[strategy == 3 &amp;&amp; pairs == 1 &amp;&amp; fi…]</text>
+<text class="fa-ac" x="302.5" y="319.0" text-anchor="middle">/ move = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M108.0,247.0 C144.0,365.0 162.0,365.0 191.4,365.0 C220.8,365.0 261.7,365.0 302.5,365.0 C343.3,365.0 384.2,365.0 411.8,365.0 C439.5,365.0 454.0,365.0 483.0,254.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,247.0 C144.0,365.0 162.0,365.0 191.4,365.0 C220.8,365.0 261.7,365.0 302.5,365.0 C343.3,365.0 384.2,365.0 411.8,365.0 C439.5,365.0 454.0,365.0 483.0,254.0"/>
+<rect class="fa-lbg" x="180.0" y="340.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="302.5" y="354.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="302.5" y="368.0" text-anchor="middle">[strategy == 3 &amp;&amp; pairs == 1 &amp;&amp; !s…]</text>
+<text class="fa-ac" x="302.5" y="382.0" text-anchor="middle">/ move = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M108.0,252.0 C144.0,421.0 162.0,421.0 193.8,421.0 C225.7,421.0 271.3,421.0 328.4,421.0 C385.5,421.0 454.0,421.0 483.0,421.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,252.0 C144.0,421.0 162.0,421.0 193.8,421.0 C225.7,421.0 271.3,421.0 328.4,421.0 C385.5,421.0 454.0,421.0 483.0,421.0"/>
+<rect class="fa-lbg" x="260.0" y="403.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="302.5" y="417.0" text-anchor="middle">turn</text>
+<text class="fa-ac" x="302.5" y="431.0" text-anchor="middle">/ move = -1</text>
+</g>
+<circle class="fa-dot" cx="32" cy="46" r="6"/>
+<g class="fa-any"><rect x="24" y="226" width="84" height="30" rx="15"/><text x="66" y="245" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="thinking">
+<rect x="84" y="24" width="197" height="44" rx="22"/>
+<text x="182.5" y="51" text-anchor="middle">Evaluating the hand</text>
+</g>
+<g class="fa-state" data-id="swapped">
+<rect x="483" y="217" width="150" height="44" rx="22"/>
+<text x="558" y="244" text-anchor="middle">Card replaced</text>
+</g>
+<g class="fa-state" data-id="kept">
+<rect x="483" y="399" width="119" height="44" rx="22"/>
+<text x="542.5" y="426" text-anchor="middle">Hand kept</text>
+</g>
+</g></svg>

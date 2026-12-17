@@ -1,0 +1,219 @@
+{
+  "id": "cm-flush-command-queue",
+  "title": "Flush outgoing packets",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Empties the outgoing list. Offline, each packet is copied into the execute queue. Online, one packet at a time is handed to the network send buffer, and the function stops when the buffer is still busy.",
+  "stateVar": "cm_ClientPacketQueueHead",
+  "sources": [
+    {
+      "function": "cm_FlushCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c3ff0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c"
+    },
+    {
+      "function": "cm_EnqueueCommand",
+      "module": "GOLDTL",
+      "va": "0x004c49f0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "online",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ClientSocket != -1."
+    },
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 60,
+      "doc": "Packets in the outgoing list."
+    },
+    {
+      "name": "send_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_SendBuffer is still nonzero after nt_FlushSend."
+    },
+    {
+      "name": "free_nodes",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_CommandQueueFreeHead != 0."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "flush",
+      "label": "cm_FlushCommandQueue()",
+      "doc": "The network step sends what the player has requested."
+    },
+    {
+      "id": "return",
+      "label": "return to caller",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "Nothing is being sent."
+    },
+    {
+      "id": "local-loop",
+      "label": "Offline: loop back to execute queue",
+      "kind": "choice",
+      "doc": "Single player: there is no server, so the player's requests are treated as approved and go straight to execution."
+    },
+    {
+      "id": "net-loop",
+      "label": "Online: hand packets to the send buffer",
+      "kind": "choice",
+      "doc": "Multiplayer: requests are sent to the server one after the other."
+    },
+    {
+      "id": "send-blocked",
+      "label": "Send buffer busy, returns 0",
+      "doc": "The network cannot take more data right now. The rest waits for the next step."
+    },
+    {
+      "id": "pool-exhausted",
+      "label": "No free command node, returns 1",
+      "doc": "No memory is left for another command. The caller is told to stop."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "flush",
+      "guard": "pending == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_client_request_packets.c:40",
+      "doc": "The player has issued nothing since the last step."
+    },
+    {
+      "from": "idle",
+      "to": "local-loop",
+      "event": "flush",
+      "guard": "!online",
+      "src": "cm_client_request_packets.c:42",
+      "doc": "There are requests and no server connection."
+    },
+    {
+      "from": "idle",
+      "to": "net-loop",
+      "event": "flush",
+      "src": "cm_client_request_packets.c:54",
+      "doc": "There are requests and a server connection."
+    },
+    {
+      "from": "local-loop",
+      "to": "idle",
+      "guard": "pending == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_client_request_packets.c:49",
+      "doc": "All requests have been looped back."
+    },
+    {
+      "from": "local-loop",
+      "to": "pool-exhausted",
+      "guard": "!free_nodes",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_client_request_packets.c:45",
+      "doc": "Command memory ran out in the middle of the loop."
+    },
+    {
+      "from": "local-loop",
+      "to": "local-loop",
+      "actions": [
+        "pending--"
+      ],
+      "calls": [
+        "cm_EnqueueCommand"
+      ],
+      "src": "cm_client_request_packets.c:47",
+      "doc": "One request is copied into the execute queue as if the server had approved it."
+    },
+    {
+      "from": "net-loop",
+      "to": "idle",
+      "guard": "pending == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_client_request_packets.c:67",
+      "doc": "All requests have been handed to the network."
+    },
+    {
+      "from": "net-loop",
+      "to": "send-blocked",
+      "guard": "send_busy",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_FlushSend"
+      ],
+      "src": "cm_client_request_packets.c:58",
+      "doc": "The previous packet has not fully left. Sending more would overwrite it."
+    },
+    {
+      "from": "net-loop",
+      "to": "net-loop",
+      "actions": [
+        "pending--"
+      ],
+      "calls": [
+        "nt_FlushSend"
+      ],
+      "src": "cm_client_request_packets.c:61",
+      "doc": "The next request becomes the packet in transmission."
+    },
+    {
+      "from": "send-blocked",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_client_request_packets.c:58",
+      "doc": "The caller continues. The unsent requests keep their order."
+    },
+    {
+      "from": "pool-exhausted",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_client_request_packets.c:53",
+      "doc": "The caller is told that the queue is full."
+    }
+  ],
+  "notes": [
+    "The online loop sends the list head and unlinks it before the send completes. The ring slot stays referenced by nt_SendBuffer, which is why cm_EnqueueClientPacket refuses to reuse that slot."
+  ]
+}

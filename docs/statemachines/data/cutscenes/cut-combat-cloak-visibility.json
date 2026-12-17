@@ -1,0 +1,120 @@
+{
+  "id": "cut-combat-cloak-visibility",
+  "title": "Hidden fighter",
+  "level": 4,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "A fighter who wears item 0x172 is hidden. His own side sees him half transparent. Enemies see him only when one of their people comes near, and then the more clearly the nearer that person is.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
+      "function": "cut_UpdateCombatEffects",
+      "module": "GOLDTL",
+      "va": "0x004d0070",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cloak",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The fighter carries item 0x172."
+    },
+    {
+      "name": "own_side",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The local player commands this fighter."
+    },
+    {
+      "name": "distance",
+      "role": "input",
+      "type": "int",
+      "init": 200,
+      "min": 0,
+      "max": 10000,
+      "doc": "Distance to the nearest living enemy of the fighter in world units."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "The battle picture is updated."
+    }
+  ],
+  "initial": "visible",
+  "states": [
+    {
+      "id": "visible",
+      "label": "Visible",
+      "doc": "Everybody sees the fighter."
+    },
+    {
+      "id": "ghost",
+      "label": "Half transparent",
+      "doc": "The own player sees his hidden man as a shadow."
+    },
+    {
+      "id": "hidden",
+      "label": "Invisible",
+      "doc": "The enemy player does not see him."
+    },
+    {
+      "id": "fading",
+      "label": "Discovered",
+      "doc": "An enemy is near and the fighter becomes visible the closer he is."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "ghost",
+      "event": "frame",
+      "guard": "cloak && own_side",
+      "calls": [
+        "d3_SetSubtreeVisible",
+        "d3_ChangeObjectTransparency"
+      ],
+      "src": "0x004d017b",
+      "doc": "The player always knows where his own hidden man is."
+    },
+    {
+      "from": "*",
+      "to": "fading",
+      "event": "frame",
+      "guard": "cloak && distance < 100",
+      "calls": [
+        "gm_CalcEntityFlatDistance",
+        "d3_ChangeObjectTransparency"
+      ],
+      "src": "0x004d02b7",
+      "doc": "An enemy within 100 units notices the hidden man."
+    },
+    {
+      "from": "*",
+      "to": "hidden",
+      "event": "frame",
+      "guard": "cloak",
+      "calls": [
+        "d3_SetSubtreeVisible"
+      ],
+      "src": "0x004d0251",
+      "doc": "Nobody is near, so he stays unseen."
+    },
+    {
+      "from": "*",
+      "to": "visible",
+      "event": "frame",
+      "src": "0x004d015a",
+      "doc": "Without the item there is nothing to hide."
+    }
+  ],
+  "notes": [
+    "The code never makes a fighter visible again who loses the item during the fight; the last rule only means that he is left as he is."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ui-d2-entfuehrung-start",
+  "title": "Kidnapping action start",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Entry point of the Entfuehrung (kidnapping) action of a building. It refuses while the building already runs a kidnapping or still holds a prisoner, cancels stale holding actions, then opens the person picker and the kidnapping dialog.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c",
+      "function": "d2_StartEntfuehrungDialog",
+      "module": "GOLDTL",
+      "va": "0x005ae960",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+    },
+    {
+      "name": "kidnap_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of type 0x3c exists whose field +0xb4 is this building's id."
+    },
+    {
+      "name": "holds_prisoner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of type 0x3d for this building has a victim record whose byte +0x1b1 is above 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d2_StartEntfuehrungDialog(building)",
+      "doc": "The player presses the kidnapping button in the building panel."
+    },
+    {
+      "id": "picker-closed",
+      "label": "target picker returns",
+      "doc": "The person picker and the kidnapping dialog have closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not started",
+      "doc": "The building panel is in control."
+    },
+    {
+      "id": "check",
+      "label": "Preconditions",
+      "doc": "Owner, running kidnapping and held prisoner are checked.",
+      "kind": "choice"
+    },
+    {
+      "id": "refused",
+      "label": "Refusal message",
+      "doc": "A message box with the text at g_14aba0c tells the player the action is not possible now.",
+      "kind": "choice"
+    },
+    {
+      "id": "picking",
+      "label": "Person picker",
+      "doc": "The player chooses a victim among persons matching gm_TargetPersonTypeMask and gm_TargetPersonFilter; the pick opens d2_RunEntfuehrungDialog.",
+      "machine": "ui-d2-target-picker"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "start",
+      "doc": "The action button was pressed.",
+      "src": "d2_StartEntfuehrungDialog.c:41"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "blocked",
+      "doc": "The owner of the building is blocked at the moment, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message that says so.",
+      "src": "d2_StartEntfuehrungDialog.c:41"
+    },
+    {
+      "from": "check",
+      "to": "refused",
+      "guard": "kidnap_running",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "This building is already carrying out a kidnapping.",
+      "src": "d2_StartEntfuehrungDialog.c:45"
+    },
+    {
+      "from": "check",
+      "to": "refused",
+      "guard": "holds_prisoner",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "This building still holds a captive.",
+      "src": "d2_StartEntfuehrungDialog.c:53"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "doc": "After the message the action ends.",
+      "src": "d2_StartEntfuehrungDialog.c:47"
+    },
+    {
+      "from": "check",
+      "to": "picking",
+      "calls": [
+        "cm_SendSetHE",
+        "d2_InitPlayerBar",
+        "d2_OpenTargetPicker",
+        "d2_RunEntfuehrungDialog"
+      ],
+      "doc": "Holding actions whose victim is no longer captive are cancelled on the server, the player bar is set up and the picker opens with title text 0x19b8.",
+      "src": "d2_StartEntfuehrungDialog.c:69"
+    },
+    {
+      "from": "picking",
+      "to": "idle",
+      "event": "picker-closed",
+      "calls": [
+        "d2_RestoreHudAfterDialog",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The HUD is restored and camera and UI mode end.",
+      "src": "d2_StartEntfuehrungDialog.c:70"
+    }
+  ],
+  "notes": [
+    "Action kind 0x3c is the Entfuehrung (kidnapping) and kind 0x3d is the held victim, see the actions slice.",
+    "The prisoner test reads byte +0x1b1 of the victim record, the block counter that cm_SendBlockCharacter raises while a character is jailed or held captive."
+  ]
+}

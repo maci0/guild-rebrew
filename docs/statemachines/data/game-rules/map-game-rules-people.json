@@ -1,0 +1,302 @@
+{
+  "id": "map-game-rules-people",
+  "title": "People and dynasties",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "People and dynasties: the 9 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
+      "function": "gm_HandleAllianceCommand",
+      "module": "GOLDTL",
+      "va": "0x00549c50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
+      "function": "gm_CreateCharacterEntity",
+      "module": "GOLD",
+      "va": "0x00507690",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateActiveEntities",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c",
+      "module": "GOLDTL",
+      "va": "0x004ff0f0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
+      "function": "gm_ApplyRandomEntityDefect",
+      "module": "GOLDTL",
+      "va": "0x00508540",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c",
+      "function": "gm_AdvanceHistoricalEntry",
+      "module": "GOLDTL",
+      "va": "0x004adfe0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RunDuelChallengeAction",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c",
+      "module": "GOLDTL",
+      "va": "0x005d6030",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RunIntimidationAction",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c",
+      "module": "GOLDTL",
+      "va": "0x005d63e0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateEntityAgingAndTraining",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c",
+      "module": "GOLDTL",
+      "va": "0x00541ff0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c",
+      "function": "gm_AdvanceTitle",
+      "module": "GOLDTL",
+      "va": "0x004f6d60",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-alliance-command-dispatch",
+      "label": "Alliance command dispatch",
+      "doc": "A fact about a person changes: Alliance command dispatch."
+    },
+    {
+      "id": "to-character-entity-create",
+      "label": "Character entity creation",
+      "doc": "A fact about a person changes: Character entity creation."
+    },
+    {
+      "id": "to-entity-kind-lifecycle",
+      "label": "Character kind changes",
+      "doc": "A fact about a person changes: Character kind changes."
+    },
+    {
+      "id": "to-entity-defect-flags",
+      "label": "Entity defect levels",
+      "doc": "A fact about a person changes: Entity defect levels."
+    },
+    {
+      "id": "to-historical-entry-cursor",
+      "label": "Historical entry cursor",
+      "doc": "A fact about a person changes: Historical entry cursor."
+    },
+    {
+      "id": "to-duel-challenge-action",
+      "label": "Insult action",
+      "doc": "A fact about a person changes: Insult action (Beleidigung, may lead to a duel)."
+    },
+    {
+      "id": "to-intimidation-action",
+      "label": "Intimidation action",
+      "doc": "A fact about a person changes: Intimidation action."
+    },
+    {
+      "id": "to-meisterpruefung-trigger",
+      "label": "Meisterpruefung trigger",
+      "doc": "A fact about a person changes: Meisterpruefung (master exam) trigger."
+    },
+    {
+      "id": "to-title-rank-advance",
+      "label": "Title rank advance",
+      "doc": "A fact about a person changes: Title rank advance."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "alliance-command-dispatch",
+      "label": "Alliance command dispatch",
+      "doc": "gm_HandleAllianceCommand reacts to five commands about a group of up to four persons attached to a building (the repository calls it an alliance).",
+      "machine": "alliance-command-dispatch"
+    },
+    {
+      "id": "character-entity-create",
+      "label": "Character entity creation",
+      "doc": "gm_CreateCharacterEntity (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.",
+      "machine": "character-entity-create"
+    },
+    {
+      "id": "entity-kind-lifecycle",
+      "label": "Character kind changes",
+      "doc": "The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn.",
+      "machine": "entity-kind-lifecycle"
+    },
+    {
+      "id": "entity-defect-flags",
+      "label": "Entity defect levels",
+      "doc": "Four bit fields in the dword at +0x2c of a person hold the levels of four lasting defects (modes 2 to 5). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes health off. gm_GetEntitySkill reads the levels as skill penalties.",
+      "machine": "entity-defect-flags"
+    },
+    {
+      "id": "historical-entry-cursor",
+      "label": "Historical entry cursor",
+      "doc": "Two cursors walk the lists of historical office holders and historical rulers. Each time amt_InitRulerEntity creates such a person the matching cursor moves on: the pending id becomes the current one and the following list entry becomes pending.",
+      "machine": "historical-entry-cursor"
+    },
+    {
+      "id": "duel-challenge-action",
+      "label": "Insult action",
+      "doc": "gm_RunDuelChallengeAction insults a person, which may lead to a duel. AI persons send the insult (action 0x47, HE_BELEIDIGUNG) at once, human players pick an opponent and continue in d2_ShowDuelChallengeDialog.",
+      "machine": "duel-challenge-action"
+    },
+    {
+      "id": "intimidation-action",
+      "label": "Intimidation action",
+      "doc": "gm_RunIntimidationAction starts an intimidation of another person. AI persons send action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), at once, human players pick a victim and continue in d2_ShowIntimidationDialog.",
+      "machine": "intimidation-action"
+    },
+    {
+      "id": "meisterpruefung-trigger",
+      "label": "Meisterpruefung trigger",
+      "doc": "In the hourly character update gm_UpdateEntityAgingAndTraining lets non player craftsmen rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+      "machine": "meisterpruefung-trigger"
+    },
+    {
+      "id": "title-rank-advance",
+      "label": "Title rank advance",
+      "doc": "gm_AdvanceTitle checks one person's wealth against the threshold of the next Titel (title of nobility, byte +0x0d, 1 to 9). Persons of the lowest title are only invited to acquire the next one. From title 2 on the title rises by one step.",
+      "machine": "title-rank-advance"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "alliance-command-dispatch",
+      "event": "to-alliance-command-dispatch",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "alliance-command-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Alliance command dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "character-entity-create",
+      "event": "to-character-entity-create",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "character-entity-create",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character entity creation has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "entity-kind-lifecycle",
+      "event": "to-entity-kind-lifecycle",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "entity-kind-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character kind changes has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "entity-defect-flags",
+      "event": "to-entity-defect-flags",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "entity-defect-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Entity defect levels has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "historical-entry-cursor",
+      "event": "to-historical-entry-cursor",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "historical-entry-cursor",
+      "to": "idle",
+      "event": "done",
+      "doc": "Historical entry cursor has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "duel-challenge-action",
+      "event": "to-duel-challenge-action",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "duel-challenge-action",
+      "to": "idle",
+      "event": "done",
+      "doc": "Insult action has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "intimidation-action",
+      "event": "to-intimidation-action",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "intimidation-action",
+      "to": "idle",
+      "event": "done",
+      "doc": "Intimidation action has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "meisterpruefung-trigger",
+      "event": "to-meisterpruefung-trigger",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "meisterpruefung-trigger",
+      "to": "idle",
+      "event": "done",
+      "doc": "Meisterpruefung trigger has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "title-rank-advance",
+      "event": "to-title-rank-advance",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "title-rank-advance",
+      "to": "idle",
+      "event": "done",
+      "doc": "Title rank advance has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

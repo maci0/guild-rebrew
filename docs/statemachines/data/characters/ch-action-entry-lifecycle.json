@@ -1,0 +1,268 @@
+{
+  "id": "ch-action-entry-lifecycle",
+  "title": "Action queue entry lifecycle",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "lifecycle",
+  "summary": "One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in front of an existing one, ch_ExecuteAction runs it while it is the head, and ch_RemoveQueueEntry unlinks and clears it.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_InsertAction",
+      "module": "GOLDTL",
+      "va": "0x004051d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_GetFreeQueueEntry",
+      "module": "GOLDTL",
+      "va": "0x00405080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_ExecuteAction",
+      "module": "GOLDTL",
+      "va": "0x004054b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_RemoveQueueEntry",
+      "module": "GOLDTL",
+      "va": "0x004050c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_ClearActionQueue",
+      "module": "GOLDTL",
+      "va": "0x00405130",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_CancelActionQueue",
+      "module": "GOLDTL",
+      "va": "0x00406120",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pool_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_GetFreeQueueEntry found an unused entry among the 2000."
+    },
+    {
+      "name": "args_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind specific checks pass: kind 0x33 needs a consistent id and universe pair, kind 0x2d needs cell 0..256, universe 0..64 and an unlocked universe."
+    },
+    {
+      "name": "sitting",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Owner flag 0x10."
+    },
+    {
+      "name": "zustand",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Call counter of the entry (+0xc). 0 means the handler has not run yet."
+    },
+    {
+      "name": "cancel_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x190 of the entry. Handlers poll it."
+    },
+    {
+      "name": "standup_queued",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_CancelActionQueue queued the stand up action (kind 0x30)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when ch_InsertAction returned an entry."
+    }
+  ],
+  "events": [
+    {
+      "id": "insert",
+      "label": "ch_InsertAction()",
+      "doc": "Game code queues a new action for a character, for example a walk, an animation or a wait."
+    },
+    {
+      "id": "execute",
+      "label": "ch_ExecuteAction()",
+      "doc": "The per frame character update runs the handler of the entry at the head of the queue."
+    },
+    {
+      "id": "cancel",
+      "label": "ch_CancelActionQueue()",
+      "doc": "Game code aborts everything the character is doing, for example when it gets a new order."
+    },
+    {
+      "id": "remove",
+      "label": "ch_RemoveQueueEntry()",
+      "doc": "Called by the handler itself or by ch_ClearActionQueue."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free pool entry",
+      "doc": "All 0x194 bytes are zero."
+    },
+    {
+      "id": "queued",
+      "label": "Linked, not run yet",
+      "value": "zustand 0",
+      "doc": "The action waits in the character's queue and its handler has not been called yet."
+    },
+    {
+      "id": "running",
+      "label": "Linked, handler has run",
+      "value": "zustand > 0",
+      "doc": "The action is at the head of the queue and its handler has been called at least once."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "insert",
+      "guard": "!pool_free",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "src": "character.c:152",
+      "doc": "All pool entries are in use, so the new action is dropped and the game reports an error message."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "insert",
+      "guard": "!args_valid",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "The fresh entry is linked first and removed again when the kind specific check fails.",
+      "src": "character.c:175"
+    },
+    {
+      "from": "free",
+      "to": "queued",
+      "event": "insert",
+      "actions": [
+        "zustand = 0",
+        "cancel_requested = 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "ch_GetFreeQueueEntry",
+        "ch_ValidateActionLinks"
+      ],
+      "src": "character.c:156",
+      "doc": "A free pool entry is taken and linked into the character's queue as a new pending action."
+    },
+    {
+      "from": "queued",
+      "to": "running",
+      "event": "execute",
+      "actions": [
+        "zustand++"
+      ],
+      "src": "character.c:269",
+      "doc": "The action reaches the head of the queue and its handler runs for the first time."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "execute",
+      "actions": [
+        "zustand++"
+      ],
+      "src": "character.c:270",
+      "doc": "The handler runs again on a later frame because the action is not finished."
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "cancel",
+      "actions": [
+        "cancel_requested = 1",
+        "standup_queued = sitting"
+      ],
+      "calls": [
+        "ch_RemoveQueueEntry",
+        "ch_QueueStandUpAnimation"
+      ],
+      "doc": "Only the head entry is flagged. All entries behind it are removed.",
+      "src": "character.c:297"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "cancel",
+      "actions": [
+        "cancel_requested = 1",
+        "standup_queued = sitting"
+      ],
+      "calls": [
+        "ch_RemoveQueueEntry",
+        "ch_QueueStandUpAnimation"
+      ],
+      "src": "character.c:297",
+      "doc": "A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued."
+    },
+    {
+      "from": "queued",
+      "to": "free",
+      "event": "remove",
+      "actions": [
+        "zustand = 0",
+        "cancel_requested = 0"
+      ],
+      "src": "character.c:109",
+      "doc": "A queued action is removed before it ever ran and the pool entry becomes free again."
+    },
+    {
+      "from": "running",
+      "to": "free",
+      "event": "remove",
+      "actions": [
+        "zustand = 0",
+        "cancel_requested = 0"
+      ],
+      "src": "character.c:109",
+      "doc": "The running action finished or was removed and the pool entry becomes free again."
+    }
+  ],
+  "notes": [
+    "ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (character.c:122).",
+    "For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (character.c:198)."
+  ]
+}

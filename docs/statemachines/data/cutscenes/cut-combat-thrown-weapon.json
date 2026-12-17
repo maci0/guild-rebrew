@@ -1,0 +1,133 @@
+{
+  "id": "cut-combat-thrown-weapon",
+  "title": "Thrown weapon leaves the hand",
+  "level": 4,
+  "parent": "cut-combat-attack",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Last step of a throw. A bomb or a pot appears in the world and the host takes one piece from the stock of the thrower.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_FinishBombThrow.c",
+      "function": "cut_FinishBombThrow",
+      "module": "GOLDTL",
+      "va": "0x004d4d80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_FinishPotThrow.c",
+      "function": "cut_FinishPotThrow",
+      "module": "GOLDTL",
+      "va": "0x004d4e30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pot",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The weapon is a pot (0x176), otherwise a bomb (0x174)."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the fight and keeps the stock."
+    },
+    {
+      "name": "stock",
+      "role": "output",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 100,
+      "doc": "Pieces left in the active item of the thrower."
+    }
+  ],
+  "events": [
+    {
+      "id": "release",
+      "label": "Weapon leaves the hand",
+      "doc": "The throwing animation reaches the moment of release."
+    }
+  ],
+  "initial": "swing",
+  "states": [
+    {
+      "id": "swing",
+      "label": "Swinging",
+      "doc": "The throwing animation runs."
+    },
+    {
+      "id": "bomb-flies",
+      "label": "Bomb lit",
+      "kind": "final",
+      "doc": "The bomb lies in the world and its fuse burns."
+    },
+    {
+      "id": "pot-flies",
+      "label": "Pot flies",
+      "kind": "final",
+      "doc": "The pot flies to the chosen place."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "swing",
+      "to": "pot-flies",
+      "event": "release",
+      "guard": "pot && is_host",
+      "actions": [
+        "stock = stock - 1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "cut_SpawnBombThrow"
+      ],
+      "src": "cut_FinishPotThrow.c:32",
+      "doc": "The pot leaves the hand and the host counts one less."
+    },
+    {
+      "from": "swing",
+      "to": "pot-flies",
+      "event": "release",
+      "guard": "pot",
+      "calls": [
+        "cut_SpawnBombThrow"
+      ],
+      "src": "cut_FinishPotThrow.c:32",
+      "doc": "The pot leaves the hand."
+    },
+    {
+      "from": "swing",
+      "to": "bomb-flies",
+      "event": "release",
+      "guard": "is_host",
+      "actions": [
+        "stock = stock - 1"
+      ],
+      "calls": [
+        "d3_SpawnBombObject",
+        "cm_RequestChangeAttribute"
+      ],
+      "src": "cut_FinishBombThrow.c:31",
+      "doc": "The bomb is thrown and the host counts one less."
+    },
+    {
+      "from": "swing",
+      "to": "bomb-flies",
+      "event": "release",
+      "calls": [
+        "d3_SpawnBombObject"
+      ],
+      "src": "cut_FinishBombThrow.c:31",
+      "doc": "The bomb is thrown."
+    }
+  ],
+  "notes": [
+    "What a bomb does afterwards is described in cut-active-bombs."
+  ]
+}

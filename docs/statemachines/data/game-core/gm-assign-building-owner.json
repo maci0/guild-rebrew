@@ -1,0 +1,248 @@
+{
+  "id": "gm-assign-building-owner",
+  "title": "gm_AssignBuildingOwner steps",
+  "level": 3,
+  "parent": "gm-gebaeude-lifecycle",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Binds a building to an owner and a character slot. It updates the slot's residence pointer, releases the master figure of the building, re-owns the building's carts and, on the clients, updates production settings, cart textures and the ownership pennant.",
+  "sources": [
+    {
+      "function": "gm_AssignBuildingOwner",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x005059b0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AssignBuildingOwner",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10017b00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot argument is not 0xffff."
+    },
+    {
+      "name": "is_client",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Client build."
+    },
+    {
+      "name": "is_residence",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Prototype category is 2."
+    },
+    {
+      "name": "slot_is_dynasty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State byte of the new slot is 6 or 7."
+    },
+    {
+      "name": "current_better",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot already has a residence with a higher prototype index."
+    },
+    {
+      "name": "placed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building field +0x61 (scene object) is set."
+    },
+    {
+      "name": "best_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot's residence pointer (+0x170) now points at this building."
+    },
+    {
+      "name": "pennant",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "An ownership pennant (Wimpel) was created."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "set-owner",
+  "states": [
+    {
+      "id": "set-owner",
+      "label": "Write owner field",
+      "doc": "The building is recorded as the property of its new owner. +0x25 = owner."
+    },
+    {
+      "id": "prod-settings",
+      "label": "Move production settings",
+      "doc": "Client only, when the slot changes: hp_RemoveProdEntry(building id) if the old slot's state byte is 6, hp_AddProdSetting(building) if the new slot's state byte is 6."
+    },
+    {
+      "id": "unlink-old",
+      "label": "Clear old slot's residence pointer",
+      "doc": "If the old slot's +0x170 points at this building it is zeroed. Then +0x27 = slot."
+    },
+    {
+      "id": "residence",
+      "label": "Update residence pointer",
+      "doc": "Category 2 only. The slot's +0x170 takes this building when it is empty or its building has a prototype index less than or equal to this one. The client first calls gm_UpdateResidenceOwnerDecor."
+    },
+    {
+      "id": "release-master",
+      "label": "Release master figure",
+      "doc": "When the new slot's state byte is 6 or 7 and a figure working here is found (gm_FindEntityByOwner on the servers, gm_FindBuildingOwner on the clients): byte +0x165 = 0, flags +0x1b4 lose bit 0, and for categories 5 and 9 the workplace pointer +0x16c is zeroed."
+    },
+    {
+      "id": "retag-carts",
+      "label": "Re-own carts",
+      "doc": "Every object of prototype kind 0x1d whose +0x1c is this building's id gets the new slot's entity id at +0xa, as does its first child. The client also selects the cart model's texture set from the slot's colour (+0x54 - 0x599 for states 5, 6, 7, else 0)."
+    },
+    {
+      "id": "pennant",
+      "label": "Update pennant",
+      "doc": "Client only. The old pennant nodes are destroyed. A new one is created when the slot is not the town entity, the building is placed and the slot state is 5, 6 or 7."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The building belongs to its new owner and all dependent data follows."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "set-owner",
+      "to": "done",
+      "event": "step",
+      "guard": "!has_slot",
+      "doc": "Only the owner field changes when no character slot is given.",
+      "src": "spiel.c:3696"
+    },
+    {
+      "from": "set-owner",
+      "to": "prod-settings",
+      "event": "step",
+      "guard": "is_client",
+      "doc": "Clients also keep the player's production settings list in step with ownership.",
+      "src": "spiel.c:3699"
+    },
+    {
+      "from": "set-owner",
+      "to": "unlink-old",
+      "event": "step",
+      "guard": "!is_client",
+      "doc": "Servers have no production settings list.",
+      "src": "spiel.c:3534"
+    },
+    {
+      "from": "prod-settings",
+      "to": "unlink-old",
+      "event": "step",
+      "calls": [
+        "hp_RemoveProdEntry",
+        "hp_AddProdSetting"
+      ],
+      "doc": "A building leaving the local player's hands drops out of the production overview, one coming in is added.",
+      "src": "spiel.c:3707"
+    },
+    {
+      "from": "unlink-old",
+      "to": "residence",
+      "event": "step",
+      "guard": "is_residence",
+      "doc": "The building is a residence, so it may become the owner's main residence.",
+      "src": "spiel.c:3711"
+    },
+    {
+      "from": "unlink-old",
+      "to": "release-master",
+      "event": "step",
+      "guard": "!is_residence",
+      "doc": "Workshops and other buildings do not affect the owner's residence.",
+      "src": "spiel.c:3720"
+    },
+    {
+      "from": "residence",
+      "to": "release-master",
+      "event": "step",
+      "actions": [
+        "best_set = !current_better"
+      ],
+      "calls": [
+        "gm_UpdateResidenceOwnerDecor"
+      ],
+      "doc": "The owner's main residence is the residence with the highest prototype index, so a better house replaces a worse one.",
+      "src": "spiel.c:3714"
+    },
+    {
+      "from": "release-master",
+      "to": "retag-carts",
+      "event": "step",
+      "calls": [
+        "gm_FindBuildingOwner"
+      ],
+      "doc": "The master who ran the building is released from duty when a player dynasty takes over.",
+      "src": "spiel.c:3731"
+    },
+    {
+      "from": "retag-carts",
+      "to": "pennant",
+      "event": "step",
+      "guard": "is_client",
+      "calls": [
+        "d3_SelectSceneContext",
+        "ch_EnsureCharacterMeshes",
+        "SelectTextureSet"
+      ],
+      "doc": "Carts based at this building now belong to the new owner and are repainted in the owner's colour.",
+      "src": "spiel.c:3758"
+    },
+    {
+      "from": "retag-carts",
+      "to": "done",
+      "event": "step",
+      "guard": "!is_client",
+      "doc": "Carts based at this building now belong to the new owner.",
+      "src": "spiel.c:3570"
+    },
+    {
+      "from": "pennant",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "pennant = placed && slot_is_dynasty"
+      ],
+      "calls": [
+        "d3_DestroyEntityWimpelNodes",
+        "d3_CreateEntityFlagPennant"
+      ],
+      "doc": "The model treats state 5 like 6 and 7 through slot_is_dynasty.",
+      "src": "spiel.c:3759"
+    }
+  ],
+  "notes": [
+    "Server body: spiel.c:3521..3571. Client body: spiel.c:3683..3772. The server has no production setting, texture or pennant step."
+  ]
+}

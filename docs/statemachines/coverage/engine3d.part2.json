@@ -1,0 +1,482 @@
+[
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadAllTextures.c",
+    "verdict": "machine",
+    "machine": "d3-texture-bank-reload"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c",
+    "verdict": "machine",
+    "machine": "d3-texture-bank-reload"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderFloor.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-frame",
+    "reason": "GOLD floor draw stage of the scene pass. STUB in C; only the entry guards were read, see the machine notes."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderScene.c",
+    "verdict": "machine",
+    "machine": "d3-render-scene-frame"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSceneCameras.c",
+    "verdict": "machine",
+    "machine": "d3-render-scene-cameras"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSky.c",
+    "verdict": "machine",
+    "machine": "d3-sky-dome-update"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSkyLayer.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-dome-update",
+    "reason": "Draws one sky layer in the draw stage; skips layers with alpha 0."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResampleHeightMapRegion.c",
+    "verdict": "stateless",
+    "reason": "Resamples a rectangle of the height map into the floor vertex grid in one pass; pure function of its arguments and the map. SIZE_MISMATCH, judged from the branch structure of the C text; bytes not read."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-dome-update",
+    "reason": "GOLD writer of the dome invalidation (vertex count -1), the invalidate event."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
+    "verdict": "machine",
+    "machine": "d3-scene-view-context"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SaveDisplayOptions.c",
+    "verdict": "lookup",
+    "reason": "Writes the display options to the registry; the switch only maps the fill mode value 1..3 to a stored setting."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectFloorChunkLod.c",
+    "verdict": "machine",
+    "machine": "d3-floor-chunk-lod"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SelectObjectLod.c",
+    "verdict": "machine",
+    "machine": "d3-object-lod-select"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorRenderMode.c",
+    "verdict": "machine",
+    "machine": "d3-floor-render-mode"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetFloorTextureMode.c",
+    "verdict": "machine",
+    "machine": "d3-floor-texture-mode"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetHighlightMode.c",
+    "verdict": "machine",
+    "machine": "d3-object-highlight-mode"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetRenderMaterialState.c",
+    "verdict": "machine",
+    "machine": "d3-render-material-state"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetupLeftEdgeStep.c",
+    "verdict": "stateless",
+    "reason": "Rasteriser helper: computes the left edge slope and start x for one triangle edge. The writes are scan conversion registers recomputed for every edge. SIZE_MISMATCH, judged from the C text."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetupRightEdgeStep.c",
+    "verdict": "stateless",
+    "reason": "Rasteriser helper: computes the right edge slope and start x for one triangle edge; no value survives the triangle."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
+    "verdict": "machine",
+    "machine": "d3-texture-bank-reload"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
+    "verdict": "machine",
+    "machine": "d3-spawn-model-object"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnObject.c",
+    "verdict": "machine",
+    "machine": "d3-object-spawn"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-effect-lifecycle",
+    "reason": "Creation path of the effect lifecycle: creates the Erdbrocken_an0 system and sets its burst request."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StartAnimWeightBlend.c",
+    "verdict": "machine",
+    "machine": "d3-anim-weight-blend-start"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StartCameraAnimation.c",
+    "verdict": "machine",
+    "machine": "d3-camera-animation"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StartCameraFlight.c",
+    "verdict": "machine",
+    "machine": "d3-camera-animation"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StartChildAnimByName.c",
+    "verdict": "machine",
+    "machine": "d3-child-anim-pose"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StepBallisticProjectile.c",
+    "verdict": "machine",
+    "machine": "d3-projectile-flight"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StepObjectBasisTransform.c",
+    "verdict": "part-of",
+    "machine": "d3-free-camera-input",
+    "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. SIZE_MISMATCH, bytes not read."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
+    "verdict": "machine",
+    "machine": "d3-emitter-particle-slot"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StepProjectile.c",
+    "verdict": "machine",
+    "machine": "d3-projectile-flight"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StepProjectileHeun.c",
+    "verdict": "machine",
+    "machine": "d3-projectile-flight"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StepProjectilePhysics.c",
+    "verdict": "machine",
+    "machine": "d3-projectile-flight"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TraceTerrainSegment.c",
+    "verdict": "part-of",
+    "machine": "d3-projectile-flight",
+    "reason": "Terrain hit test that produces the terrain_hit input of the flight machine."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UnlockSurface.c",
+    "verdict": "stateless",
+    "reason": "Calls the surface Unlock method; the file also holds a software line drawer. Neither keeps state between calls."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateAllObjectLods.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-select",
+    "reason": "Visits every node with mask 0x40 and fires the update-mesh event."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
+    "verdict": "machine",
+    "machine": "d3-particle-effect-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+    "verdict": "machine",
+    "machine": "d3-sky-dome-update"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateAnimatedFloorMaterials.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-frame",
+    "reason": "Advances floor texture frames, scroll and wave phases inside the water stage; phases are derived from elapsed ticks."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c",
+    "verdict": "stateless",
+    "reason": "Picks the texture animation frame from the game clock and a per object hash and writes it into the material slots; the frame is recomputed every call, nothing is stepped."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBloodParticles.c",
+    "verdict": "stateless",
+    "reason": "Moves each blood drip along its velocity and wraps it back to height 100 when it passes below 0; a continuous loop without modes and it always returns the same value."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+    "verdict": "machine",
+    "machine": "d3-blood-spray-particles"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBuildStageMeshes.c",
+    "verdict": "machine",
+    "machine": "d3-build-stage-meshes"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBuildingInteriorState.c",
+    "verdict": "machine",
+    "machine": "d3-building-interior-room-switch"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBuildingSceneScripts.c",
+    "verdict": "machine",
+    "machine": "d3-building-scene-scripts"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c",
+    "verdict": "machine",
+    "machine": "d3-building-slot-visibility"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBuildingView.c",
+    "verdict": "machine",
+    "machine": "d3-scene-view-context"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateBuildingWimpelTextures.c",
+    "verdict": "stateless",
+    "reason": "Applies the owner colour texture set to the Wimpel (pennant) objects of a player and their buildings in one pass; derived from the dynasty record each call."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c",
+    "verdict": "machine",
+    "machine": "d3-camera-animation"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c",
+    "verdict": "machine",
+    "machine": "d3-camera-edge-preset-view"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCameraController.c",
+    "verdict": "machine",
+    "machine": "d3-camera-controller"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCameraFromMouse.c",
+    "verdict": "machine",
+    "machine": "d3-camera-mouse-drag"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCannonAimCamera.c",
+    "verdict": "machine",
+    "machine": "d3-cannon-aim-recoil"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c",
+    "verdict": "part-of",
+    "machine": "d3-cannon-aim-recoil",
+    "reason": "Rebuilds the aim matrices each frame for the recoil view; keeps no state."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
+    "verdict": "machine",
+    "machine": "d3-cannon-projectile-slots"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateCharacterBoxSelection.c",
+    "verdict": "machine",
+    "machine": "d3-character-box-selection"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateChildObjectLightCallback.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lighting-update",
+    "reason": "Child light refresh in the last stage of GOLD relighting."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
+    "verdict": "machine",
+    "machine": "d3-conquer-flag"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
+    "verdict": "machine",
+    "machine": "d3-daylight-phase"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateEntityStageMeshes.c",
+    "verdict": "lookup",
+    "reason": "Maps the five level values of an entity to mesh ids by a fixed formula and shows the matching sub meshes of the selected building."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateEntityTextureVariant.c",
+    "verdict": "lookup",
+    "reason": "Maps the entity id to a texture variant index (modulo the variant count) and applies it."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateExplosionParticles.c",
+    "verdict": "machine",
+    "machine": "d3-explosion-particles"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateFloorChunkLods.c",
+    "verdict": "machine",
+    "machine": "d3-floor-chunk-lod-smoothing"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateFloorLighting.c",
+    "verdict": "stateless",
+    "reason": "Recomputes terrain vertex colours from the lights for a cell range in one pass. SIZE_MISMATCH (1814 bytes), judged from the branch structure of the C text; bytes not read."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateFloorVisibility.c",
+    "verdict": "part-of",
+    "machine": "d3-render-scene-frame",
+    "reason": "Floor cell visibility stage of the frame: writes the per cell frustum byte and visible byte."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c",
+    "verdict": "machine",
+    "machine": "d3-free-camera-input"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c",
+    "verdict": "machine",
+    "machine": "d3-frustum-cell-visibility"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateLensFlareParticles.c",
+    "verdict": "machine",
+    "machine": "d3-lens-flare-particles"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
+    "verdict": "machine",
+    "machine": "d3-lightning-flash"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
+    "verdict": "machine",
+    "machine": "d3-mine-explosion"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateMouseDragCamera.c",
+    "verdict": "machine",
+    "machine": "d3-camera-debug-drag"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c",
+    "verdict": "machine",
+    "machine": "d3-shadow-map-slot"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c",
+    "verdict": "machine",
+    "machine": "d3-child-anim-pose"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectCameraTransform.c",
+    "verdict": "machine",
+    "machine": "d3-object-view-matrix-cache"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectHierarchyLighting.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lighting-update",
+    "reason": "Visitor that fires the update event for every node with mask 0x240."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectLighting.c",
+    "verdict": "machine",
+    "machine": "d3-object-lighting-update"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lighting-update",
+    "reason": "Prepare stage of GOLD relighting: view position, LOD mesh and mesh callback."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectLodMesh.c",
+    "verdict": "part-of",
+    "machine": "d3-object-lod-select",
+    "reason": "Stores the selected LOD page on the object, the update-mesh event."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c",
+    "verdict": "part-of",
+    "machine": "d3-shadow-map-slot",
+    "reason": "GOLD caller that fires the slot update for every active light."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateObjectTrackPose.c",
+    "verdict": "part-of",
+    "machine": "d3-child-anim-pose",
+    "reason": "GOLD twin of the pose update with GOLD offsets; listed as a source, bytes not read."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateParticleEmitter.c",
+    "verdict": "machine",
+    "machine": "d3-spark-particle-respawn"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateParticleSystem.c",
+    "verdict": "machine",
+    "machine": "d3-bounce-particle-system"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateRain.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-effect-lifecycle",
+    "reason": "Rain callback of the effect family; recycles drops, no per call state. SIZE_MISMATCH, judged from the C text only."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_StopCameraFlight.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-animation",
+    "reason": "GOLD name of the stop event."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RemoveCameraAnim.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-animation",
+    "reason": "GOLDTL name of the stop event."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
+    "verdict": "part-of",
+    "machine": "d3-camera-edge-preset-view",
+    "reason": "One of the writers of the reset event (both view indices set to 0)."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ToggleSceneObjFlag.c",
+    "verdict": "part-of",
+    "machine": "d3-daylight-lamp-stage",
+    "reason": "Callback that writes the random lamp rate in both stage changes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+    "verdict": "part-of",
+    "machine": "d3-daylight-phase",
+    "reason": "Caller of the daylight update; also resets the lamp stage and the lightning flash."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c",
+    "verdict": "part-of",
+    "machine": "d3-object-highlight-mode",
+    "reason": "Per node callback that switches kind 5 and 6."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ResetRenderStates.c",
+    "verdict": "part-of",
+    "machine": "d3-render-material-state",
+    "reason": "Source of the reset event."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetSkyLayerTransition.c",
+    "verdict": "part-of",
+    "machine": "d3-sky-layer-alpha-fade",
+    "reason": "Source of the start and snap events."
+  }
+]

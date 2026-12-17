@@ -1,0 +1,120 @@
+{
+  "id": "d3-emitter-particle-phase",
+  "title": "Emitter particle phase oscillators",
+  "level": 4,
+  "parent": "d3-particle-emitter-lifecycle",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Each live particle carries five phase angles: opacityPhase, sizePhase and positionPhaseX, Y, Z. Each starts at a random angle in 0..2*pi, advances by elapsed ticks times its emitter rate on every update, and is folded back with fmod 2*pi. Their sines scale the opacity, point size and position offsets.",
+  "sources": [
+    {
+      "function": "d3_UpdateDirectedEmitter",
+      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
+      "module": "GOLDTL",
+      "va": "0x00452c60",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateDriftEmitter",
+      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
+      "module": "GOLDTL",
+      "va": "0x00453470",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Ticks since the particle's last update (0 after a pause above 150)."
+    },
+    {
+      "name": "rate",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Phase rate in milliradians per tick (opacityPhaseRate, sizePhaseRate, positionPhaseRateX/Y/Z)."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6283,
+      "doc": "Random start angle in milliradians."
+    },
+    {
+      "name": "phase",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Phase in milliradians."
+    }
+  ],
+  "events": [
+    {
+      "id": "spawn",
+      "label": "particle spawned",
+      "doc": "A dead slot becomes a new particle."
+    },
+    {
+      "id": "update",
+      "label": "particle update",
+      "doc": "One frame for a live particle."
+    }
+  ],
+  "initial": "advancing",
+  "states": [
+    {
+      "id": "advancing",
+      "label": "Advancing",
+      "doc": "The wave moves on smoothly inside one cycle."
+    },
+    {
+      "id": "wrapped",
+      "label": "Wrapped",
+      "doc": "The wave just began a new cycle. The phase passed 2*pi (or fell below -2*pi) on this update and was reduced with fmod."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "advancing",
+      "event": "spawn",
+      "actions": [
+        "phase = rnd"
+      ],
+      "src": "d3_particle_emitters.c:172",
+      "doc": "A new particle starts each of its waves at a random point, so particles do not pulse in step."
+    },
+    {
+      "from": "*",
+      "to": "wrapped",
+      "event": "update",
+      "guard": "phase + elapsed * rate >= 6283 || phase + elapsed * rate <= -6283",
+      "actions": [
+        "phase = (phase + elapsed * rate) % 6283"
+      ],
+      "src": "d3_particle_emitters.c:246",
+      "doc": "The wave completed a cycle and continues from the start of the next one."
+    },
+    {
+      "from": "*",
+      "to": "advancing",
+      "event": "update",
+      "actions": [
+        "phase = phase + elapsed * rate"
+      ],
+      "src": "d3_particle_emitters.c:242",
+      "doc": "Time passed, so the wave moves on."
+    }
+  ],
+  "notes": [
+    "fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.",
+    "The same statements appear for the drift emitter at d3_particle_emitters.c:493 to 513."
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "id": "ui-cut-auction-bid-dialog",
+  "title": "Auction bid prompt",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Timed bid prompt of the lease auction cutscene (form cutscenes\\pacht). The bidder must be listed in the auction record and able to pay the minimum bid. A number control starts at the minimum bid, a gauge counts down, and the accept button stores the chosen amount in the bidder record.",
+  "sources": [
+    {
+      "function": "cut_RunAuctionBidDialog",
+      "file": "src/Develop/Units/d2.v1/cut_RunAuctionBidDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004e3de0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bidder_listed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bidder id (a +0x10) is one of the b[0x12] ids at b[9]."
+    },
+    {
+      "name": "slot_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "b[i] for that bidder is not -1."
+    },
+    {
+      "name": "entity_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById found the bidder."
+    },
+    {
+      "name": "min_bid",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "b[8], the current minimum bid.",
+      "min": 0
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 500,
+      "doc": "gm_AccumulateTyped2(bidder).",
+      "min": 0
+    },
+    {
+      "name": "entered_bid",
+      "role": "input",
+      "type": "int",
+      "init": 150,
+      "doc": "Amount in the number control when accept is pressed.",
+      "min": 0
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested as seen by this loop."
+    },
+    {
+      "name": "bid_placed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag in the bidder record (+0x98) that says this bidder made a bid in the current round."
+    },
+    {
+      "name": "bid",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount of money the bidder offers, stored in the bidder record (+0x94)."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "cut_RunAuctionBidDialog(bidder, auction)",
+      "doc": "The lease auction cutscene reaches a bidder and asks for a bid."
+    },
+    {
+      "id": "accept",
+      "label": "Accept button",
+      "doc": "Button action 2 in GOLDTL and GOLDDETL, 0 in GOLD."
+    },
+    {
+      "id": "other-button",
+      "label": "Any other button action",
+      "doc": "The player clicked some control that is neither accept nor the number control. It does not decide the bid."
+    },
+    {
+      "id": "timeout",
+      "label": "d2_UpdateProgressBar returns 0",
+      "doc": "The countdown gauge has run out before the player accepted a bid."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks that this bidder takes part in the auction and can afford the minimum bid."
+    },
+    {
+      "id": "bidding",
+      "label": "Bid prompt",
+      "doc": "Gauge resource 0x75, duration 0x5dc. Frame mask cut_EventLoopFlags.",
+      "machine": "ui-progress-bar-countdown"
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The prompt is gone. The auction reads whether a bid was placed and how high it is."
+    },
+    {
+      "id": "skipped",
+      "label": "No prompt",
+      "kind": "final",
+      "doc": "The bidder is not asked. The auction treats this as no bid."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "bid_placed = 0",
+        "close_requested = 0"
+      ],
+      "doc": "The lease auction (Pacht) asks one bidder for an offer. The bid placed flag starts cleared.",
+      "src": "cut_RunAuctionBidDialog.c:47"
+    },
+    {
+      "from": "precheck",
+      "to": "skipped",
+      "guard": "!bidder_listed",
+      "doc": "The bidder is not on the auction's list of participants.",
+      "src": "cut_RunAuctionBidDialog.c:53"
+    },
+    {
+      "from": "precheck",
+      "to": "skipped",
+      "guard": "!slot_valid",
+      "doc": "The bidder's slot in the auction record is marked unused (-1).",
+      "src": "cut_RunAuctionBidDialog.c:56"
+    },
+    {
+      "from": "precheck",
+      "to": "skipped",
+      "guard": "!entity_found",
+      "actions": [
+        "bid = min_bid"
+      ],
+      "doc": "The bidder's entity record no longer exists. The minimum bid is noted but nobody is asked.",
+      "src": "cut_RunAuctionBidDialog.c:63"
+    },
+    {
+      "from": "precheck",
+      "to": "skipped",
+      "guard": "funds < min_bid",
+      "actions": [
+        "bid = min_bid"
+      ],
+      "calls": [
+        "gm_AccumulateTyped2",
+        "d2_ClampAmountToRange",
+        "gm_AmountToUnits"
+      ],
+      "doc": "The bidder cannot pay the minimum bid, so no prompt is shown.",
+      "src": "cut_RunAuctionBidDialog.c:70"
+    },
+    {
+      "from": "precheck",
+      "to": "bidding",
+      "actions": [
+        "bid = min_bid"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_SetElementValue",
+        "d2_AddWindowValueGauge",
+        "d2_UpdateProgressBar"
+      ],
+      "doc": "The prompt opens with a number control from the minimum bid up to what the bidder can pay, under a countdown gauge.",
+      "src": "cut_RunAuctionBidDialog.c:73"
+    },
+    {
+      "from": "bidding",
+      "to": "bidding",
+      "event": "timeout",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The countdown ran out. The prompt closes without a bid.",
+      "src": "cut_RunAuctionBidDialog.c:85"
+    },
+    {
+      "from": "bidding",
+      "to": "bidding",
+      "event": "accept",
+      "actions": [
+        "bid_placed = 1",
+        "bid = entered_bid",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount"
+      ],
+      "doc": "The player confirms. The entered amount becomes the bidder's offer.",
+      "src": "cut_RunAuctionBidDialog.c:92"
+    },
+    {
+      "from": "bidding",
+      "to": "bidding",
+      "event": "other-button",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses cancel or another button. The prompt closes without a bid.",
+      "src": "cut_RunAuctionBidDialog.c:91"
+    },
+    {
+      "from": "bidding",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The prompt window is removed and the auction cutscene continues.",
+      "src": "cut_RunAuctionBidDialog.c:99"
+    }
+  ],
+  "notes": [
+    "Same code in GOLD 0x004e24c0 and GOLDDETL 0x004d07f0 (all RELOC, 514 bytes). GOLD reads the window width as a short at +8 and uses accept code 0.",
+    "The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town."
+  ]
+}

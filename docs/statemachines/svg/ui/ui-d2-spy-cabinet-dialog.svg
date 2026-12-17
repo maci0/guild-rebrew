@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1422 738" width="1422" height="738" role="img" aria-labelledby="t d" data-machine="ui-d2-spy-cabinet-dialog" data-body="0 74 1422 664">
+<title id="t">Spy cabinet dialog</title><desc id="d">Modal dialog in the Domizil cabinet that sets a spy on a picked person (packet kind 0x99). A target picker runs first. In the loop a three step gauge selects the price tier, confirm checks the price and the assassin action lock, takes the price, sends the packet and waits for the command status.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1422" height="738" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Spy cabinet dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="695" y2="66"/><line class="fa-rule" x1="727" y1="66" x2="1398" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="711.0" cy="66.0" r="7"/><circle cx="711.0" cy="66.0" r="2.4"/><line x1="718.0" y1="66.0" x2="721.0" y2="66.0"/><line x1="715.9" y1="70.9" x2="718.1" y2="73.1"/><line x1="711.0" y1="73.0" x2="711.0" y2="76.0"/><line x1="706.1" y1="70.9" x2="703.9" y2="73.1"/><line x1="704.0" y1="66.0" x2="701.0" y2="66.0"/><line x1="706.1" y1="61.1" x2="703.9" y2="58.9"/><line x1="711.0" y1="59.0" x2="711.0" y2="56.0"/><line x1="715.9" y1="61.1" x2="718.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M109.0,40.0 C109.0,40.0 109.0,62.0 109.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M109.0,40.0 C109.0,40.0 109.0,62.0 109.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M109.0,128.0 C109.0,150.0 109.0,169.5 109.0,189.0 C109.0,208.5 109.0,228.0 109.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M109.0,128.0 C109.0,150.0 109.0,169.5 109.0,189.0 C109.0,208.5 109.0,228.0 109.0,250.0"/>
+<rect class="fa-lbg" x="41.0" y="172.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="109.0" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="109.0" y="200.0" text-anchor="middle">/ sent_level = -1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M84.0,294.0 C84.0,316.0 84.0,334.9 84.0,353.8 C84.0,372.8 84.0,391.7 84.0,427.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M84.0,294.0 C84.0,316.0 84.0,334.9 84.0,353.8 C84.0,372.8 84.0,391.7 84.0,427.4"/>
+<rect class="fa-lbg" x="25.0" y="338.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="83.5" y="352.0" text-anchor="middle">[!target_picked]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M134.0,294.0 C272.0,316.0 272.0,327.0 272.0,334.2 C272.0,341.3 272.0,344.7 272.0,348.0 C272.0,351.3 272.0,354.7 272.0,364.8 C272.0,374.8 272.0,391.7 1331.0,427.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M134.0,294.0 C272.0,316.0 272.0,327.0 272.0,334.2 C272.0,341.3 272.0,344.7 272.0,348.0 C272.0,351.3 272.0,354.7 272.0,364.8 C272.0,374.8 272.0,391.7 1331.0,427.4"/>
+<rect class="fa-lbg" x="156.0" y="338.0" width="232" height="20" rx="4"/>
+<text class="fa-ac" x="272.0" y="352.0" text-anchor="middle">/ price = role_third + (gauge == …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1263.0,447.4 C1253.0,447.4 1250.0,448.4 1250.0,449.4 C1250.0,450.4 1253.0,451.4 1263.0,451.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1263.0,447.4 C1253.0,447.4 1250.0,448.4 1250.0,449.4 C1250.0,450.4 1253.0,451.4 1263.0,451.4"/>
+<rect class="fa-lbg" x="1098.0" y="432.4" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="1172.5" y="446.4" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="1172.5" y="460.4" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M1263.0,443.4 C1084.0,443.4 1081.0,446.4 1081.0,449.4 C1081.0,452.4 1084.0,455.4 1263.0,455.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1263.0,443.4 C1084.0,443.4 1081.0,446.4 1081.0,449.4 C1081.0,452.4 1084.0,455.4 1263.0,455.4"/>
+<rect class="fa-lbg" x="846.0" y="425.4" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="962.0" y="439.4" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="962.0" y="453.4" text-anchor="middle">[can_pay &amp;&amp; no_assassin]</text>
+<text class="fa-ac" x="962.0" y="467.4" text-anchor="middle">/ price = role_third + (gauge =… …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1263.0,439.4 C832.0,439.4 829.0,444.4 829.0,449.4 C829.0,454.4 832.0,459.4 1263.0,459.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1263.0,439.4 C832.0,439.4 829.0,444.4 829.0,449.4 C829.0,454.4 832.0,459.4 1263.0,459.4"/>
+<rect class="fa-lbg" x="594.0" y="432.4" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="710.0" y="446.4" text-anchor="middle">confirm</text>
+<text class="fa-ac" x="710.0" y="460.4" text-anchor="middle">/ price = role_third + (gauge == …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1263.0,435.4 C580.0,435.4 577.0,442.4 577.0,449.4 C577.0,456.4 580.0,463.4 1263.0,463.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1263.0,435.4 C580.0,435.4 577.0,442.4 577.0,449.4 C577.0,456.4 580.0,463.4 1263.0,463.4"/>
+<rect class="fa-lbg" x="425.0" y="432.4" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="499.5" y="446.4" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="499.5" y="460.4" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1331.0,471.4 C1331.0,495.4 1331.0,514.9 1331.0,534.4 C1331.0,553.9 1331.0,573.4 1331.0,595.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1331.0,471.4 C1331.0,495.4 1331.0,514.9 1331.0,534.4 C1331.0,553.9 1331.0,573.4 1331.0,595.4"/>
+<rect class="fa-lbg" x="1269.0" y="517.4" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="1330.5" y="531.4" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1330.5" y="545.4" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1263.0,431.4 C411.0,431.4 408.0,440.4 408.0,449.4 C408.0,458.4 411.0,467.4 1263.0,467.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1263.0,431.4 C411.0,431.4 408.0,440.4 408.0,449.4 C408.0,458.4 411.0,467.4 1263.0,467.4"/>
+<rect class="fa-lbg" x="173.0" y="432.4" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="289.0" y="446.4" text-anchor="middle">frame</text>
+<text class="fa-ac" x="289.0" y="460.4" text-anchor="middle">/ price = role_third + (gauge == …</text>
+</g>
+<circle class="fa-dot" cx="109" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="41" y="84" width="135" height="44" rx="22"/>
+<text x="108.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="pick">
+<rect x="34" y="250" width="150" height="44" rx="22"/>
+<text x="109" y="277" text-anchor="middle">Target picker</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="1263" y="427.3909090909091" width="135" height="44" rx="22"/>
+<text x="1330.5" y="454.3909090909091" text-anchor="middle">Dialog loop</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1279" y="595.3909090909091" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="1282.5" y="598.8909090909091" width="97" height="37" rx="18.5"/>
+<text x="1331" y="622.3909090909091" text-anchor="middle">Closed</text>
+</g>
+<g class="fa-state fa-final" data-id="aborted">
+<rect x="24" y="427.3909090909091" width="119" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="430.8909090909091" width="112" height="37" rx="18.5"/>
+<text x="83.5" y="454.3909090909091" text-anchor="middle">No target</text>
+</g>
+</g></svg>

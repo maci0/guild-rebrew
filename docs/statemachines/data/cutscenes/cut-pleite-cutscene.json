@@ -1,0 +1,221 @@
+{
+  "id": "cut-pleite-cutscene",
+  "title": "Bankruptcy scene (Pleite)",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Shows the ruin of a family that has run out of money. In single player games the game ends, in network games the property is dissolved.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c",
+      "function": "cut_RunPleiteCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e3020",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player game (bit 8 of the mode flags)."
+    },
+    {
+      "name": "game_over",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The game of this player is over."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Scene starts",
+      "doc": "The bankruptcy scene begins."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The current part of the scene has run its time."
+    },
+    {
+      "id": "right-click",
+      "label": "Right click",
+      "doc": "The player skips the rest of the scene."
+    },
+    {
+      "id": "read",
+      "label": "Message read",
+      "doc": "The player closes the message."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Before the scene",
+      "doc": "The family is bankrupt."
+    },
+    {
+      "id": "enter",
+      "label": "Ruined house",
+      "doc": "Six seconds under a dark sky."
+    },
+    {
+      "id": "speech-one",
+      "label": "First speech",
+      "doc": "A speaker comments on the ruin for sixteen seconds."
+    },
+    {
+      "id": "rain",
+      "label": "Rain",
+      "doc": "It begins to rain. Eleven seconds pass without words."
+    },
+    {
+      "id": "speech-two",
+      "label": "Second speech",
+      "doc": "The speaker finishes his comment in 24 seconds."
+    },
+    {
+      "id": "message",
+      "label": "Message",
+      "doc": "A message tells that the family is bankrupt. Network games use a text of their own."
+    },
+    {
+      "id": "menu",
+      "label": "Game over",
+      "kind": "final",
+      "doc": "The main menu appears."
+    },
+    {
+      "id": "dissolved",
+      "label": "Property dissolved",
+      "kind": "final",
+      "doc": "The family is gone, the other players go on."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "enter",
+      "event": "start",
+      "calls": [
+        "cut_StartSceneCutscene",
+        "evt_StartGfxScript"
+      ],
+      "src": "cut_RunPleiteCutscene.c:82",
+      "doc": "The scene opens."
+    },
+    {
+      "from": "enter",
+      "to": "speech-one",
+      "event": "step",
+      "calls": [
+        "d3snd_QueueSoundIfAllowed"
+      ],
+      "src": "cut_RunPleiteCutscene.c:89",
+      "doc": "The speaker begins."
+    },
+    {
+      "from": "speech-one",
+      "to": "rain",
+      "event": "step",
+      "calls": [
+        "d3_CreateSceneRain"
+      ],
+      "src": "cut_RunPleiteCutscene.c:95",
+      "doc": "The weather turns bad."
+    },
+    {
+      "from": "rain",
+      "to": "speech-two",
+      "event": "step",
+      "calls": [
+        "d3snd_QueueSoundIfAllowed"
+      ],
+      "src": "cut_RunPleiteCutscene.c:98",
+      "doc": "The speaker goes on."
+    },
+    {
+      "from": "speech-two",
+      "to": "message",
+      "event": "step",
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunPleiteCutscene.c:113",
+      "doc": "The scene is over."
+    },
+    {
+      "from": "enter",
+      "to": "message",
+      "event": "right-click",
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunPleiteCutscene.c:88",
+      "doc": "The player has seen enough."
+    },
+    {
+      "from": "speech-one",
+      "to": "message",
+      "event": "right-click",
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunPleiteCutscene.c:93",
+      "doc": "The player has seen enough."
+    },
+    {
+      "from": "rain",
+      "to": "message",
+      "event": "right-click",
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunPleiteCutscene.c:96",
+      "doc": "The player has seen enough."
+    },
+    {
+      "from": "speech-two",
+      "to": "message",
+      "event": "right-click",
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunPleiteCutscene.c:101",
+      "doc": "The player has seen enough."
+    },
+    {
+      "from": "message",
+      "to": "menu",
+      "event": "read",
+      "guard": "single",
+      "actions": [
+        "game_over = 1"
+      ],
+      "calls": [
+        "main_ExitToFrameHandler"
+      ],
+      "src": "cut_RunPleiteCutscene.c:127",
+      "doc": "The game is lost."
+    },
+    {
+      "from": "message",
+      "to": "dissolved",
+      "event": "read",
+      "actions": [
+        "game_over = 1"
+      ],
+      "calls": [
+        "gm_LiquidateEntityAssets"
+      ],
+      "src": "cut_RunPleiteCutscene.c:131",
+      "doc": "House and goods of the family are sold off."
+    }
+  ]
+}

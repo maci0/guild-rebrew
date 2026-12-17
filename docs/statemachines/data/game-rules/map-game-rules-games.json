@@ -1,0 +1,122 @@
+{
+  "id": "map-game-rules-games",
+  "title": "Tavern games",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
+      "function": "gm_StepCardGameRound",
+      "module": "GOLDDETL",
+      "va": "0x00495950",
+      "basis": "source"
+    },
+    {
+      "function": "gm_InitCardGame",
+      "file": "src/Develop/DieGildeAddOn/game/gm_InitCardGame.c",
+      "module": "GOLDTL",
+      "va": "0x004a6bb0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateDiceGameState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c",
+      "module": "GOLDTL",
+      "va": "0x00493000",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-card-game-round",
+      "label": "Card game round sequencer",
+      "doc": "The player sits down at a tavern game: Card game round sequencer."
+    },
+    {
+      "id": "to-card-game-session",
+      "label": "Tavern card game session",
+      "doc": "The player sits down at a tavern game: Tavern card game session."
+    },
+    {
+      "id": "to-dice-game-state",
+      "label": "Tavern dice game state",
+      "doc": "The player sits down at a tavern game: Tavern dice game state."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "card-game-round",
+      "label": "Card game round sequencer",
+      "doc": "Advances one round of the tavern card game. Each call runs the step for the current state and returns a flag word that tells the dialog what to do before the next call.",
+      "machine": "card-game-round"
+    },
+    {
+      "id": "card-game-session",
+      "label": "Tavern card game session",
+      "doc": "Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local player against two random guests and sets the stake, each round takes an ante, and gm_SettleCardGameRound pays the pot to the player on a win.",
+      "machine": "card-game-session"
+    },
+    {
+      "id": "dice-game-state",
+      "label": "Tavern dice game state",
+      "doc": "Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of gm_UpdateDiceGameState looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.",
+      "machine": "dice-game-state"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "card-game-round",
+      "event": "to-card-game-round",
+      "doc": "The player sits down at a tavern game."
+    },
+    {
+      "from": "card-game-round",
+      "to": "idle",
+      "event": "done",
+      "doc": "Card game round sequencer has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "card-game-session",
+      "event": "to-card-game-session",
+      "doc": "The player sits down at a tavern game."
+    },
+    {
+      "from": "card-game-session",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tavern card game session has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "dice-game-state",
+      "event": "to-dice-game-state",
+      "doc": "The player sits down at a tavern game."
+    },
+    {
+      "from": "dice-game-state",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tavern dice game state has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

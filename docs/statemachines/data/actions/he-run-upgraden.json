@@ -1,0 +1,232 @@
+{
+  "id": "he-run-upgraden",
+  "title": "Upgraden action: timed skill training of a character in a Gebaeude",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "kind": "fsm",
+  "summary": "Raises one skill byte of a character (offset +0xb0 + 0x80 in the entity record) in steps while the character trains in a Gebaeude. It re-runs every 30 minutes until the skill reaches 252 or the deadline at +0xb8 passes, then reports to the house and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunUpgraden.c",
+      "function": "he_RunUpgraden",
+      "module": "GOLDTL",
+      "va": "0x0057a3d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartUpgraden.c",
+      "function": "he_StartUpgraden",
+      "module": "GOLDTL",
+      "va": "0x0057a260",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "trainee_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) finds the character."
+    },
+    {
+      "name": "already_training",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character's current action (+0x17c) has kind 0x8f. Tested by he_StartUpgraden only."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Gebaeude at +0x10 resolves."
+    },
+    {
+      "name": "below_cap",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The skill byte is below 252."
+    },
+    {
+      "name": "before_deadline",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(gm_GameTime, +0xb8) < 0."
+    },
+    {
+      "name": "owner_muted",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_FindBuildingOwner returns an owner with bit 1 of +0x1b4 set; the final message is skipped."
+    },
+    {
+      "name": "gains",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Skill increments sent."
+    },
+    {
+      "name": "reported",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The completion message (text 0x1bc8, code 0x5f2, _NACHRICHTEN_HS_81) was posted."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartUpgraden()",
+      "doc": "Start handler call for a new record."
+    },
+    {
+      "id": "step",
+      "label": "Run handler call",
+      "doc": "One call of the Run function for this action record, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state := -1 or -2",
+      "doc": "Something outside the handler (a cancel command or a cm_SendSetHE(-1) from another step) ends the action early."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New record",
+      "doc": "A character has been sent to train a skill in a building and the order has not been checked yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Training",
+      "value": "0",
+      "doc": "The character is training in the building and the skill grows a little with every work period."
+    },
+    {
+      "id": "neg",
+      "label": "-1 / -2 End",
+      "value": "-1",
+      "doc": "The action was cancelled or told to end; the next handler call only cleans up."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action record is released and the action no longer exists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "s0",
+      "event": "start",
+      "guard": "trainee_found && !already_training && building_found",
+      "calls": [
+        "gm_QueryEntities",
+        "he_AssignActionSlot",
+        "gm_AddTime"
+      ],
+      "doc": "The training starts: the character is tied to the building and the training gets a time limit. +0x44, +0x52 and +0x60 = now. The character takes the action slot (with the object at +0xb4 when it is found in the building). Due = now + 30 minutes; deadline +0xb8 = due + 3 hours.",
+      "src": "he_StartUpgraden.c:25"
+    },
+    {
+      "from": "new",
+      "to": "freed",
+      "event": "start",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartUpgraden.c:49",
+      "doc": "The character is missing, already in training, or the building is gone, so no training starts."
+    },
+    {
+      "from": "s0",
+      "to": "neg",
+      "event": "cancel",
+      "src": "he_RunUpgraden.c:109",
+      "doc": "The action is cancelled from outside before it finished its work."
+    },
+    {
+      "from": "neg",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunUpgraden.c:115",
+      "doc": "A cancelled action is dropped without doing anything more."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "trainee_found && below_cap && before_deadline && !building_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunUpgraden.c:59",
+      "doc": "The building disappeared during training, so the training is dropped."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "trainee_found && below_cap && before_deadline",
+      "actions": [
+        "gains++"
+      ],
+      "calls": [
+        "gm_GetBuildingTechEffect",
+        "gm_CalcElapsedWorkMinutes",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime"
+      ],
+      "doc": "One training period: the skill rises by an amount that depends on time worked and the building's equipment, and less the higher the skill already is. Gain = (work minutes since +0x60 / 30 * 8) * (1 + tech effect 0xc / 100), divided by (1 + skill / 252) and capped so the skill does not pass 252. +0x52 and +0x60 = now, due = now + 30 minutes.",
+      "src": "he_RunUpgraden.c:72"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!building_found || !trainee_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunUpgraden.c:82",
+      "doc": "The character or the building is gone at the end, so the training is dropped without a report."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "reported = !owner_muted"
+      ],
+      "calls": [
+        "gm_FindBuildingOwner",
+        "gm_QueryEntities",
+        "gm_SetupEntityQuery",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The training is complete because the skill is at its maximum or the time limit ran out; the house is told and the character is free again. Training finished (cap reached or deadline passed): message to the house unless the owner mutes it or no jump target object is found, the character's action slot is cleared.",
+      "src": "he_RunUpgraden.c:106"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD 0x00571f30, GOLDTL 0x0057a3d0 and GOLDDETL 0x00560230. he_StartUpgraden is RELOC in GOLDTL 0x0057a260 and GOLDDETL 0x005600c0; no GOLD address is recorded for it.",
+    "Other state values return without effect."
+  ],
+  "subsystem": "actions"
+}

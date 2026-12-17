@@ -1,0 +1,245 @@
+{
+  "id": "lb-server-lobby-command-dispatch",
+  "title": "Server lobby request dispatch (command 0x5f)",
+  "level": 2,
+  "parent": "lobby-overview",
+  "subsystem": "lobby",
+  "kind": "dispatcher",
+  "summary": "While a connection is in the lobby, the server passes every packet of type 0x5f to lb_ExLobbyServerCommand. The dword at +0x10 selects one of seven lobby requests: player list, ready status, join, leave, record change, entry query and chat.",
+  "stateVar": "*(int*) (msg + 0x10)",
+  "sources": [
+    {
+      "function": "lb_ExLobbyServerCommand",
+      "module": "SERVER",
+      "va": "0x10014db0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "lb_ExPlayerlist",
+      "module": "SERVER",
+      "va": "0x100145e0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sub",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Request type, the dword at packet offset 0x10."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "0x5f packet from a lobby connection",
+      "doc": "srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (server.c:1355)."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The handler has sent its answers."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The server is waiting for the next lobby request from this player."
+    },
+    {
+      "id": "sub0",
+      "label": "0 player list",
+      "value": "0",
+      "doc": "A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:30-40). A sender that has not joined or is in the game gets a refusal."
+    },
+    {
+      "id": "sub1",
+      "label": "1 ready status",
+      "value": "1",
+      "doc": "A player ticks or clears its 'ready' box.",
+      "machine": "lb-player-ready-status"
+    },
+    {
+      "id": "sub2",
+      "label": "2 player has joined",
+      "value": "2",
+      "doc": "A newly connected player enters the lobby with its name and chosen colour slot.",
+      "machine": "lb-player-has-joined"
+    },
+    {
+      "id": "sub3",
+      "label": "3 leave lobby",
+      "value": "3",
+      "doc": "A player leaves the lobby. If it is the host, the session ends for everybody.",
+      "machine": "lb-leave-lobby"
+    },
+    {
+      "id": "sub4",
+      "label": "4 player record",
+      "value": "4",
+      "doc": "A player changes its own lobby entry, for example its colour slot or name.",
+      "machine": "lb-player-record-broadcast"
+    },
+    {
+      "id": "sub5",
+      "label": "5 entity sync",
+      "value": "5",
+      "doc": "A client asks for the current lobby entry of one player.",
+      "machine": "lb-entity-sync"
+    },
+    {
+      "id": "sub6",
+      "label": "6 chat or routed message",
+      "value": "6",
+      "doc": "A player sends a chat line, either to everybody or as a whisper to one player.",
+      "machine": "lb-route-command"
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown sub command",
+      "doc": "The request type is not one of the seven the server knows. It is ignored and the handler reports 1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "sub0",
+      "event": "request",
+      "guard": "sub == 0",
+      "doc": "A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:30-40). A sender that has not joined or is in the game gets a refusal.",
+      "src": "lobbycommands.c:533"
+    },
+    {
+      "from": "sub0",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:533"
+    },
+    {
+      "from": "idle",
+      "to": "sub1",
+      "event": "request",
+      "guard": "sub == 1",
+      "doc": "A player ticks or clears its 'ready' box.",
+      "src": "lobbycommands.c:535"
+    },
+    {
+      "from": "sub1",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:535"
+    },
+    {
+      "from": "idle",
+      "to": "sub2",
+      "event": "request",
+      "guard": "sub == 2",
+      "doc": "A newly connected player enters the lobby with its name and chosen colour slot.",
+      "src": "lobbycommands.c:537"
+    },
+    {
+      "from": "sub2",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:537"
+    },
+    {
+      "from": "idle",
+      "to": "sub3",
+      "event": "request",
+      "guard": "sub == 3",
+      "doc": "A player leaves the lobby. If it is the host, the session ends for everybody.",
+      "src": "lobbycommands.c:539"
+    },
+    {
+      "from": "sub3",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:539"
+    },
+    {
+      "from": "idle",
+      "to": "sub4",
+      "event": "request",
+      "guard": "sub == 4",
+      "doc": "A player changes its own lobby entry, for example its colour slot or name.",
+      "src": "lobbycommands.c:541"
+    },
+    {
+      "from": "sub4",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:541"
+    },
+    {
+      "from": "idle",
+      "to": "sub5",
+      "event": "request",
+      "guard": "sub == 5",
+      "doc": "A client asks for the current lobby entry of one player.",
+      "src": "lobbycommands.c:543"
+    },
+    {
+      "from": "sub5",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:543"
+    },
+    {
+      "from": "idle",
+      "to": "sub6",
+      "event": "request",
+      "guard": "sub == 6",
+      "doc": "A player sends a chat line, either to everybody or as a whisper to one player.",
+      "src": "lobbycommands.c:545"
+    },
+    {
+      "from": "sub6",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:545"
+    },
+    {
+      "from": "idle",
+      "to": "unknown",
+      "event": "request",
+      "guard": "sub > 6",
+      "doc": "A lobby packet with an unknown request type, from a newer or broken client.",
+      "src": "lobbycommands.c:547"
+    },
+    {
+      "from": "unknown",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:547"
+    }
+  ],
+  "notes": [
+    "The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1352-1355). A return of -1 means a send failed and ends srv_LoadBuf with -1.",
+    "Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lobbycommands.c:527-530, not in SERVERDE).",
+    "Clients receive the answers as command 0x5f and apply them in d3_ApplyLobbySceneUpdate, see lb-client-lobby-update-dispatch.",
+    "During the game the server's command table maps 0x5f to a no-op, so lobby requests have no effect after the start."
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "id": "runtime-vfs-dir-node-lifecycle",
+  "title": "Directory node lifecycle",
+  "level": 4,
+  "parent": "runtime-vfs-mount-path",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "A directory node collects its files in a linked list of pending entries while the tree is scanned. vfs_FinishFiles turns the list into a table sorted by name and marks the node loaded. Lookups use binary search and only see loaded nodes.",
+  "stateVar": "dir->loaded",
+  "sources": [
+    {
+      "function": "vfs_GetSubDir",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042e5a0",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_FindFile",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042e690",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_AddFile",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042e740",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "vfs_FinishFiles",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042ee50",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_RemoveFile",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042fe60",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_FreeDirs",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042fc50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "name_known",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The name given to the call already exists in this directory."
+    },
+    {
+      "name": "entry_is_loose",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The found entry is a file on disk (source == 0), not an archive member."
+    },
+    {
+      "name": "pending",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Entries in the pending list (dir->items)."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "dir->count: entries in the sorted table."
+    },
+    {
+      "name": "found",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "vfs_FindFile returned an entry."
+    },
+    {
+      "name": "removed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "vfs_RemoveFile dropped the entry and asked the C runtime to delete the file."
+    }
+  ],
+  "events": [
+    {
+      "id": "get-subdir",
+      "label": "vfs_GetSubDir(name, parent)",
+      "doc": "The scan needs the node for a folder or archive name."
+    },
+    {
+      "id": "add-file",
+      "label": "vfs_AddFile(name, dir, ...)",
+      "doc": "The scan, or a file opened for writing, enters a file name."
+    },
+    {
+      "id": "finish",
+      "label": "vfs_FinishFiles(dir, recurse)",
+      "doc": "End of the scan, or a new directory created for a written file."
+    },
+    {
+      "id": "find-file",
+      "label": "vfs_FindFile(name, dir, ...)",
+      "doc": "A path lookup reaches this directory."
+    },
+    {
+      "id": "remove-file",
+      "label": "vfs_RemoveFile(path, root)",
+      "doc": "Game code deletes a file, for example a save game."
+    },
+    {
+      "id": "free-dirs",
+      "label": "vfs_FreeDirs(node)",
+      "doc": "The file system is unmounted."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No node",
+      "doc": "The folder or archive has not been seen yet, or the tree was freed."
+    },
+    {
+      "id": "pending",
+      "label": "Collecting entries",
+      "value": "loaded == 0",
+      "doc": "Files found by the scan are appended to a list. The directory is invisible to lookups until it is finished."
+    },
+    {
+      "id": "loaded",
+      "label": "Sorted and searchable",
+      "value": "loaded != 0",
+      "doc": "The directory has a name sorted file table. Game code can find, add and remove files in it.",
+      "machine": "runtime-vfs-file-entry-override"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "pending",
+      "event": "get-subdir",
+      "actions": [
+        "pending = 0",
+        "count = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "First mention of this folder or archive: an empty node is appended to the parent's child list.",
+      "src": "vfs.c:250"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "get-subdir",
+      "doc": "The folder was already seen in this scan, for example as a folder on disk and as an archive of the same name. Both feed the same node.",
+      "src": "vfs.c:246"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "get-subdir",
+      "doc": "A later lookup of the same name returns the existing node.",
+      "src": "vfs.c:246"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "add-file",
+      "guard": "name_known",
+      "calls": [
+        "vfs_GetDirPath",
+        "sprintf"
+      ],
+      "doc": "The same file name was already collected from another source. A \"vfs: name collision\" text is formatted and the override rule decides which copy is kept.",
+      "src": "0x0042eaf7"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "add-file",
+      "actions": [
+        "pending++"
+      ],
+      "calls": [
+        "m_PoolAlloc"
+      ],
+      "doc": "A new file name is appended to the pending list with its source, date and archive number.",
+      "src": "0x0042eca0"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "find-file",
+      "actions": [
+        "found = 0"
+      ],
+      "doc": "A directory that is still collecting cannot be searched, so the lookup finds nothing here.",
+      "src": "vfs.c:317"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "remove-file",
+      "actions": [
+        "removed = 0"
+      ],
+      "doc": "Nothing can be found in an unfinished directory, so nothing is removed.",
+      "src": "vfs.c:1463"
+    },
+    {
+      "from": "pending",
+      "to": "loaded",
+      "event": "finish",
+      "actions": [
+        "count = pending",
+        "pending = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_pool_free",
+        "qsort"
+      ],
+      "doc": "The pending list is copied into one block that holds the table and the names, the list items go back to the pool and the table is sorted by name.",
+      "src": "vfs.c:669"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "finish",
+      "doc": "Finishing a directory twice changes nothing.",
+      "src": "vfs.c:669"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "add-file",
+      "guard": "name_known && count > 0",
+      "doc": "The name exists in the table. The override rule decides whether the entry now points at the new copy.",
+      "src": "0x0042ea0b"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "add-file",
+      "actions": [
+        "count++"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_FreeTracked"
+      ],
+      "doc": "A new name is inserted at its sorted position. The table is rebuilt in a new block one entry larger and the old block freed.",
+      "src": "0x0042e862"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "find-file",
+      "actions": [
+        "found = name_known && count > 0"
+      ],
+      "calls": [
+        "bsearch"
+      ],
+      "doc": "Binary search over the sorted table. With the recurse option the search continues in child directories.",
+      "src": "vfs.c:318"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "remove-file",
+      "guard": "name_known && count > 0 && entry_is_loose",
+      "actions": [
+        "count--",
+        "removed = 1"
+      ],
+      "calls": [
+        "vfs_GetFilePath",
+        "remove",
+        "m_FreeTracked"
+      ],
+      "doc": "A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk.",
+      "src": "vfs.c:1466"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "remove-file",
+      "actions": [
+        "removed = 0"
+      ],
+      "doc": "The file is unknown or lives inside an archive. Archive members cannot be deleted.",
+      "src": "vfs.c:1478"
+    },
+    {
+      "from": "pending",
+      "to": "absent",
+      "event": "free-dirs",
+      "actions": [
+        "pending = 0",
+        "count = 0"
+      ],
+      "calls": [
+        "m_pool_free",
+        "m_FreeTracked"
+      ],
+      "doc": "Unmount: pending entries go back to the pool and the node is freed together with its children and siblings.",
+      "src": "vfs.c:1379"
+    },
+    {
+      "from": "loaded",
+      "to": "absent",
+      "event": "free-dirs",
+      "actions": [
+        "pending = 0",
+        "count = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Unmount: the file table and the node are freed together with its children and siblings.",
+      "src": "vfs.c:1383"
+    }
+  ],
+  "notes": [
+    "vfs_AddFile is NEAR_MATCHING. Its branches were checked in the native code: lookup call 0x0042e76d, sorted insert 0x0042e862, first entry of an empty table 0x0042e9a4, pending list walk 0x0042ea5c, pool allocations 0x0042eaa0 and 0x0042eca0.",
+    "The sort uses vfs_CompareFilesNoCase when the flag given to vfs_init is nonzero and vfs_CompareFiles otherwise (vfs.c:659).",
+    "The collision text is only logged in SERVER builds. The client formats it and drops it."
+  ]
+}

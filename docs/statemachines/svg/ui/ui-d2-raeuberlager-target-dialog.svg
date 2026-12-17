@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1217 684" width="1217" height="684" role="img" aria-labelledby="t d" data-machine="ui-d2-raeuberlager-target-dialog" data-body="0 74 1217 610">
+<title id="t">Raeuberlager (robber camp) Schutzgeld order dialog</title><desc id="d">The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\RAEUBERLAGER\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three of them with a message box. In the loop the first list item sends the action packet and closes, the second item or a right click closes without sending.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1217" height="684" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Raeuberlager (robber camp) Schutzgeld order dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="592.5" y2="66"/><line class="fa-rule" x1="624.5" y1="66" x2="1193" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="608.5" cy="66.0" r="7"/><circle cx="608.5" cy="66.0" r="2.4"/><line x1="615.5" y1="66.0" x2="618.5" y2="66.0"/><line x1="613.4" y1="70.9" x2="615.6" y2="73.1"/><line x1="608.5" y1="73.0" x2="608.5" y2="76.0"/><line x1="603.6" y1="70.9" x2="601.4" y2="73.1"/><line x1="601.5" y1="66.0" x2="598.5" y2="66.0"/><line x1="603.6" y1="61.1" x2="601.4" y2="58.9"/><line x1="608.5" y1="59.0" x2="608.5" y2="56.0"/><line x1="613.4" y1="61.1" x2="615.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M319.0,128.0 C319.0,150.0 319.0,169.5 319.0,189.0 C319.0,208.5 319.0,228.0 319.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,128.0 C319.0,150.0 319.0,169.5 319.0,189.0 C319.0,208.5 319.0,228.0 319.0,250.0"/>
+<rect class="fa-lbg" x="267.0" y="172.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="319.0" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="319.0" y="200.0" text-anchor="middle">/ msgbox = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M299.0,294.0 C191.0,323.0 191.0,337.5 191.0,350.8 C191.0,364.2 191.0,376.3 191.0,391.5 C191.0,406.8 191.0,425.0 191.0,454.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M299.0,294.0 C191.0,323.0 191.0,337.5 191.0,350.8 C191.0,364.2 191.0,376.3 191.0,391.5 C191.0,406.8 191.0,425.0 191.0,454.0"/>
+<rect class="fa-lbg" x="142.0" y="364.0" width="98" height="20" rx="4"/>
+<text class="fa-gd" x="191.0" y="378.0" text-anchor="middle">[!has_object]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M319.0,294.0 C319.0,323.0 319.0,341.3 319.0,356.5 C319.0,371.7 319.0,383.8 319.0,397.2 C319.0,410.5 319.0,425.0 214.0,454.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,294.0 C319.0,323.0 319.0,341.3 319.0,356.5 C319.0,371.7 319.0,383.8 319.0,397.2 C319.0,410.5 319.0,425.0 214.0,454.0"/>
+<rect class="fa-lbg" x="254.0" y="357.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="319.0" y="371.0" text-anchor="middle">[already_targeted]</text>
+<text class="fa-ac" x="319.0" y="385.0" text-anchor="middle">/ msgbox = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M338.0,294.0 C457.0,323.0 457.0,337.5 457.0,348.4 C457.0,359.3 457.0,366.7 457.0,374.0 C457.0,381.3 457.0,388.7 457.0,399.6 C457.0,410.5 457.0,425.0 236.0,454.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M338.0,294.0 C457.0,323.0 457.0,337.5 457.0,348.4 C457.0,359.3 457.0,366.7 457.0,374.0 C457.0,381.3 457.0,388.7 457.0,399.6 C457.0,410.5 457.0,425.0 236.0,454.0"/>
+<rect class="fa-lbg" x="398.0" y="357.0" width="117" height="34" rx="4"/>
+<text class="fa-gd" x="456.5" y="371.0" text-anchor="middle">[!any_slot_flag]</text>
+<text class="fa-ac" x="456.5" y="385.0" text-anchor="middle">/ msgbox = 2</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M279.0,294.0 C76.0,323.0 76.0,337.5 76.0,348.4 C76.0,359.3 76.0,366.7 76.0,374.0 C76.0,381.3 76.0,388.7 76.0,399.6 C76.0,410.5 76.0,425.0 169.0,454.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M279.0,294.0 C76.0,323.0 76.0,337.5 76.0,348.4 C76.0,359.3 76.0,366.7 76.0,374.0 C76.0,381.3 76.0,388.7 76.0,399.6 C76.0,410.5 76.0,425.0 169.0,454.0"/>
+<rect class="fa-lbg" x="24.0" y="357.0" width="104" height="34" rx="4"/>
+<text class="fa-gd" x="76.0" y="371.0" text-anchor="middle">[!action_free]</text>
+<text class="fa-ac" x="76.0" y="385.0" text-anchor="middle">/ msgbox = 3</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M358.0,294.0 C358.0,294.0 742.0,323.0 1126.0,352.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M358.0,294.0 C358.0,294.0 742.0,323.0 1126.0,352.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1058.0,371.6 C1048.0,371.6 1045.0,372.8 1045.0,374.0 C1045.0,375.2 1048.0,376.4 1058.0,376.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1058.0,371.6 C1048.0,371.6 1045.0,372.8 1045.0,374.0 C1045.0,375.2 1048.0,376.4 1058.0,376.4"/>
+<rect class="fa-lbg" x="893.0" y="357.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="967.5" y="371.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="967.5" y="385.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1058.0,366.7 C879.0,366.7 876.0,370.3 876.0,374.0 C876.0,377.7 879.0,381.3 1058.0,381.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1058.0,366.7 C879.0,366.7 876.0,370.3 876.0,374.0 C876.0,377.7 879.0,381.3 1058.0,381.3"/>
+<rect class="fa-lbg" x="782.0" y="357.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="827.5" y="371.0" text-anchor="middle">click-item1</text>
+<text class="fa-ac" x="827.5" y="385.0" text-anchor="middle">/ sent = 1 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1058.0,361.8 C768.0,361.8 765.0,367.9 765.0,374.0 C765.0,380.1 768.0,386.2 1058.0,386.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1058.0,361.8 C768.0,361.8 765.0,367.9 765.0,374.0 C765.0,380.1 768.0,386.2 1058.0,386.2"/>
+<rect class="fa-lbg" x="613.0" y="357.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="687.5" y="371.0" text-anchor="middle">click-item2</text>
+<text class="fa-ac" x="687.5" y="385.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1126.0,396.0 C1126.0,425.0 1126.0,448.8 1126.0,472.5 C1126.0,496.3 1126.0,520.0 1126.0,542.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1126.0,396.0 C1126.0,425.0 1126.0,448.8 1126.0,472.5 C1126.0,496.3 1126.0,520.0 1126.0,542.0"/>
+<rect class="fa-lbg" x="1064.0" y="459.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="1125.5" y="473.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1125.5" y="487.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1058.0,356.9 C599.0,356.9 596.0,365.4 596.0,374.0 C596.0,382.6 599.0,391.1 1058.0,391.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1058.0,356.9 C599.0,356.9 596.0,365.4 596.0,374.0 C596.0,382.6 599.0,391.1 1058.0,391.1"/>
+<rect class="fa-lbg" x="545.0" y="364.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="569.0" y="378.0" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="319" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="251" y="84" width="135" height="44" rx="22"/>
+<text x="318.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="precheck">
+<rect x="259" y="250" width="119" height="44" rx="22"/>
+<text x="318.5" y="277" text-anchor="middle">Prechecks</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="1058" y="352" width="135" height="44" rx="22"/>
+<text x="1125.5" y="379" text-anchor="middle">Dialog loop</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1074" y="542" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="1077.5" y="545.5" width="97" height="37" rx="18.5"/>
+<text x="1126" y="569" text-anchor="middle">Closed</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="147" y="454" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="150.5" y="457.5" width="104" height="37" rx="18.5"/>
+<text x="202.5" y="481" text-anchor="middle">Rejected</text>
+</g>
+</g></svg>

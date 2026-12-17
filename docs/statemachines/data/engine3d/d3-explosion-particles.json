@@ -1,0 +1,95 @@
+{
+  "id": "d3-explosion-particles",
+  "title": "Explosion fragment track",
+  "level": 4,
+  "parent": "d3-particle-effect-lifecycle",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "d3_UpdateExplosionParticles moves the fragments of an explosion outward along stored directions for a fixed duration. Progress runs from 0 to 1 over the duration; after that the callback returns 0 and the effect is freed.",
+  "sources": [
+    {
+      "function": "d3_UpdateExplosionParticles",
+      "file": "src/Develop/Units/d3/d3_UpdateExplosionParticles.c",
+      "module": "GOLDTL",
+      "va": "0x00417bf0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 200,
+      "doc": "Game ticks since the start time of the track."
+    },
+    {
+      "name": "duration",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 1,
+      "max": 200,
+      "doc": "Length of the explosion in ticks."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value; 0 frees the effect."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateExplosionParticles(track, tick)",
+      "doc": "Per frame callback."
+    }
+  ],
+  "initial": "expanding",
+  "states": [
+    {
+      "id": "expanding",
+      "label": "Expanding",
+      "doc": "Fragments fly outward from the blast point and are lifted by the track's vertical lift, scaled by progress."
+    },
+    {
+      "id": "done",
+      "label": "Burned out",
+      "doc": "The duration is over. The explosion is no longer drawn and its effect object is released.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "expanding",
+      "to": "expanding",
+      "event": "update",
+      "guard": "elapsed < duration",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The blast is still running: every fragment is placed at start plus direction times progress.",
+      "src": "d3_UpdateExplosionParticles.c:48"
+    },
+    {
+      "from": "expanding",
+      "to": "done",
+      "event": "update",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The current tick has reached start time plus duration, which ends the explosion.",
+      "src": "d3_UpdateExplosionParticles.c:59"
+    }
+  ],
+  "notes": [
+    "GOLD 0x00415f30 and GOLDDETL 0x004159f0 are RELOC twins; the GOLD struct has a different field order (see the #if at line 26).",
+    "Positions are only written while progress lies in 0..1 (line 48); how progress is eased is in lines 36 to 47."
+  ]
+}

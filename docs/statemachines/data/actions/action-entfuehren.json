@@ -1,0 +1,393 @@
+{
+  "id": "action-entfuehren",
+  "title": "Entfuehren (kidnapping) action, kind 0x3c",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs a kidnapping by up to 8 henchmen (entity ids at +0x8c). State 0 sends them to the staging building (+0xb0), state 1 waits until all of them are there, state 2 rolls the attempt against the victim (+0xac) and either locks the victim into the hideout building (+0xb4) and spawns the hostage action 0x3d, or hurts the henchmen. Any failed lookup writes -1, and the -1 / -2 handler sends the henchmen home and frees the record. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunEntfuehren.c",
+      "function": "he_RunEntfuehren",
+      "module": "GOLDTL",
+      "va": "0x00568ed0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c",
+      "function": "he_StartEntfuehren",
+      "module": "GOLDTL",
+      "va": "0x00568df0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "start_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartEntfuehren: another kind 0x3c action has the same hideout (+0xb4) or victim (+0xac), or the hideout already holds a hostage (building +0x65 != -1), or the victim is already a hostage (entity +0x1b1 != 0)."
+    },
+    {
+      "name": "staging_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 0: gm_StartFilteredEntitySearch(1, 1, +0xb0) and gm_SetupEntityQuery both succeed. State 1: gm_SearchTable67(+0xb0) succeeds."
+    },
+    {
+      "name": "all_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 1: every listed henchman that has a character instance passes gm_IsEntityAtBuilding for the staging building."
+    },
+    {
+      "name": "lookups_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: victim (+0xac), the house entity of the acting dynasty and the hideout building (+0xb4) were all found."
+    },
+    {
+      "name": "victim_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 2: victim byte +0x1b1 is nonzero (already a hostage)."
+    },
+    {
+      "name": "victim_protected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 2: gm_HasActiveSpecialObject(victim, 0x17c) is nonzero."
+    },
+    {
+      "name": "roll_success",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: (tech effect 0xf * 0.01 + 1.0) * ((count * 0.1 + 1.0) * average henchman byte +0x83) / victim byte +0x83 > gm_RandomFloat01() + 0.5."
+    },
+    {
+      "name": "cell_occupied",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 2: hideout building field +0x65 is not -1."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "running",
+        "1": "victim kidnapped, action 0x3d queued",
+        "2": "attempt failed, henchmen hurt",
+        "3": "aborted"
+      },
+      "doc": "Outcome of the action."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartEntfuehren(action)",
+      "doc": "Start handler, runs once when the action is registered."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunEntfuehren(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run. action_state is 0."
+    },
+    {
+      "id": "s0",
+      "label": "0 Send henchmen",
+      "value": "0",
+      "doc": "Assigns each henchman to this action and starts movement to the staging building."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for arrival",
+      "value": "1",
+      "doc": "Polls every 10 minutes until all henchmen are at the staging building."
+    },
+    {
+      "id": "s2",
+      "label": "2 Attempt",
+      "value": "2",
+      "doc": "One call resolves the kidnapping."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "Abort path. The next call cancels the henchmen's character actions, walks them to the staging building entrance when it still exists, releases their action slots and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The kidnapping is over. A kidnapped victim is now handled by the hostage action 0x3d. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "cancelled",
+      "event": "start",
+      "guard": "start_blocked",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (lines 32 and 36), then sets +0x52 to now + 1 second.",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
+      ],
+      "src": "he_StartEntfuehren.c:32"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "guard": "!start_blocked",
+      "doc": "The kidnapping is on and the henchmen leave in a moment. Sets +0x52 to now + 1 second (gm_AddTime(t, 0, 0, 1)).",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_StartEntfuehren.c:38"
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!staging_found",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "Staging building (line 101) or its entry query (line 106) missing.",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_SetupEntityQuery"
+      ],
+      "src": "he_RunEntfuehren.c:101"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "staging_found",
+      "doc": "For each id at +0x8c that is not -1: he_AssignActionSlot(0, 0, entity index, action), cancel its actions, ch_StartMovement to the staging building with tag \"Entfuehren\". Next call at now + 30 minutes.",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "src": "he_RunEntfuehren.c:130"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!staging_found",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "src": "he_RunEntfuehren.c:135",
+      "doc": "The staging building disappeared while the henchmen were walking, so the kidnapping is aborted."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "staging_found && !all_arrived",
+      "doc": "A henchman is not there yet: next call at now + 10 minutes.",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "src": "he_RunEntfuehren.c:156"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "staging_found && all_arrived",
+      "doc": "Next call at now + 1 second.",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "src": "he_RunEntfuehren.c:152"
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!lookups_ok",
+      "actions": [
+        "result = 3"
+      ],
+      "src": "he_RunEntfuehren.c:318",
+      "doc": "The victim, the acting dynasty or the hideout building no longer exists, so the kidnapping is aborted."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "lookups_ok && victim_held",
+      "actions": [
+        "result = 3"
+      ],
+      "src": "he_RunEntfuehren.c:166",
+      "doc": "The victim is already held as a hostage, so the kidnapping is aborted before the henchmen move."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "lookups_ok && !victim_held && victim_protected",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "Henchmen were already sent to the hideout. If the acting dynasty is a player (entity_state 6 or 7) it gets text 0xff4 with message kind 0x5fa.",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_GetBuildingTechEffect",
+        "gm_RandomFloat01",
+        "gm_HasActiveSpecialObject",
+        "he_PostEntityMessage"
+      ],
+      "src": "he_RunEntfuehren.c:201"
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "lookups_ok && !victim_held && !victim_protected && roll_success && cell_occupied",
+      "actions": [
+        "result = 3"
+      ],
+      "src": "he_RunEntfuehren.c:206",
+      "doc": "The roll succeeded but the hideout already holds a hostage, so the kidnapping is aborted without a message."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "lookups_ok && !victim_held && !victim_protected && roll_success && !cell_occupied",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "Moves the victim into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts texts 0x19bc (kidnapper), 0x19be (victim) and 0x19c0 (other players), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (line 315).",
+      "calls": [
+        "cm_RequestChrMoveToUniverse",
+        "he_MessageBoxQuickjump",
+        "he_PostEntityMessage",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "cm_SendBlockCharacter",
+        "cm_SendCopyEntityData",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunEntfuehren.c:256"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "lookups_ok && !victim_held && !victim_protected && !roll_success",
+      "actions": [
+        "result = 2"
+      ],
+      "doc": "Posts texts 0x19bd (kidnapper) and 0x19bf (victim), applies a health loss of gm_RandomMod(max) * 0.7 + max * 0.5 to each henchman (max is the float at entity +0x1c), releases their slots and frees the record (line 315).",
+      "calls": [
+        "he_PostEntityMessage",
+        "gm_RandomMod",
+        "gm_ApplyEntityHealthDelta",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunEntfuehren.c:274"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunEntfuehren.c:351",
+      "doc": "Abort cleanup: the henchmen drop what they do, walk back to the staging building when it still exists, lose their link to this action, and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "The kidnapping is called off before the henchmen leave. Other code writes -1 or -2.",
+      "src": "he_RunEntfuehren.c:320"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "The kidnapping is called off while the henchmen gather. Other code writes -1 or -2; the next call sends them back and releases them.",
+      "src": "he_RunEntfuehren.c:320"
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "cancel",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "The kidnapping is called off just before the attempt, so the victim stays free. Other code writes -1 or -2.",
+      "src": "he_RunEntfuehren.c:320"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 is NEAR_MATCHING with the same size (2088 bytes); it was not disassembled.",
+    "The header comment in he_RunEntfuehren.c that speaks of a trade window does not describe this code.",
+    "The queued kind 0x3d action is action-entfuehrung-hostage.",
+    "-2 is never written by this function or its start handler; the cancel event covers external writers of -1 and -2."
+  ]
+}

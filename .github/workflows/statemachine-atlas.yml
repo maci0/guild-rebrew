@@ -1,0 +1,64 @@
+name: State machine atlas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/statemachines/**
+      - tools/fsm-atlas/**
+      - src/Develop/**
+      - rebrew-functions.toml
+      - .github/workflows/statemachine-atlas.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/fsm-atlas
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: tools/fsm-atlas/.bun-version
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun test
+      - name: Check definitions and coverage ledger
+        run: bun run check
+      - name: Build docs and site
+        run: bun run build
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: tools/fsm-atlas/dist
+      - name: Committed docs match the definitions
+        run: |
+          git diff --stat --exit-code -- ../../docs/statemachines ||
+            echo "::warning::docs/statemachines is out of date: run 'bun run build' in tools/fsm-atlas and commit the result"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

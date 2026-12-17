@@ -1,0 +1,230 @@
+{
+  "id": "action-lager-erweitern",
+  "title": "Lager erweitern (warehouse extension) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs the Lager erweitern (extend warehouse) action. After one setup call it adds one capacity unit to the warehouse object every 15 minutes until the counter at +0xb0 runs out, then reports completion to the owning house and frees the record. Kind 0x13 is HE_LAGER_ERWEITERN (extend the warehouse) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunLagerErweitern.c",
+      "function": "he_RunLagerErweitern",
+      "module": "GOLDTL",
+      "va": "0x0055ffe0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0: the next update time has passed."
+    },
+    {
+      "name": "lager_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById found the warehouse object named by +0xac."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0x10) found the building. Only read when the counter reaches 0."
+    },
+    {
+      "name": "owner_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building owner exists and bit 0 of its +0x1b4 byte is set. Selects message 0x60b instead of 0x606."
+    },
+    {
+      "name": "steps_left",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "doc": "f_b0 (+0xb0): remaining capacity units. The start value is set by the code that creates the action; 3 is a simulator default."
+    },
+    {
+      "name": "message_id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1542": "0x606",
+        "1547": "0x60b"
+      },
+      "doc": "Text id passed to he_MessageBoxQuickjump when the extension completes."
+    },
+    {
+      "name": "units_added",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of +1 attribute changes sent for the warehouse object (field +0xe)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunLagerErweitern(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Start",
+      "value": "0",
+      "doc": "First call only advances the state."
+    },
+    {
+      "id": "s1",
+      "label": "1 Extending",
+      "value": "1",
+      "doc": "Waits for the time at +0x52, then adds one unit per interval."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "States 0xffffffff and 0xfffffffe are set from outside this function. The next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The warehouse extension is complete or was dropped. he_FreeAction released the record."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "src": "he_RunLagerErweitern.c:39",
+      "doc": "The first scheduler call only arms the action; building work starts on the next call."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!due",
+      "doc": "Next update time not reached.",
+      "src": "he_RunLagerErweitern.c:51"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "due && !lager_found",
+      "doc": "Reports \"he_RunLagerErweitern():Wrong LagerID...\" and frees the action.",
+      "calls": [
+        "gm_ResolveEntityById",
+        "ReportClientMessage",
+        "he_FreeAction"
+      ],
+      "src": "he_RunLagerErweitern.c:112"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "due && lager_found && steps_left > 1",
+      "actions": [
+        "steps_left--",
+        "units_added++"
+      ],
+      "doc": "The warehouse grows by one capacity unit and the extension continues. The next unit follows 15 minutes after the current game time: gm_AddTime(t, 0, 0xf, 0).",
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime"
+      ],
+      "src": "he_RunLagerErweitern.c:106"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "due && lager_found && steps_left <= 1 && building_found",
+      "actions": [
+        "steps_left--",
+        "units_added++",
+        "message_id = owner_flag ? 0x60b : 0x606"
+      ],
+      "doc": "Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action.",
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindBuildingOwner",
+        "gm_FindBuildingPrimarySlot",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "src": "he_RunLagerErweitern.c:66"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "due && lager_found && steps_left <= 1 && !building_found",
+      "actions": [
+        "steps_left--",
+        "units_added++"
+      ],
+      "doc": "Last unit, building not found: frees the action without a message.",
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "gm_StartFilteredEntitySearch",
+        "he_FreeAction"
+      ],
+      "src": "he_RunLagerErweitern.c:117"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunLagerErweitern.c:46",
+      "doc": "A cancelled extension is dropped without a message and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state (not in this file).",
+      "src": "he_RunLagerErweitern.c:44"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state (not in this file).",
+      "src": "he_RunLagerErweitern.c:44"
+    }
+  ],
+  "notes": [
+    "The code that writes -1 or -2 into action_state is outside this function; the cancel event stands for it.",
+    "GOLD 0x00557dc0 and GOLDDETL 0x005461b0 are the same function with status RELOC."
+  ]
+}

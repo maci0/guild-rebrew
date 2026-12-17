@@ -1,0 +1,153 @@
+{
+  "id": "ui-d2-kanone-fire-input",
+  "title": "Kanone (cannon) fire trigger",
+  "level": 3,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the cannon to be at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.",
+  "stateVar": "cannon->f_7c",
+  "sources": [
+    {
+      "function": "d2_CheckKanoneFireInput",
+      "file": "src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c",
+      "module": "GOLDTL",
+      "va": "0x00587f90",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateCannonAimCamera",
+      "file": "src/Develop/Units/d3/d3_UpdateCannonAimCamera.c",
+      "module": "GOLDTL",
+      "va": "0x00587a50",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "moving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cannon field +0x20 is above 0.01. The barrel is still moving."
+    },
+    {
+      "name": "fire_clicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is the fire control (+0xb8)."
+    },
+    {
+      "name": "key_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_KanoneFireKeyPending."
+    },
+    {
+      "name": "recoil_over",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Shot time (+0x78) plus 0x54 is not above the cannon clock (+0x6c)."
+    },
+    {
+      "name": "shots",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Shots released."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "d2_CheckKanoneFireInput(cannon)",
+      "doc": "The cannon screen asks once per frame whether the player fired."
+    },
+    {
+      "id": "aim-update",
+      "label": "d3_UpdateCannonAimCamera(cannon)",
+      "doc": "The cannon camera update runs once per frame and also tracks the recoil time."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "0 Ready to fire",
+      "value": "0",
+      "doc": "The cannon is loaded. A fire command is accepted once the barrel stands still."
+    },
+    {
+      "id": "fired",
+      "label": "1 Shot under way",
+      "value": "1",
+      "doc": "The cannon has fired. Further fire commands are ignored during the recoil."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "check",
+      "guard": "moving",
+      "doc": "The barrel is still turning or tilting, so the cannon may not fire. A pending key stays pending.",
+      "src": "d2_CheckKanoneFireInput.c:11"
+    },
+    {
+      "from": "ready",
+      "to": "fired",
+      "event": "check",
+      "guard": "fire_clicked || key_pending",
+      "actions": [
+        "shots++"
+      ],
+      "doc": "The player fires with the button or the key. The shot time is stamped, the pending key is cleared and the caller launches the ball (d2_FireKanone).",
+      "src": "d2_CheckKanoneFireInput.c:12"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "check",
+      "doc": "The player gives no fire command, so the loaded cannon waits.",
+      "src": "d2_CheckKanoneFireInput.c:25"
+    },
+    {
+      "from": "fired",
+      "to": "fired",
+      "event": "check",
+      "doc": "A shot is under way, so the trigger does nothing.",
+      "src": "d2_CheckKanoneFireInput.c:11"
+    },
+    {
+      "from": "fired",
+      "to": "ready",
+      "event": "aim-update",
+      "guard": "recoil_over",
+      "doc": "0x54 clock units after the shot the cannon is ready again and the barrel returns to its rest position.",
+      "src": "0x00587db4"
+    },
+    {
+      "from": "fired",
+      "to": "fired",
+      "event": "aim-update",
+      "doc": "The recoil is still running.",
+      "src": "0x00587da6"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "aim-update",
+      "doc": "While ready the camera update only refreshes the aim matrices.",
+      "src": "0x00587d8c"
+    }
+  ],
+  "notes": [
+    "d2_CheckKanoneFireInput is RELOC in GOLD (0x0057f8e0), GOLDDETL (0x0056dc50) and GOLDTL.",
+    "The reset of field +0x7c is in d3_UpdateCannonAimCamera (SIZE_MISMATCH in all editions, GOLDTL 0x00587a50). The GOLDTL listing was read for that part only: flag test at 0x00587d87, compare of +0x78 plus 0x54 with +0x6c at 0x00587da4, flag and shot time cleared at 0x00587db4 and 0x00587db7. The rest of that function was not read.",
+    "No writer that sets d2_KanoneFireKeyPending was found in the C sources. The key that sets it is unknown.",
+    "The unit of the cannon clock (+0x6c) was not established."
+  ]
+}

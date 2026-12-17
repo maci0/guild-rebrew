@@ -1,0 +1,116 @@
+{
+  "id": "ai-meister-trade-price-latch",
+  "title": "Meister trade pricing latch (f_1b4 bit 0x200)",
+  "level": 4,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "flags",
+  "summary": "Bit 0x200 of the Meister entity field +0x1b4 limits the trade pricing pass to one run per odd game hour. ai_MeisterTrade and ai_MeisterTradeAllgemein test it on every call, set it while the hour is odd and clear it on an even hour.",
+  "stateVar": "o->f_1b4 & 0x200",
+  "sources": [
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_MeisterTradeAllgemein",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c",
+      "module": "GOLDTL",
+      "va": "0x0048b220",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_GameTimeHour (0x7f4c04). The test is hour % 2."
+    },
+    {
+      "name": "priced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The pricing pass ran in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "trade call",
+      "doc": "One call of ai_MeisterTrade or ai_MeisterTradeAllgemein for this Meister."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Bit clear",
+      "value": "0",
+      "doc": "No pricing has run in the current odd hour, or the hour is even. The next odd hour may price."
+    },
+    {
+      "id": "set",
+      "label": "Bit set",
+      "value": "0x200",
+      "doc": "The pricing pass already ran in the current odd hour."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "call",
+      "guard": "hour % 2 == 1",
+      "actions": [
+        "priced = 1"
+      ],
+      "doc": "Odd hour and bit clear: the pricing pass runs, then the bit is set.",
+      "src": "0x00489eaf"
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "call",
+      "actions": [
+        "priced = 0"
+      ],
+      "doc": "Even hour: the bit is cleared again.",
+      "src": "0x00489ebd"
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "call",
+      "guard": "hour % 2 == 1",
+      "actions": [
+        "priced = 0"
+      ],
+      "doc": "Odd hour and bit set: the pricing pass is skipped.",
+      "src": "0x00489b48"
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "call",
+      "actions": [
+        "priced = 0"
+      ],
+      "src": "0x00489ebd",
+      "doc": "Even hour: the latch is released so that the next odd hour prices again."
+    }
+  ],
+  "notes": [
+    "ai_MeisterTradeAllgemein has the same logic: hour test at 0x48b2a8, bit test at 0x48b2b7, set at 0x48b5d2, clear at 0x48b5e6.",
+    "No other reader or writer of bit 0x200 of +0x1b4 was found in the reconstructed sources. ai_BuyStallGoods uses bit 0x400 of the same field, see ai-buy-stall-goods-hour-latch."
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "id": "ai-run-social-methods",
+  "title": "Run: social attacks and office powers (thin wrappers)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Six run routines that only forward to an executor and translate its yes or no into their method id: Drohen (threaten, 0x28), Pamphlete (0x29), Anschwaerzen (denounce, 0x2a), Beleidigen (insult, 0x2b), Erpressen (blackmail, 0x2c) and Use Amt (office power, 0x27). Pamphlete and Anschwaerzen also set a cooldown bit on the character.",
+  "sources": [
+    {
+      "function": "ai_RunDrohen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunDrohen.c",
+      "module": "GOLDTL",
+      "va": "0x0049ca60",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunPamphlete",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunPamphlete.c",
+      "module": "GOLDTL",
+      "va": "0x0049ccb0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunAnschwaerzen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunAnschwaerzen.c",
+      "module": "GOLDTL",
+      "va": "0x0049ce90",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunBeleidigen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBeleidigen.c",
+      "module": "GOLDTL",
+      "va": "0x0049d010",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunErpressen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunErpressen.c",
+      "module": "GOLDTL",
+      "va": "0x0049d160",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseAmt",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseAmt.c",
+      "module": "GOLDTL",
+      "va": "0x0049c7e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "exec_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The executor (aip_Exec..., ai_DispatchPrivilege or ai_ExecuteAmtAction) returned nonzero."
+    },
+    {
+      "name": "flags_1e8",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Cooldown bits set on the character at +0x1e8 by these routines."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Executed method id or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "run-drohen",
+      "label": "ai_RunDrohen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-pamphlete",
+      "label": "ai_RunPamphlete()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-anschwaerzen",
+      "label": "ai_RunAnschwaerzen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-beleidigen",
+      "label": "ai_RunBeleidigen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-erpressen",
+      "label": "ai_RunErpressen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-use-amt",
+      "label": "ai_RunUseAmt()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "done",
+      "label": "Deed done",
+      "doc": "The executor accepted the request; the target will feel the effect.",
+      "machine": "ai-social-cooldown-flags"
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "doc": "The executor returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-drohen",
+      "guard": "exec_ok",
+      "actions": [
+        "ret = 0x28"
+      ],
+      "calls": [
+        "aip_ExecDrohen"
+      ],
+      "returns": "0x28",
+      "doc": "The character threatens (Drohen) the chosen person.",
+      "src": "ai_RunDrohen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "run-drohen",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "aip_ExecDrohen"
+      ],
+      "returns": "0",
+      "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
+      "src": "ai_RunDrohen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-pamphlete",
+      "guard": "exec_ok",
+      "actions": [
+        "ret = 0x29",
+        "flags_1e8 |= 0x100"
+      ],
+      "calls": [
+        "aip_ExecPamphlet",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x29",
+      "doc": "The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once.",
+      "src": "ai_RunPamphlete.c:11"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "run-pamphlete",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "aip_ExecPamphlet"
+      ],
+      "returns": "0",
+      "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
+      "src": "ai_RunPamphlete.c:11"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-anschwaerzen",
+      "guard": "exec_ok",
+      "actions": [
+        "ret = 0x2a",
+        "flags_1e8 |= 0x200"
+      ],
+      "calls": [
+        "aip_ExecAnschwaerzen",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x2a",
+      "doc": "The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once.",
+      "src": "ai_RunAnschwaerzen.c:9"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "run-anschwaerzen",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "aip_ExecAnschwaerzen"
+      ],
+      "returns": "0",
+      "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
+      "src": "ai_RunAnschwaerzen.c:9"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-beleidigen",
+      "guard": "exec_ok",
+      "actions": [
+        "ret = 0x2b"
+      ],
+      "calls": [
+        "ai_DispatchPrivilege"
+      ],
+      "returns": "0x2b",
+      "doc": "The character insults (Beleidigen) the chosen person in public, using privilege 8.",
+      "src": "ai_RunBeleidigen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "run-beleidigen",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_DispatchPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
+      "src": "ai_RunBeleidigen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-erpressen",
+      "guard": "exec_ok",
+      "actions": [
+        "ret = 0x2c"
+      ],
+      "calls": [
+        "ai_DispatchPrivilege"
+      ],
+      "returns": "0x2c",
+      "doc": "The character blackmails (Erpressen) the chosen person, using privilege 4.",
+      "src": "ai_RunErpressen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "run-erpressen",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_DispatchPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
+      "src": "ai_RunErpressen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "run-use-amt",
+      "guard": "exec_ok",
+      "actions": [
+        "ret = 0x27"
+      ],
+      "calls": [
+        "ai_ExecuteAmtAction"
+      ],
+      "returns": "0x27",
+      "doc": "The office holder uses a power of its office (Amt).",
+      "src": "ai_RunUseAmt.c:8"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "run-use-amt",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_ExecuteAmtAction"
+      ],
+      "returns": "0",
+      "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
+      "src": "ai_RunUseAmt.c:8"
+    }
+  ],
+  "notes": [
+    "Beleidigen and Erpressen go through ai-privilege-dispatch, Use Amt through ai-amt-action-dispatch.",
+    "aip_ExecDrohen, aip_ExecPamphlet and aip_ExecAnschwaerzen are not covered by this machine."
+  ]
+}

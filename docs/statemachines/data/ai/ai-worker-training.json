@@ -1,0 +1,328 @@
+{
+  "id": "ai-worker-training",
+  "title": "Meister sends workers to training",
+  "level": 3,
+  "parent": "ai-meister-upkeep",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "A workshop master decides once per round whether its idle workers should train. Two flagging routines mark them (bit 0x10 of the worker's f_1b4) when talents are weak, and ai_DispatchWorkerRecovery turns the marks of guards, thieves and robbers into training actions (Trainieren, kind 0x16), at most two at a time. Despite the 'recovery', 'food' and 'rest' names in the reconstruction, the bytes tested are talent levels that the action raises up to 252.",
+  "stateVar": "meister->f_1c8 & 4, worker->f_1b4 & 0x10",
+  "sources": [
+    {
+      "function": "ai_FlagIdleWorkersForRecovery",
+      "file": "src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c",
+      "module": "GOLDTL",
+      "va": "0x004888a0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_FlagWorkerTrainingNeeded",
+      "file": "src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c",
+      "module": "GOLDTL",
+      "va": "0x00488a20",
+      "basis": "source"
+    },
+    {
+      "function": "ai_DispatchWorkerRecovery",
+      "file": "src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c",
+      "module": "GOLDTL",
+      "va": "0x00488c00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "checked",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1c8 bit 4 of the master: the decision was already made this round."
+    },
+    {
+      "name": "weak",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A worker of the building has a tested talent byte below 168 (of 252)."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 64,
+      "doc": "gm_RandomMod(0x80).",
+      "min": 0,
+      "max": 127
+    },
+    {
+      "name": "idle",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Workers who may be marked: free ones, and for the production routine also those producing (4) or searching raw materials (0x8c).",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "marked",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Workers carrying bit 0x10 of f_1b4: chosen for training.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "training",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Workers with a running training action 0x16.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "second_weaker",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Talent byte +0x83 is below talent byte +0x82, so talent 3 is trained instead of talent 2."
+    },
+    {
+      "name": "talent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Talent index in the last training request, 0 for none.",
+      "values": {
+        "0": "none",
+        "2": "2, byte +0x82",
+        "3": "3, byte +0x83"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "flag-fighters",
+      "label": "ai_FlagIdleWorkersForRecovery(meister)",
+      "doc": "Upkeep pass of guard, thief and robber masters."
+    },
+    {
+      "id": "flag-producers",
+      "label": "ai_FlagWorkerTrainingNeeded(meister)",
+      "doc": "Called from ai_PlanMasterProduction for the graveyard."
+    },
+    {
+      "id": "dispatch",
+      "label": "ai_DispatchWorkerRecovery(meister)",
+      "doc": "Upkeep pass of guard, thief and robber masters, after flagging."
+    },
+    {
+      "id": "trained",
+      "label": "a training action ended",
+      "doc": "A worker finished its action 0x16."
+    },
+    {
+      "id": "round-change",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "A new round (game year turn) begins."
+    }
+  ],
+  "initial": "undecided",
+  "states": [
+    {
+      "id": "undecided",
+      "label": "Not decided yet",
+      "doc": "The master has not yet judged its workers in this round."
+    },
+    {
+      "id": "decided",
+      "label": "Decision made",
+      "doc": "Bit 4 of the master's f_1c8 is set. Marked workers wait to be sent."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "decided",
+      "to": "undecided",
+      "event": "round-change",
+      "actions": [
+        "checked = 0"
+      ],
+      "doc": "The new round clears the latch; the master judges its workers again.",
+      "src": "gm_RunRoundUpdate.c:110"
+    },
+    {
+      "from": "decided",
+      "to": "decided",
+      "event": "flag-fighters",
+      "guard": "checked",
+      "doc": "The master already judged its workers.",
+      "src": "ai_FlagIdleWorkersForRecovery.c:33"
+    },
+    {
+      "from": "undecided",
+      "to": "decided",
+      "event": "flag-fighters",
+      "guard": "weak && roll < 0x20",
+      "actions": [
+        "checked = 1"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "A fighter is poorly trained, but in one of four cases the master lets it pass.",
+      "src": "ai_FlagIdleWorkersForRecovery.c:47"
+    },
+    {
+      "from": "undecided",
+      "to": "decided",
+      "event": "flag-fighters",
+      "actions": [
+        "checked = 1",
+        "marked = idle"
+      ],
+      "doc": "All idle fighters are chosen for training.",
+      "src": "ai_FlagIdleWorkersForRecovery.c:54"
+    },
+    {
+      "from": "decided",
+      "to": "decided",
+      "event": "flag-producers",
+      "guard": "checked",
+      "doc": "The master already judged its workers.",
+      "src": "ai_FlagWorkerTrainingNeeded.c:34"
+    },
+    {
+      "from": "undecided",
+      "to": "decided",
+      "event": "flag-producers",
+      "guard": "weak && roll < 0x60",
+      "actions": [
+        "checked = 1"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "A worker is poorly trained, but in three of four cases the master keeps everyone working.",
+      "src": "ai_FlagWorkerTrainingNeeded.c:51"
+    },
+    {
+      "from": "undecided",
+      "to": "decided",
+      "event": "flag-producers",
+      "actions": [
+        "checked = 1",
+        "marked = idle"
+      ],
+      "doc": "All free or producing workers are chosen for training.",
+      "src": "ai_FlagWorkerTrainingNeeded.c:60"
+    },
+    {
+      "from": "undecided",
+      "to": "undecided",
+      "event": "dispatch",
+      "guard": "training >= 2",
+      "actions": [
+        "talent = 0"
+      ],
+      "doc": "Two workers are already training; nobody else may leave.",
+      "src": "ai_DispatchWorkerRecovery.c:103"
+    },
+    {
+      "from": "undecided",
+      "to": "undecided",
+      "event": "dispatch",
+      "guard": "marked > 0",
+      "actions": [
+        "talent = second_weaker ? 3 : 2",
+        "marked = max(0, marked - (2 - training))",
+        "training = 2"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13).",
+      "src": "ai_DispatchWorkerRecovery.c:129"
+    },
+    {
+      "from": "undecided",
+      "to": "undecided",
+      "event": "dispatch",
+      "actions": [
+        "talent = 0"
+      ],
+      "doc": "Nobody is chosen; nothing is sent.",
+      "src": "ai_DispatchWorkerRecovery.c:129"
+    },
+    {
+      "from": "undecided",
+      "to": "undecided",
+      "event": "trained",
+      "guard": "training > 0",
+      "actions": [
+        "training--"
+      ],
+      "doc": "A worker has finished training and is free for work again, which makes room for the next one.",
+      "src": "ai_DispatchWorkerRecovery.c:94"
+    },
+    {
+      "from": "decided",
+      "to": "decided",
+      "event": "dispatch",
+      "guard": "training >= 2",
+      "actions": [
+        "talent = 0"
+      ],
+      "doc": "Two workers are already training; nobody else may leave.",
+      "src": "ai_DispatchWorkerRecovery.c:103"
+    },
+    {
+      "from": "decided",
+      "to": "decided",
+      "event": "dispatch",
+      "guard": "marked > 0",
+      "actions": [
+        "talent = second_weaker ? 3 : 2",
+        "marked = max(0, marked - (2 - training))",
+        "training = 2"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Chosen workers who stand idle at the workshop start training the weaker of their two talents, until two are training. The place is object 0x60 in a thieves' den (category 4) or 0x145 in a guard house (category 0x13).",
+      "src": "ai_DispatchWorkerRecovery.c:129"
+    },
+    {
+      "from": "decided",
+      "to": "decided",
+      "event": "dispatch",
+      "actions": [
+        "talent = 0"
+      ],
+      "doc": "Nobody is chosen; nothing is sent.",
+      "src": "ai_DispatchWorkerRecovery.c:129"
+    },
+    {
+      "from": "decided",
+      "to": "decided",
+      "event": "trained",
+      "guard": "training > 0",
+      "actions": [
+        "training--"
+      ],
+      "doc": "A worker has finished training and is free for work again, which makes room for the next marked one.",
+      "src": "ai_DispatchWorkerRecovery.c:94"
+    }
+  ],
+  "notes": [
+    "That the bytes are talents follows from the handler of kind 0x16 (actions/he-run-trainieren-skill): it raises the byte at +0x80 plus the requested index, capped at 252. The names of talents 1 to 4 were not established.",
+    "When no weak worker was found the code tests the talent bytes of table index 768, one past the last slot (ai_FlagIdleWorkersForRecovery.c:50, ai_FlagWorkerTrainingNeeded.c:54), and may return 0 after a random test. Both functions are RELOC matched, so the out of range read is original. The model leaves this branch out.",
+    "ai_FlagIdleWorkersForRecovery tests +0x82 and +0x83; ai_FlagWorkerTrainingNeeded tests +0x81, +0x82 and +0x84. Workers chosen by the second routine are sent by ai_SendAction0x8f with action 0x8f, not by ai_DispatchWorkerRecovery.",
+    "The mark is removed when the worker is next seen with a running action 0x16. The model removes it when the request is sent, and treats one marked worker as if two had been sent.",
+    "ai_DispatchWorkerRecovery also sets bit 4 of f_1c8 on each worker it sends (ai_DispatchWorkerRecovery.c:160), which keeps the worker from being chosen again in the same round.",
+    "The thief master calls ai_FlagIdleWorkersForRecovery only when its building holds object 0x60 (ai_CalcMeisterDiebe.c:166)."
+  ]
+}

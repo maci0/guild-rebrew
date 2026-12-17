@@ -1,0 +1,272 @@
+{
+  "id": "gm-objekt-query-iterator",
+  "title": "gm_ff_Objekt object query iterator",
+  "level": 3,
+  "parent": "gm-objekt-lifecycle",
+  "subsystem": "game-core",
+  "kind": "fsm",
+  "summary": "One global iterator over object records. gm_ff_Objekt (client twin gm_QueryEntities) resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.",
+  "stateVar": "gm_QueryCursor, gm_QueryActive",
+  "sources": [
+    {
+      "function": "gm_ff_Objekt",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10016460",
+      "basis": "source"
+    },
+    {
+      "function": "gm_NextEntityQueryMatch",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502850",
+      "basis": "source"
+    },
+    {
+      "function": "gm_NextQueryItemMatch",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_table",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lpObjektePROT is loaded."
+    },
+    {
+      "name": "list_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The container list head passed in is 0."
+    },
+    {
+      "name": "scan_array",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Tag 7 present: walk the whole instance array instead of a sibling list."
+    },
+    {
+      "name": "children",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Tag 6 present: descend into child lists."
+    },
+    {
+      "name": "more",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A further record passes the filters before the walk ends."
+    },
+    {
+      "name": "active",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryActive: set by start, cleared by the first step."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a record pointer is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "gm_ff_Objekt(list, n, tags...)",
+      "doc": "Some game code looks something up in an inventory, for example how much of a good a store holds."
+    },
+    {
+      "id": "next",
+      "label": "gm_NextEntityQueryMatch()",
+      "doc": "The same code asks for the next object of the lookup."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No query",
+      "doc": "No object search has run yet. gm_QueryCursor is 0 after program start."
+    },
+    {
+      "id": "armed",
+      "label": "Filters set, first step pending",
+      "doc": "The search conditions are set and the first object is about to be tested. gm_QueryActive = 1, visited count 0, traversal depth 0.",
+      "kind": "choice",
+      "machine": "gm-objekt-query-filter-args"
+    },
+    {
+      "id": "stale",
+      "label": "Armed on old cursor",
+      "doc": "Start with an empty list returns 0 before the cursor is written. gm_QueryActive stays 1 and the cursor keeps the value of the previous query."
+    },
+    {
+      "id": "matched",
+      "label": "Match returned",
+      "doc": "The cursor already points past the returned record.",
+      "machine": "gm-objekt-query-traversal"
+    },
+    {
+      "id": "exhausted",
+      "label": "End of walk",
+      "doc": "Cursor is 0 (list walk) or the visited count reached gm_ActiveObjectCount (array walk)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "start",
+      "guard": "!has_table",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Nothing is written. Shown as idle for simplicity.",
+      "src": "spiel.c:1879"
+    },
+    {
+      "from": "*",
+      "to": "stale",
+      "event": "start",
+      "guard": "scan_array && children",
+      "actions": [
+        "active = 1",
+        "ret = 0"
+      ],
+      "doc": "Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset.",
+      "src": "spiel.c:1936"
+    },
+    {
+      "from": "*",
+      "to": "stale",
+      "event": "start",
+      "guard": "list_empty && !scan_array",
+      "actions": [
+        "active = 1",
+        "ret = 0"
+      ],
+      "doc": "The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code.",
+      "src": "spiel.c:1950"
+    },
+    {
+      "from": "*",
+      "to": "armed",
+      "event": "start",
+      "actions": [
+        "active = 1"
+      ],
+      "doc": "With tag 7 the cursor is the base of lpObjekteINST.",
+      "src": "spiel.c:1954"
+    },
+    {
+      "from": "armed",
+      "to": "matched",
+      "guard": "more",
+      "actions": [
+        "active = 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_NextEntityQueryMatch"
+      ],
+      "doc": "The first object that passes the filters is handed to the caller.",
+      "src": "spiel.c:1955"
+    },
+    {
+      "from": "armed",
+      "to": "exhausted",
+      "guard": "!more",
+      "actions": [
+        "active = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_NextEntityQueryMatch"
+      ],
+      "doc": "Nothing in the container passes the filters.",
+      "src": "spiel.c:1955"
+    },
+    {
+      "from": "stale",
+      "to": "matched",
+      "event": "next",
+      "guard": "more",
+      "actions": [
+        "active = 0",
+        "ret = 1"
+      ],
+      "doc": "Continues from the previous query's cursor with the new filters.",
+      "src": "spiel.c:1615"
+    },
+    {
+      "from": "stale",
+      "to": "exhausted",
+      "event": "next",
+      "guard": "!more",
+      "actions": [
+        "active = 0",
+        "ret = 0"
+      ],
+      "doc": "Nothing passes the filters from the old position on.",
+      "src": "spiel.c:1612"
+    },
+    {
+      "from": "matched",
+      "to": "matched",
+      "event": "next",
+      "guard": "more",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The next matching object is handed to the caller.",
+      "src": "spiel.c:1624"
+    },
+    {
+      "from": "matched",
+      "to": "exhausted",
+      "event": "next",
+      "guard": "!more",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No further object matches, the lookup is over.",
+      "src": "spiel.c:1716"
+    },
+    {
+      "from": "exhausted",
+      "to": "exhausted",
+      "event": "next",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The search is over and finds no further object.",
+      "src": "spiel.c:1612"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No lookup is running, so there is nothing to return.",
+      "src": "spiel.c:1612"
+    }
+  ],
+  "notes": [
+    "Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.",
+    "The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.",
+    "gm_NextQueryItemMatch (spiel.c:1722) is a second iterator over the same globals that returns on the first match without advancing past it. It has no row in functions.tsv and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.",
+    "The client twin of gm_ff_Objekt is gm_QueryEntities (gm_QueryEntities.c, GOLDTL 0x00502cd0). It was not compared line by line here."
+  ]
+}

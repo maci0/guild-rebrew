@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 683 710" width="683" height="710" role="img" aria-labelledby="t d" data-machine="action-schutzgeld-answer" data-body="0 74 683 636">
+<title id="t">Schutzgeld answer field (f_b8)</title><desc id="d">The answer to a protection money demand, kept in f_b8 of the Schutzgeld action record. State 2 of the action writes it for computer owners, the owner's dialog action writes it for human owners, and state 3 and 4 read it. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="683" height="710" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · actions · 5 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Schutzgeld answer field (f_b8)</text>
+<line class="fa-rule" x1="24" y1="66" x2="325.5" y2="66"/><line class="fa-rule" x1="357.5" y1="66" x2="659" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="341.5" cy="66.0" r="7"/><circle cx="341.5" cy="66.0" r="2.4"/><line x1="348.5" y1="66.0" x2="351.5" y2="66.0"/><line x1="346.4" y1="70.9" x2="348.6" y2="73.1"/><line x1="341.5" y1="73.0" x2="341.5" y2="76.0"/><line x1="336.6" y1="70.9" x2="334.4" y2="73.1"/><line x1="334.5" y1="66.0" x2="331.5" y2="66.0"/><line x1="336.6" y1="61.1" x2="334.4" y2="58.9"/><line x1="341.5" y1="59.0" x2="341.5" y2="56.0"/><line x1="346.4" y1="61.1" x2="348.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M319.0,128.0 C319.0,150.0 319.0,166.0 319.0,182.0 C319.0,198.0 319.0,214.0 319.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,128.0 C319.0,150.0 319.0,166.0 319.0,182.0 C319.0,198.0 319.0,214.0 319.0,236.0"/>
+<rect class="fa-lbg" x="298.0" y="172.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="318.5" y="186.0" text-anchor="middle">init</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M337.0,280.0 C451.0,309.0 451.0,323.5 451.0,335.4 C451.0,347.3 451.0,356.7 451.0,368.3 C451.0,380.0 451.0,394.0 451.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M337.0,280.0 C451.0,309.0 451.0,323.5 451.0,335.4 C451.0,347.3 451.0,356.7 451.0,368.3 C451.0,380.0 451.0,394.0 451.0,416.0"/>
+<rect class="fa-lbg" x="383.0" y="338.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="451.0" y="352.0" text-anchor="middle">demand-npc</text>
+<text class="fa-gd" x="451.0" y="366.0" text-anchor="middle">[already_protected]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M300.0,280.0 C175.0,309.0 175.0,323.5 175.0,335.4 C175.0,347.3 175.0,356.7 175.0,366.0 C175.0,375.3 175.0,384.7 175.0,404.0 C175.0,423.3 175.0,452.7 175.0,472.7 C175.0,492.7 175.0,503.3 175.0,516.7 C175.0,530.0 175.0,546.0 175.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,280.0 C175.0,309.0 175.0,323.5 175.0,335.4 C175.0,347.3 175.0,356.7 175.0,366.0 C175.0,375.3 175.0,384.7 175.0,404.0 C175.0,423.3 175.0,452.7 175.0,472.7 C175.0,492.7 175.0,503.3 175.0,516.7 C175.0,530.0 175.0,546.0 175.0,568.0"/>
+<rect class="fa-lbg" x="123.0" y="421.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="175.0" y="435.0" text-anchor="middle">demand-npc</text>
+<text class="fa-gd" x="175.0" y="449.0" text-anchor="middle">[npc_gives_in]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M282.0,280.0 C67.0,309.0 67.0,323.5 67.0,335.4 C67.0,347.3 67.0,356.7 67.0,366.0 C67.0,375.3 67.0,384.7 67.0,404.0 C67.0,423.3 67.0,452.7 67.0,470.8 C67.0,489.0 67.0,496.0 67.0,503.0 C67.0,510.0 67.0,517.0 67.0,526.0 C67.0,535.0 67.0,546.0 149.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M282.0,280.0 C67.0,309.0 67.0,323.5 67.0,335.4 C67.0,347.3 67.0,356.7 67.0,366.0 C67.0,375.3 67.0,384.7 67.0,404.0 C67.0,423.3 67.0,452.7 67.0,470.8 C67.0,489.0 67.0,496.0 67.0,503.0 C67.0,510.0 67.0,517.0 67.0,526.0 C67.0,535.0 67.0,546.0 149.0,568.0"/>
+<rect class="fa-lbg" x="24.0" y="421.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="66.5" y="435.0" text-anchor="middle">demand-npc</text>
+<text class="fa-gd" x="66.5" y="449.0" text-anchor="middle">[coin == 1]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M356.0,280.0 C619.0,309.0 619.0,323.5 619.0,335.4 C619.0,347.3 619.0,356.7 619.0,366.0 C619.0,375.3 619.0,384.7 619.0,404.0 C619.0,423.3 619.0,452.7 619.0,470.8 C619.0,489.0 619.0,496.0 619.0,503.0 C619.0,510.0 619.0,517.0 619.0,526.0 C619.0,535.0 619.0,546.0 490.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M356.0,280.0 C619.0,309.0 619.0,323.5 619.0,335.4 C619.0,347.3 619.0,356.7 619.0,366.0 C619.0,375.3 619.0,384.7 619.0,404.0 C619.0,423.3 619.0,452.7 619.0,470.8 C619.0,489.0 619.0,496.0 619.0,503.0 C619.0,510.0 619.0,517.0 619.0,526.0 C619.0,535.0 619.0,546.0 490.0,568.0"/>
+<rect class="fa-lbg" x="578.0" y="428.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="618.5" y="442.0" text-anchor="middle">demand-npc</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M319.0,280.0 C319.0,309.0 319.0,324.8 319.0,337.9 C319.0,351.0 319.0,361.5 319.0,372.2 C319.0,383.0 319.0,394.0 354.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,280.0 C319.0,309.0 319.0,324.8 319.0,337.9 C319.0,351.0 319.0,361.5 319.0,372.2 C319.0,383.0 319.0,394.0 354.0,416.0"/>
+<rect class="fa-lbg" x="268.0" y="345.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="318.5" y="359.0" text-anchor="middle">demand-player</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M354.0,460.0 C239.0,482.0 239.0,493.0 239.0,500.2 C239.0,507.3 239.0,510.7 239.0,514.0 C239.0,517.3 239.0,520.7 239.0,527.8 C239.0,535.0 239.0,546.0 201.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M354.0,460.0 C239.0,482.0 239.0,493.0 239.0,500.2 C239.0,507.3 239.0,510.7 239.0,514.0 C239.0,517.3 239.0,520.7 239.0,527.8 C239.0,535.0 239.0,546.0 201.0,568.0"/>
+<rect class="fa-lbg" x="198.0" y="504.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="238.5" y="518.0" text-anchor="middle">dialog-pay</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M451.0,460.0 C451.0,482.0 451.0,498.0 451.0,514.0 C451.0,530.0 451.0,546.0 451.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M451.0,460.0 C451.0,482.0 451.0,498.0 451.0,514.0 C451.0,530.0 451.0,546.0 451.0,568.0"/>
+<rect class="fa-lbg" x="400.0" y="504.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="450.5" y="518.0" text-anchor="middle">dialog-refuse</text>
+</g>
+<circle class="fa-dot" cx="319" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="236" y="84" width="166" height="44" rx="22"/>
+<text x="319" y="111" text-anchor="middle">Not initialised</text>
+</g>
+<g class="fa-state" data-id="unset">
+<rect x="263" y="236" width="111" height="44" rx="22"/>
+<text x="318.5" y="263" text-anchor="middle">-1 Unset</text>
+</g>
+<g class="fa-state" data-id="b0">
+<rect x="411" y="568" width="119" height="44" rx="22"/>
+<text x="470.5" y="595" text-anchor="middle">0 Refused</text>
+</g>
+<g class="fa-state" data-id="b1">
+<rect x="123" y="568" width="104" height="44" rx="22"/>
+<text x="175" y="595" text-anchor="middle">1 Pays</text>
+</g>
+<g class="fa-state" data-id="b2">
+<rect x="257" y="416" width="291" height="44" rx="22"/>
+<text x="402.5" y="443" text-anchor="middle">2 No answer / already protected</text>
+</g>
+</g></svg>

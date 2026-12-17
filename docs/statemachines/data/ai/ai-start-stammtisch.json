@@ -1,0 +1,393 @@
+{
+  "id": "ai-start-stammtisch",
+  "title": "AI method 0x35 Stammtisch (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Pick callback of computer player method 0x35: the regulars' table (Stammtisch) in a tavern (building type 0x37 with object 0x12d). The entity is either seated at one of up to four sampled tables or not. Seated, it may leave ('leav') or stay ('noop') depending on the mean favor towards the other members. Not seated, it may join ('join') a table with a free seat.",
+  "stateVar": "membership in the four seat ids at object 0x12d +0x1c",
+  "sources": [
+    {
+      "function": "ai_StartStammtisch",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c",
+      "module": "GOLDTL",
+      "va": "0x0049f290",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag_25",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x2000000 of entity+0x1c8."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "tables",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of foreign taverns with a table object found in the stepped scan (at most 4)."
+    },
+    {
+      "name": "free_table",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the sampled tables has a seat id of -1."
+    },
+    {
+      "name": "others",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 3,
+      "doc": "Seated: number of other members that resolve."
+    },
+    {
+      "name": "favor_pct",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "doc": "Seated: mean favor towards the other members as a percentage (sum / (others * 100) * 100)."
+    },
+    {
+      "name": "rnd_pct",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "gm_RandomFloat01() * 100."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4)."
+    },
+    {
+      "name": "seated",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity id is one of the seat ids of a sampled table."
+    },
+    {
+      "name": "op",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1785686382": "'join' 0x6a6f696e",
+        "1818583414": "'leav' 0x6c656176",
+        "1852796784": "'noop' 0x6e6f6f70"
+      },
+      "doc": "Operation code written to out+8."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartStammtisch: 0x35 or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartStammtisch()",
+      "doc": "ai_SelectEntityMethod calls the pick callback."
+    },
+    {
+      "id": "server-join",
+      "label": "Join applied",
+      "doc": "The run callback and the server put the entity id into a seat. Outside this function."
+    },
+    {
+      "id": "server-leave",
+      "label": "Leave applied",
+      "doc": "The server clears the seat. Outside this function."
+    }
+  ],
+  "initial": "away",
+  "states": [
+    {
+      "id": "away",
+      "label": "Not seated",
+      "doc": "No sampled table lists the entity id."
+    },
+    {
+      "id": "seated-st",
+      "label": "Seated",
+      "doc": "A sampled table lists the entity id in one of its four seats."
+    },
+    {
+      "id": "c-pre",
+      "label": "Preconditions",
+      "kind": "choice",
+      "doc": "Flag 0x2000000 at +0x1c8 (meaning not established) and nested calls keep the actor away from the regulars' table."
+    },
+    {
+      "id": "c-tables",
+      "label": "Any table sampled?",
+      "doc": "Walks the 0x100 building records from a random index with a step from ai_SmallCellSearchSteps until four tables are found.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-seated",
+      "label": "Seated: leave or stay?",
+      "kind": "choice",
+      "doc": "A seated actor judges the company by the mean favor it has for the other members."
+    },
+    {
+      "id": "c-join",
+      "label": "Not seated: join?",
+      "kind": "choice",
+      "doc": "An actor without a seat joins a table with a free seat one time in four."
+    },
+    {
+      "id": "c-back",
+      "label": "Return",
+      "kind": "choice",
+      "doc": "The callback returns. Membership itself is unchanged by the evaluation."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "away",
+      "to": "seated-st",
+      "event": "server-join",
+      "guard": "op == 0x6a6f696e",
+      "actions": [
+        "seated = 1",
+        "op = 0"
+      ],
+      "doc": "The character now has a seat at the regulars' table. The model applies the selected 'join' request at once.",
+      "src": "ai_StartStammtisch.c:150"
+    },
+    {
+      "from": "seated-st",
+      "to": "away",
+      "event": "server-leave",
+      "guard": "op == 0x6c656176",
+      "actions": [
+        "seated = 0",
+        "op = 0"
+      ],
+      "doc": "The character has given up its seat at the regulars' table. The model applies the selected 'leav' request at once.",
+      "src": "ai_StartStammtisch.c:115"
+    },
+    {
+      "from": "away",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "op = 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartStammtisch.c:37",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "seated-st",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "op = 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartStammtisch.c:37",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-back",
+      "guard": "flag_25 || busy != 0 || pending != 0",
+      "returns": "0",
+      "src": "ai_StartStammtisch.c:58",
+      "doc": "The actor is barred or the call is nested, so nothing is offered."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-tables",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "src": "ai_StartStammtisch.c:70",
+      "doc": "The actor may think about the Stammtisch and samples up to four taverns."
+    },
+    {
+      "from": "c-tables",
+      "to": "c-back",
+      "guard": "tables == 0 && rnd_pct > 33",
+      "actions": [
+        "op = 0x6e6f6f70",
+        "ret = 0x35"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "returns": "0x35",
+      "doc": "No table: 'noop' with probability about 0.67.",
+      "src": "ai_StartStammtisch.c:157"
+    },
+    {
+      "from": "c-tables",
+      "to": "c-back",
+      "guard": "tables == 0",
+      "returns": "0",
+      "src": "ai_StartStammtisch.c:87",
+      "doc": "No tavern with a table was found and the roll for doing nothing failed."
+    },
+    {
+      "from": "c-tables",
+      "to": "c-seated",
+      "guard": "seated",
+      "src": "ai_StartStammtisch.c:100",
+      "doc": "The actor sits at one of the sampled tables."
+    },
+    {
+      "from": "c-tables",
+      "to": "c-join",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartStammtisch.c:133",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-seated",
+      "to": "c-back",
+      "guard": "others == 0 && rnd4 == 0",
+      "actions": [
+        "op = 0x6c656176",
+        "ret = 0x35"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_CalcEntityFavor",
+        "gm_RandomMod"
+      ],
+      "returns": "0x35",
+      "doc": "Alone at the table: leave with chance 1 in 4.",
+      "src": "ai_StartStammtisch.c:113"
+    },
+    {
+      "from": "c-seated",
+      "to": "c-back",
+      "guard": "others == 0 || favor_pct <= 66",
+      "returns": "0",
+      "doc": "Mean favor at most 0.666 (or the division result for an empty table): no action.",
+      "src": "ai_StartStammtisch.c:131"
+    },
+    {
+      "from": "c-seated",
+      "to": "c-back",
+      "guard": "rnd_pct + 17 < favor_pct",
+      "actions": [
+        "op = 0x6c656176",
+        "ret = 0x35"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "returns": "0x35",
+      "doc": "'leav' when random + 0.166667 < mean favor.",
+      "src": "ai_StartStammtisch.c:121"
+    },
+    {
+      "from": "c-seated",
+      "to": "c-back",
+      "actions": [
+        "op = 0x6e6f6f70",
+        "ret = 0x35"
+      ],
+      "returns": "0x35",
+      "src": "ai_StartStammtisch.c:126",
+      "doc": "The roll keeps the actor at the table. A 'noop' request is returned so the method still counts as chosen."
+    },
+    {
+      "from": "c-join",
+      "to": "c-back",
+      "guard": "!free_table",
+      "returns": "0",
+      "src": "ai_StartStammtisch.c:145",
+      "doc": "No sampled table has a free seat."
+    },
+    {
+      "from": "c-join",
+      "to": "c-back",
+      "guard": "rnd_pct > 75",
+      "actions": [
+        "op = 0x6a6f696e",
+        "ret = 0x35"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "returns": "0x35",
+      "doc": "The character will take a free seat at the regulars' table. out = {type 4, tavern id, 'join'}, out2 = {type 0x12, tavern owner entity id, 0}.",
+      "src": "ai_StartStammtisch.c:148"
+    },
+    {
+      "from": "c-join",
+      "to": "c-back",
+      "actions": [
+        "op = 0x6e6f6f70",
+        "ret = 0x35"
+      ],
+      "returns": "0x35",
+      "src": "ai_StartStammtisch.c:157",
+      "doc": "The roll failed. A 'noop' request is returned."
+    },
+    {
+      "from": "c-back",
+      "to": "seated-st",
+      "guard": "seated",
+      "src": "ai_StartStammtisch.c:160",
+      "doc": "The actor is still a member of a table."
+    },
+    {
+      "from": "c-back",
+      "to": "away",
+      "src": "ai_StartStammtisch.c:160",
+      "doc": "The actor is not a member of any sampled table."
+    }
+  ],
+  "notes": [
+    "The code leaves a table when the mean favor is high (line 119..124) and does nothing when it is 0.666 or lower. This is the comparison as written in the matched code.",
+    "With others == 0 and no leave roll, line 118 divides by zero in float; the result is not greater than 0.666, so the function returns 0.",
+    "Seat membership is only visible for the up to four tables sampled in this call. The seat arrays are written by code outside this slice part; the two server events model that effect.",
+    "Percent inputs approximate the float comparisons 0.33, 0.666, 0.166667 and 0.75."
+  ]
+}

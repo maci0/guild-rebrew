@@ -1,0 +1,172 @@
+{
+  "id": "ui-d2-produktion-slot-tile",
+  "title": "Produktion slot tile elements",
+  "level": 4,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Lifetime of the GUI elements of one stock tile in the Produktion (production) and trade grids. While the slot holds an item type the missing elements are created and refreshed; when the type is 0 every element is destroyed.",
+  "stateVar": "r->item_type_id, r->icon, r->title",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotTile.c",
+      "function": "d2_UpdateProduktionSlotTile",
+      "module": "GOLDTL",
+      "va": "0x00596d70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "item",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "r->item_type_id != 0 (see ui-d2-produktion-stock-slot)."
+    },
+    {
+      "name": "make_icon",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument 4: build the icon as an input field (amount selector) instead of a plain image."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "Argument 5. Bit 1 adds the 0x747 badge and the second price, bit 2 the 0x746 badge and the first price."
+    },
+    {
+      "name": "gauge",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Fill gauge r->title exists (resource 0x6a, range 0 to 100 at creation)."
+    },
+    {
+      "name": "icon",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "image",
+        "2": "input field"
+      },
+      "doc": "Item icon r->icon."
+    },
+    {
+      "name": "badge",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Resource of the badge r->icon2, 0 when absent."
+    },
+    {
+      "name": "price_a",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Price label r->text1 exists."
+    },
+    {
+      "name": "price_b",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Price label r->text2 exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateProduktionSlotTile()",
+      "doc": "Called per tile by d2_DrawProduktionSlotGrid, d2_LayoutProduktionSlotGrid and d2_RefreshWorkshopInventoryGrids."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "No elements (ids -1)",
+      "value": "-1",
+      "doc": "All element ids of the tile are -1 and nothing is drawn."
+    },
+    {
+      "id": "shown",
+      "label": "Tile elements exist",
+      "doc": "Each element is created only while its id is -1, so later refreshes reuse them. The icon's progress field shows a running Handlung (kinds 4 and 3) for the item."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "item",
+      "actions": [
+        "gauge = 1",
+        "icon = make_icon ? 2 : 1",
+        "badge = (mode & 1) ? 0x747 : ((mode & 2) ? 0x746 : 0)",
+        "price_a = (mode & 2) != 0",
+        "price_b = (mode & 1) != 0"
+      ],
+      "calls": [
+        "d2_AddWindowValueGauge",
+        "d2_AddWindowField",
+        "d2_AddElementToWindow",
+        "d2_ShowTxt"
+      ],
+      "doc": "The slot has an item type: create gauge, icon, badge and price labels as the mode asks.",
+      "src": "d2_UpdateProduktionSlotTile.c:129"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "item",
+      "actions": [
+        "badge = badge ? badge : ((mode & 1) ? 0x747 : ((mode & 2) ? 0x746 : 0))",
+        "price_a |= (mode & 2) != 0",
+        "price_b |= (mode & 1) != 0"
+      ],
+      "calls": [
+        "d2_SetLabelText",
+        "d2_SetElementValue",
+        "d2_PositionControl",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "Refresh prices, amount range, progress and positions. Create any element still missing.",
+      "src": "d2_UpdateProduktionSlotTile.c:169"
+    },
+    {
+      "from": "shown",
+      "to": "empty",
+      "event": "refresh",
+      "guard": "!item",
+      "actions": [
+        "gauge = 0",
+        "icon = 0",
+        "badge = 0",
+        "price_a = 0",
+        "price_b = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement",
+        "d2_CloseWindow"
+      ],
+      "doc": "The slot lost its item type: destroy every element and close the extra window.",
+      "src": "d2_UpdateProduktionSlotTile.c:281"
+    }
+  ],
+  "notes": [
+    "The icon kind is fixed at creation. A later refresh with another make_icon value keeps the existing element but still runs the branch for the new value (lines 220 to 249).",
+    "First price (mode bit 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode bit 1): season price times 0.9, or the same town price for type 0x47.",
+    "Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has bit 0x200. Control field +0x60 is 1 when the quantity is 0.",
+    "GOLD uses d2_AddWindowSlider, d2_DestroyGuiElement and the 0x3c4 window stride for the same steps. GOLD has no row in functions.tsv; GOLDTL and GOLDDETL are RELOC."
+  ]
+}

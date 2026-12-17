@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 838 534" width="838" height="534" role="img" aria-labelledby="t d" data-machine="ch-footstep-sound" data-body="0 74 838 460">
+<title id="t">Footstep sound latch</title><desc id="d">ch_PlayFootstepSound plays one surface sample when the walk animation enters frame 4, 12, 18 or 24. Byte +0x100 of the walk entry latches the frame so that a frame sounds once, and ch_FootstepVoicesThisFrame limits the game to three footstep voices per ch_Update pass.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="838" height="534" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · characters · 2 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Footstep sound latch</text>
+<line class="fa-rule" x1="24" y1="66" x2="403" y2="66"/><line class="fa-rule" x1="435" y1="66" x2="814" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="419.0" cy="66.0" r="7"/><circle cx="419.0" cy="66.0" r="2.4"/><line x1="426.0" y1="66.0" x2="429.0" y2="66.0"/><line x1="423.9" y1="70.9" x2="426.1" y2="73.1"/><line x1="419.0" y1="73.0" x2="419.0" y2="76.0"/><line x1="414.1" y1="70.9" x2="411.9" y2="73.1"/><line x1="412.0" y1="66.0" x2="409.0" y2="66.0"/><line x1="414.1" y1="61.1" x2="411.9" y2="58.9"/><line x1="419.0" y1="59.0" x2="419.0" y2="56.0"/><line x1="423.9" y1="61.1" x2="426.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M747.0,344.0 C747.0,344.0 747.0,366.0 747.0,390.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M747.0,344.0 C747.0,344.0 747.0,366.0 747.0,390.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M352.0,54.0 C716.0,83.0 716.0,97.5 716.0,110.6 C716.0,123.7 716.0,135.3 716.0,147.0 C716.0,158.7 716.0,170.3 716.0,191.5 C716.0,212.7 716.0,243.3 716.0,264.5 C716.0,285.7 716.0,297.3 716.0,309.0 C716.0,320.7 716.0,332.3 716.0,343.7 C716.0,355.0 716.0,366.0 680.0,390.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M352.0,54.0 C716.0,83.0 716.0,97.5 716.0,110.6 C716.0,123.7 716.0,135.3 716.0,147.0 C716.0,158.7 716.0,170.3 716.0,191.5 C716.0,212.7 716.0,243.3 716.0,264.5 C716.0,285.7 716.0,297.3 716.0,309.0 C716.0,320.7 716.0,332.3 716.0,343.7 C716.0,355.0 716.0,366.0 680.0,390.0"/>
+<rect class="fa-lbg" x="664.0" y="211.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="716.0" y="225.0" text-anchor="middle">new-pass</text>
+<text class="fa-ac" x="716.0" y="239.0" text-anchor="middle">/ voices = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M546.0,407.6 C536.0,407.6 533.0,409.8 533.0,412.0 C533.0,414.2 536.0,416.4 546.0,416.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M546.0,407.6 C536.0,407.6 533.0,409.8 533.0,412.0 C533.0,414.2 536.0,416.4 546.0,416.4"/>
+<rect class="fa-lbg" x="362.0" y="388.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="446.0" y="402.0" text-anchor="middle">walk-step</text>
+<text class="fa-gd" x="446.0" y="416.0" text-anchor="middle">[gated || frame == last]</text>
+<text class="fa-ac" x="446.0" y="430.0" text-anchor="middle">/ sample = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M208.0,220.7 C198.0,220.7 195.0,224.3 195.0,228.0 C195.0,231.7 198.0,235.3 208.0,235.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M208.0,220.7 C198.0,220.7 195.0,224.3 195.0,228.0 C195.0,231.7 198.0,235.3 208.0,235.3"/>
+<rect class="fa-lbg" x="24.0" y="204.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="108.0" y="218.0" text-anchor="middle">walk-step</text>
+<text class="fa-gd" x="108.0" y="232.0" text-anchor="middle">[gated || frame == last]</text>
+<text class="fa-ac" x="108.0" y="246.0" text-anchor="middle">/ sample = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M319.0,250.0 C572.0,274.0 572.0,285.0 572.0,294.5 C572.0,304.0 572.0,312.0 572.0,320.0 C572.0,328.0 572.0,336.0 572.0,345.5 C572.0,355.0 572.0,366.0 613.0,390.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,250.0 C572.0,274.0 572.0,285.0 572.0,294.5 C572.0,304.0 572.0,312.0 572.0,320.0 C572.0,328.0 572.0,336.0 572.0,345.5 C572.0,355.0 572.0,366.0 613.0,390.0"/>
+<rect class="fa-lbg" x="449.0" y="296.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="571.5" y="310.0" text-anchor="middle">walk-step</text>
+<text class="fa-gd" x="571.5" y="324.0" text-anchor="middle">[frame != 4 &amp;&amp; frame != 12 &amp;&amp; fram…]</text>
+<text class="fa-ac" x="571.5" y="338.0" text-anchor="middle">/ sample = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M546.0,398.8 C348.0,398.8 345.0,405.4 345.0,412.0 C345.0,418.6 348.0,425.2 546.0,425.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M546.0,398.8 C348.0,398.8 345.0,405.4 345.0,412.0 C345.0,418.6 348.0,425.2 546.0,425.2"/>
+<rect class="fa-lbg" x="97.0" y="388.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="219.5" y="402.0" text-anchor="middle">walk-step</text>
+<text class="fa-gd" x="219.5" y="416.0" text-anchor="middle">[frame != 4 &amp;&amp; frame != 12 &amp;&amp; fram…]</text>
+<text class="fa-ac" x="219.5" y="430.0" text-anchor="middle">/ sample = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M335.0,54.0 C572.0,83.0 572.0,97.5 572.0,108.8 C572.0,120.0 572.0,128.0 572.0,136.0 C572.0,144.0 572.0,152.0 572.0,161.5 C572.0,171.0 572.0,182.0 374.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M335.0,54.0 C572.0,83.0 572.0,97.5 572.0,108.8 C572.0,120.0 572.0,128.0 572.0,136.0 C572.0,144.0 572.0,152.0 572.0,161.5 C572.0,171.0 572.0,182.0 374.0,206.0"/>
+<rect class="fa-lbg" x="449.0" y="112.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="571.5" y="126.0" text-anchor="middle">walk-step</text>
+<text class="fa-gd" x="571.5" y="140.0" text-anchor="middle">[audible &amp;&amp; voices &lt; 3 &amp;&amp; !has_flo…]</text>
+<text class="fa-ac" x="571.5" y="154.0" text-anchor="middle">/ sample = 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M319.0,54.0 C319.0,83.0 319.0,107.8 319.0,132.5 C319.0,157.3 319.0,182.0 319.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,54.0 C319.0,83.0 319.0,107.8 319.0,132.5 C319.0,157.3 319.0,182.0 319.0,206.0"/>
+<rect class="fa-lbg" x="203.0" y="112.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="319.0" y="126.0" text-anchor="middle">walk-step</text>
+<text class="fa-gd" x="319.0" y="140.0" text-anchor="middle">[audible &amp;&amp; voices &lt; 3]</text>
+<text class="fa-ac" x="319.0" y="154.0" text-anchor="middle">/ sample = (surface == 6 || sur… …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M302.0,54.0 C137.0,83.0 137.0,97.5 137.0,108.8 C137.0,120.0 137.0,128.0 137.0,136.0 C137.0,144.0 137.0,152.0 137.0,161.5 C137.0,171.0 137.0,182.0 263.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,54.0 C137.0,83.0 137.0,97.5 137.0,108.8 C137.0,120.0 137.0,128.0 137.0,136.0 C137.0,144.0 137.0,152.0 137.0,161.5 C137.0,171.0 137.0,182.0 263.0,206.0"/>
+<rect class="fa-lbg" x="85.0" y="119.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="137.0" y="133.0" text-anchor="middle">walk-step</text>
+<text class="fa-ac" x="137.0" y="147.0" text-anchor="middle">/ sample = 0 …</text>
+</g>
+<circle class="fa-dot" cx="747" cy="336" r="6"/>
+<g class="fa-any"><rect x="285" y="24" width="84" height="30" rx="15"/><text x="327" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="waiting">
+<rect x="546" y="390" width="268" height="44" rx="22"/>
+<text x="680" y="417" text-anchor="middle">Waiting for a footfall frame</text>
+</g>
+<g class="fa-state" data-id="latched">
+<rect x="208" y="206" width="221" height="44" rx="22"/>
+<text x="318.5" y="233" text-anchor="middle">Footfall frame latched</text>
+</g>
+</g></svg>

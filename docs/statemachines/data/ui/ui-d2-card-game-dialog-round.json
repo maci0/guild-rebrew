@@ -1,0 +1,409 @@
+{
+  "id": "ui-d2-card-game-dialog-round",
+  "title": "Card game dialog: per round state handling",
+  "level": 3,
+  "parent": "ui-d2-card-game-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "What the card game dialog does in each state of the round sequencer. Display states advance on their own in the next frame; betting and exchange states wait for a button.",
+  "stateVar": "gm_CardGameState->state (0x7765a0)",
+  "sources": [
+    {
+      "function": "d2_RunCardGameDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e6e00",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "gm_StepCardGameRound",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
+      "module": "GOLDTL",
+      "va": "0x004a6f50",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ai_opens",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0xb0 of the round data (0x776650). When 0 the player sets the bet with the slider (control +0x18)."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "card 1",
+        "2": "card 2"
+      },
+      "doc": "Card toggle state in round state 6. See card-game-dialog-swap-select."
+    },
+    {
+      "name": "bet_from_slider",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0xac was written from the slider through gm_ConvertUnitsToAmount."
+    },
+    {
+      "name": "cards_shown",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Cards per row passed to d2_LayoutCardGameRow."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "One more pass of the frame loop without player input."
+    },
+    {
+      "id": "click-bet",
+      "label": "Bet button (control +0x4)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-continue",
+      "label": "Continue button (control +0x10)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-swap",
+      "label": "Swap button (control +0xc)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "pick-card1",
+      "label": "Card toggle 1 (control +0x20)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "pick-card2",
+      "label": "Card toggle 2 (control +0x24)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-quit",
+      "label": "Quit button (control +0x8)",
+      "doc": "The player clicks this control of the dialog."
+    }
+  ],
+  "initial": "r1",
+  "states": [
+    {
+      "id": "r1",
+      "label": "1 Ante",
+      "value": "1",
+      "doc": "Rows are cleared once. Player opens: prompt text and slider. Host opens: his ante text 0x4251."
+    },
+    {
+      "id": "r2",
+      "label": "2 Deal three cards",
+      "value": "2",
+      "doc": "Texts 0x4252, a random one of 0x4253 to 0x4255 with 0x4256, then the bet text 0x425a or the prompt."
+    },
+    {
+      "id": "r3",
+      "label": "3 First bet",
+      "value": "3",
+      "doc": "The player decides on the first bet after seeing three cards."
+    },
+    {
+      "id": "r4",
+      "label": "4 Fourth card",
+      "value": "4",
+      "doc": "Rows are laid out with 4 cards once."
+    },
+    {
+      "id": "r5",
+      "label": "5 Second bet",
+      "value": "5",
+      "doc": "The player decides on the second bet after the fourth card."
+    },
+    {
+      "id": "r6",
+      "label": "6 Exchange",
+      "value": "6",
+      "doc": "The two card toggles become visible. One card may be swapped.",
+      "machine": "ui-d2-card-game-dialog-swap-select"
+    },
+    {
+      "id": "r7",
+      "label": "7 Host exchange shown",
+      "value": "7",
+      "doc": "Shows per opponent whether a card was exchanged (fields +0x5c and +0x90 against -1)."
+    },
+    {
+      "id": "r8",
+      "label": "8 Fifth card",
+      "value": "8",
+      "doc": "The fifth card is dealt and shown."
+    },
+    {
+      "id": "r9",
+      "label": "9 Final bet",
+      "value": "9",
+      "doc": "The player decides on the last bet with all five cards."
+    },
+    {
+      "id": "r10",
+      "label": "10 Settle",
+      "value": "10",
+      "doc": "Steps the round, lays out 5 cards and prints the result text 0x4264 or 0x4265."
+    },
+    {
+      "id": "r11",
+      "label": "11 Round over",
+      "value": "11",
+      "doc": "Result stays on screen until the continue button."
+    },
+    {
+      "id": "closed",
+      "label": "Close requested",
+      "kind": "final",
+      "doc": "The dialog was asked to close; the outer loop ends."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "r1",
+      "to": "r2",
+      "event": "click-bet",
+      "guard": "!ai_opens",
+      "actions": [
+        "bet_from_slider = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount",
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The player opens the round and sets the ante with the slider.",
+      "src": "0x005e7095"
+    },
+    {
+      "from": "r1",
+      "to": "r2",
+      "event": "click-continue",
+      "guard": "ai_opens",
+      "calls": [
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The host opened; the player acknowledges his ante.",
+      "src": "0x005e713a"
+    },
+    {
+      "from": "r2",
+      "to": "r3",
+      "event": "frame",
+      "actions": [
+        "cards_shown = 3"
+      ],
+      "calls": [
+        "d2_LayoutCardGameRow",
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The first three cards are laid out for everyone.",
+      "src": "0x005e720b"
+    },
+    {
+      "from": "r3",
+      "to": "r4",
+      "event": "click-bet",
+      "actions": [
+        "bet_from_slider = !ai_opens",
+        "cards_shown = 4"
+      ],
+      "calls": [
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
+      ],
+      "doc": "The player places the first bet.",
+      "src": "0x005e7259"
+    },
+    {
+      "from": "r3",
+      "to": "closed",
+      "event": "click-quit",
+      "doc": "The player gives up during the first bet.",
+      "src": "0x005e798e"
+    },
+    {
+      "from": "r4",
+      "to": "r5",
+      "event": "frame",
+      "actions": [
+        "cards_shown = 4"
+      ],
+      "calls": [
+        "d2_LayoutCardGameRow",
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The fourth card is laid out.",
+      "src": "0x005e7331"
+    },
+    {
+      "from": "r5",
+      "to": "r6",
+      "event": "click-bet",
+      "actions": [
+        "bet_from_slider = !ai_opens",
+        "picked = 0"
+      ],
+      "calls": [
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
+      ],
+      "doc": "The player places the second bet.",
+      "src": "0x005e75f2"
+    },
+    {
+      "from": "r5",
+      "to": "closed",
+      "event": "click-quit",
+      "doc": "The player gives up during the second bet.",
+      "src": "0x005e798e"
+    },
+    {
+      "from": "r6",
+      "to": "r6",
+      "event": "pick-card1",
+      "actions": [
+        "picked = picked == 1 ? 0 : 1"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The player marks or unmarks the first card for exchange.",
+      "src": "0x005e74d4"
+    },
+    {
+      "from": "r6",
+      "to": "r6",
+      "event": "pick-card2",
+      "actions": [
+        "picked = picked == 2 ? 0 : 2"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The player marks or unmarks the second card for exchange.",
+      "src": "0x005e751d"
+    },
+    {
+      "from": "r6",
+      "to": "r7",
+      "event": "click-swap",
+      "guard": "picked != 0",
+      "calls": [
+        "gm_ReplaceActivePlayerCardSlot",
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
+      ],
+      "doc": "Slot 0 for toggle 1, slot 1 for toggle 2. The swap button is enabled only while a toggle is set.",
+      "src": "0x005e75ea"
+    },
+    {
+      "from": "r6",
+      "to": "r7",
+      "event": "click-continue",
+      "calls": [
+        "d2_SetElementEnabled",
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
+      ],
+      "doc": "Continue without exchanging.",
+      "src": "0x005e763a"
+    },
+    {
+      "from": "r6",
+      "to": "closed",
+      "event": "click-quit",
+      "doc": "The player gives up during the exchange.",
+      "src": "0x005e7673"
+    },
+    {
+      "from": "r7",
+      "to": "r8",
+      "event": "click-continue",
+      "calls": [
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The player acknowledges what the opponents exchanged.",
+      "src": "0x005e7847"
+    },
+    {
+      "from": "r8",
+      "to": "r9",
+      "event": "frame",
+      "actions": [
+        "cards_shown = 5"
+      ],
+      "calls": [
+        "d2_LayoutCardGameRow",
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The fifth card is laid out on the table and the final bet follows.",
+      "src": "0x005e7915"
+    },
+    {
+      "from": "r9",
+      "to": "r10",
+      "event": "click-bet",
+      "actions": [
+        "bet_from_slider = !ai_opens"
+      ],
+      "calls": [
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow"
+      ],
+      "doc": "The player places the last bet.",
+      "src": "0x005e7955"
+    },
+    {
+      "from": "r9",
+      "to": "closed",
+      "event": "click-quit",
+      "doc": "The player gives up during the last bet.",
+      "src": "0x005e798e"
+    },
+    {
+      "from": "r10",
+      "to": "r11",
+      "event": "frame",
+      "actions": [
+        "cards_shown = 5"
+      ],
+      "calls": [
+        "gm_StepCardGameRound",
+        "d2_LayoutCardGameRow",
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The round is settled and the winner announced.",
+      "src": "0x005e7998"
+    },
+    {
+      "from": "r11",
+      "to": "closed",
+      "event": "click-continue",
+      "doc": "The player acknowledges the result and leaves the table.",
+      "src": "0x005e7a66"
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x005e6e00 and agree with the C body. The switch is the jump table at 0x005e7b40 over state - 1, eleven entries.",
+    "The state value belongs to card-game-round (game-rules). This machine shows which input lets the dialog call gm_StepCardGameRound again.",
+    "The buttons are enabled from the flag word of the last step: bit 0x1 bet, bit 0x8 quit, bit 0x10 continue, bits 0x1 and 0x20 together the bet gauge (0x005e6f19 to 0x005e6f67). The handlers compare control ids and do not test the flag word again.",
+    "In state 6 a swap click with no toggle set still steps the round natively (0x005e75e7 falls through to 0x005e75f2); the button is disabled in that case, so the guard models the reachable path.",
+    "In states 3, 5, 6 and 9 the quit button closes directly, after the confirmation box of the outer loop and whatever its answer was."
+  ]
+}

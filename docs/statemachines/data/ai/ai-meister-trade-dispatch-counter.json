@@ -1,0 +1,213 @@
+{
+  "id": "ai-meister-trade-dispatch-counter",
+  "title": "Trade message gate and per tick counter",
+  "level": 4,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "ai_DispatchedTradeCount counts the kind 0x0b trade messages the AI sent in the current game tick. All four trade functions check ai_MeisterTradeAbortFlag before sending, increment the counter after sending, and mark a message with the skip byte when the counted and running trade actions exceed the cap from ai_GetMaxActiveTradeActions.",
+  "stateVar": "ai_DispatchedTradeCount",
+  "sources": [
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_MeisterTradeAllgemein",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c",
+      "module": "GOLDTL",
+      "va": "0x0048b220",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_MeisterTradeFernEinkauf",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c",
+      "module": "GOLDTL",
+      "va": "0x0048c5b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RebalanceCityStock",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c",
+      "module": "GOLDTL",
+      "va": "0x0048cdb0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "he_CountActiveTradeActions",
+      "file": "src/Develop/DieGildeAddOn/game/he_CountActiveTradeActions.c",
+      "module": "GOLDTL",
+      "va": "0x0047d1e0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_GetMaxActiveTradeActions",
+      "file": "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c",
+      "module": "GOLDTL",
+      "va": "0x0047d1b0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "cm_ExAdvanceGameTick",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c",
+      "module": "GOLDTL",
+      "va": "0x004c9440",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "abort_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_MeisterTradeAbortFlag (0x100b0a4)."
+    },
+    {
+      "name": "player_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 8,
+      "doc": "gm_PlayerCount."
+    },
+    {
+      "name": "open_actions",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "Action records of kind 0x0b whose byte +0xf1 is 0, counted by he_CountActiveTradeActions."
+    },
+    {
+      "name": "population",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 10000,
+      "doc": "gm_TargetCityPopulation. The cap is population * 0.006 clamped to 5..16."
+    },
+    {
+      "name": "dispatched",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_DispatchedTradeCount (0x772620)."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The kind 0x0b message was sent."
+    },
+    {
+      "name": "skip",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x9d of the prepared message."
+    }
+  ],
+  "events": [
+    {
+      "id": "game-tick",
+      "label": "cm_ExAdvanceGameTick",
+      "doc": "The game time advanced and the AI tick is enabled."
+    },
+    {
+      "id": "trade-ready",
+      "label": "trade message ready",
+      "doc": "A trade function has filled a kind 0x0b message for one cart."
+    }
+  ],
+  "initial": "zero",
+  "states": [
+    {
+      "id": "zero",
+      "label": "No trade sent this tick",
+      "value": "0",
+      "doc": "The AI masters have not sent any cart on a trade trip in this game tick."
+    },
+    {
+      "id": "counting",
+      "label": "Trades sent this tick",
+      "doc": "Each sent trade raises the result of he_CountActiveTradeActions by gm_PlayerCount for the rest of the tick."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "zero",
+      "event": "game-tick",
+      "actions": [
+        "dispatched = 0",
+        "sent = 0",
+        "skip = 0"
+      ],
+      "doc": "Reset before the loop that calls ai_EvaluateMeister for every used entity slot.",
+      "src": "cm_ExAdvanceGameTick.c:41"
+    },
+    {
+      "from": "zero",
+      "to": "zero",
+      "event": "trade-ready",
+      "guard": "abort_flag",
+      "actions": [
+        "skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))",
+        "sent = 0"
+      ],
+      "src": "0x0048b1a5",
+      "doc": "A trip was ready, but the abort flag stops it; the count stays at zero."
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "trade-ready",
+      "guard": "abort_flag",
+      "actions": [
+        "skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))",
+        "sent = 0"
+      ],
+      "src": "0x0048b1a5",
+      "doc": "A further trip was ready, but the abort flag stops it."
+    },
+    {
+      "from": "*",
+      "to": "counting",
+      "event": "trade-ready",
+      "actions": [
+        "skip = player_count * dispatched + open_actions > max(5, min(16, population * 6 / 1000))",
+        "sent = 1",
+        "dispatched++"
+      ],
+      "calls": [
+        "he_CountActiveTradeActions",
+        "ai_GetMaxActiveTradeActions",
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048b1ba",
+      "doc": "A trade trip is sent and counted. It is marked as skipped when the town's limit of trips is exceeded."
+    }
+  ],
+  "notes": [
+    "Gate and increment sites in GOLDTL: ai_MeisterTrade 0x48b190 and 0x48b1b1, ai_MeisterTradeAllgemein 0x48c51a and 0x48c53b, ai_MeisterTradeFernEinkauf 0x48cd49 and 0x48cd74, ai_RebalanceCityStock 0x48d59e and 0x48d5c9. The skip byte is written at 0x48a17b, 0x48b75f, 0x48c707 and 0x48ceff, before the cart is unloaded.",
+    "A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.",
+    "The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).",
+    "The skip formula comes from he_CountActiveTradeActions.c:22 and ai_GetMaxActiveTradeActions.c, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.",
+    "What the receiver does with byte +0x9d was not traced."
+  ]
+}

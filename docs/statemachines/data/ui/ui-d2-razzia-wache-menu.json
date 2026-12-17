@@ -1,0 +1,214 @@
+{
+  "id": "ui-d2-razzia-wache-menu",
+  "title": "Razzia Wache menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu in the Wache (guard house) that offers the Razzia (raid). All six entries are registered and dispatched only while d2_SelectedEntityUiFlags has bit 0x200.",
+  "sources": [
+    {
+      "function": "d2_RunRazziaWacheMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunRazziaWacheMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005afea0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flag_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x200. Gates both registration and click dispatch."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowLagerOptions",
+        "2": "d2_RunEquipmentDialog",
+        "3": "d2_OpenRazziaDialog",
+        "4": "d2_StartThievesGuildSpyPicker",
+        "5": "d2_RunDiebesgildeInfoDialog",
+        "6": "d2_OpenTransportPanel"
+      },
+      "doc": "Last dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRazziaWacheMenu(building)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER",
+      "doc": "The player clicks the storage (Lager) spot."
+    },
+    {
+      "id": "click-ausruesten",
+      "label": "Click contact_AUSRUESTEN",
+      "doc": "The player clicks Ausruesten (equip)."
+    },
+    {
+      "id": "click-razzia",
+      "label": "Click contact_RAZZIA",
+      "doc": "The player clicks Razzia (raid)."
+    },
+    {
+      "id": "click-ausspionieren",
+      "label": "Click contact_GEBAEUDE_AUSSPIONIEREN",
+      "doc": "The player clicks Gebaeude ausspionieren (spy on a building)."
+    },
+    {
+      "id": "click-info",
+      "label": "Click ub_INFORMATIONSPERGAMENT",
+      "doc": "The player clicks the Informationspergament (information parchment)."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the transport spot."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:38",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player enters the Wache (guard house) room that can order a Razzia (raid)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-lager",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:51",
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "Opens the storage options of the selected building. Second argument is sv_SelectedBuilding+0x14."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ausruesten",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:54",
+      "calls": [
+        "d2_RunEquipmentDialog"
+      ],
+      "doc": "Opens the equipment dialog to arm the guards."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-razzia",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:57",
+      "calls": [
+        "d2_OpenRazziaDialog"
+      ],
+      "doc": "Opens the dialog that orders a raid on a suspect building."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ausspionieren",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:60",
+      "calls": [
+        "d2_StartThievesGuildSpyPicker"
+      ],
+      "doc": "Opens the spy picker to choose a building to scout."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-info",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:63",
+      "calls": [
+        "d2_RunDiebesgildeInfoDialog"
+      ],
+      "doc": "Opens the information dialog shared with the Diebesgilde (thieves guild)."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-transport",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 6"
+      ],
+      "src": "d2_RunRazziaWacheMenu.c:66",
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "Opens the transport panel to load a cart of this building."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunRazziaWacheMenu.c:69",
+      "doc": "The player leaves the guard house."
+    }
+  ],
+  "notes": [
+    "Status text names were read from the GOLDTL string pushes at 0x005afeec to 0x005aff52."
+  ]
+}

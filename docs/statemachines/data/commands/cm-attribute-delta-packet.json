@@ -1,0 +1,199 @@
+{
+  "id": "cm-attribute-delta-packet",
+  "title": "Attribute packet builder",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "lifecycle",
+  "summary": "Builds the payload of a CHANGE_ATTRIBUTE (0x16) or SET_ATTRIBUTE (0x17) command in a global buffer. Begin clears it, each append adds one field descriptor while the payload stays under 0x77 bytes, and a send call copies it into a packet.",
+  "stateVar": "cm_AttributePacketData, cm_AttributePacketBytes",
+  "sources": [
+    {
+      "function": "cm_BeginPacketFieldDelta",
+      "module": "GOLDTL",
+      "va": "0x004c4510",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+    },
+    {
+      "function": "cm_AppendPacketFieldDelta",
+      "module": "GOLDTL",
+      "va": "0x004c4570",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldDelta.c"
+    },
+    {
+      "function": "cm_AppendPacketFieldValue",
+      "module": "GOLDTL",
+      "va": "0x004c4670",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldValue.c"
+    },
+    {
+      "function": "cm_AppendCommandSyncField",
+      "module": "GOLDTL",
+      "va": "0x004c4700",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_AppendCommandSyncField.c"
+    },
+    {
+      "function": "cm_SendSetAttribute",
+      "module": "GOLDTL",
+      "va": "0x004c53a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_SendSetAttribute.c"
+    },
+    {
+      "function": "cm_RequestChangeAttribute",
+      "module": "GOLDTL",
+      "va": "0x004c5360",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_RequestChangeAttribute.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "width",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 8,
+      "doc": "Element size in bytes: 1, 2 or 4."
+    },
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Element count."
+    },
+    {
+      "name": "bytes",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_AttributePacketBytes."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_AttributePacketData.count, the number of descriptors."
+    },
+    {
+      "name": "err",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the last append."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "cm_BeginPacketFieldDelta(base, id)",
+      "doc": "Game code starts a list of field changes for one record."
+    },
+    {
+      "id": "append",
+      "label": "append one field",
+      "doc": "Game code adds one field to the list."
+    },
+    {
+      "id": "send-set",
+      "label": "cm_SendSetAttribute()",
+      "doc": "The list is sent as command 0x17, set values."
+    },
+    {
+      "id": "send-change",
+      "label": "cm_RequestChangeAttribute()",
+      "doc": "The list is sent as command 0x16, add amounts."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No packet started",
+      "doc": "No attribute change is being prepared."
+    },
+    {
+      "id": "building",
+      "label": "Collecting field descriptors",
+      "doc": "Game code lists the fields of one person, building or object that should change. Descriptor layout: width byte, count byte, 16 bit field offset, then count values of that width."
+    },
+    {
+      "id": "sent",
+      "label": "Sent",
+      "doc": "The change request is on its way. It takes effect when the command comes back. The buffer keeps its contents until the next begin."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "building",
+      "event": "begin",
+      "actions": [
+        "bytes = 0",
+        "count = 0"
+      ],
+      "calls": [
+        "gm_ResolveEntityById"
+      ],
+      "src": "cm_BeginPacketFieldDelta.c:19",
+      "doc": "Game code starts describing changes to one record."
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "append",
+      "guard": "(width == 1 || width == 2 || width == 4) && bytes + width * n + 4 < 0x77",
+      "actions": [
+        "bytes += width * n + 4",
+        "count++",
+        "err = 0"
+      ],
+      "src": "cm_AppendPacketFieldDelta.c:26",
+      "doc": "One more field is added to the list."
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "append",
+      "actions": [
+        "err = 1"
+      ],
+      "doc": "The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (cm_AppendPacketFieldDelta.c:19) or payload would reach 0x77 bytes.",
+      "src": "cm_AppendPacketFieldDelta.c:23"
+    },
+    {
+      "from": "building",
+      "to": "sent",
+      "event": "send-set",
+      "calls": [
+        "cm_EnqueueClientPacket"
+      ],
+      "src": "cm_SendSetAttribute.c:15",
+      "doc": "The list is sent as 'set these fields to these values'."
+    },
+    {
+      "from": "building",
+      "to": "sent",
+      "event": "send-change",
+      "calls": [
+        "cm_EnqueueClientPacket"
+      ],
+      "src": "cm_RequestChangeAttribute.c:15",
+      "doc": "The list is sent as 'add these amounts to these fields'."
+    }
+  ],
+  "notes": [
+    "Three append functions share the same size test and header. cm_AppendPacketFieldDelta stores current minus previous value, reading the previous value at cm_PacketDeltaBase + offset. cm_AppendPacketFieldValue and cm_AppendCommandSyncField store the given values.",
+    "cm_BeginPacketFieldDelta only updates cm_PacketDeltaBase when the entity id resolves (cm_BeginPacketFieldDelta.c:23). With an unknown id the previous base stays in use.",
+    "Nothing stops an append or a send without a begin. The states describe the intended call order."
+  ]
+}

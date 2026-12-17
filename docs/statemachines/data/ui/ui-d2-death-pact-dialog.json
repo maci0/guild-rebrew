@@ -1,0 +1,136 @@
+{
+ "id": "ui-d2-death-pact-dialog",
+ "title": "Friedhof death pact dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Graveyard offer with an accept and a decline item. Accept looks for a flagged entity slot; without one a message box is shown and the dialog stays open, otherwise message type 0x8a is sent.",
+ "sources": [
+  {
+   "function": "d2_RunDeathPactDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunDeathPactDialog.c",
+   "module": "GOLDTL",
+   "va": "0x0058fbd0",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "candidate",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "A slot with a nonzero flag byte was found by the scan that starts at 0x7f4e28 (GoldTL)."
+  },
+  {
+   "name": "sent",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Message 0x8a was sent."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunDeathPactDialog(gebaeude)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "First item of text 0x40f7",
+   "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+  },
+  {
+   "id": "click-decline",
+   "label": "Second item",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "offer",
+   "label": "Offer shown",
+   "doc": "Form Locations\\Friedhof\\Friedhof with text 0x40f6."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "d2_DestroyForm, d2_RestoreHudAfterDialog, sv_ClearObjectSelection, d3_EndCameraAndUiMode."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "offer",
+   "event": "open",
+   "actions": [
+    "sent = 0"
+   ],
+   "calls": [
+    "d2_InitPlayerBar",
+    "d2_LoadForm",
+    "d2_InitWindowBounds"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunDeathPactDialog.c:57"
+  },
+  {
+   "from": "offer",
+   "to": "closed",
+   "event": "click-accept",
+   "guard": "candidate",
+   "actions": [
+    "sent = 1"
+   ],
+   "calls": [
+    "cm_SendCopyEntityData"
+   ],
+   "doc": "The player accepts the pact and a victim exists.",
+   "src": "d2_RunDeathPactDialog.c:96"
+  },
+  {
+   "from": "offer",
+   "to": "offer",
+   "event": "click-accept",
+   "calls": [
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "Message text from the pointer at 0x14b556c.",
+   "src": "d2_RunDeathPactDialog.c:93"
+  },
+  {
+   "from": "offer",
+   "to": "closed",
+   "event": "click-decline",
+   "doc": "The player declines the pact.",
+   "src": "d2_RunDeathPactDialog.c:108"
+  },
+  {
+   "from": "offer",
+   "to": "closed",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunDeathPactDialog.c:72"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The scan bound in the C body is written as g_entity_base + 0x188, which covers very few slots at stride 0x21c; the exact slot range was not verified.",
+  "GoldTL and GoldDETL only. Loop flags 0x677c7."
+ ]
+}

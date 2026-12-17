@@ -1,0 +1,317 @@
+{
+  "id": "card-game-session",
+  "title": "Tavern card game session",
+  "level": 2,
+  "parent": "map-game-rules-games",
+  "subsystem": "game-rules",
+  "kind": "lifecycle",
+  "summary": "Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local player against two random guests and sets the stake, each round takes an ante, and gm_SettleCardGameRound pays the pot to the player on a win.",
+  "stateVar": "gm_CardGameState",
+  "sources": [
+    {
+      "function": "gm_InitCardGame",
+      "file": "src/Develop/DieGildeAddOn/game/gm_InitCardGame.c",
+      "module": "GOLDTL",
+      "va": "0x004a6bb0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ResetCardGameRound",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c",
+      "module": "GOLDTL",
+      "va": "0x004a6ea0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_CollectCardGameAnte",
+      "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
+      "module": "GOLDTL",
+      "va": "0x004a8770",
+      "basis": "source"
+    },
+    {
+      "function": "gm_SettleCardGameRound",
+      "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
+      "module": "GOLDTL",
+      "va": "0x004a87b0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_StepCardGameRound",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
+      "module": "GOLDTL",
+      "va": "0x004a6f50",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ResolveCardGameWinner",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c",
+      "module": "GOLDTL",
+      "va": "0x004a82b0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owner is a valid local player record (state byte +2 equals 6) and the game buffer exists."
+    },
+    {
+      "name": "stake",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100000,
+      "doc": "Game field +0xac: the ante each seat pays, set to budget / (7 + rand(3))."
+    },
+    {
+      "name": "winner",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "local player",
+        "1": "guest 1",
+        "2": "guest 2"
+      },
+      "min": 0,
+      "max": 2,
+      "doc": "Result of gm_ResolveCardGameWinner: seat index of the best hand."
+    },
+    {
+      "name": "step",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 11,
+      "doc": "Game field +0x00, the round step counter of card-game-round."
+    },
+    {
+      "name": "pot",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Game field +0xa0: money on the table."
+    },
+    {
+      "name": "result",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 4,
+      "doc": "Game field +0xb8: winner of the last round, 4 before any round."
+    },
+    {
+      "name": "balance",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Net money moved to the player by this machine."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "gm_InitCardGame(owner, game)",
+      "doc": "The card game dialog opens at a tavern table."
+    },
+    {
+      "id": "step",
+      "label": "gm_StepCardGameRound()",
+      "doc": "The dialog advances the round by one step."
+    },
+    {
+      "id": "reset",
+      "label": "gm_ResetCardGameRound(game)",
+      "doc": "The dialog starts another round with a fresh deck."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No game",
+      "value": "gm_CardGameState == 0",
+      "doc": "No card game is set up. gm_CardGameState is null."
+    },
+    {
+      "id": "check",
+      "label": "Validate owner",
+      "kind": "choice",
+      "doc": "Only the local player can sit down at the card table."
+    },
+    {
+      "id": "seated",
+      "label": "Seated, round ready",
+      "doc": "Two random guests (name, sex, portrait, skill level 1 to 4) sit at the table, the stake is fixed and all 24 cards are back in the deck."
+    },
+    {
+      "id": "round",
+      "label": "Round in progress",
+      "machine": "card-deck-slot",
+      "doc": "Antes are paid and cards are dealt, bet on and exchanged. The steps are in card-game-round; the child machine follows a single card."
+    },
+    {
+      "id": "settled",
+      "label": "Round settled",
+      "doc": "The winner is known and stored in field +0xb8; the pot was paid out if the player won."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "check",
+      "event": "init",
+      "doc": "The player sits down to play cards.",
+      "src": "gm_InitCardGame.c:63"
+    },
+    {
+      "from": "seated",
+      "to": "check",
+      "event": "init",
+      "doc": "The dialog is opened again and the table is set up from scratch.",
+      "src": "gm_InitCardGame.c:63"
+    },
+    {
+      "from": "settled",
+      "to": "check",
+      "event": "init",
+      "doc": "The dialog is opened again and the table is set up from scratch.",
+      "src": "gm_InitCardGame.c:63"
+    },
+    {
+      "from": "check",
+      "to": "none",
+      "guard": "!owner_ok",
+      "returns": "0",
+      "doc": "The caller is not the local player, so no game is created and gm_CardGameState stays null.",
+      "src": "gm_InitCardGame.c:72"
+    },
+    {
+      "from": "check",
+      "to": "seated",
+      "actions": [
+        "step = 0",
+        "pot = 0",
+        "result = 4"
+      ],
+      "calls": [
+        "gm_SumQueryEntryValues",
+        "gm_ConvertUnitsToAmount",
+        "gm_FindHeadIconIndex",
+        "gm_ResetCardGameRound"
+      ],
+      "doc": "The budget is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled.",
+      "src": "gm_InitCardGame.c:141"
+    },
+    {
+      "from": "seated",
+      "to": "round",
+      "event": "step",
+      "actions": [
+        "step = 1"
+      ],
+      "doc": "The first step asks the dialog to start the round.",
+      "src": "gm_StepCardGameRound.c:16"
+    },
+    {
+      "from": "round",
+      "to": "round",
+      "event": "step",
+      "guard": "step == 1",
+      "actions": [
+        "pot = stake * 3",
+        "balance -= stake",
+        "step = 2"
+      ],
+      "calls": [
+        "gm_CollectCardGameAnte",
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_DealInitialCards"
+      ],
+      "doc": "Ante: the pot becomes three stakes and the player pays one stake to the bank; then three cards go to each seat.",
+      "src": "gm_card_game_settlement.c:40"
+    },
+    {
+      "from": "round",
+      "to": "round",
+      "event": "step",
+      "guard": "step < 10",
+      "actions": [
+        "step++"
+      ],
+      "doc": "Betting, fourth card, card exchange and fifth card follow one step at a time.",
+      "src": "gm_StepCardGameRound.c:26"
+    },
+    {
+      "from": "round",
+      "to": "settled",
+      "event": "step",
+      "guard": "step == 10 && winner == 0",
+      "actions": [
+        "step = 11",
+        "result = 0",
+        "balance += pot"
+      ],
+      "calls": [
+        "gm_SettleCardGameRound",
+        "gm_ResolveCardGameWinner",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "doc": "Showdown: the player holds the best hand and receives the whole pot. All cards return to the deck.",
+      "src": "gm_card_game_settlement.c:56"
+    },
+    {
+      "from": "round",
+      "to": "settled",
+      "event": "step",
+      "guard": "step == 10",
+      "actions": [
+        "step = 11",
+        "result = winner"
+      ],
+      "calls": [
+        "gm_SettleCardGameRound",
+        "gm_ResolveCardGameWinner"
+      ],
+      "doc": "Showdown: a guest holds the best hand, so the player gets nothing back. All cards return to the deck.",
+      "src": "gm_card_game_settlement.c:55"
+    },
+    {
+      "from": "settled",
+      "to": "seated",
+      "event": "reset",
+      "actions": [
+        "step = 0",
+        "pot = 0"
+      ],
+      "doc": "Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat is rolled again.",
+      "src": "gm_ResetCardGameRound.c:37"
+    },
+    {
+      "from": "round",
+      "to": "seated",
+      "event": "reset",
+      "actions": [
+        "step = 0",
+        "pot = 0"
+      ],
+      "doc": "The round is abandoned and the table is reset.",
+      "src": "gm_ResetCardGameRound.c:37"
+    }
+  ],
+  "notes": [
+    "The step sequence between ante and showdown is documented in card-game-round.",
+    "gm_ResolveCardGameWinner is SIZE_MISMATCH in every edition. The GoldTL native code (0x004a82b0, 908 bytes) was read in full and agrees with the C body on every branch.",
+    "Winner rule: seats that folded (field +0x2c not negative) are skipped, the higher hand rank of gm_EvaluateCardHand wins, equal ranks are decided by pair rank, kicker or gm_GetHighestCard, and a full tie goes to the later seat.",
+    "Quirk present in both native and C (gm_ResolveCardGameWinner.c line 112): when the provisional winner and guest 2 both hold rank 0, the cards of guest 1 are compared instead of those of guest 2, so guest 2 cannot win a pure high card showdown on his own cards.",
+    "gm_SettleCardGameRound credits only field +0xa0. Later bets are added to it by gm_CollectCardGameBets, which is outside this file set, so pot here is the ante part only.",
+    "The deck has 6 ranks times 4 suits (gm_InitCardGame fills gm_CardGameSlots)."
+  ]
+}

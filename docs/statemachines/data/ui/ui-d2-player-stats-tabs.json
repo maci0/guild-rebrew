@@ -1,0 +1,375 @@
+{
+  "id": "ui-d2-player-stats-tabs",
+  "title": "Player statistics panel tabs",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Modal player statistics panel with three radio tabs: money, buildings and masters. The selected radio index decides which of three sub forms is visible each frame. The tab is saved in d2_PlayerStatsActiveTab on close and restored on the next open.",
+  "stateVar": "d2_RadioGroupItems[group].selected",
+  "sources": [
+    {
+      "function": "d2_OpenPlayerStats",
+      "file": "src/Develop/Units/d2.v1/d2_OpenPlayerStats.c",
+      "module": "GOLDTL",
+      "va": "0x005c8c40",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tutorial_allows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(0x800) returned nonzero."
+    },
+    {
+      "name": "saved_tab",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "Geld",
+        "1": "Gebaeude",
+        "2": "Meister"
+      },
+      "doc": "d2_PlayerStatsActiveTab: the tab the player had open when the panel was last closed."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenPlayerStats()",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "tab-geld",
+      "label": "Radio button 0 selected",
+      "doc": "d2_ProcessMouseInput stores the index in the radio group."
+    },
+    {
+      "id": "tab-gebaeude",
+      "label": "Radio button 1 selected",
+      "doc": "Player input: radio button 1 selected."
+    },
+    {
+      "id": "tab-meister",
+      "label": "Radio button 2 selected",
+      "doc": "Player input: radio button 2 selected."
+    },
+    {
+      "id": "building-row",
+      "label": "Building row button pressed",
+      "doc": "d2_CurrentElementId is one of the d2_PlayerStatsBuildingCount row ids."
+    },
+    {
+      "id": "detail-closed",
+      "label": "d2_ShowBuildingStatsDetail returns",
+      "doc": "The nested dialog ended and control is back in this loop."
+    },
+    {
+      "id": "scroll-down",
+      "label": "Scrollbar down button pressed",
+      "doc": "Player input: scrollbar down button pressed."
+    },
+    {
+      "id": "scroll-up",
+      "label": "Scrollbar up button pressed",
+      "doc": "Player input: scrollbar up button pressed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Tutorial gate",
+      "kind": "choice",
+      "doc": "The tutorial may forbid opening the statistics panel at this point. The game asks it before building the panel."
+    },
+    {
+      "id": "restore",
+      "label": "Restore saved tab",
+      "kind": "choice",
+      "doc": "The panel reopens on the tab the player used last time."
+    },
+    {
+      "id": "tab0",
+      "label": "0 Geld (money) form visible",
+      "value": "0",
+      "doc": "The player sees the money overview of the dynasty."
+    },
+    {
+      "id": "tab1",
+      "label": "1 Gebaeude (buildings) list visible",
+      "value": "1",
+      "doc": "The player sees the list of owned buildings. Each row is a button that opens the building's detail view."
+    },
+    {
+      "id": "tab2",
+      "label": "2 Meister (masters) list visible",
+      "value": "2",
+      "doc": "Each frame the wage gauges are compared with their cached values and changes are sent with cm_RequestChangeAttribute (lines 186-207)."
+    },
+    {
+      "id": "detail",
+      "label": "Building detail dialog",
+      "doc": "The panel group is hidden while d2_ShowBuildingStatsDetail runs."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "doc": "The player opens the statistics panel from the HUD.",
+      "src": "d2_OpenPlayerStats.c:95"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "!tutorial_allows",
+      "doc": "The tutorial does not allow the statistics panel right now, so the request is ignored.",
+      "src": "d2_OpenPlayerStats.c:95"
+    },
+    {
+      "from": "check",
+      "to": "restore",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "d2_RunGeldInfoDialog",
+        "d2_CreateGebaeudeListPanel",
+        "d2_RunMeisterListeDialog",
+        "d2_CreateRadioGroup",
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "The panel is allowed. The tutorial is told, the frame and the three sub pages are built and the saved tab is preselected.",
+      "src": "d2_OpenPlayerStats.c:98"
+    },
+    {
+      "from": "restore",
+      "to": "tab0",
+      "guard": "saved_tab == 0",
+      "doc": "Last time the player left the panel on the money tab, so it is shown first.",
+      "src": "d2_OpenPlayerStats.c:120"
+    },
+    {
+      "from": "restore",
+      "to": "tab1",
+      "guard": "saved_tab == 1",
+      "doc": "Last time the player left the panel on the buildings tab, so it is shown first.",
+      "src": "d2_OpenPlayerStats.c:120"
+    },
+    {
+      "from": "restore",
+      "to": "tab2",
+      "doc": "Last time the player left the panel on the masters tab, so it is shown first.",
+      "src": "d2_OpenPlayerStats.c:120"
+    },
+    {
+      "from": "tab1",
+      "to": "tab0",
+      "event": "tab-geld",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks the money tab. The buildings list is hidden and the money page appears.",
+      "src": "d2_OpenPlayerStats.c:129"
+    },
+    {
+      "from": "tab2",
+      "to": "tab0",
+      "event": "tab-geld",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks the money tab. The masters list is hidden and the money page appears.",
+      "src": "d2_OpenPlayerStats.c:129"
+    },
+    {
+      "from": "tab0",
+      "to": "tab1",
+      "event": "tab-gebaeude",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks the buildings tab. The money page is hidden and the buildings list appears.",
+      "src": "d2_OpenPlayerStats.c:134"
+    },
+    {
+      "from": "tab2",
+      "to": "tab1",
+      "event": "tab-gebaeude",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks the buildings tab. The masters list is hidden and the buildings list appears.",
+      "src": "d2_OpenPlayerStats.c:134"
+    },
+    {
+      "from": "tab0",
+      "to": "tab2",
+      "event": "tab-meister",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks the masters tab. The money page is hidden and the masters list with wage gauges appears.",
+      "src": "d2_OpenPlayerStats.c:139"
+    },
+    {
+      "from": "tab1",
+      "to": "tab2",
+      "event": "tab-meister",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks the masters tab. The buildings list is hidden and the masters list with wage gauges appears.",
+      "src": "d2_OpenPlayerStats.c:139"
+    },
+    {
+      "from": "tab1",
+      "to": "detail",
+      "event": "building-row",
+      "calls": [
+        "d2_SetGroupVisibility",
+        "d2_ShowBuildingStatsDetail"
+      ],
+      "doc": "The player clicks a building row. The panel is hidden and the detail statistics of that building open on top.",
+      "src": "d2_OpenPlayerStats.c:154"
+    },
+    {
+      "from": "detail",
+      "to": "tab1",
+      "event": "detail-closed",
+      "calls": [
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The player closed the building detail view. The statistics panel becomes visible again on the buildings tab.",
+      "src": "d2_OpenPlayerStats.c:167"
+    },
+    {
+      "from": "tab2",
+      "to": "tab2",
+      "event": "scroll-down",
+      "calls": [
+        "d2_ScrollWindow"
+      ],
+      "doc": "The player presses the scrollbar down arrow. The masters list moves one step down.",
+      "src": "d2_OpenPlayerStats.c:177"
+    },
+    {
+      "from": "tab2",
+      "to": "tab2",
+      "event": "scroll-up",
+      "calls": [
+        "d2_ScrollWindow"
+      ],
+      "doc": "The player presses the scrollbar up arrow. The masters list moves one step up.",
+      "src": "d2_OpenPlayerStats.c:181"
+    },
+    {
+      "from": "tab0",
+      "to": "tab0",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_OpenPlayerStats.c:125"
+    },
+    {
+      "from": "tab1",
+      "to": "tab1",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_OpenPlayerStats.c:125"
+    },
+    {
+      "from": "tab2",
+      "to": "tab2",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_OpenPlayerStats.c:125"
+    },
+    {
+      "from": "tab0",
+      "to": "idle",
+      "guard": "close_requested",
+      "actions": [
+        "saved_tab = 0",
+        "close_requested = 0"
+      ],
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told.",
+      "src": "d2_OpenPlayerStats.c:209"
+    },
+    {
+      "from": "tab1",
+      "to": "idle",
+      "guard": "close_requested",
+      "actions": [
+        "saved_tab = 1",
+        "close_requested = 0"
+      ],
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told.",
+      "src": "d2_OpenPlayerStats.c:209"
+    },
+    {
+      "from": "tab2",
+      "to": "idle",
+      "guard": "close_requested",
+      "actions": [
+        "saved_tab = 2",
+        "close_requested = 0"
+      ],
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told.",
+      "src": "d2_OpenPlayerStats.c:209"
+    }
+  ],
+  "notes": [
+    "The row and scroll buttons are tested in every tab as long as their form exists. They are modeled only in the tab where the form is visible.",
+    "The file header comment describes a scripted scene driver. The code is the statistics panel described here."
+  ]
+}

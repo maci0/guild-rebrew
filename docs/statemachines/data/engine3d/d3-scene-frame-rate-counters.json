@@ -1,0 +1,125 @@
+{
+  "id": "d3-scene-frame-rate-counters",
+  "title": "Scene frame rate counters",
+  "level": 4,
+  "parent": "d3-scene-update-cycle",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Two frame counters kept by d3_UpdateScene. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.",
+  "sources": [
+    {
+      "function": "d3_UpdateScene",
+      "file": "src/Develop/Units/d3/d3_UpdateScene.c",
+      "module": "GOLDTL",
+      "va": "0x0043b170",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed_long",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "gm_GameTicks minus the tick stored at 0x6b806c."
+    },
+    {
+      "name": "elapsed_short",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "gm_GameTicks minus the tick stored at 0x6b8074."
+    },
+    {
+      "name": "scale",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "doc": "tb_TimerDelay (0x1052c50)."
+    },
+    {
+      "name": "frames_long",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Counter at 0x6b8070."
+    },
+    {
+      "name": "frames_short",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Counter at 0x6b8078."
+    },
+    {
+      "name": "rate_long",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Published rate at 0x6b8048."
+    },
+    {
+      "name": "rate_short",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Published rate at 0x6b804c."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "forced d3_UpdateScene pass",
+      "doc": "One scene update that had the force argument set."
+    }
+  ],
+  "initial": "counting",
+  "states": [
+    {
+      "id": "counting",
+      "label": "Counting",
+      "doc": "Scene updates are being counted. The published rates still show the previous window."
+    },
+    {
+      "id": "published",
+      "label": "Window closed",
+      "doc": "A new updates-per-second figure is available for display or pacing. At least one of the two windows closed on this pass and its rate was rewritten."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "published",
+      "event": "frame",
+      "guard": "elapsed_long > 60 || elapsed_short > 10",
+      "actions": [
+        "frames_long++",
+        "frames_short++",
+        "rate_long = elapsed_long > 60 ? frames_long * 1000 / (elapsed_long * scale) : rate_long",
+        "frames_long = elapsed_long > 60 ? 0 : frames_long",
+        "rate_short = elapsed_short > 10 ? frames_short * 1000 / (elapsed_short * scale) : rate_short",
+        "frames_short = elapsed_short > 10 ? 0 : frames_short"
+      ],
+      "src": "0x0043b269",
+      "doc": "Enough game time has passed, so a fresh updates-per-second value is published and the count starts over."
+    },
+    {
+      "from": "*",
+      "to": "counting",
+      "event": "frame",
+      "actions": [
+        "frames_long++",
+        "frames_short++"
+      ],
+      "src": "0x0043b276",
+      "doc": "One more scene update is counted inside the running window."
+    }
+  ],
+  "notes": [
+    "The stored last tick of a window is set to the current tick when it closes. In the simulator the elapsed inputs stand for that difference and must be reset by hand."
+  ]
+}

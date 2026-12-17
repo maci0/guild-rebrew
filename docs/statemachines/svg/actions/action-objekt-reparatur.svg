@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 639 904" width="639" height="904" role="img" aria-labelledby="t d" data-machine="action-objekt-reparatur" data-body="0 74 639 830">
+<title id="t">Objekt Reparatur (object repair) action</title><desc id="d">Action kind 0x10. Repairs one object in steps: while the object's condition byte (+0x12) is below the target in f_b4 it adds condition in proportion to the elapsed minutes and reschedules; then it writes the target condition, clears the object's busy bit 0x20 (field 0x13) and frees itself. Kind 0x10 is HE_REPARATUR (repair) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="639" height="904" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 5 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Objekt Reparatur (object repair) action</text>
+<line class="fa-rule" x1="24" y1="66" x2="303.5" y2="66"/><line class="fa-rule" x1="335.5" y1="66" x2="615" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="319.5" cy="66.0" r="7"/><circle cx="319.5" cy="66.0" r="2.4"/><line x1="326.5" y1="66.0" x2="329.5" y2="66.0"/><line x1="324.4" y1="70.9" x2="326.6" y2="73.1"/><line x1="319.5" y1="73.0" x2="319.5" y2="76.0"/><line x1="314.6" y1="70.9" x2="312.4" y2="73.1"/><line x1="312.5" y1="66.0" x2="309.5" y2="66.0"/><line x1="314.6" y1="61.1" x2="312.4" y2="58.9"/><line x1="319.5" y1="59.0" x2="319.5" y2="56.0"/><line x1="324.4" y1="61.1" x2="326.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M145.0,40.0 C145.0,40.0 145.0,62.0 145.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M145.0,40.0 C145.0,40.0 145.0,62.0 145.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M128.0,128.0 C128.0,150.0 128.0,169.5 128.0,185.8 C128.0,202.0 128.0,215.0 128.0,236.2 C128.0,257.3 128.0,286.7 128.0,307.8 C128.0,329.0 128.0,342.0 128.0,355.0 C128.0,368.0 128.0,381.0 128.0,402.2 C128.0,423.3 128.0,452.7 128.0,473.8 C128.0,495.0 128.0,508.0 128.0,521.0 C128.0,534.0 128.0,547.0 128.0,568.2 C128.0,589.3 128.0,618.7 128.0,638.0 C128.0,657.3 128.0,666.7 128.0,676.0 C128.0,685.3 128.0,694.7 128.0,706.6 C128.0,718.5 128.0,733.0 221.0,762.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M128.0,128.0 C128.0,150.0 128.0,169.5 128.0,185.8 C128.0,202.0 128.0,215.0 128.0,236.2 C128.0,257.3 128.0,286.7 128.0,307.8 C128.0,329.0 128.0,342.0 128.0,355.0 C128.0,368.0 128.0,381.0 128.0,402.2 C128.0,423.3 128.0,452.7 128.0,473.8 C128.0,495.0 128.0,508.0 128.0,521.0 C128.0,534.0 128.0,547.0 128.0,568.2 C128.0,589.3 128.0,618.7 128.0,638.0 C128.0,657.3 128.0,666.7 128.0,676.0 C128.0,685.3 128.0,694.7 128.0,706.6 C128.0,718.5 128.0,733.0 221.0,762.0"/>
+<rect class="fa-lbg" x="24.0" y="421.0" width="207" height="34" rx="4"/>
+<text class="fa-ev" x="127.5" y="435.0" text-anchor="middle">start</text>
+<text class="fa-gd" x="127.5" y="449.0" text-anchor="middle">[object_found &amp;&amp; already_busy]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M162.0,128.0 C245.0,150.0 245.0,161.0 245.0,169.3 C245.0,177.7 245.0,183.3 245.0,189.0 C245.0,194.7 245.0,200.3 245.0,208.7 C245.0,217.0 245.0,228.0 386.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M162.0,128.0 C245.0,150.0 245.0,161.0 245.0,169.3 C245.0,177.7 245.0,183.3 245.0,189.0 C245.0,194.7 245.0,200.3 245.0,208.7 C245.0,217.0 245.0,228.0 386.0,250.0"/>
+<rect class="fa-lbg" x="151.0" y="172.0" width="187" height="34" rx="4"/>
+<text class="fa-ev" x="244.5" y="186.0" text-anchor="middle">start</text>
+<text class="fa-ac" x="244.5" y="200.0" text-anchor="middle">/ busy_bit = object_found …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M419.0,294.0 C560.0,316.0 560.0,327.0 560.0,337.2 C560.0,347.3 560.0,356.7 560.0,366.0 C560.0,375.3 560.0,384.7 560.0,404.0 C560.0,423.3 560.0,452.7 560.0,473.8 C560.0,495.0 560.0,508.0 560.0,521.0 C560.0,534.0 560.0,547.0 560.0,568.2 C560.0,589.3 560.0,618.7 560.0,638.0 C560.0,657.3 560.0,666.7 560.0,676.0 C560.0,685.3 560.0,694.7 560.0,706.6 C560.0,718.5 560.0,733.0 283.0,762.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M419.0,294.0 C560.0,316.0 560.0,327.0 560.0,337.2 C560.0,347.3 560.0,356.7 560.0,366.0 C560.0,375.3 560.0,384.7 560.0,404.0 C560.0,423.3 560.0,452.7 560.0,473.8 C560.0,495.0 560.0,508.0 560.0,521.0 C560.0,534.0 560.0,547.0 560.0,568.2 C560.0,589.3 560.0,618.7 560.0,638.0 C560.0,657.3 560.0,666.7 560.0,676.0 C560.0,685.3 560.0,694.7 560.0,706.6 C560.0,718.5 560.0,733.0 283.0,762.0"/>
+<rect class="fa-lbg" x="504.0" y="504.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="559.5" y="518.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="559.5" y="532.0" text-anchor="middle">[!object_found]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M318.0,264.7 C308.0,264.7 305.0,268.3 305.0,272.0 C305.0,275.7 308.0,279.3 318.0,279.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M318.0,264.7 C308.0,264.7 305.0,268.3 305.0,272.0 C305.0,275.7 308.0,279.3 318.0,279.3"/>
+<rect class="fa-lbg" x="159.0" y="255.0" width="143" height="34" rx="4"/>
+<text class="fa-ev" x="230.5" y="269.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="230.5" y="283.0" text-anchor="middle">[condition &lt; target]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M386.0,294.0 C386.0,316.0 386.0,335.5 386.0,355.0 C386.0,374.5 386.0,394.0 386.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,294.0 C386.0,316.0 386.0,335.5 386.0,355.0 C386.0,374.5 386.0,394.0 386.0,416.0"/>
+<rect class="fa-lbg" x="311.0" y="338.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="385.5" y="352.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="385.5" y="366.0" text-anchor="middle">[condition &gt;= target]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M404.0,460.0 C451.0,482.0 451.0,493.0 451.0,503.2 C451.0,513.3 451.0,522.7 451.0,532.0 C451.0,541.3 451.0,550.7 451.0,570.0 C451.0,589.3 451.0,618.7 451.0,638.0 C451.0,657.3 451.0,666.7 451.0,676.0 C451.0,685.3 451.0,694.7 451.0,706.6 C451.0,718.5 451.0,733.0 262.0,762.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M404.0,460.0 C451.0,482.0 451.0,493.0 451.0,503.2 C451.0,513.3 451.0,522.7 451.0,532.0 C451.0,541.3 451.0,550.7 451.0,570.0 C451.0,589.3 451.0,618.7 451.0,638.0 C451.0,657.3 451.0,666.7 451.0,676.0 C451.0,685.3 451.0,694.7 451.0,706.6 C451.0,718.5 451.0,733.0 262.0,762.0"/>
+<rect class="fa-lbg" x="363.0" y="587.0" width="175" height="34" rx="4"/>
+<text class="fa-ev" x="450.5" y="601.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="450.5" y="615.0" text-anchor="middle">/ message_sent = notify …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M242.0,626.0 C242.0,648.0 242.0,669.3 242.0,690.5 C242.0,711.8 242.0,733.0 242.0,762.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M242.0,626.0 C242.0,648.0 242.0,669.3 242.0,690.5 C242.0,711.8 242.0,733.0 242.0,762.0"/>
+<rect class="fa-lbg" x="190.0" y="670.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="242.0" y="684.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="242.0" y="698.0" text-anchor="middle">/ busy_bit = 0</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M352.0,294.0 C273.0,316.0 273.0,327.0 273.0,337.2 C273.0,347.3 273.0,356.7 273.0,366.0 C273.0,375.3 273.0,384.7 273.0,404.0 C273.0,423.3 273.0,452.7 273.0,472.0 C273.0,491.3 273.0,500.7 273.0,510.0 C273.0,519.3 273.0,528.7 273.0,538.8 C273.0,549.0 273.0,560.0 212.0,582.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M352.0,294.0 C273.0,316.0 273.0,327.0 273.0,337.2 C273.0,347.3 273.0,356.7 273.0,366.0 C273.0,375.3 273.0,384.7 273.0,404.0 C273.0,423.3 273.0,452.7 273.0,472.0 C273.0,491.3 273.0,500.7 273.0,510.0 C273.0,519.3 273.0,528.7 273.0,538.8 C273.0,549.0 273.0,560.0 212.0,582.0"/>
+<rect class="fa-lbg" x="245.0" y="428.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="272.5" y="442.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M367.0,460.0 C324.0,482.0 324.0,493.0 324.0,501.3 C324.0,509.7 324.0,515.3 324.0,521.0 C324.0,526.7 324.0,532.3 324.0,540.7 C324.0,549.0 324.0,560.0 272.0,582.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M367.0,460.0 C324.0,482.0 324.0,493.0 324.0,501.3 C324.0,509.7 324.0,515.3 324.0,521.0 C324.0,526.7 324.0,532.3 324.0,540.7 C324.0,549.0 324.0,560.0 272.0,582.0"/>
+<rect class="fa-lbg" x="296.0" y="511.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="323.5" y="525.0" text-anchor="middle">cancel</text>
+</g>
+<circle class="fa-dot" cx="145" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="93" y="84" width="104" height="44" rx="22"/>
+<text x="145" y="111" text-anchor="middle">Created</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="318" y="250" width="135" height="44" rx="22"/>
+<text x="385.5" y="277" text-anchor="middle">0 Repairing</text>
+</g>
+<g class="fa-state" data-id="s1">
+<rect x="330" y="416" width="111" height="44" rx="22"/>
+<text x="385.5" y="443" text-anchor="middle">1 Finish</text>
+</g>
+<g class="fa-state" data-id="cancelled">
+<rect x="151" y="582" width="182" height="44" rx="22"/>
+<text x="242" y="609" text-anchor="middle">-1 / -2 Cancelled</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="200" y="762" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="203.5" y="765.5" width="97" height="37" rx="18.5"/>
+<text x="252" y="789" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

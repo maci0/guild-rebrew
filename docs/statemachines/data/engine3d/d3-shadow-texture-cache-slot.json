@@ -1,0 +1,139 @@
+{
+  "id": "d3-shadow-texture-cache-slot",
+  "title": "Shadow texture cache slot",
+  "level": 4,
+  "parent": "d3-shadow-map-slot",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that needs a render texture of a given size asks d3_AcquireCachedShadowTexture. The pool gives out an empty slot first, then an old slot of the same size, then any old slot, and takes the slot away from its previous owner. A slot used in the current frame is never taken.",
+  "stateVar": "slot->key",
+  "sources": [
+    {
+      "function": "d3_AcquireCachedShadowTexture",
+      "file": "src/Develop/Units/d3/d3_shadow_textures.c",
+      "module": "GOLDTL",
+      "va": "0x00456630",
+      "basis": "source"
+    },
+    {
+      "function": "d3_BindShadowMapTexture",
+      "file": "src/Develop/Units/d3/d3_shadow_textures.c",
+      "module": "GOLDTL",
+      "va": "0x00456590",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "same_size",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The request has the slot's size key and flag byte."
+    },
+    {
+      "name": "same_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The request has the slot's flag byte."
+    },
+    {
+      "name": "age",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Request stamp minus the slot's stamp: frames since the slot was last bound."
+    },
+    {
+      "name": "max_age",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "doc": "d3s_ShadowCacheSlotSize: the age after which a same size slot may be reused."
+    },
+    {
+      "name": "oldest",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot has the smallest stamp among the candidates of the scan."
+    },
+    {
+      "name": "no_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "No slot with key 0 exists in the pool."
+    }
+  ],
+  "events": [
+    {
+      "id": "acquire",
+      "label": "d3_AcquireCachedShadowTexture(owner, flag, key, stamp)",
+      "doc": "A shadow asks for a texture. The event is seen from one slot of the pool."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "key == 0",
+      "doc": "The slot holds no texture and has no owner."
+    },
+    {
+      "id": "bound",
+      "label": "Bound to a shadow",
+      "value": "key > 0",
+      "doc": "The slot holds a texture of size key and one shadow record points to it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "bound",
+      "event": "acquire",
+      "calls": [
+        "d3_BindShadowMapTexture",
+        "d3_CreateTexture"
+      ],
+      "doc": "The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size.",
+      "src": "d3_shadow_textures.c:107"
+    },
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "acquire",
+      "guard": "no_empty && same_size && oldest && age > max_age",
+      "calls": [
+        "d3_BindShadowMapTexture"
+      ],
+      "doc": "The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated.",
+      "src": "d3_shadow_textures.c:111"
+    },
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "acquire",
+      "guard": "no_empty && same_flag && oldest && age > 1",
+      "calls": [
+        "d3_BindShadowMapTexture",
+        "d3_ReleaseTexture",
+        "d3_CreateTexture"
+      ],
+      "doc": "No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created.",
+      "src": "d3_shadow_textures.c:123"
+    }
+  ],
+  "notes": [
+    "Binding (line 47) clears the previous owner's pointer (*t->owner = 0), so the shadow that lost its texture sees an empty record and has to ask again.",
+    "If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (line 126).",
+    "The owner field index differs: owner[3] in the TL builds, owner[2] in Gold.",
+    "The texture is recreated only when size or flag differ (line 61). Gold calls d3_CreateSceneTexture and d3_ReleaseSceneResourceRef.",
+    "The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is d3_UpdateNodeShadowMap.c line 194.",
+    "max_age has a placeholder initial value. The real one is set by d3s_CreateCache."
+  ]
+}

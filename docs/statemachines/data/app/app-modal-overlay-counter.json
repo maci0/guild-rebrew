@@ -1,0 +1,156 @@
+{
+  "id": "app-modal-overlay-counter",
+  "title": "Scene overlay modal counter",
+  "level": 4,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "d2_SceneOverlayModalCount (0x774670) blocks 3D rendering and the 2D present while it is positive. Each frame adds one when the handler result is 0 or the player is inside a building, and subtracts one at the end, so a frame that would show a half-built scene is skipped. Loaders set it higher to skip several frames.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+      "function": "main_RunGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005438c0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "minimized",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_WindowMinimized."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Handler result is 0 or d2_InsideBuildingActive is set."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_SceneOverlayModalCount."
+    },
+    {
+      "name": "render",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Scene and 2D layer may be drawn this frame."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame-begin",
+      "label": "Frame start (lines 249 and 312)",
+      "doc": "A frame loop call starts and decides whether this frame may draw."
+    },
+    {
+      "id": "frame-end",
+      "label": "Frame end (line 621)",
+      "doc": "The frame loop call ends and one skipped frame is used up."
+    },
+    {
+      "id": "restore-building",
+      "label": "Savegame re-enters a building",
+      "doc": "A loaded savegame puts the player back inside a building; the session code skips two frames while the interior loads."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Rendering allowed",
+      "value": "0",
+      "doc": "Nothing blocks drawing; the player sees the scene and the HUD."
+    },
+    {
+      "id": "blocking",
+      "label": "Rendering blocked",
+      "doc": "Drawing is skipped. The screen keeps its last picture or stays black behind a fade."
+    },
+    {
+      "id": "settle",
+      "label": "After frame end",
+      "kind": "choice",
+      "doc": "The frame is over and the counter was lowered by one."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "blocking",
+      "event": "frame-begin",
+      "guard": "minimized || blocked || count > 0",
+      "actions": [
+        "count = minimized ? 1 : count",
+        "count += blocked ? 1 : 0",
+        "render = count == 0"
+      ],
+      "doc": "This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped.",
+      "src": "main_RunFrameLoop.c:312"
+    },
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "frame-begin",
+      "actions": [
+        "render = 1"
+      ],
+      "doc": "Nothing blocks this frame; it is drawn.",
+      "src": "main_RunFrameLoop.c:318"
+    },
+    {
+      "from": "*",
+      "to": "settle",
+      "event": "frame-end",
+      "actions": [
+        "count = count > 0 ? count - 1 : 0"
+      ],
+      "doc": "End of frame: one skipped frame is used up.",
+      "src": "main_RunFrameLoop.c:621"
+    },
+    {
+      "from": "settle",
+      "to": "clear",
+      "guard": "count == 0",
+      "doc": "No skipped frames remain; drawing resumes.",
+      "src": "main_RunFrameLoop.c:621"
+    },
+    {
+      "from": "settle",
+      "to": "blocking",
+      "doc": "More frames are still to be skipped.",
+      "src": "main_RunFrameLoop.c:621"
+    },
+    {
+      "from": "*",
+      "to": "blocking",
+      "event": "restore-building",
+      "actions": [
+        "count = 2"
+      ],
+      "doc": "A loaded game continues inside a building, and drawing is held back so the half-built room is not seen. main_RunGameLoop sets the counter to 2 before it loads the interior scene.",
+      "src": "0x00543f53"
+    }
+  ],
+  "notes": [
+    "A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.",
+    "init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen; other writers outside this slice were not searched."
+  ]
+}

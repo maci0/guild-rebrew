@@ -1,0 +1,104 @@
+{
+  "id": "ui-d2-tutorial-ch2-visit-filter",
+  "title": "Tutorial chapter 2 visit lesson filter",
+  "level": 3,
+  "parent": "ui-d2-tutorial-lesson",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering the right place starts the countdown, leaving it finishes the lesson.",
+  "stateVar": "d2_TutorialState[1]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c",
+      "function": "d2_UpdateTutCh2Cat0dStep",
+      "module": "GOLDTL",
+      "va": "0x0057f220",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c",
+      "function": "d2_UpdateTutCh2Node13Step",
+      "module": "GOLDTL",
+      "va": "0x0057f310",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The event's subject is the place this lesson wants: a building of category 0xd (Cat0d variant) or the room object type 0x13 (Node13 variant)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 3,
+      "doc": "1 when the filter changed the lesson state, 3 otherwise."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "event 0x1b / 0x19",
+      "doc": "The player enters a building interior (0x1b, Cat0d variant) or switches to a room (0x19, Node13 variant)."
+    },
+    {
+      "id": "leave",
+      "label": "event 0x1c / 0x1a",
+      "doc": "The player leaves the building interior (0x1c) or leaves the room (0x1a)."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "4 Waiting for the visit",
+      "value": "4",
+      "doc": "Lesson state 4: the player has not gone to the place yet."
+    },
+    {
+      "id": "inside",
+      "label": "10 Inside, countdown",
+      "value": "10",
+      "doc": "Lesson state 10: the player is in the right place and the completion countdown runs."
+    },
+    {
+      "id": "finished",
+      "label": "11 Lesson finished",
+      "value": "11",
+      "doc": "Lesson state 11: the player left the place again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "inside",
+      "event": "enter",
+      "guard": "match",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player entered the place the lesson asks for.",
+      "src": "d2_UpdateTutCh2Cat0dStep.c:14"
+    },
+    {
+      "from": "*",
+      "to": "finished",
+      "event": "leave",
+      "guard": "match",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player left the place. This ends the lesson from any state.",
+      "src": "d2_UpdateTutCh2Cat0dStep.c:24"
+    }
+  ],
+  "notes": [
+    "d2_UpdateTutCh2Node13Step.c:9 and :16 are the same two writes for room type 0x13.",
+    "Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in d2_UpdateBuildingCameraAndUi (right click leaves room or building). The raiser of 0x1b was not read.",
+    "An enter event in a state other than 4 falls through to the leave test in the C, which cannot match because the event id differs."
+  ]
+}

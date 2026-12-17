@@ -1,0 +1,204 @@
+{
+  "id": "ui-d2-mouse-click-dispatch",
+  "title": "Per frame mouse click dispatch",
+  "level": 2,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Once per frame the UI turns the mouse state into the values every dialog loop reads. A left click on a clickable control publishes that control's action code in d2_DialogButtonAction, flips toggle controls and switches radio groups. A frame without a click resets the action to -1.",
+  "stateVar": "d2_DialogButtonAction",
+  "sources": [
+    {
+      "function": "d2_ProcessMouseInput",
+      "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
+      "module": "GOLDTL",
+      "va": "0x00474e80",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "click",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonPressed (0x14ce8d8): the left button went down this frame."
+    },
+    {
+      "name": "hit_code",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 255,
+      "doc": "Result of d2_HitTestGui for the cursor position. -1 means no control is under the cursor."
+    },
+    {
+      "name": "clickable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Control field +0x5c is nonzero: a plain button."
+    },
+    {
+      "name": "toggle",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Control field +0x58 is nonzero: a check box style control."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Control kind. Kind 0x45 (value gauge) never produces a click action here."
+    },
+    {
+      "name": "in_radio_group",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The control id is a member of one of the eight radio groups."
+    },
+    {
+      "name": "action",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 255,
+      "doc": "d2_DialogButtonAction (0x100f1dc). -1 means no button was pressed this frame."
+    },
+    {
+      "name": "checked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Toggle state of the clicked control (+0x38, copied to +0x3c)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_ProcessMouseInput()",
+      "doc": "Called once per frame before the dialog code runs."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The dialog code reads the published values. d2_CurrentElementId names the control under the cursor."
+    },
+    {
+      "id": "hit",
+      "label": "What is under the cursor?",
+      "doc": "The hit test found the control and window under the cursor. Hover state and wheel scrolling are already updated.",
+      "kind": "choice"
+    },
+    {
+      "id": "activate",
+      "label": "Button activated",
+      "doc": "The control's action code is published and the form of the control is remembered.",
+      "kind": "choice"
+    },
+    {
+      "id": "radio",
+      "label": "Radio group check",
+      "doc": "If the control belongs to a radio group, the group must show exactly this entry as selected.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "hit",
+      "event": "frame",
+      "calls": [
+        "d2_HitTestGui",
+        "d2_UpdateSelectedControl",
+        "d2_UpdateMouseHoverAndScroll"
+      ],
+      "doc": "A new frame starts. The cursor position is tested against all controls and the child index inside the hit window is looked up.",
+      "src": "0x00474e80"
+    },
+    {
+      "from": "hit",
+      "to": "idle",
+      "guard": "!click",
+      "actions": [
+        "action = -1"
+      ],
+      "doc": "No click this frame. Dialog loops see 'no button pressed' and the pressed control is forgotten.",
+      "src": "0x004750fc"
+    },
+    {
+      "from": "hit",
+      "to": "idle",
+      "guard": "hit_code == -1",
+      "doc": "The player clicked on empty screen. The action value of the previous frame is left as it is.",
+      "src": "d2_ProcessMouseInput.c:178"
+    },
+    {
+      "from": "hit",
+      "to": "idle",
+      "guard": "!(clickable || toggle) || kind == 0x45",
+      "doc": "The player clicked a control that is not a button, such as a label or a gauge. No action is published.",
+      "src": "d2_ProcessMouseInput.c:180"
+    },
+    {
+      "from": "hit",
+      "to": "activate",
+      "actions": [
+        "action = hit_code"
+      ],
+      "doc": "The player clicked a button. Its action code becomes visible to the dialog loop for this frame.",
+      "src": "0x00474f78"
+    },
+    {
+      "from": "activate",
+      "to": "radio",
+      "guard": "toggle",
+      "actions": [
+        "checked = !checked"
+      ],
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "A check box flips between on and off and the click sound plays.",
+      "src": "d2_ProcessMouseInput.c:194"
+    },
+    {
+      "from": "activate",
+      "to": "radio",
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "A plain button plays the click sound. Action code 1, used by cancel style buttons, has its own sound.",
+      "src": "d2_ProcessMouseInput.c:200"
+    },
+    {
+      "from": "radio",
+      "to": "idle",
+      "guard": "in_radio_group",
+      "doc": "The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off.",
+      "src": "d2_ProcessMouseInput.c:213"
+    },
+    {
+      "from": "radio",
+      "to": "idle",
+      "doc": "The control is in no radio group. The child index of the pressed control is stored and the frame continues.",
+      "src": "d2_ProcessMouseInput.c:233"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status SIZE_MISMATCH) up to 0x004751db. That part matches the C body. Transitions without a known instruction address cite the matching C line.",
+    "After the click handling the function also scans 32 hot rectangles for hover and press (lines 245-257) and moves the scrollbar thumb of a window with flag 0x20 while the left button is held (lines 258-271). The tail after 0x004751db was not read natively.",
+    "The control offsets given are the GOLDTL ones (+0x58, +0x5c, +0x38, +0x3c). GOLD uses +0x48, +0x4c, +0x28."
+  ]
+}

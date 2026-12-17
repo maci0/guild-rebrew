@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1256 710" width="1256" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-beichte-dialog" data-body="0 74 1256 636">
+<title id="t">Beichte (confession) dialog</title><desc id="d">Modal confession dialog in the church. With open Straftaten (crimes) the player picks a penance amount and confirms, which costs action points, clears crimes and closes. Without crimes only a text is shown until right click.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1256" height="710" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · ui · 5 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Beichte (confession) dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="612" y2="66"/><line class="fa-rule" x1="644" y1="66" x2="1232" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="628.0" cy="66.0" r="7"/><circle cx="628.0" cy="66.0" r="2.4"/><line x1="635.0" y1="66.0" x2="638.0" y2="66.0"/><line x1="632.9" y1="70.9" x2="635.1" y2="73.1"/><line x1="628.0" y1="73.0" x2="628.0" y2="76.0"/><line x1="623.1" y1="70.9" x2="620.9" y2="73.1"/><line x1="621.0" y1="66.0" x2="618.0" y2="66.0"/><line x1="623.1" y1="61.1" x2="620.9" y2="58.9"/><line x1="628.0" y1="59.0" x2="628.0" y2="56.0"/><line x1="632.9" y1="61.1" x2="635.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M993.0,40.0 C993.0,40.0 993.0,62.0 993.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M993.0,40.0 C993.0,40.0 993.0,62.0 993.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M993.0,128.0 C993.0,150.0 993.0,166.0 993.0,182.0 C993.0,198.0 993.0,214.0 993.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M993.0,128.0 C993.0,150.0 993.0,166.0 993.0,182.0 C993.0,198.0 993.0,214.0 993.0,236.0"/>
+<rect class="fa-lbg" x="969.0" y="172.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="993.0" y="186.0" text-anchor="middle">enter</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1048.0,280.0 C1187.0,302.0 1187.0,313.0 1187.0,324.0 C1187.0,335.0 1187.0,346.0 1187.0,357.0 C1187.0,368.0 1187.0,379.0 1187.0,399.8 C1187.0,420.7 1187.0,451.3 1187.0,470.2 C1187.0,489.0 1187.0,496.0 1187.0,503.0 C1187.0,510.0 1187.0,517.0 1187.0,526.0 C1187.0,535.0 1187.0,546.0 1019.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1048.0,280.0 C1187.0,302.0 1187.0,313.0 1187.0,324.0 C1187.0,335.0 1187.0,346.0 1187.0,357.0 C1187.0,368.0 1187.0,379.0 1187.0,399.8 C1187.0,420.7 1187.0,451.3 1187.0,470.2 C1187.0,489.0 1187.0,496.0 1187.0,503.0 C1187.0,510.0 1187.0,517.0 1187.0,526.0 C1187.0,535.0 1187.0,546.0 1019.0,568.0"/>
+<rect class="fa-lbg" x="1141.0" y="426.0" width="91" height="20" rx="4"/>
+<text class="fa-gd" x="1186.5" y="440.0" text-anchor="middle">[!has_owner]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M993.0,280.0 C993.0,302.0 993.0,324.0 993.0,346.0 C993.0,368.0 993.0,390.0 993.0,414.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M993.0,280.0 C993.0,302.0 993.0,324.0 993.0,346.0 C993.0,368.0 993.0,390.0 993.0,414.0"/>
+<rect class="fa-lbg" x="931.0" y="336.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="992.5" y="350.0" text-anchor="middle">[straftaten != 0]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M937.0,280.0 C937.0,280.0 370.0,302.0 307.0,324.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M937.0,280.0 C937.0,280.0 370.0,302.0 307.0,324.0"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M875.0,432.9 C865.0,432.9 862.0,434.4 862.0,436.0 C862.0,437.6 865.0,439.1 875.0,439.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M875.0,432.9 C865.0,432.9 862.0,434.4 862.0,436.0 C862.0,437.6 865.0,439.1 875.0,439.1"/>
+<rect class="fa-lbg" x="736.0" y="412.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="797.5" y="426.0" text-anchor="middle">confess</text>
+<text class="fa-gd" x="797.5" y="440.0" text-anchor="middle">[blocker_ok]</text>
+<text class="fa-ac" x="797.5" y="454.0" text-anchor="middle">/ confessed = 1 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M875.0,426.6 C722.0,426.6 719.0,431.3 719.0,436.0 C719.0,440.7 722.0,445.4 875.0,445.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M875.0,426.6 C722.0,426.6 719.0,431.3 719.0,436.0 C719.0,440.7 722.0,445.4 875.0,445.4"/>
+<rect class="fa-lbg" x="567.0" y="419.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="641.5" y="433.0" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="641.5" y="447.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M875.0,420.3 C553.0,420.3 550.0,428.1 550.0,436.0 C550.0,443.9 553.0,451.7 875.0,451.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M875.0,420.3 C553.0,420.3 550.0,428.1 550.0,436.0 C550.0,443.9 553.0,451.7 875.0,451.7"/>
+<rect class="fa-lbg" x="398.0" y="419.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="472.5" y="433.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="472.5" y="447.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M189.0,338.7 C179.0,338.7 176.0,342.3 176.0,346.0 C176.0,349.7 179.0,353.3 189.0,353.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M189.0,338.7 C179.0,338.7 176.0,342.3 176.0,346.0 C176.0,349.7 179.0,353.3 189.0,353.3"/>
+<rect class="fa-lbg" x="24.0" y="329.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="98.5" y="343.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="98.5" y="357.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M993.0,458.0 C993.0,482.0 993.0,498.0 993.0,514.0 C993.0,530.0 993.0,546.0 993.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M993.0,458.0 C993.0,482.0 993.0,498.0 993.0,514.0 C993.0,530.0 993.0,546.0 993.0,568.0"/>
+<rect class="fa-lbg" x="931.0" y="504.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="992.5" y="518.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M307.0,368.0 C307.0,390.0 307.0,413.0 307.0,432.2 C307.0,451.3 307.0,466.7 307.0,481.3 C307.0,496.0 307.0,510.0 307.0,522.5 C307.0,535.0 307.0,546.0 967.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M307.0,368.0 C307.0,390.0 307.0,413.0 307.0,432.2 C307.0,451.3 307.0,466.7 307.0,481.3 C307.0,496.0 307.0,510.0 307.0,522.5 C307.0,535.0 307.0,546.0 967.0,568.0"/>
+<rect class="fa-lbg" x="245.0" y="426.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="306.5" y="440.0" text-anchor="middle">[close_requested]</text>
+</g>
+<circle class="fa-dot" cx="993" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="925" y="84" width="135" height="44" rx="22"/>
+<text x="992.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="882" y="236" width="221" height="44" rx="22"/>
+<text x="992.5" y="263" text-anchor="middle">Check owner and crimes</text>
+</g>
+<g class="fa-state" data-id="open-penance">
+<rect x="875" y="414" width="236" height="44" rx="22"/>
+<text x="993" y="441" text-anchor="middle">Open with penance slider</text>
+</g>
+<g class="fa-state" data-id="open-clean">
+<rect x="189" y="324" width="236" height="44" rx="22"/>
+<text x="307" y="351" text-anchor="middle">Open, nothing to confess</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="941" y="568" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="944.5" y="571.5" width="97" height="37" rx="18.5"/>
+<text x="993" y="595" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

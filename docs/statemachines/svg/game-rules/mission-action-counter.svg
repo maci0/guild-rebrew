@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 414" width="987" height="414" role="img" aria-labelledby="t d" data-machine="mission-action-counter" data-body="0 74 987 340">
+<title id="t">Mission deed counter</title><desc id="d">Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="987" height="414" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · game-rules · 2 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Mission deed counter</text>
+<line class="fa-rule" x1="24" y1="66" x2="477.5" y2="66"/><line class="fa-rule" x1="509.5" y1="66" x2="963" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="493.5" cy="66.0" r="7"/><circle cx="493.5" cy="66.0" r="2.4"/><line x1="500.5" y1="66.0" x2="503.5" y2="66.0"/><line x1="498.4" y1="70.9" x2="500.6" y2="73.1"/><line x1="493.5" y1="73.0" x2="493.5" y2="76.0"/><line x1="488.6" y1="70.9" x2="486.4" y2="73.1"/><line x1="486.5" y1="66.0" x2="483.5" y2="66.0"/><line x1="488.6" y1="61.1" x2="486.4" y2="58.9"/><line x1="493.5" y1="59.0" x2="493.5" y2="56.0"/><line x1="498.4" y1="61.1" x2="500.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M841.0,40.0 C841.0,40.0 841.0,62.0 841.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M841.0,40.0 C841.0,40.0 841.0,62.0 841.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M758.0,104.9 C748.0,104.9 745.0,106.4 745.0,108.0 C745.0,109.6 748.0,111.1 758.0,111.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M758.0,104.9 C748.0,104.9 745.0,106.4 745.0,108.0 C745.0,109.6 748.0,111.1 758.0,111.1"/>
+<rect class="fa-lbg" x="638.0" y="84.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="690.0" y="98.0" text-anchor="middle">deed</text>
+<text class="fa-gd" x="690.0" y="112.0" text-anchor="middle">[!has_mission]</text>
+<text class="fa-ac" x="690.0" y="126.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M841.0,130.0 C841.0,154.0 841.0,177.0 841.0,200.0 C841.0,223.0 841.0,246.0 841.0,270.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M841.0,130.0 C841.0,154.0 841.0,177.0 841.0,200.0 C841.0,223.0 841.0,246.0 841.0,270.0"/>
+<rect class="fa-lbg" x="718.0" y="176.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="840.5" y="190.0" text-anchor="middle">deed</text>
+<text class="fa-gd" x="840.5" y="204.0" text-anchor="middle">[(kind == 0xb || kind == 0x13 || k…]</text>
+<text class="fa-ac" x="840.5" y="218.0" text-anchor="middle">/ count++ …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M758.0,98.6 C624.0,98.6 621.0,103.3 621.0,108.0 C621.0,112.7 624.0,117.4 758.0,117.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M758.0,98.6 C624.0,98.6 621.0,103.3 621.0,108.0 C621.0,112.7 624.0,117.4 758.0,117.4"/>
+<rect class="fa-lbg" x="373.0" y="84.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="495.5" y="98.0" text-anchor="middle">deed</text>
+<text class="fa-gd" x="495.5" y="112.0" text-anchor="middle">[kind == 0xb || kind == 0x13 || ki…]</text>
+<text class="fa-ac" x="495.5" y="126.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M758.0,92.3 C359.0,92.3 356.0,100.1 356.0,108.0 C356.0,115.9 359.0,123.7 758.0,123.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M758.0,92.3 C359.0,92.3 356.0,100.1 356.0,108.0 C356.0,115.9 359.0,123.7 758.0,123.7"/>
+<rect class="fa-lbg" x="281.0" y="91.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="317.0" y="105.0" text-anchor="middle">deed</text>
+<text class="fa-ac" x="317.0" y="119.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M766.0,289.6 C756.0,289.6 753.0,290.8 753.0,292.0 C753.0,293.2 756.0,294.4 766.0,294.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,289.6 C756.0,289.6 753.0,290.8 753.0,292.0 C753.0,293.2 756.0,294.4 766.0,294.4"/>
+<rect class="fa-lbg" x="646.0" y="268.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="698.0" y="282.0" text-anchor="middle">deed</text>
+<text class="fa-gd" x="698.0" y="296.0" text-anchor="middle">[!has_mission]</text>
+<text class="fa-ac" x="698.0" y="310.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M766.0,284.7 C632.0,284.7 629.0,288.3 629.0,292.0 C629.0,295.7 632.0,299.3 766.0,299.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,284.7 C632.0,284.7 629.0,288.3 629.0,292.0 C629.0,295.7 632.0,299.3 766.0,299.3"/>
+<rect class="fa-lbg" x="381.0" y="268.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="503.5" y="282.0" text-anchor="middle">deed</text>
+<text class="fa-gd" x="503.5" y="296.0" text-anchor="middle">[(kind == 0xb || kind == 0x13 || k…]</text>
+<text class="fa-ac" x="503.5" y="310.0" text-anchor="middle">/ count++ …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M766.0,279.8 C367.0,279.8 364.0,285.9 364.0,292.0 C364.0,298.1 367.0,304.2 766.0,304.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,279.8 C367.0,279.8 364.0,285.9 364.0,292.0 C364.0,298.1 367.0,304.2 766.0,304.2"/>
+<rect class="fa-lbg" x="116.0" y="268.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="238.5" y="282.0" text-anchor="middle">deed</text>
+<text class="fa-gd" x="238.5" y="296.0" text-anchor="middle">[kind == 0xb || kind == 0x13 || ki…]</text>
+<text class="fa-ac" x="238.5" y="310.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M766.0,274.9 C102.0,274.9 99.0,283.4 99.0,292.0 C99.0,300.6 102.0,309.1 766.0,309.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,274.9 C102.0,274.9 99.0,283.4 99.0,292.0 C99.0,300.6 102.0,309.1 766.0,309.1"/>
+<rect class="fa-lbg" x="24.0" y="275.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="60.0" y="289.0" text-anchor="middle">deed</text>
+<text class="fa-ac" x="60.0" y="303.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<circle class="fa-dot" cx="841" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="none-yet">
+<rect x="758" y="86" width="166" height="44" rx="22"/>
+<text x="841" y="113" text-anchor="middle">No deed counted</text>
+</g>
+<g class="fa-state" data-id="counting">
+<rect x="766" y="270" width="150" height="44" rx="22"/>
+<text x="841" y="297" text-anchor="middle">Deeds counted</text>
+</g>
+</g></svg>

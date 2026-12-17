@@ -1,0 +1,150 @@
+{
+  "id": "ui-d2-ernten-hover",
+  "title": "Ernten (harvest) hover and order",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Per frame handler of the Holzfaeller (lumberjack) interior for the plant under the mouse. With workers selected, a click on a grown plant orders every selected worker to harvest it. Otherwise a tooltip names the plant or says that it is not ready.",
+  "sources": [
+    {
+      "function": "d2_HandleErnten",
+      "file": "src/Develop/Units/d2.v1/d2_HandleErnten.c",
+      "module": "GOLDTL",
+      "va": "0x005c5990",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hovered",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_HoveredSceneObject is not null."
+    },
+    {
+      "name": "is_plant",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "plt_FindRecordByOwner found a plant record for the hovered object."
+    },
+    {
+      "name": "grown",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Plant byte +0xd is above 1."
+    },
+    {
+      "name": "cheat_all",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable."
+    },
+    {
+      "name": "workers_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedPersonCount is nonzero."
+    },
+    {
+      "name": "click",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonClicked."
+    },
+    {
+      "name": "orders",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Harvest order batches sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_HandleErnten(building, plant table)",
+      "doc": "The lumberjack interior calls the handler once per frame with the plants that belong to the building."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No plant under the mouse",
+      "doc": "No tooltip is set by this handler."
+    },
+    {
+      "id": "tip-ready",
+      "label": "Tooltip with the plant name",
+      "doc": "The plant is grown. The tooltip shows its object name."
+    },
+    {
+      "id": "tip-unready",
+      "label": "Tooltip: not ready",
+      "doc": "The plant is not grown yet. A fixed tooltip text is shown."
+    },
+    {
+      "id": "ordered",
+      "label": "Harvest ordered",
+      "doc": "Each selected worker got action 0x28 with the plant as target and the worker voice confirmed the order."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "none",
+      "event": "frame",
+      "guard": "!hovered || !is_plant",
+      "doc": "The mouse is not over a plant of this building.",
+      "src": "d2_HandleErnten.c:52"
+    },
+    {
+      "from": "*",
+      "to": "ordered",
+      "event": "frame",
+      "guard": "workers_selected && (grown || cheat_all) && click",
+      "actions": [
+        "orders++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "d3snd_PlayWorkerOrderVoice"
+      ],
+      "doc": "The player clicks a harvestable plant with workers selected. One message per selected worker is sent.",
+      "src": "d2_HandleErnten.c:60"
+    },
+    {
+      "from": "*",
+      "to": "tip-ready",
+      "event": "frame",
+      "guard": "grown",
+      "calls": [
+        "d2_SetMouseTooltip"
+      ],
+      "doc": "The mouse rests on a grown plant.",
+      "src": "d2_HandleErnten.c:90"
+    },
+    {
+      "from": "*",
+      "to": "tip-unready",
+      "event": "frame",
+      "calls": [
+        "d2_SetMouseTooltip"
+      ],
+      "doc": "The mouse rests on a plant that is still growing.",
+      "src": "d2_HandleErnten.c:94"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD (0x005b9f00), GOLDDETL (0x005a7c10) and GOLDTL (382 bytes).",
+    "The handler keeps no variable of its own. The states name what the player sees after each call.",
+    "Reading plant byte +0xd above 1 as grown and action 0x28 as harvest follows from the function name and the tooltip split. The two tooltip texts (pointers 0x14a555c and 0x14a5558 in GOLDTL) were not read."
+  ]
+}

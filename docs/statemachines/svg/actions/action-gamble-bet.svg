@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 538" width="513" height="538" role="img" aria-labelledby="t d" data-machine="action-gamble-bet" data-body="0 74 513 464">
+<title id="t">Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)</title><desc id="d">A player has put money into a venture and now learns the result. Kind 0x56 (86), HE_EVT_BETEILIGUNG (taking a share) in he_ActionNames, created by the prompt of kind 0x55 when the player accepts. The first call comes 24 hours after creation. The byte at +0xac counts down one per call (the prompt sets 4). When it is 0 the result is rolled: gm_RandomMod(0x100) &lt; slot byte (unk_07c[4]) * 0.5 + 64 pays twice the stake at +0xb0 (text 0x10b5), otherwise half the stake is paid back (text 0x10b6). The record is then freed.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="513" height="538" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 3 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Beteiligung (share in a venture): payout, k…</text>
+<line class="fa-rule" x1="24" y1="66" x2="240.5" y2="66"/><line class="fa-rule" x1="272.5" y1="66" x2="489" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="256.5" cy="66.0" r="7"/><circle cx="256.5" cy="66.0" r="2.4"/><line x1="263.5" y1="66.0" x2="266.5" y2="66.0"/><line x1="261.4" y1="70.9" x2="263.6" y2="73.1"/><line x1="256.5" y1="73.0" x2="256.5" y2="76.0"/><line x1="251.6" y1="70.9" x2="249.4" y2="73.1"/><line x1="249.5" y1="66.0" x2="246.5" y2="66.0"/><line x1="251.6" y1="61.1" x2="249.4" y2="58.9"/><line x1="256.5" y1="59.0" x2="256.5" y2="56.0"/><line x1="261.4" y1="61.1" x2="263.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M268.0,40.0 C268.0,40.0 268.0,62.0 268.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,40.0 C268.0,40.0 268.0,62.0 268.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M169.0,100.7 C159.0,100.7 156.0,104.3 156.0,108.0 C156.0,111.7 159.0,115.3 169.0,115.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M169.0,100.7 C159.0,100.7 156.0,104.3 156.0,108.0 C156.0,111.7 159.0,115.3 169.0,115.3"/>
+<rect class="fa-lbg" x="68.0" y="84.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="110.5" y="98.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="110.5" y="112.0" text-anchor="middle">[delay &gt; 0]</text>
+<text class="fa-ac" x="110.5" y="126.0" text-anchor="middle">/ delay--</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M317.0,130.0 C421.0,154.0 421.0,165.0 421.0,174.0 C421.0,183.0 421.0,190.0 421.0,197.0 C421.0,204.0 421.0,211.0 421.0,229.8 C421.0,248.7 421.0,279.3 421.0,298.2 C421.0,317.0 421.0,324.0 421.0,331.0 C421.0,338.0 421.0,345.0 421.0,354.0 C421.0,363.0 421.0,374.0 294.0,396.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M317.0,130.0 C421.0,154.0 421.0,165.0 421.0,174.0 C421.0,183.0 421.0,190.0 421.0,197.0 C421.0,204.0 421.0,211.0 421.0,229.8 C421.0,248.7 421.0,279.3 421.0,298.2 C421.0,317.0 421.0,324.0 421.0,331.0 C421.0,338.0 421.0,345.0 421.0,354.0 C421.0,363.0 421.0,374.0 294.0,396.0"/>
+<rect class="fa-lbg" x="353.0" y="240.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="421.0" y="254.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="421.0" y="268.0" text-anchor="middle">[delay == 0 &amp;&amp; win]</text>
+<text class="fa-ac" x="421.0" y="282.0" text-anchor="middle">/ payout_x2 = 4</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M268.0,130.0 C268.0,154.0 268.0,170.0 268.0,183.3 C268.0,196.7 268.0,207.3 268.0,228.0 C268.0,248.7 268.0,279.3 268.0,300.0 C268.0,320.7 268.0,331.3 268.0,344.7 C268.0,358.0 268.0,374.0 268.0,396.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,130.0 C268.0,154.0 268.0,170.0 268.0,183.3 C268.0,196.7 268.0,207.3 268.0,228.0 C268.0,248.7 268.0,279.3 268.0,300.0 C268.0,320.7 268.0,331.3 268.0,344.7 C268.0,358.0 268.0,374.0 268.0,396.0"/>
+<rect class="fa-lbg" x="196.0" y="240.0" width="143" height="48" rx="4"/>
+<text class="fa-ev" x="267.5" y="254.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="267.5" y="268.0" text-anchor="middle">[delay == 0 &amp;&amp; !win]</text>
+<text class="fa-ac" x="267.5" y="282.0" text-anchor="middle">/ payout_x2 = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M95.0,286.0 C226.0,310.0 226.0,321.0 226.0,328.2 C226.0,335.3 226.0,338.7 226.0,342.0 C226.0,345.3 226.0,348.7 226.0,355.8 C226.0,363.0 226.0,374.0 242.0,396.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M95.0,286.0 C226.0,310.0 226.0,321.0 226.0,328.2 C226.0,335.3 226.0,338.7 226.0,342.0 C226.0,345.3 226.0,348.7 226.0,355.8 C226.0,363.0 226.0,374.0 242.0,396.0"/>
+<rect class="fa-lbg" x="205.0" y="332.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="225.5" y="346.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M218.0,130.0 C218.0,154.0 218.0,164.5 218.0,173.3 C218.0,182.0 218.0,189.0 218.0,198.0 C218.0,207.0 218.0,218.0 95.0,242.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M218.0,130.0 C218.0,154.0 218.0,164.5 218.0,173.3 C218.0,182.0 218.0,189.0 218.0,198.0 C218.0,207.0 218.0,218.0 95.0,242.0"/>
+<rect class="fa-lbg" x="190.0" y="176.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="217.5" y="190.0" text-anchor="middle">cancel</text>
+</g>
+<circle class="fa-dot" cx="268" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="s0">
+<rect x="169" y="86" width="197" height="44" rx="22"/>
+<text x="267.5" y="113" text-anchor="middle">0 Waiting / rolling</text>
+</g>
+<g class="fa-state" data-id="cancelled">
+<rect x="24" y="242" width="142" height="44" rx="22"/>
+<text x="95" y="269" text-anchor="middle">-2 Cancelled</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="216" y="396" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="219.5" y="399.5" width="97" height="37" rx="18.5"/>
+<text x="268" y="423" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

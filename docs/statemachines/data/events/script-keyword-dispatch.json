@@ -1,0 +1,241 @@
+{
+  "id": "script-keyword-dispatch",
+  "title": "Script keyword dispatch",
+  "level": 4,
+  "parent": "script-statement-dispatch",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "The keyword switch of evt_ExecuteStatements. A keyword token carries the index of the word in the engine's keyword table: 0 do, 1 while, 2 if, 3 return, 4 else, 5 #include, 6 #singlestep, 7 #normalstep, 8 #multistep. Ids 1 to 8 have handlers.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c",
+      "function": "evt_ExecuteStatements",
+      "module": "GOLDTL",
+      "va": "0x004291c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
+      "function": "evt_AllocScriptEngineBuffers",
+      "module": "GOLDTL",
+      "va": "0x00429920",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c",
+      "function": "evt_ParseWhile",
+      "module": "GOLDTL",
+      "va": "0x00427070",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c",
+      "function": "evt_TrySkipIfFalseBlock",
+      "module": "GOLDTL",
+      "va": "0x004275a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c",
+      "function": "evt_ReturnFromFunction",
+      "module": "GOLDTL",
+      "va": "0x00427530",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kw",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 9,
+      "values": {
+        "0": "do",
+        "1": "while",
+        "2": "if",
+        "3": "return",
+        "4": "else",
+        "5": "#include",
+        "6": "#singlestep",
+        "7": "#normalstep",
+        "8": "#multistep"
+      },
+      "doc": "Keyword id from the token: the index of the word in the 16 byte keyword table."
+    }
+  ],
+  "events": [],
+  "initial": "keyword",
+  "states": [
+    {
+      "id": "keyword",
+      "label": "Keyword token",
+      "doc": "A keyword was read at statement level and the child script prefix was cleared.",
+      "kind": "choice"
+    },
+    {
+      "id": "while",
+      "label": "While loop",
+      "value": "1",
+      "doc": "A while loop head. The condition in parentheses is evaluated. If it is false the body is skipped; if true a loop entry with the position of the while keyword is pushed (at most 8 nested loops, else Too many looplevel is logged).",
+      "kind": "final"
+    },
+    {
+      "id": "if",
+      "label": "If",
+      "value": "2",
+      "doc": "An if statement. evt_ParseIfHead evaluates the condition; its body was not read for this slice.",
+      "kind": "final"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "value": "3",
+      "doc": "Return from a script function. The expression after the keyword is evaluated and stored in evt_ReturnValue, and the call frame is popped. Returning from main ends the script.",
+      "kind": "final"
+    },
+    {
+      "id": "else",
+      "label": "Else",
+      "value": "4",
+      "doc": "An else branch. If the if branch before it was taken, the else body is skipped: a following if keyword skips a whole block, otherwise everything up to the next semicolon is skipped.",
+      "kind": "final"
+    },
+    {
+      "id": "include",
+      "label": "#include",
+      "value": "5",
+      "doc": "The #include directive pulls another script file in. evt_IncludeScript was not read.",
+      "kind": "final"
+    },
+    {
+      "id": "singlestep",
+      "label": "#singlestep",
+      "value": "6",
+      "doc": "The #singlestep directive. From now on commands such as PlayAnimation make the script wait until the action is finished.",
+      "kind": "final"
+    },
+    {
+      "id": "normalstep",
+      "label": "#normalstep",
+      "value": "7",
+      "doc": "The #normalstep directive. Commands start their action and the script continues with one statement per step.",
+      "kind": "final"
+    },
+    {
+      "id": "multistep",
+      "label": "#multistep",
+      "value": "8",
+      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode, waits or stops.",
+      "kind": "final"
+    },
+    {
+      "id": "unsupported",
+      "label": "Unsupported keyword",
+      "doc": "The keyword has no handler. The log gets Keyword is not surported (spelling as in the game) and the script is asked to end.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "keyword",
+      "to": "while",
+      "guard": "kw == 1",
+      "calls": [
+        "evt_ParseWhile"
+      ],
+      "doc": "A while loop head selects evt_ParseWhile.",
+      "src": "evt_ExecuteStatements.c:79"
+    },
+    {
+      "from": "keyword",
+      "to": "if",
+      "guard": "kw == 2",
+      "calls": [
+        "evt_ParseIfHead"
+      ],
+      "doc": "An if statement selects evt_ParseIfHead.",
+      "src": "evt_ExecuteStatements.c:82"
+    },
+    {
+      "from": "keyword",
+      "to": "return",
+      "guard": "kw == 3",
+      "calls": [
+        "evt_ReturnFromFunction"
+      ],
+      "doc": "The script function is finished and hands its result to the caller. The keyword return selects evt_ReturnFromFunction.",
+      "src": "evt_ExecuteStatements.c:100"
+    },
+    {
+      "from": "keyword",
+      "to": "else",
+      "guard": "kw == 4",
+      "calls": [
+        "evt_TrySkipIfFalseBlock"
+      ],
+      "doc": "An else branch selects evt_TrySkipIfFalseBlock.",
+      "src": "evt_ExecuteStatements.c:85"
+    },
+    {
+      "from": "keyword",
+      "to": "include",
+      "guard": "kw == 5",
+      "calls": [
+        "evt_IncludeScript"
+      ],
+      "doc": "The #include directive pulls another script file in selects evt_IncludeScript.",
+      "src": "evt_ExecuteStatements.c:88"
+    },
+    {
+      "from": "keyword",
+      "to": "singlestep",
+      "guard": "kw == 6",
+      "calls": [
+        "evt_SetScriptFlowState1"
+      ],
+      "doc": "The #singlestep directive selects evt_SetScriptFlowState1.",
+      "src": "evt_ExecuteStatements.c:91"
+    },
+    {
+      "from": "keyword",
+      "to": "normalstep",
+      "guard": "kw == 7",
+      "calls": [
+        "evt_ClearScriptFlowState"
+      ],
+      "doc": "The #normalstep directive selects evt_ClearScriptFlowState.",
+      "src": "evt_ExecuteStatements.c:97"
+    },
+    {
+      "from": "keyword",
+      "to": "multistep",
+      "guard": "kw == 8",
+      "calls": [
+        "evt_SetScriptFlowState2"
+      ],
+      "doc": "The #multistep directive selects evt_SetScriptFlowState2.",
+      "src": "evt_ExecuteStatements.c:94"
+    },
+    {
+      "from": "keyword",
+      "to": "unsupported",
+      "calls": [
+        "evt_LogScriptError",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "Keyword 0 (do) and any id above 8 end the script with an error.",
+      "src": "evt_ExecuteStatements.c:102"
+    }
+  ],
+  "notes": [
+    "The keyword order comes from the table slots written by evt_AllocScriptEngineBuffers: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The function is SIZE_MISMATCH in C; its native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.",
+    "The keyword spellings were read from the binary (0x006796e8 to 0x00679735).",
+    "evt_ParseIfHead lives in evt_ReadToken.c and was not read."
+  ],
+  "findings": [
+    "evt_AllocScriptEngineBuffers.c:406-408 sets la to 0 before it stores the middle four bytes of #normalstep, so the C body writes zeros there and the keyword would be cut to #nor. Native 0x00429c3b and 0x00429c58 load the bytes from 0x006796f8 and store them unchanged.",
+    "evt_AllocScriptEngineBuffers.c:419-425 stores la (bytes 4 to 7 of #multistep) into evt_GlobalVariables, evt_GlobalVariableCount and the global variable capacity. Native clears eax at 0x00429c7f and stores 0 in all three (0x00429c99, 0x00429cb7, 0x00429cbc)."
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "ui-d2-dependency-node-state",
+  "title": "Dependency diagram node state",
+  "level": 3,
+  "parent": "map-ui-books",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records. A changed state closes the node's windows and rebuilds them with another frame.",
+  "stateVar": "d2_DependencyDiagramNodes[i].state",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c",
+      "function": "d2_UpdateDependencyDiagram",
+      "module": "GOLDTL",
+      "va": "0x0050ee80",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c",
+      "function": "d2_BuildDependencyDiagram",
+      "module": "GOLDTL",
+      "va": "0x0050e830",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_upgrade",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Objekt prototype kind byte of the node item equals 6 (a building upgrade)."
+    },
+    {
+      "name": "owned_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities finds the item in the building's container (building+0x5d)."
+    },
+    {
+      "name": "owned_target",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities finds the item in the children of the second argument (b+0x14). Only read for non upgrade nodes."
+    },
+    {
+      "name": "target_is_fd",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Type word of the second argument equals 0xfd."
+    },
+    {
+      "name": "parents_met",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The parent count rule holds: 0 owned parents and parent_a == 0, 1 owned parent and parent_b == 0, or 2 owned parents."
+    },
+    {
+      "name": "handlung_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A matching Handlung record exists: kind 0xc with f_b4 == item for upgrades, kind 2 with f_b0 == b.entity_id and f_ac == item otherwise."
+    },
+    {
+      "name": "st",
+      "role": "internal",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "State computed by this refresh."
+    },
+    {
+      "name": "cur",
+      "role": "internal",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "Stored state byte."
+    },
+    {
+      "name": "rebuilds",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of window rebuilds so far."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateDependencyDiagram()",
+      "doc": "One pass over the node. Called by d2_OpenDependencyDiagram and each frame by d2_RunTechTreeDialog."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "0xff Not drawn yet",
+      "value": "0xff",
+      "doc": "Written by d2_BuildDependencyDiagram at 0x0050e956 together with window ids of -1."
+    },
+    {
+      "id": "eval",
+      "label": "Compute state",
+      "kind": "choice",
+      "doc": "Transient: the new state value is computed from ownership, parents and Handlung records."
+    },
+    {
+      "id": "locked",
+      "label": "0 Locked",
+      "value": "0",
+      "doc": "Frame 0x52b with the lock icon 0x4fb. No label window."
+    },
+    {
+      "id": "owned",
+      "label": "1 Owned",
+      "value": "1",
+      "doc": "Frame 0x529, item icon (item + 0xdf, or 0xdf for ids from 0x2dc) with control fields +0x64 and +0x5c set to 1, label window with the item name."
+    },
+    {
+      "id": "available",
+      "label": "2 Available",
+      "value": "2",
+      "doc": "Frame 0x52a, item icon with control field +0x5c set to 1, label window."
+    },
+    {
+      "id": "in-progress",
+      "label": "3 In progress",
+      "value": "3",
+      "doc": "Frame 0x529, item icon, overlay 0x4fc, label window. Every refresh writes elapsed over total minutes into the icon's progress field +0x1f4, or 0 when the record is gone."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "eval",
+      "event": "refresh",
+      "actions": [
+        "st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target || (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))"
+      ],
+      "doc": "Recompute the node state from ownership, parent nodes and running Handlung records.",
+      "src": "0x0050eef3"
+    },
+    {
+      "from": "locked",
+      "to": "eval",
+      "event": "refresh",
+      "actions": [
+        "st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target || (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))"
+      ],
+      "doc": "Recompute the node state from ownership, parent nodes and running Handlung records.",
+      "src": "0x0050eef3"
+    },
+    {
+      "from": "owned",
+      "to": "eval",
+      "event": "refresh",
+      "actions": [
+        "st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target || (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))"
+      ],
+      "doc": "Recompute the node state from ownership, parent nodes and running Handlung records.",
+      "src": "0x0050eef3"
+    },
+    {
+      "from": "available",
+      "to": "eval",
+      "event": "refresh",
+      "actions": [
+        "st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target || (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))"
+      ],
+      "doc": "Recompute the node state from ownership, parent nodes and running Handlung records.",
+      "src": "0x0050eef3"
+    },
+    {
+      "from": "in-progress",
+      "to": "eval",
+      "event": "refresh",
+      "actions": [
+        "st = is_upgrade ? (owned_building ? (handlung_active ? 3 : 1) : (parents_met ? 2 : 0)) : ((owned_target || (target_is_fd && owned_building)) ? 1 : (parents_met ? (handlung_active ? 3 : 2) : 0))"
+      ],
+      "doc": "Recompute the node state from ownership, parent nodes and running Handlung records.",
+      "src": "0x0050eef3"
+    },
+    {
+      "from": "eval",
+      "to": "locked",
+      "guard": "st == 0",
+      "actions": [
+        "rebuilds += st != cur",
+        "cur = st"
+      ],
+      "calls": [
+        "d2_CloseWindow",
+        "d2_CreateChildWindow",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Not owned and the parent rule fails: draw the locked frame.",
+      "src": "0x0050f247"
+    },
+    {
+      "from": "eval",
+      "to": "owned",
+      "guard": "st == 1",
+      "actions": [
+        "rebuilds += st != cur",
+        "cur = st"
+      ],
+      "calls": [
+        "d2_CloseWindow",
+        "d2_CreateChildWindow",
+        "d2_AddElementToWindow",
+        "io_AppendText"
+      ],
+      "doc": "The item is owned: draw the owned frame and the name label.",
+      "src": "0x0050f2bb"
+    },
+    {
+      "from": "eval",
+      "to": "available",
+      "guard": "st == 2",
+      "actions": [
+        "rebuilds += st != cur",
+        "cur = st"
+      ],
+      "calls": [
+        "d2_CloseWindow",
+        "d2_CreateChildWindow",
+        "d2_AddElementToWindow",
+        "io_AppendText"
+      ],
+      "doc": "The parent rule holds and the item is not owned: draw the available frame.",
+      "src": "0x0050f3dc"
+    },
+    {
+      "from": "eval",
+      "to": "in-progress",
+      "actions": [
+        "rebuilds += st != cur",
+        "cur = st"
+      ],
+      "calls": [
+        "d2_CloseWindow",
+        "d2_CreateChildWindow",
+        "d2_AddElementToWindow",
+        "io_AppendText"
+      ],
+      "doc": "A matching Handlung record is running: draw the progress overlay.",
+      "src": "0x0050f4db"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH on GOLDTL and GOLDDETL and NEAR_MATCHING on GOLD. The state computation (0x0050eef3 to 0x0050f1b8), the compare with the stored byte at node+0x30 (0x0050f1cc), the four rebuild branches and the store at 0x0050f5e8 were read from the GOLDTL bytes and agree with the C.",
+    "Windows are only rebuilt when the computed state differs from the stored byte (0x0050f1ce). The eval exits here always pass through the rebuild call sites; rebuilds counts the real rebuilds.",
+    "Parent counting for upgrade nodes (kind 6) additionally requires field +0x60 of the parent's icon control to be 0 (0x0050efb6). Non upgrade nodes do not test that field.",
+    "Nodes are 0x34 bytes at 0x7f3f00 on GOLDTL. Only nodes before the current one in the array are scanned as parents."
+  ]
+}

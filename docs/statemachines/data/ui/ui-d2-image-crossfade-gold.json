@@ -1,0 +1,123 @@
+{
+  "id": "ui-d2-image-crossfade-gold",
+  "title": "Image cross fade element (GOLD)",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "GOLD only. A GUI element of kind 0x44 blends a picture over a saved background in steps of 8, holds the finished picture for a few more frames, then frees itself.",
+  "stateVar": "FadeOverlay.step",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StepFadeOverlay.c",
+      "function": "d2_StepFadeOverlay",
+      "module": "GOLD",
+      "va": "0x00476100",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "step",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Blend strength, 0 to 0xff while blending. It keeps counting to 0x120 to time the hold."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "fade element created",
+      "doc": "Other code adds a kind 0x44 element with a saved background and a target picture."
+    },
+    {
+      "id": "draw",
+      "label": "d2_StepFadeOverlay(element)",
+      "doc": "d2_RenderAllElements draws the element in one frame."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No cross fade",
+      "doc": "No fade element exists."
+    },
+    {
+      "id": "blending",
+      "label": "Blending",
+      "doc": "The new picture becomes more visible with each frame."
+    },
+    {
+      "id": "holding",
+      "label": "Finished picture held",
+      "doc": "The new picture is fully visible and copied without blending."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "blending",
+      "event": "create",
+      "actions": [
+        "step = 0"
+      ],
+      "doc": "The cross fade starts with the old background visible.",
+      "src": "d2_StepFadeOverlay.c:25"
+    },
+    {
+      "from": "blending",
+      "to": "blending",
+      "event": "draw",
+      "guard": "step + 8 <= 0xff",
+      "actions": [
+        "step += 8"
+      ],
+      "calls": [
+        "d2_SetBlitParams"
+      ],
+      "doc": "The picture is drawn a little stronger over the old background.",
+      "src": "d2_StepFadeOverlay.c:29"
+    },
+    {
+      "from": "blending",
+      "to": "holding",
+      "event": "draw",
+      "actions": [
+        "step += 8"
+      ],
+      "doc": "The blend is complete, so the picture is copied as it is.",
+      "src": "d2_StepFadeOverlay.c:39"
+    },
+    {
+      "from": "holding",
+      "to": "none",
+      "event": "draw",
+      "guard": "step + 8 > 0x120",
+      "actions": [
+        "step = 0"
+      ],
+      "calls": [
+        "m_FreeTracked",
+        "d2_DestroyGuiElement"
+      ],
+      "doc": "The hold time is over. The element and both pictures are freed and the global that marks a running fade is cleared.",
+      "src": "d2_StepFadeOverlay.c:48"
+    },
+    {
+      "from": "holding",
+      "to": "holding",
+      "event": "draw",
+      "actions": [
+        "step += 8"
+      ],
+      "doc": "The finished picture stays on screen.",
+      "src": "d2_StepFadeOverlay.c:40"
+    }
+  ],
+  "notes": [
+    "The creator of kind 0x44 elements was not found by searching the recovered C, so the start value 0 is an assumption.",
+    "The address 0xf8abc8 is cleared at the end; its name is unknown and 'running fade marker' is inferred from that use."
+  ]
+}

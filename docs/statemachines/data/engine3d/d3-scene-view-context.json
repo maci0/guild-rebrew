@@ -1,0 +1,191 @@
+{
+  "id": "d3-scene-view-context",
+  "title": "World and building view setup",
+  "level": 2,
+  "parent": "map-engine3d-camera",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the characters that belong to the building are shown.",
+  "sources": [
+    {
+      "function": "d3_ResetWorldSceneState",
+      "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
+      "module": "GOLDTL",
+      "va": "0x00516f60",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateBuildingView",
+      "file": "src/Develop/Units/d3/d3_UpdateBuildingView.c",
+      "module": "GOLDTL",
+      "va": "0x005167c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "town_context",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CurrentContextIndex is 0, the town map scene."
+    },
+    {
+      "name": "is_room",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The queried entity of the building exists and is not the building's main record (type is not 0xfd): the view is a room object with its own scene context."
+    },
+    {
+      "name": "context_matches",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current scene context is the one of the building or room, and no other building is being visited or entered."
+    },
+    {
+      "name": "fog_clamp",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FloorFogClampEnabled: distance fog follows the visible terrain."
+    },
+    {
+      "name": "interior_light",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Interior lighting defaults were applied last."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset-world",
+      "label": "d3_ResetWorldSceneState()",
+      "doc": "The game returns to, or first shows, the town map."
+    },
+    {
+      "id": "view-building",
+      "label": "d3_UpdateBuildingView(building, queryId)",
+      "doc": "The player enters or looks into a Gebaeude (building), or its contents changed."
+    }
+  ],
+  "initial": "world",
+  "states": [
+    {
+      "id": "world",
+      "label": "Town map",
+      "doc": "The player sees the town from above. Free characters are visible, terrain fog is active and daylight drives the lighting."
+    },
+    {
+      "id": "building",
+      "label": "Building view",
+      "doc": "The player looks at a building scene with exterior lighting defaults. Furniture and item slots show what the building owns and only its people are visible.",
+      "machine": "d3-building-slot-visibility"
+    },
+    {
+      "id": "room",
+      "label": "Room view",
+      "doc": "The player is inside a room object of the building, lit with interior defaults.",
+      "machine": "d3-building-interior-room-switch"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "world",
+      "event": "reset-world",
+      "guard": "town_context",
+      "actions": [
+        "fog_clamp = 1",
+        "interior_light = 0"
+      ],
+      "calls": [
+        "d3_SetCameraHeightFraction",
+        "ch_SetVisible",
+        "d3_SetExteriorLightingDefaults",
+        "d3_UpdateDaylightPhase",
+        "d3_PrecacheAllSceneTextures"
+      ],
+      "doc": "The town view is restored. The camera goes back to the pose saved for the player (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",
+      "src": "d3_ResetWorldSceneState.c:143"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "reset-world",
+      "doc": "Another scene context is current, so the town setup must not run.",
+      "src": "d3_ResetWorldSceneState.c:94"
+    },
+    {
+      "from": "*",
+      "to": "room",
+      "event": "view-building",
+      "guard": "context_matches && is_room",
+      "actions": [
+        "fog_clamp = 0",
+        "interior_light = 1"
+      ],
+      "calls": [
+        "d3_SetInteriorLightingDefaults",
+        "ch_CollectContextCharacters",
+        "d3_UpdateBuildingSlotVisibility",
+        "ch_SetVisible"
+      ],
+      "doc": "A room of the building is shown: interior light, no terrain fog, furniture according to what is installed, and only the people who are in this building.",
+      "src": "d3_UpdateBuildingView.c:105"
+    },
+    {
+      "from": "*",
+      "to": "building",
+      "event": "view-building",
+      "guard": "context_matches",
+      "actions": [
+        "fog_clamp = 0",
+        "interior_light = 0"
+      ],
+      "calls": [
+        "d3_SetExteriorLightingDefaults",
+        "ch_CollectContextCharacters",
+        "d3_UpdateBuildingSlotVisibility",
+        "ch_SetVisible"
+      ],
+      "doc": "The building's own scene is shown with exterior light. Up to 4 (category 1) or 8 employees are made visible; other characters of the scene are hidden.",
+      "src": "d3_UpdateBuildingView.c:105"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "view-building",
+      "guard": "is_room",
+      "actions": [
+        "interior_light = 1"
+      ],
+      "calls": [
+        "d3_SetInteriorLightingDefaults"
+      ],
+      "doc": "The building is not the one on screen. Only the lighting defaults were switched before the early return; nothing visible is rearranged.",
+      "src": "d3_UpdateBuildingView.c:75"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "view-building",
+      "actions": [
+        "interior_light = 0"
+      ],
+      "calls": [
+        "d3_SetExteriorLightingDefaults"
+      ],
+      "doc": "Same early return for a main building record: exterior defaults are set and the call ends.",
+      "src": "d3_UpdateBuildingView.c:75"
+    }
+  ],
+  "notes": [
+    "d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (lines 86 to 92), limits lighting updates to 0x800 vertices (line 107), shows the Pflanzen (plant) map entries for building type 0x1e (line 113) and updates the owner decoration of residences (line 119).",
+    "The scene object named by s_6a1fdc is shown or hidden by the d3_GfxDetails option (line 77); its name string was not read.",
+    "d3_ResetWorldSceneState notifies the scene hook with code 4 (line 139) and precaches textures in mode 0 after a context switch, otherwise mode 1 (line 147).",
+    "GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (line 133)."
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "id": "ai-privilege-dispatch",
+  "title": "AI privilege dispatch (ai_DispatchPrivilege)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege number in the order selects a debug label through a jump table; only five privileges are accepted. The routine succeeds when the result has neither bit 0x20 nor bit 0x40. Used by the run routines for Beleidigen and Erpressen and by other privilege methods in part 2.",
+  "sources": [
+    {
+      "function": "ai_DispatchPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004aa550",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Kind byte of the first order.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "priv",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "doc": "Privilege number, field +4 of the order.",
+      "min": 0,
+      "max": 12,
+      "values": {
+        "0": "0 Werbung",
+        "3": "3 Anklage erheben",
+        "4": "4 Erpressung",
+        "7": "7 Furcht einfloessen",
+        "8": "8 Beleidigung"
+      }
+    },
+    {
+      "name": "variant",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field +8 of the order, the request mode of gm_CheckPrivilege. Value 4 makes the routine look up the person the actor is blackmailing.",
+      "min": 0,
+      "max": 8,
+      "values": {
+        "1": "1 query own privilege",
+        "2": "2 query through blackmailed person",
+        "3": "3 execute own privilege",
+        "4": "4 execute through blackmailed person"
+      }
+    },
+    {
+      "name": "challenger",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1c8 bit 0x100 of the actor: it is blackmailing someone."
+    },
+    {
+      "name": "challenge_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A blackmail action (kind 0x45, HE_ERPRESSUNG) exists whose field +0xac is the actor's id."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckPrivilege result & 0x60 is nonzero."
+    },
+    {
+      "name": "label",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Privilege whose label was formatted, -1 if none."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the privilege went through."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "ai_DispatchPrivilege(actor, order, context)",
+      "doc": "A run routine forwards its two orders."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No privilege requested",
+      "doc": "The order record has not been looked at yet."
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "doc": "The order is not a privilege order, names a privilege this routine does not handle, the required blackmail action is missing, or gm_CheckPrivilege reported a blocking result (bits 0x60)."
+    },
+    {
+      "id": "granted",
+      "label": "Privilege exercised",
+      "doc": "The character has used its privilege against the target, for example insulted or blackmailed it. gm_CheckPrivilege carried it out and reported no blocking bits."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "o1_kind != 0x10",
+      "actions": [
+        "ret = 0",
+        "label = -1"
+      ],
+      "returns": "0",
+      "doc": "The first order is not of kind 0x10, so there is nothing to exercise.",
+      "src": "0x004aa55f"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "challenger && variant == 4 && !challenge_found",
+      "actions": [
+        "ret = 0",
+        "label = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "0",
+      "doc": "The character is a blackmailer (f_1c8 bit 0x100) and wants to use a privilege of its victim (variant 4), but the blackmail action (kind 0x45, HE_ERPRESSUNG) that names the victim was not found.",
+      "src": "0x004aa5a2"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "!(priv == 0 || priv == 3 || priv == 4 || priv == 7 || priv == 8)",
+      "actions": [
+        "ret = 0",
+        "label = -1"
+      ],
+      "returns": "0",
+      "doc": "Privileges 1, 2, 5, 6 and everything above 8 are not available to this routine.",
+      "src": "0x004aa5e8"
+    },
+    {
+      "from": "*",
+      "to": "granted",
+      "event": "dispatch",
+      "guard": "priv == 0 && !blocked",
+      "actions": [
+        "ret = 1",
+        "label = 0"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "The character exercises the privilege of courting (Werbung) (debug label prva_WERBUNG) and the game accepts it.",
+      "src": "0x004aa5f1"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "priv == 0",
+      "actions": [
+        "ret = 0",
+        "label = 0"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The privilege of courting (Werbung) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "src": "0x004aa660"
+    },
+    {
+      "from": "*",
+      "to": "granted",
+      "event": "dispatch",
+      "guard": "priv == 3 && !blocked",
+      "actions": [
+        "ret = 1",
+        "label = 3"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "The character exercises the privilege of bringing charges (Anklage erheben) (debug label prva_ANKLAGE_ERHEBEN) and the game accepts it.",
+      "src": "0x004aa5f8"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "priv == 3",
+      "actions": [
+        "ret = 0",
+        "label = 3"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The privilege of bringing charges (Anklage erheben) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "src": "0x004aa660"
+    },
+    {
+      "from": "*",
+      "to": "granted",
+      "event": "dispatch",
+      "guard": "priv == 4 && !blocked",
+      "actions": [
+        "ret = 1",
+        "label = 4"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "The character exercises the privilege of blackmail (Erpressung) (debug label prva_ERPRESSUNG) and the game accepts it.",
+      "src": "0x004aa5ff"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "priv == 4",
+      "actions": [
+        "ret = 0",
+        "label = 4"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The privilege of blackmail (Erpressung) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "src": "0x004aa660"
+    },
+    {
+      "from": "*",
+      "to": "granted",
+      "event": "dispatch",
+      "guard": "priv == 7 && !blocked",
+      "actions": [
+        "ret = 1",
+        "label = 7"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "The character exercises the privilege of instilling fear (Furcht einfloessen) (debug label prva_FURCHT_EINFLOESSEN) and the game accepts it.",
+      "src": "0x004aa606"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "priv == 7",
+      "actions": [
+        "ret = 0",
+        "label = 7"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The privilege of instilling fear (Furcht einfloessen) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "src": "0x004aa660"
+    },
+    {
+      "from": "*",
+      "to": "granted",
+      "event": "dispatch",
+      "guard": "priv == 8 && !blocked",
+      "actions": [
+        "ret = 1",
+        "label = 8"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "The character exercises the privilege of insult (Beleidigung) (debug label prva_BELEIDIGUNG) and the game accepts it.",
+      "src": "0x004aa60d"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "dispatch",
+      "guard": "priv == 8",
+      "actions": [
+        "ret = 0",
+        "label = 8"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "The privilege of insult (Beleidigung) was attempted but gm_CheckPrivilege set one of the blocking bits 0x20 or 0x40.",
+      "src": "0x004aa660"
+    }
+  ],
+  "notes": [
+    "Status NEAR_MATCHING in GOLDTL (0x004aa550) and GOLDDETL (0x00498890); no GOLD row. The model was read from the GOLDTL disassembly: kind test, blackmail flag test, action search, jump table at 0x004aa674 (9 entries) and the final 'and al, 0x60'.",
+    "Action kind 0x45 is HE_ERPRESSUNG (blackmail), see actions/action-duell-challenge: bit 0x100 marks the blackmailer, 0x200 the victim. The entity found through field +0xb0 of that action, the victim, is stored at +0x21c of the query.",
+    "The target id comes from field +4 of the second order and is stored at +0x214 of the query."
+  ]
+}

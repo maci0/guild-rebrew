@@ -1,0 +1,413 @@
+{
+  "id": "runtime-err-crash-dump",
+  "title": "Unhandled exception crash dump",
+  "level": 4,
+  "parent": "runtime-err-handler-lifecycle",
+  "subsystem": "runtime",
+  "kind": "sequence",
+  "summary": "Top level exception filter of the client. It loads the encrypted .dbg symbol file that sits next to the executable, appends an entry to __crashdump.log with date, exception name and a symbolized stack walk, calls the crash callback and then chains to the default filter. Each resource that fails to open skips the remaining dump steps.",
+  "sources": [
+    {
+      "function": "CrashDumpClientUnhandledExceptionFilter",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041cbc0",
+      "basis": "source"
+    },
+    {
+      "function": "check_memory_protection",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041d500",
+      "basis": "source"
+    },
+    {
+      "function": "AnalyzeInstruction",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041d5f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "module_path_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GetModuleFileNameA returns a path."
+    },
+    {
+      "name": "dbg_file_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The file <exe name>.dbg opens for reading."
+    },
+    {
+      "name": "dbg_size_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Four size bytes were read."
+    },
+    {
+      "name": "dbg_alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "VirtualAlloc of the symbol buffer succeeds."
+    },
+    {
+      "name": "dbg_complete",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The whole symbol blob was read."
+    },
+    {
+      "name": "crash_log_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "__crashdump.log opens for writing (OPEN_ALWAYS)."
+    },
+    {
+      "name": "has_crash_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "g_crash_callback != 0. The client registers main_NoopCrashCallback."
+    },
+    {
+      "name": "dumped",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A dump entry was written."
+    },
+    {
+      "name": "callback_arg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not called",
+        "1": "with the crash log handle",
+        "2": "with -1"
+      },
+      "doc": "How the crash callback was called."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Filter result. 1 is EXCEPTION_EXECUTE_HANDLER."
+    }
+  ],
+  "events": [
+    {
+      "id": "exception",
+      "label": "Unhandled exception",
+      "doc": "Windows calls the filter installed by InitializeLogAndErrorHandler."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Filter installed",
+      "doc": "The game runs normally with the crash filter installed. Nothing happens until the game crashes."
+    },
+    {
+      "id": "filter-removed",
+      "label": "Filter removed",
+      "doc": "A second crash while the report is written is left to Windows. SetUnhandledExceptionFilter(0), so a fault inside the dump code is not handled again.",
+      "kind": "choice"
+    },
+    {
+      "id": "dbg-open",
+      "label": "Open .dbg file",
+      "doc": "The extension of the module path is replaced by \"dbg\".",
+      "kind": "choice"
+    },
+    {
+      "id": "dbg-size",
+      "label": "Read blob size",
+      "kind": "choice",
+      "doc": "The symbol file is open. Its first four bytes give the size of the symbol data that follows."
+    },
+    {
+      "id": "dbg-alloc",
+      "label": "Allocate symbol buffer",
+      "kind": "choice",
+      "doc": "Memory for the symbol data is requested directly from Windows, because the game heap may be damaged after a crash."
+    },
+    {
+      "id": "dbg-read",
+      "label": "Read symbol blob",
+      "kind": "choice",
+      "doc": "The symbol data is read into memory. A short file means the .dbg file is damaged."
+    },
+    {
+      "id": "log-open",
+      "label": "Decrypt blob, open crash log",
+      "doc": "Every dword after the 16 byte header is XORed with a key that starts as the first dword and is rotated left by 15 bits per step.",
+      "kind": "choice"
+    },
+    {
+      "id": "header",
+      "label": "Write separator, date, time and exception name",
+      "doc": "The exception code is mapped to a name: SINGLE_STEP, BREAKPOINT, ACCESS_VIOLATION (with READ or WRITE and the address), IN_PAGE_ERROR, ILLEGAL_INSTRUCTION, ARRAY_BOUNDS_EXCEEDED, FLT_DENORMAL_OPERAND, INVALID_DISPOSITION, NONCONTINUABLE_EXCEPTION, FLT_DIVIDE_BY_ZERO, FLT_INEXACT_RESULT, FLT_INVALID_OPERATION, FLT_OVERFLOW, FLT_STACK_CHECK, FLT_UNDERFLOW, INT_DIVIDE_BY_ZERO, INT_OVERFLOW, PRIV_INSTRUCTION, STACK_OVERFLOW. Unknown codes print nothing."
+    },
+    {
+      "id": "stack-walk",
+      "label": "Walk the stack",
+      "doc": "Starts with EIP, then reads one dword after another from ESP. A value is a frame candidate when it points into committed executable memory and, except for EIP itself, is preceded by a call instruction. Up to 0x800 lines are emitted.",
+      "machine": "runtime-err-crash-frame-filter"
+    },
+    {
+      "id": "notify",
+      "label": "Notify crash callback",
+      "kind": "choice",
+      "doc": "The stack listing is complete. The game's crash callback gets a chance to add its own lines to the crash log."
+    },
+    {
+      "id": "free-blob",
+      "label": "Free symbol buffer",
+      "doc": "The symbol data is no longer needed and its memory goes back to Windows."
+    },
+    {
+      "id": "close-dbg",
+      "label": "Close .dbg file",
+      "doc": "The symbol file handle is released."
+    },
+    {
+      "id": "late-notify",
+      "label": "Late crash callback",
+      "kind": "choice",
+      "doc": "If no crash log entry could be written, the crash callback is still told that the game crashed."
+    },
+    {
+      "id": "chained",
+      "label": "Default filter called",
+      "doc": "UnhandledExceptionFilter(info), then return 1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "armed",
+      "to": "filter-removed",
+      "event": "exception",
+      "actions": [
+        "dumped = 0",
+        "callback_arg = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "SetUnhandledExceptionFilter"
+      ],
+      "src": "Error.c:795",
+      "doc": "The game crashed. Windows hands the exception to the filter, which first removes itself so a second fault inside the dump code is not caught again."
+    },
+    {
+      "from": "filter-removed",
+      "to": "dbg-open",
+      "guard": "module_path_ok",
+      "calls": [
+        "GetModuleFileNameA"
+      ],
+      "src": "Error.c:798",
+      "doc": "The path of the running executable is known, so the matching symbol file can be located next to it."
+    },
+    {
+      "from": "filter-removed",
+      "to": "late-notify",
+      "src": "Error.c:798",
+      "doc": "The executable path is unknown. No dump is possible and the filter goes straight to the final notification."
+    },
+    {
+      "from": "dbg-open",
+      "to": "dbg-size",
+      "guard": "dbg_file_ok",
+      "calls": [
+        "CreateFileA"
+      ],
+      "src": "Error.c:828",
+      "doc": "The symbol file exists, which is the case on developer installs that ship the .dbg file."
+    },
+    {
+      "from": "dbg-open",
+      "to": "late-notify",
+      "src": "Error.c:828",
+      "doc": "There is no symbol file, as on a normal player install. The crash log is not written."
+    },
+    {
+      "from": "dbg-size",
+      "to": "dbg-alloc",
+      "guard": "dbg_size_ok",
+      "calls": [
+        "ReadFile"
+      ],
+      "src": "Error.c:831",
+      "doc": "The size field was read, so the filter knows how much symbol data to load."
+    },
+    {
+      "from": "dbg-size",
+      "to": "close-dbg",
+      "src": "Error.c:831",
+      "doc": "The symbol file is too short to hold a size. The dump is abandoned."
+    },
+    {
+      "from": "dbg-alloc",
+      "to": "dbg-read",
+      "guard": "dbg_alloc_ok",
+      "calls": [
+        "VirtualAlloc"
+      ],
+      "src": "Error.c:834",
+      "doc": "Windows granted the memory for the symbol data."
+    },
+    {
+      "from": "dbg-alloc",
+      "to": "close-dbg",
+      "src": "Error.c:834",
+      "doc": "No memory for the symbol data. The dump is abandoned."
+    },
+    {
+      "from": "dbg-read",
+      "to": "log-open",
+      "guard": "dbg_complete",
+      "calls": [
+        "ReadFile"
+      ],
+      "src": "Error.c:837",
+      "doc": "The symbol data is complete and can be decrypted."
+    },
+    {
+      "from": "dbg-read",
+      "to": "free-blob",
+      "src": "Error.c:837",
+      "doc": "The symbol file is shorter than its size field says. The dump is abandoned."
+    },
+    {
+      "from": "log-open",
+      "to": "header",
+      "guard": "crash_log_ok",
+      "calls": [
+        "CreateFileA",
+        "SetFilePointer"
+      ],
+      "src": "Error.c:851",
+      "doc": "The crash log is open and positioned at its end, so earlier crash entries are kept."
+    },
+    {
+      "from": "log-open",
+      "to": "free-blob",
+      "src": "Error.c:851",
+      "doc": "The crash log cannot be opened, for example in a write protected folder. The dump is abandoned."
+    },
+    {
+      "from": "header",
+      "to": "stack-walk",
+      "actions": [
+        "dumped = 1"
+      ],
+      "calls": [
+        "GetDateFormatA",
+        "GetTimeFormatA",
+        "WriteFile"
+      ],
+      "src": "Error.c:883",
+      "doc": "A new crash entry starts with a separator, the date and time and the kind of crash (for example ACCESS_VIOLATION with the faulting address)."
+    },
+    {
+      "from": "stack-walk",
+      "to": "notify",
+      "calls": [
+        "VirtualQuery",
+        "check_memory_protection",
+        "ReadProcessMemory",
+        "AnalyzeInstruction",
+        "EmitCrashModuleLine"
+      ],
+      "src": "Error.c:996",
+      "doc": "Lists the chain of functions that led to the crash, by name, so developers can find the faulty code."
+    },
+    {
+      "from": "notify",
+      "to": "free-blob",
+      "guard": "has_crash_callback",
+      "actions": [
+        "callback_arg = 1"
+      ],
+      "calls": [
+        "g_crash_callback",
+        "CloseHandle"
+      ],
+      "doc": "The callback gets the open crash log handle and may append its own text.",
+      "src": "Error.c:1054"
+    },
+    {
+      "from": "notify",
+      "to": "free-blob",
+      "calls": [
+        "CloseHandle"
+      ],
+      "src": "Error.c:1059",
+      "doc": "No crash callback is registered. The crash log is closed as it is."
+    },
+    {
+      "from": "free-blob",
+      "to": "close-dbg",
+      "calls": [
+        "VirtualFree"
+      ],
+      "src": "Error.c:1063",
+      "doc": "Releases the symbol data memory."
+    },
+    {
+      "from": "close-dbg",
+      "to": "late-notify",
+      "calls": [
+        "CloseHandle"
+      ],
+      "src": "Error.c:1066",
+      "doc": "The stack walk is over, so the symbol file is closed."
+    },
+    {
+      "from": "late-notify",
+      "to": "chained",
+      "guard": "has_crash_callback && callback_arg == 0",
+      "actions": [
+        "callback_arg = 2",
+        "ret = 1"
+      ],
+      "calls": [
+        "g_crash_callback",
+        "UnhandledExceptionFilter"
+      ],
+      "doc": "No dump was produced, so the callback is told with -1.",
+      "src": "Error.c:1070"
+    },
+    {
+      "from": "late-notify",
+      "to": "chained",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "UnhandledExceptionFilter"
+      ],
+      "src": "Error.c:1073",
+      "doc": "The callback was already served or does not exist. Windows' default crash handling runs and the process ends."
+    }
+  ],
+  "notes": [
+    "SERVER and SERVERDE use CrashDumpUnhandledExceptionFilter with the same steps. Their failure branches also log \"no dbg file\", \"bad dbg file\", \"no memory\", \"bad (small) dbg file\" and \"not open crashdump\" through LogMessageInternal (Error.c:733 to Error.c:751). The client version has no such log calls.",
+    "AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF /2 register and memory forms (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.",
+    "The exception name switch is a pure code to text mapping and is not modeled as states."
+  ]
+}

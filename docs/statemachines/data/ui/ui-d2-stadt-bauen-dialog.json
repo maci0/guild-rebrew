@@ -1,0 +1,300 @@
+{
+  "id": "ui-d2-stadt-bauen-dialog",
+  "title": "Stadt bauen dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog where the player builds a town building for the city (categories 8, 9, 10 and 1). A click on a building button checks the funds, hides the form for the placement step lc_GebaeudeAusrichten and, when a place was chosen, sends a kind 0x0d packet and closes. Buttons 3 and 4 scroll the list.",
+  "sources": [
+    {
+      "function": "d2_RunStadtBauenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunStadtBauenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x00599b00",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "funds_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckFundsAndNotify(query, query+0x14, cost, town) is nonzero. The payer is the entity found by gm_QueryEntities(guild hall +0x5d, 2, 6, 0, 0x115)."
+    },
+    {
+      "name": "placed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lc_GebaeudeAusrichten(category, name) returned a placement object."
+    },
+    {
+      "name": "category",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "values": {
+        "1": "prototype 1",
+        "8": "prototype 8",
+        "9": "prototype 9",
+        "10": "prototype 10"
+      },
+      "doc": "d2_DialogButtonAction - 0x427 of the clicked building button."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "treasury_hud_city",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_HudTreasuryCitySlot (0x7746f8). 1 while the dialog is open."
+    },
+    {
+      "name": "form_visible",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "State set through d2_SetFormVisibility."
+    },
+    {
+      "name": "sent_category",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Category in the sent packet, -1 when nothing was sent."
+    },
+    {
+      "name": "scroll",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sum of the d2_ScrollWindow steps (0x46 per press)."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunStadtBauenDialog()",
+      "doc": "The player opens the list of buildings the town can build."
+    },
+    {
+      "id": "click-building",
+      "label": "Building button pressed",
+      "doc": "The player clicks one of the offered town buildings. d2_DialogButtonAction is in 0x427..0x47f."
+    },
+    {
+      "id": "scroll-up",
+      "label": "d2_DialogButtonAction == 3",
+      "doc": "The player presses the scroll up button of the list."
+    },
+    {
+      "id": "scroll-down",
+      "label": "d2_DialogButtonAction == 4",
+      "doc": "The player presses the scroll down button of the list."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the town buildings with their prices and can pick one or scroll. Form BAUEN\\STADT_BAUEN (string at 0x6aa2a8), frame mask 0x657c7. One button with id category + 0x427 and a price label per category."
+    },
+    {
+      "id": "funds",
+      "label": "Funds check",
+      "kind": "choice",
+      "doc": "The game checks whether the paying treasury can afford the chosen building. The previously selected control is deselected (+0x38 and +0x3c cleared) and the clicked one becomes the selection."
+    },
+    {
+      "id": "placing",
+      "label": "Placement step",
+      "kind": "choice",
+      "doc": "The player places the building on the town map while the list is hidden. The form is hidden while lc_GebaeudeAusrichten runs its own modal placement."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The build list is gone and the HUD shows the player's own money again. d2_DestroyForm unless the handle is -1, d2_HudTreasuryCitySlot = 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "treasury_hud_city = 1",
+        "form_visible = 1",
+        "sent_category = -1",
+        "scroll = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x00599b61",
+      "calls": [
+        "gm_GetGuildHall",
+        "gm_QueryEntities",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_CalcBuildingCost",
+        "d2_AddElementToWindow",
+        "d2_FormatCurrencyString",
+        "d2_ShowTxt",
+        "d2_SetElementFont",
+        "d2_SetLabelText"
+      ],
+      "doc": "The list opens and the HUD money display switches to the town treasury."
+    },
+    {
+      "from": "open",
+      "to": "funds",
+      "event": "click-building",
+      "src": "0x00599d4c",
+      "calls": [
+        "gm_CalcBuildingCost",
+        "d2_CheckFundsAndNotify"
+      ],
+      "doc": "The player chose a building; it becomes the highlighted entry."
+    },
+    {
+      "from": "funds",
+      "to": "open",
+      "guard": "!funds_ok",
+      "src": "0x00599de0",
+      "doc": "The treasury cannot pay; the player was notified and the list stays."
+    },
+    {
+      "from": "funds",
+      "to": "placing",
+      "actions": [
+        "form_visible = 0"
+      ],
+      "src": "0x00599de9",
+      "calls": [
+        "d2_SetFormVisibility",
+        "lc_GebaeudeAusrichten"
+      ],
+      "doc": "The money is there; the list is hidden for the placement."
+    },
+    {
+      "from": "placing",
+      "to": "open",
+      "guard": "placed",
+      "actions": [
+        "sent_category = category",
+        "close_requested = 1"
+      ],
+      "src": "0x00599ec6",
+      "calls": [
+        "gm_CalcBuildingCost",
+        "d3_TransformPoint",
+        "d3_ComputeObjectYawToTarget",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player placed the building; the build order is sent to the server and the dialog ends. Packet kind 0x0d, mode 2, actor and target = local entity id, time = gm_GameTime, owner = city entity id (+4 of the pointer at 0x773da8), category, cost, location, rotation and the name returned by the placement. The form stays hidden."
+    },
+    {
+      "from": "placing",
+      "to": "open",
+      "actions": [
+        "form_visible = 1"
+      ],
+      "src": "0x00599ee3",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "Placement aborted, the form is shown again."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "scroll-up",
+      "actions": [
+        "scroll -= 0x46"
+      ],
+      "src": "0x00599ef7",
+      "calls": [
+        "d2_SetForm",
+        "d2_ScrollWindow"
+      ],
+      "doc": "The list scrolls up by one step."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "scroll-down",
+      "actions": [
+        "scroll += 0x46"
+      ],
+      "src": "0x00599f0e",
+      "calls": [
+        "d2_SetForm",
+        "d2_ScrollWindow"
+      ],
+      "doc": "The list scrolls down by one step."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x00599f34",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "treasury_hud_city = 0"
+      ],
+      "src": "0x00599f68",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes after a build order or a right click."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x00599f4a",
+      "doc": "Nothing was decided this frame; the dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x00599b00 is NEAR_MATCHING and the only edition with an address. The listing was read in full and agrees with the C body.",
+    "The category list is the fixed array 8, 9, 10, 1 ended by 0. A new button row starts when the prototype kind byte changes.",
+    "The scroll output is a plain sum; d2_ScrollWindow may clamp, which was not checked."
+  ]
+}

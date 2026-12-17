@@ -1,0 +1,157 @@
+{
+  "id": "ui-d2-graveyard-dialog",
+  "title": "Graveyard grave entry",
+  "level": 2,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry point at the Friedhof (cemetery) for the family grave: a dynasty that already rents a grave here gets the grave menu, one without any grave gets the rent offer, one with a grave elsewhere gets a message.",
+  "sources": [
+    {
+      "function": "d2_RunGraveyardDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGraveyardDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058fa40",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_grave_here",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "FindSlotEntryFiltered finds the local player's grave entry in this building."
+    },
+    {
+      "name": "form_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateRentAGraveDialog returned nonzero."
+    },
+    {
+      "name": "has_grave_elsewhere",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gv_FindEntityGraveSlot returns nonzero for the local player."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunGraveyardDialog(building)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-where",
+      "label": "Which grave situation?",
+      "kind": "choice",
+      "doc": "Decides which of three screens the player gets."
+    },
+    {
+      "id": "in-menu",
+      "label": "d2_RunRentAGraveMenu",
+      "doc": "Menu of the rented grave (machine ui-d2-rent-a-grave-menu); the title text 0x4107 names the grave type."
+    },
+    {
+      "id": "in-rent",
+      "label": "d2_OpenRentAGraveDialog",
+      "doc": "Offer to rent a grave."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "Back in the cemetery."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-where",
+      "event": "open",
+      "calls": [
+        "FindSlotEntryFiltered"
+      ],
+      "doc": "The player clicks the grave object.",
+      "src": "d2_RunGraveyardDialog.c:41"
+    },
+    {
+      "from": "c-where",
+      "to": "in-menu",
+      "guard": "has_grave_here && form_ok",
+      "calls": [
+        "d2_CreateRentAGraveDialog",
+        "d2_RunRentAGraveMenu"
+      ],
+      "doc": "The dynasty rents a grave in this cemetery.",
+      "src": "d2_RunGraveyardDialog.c:54"
+    },
+    {
+      "from": "c-where",
+      "to": "done",
+      "guard": "has_grave_here",
+      "doc": "The grave form could not be created.",
+      "src": "d2_RunGraveyardDialog.c:59"
+    },
+    {
+      "from": "c-where",
+      "to": "in-rent",
+      "guard": "!has_grave_elsewhere",
+      "calls": [
+        "d2_OpenRentAGraveDialog"
+      ],
+      "doc": "The dynasty has no grave yet.",
+      "src": "d2_RunGraveyardDialog.c:66"
+    },
+    {
+      "from": "c-where",
+      "to": "done",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The dynasty already has a grave in another cemetery; a message says so.",
+      "src": "d2_RunGraveyardDialog.c:70"
+    },
+    {
+      "from": "in-menu",
+      "to": "done",
+      "event": "sub-closed",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunGraveyardDialog.c:55"
+    },
+    {
+      "from": "in-rent",
+      "to": "done",
+      "event": "sub-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunGraveyardDialog.c:67"
+    }
+  ],
+  "notes": [
+    "The message text pointer is the global g_14b5f00; its wording was not read, the meaning 'grave elsewhere' follows from the gv_FindEntityGraveSlot test."
+  ]
+}

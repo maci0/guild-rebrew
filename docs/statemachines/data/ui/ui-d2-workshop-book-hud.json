@@ -1,0 +1,123 @@
+{
+  "id": "ui-d2-workshop-book-hud",
+  "title": "Workshop book HUD",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop that offers only the master certificate and the staff book, both registered every frame without a flag test.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c",
+      "function": "d2_RunWorkshopBookHud",
+      "module": "GOLDTL",
+      "va": "0x0059b0b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-meister",
+      "label": "Click ob_MEISTERBRIEF (master certificate)",
+      "doc": "The player clicks the room object or contact point ob_MEISTERBRIEF (master certificate)."
+    },
+    {
+      "id": "click-personal",
+      "label": "Click ob_PERSONALBUCH (staff book)",
+      "doc": "The player clicks the room object or contact point ob_PERSONALBUCH (staff book)."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-meister",
+      "label": "In d2_OpenMeisterbriefDialog",
+      "doc": "The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-personal",
+      "label": "In d2_ShowPersonalbuch",
+      "doc": "The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-meister",
+      "event": "click-meister",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_OpenMeisterbriefDialog"
+      ],
+      "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
+      "src": "d2_RunWorkshopBookHud.c:24"
+    },
+    {
+      "from": "in-meister",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunWorkshopBookHud.c:24"
+    },
+    {
+      "from": "idle",
+      "to": "in-personal",
+      "event": "click-personal",
+      "actions": [
+        "opened = 2"
+      ],
+      "calls": [
+        "d2_ShowPersonalbuch"
+      ],
+      "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
+      "src": "d2_RunWorkshopBookHud.c:27"
+    },
+    {
+      "from": "in-personal",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunWorkshopBookHud.c:27"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunWorkshopBookHud.c:19"
+    }
+  ]
+}

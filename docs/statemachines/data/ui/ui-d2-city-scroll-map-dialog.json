@@ -1,0 +1,231 @@
+{
+ "id": "ui-d2-city-scroll-map-dialog",
+ "title": "City scroll map dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "dispatcher",
+ "summary": "Scrollable Landkarte (city map) used as a target picker. The flags argument selects which kind of map element reacts to a left click and whether the click returns a value, opens a nested dialog or calls the callback.",
+ "sources": [
+  {
+   "function": "d2_RunCityScrollMapDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunCityScrollMapDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005bdc30",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "flags",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "doc": "First argument. Bit 1: queue items return their value. Bit 2: queue items open the law target dialog. Bit 4: the 16 special controls react. Bit 8: map object controls return their object."
+  },
+  {
+   "name": "has_cb",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "Callback argument is not null."
+  },
+  {
+   "name": "has_object",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "Bit 4 path: the clicked control has an associated object."
+  },
+  {
+   "name": "law_result",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "doc": "Bit 2 path: d2_DispatchLawTargetDialog result."
+  },
+  {
+   "name": "value",
+   "role": "input",
+   "type": "int",
+   "init": 7,
+   "doc": "Value or object of the clicked element."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value v."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunCityScrollMapDialog(flags, state, name, cb)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-special",
+   "label": "Left press on one of the 16 special controls",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-object",
+   "label": "Left press on a map object control",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-item",
+   "label": "Left press on a queue item",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "map",
+   "label": "Map shown",
+   "doc": "d2_UpdateCityScrollMap runs each frame. Dragging is enabled while no control is selected."
+  },
+  {
+   "id": "closed",
+   "label": "Returned v",
+   "kind": "final",
+   "doc": "Tutorial input 0xd is dispatched with v, then d2_DestroyMapDialog."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "map",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_InitLandkarteDialog",
+    "d2_BuildCityScrollMap"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunCityScrollMapDialog.c:70"
+  },
+  {
+   "from": "map",
+   "to": "map",
+   "event": "click-special",
+   "guard": "(flags & 4) && has_object && has_cb",
+   "actions": [
+    "ret = value"
+   ],
+   "calls": [
+    "d2_SetFormVisibility",
+    "d2_SetSlotVisibility",
+    "cb"
+   ],
+   "doc": "The map is hidden while the callback runs.",
+   "src": "d2_RunCityScrollMapDialog.c:83"
+  },
+  {
+   "from": "map",
+   "to": "closed",
+   "event": "click-special",
+   "guard": "flags & 4",
+   "actions": [
+    "ret = has_object ? value : 0"
+   ],
+   "doc": "The clicked marker has no target or no callback exists, so the map closes with that result.",
+   "src": "d2_RunCityScrollMapDialog.c:91"
+  },
+  {
+   "from": "map",
+   "to": "closed",
+   "event": "click-object",
+   "guard": "!(flags & 4) && (flags & 8)",
+   "actions": [
+    "ret = value"
+   ],
+   "doc": "The player picks a building or object on the map.",
+   "src": "d2_RunCityScrollMapDialog.c:101"
+  },
+  {
+   "from": "map",
+   "to": "closed",
+   "event": "click-item",
+   "guard": "(flags & 1) && value != 0 && !has_cb",
+   "actions": [
+    "ret = value"
+   ],
+   "doc": "The player picks a list entry and the map closes with it.",
+   "src": "d2_RunCityScrollMapDialog.c:127"
+  },
+  {
+   "from": "map",
+   "to": "map",
+   "event": "click-item",
+   "guard": "(flags & 1) && value != 0",
+   "actions": [
+    "ret = value"
+   ],
+   "calls": [
+    "d2_SetFormVisibility",
+    "d2_SetSlotVisibility",
+    "cb"
+   ],
+   "doc": "With bit 2 also set the callback is skipped (line 130).",
+   "src": "d2_RunCityScrollMapDialog.c:135"
+  },
+  {
+   "from": "map",
+   "to": "closed",
+   "event": "click-item",
+   "guard": "!(flags & 1) && (flags & 2) && law_result != 0 && !has_cb",
+   "actions": [
+    "ret = law_result"
+   ],
+   "calls": [
+    "d2_DispatchLawTargetDialog"
+   ],
+   "doc": "The nested law dialog produced a target and the map closes with it.",
+   "src": "d2_RunCityScrollMapDialog.c:119"
+  },
+  {
+   "from": "map",
+   "to": "map",
+   "event": "click-item",
+   "guard": "!(flags & 1) && (flags & 2)",
+   "actions": [
+    "ret = law_result"
+   ],
+   "calls": [
+    "d2_DispatchLawTargetDialog"
+   ],
+   "doc": "The player opens the law target dialog for the entry.",
+   "src": "d2_RunCityScrollMapDialog.c:119"
+  },
+  {
+   "from": "map",
+   "to": "closed",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunCityScrollMapDialog.c:73"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The queue item loop runs in the same frame as the special and object tests, so one click can match in both.",
+  "A queue item click with neither bit 1 nor bit 2 set only resets v to 0 (line 109).",
+  "Loop flags 0x677c7. GoldTL and GoldDETL only."
+ ]
+}

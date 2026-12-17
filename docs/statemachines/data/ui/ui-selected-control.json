@@ -1,0 +1,378 @@
+{
+  "id": "ui-selected-control",
+  "title": "Selected field control (text input, spin value, cycle field)",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Tracks which field control (control kind 0x41) owns the input. A left button press on a field selects it, a right button release deselects it. While a field is selected the function runs text input, the spin drag, hold-to-repeat value stepping and click-to-cycle. Called once per frame from d2_ProcessMouseInput.",
+  "stateVar": "tp_d2_SelectedControl",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
+      "function": "d2_UpdateSelectedControl",
+      "module": "GOLDTL",
+      "va": "0x004748b0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControlDrag.c",
+      "function": "d2_UpdateSelectedControlDrag",
+      "module": "GOLDTL",
+      "va": "0x00474780",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ClearSelectedControl.c",
+      "function": "d2_ClearSelectedControl",
+      "module": "GOLDTL",
+      "va": "0x00473fe0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonHeld (0x14ce8d0)."
+    },
+    {
+      "name": "pressed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonPressed (0x14ce8d8). The function clears it when a field is selected and the button is up."
+    },
+    {
+      "name": "rightReleased",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_RightButtonReleased (0x14ce8e0)."
+    },
+    {
+      "name": "dragLock",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonDragLock (0x14ce8dc). Blocks the drag reset and jumps a spin value to its maximum."
+    },
+    {
+      "name": "hoverField",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no field under cursor",
+        "1": "the selected field",
+        "2": "another field"
+      },
+      "doc": "d2_CurrentElementId (0x67d370) is a control of kind 0x41 whose field record points back to it (field +0x134). Value 1 means that field is tp_d2_SelectedControl."
+    },
+    {
+      "name": "isText",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field flags (+0x28) bit 0x01: text field with a caret element."
+    },
+    {
+      "name": "isSpin",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field flags bit 0x02: numeric value that repeats and drags."
+    },
+    {
+      "name": "isCycle",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field flags bit 0x10: a click advances the text id in a fixed range."
+    },
+    {
+      "name": "latch",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ActiveButtonLatch (0x7725e4). Set while the button is held with a field selected, so one press cannot move the selection to a second field."
+    },
+    {
+      "name": "dragging",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ActiveDragState (0x7725e8). 1 while a spin field is dragged vertically. Set by d2_UpdateSelectedControlDrag."
+    },
+    {
+      "name": "caret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_TextCaretElementId (0x67d8ec) is not -1: the caret element exists."
+    },
+    {
+      "name": "idle",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ActiveControlIdleState (0x100f950). 0 on selection, 1 once the button is released."
+    },
+    {
+      "name": "repeats",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of hold-to-repeat value steps taken (field +0x12c += d2_GetValueStep)."
+    },
+    {
+      "name": "cycles",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cycle steps (field +0x14c)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value. 1 when the spin drag consumed the frame."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateSelectedControl()",
+      "doc": "One call per frame. Set the input variables first."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No field selected",
+      "value": "0",
+      "doc": "The player is not typing in or changing any field. tp_d2_SelectedControl (0x7725d0) is 0, and a leftover caret element is destroyed."
+    },
+    {
+      "id": "selected",
+      "label": "Field selected",
+      "doc": "The player has clicked a field and can type in it or change its value. tp_d2_SelectedControl points to a field record and control +0x3c of its element is 1.",
+      "machine": "ui-text-caret-element"
+    },
+    {
+      "id": "dragging",
+      "label": "Spin drag",
+      "doc": "d2_ActiveDragState is 1. The mouse Y range is clamped to the value range when field flag 0x80 is set."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "selected",
+      "event": "frame",
+      "guard": "held && hoverField == 2 && !latch",
+      "actions": [
+        "latch = 1",
+        "idle = 0",
+        "caret = isText",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_MeasureTextWidth",
+        "d2_CreateElement",
+        "d2_HandleTextInput",
+        "d2_UpdateSelectedControlDrag",
+        "d2_HandleSliderInput"
+      ],
+      "doc": "Press on a field. The field becomes tp_d2_SelectedControl, its element mark (+0x3c) is set, d2_ActiveControlMaxLen takes field +0x12c, d2_ComboCycleIndex takes the element's index in its parent window. A text field gets the caret element at text end.",
+      "src": "0x004749c2"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame",
+      "actions": [
+        "latch = held ? latch : 0",
+        "caret = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement",
+        "d2_HandleSliderInput",
+        "d2_SetMouseTooltip"
+      ],
+      "doc": "Nothing selected. A caret element that still exists is destroyed. The slider input and the hover tooltip still run.",
+      "src": "0x0047492d"
+    },
+    {
+      "from": "dragging",
+      "to": "none",
+      "event": "frame",
+      "guard": "!dragLock && (!held || !isSpin)",
+      "actions": [
+        "dragging = 0",
+        "latch = held ? latch : 0",
+        "caret = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ClearSelectedControl",
+        "d2_DestroyElement"
+      ],
+      "doc": "Drag reset: the button is up or the selection is no longer a spin field. The saved mouse top and bottom bounds are restored and the selection is cleared.",
+      "src": "0x004748df"
+    },
+    {
+      "from": "dragging",
+      "to": "dragging",
+      "event": "frame",
+      "actions": [
+        "latch = held ? 1 : 0",
+        "ret = held ? 1 : 0"
+      ],
+      "calls": [
+        "d2_UpdateSelectedControlDrag",
+        "d2_UpdateSpinValue"
+      ],
+      "doc": "Drag continues. d2_UpdateSelectedControlDrag returns 1 while the button is held and the value is not -1, and the function returns 1 before the cycle and tooltip code.",
+      "src": "0x00474c2d"
+    },
+    {
+      "from": "selected",
+      "to": "none",
+      "event": "frame",
+      "guard": "rightReleased",
+      "actions": [
+        "latch = 0",
+        "caret = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags",
+        "d2_DestroyElement"
+      ],
+      "doc": "Right button release deselects. A text field first clears input button flag 0x10. The element mark is reset and the caret element is destroyed.",
+      "src": "0x00474bbb"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "frame",
+      "guard": "held && hoverField == 2 && !latch",
+      "actions": [
+        "latch = 1",
+        "idle = 0",
+        "caret = isText",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_MeasureTextWidth",
+        "d2_CreateElement",
+        "d2_PositionControl",
+        "d2_DestroyElement"
+      ],
+      "doc": "Press on a different field: the old element mark is cleared and the new field takes over. The caret is created, moved or destroyed to match the new field's text flag.",
+      "src": "0x004749a9"
+    },
+    {
+      "from": "selected",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "held && isSpin",
+      "actions": [
+        "latch = 1",
+        "dragging = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "d2_GetValueStep",
+        "d2_UpdateSpinValue"
+      ],
+      "doc": "Button held on a selected spin field: d2_UpdateSelectedControlDrag starts the drag, saves the mouse bounds and the start value, and the function returns 1.",
+      "src": "d2_UpdateSelectedControlDrag.c:46"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "frame",
+      "guard": "!held && pressed && hoverField == 1 && isSpin",
+      "actions": [
+        "latch = 0",
+        "repeats++",
+        "idle = 1",
+        "pressed = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_GetValueStep",
+        "CountDisplayCounters",
+        "d2_HandleTextInput"
+      ],
+      "doc": "Hold-to-repeat: while field max (+0x18) is above the value (+0x12c), and neither the value nor field +0x13c is -1, the value grows by d2_GetValueStep. When max, +0x1c, the value and the display counter count are all 0 and flag 0x40 is set, the value becomes -1.",
+      "src": "0x00474b4e"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "frame",
+      "guard": "held && pressed && hoverField == 1 && isCycle",
+      "actions": [
+        "latch = 1",
+        "cycles++",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_SetFieldTextId"
+      ],
+      "doc": "Cycle field clicked: field +0x14c advances and wraps to the base (+0x148) after base + count (+0x150) - 1. The field text id is updated.",
+      "src": "0x00474c5b"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "frame",
+      "guard": "held",
+      "actions": [
+        "latch = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_HandleTextInput",
+        "d2_UpdateSelectedControlDrag",
+        "d2_HandleSliderInput"
+      ],
+      "src": "0x00474b0e",
+      "doc": "Button held on the selected field without a repeat or cycle step: only the latch is set."
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "frame",
+      "actions": [
+        "latch = 0",
+        "idle = 1",
+        "pressed = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_HandleTextInput",
+        "d2_UpdateSelectedControlDrag",
+        "d2_HandleSliderInput",
+        "d2_SetMouseTooltip"
+      ],
+      "doc": "Button up with a field selected: idle state 1 and io_LeftButtonPressed is cleared, then text input runs.",
+      "src": "0x00474c13"
+    }
+  ],
+  "notes": [
+    "d2_UpdateSelectedControl has status SIZE_MISMATCH in GOLDTL, GOLDDETL and GOLD. Its transitions were read from the GOLDTL bytes at 0x004748b0 and agree with the C text. The drag start and the selection clear come from the RELOC C of d2_UpdateSelectedControlDrag and d2_ClearSelectedControl.",
+    "The native call order inside one frame is fixed: drag reset, latch clear, caret cleanup, selection change, latch set, repeat step, right release, idle and text input, drag, cycle step, slider input, tooltip. The model picks one transition per frame, so a frame that both repeats and cycles is shown as the first matching one.",
+    "d2_HandleTextInput (0x00474300, SIZE_MISMATCH) and d2_HandleSliderInput are called here but belong to other machines. Their effect on tp_d2_SelectedControl was not read for this machine.",
+    "The tooltip at the end is independent of the selection: any hovered control with bit 0x40 in byte +0x1d0 shows its text at +0xcc.",
+    "GOLD (0x00477ec0): the control stride and offsets differ (kind at +0x18, mark at +0x2c, tooltip flag +0x1c0, text +0xbc), the caret Y offset and image come from globals 0x5febac and 0x5fe758 instead of 7 and d2_ExtraSymbolsResourceId + 8, and d2_HandleSliderDrag is called without the early return 1. Read from the C text only."
+  ]
+}

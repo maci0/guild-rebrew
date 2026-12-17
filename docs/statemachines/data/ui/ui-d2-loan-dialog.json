@@ -1,0 +1,251 @@
+{
+  "id": "ui-d2-loan-dialog",
+  "title": "Geldleihe (money lender) loan dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Lists the active credits the local player has with this lender, up to three as radio rows, and offers a new loan while fewer than 3 exist. The list is rebuilt after each nested dialog.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowLoanDialog.c",
+      "function": "d2_ShowLoanDialog",
+      "module": "GOLDTL",
+      "va": "0x005a4490",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "he_GetActiveKrediteByBorrower(local player, lender): credits with this lender."
+    },
+    {
+      "name": "radioSel",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A radio row is selected."
+    },
+    {
+      "name": "refresh",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "List rebuild pending."
+    },
+    {
+      "name": "canNew",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The new loan button exists."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Status text id in window 4."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Frame",
+      "doc": "One pass of the dialog frame loop."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-new",
+      "label": "First button (g_14ab658): new loan",
+      "doc": "The player presses the first button, which starts a new loan."
+    },
+    {
+      "id": "btn-row",
+      "label": "Second button (g_14ab65c): act on the selected credit",
+      "doc": "The player presses the second button with a credit selected."
+    },
+    {
+      "id": "returned",
+      "label": "Nested dialog returns",
+      "doc": "The nested loan dialog has closed."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form geldleihe_kreditaufnehmen open",
+      "doc": "Loop flags 0x677c7. The second button is enabled only while count > 0 and a radio row is selected."
+    },
+    {
+      "id": "new-loan",
+      "label": "In d2_ChooseNewLoan (form hidden)",
+      "doc": "The player is choosing the terms of a new loan in a separate dialog while this list is hidden."
+    },
+    {
+      "id": "row-action",
+      "label": "In d2_AcceptLoanOffer (form hidden)",
+      "doc": "The player is asked whether to pay back the selected credit in full. d2_AcceptLoanOffer is called with the lender and the credit record of the selected row; the credit list is hidden meanwhile."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The radio group is cleared and d3_EndCameraAndUiMode runs.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "guard": "refresh && count >= 9",
+      "actions": [
+        "refresh = 0",
+        "canNew = 0",
+        "textId = 0x18cb"
+      ],
+      "calls": [
+        "he_GetActiveKrediteByBorrower",
+        "d2_CreateButtonRow",
+        "d2_CreateRadioGroup"
+      ],
+      "src": "0x005a4613",
+      "doc": "The player holds 9 or more credits with this lender; the text says no more are possible and only the second button is offered."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "guard": "refresh && count >= 3",
+      "actions": [
+        "refresh = 0",
+        "canNew = 0",
+        "textId = 0x18cc"
+      ],
+      "calls": [
+        "he_GetActiveKrediteByBorrower",
+        "d2_CreateButtonRow",
+        "d2_CreateRadioGroup"
+      ],
+      "src": "0x005a462c",
+      "doc": "The player already has three or more credits here, the limit for new loans, so only the second button is offered."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "guard": "refresh && count == 0",
+      "actions": [
+        "refresh = 0",
+        "canNew = 1",
+        "textId = 0x18cd"
+      ],
+      "calls": [
+        "he_GetActiveKrediteByBorrower",
+        "d2_CreateButtonRow"
+      ],
+      "src": "0x005a4665",
+      "doc": "The player owes this lender nothing; the lender greets the player and offers a new loan."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "guard": "refresh",
+      "actions": [
+        "refresh = 0",
+        "canNew = 1",
+        "textId = 0x18ca"
+      ],
+      "calls": [
+        "he_GetActiveKrediteByBorrower",
+        "d2_CreateButtonRow",
+        "d2_CreateRadioGroup"
+      ],
+      "src": "0x005a464c",
+      "doc": "The player has one or two credits here; they are listed and a further loan is still on offer."
+    },
+    {
+      "from": "open",
+      "to": "new-loan",
+      "event": "btn-new",
+      "guard": "canNew",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ChooseNewLoan"
+      ],
+      "src": "0x005a48ba",
+      "doc": "The player asks for a new loan."
+    },
+    {
+      "from": "new-loan",
+      "to": "open",
+      "event": "returned",
+      "actions": [
+        "refresh = 1"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "src": "0x005a48c2",
+      "doc": "The new loan dialog is done; the credit list is rebuilt to show the result."
+    },
+    {
+      "from": "open",
+      "to": "row-action",
+      "event": "btn-row",
+      "guard": "count > 0 && radioSel",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_AcceptLoanOffer"
+      ],
+      "src": "0x005a4905",
+      "doc": "The player acts on the credit selected in the list."
+    },
+    {
+      "from": "row-action",
+      "to": "open",
+      "event": "returned",
+      "actions": [
+        "refresh = 1"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "src": "0x005a4911",
+      "doc": "That step is done; the credit list is rebuilt."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_ClearRadioGroup",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "0x005a4845",
+      "doc": "The player right clicks to leave the money lender's desk."
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status NEAR_MATCHING); the C body in the repository agrees with the native control flow where it was compared.",
+    "A radio group is created only for 1, 2 or 3 rows. With 3 or more credits only the second button is created.",
+    "Each row shows text 0x18d6 with the credit fields +0xb4, +0xc0 and the string at +0xc4.",
+    "Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global g_14ab65c.",
+    "Both buttons react only to button action 2.",
+    "GOLDDETL address 0x005891a0; GOLD has no entry in functions.tsv."
+  ]
+}

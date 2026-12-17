@@ -1,0 +1,199 @@
+{
+  "id": "ui-d2-advanced-gfx-options-dialog",
+  "title": "Advanced graphics options dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Options sub dialog with twelve sliders: offset, scale and gamma for three color channels plus one master each. Dragging previews the gamma ramp. OK stores the values and saves the ini file, every exit reapplies the graphics options.",
+  "sources": [
+    {
+      "function": "d2_RunAdvancedGfxOptionsDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAdvancedGfxOptionsDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e2660",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "accepted",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player pressed OK, so the slider values are kept on close."
+    },
+    {
+      "name": "preview",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SetGammaParams was called with the slider values."
+    },
+    {
+      "name": "saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The twelve values were stored and io_SaveIniSettings ran."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAdvancedGfxOptionsDialog()",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "escape",
+      "label": "Key scancode 1",
+      "doc": "io_LastKeyScancode is 1."
+    },
+    {
+      "id": "ok",
+      "label": "OK button pressed",
+      "doc": "The player presses the button that confirms the choice."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    },
+    {
+      "id": "drag",
+      "label": "Left button held",
+      "doc": "io_LeftButtonHeld is nonzero."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "open",
+      "label": "Dialog open",
+      "doc": "The player sees twelve sliders for brightness offset, contrast scale and gamma per color channel, with OK and cancel."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm",
+        "d2_UpdateViewportCenter",
+        "d2_CreateButtonRow",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player opens the advanced graphics page from the options menu. The sliders show the stored values.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:50"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. The changes are discarded.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:94"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "escape",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses Escape. The changes are discarded and the dialog closes at the end of this frame.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:94"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "actions": [
+        "accepted = 1",
+        "close_requested = 1"
+      ],
+      "doc": "The player presses OK. The slider values will be kept when the dialog closes.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:98"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:102"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "drag",
+      "actions": [
+        "preview = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "d3_SetGammaParams"
+      ],
+      "doc": "The player drags a slider. The screen colors change at once so the effect can be judged.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:106"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested && accepted",
+      "actions": [
+        "saved = 1"
+      ],
+      "calls": [
+        "io_SaveIniSettings",
+        "d3_ApplyGraphicsOptions",
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:117"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d3_ApplyGraphicsOptions",
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes without OK. The stored graphics options are applied again, which undoes the preview.",
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:128"
+    }
+  ],
+  "notes": [
+    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (lines 108-112)."
+  ]
+}

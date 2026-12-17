@@ -1,0 +1,266 @@
+{
+  "id": "action-meisterpruefung-notice",
+  "title": "Meisterpruefung training notice (action 0x25)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x25. When the time at +0x52 is reached it opens a popup (text 0x159a) with a spoken line that tells the player a character can train for the next job level. Accept enters the character's current building (object 0x13); decline closes the popup. Kind 0x25 is HE_MEISTER_PRUEFUNG_MSG (master's exam message) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNotice.c",
+      "function": "he_RunMeisterpruefungNotice",
+      "module": "GOLDTL",
+      "va": "0x00565100",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungNotice.c",
+      "function": "he_InitMeisterpruefungNotice",
+      "module": "GOLDTL",
+      "va": "0x005650d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungPassed.c",
+      "function": "he_InitMeisterpruefungPassed",
+      "module": "GOLDTL",
+      "va": "0x005652f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+    },
+    {
+      "name": "slot_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The popup slot pointer at +0x74 is still nonzero in the wait state."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's id (slot + 8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "0",
+        "1": "1 (decline / close)",
+        "2": "2 (accept)"
+      },
+      "doc": "d2_DialogButtonAction: -1 nothing pressed. 2 enters the building, 1 closes the popup."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) >= 0. he_InitMeisterpruefungNotice sets +0x52 to the creation time."
+    },
+    {
+      "name": "in_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character's current_building pointer is nonzero when accept is pressed."
+    },
+    {
+      "name": "entered",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_EnterBuildingObjekt was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMeisterpruefungNotice(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "The notice is about to be shown: a character of the house can now train for the next job level."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for answer",
+      "value": "1",
+      "doc": "The popup is on screen and the action waits for the player to press a button. There is no deadline."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The training notice is out of date because the same house has received its diploma. he_InitMeisterpruefungPassed writes -1 into the pending notice; the next call removes it."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The training notice was answered, closed or withdrawn. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!due",
+      "src": "he_RunMeisterpruefungNotice.c:38",
+      "doc": "It is too early for this action; it does nothing until its time has come."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!due",
+      "src": "he_RunMeisterpruefungNotice.c:38",
+      "doc": "It is too early for this action; it does nothing until its time has come."
+    },
+    {
+      "from": "cancelled",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!due",
+      "doc": "The time gate runs before the state switch.",
+      "src": "he_RunMeisterpruefungNotice.c:38"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungNotice.c:45",
+      "doc": "No popup could be opened, so the message is dropped and the action ends without asking the player."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "gm_LookupEntityRecordById",
+        "sb_FindBankByName",
+        "d3snd_QueueSound",
+        "io_AppendText"
+      ],
+      "doc": "Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12).",
+      "src": "he_RunMeisterpruefungNotice.c:73"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!prompt_active || button == -1",
+      "src": "he_RunMeisterpruefungNotice.c:76",
+      "doc": "The player has not answered this popup yet, or another popup has the input. The action keeps waiting."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 2",
+      "actions": [
+        "entered = in_building"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_QueryEntities",
+        "d2_EnterBuildingObjekt",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungNotice.c:79",
+      "doc": "The player accepts and is taken into the building where the character is, to start the training there."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 1",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "Falls through into the -1 / -2 case.",
+      "src": "he_RunMeisterpruefungNotice.c:92"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "src": "he_RunMeisterpruefungNotice.c:89",
+      "doc": "A button value this action does not know is ignored and the popup stays open."
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungNotice.c:92",
+      "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "calls": [
+        "he_InitMeisterpruefungPassed"
+      ],
+      "doc": "The house has just received a master diploma, so the unread notice about training is withdrawn. he_InitMeisterpruefungPassed finds it with he_StartHandlungSearch(2, 2, house, 0, 0x25) and sets action_state = -1.",
+      "src": "he_InitMeisterpruefungPassed.c:18"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "calls": [
+        "he_InitMeisterpruefungPassed"
+      ],
+      "src": "he_InitMeisterpruefungPassed.c:18",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "In GOLD the accept value is 0 instead of 2 (compile time constant in the source).",
+    "State 1 reads the slot pointer at +0x74 without a null check.",
+    "Hand-off: creating the passed diploma (action 0x26, machine action-meisterpruefung-passed) cancels a pending notice.",
+    "GOLD 0x0055ce90 and GOLDDETL 0x0054b250 have the same size (492 bytes)."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "id": "ui-d2-player-bar-open",
+  "title": "Player bar open (GOLD)",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "GOLD: opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.",
+  "stateVar": "d2_PlayerBarFormId",
+  "sources": [
+    {
+      "function": "d2_OpenPlayerBar",
+      "file": "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c",
+      "module": "GOLD",
+      "va": "0x00525260",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "low_res",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ResolutionIndex is 0 (800x600). Picks the smaller form."
+    },
+    {
+      "name": "info_panel_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InfoPanelFormId is not -1: the info panel occupies the place of the bar."
+    },
+    {
+      "name": "info_panel_hidden",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The info panel was hidden to make room."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_OpenPlayerBar(filter)",
+      "doc": "A dialog that needs workers asks for the player bar."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No player bar",
+      "value": "-1",
+      "doc": "d2_PlayerBarFormId is -1. The side of the screen shows the normal info panel."
+    },
+    {
+      "id": "open",
+      "label": "Player bar shown",
+      "doc": "The bar with its two scroll buttons and the worker list is on screen. The filter argument decides which workers are listed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "info_panel_hidden = info_panel_open"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem",
+        "d2_SetFormVisibility",
+        "d2_AddWindowImage"
+      ],
+      "doc": "The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared.",
+      "src": "d2_OpenPlayerBar.c:66"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "open",
+      "doc": "The bar is already on screen, so the call does nothing. The filter is not changed.",
+      "src": "d2_OpenPlayerBar.c:63"
+    }
+  ],
+  "notes": [
+    "GOLD only. The GOLDTL twin is d2_InitPlayerBar at 0x0052a0c0, outside this candidate list.",
+    "Closing the bar is done by d2_RestoreHudAfterDialog, which is not part of this file."
+  ]
+}

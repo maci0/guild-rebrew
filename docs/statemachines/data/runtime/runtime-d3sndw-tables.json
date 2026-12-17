@@ -1,0 +1,212 @@
+{
+  "id": "runtime-d3sndw-tables",
+  "title": "Water sound slot tables",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), a table of water ids (d3sndw_SlotWaterIds) and a table of slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.",
+  "stateVar": "d3snd_ProbeSinTable",
+  "sources": [
+    {
+      "function": "d3sndw_Init",
+      "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
+      "module": "GOLDTL",
+      "va": "0x00419480",
+      "basis": "source"
+    },
+    {
+      "function": "d3sndw_Shutdown",
+      "file": "src/Develop/Units/m_alloc/d3sndw_Shutdown.c",
+      "module": "GOLDTL",
+      "va": "0x004195f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 48,
+      "min": 0,
+      "max": 65535,
+      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:123)."
+    },
+    {
+      "name": "fail_alloc",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "sine table",
+        "2": "water id table",
+        "3": "state table"
+      },
+      "doc": "Which of the three allocations fails."
+    },
+    {
+      "name": "slots",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d3sndw_SlotCount."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of d3sndw_Init."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d3sndw_Init(n)",
+      "doc": "The 3D sound setup asks for n slots."
+    },
+    {
+      "id": "shutdown",
+      "label": "d3sndw_Shutdown()",
+      "doc": "The 3D sound teardown."
+    }
+  ],
+  "initial": "down",
+  "states": [
+    {
+      "id": "down",
+      "label": "No tables",
+      "value": "d3snd_ProbeSinTable == 0",
+      "doc": "The water sound slots do not exist."
+    },
+    {
+      "id": "ready",
+      "label": "Tables allocated",
+      "value": "d3snd_ProbeSinTable != 0",
+      "doc": "All three tables exist. The sine table holds sin(i * 2 pi / n) for each slot i, the other two are zeroed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "down",
+      "to": "down",
+      "event": "init",
+      "guard": "n <= 4",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Fewer than five slots are refused.",
+      "src": "d3sndw_Init.c:23"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "init",
+      "guard": "fail_alloc == 1",
+      "actions": [
+        "slots = n",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "No memory for the sine table. The slot count was already stored.",
+      "src": "d3sndw_Init.c:28"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "init",
+      "guard": "fail_alloc == 2",
+      "actions": [
+        "slots = n",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_FreeTracked"
+      ],
+      "doc": "No memory for the water id table. The sine table is freed again.",
+      "src": "d3sndw_Init.c:89"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "init",
+      "guard": "fail_alloc == 3",
+      "actions": [
+        "slots = n",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_FreeTracked"
+      ],
+      "doc": "No memory for the state table. The two earlier tables are freed again.",
+      "src": "d3sndw_Init.c:82"
+    },
+    {
+      "from": "down",
+      "to": "ready",
+      "event": "init",
+      "actions": [
+        "slots = n",
+        "ret = 1"
+      ],
+      "calls": [
+        "m_alloc",
+        "sin"
+      ],
+      "doc": "All tables are allocated and the sine table filled in steps of 2 pi / n.",
+      "src": "d3sndw_Init.c:80"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "init",
+      "guard": "n > 4 && fail_alloc == 0",
+      "actions": [
+        "slots = n",
+        "ret = 1"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "A second init has no guard: it allocates new tables and the old ones are leaked.",
+      "src": "d3sndw_Init.c:27"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "init",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "A refused or failed second init. The model keeps the old tables; in the code a failed allocation also overwrites the old pointers.",
+      "src": "d3sndw_Init.c:23"
+    },
+    {
+      "from": "ready",
+      "to": "down",
+      "event": "shutdown",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "The three tables are freed and their pointers cleared.",
+      "src": "d3sndw_Shutdown.c:10"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "shutdown",
+      "doc": "The water sounds were never set up, so there is nothing to free.",
+      "src": "d3sndw_Shutdown.c:9"
+    }
+  ],
+  "notes": [
+    "d3sndw_Shutdown does not reset d3sndw_SlotCount.",
+    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init.c:83 to d3sndw_Init.c:86), as in the binary."
+  ]
+}

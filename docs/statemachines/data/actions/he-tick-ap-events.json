@@ -1,0 +1,88 @@
+{
+  "id": "he-tick-ap-events",
+  "title": "Event slot countdown for action points and money (he_ApEvents)",
+  "level": 3,
+  "parent": "actions-overview",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Life of one of the 256 slots in he_ApEvents (0x50 bytes each). A slot holds a change of action points (+8), a change of money (+0xc) and a text (+0x10) for one character; he_RegisterApEvent fills it with a lifetime of 2 rounds. gm_RunRoundUpdate calls he_TickApEvents once per round; each call decrements the signed byte at +0 of every slot and clears the slot payload when the byte is zero or negative.",
+  "stateVar": "he_ApEvents[i].countdown (+0)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_TickApEvents.c",
+      "function": "he_TickApEvents",
+      "module": "GOLDTL",
+      "va": "0x00546f80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "countdown",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "doc": "Signed byte at +0 of the slot: rounds left. he_RegisterApEvent sets 2; 3 is a placeholder.",
+      "min": -128,
+      "max": 127
+    }
+  ],
+  "events": [
+    {
+      "id": "round",
+      "label": "he_TickApEvents()",
+      "doc": "One call from gm_RunRoundUpdate."
+    }
+  ],
+  "initial": "active",
+  "states": [
+    {
+      "id": "active",
+      "label": "Active",
+      "doc": "countdown > 0, payload at +8, +0xc and +0x10 is kept."
+    },
+    {
+      "id": "cleared",
+      "label": "Cleared",
+      "doc": "Payload fields +8 and +0xc (int) and +0x10 (byte) are zero."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "active",
+      "to": "cleared",
+      "event": "round",
+      "guard": "countdown - 1 <= 0",
+      "actions": [
+        "countdown--"
+      ],
+      "src": "he_TickApEvents.c:14",
+      "doc": "The event stored in this slot has run for its last round. Its data is wiped so the slot is free again."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "round",
+      "actions": [
+        "countdown--"
+      ],
+      "src": "he_TickApEvents.c:13",
+      "doc": "A round passes and the event in this slot has one round less to live."
+    },
+    {
+      "from": "cleared",
+      "to": "cleared",
+      "event": "round",
+      "guard": "countdown > -128",
+      "actions": [
+        "countdown--"
+      ],
+      "doc": "Empty slots keep counting down and are cleared again each round.",
+      "src": "he_TickApEvents.c:14"
+    }
+  ],
+  "notes": [
+    "The function does not test whether a slot is in use. The byte is a signed char, so an empty slot wraps from -128 to 127 after 128 more rounds and is then left alone until it reaches zero again; its payload is already zero. The simulator stops the count at -128 instead of wrapping.",
+    "A cleared slot becomes active again when another function writes a new countdown and payload; that writer is he_RegisterApEvent."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "graveyard-command-batch",
+  "title": "Graveyard upkeep command throttle",
+  "level": 4,
+  "parent": "graveyard-round-update",
+  "subsystem": "crafts",
+  "kind": "fsm",
+  "summary": "The upkeep pass counts the commands it sends. Before handling a plot with 0x40 or more commands outstanding it waits until the last sent command has been executed, pumping the command queue itself, and then starts counting again.",
+  "stateVar": "locals n and handle of gv_UpdateGraveyardPlots",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
+      "function": "gv_UpdateGraveyardPlots",
+      "module": "GOLDTL",
+      "va": "0x004f3ef0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Commands sent to the queue since the last wait."
+    },
+    {
+      "name": "handle",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A command handle is remembered (not -1)."
+    },
+    {
+      "name": "last_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(handle) is nonzero."
+    },
+    {
+      "name": "waits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How often the update waited for the queue to empty."
+    }
+  ],
+  "events": [
+    {
+      "id": "send",
+      "label": "a plot sends a command",
+      "doc": "Any of the decay, penalty, extend, release or message commands."
+    },
+    {
+      "id": "next-plot",
+      "label": "loop top",
+      "doc": "The upkeep pass of the round moves on to the next grave plot."
+    },
+    {
+      "id": "pump",
+      "label": "wait loop pass",
+      "doc": "One turn of waiting in which queued commands are carried out."
+    }
+  ],
+  "initial": "counting",
+  "states": [
+    {
+      "id": "counting",
+      "label": "Sending freely",
+      "doc": "Fewer than 0x40 commands were sent since the last wait."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for the queue",
+      "doc": "The pass blocks and runs cm_FlushCommandQueue, cm_PollCommandQueue and cm_ExecCommand until the last command reports a status."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "send",
+      "actions": [
+        "n++",
+        "handle = 1"
+      ],
+      "doc": "A command was queued for a plot. Its handle replaces the remembered one.",
+      "src": "0x004f4313"
+    },
+    {
+      "from": "counting",
+      "to": "waiting",
+      "event": "next-plot",
+      "guard": "n >= 0x40 && handle",
+      "doc": "64 or more commands are outstanding. The pass stops to let the queue drain so it does not overflow.",
+      "src": "0x004f3f6b"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "next-plot",
+      "doc": "The batch is not full yet. The next plot is handled at once.",
+      "src": "0x004f3f70"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "pump",
+      "guard": "!last_done",
+      "calls": [
+        "cm_FlushCommandQueue",
+        "cm_PollCommandQueue",
+        "cm_ExecCommand"
+      ],
+      "doc": "The last command is still pending. The queue is flushed, polled and executed once more.",
+      "src": "0x004f3f84"
+    },
+    {
+      "from": "waiting",
+      "to": "counting",
+      "event": "pump",
+      "actions": [
+        "n = 0",
+        "handle = 0",
+        "waits++"
+      ],
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The last command of the batch was executed. Counting restarts.",
+      "src": "0x004f3f95"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL 0x004f3f6b to 0x004f3fa0.",
+    "Not every send increments n in the C body (the free extension for the owner's own plot and the paid extension count differently). The simulator counts every send."
+  ]
+}

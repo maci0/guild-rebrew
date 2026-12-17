@@ -1,0 +1,227 @@
+{
+  "id": "d3-floor-chunk-lod",
+  "title": "Floor chunk LOD step with hysteresis",
+  "level": 2,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Each of the 64 floor chunks draws at LOD step 1, 2 or 4. d3_SelectFloorChunkLod derives the wanted step from the chunk's view distance, but a chunk that already has a step keeps it until the new step was wanted for more than eight calls.",
+  "sources": [
+    {
+      "function": "d3_SelectFloorChunkLod",
+      "file": "src/Develop/Units/d3/d3_SelectFloorChunkLod.c",
+      "module": "GOLDTL",
+      "va": "0x0043bc30",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SelectFloorChunkLod",
+      "file": "src/Develop/Units/d3/d3_SelectFloorChunkLod.c",
+      "module": "GOLD",
+      "va": "0x0043fee0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "forced",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Bits 2-4 of the floor render flags. Nonzero forces this step for every chunk."
+    },
+    {
+      "name": "has_data",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Floor pointer at +0x24 is set."
+    },
+    {
+      "name": "band",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "near",
+        "1": "beyond medium distance",
+        "2": "beyond coarse distance"
+      },
+      "min": 0,
+      "max": 2,
+      "doc": "Distance band of the chunk."
+    },
+    {
+      "name": "prev",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "-1": "none",
+        "0": "none",
+        "1": "1",
+        "2": "2",
+        "4": "4"
+      },
+      "min": -1,
+      "max": 4,
+      "doc": "Step the chunk used last (GOLDTL byte +0x1ef). 0 and -1 mean none."
+    },
+    {
+      "name": "want",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Step wanted by distance."
+    },
+    {
+      "name": "frames",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "Change counter (GOLDTL +0x1e8)."
+    },
+    {
+      "name": "pending",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Pending step byte (GOLDTL +0x1f0)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Returned step."
+    }
+  ],
+  "events": [
+    {
+      "id": "select",
+      "label": "d3_SelectFloorChunkLod(floor, chunk, unused, n)",
+      "doc": "The floor pass asks which mesh detail step one terrain chunk should draw with this frame."
+    }
+  ],
+  "initial": "stable",
+  "states": [
+    {
+      "id": "stable",
+      "label": "Stable",
+      "doc": "The chunk draws at the detail step its distance asks for and no change is pending (counter 0).",
+      "machine": "d3-floor-chunk-lod-smoothing"
+    },
+    {
+      "id": "switching",
+      "label": "Change pending",
+      "doc": "Counter 1 to 8. The old step is still returned."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "stable",
+      "to": "stable",
+      "event": "select",
+      "guard": "forced != 0",
+      "actions": [
+        "ret = forced"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:60",
+      "doc": "A debug or option override forces one detail step for all terrain; distance is ignored."
+    },
+    {
+      "from": "switching",
+      "to": "switching",
+      "event": "select",
+      "guard": "forced != 0",
+      "actions": [
+        "ret = forced"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:60",
+      "doc": "The override also wins while a change was pending."
+    },
+    {
+      "from": "stable",
+      "to": "stable",
+      "event": "select",
+      "guard": "!has_data",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:63",
+      "doc": "The floor has no height data loaded: the chunk is not drawn."
+    },
+    {
+      "from": "switching",
+      "to": "switching",
+      "event": "select",
+      "guard": "!has_data",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:63",
+      "doc": "No height data: the chunk is not drawn, pending change or not."
+    },
+    {
+      "from": "stable",
+      "to": "switching",
+      "event": "select",
+      "guard": "prev > 0 && (band == 2 ? 4 : (band == 1 ? 2 : 1)) != prev",
+      "actions": [
+        "want = band == 2 ? 4 : (band == 1 ? 2 : 1)",
+        "pending = want",
+        "frames = 1",
+        "ret = prev"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:79",
+      "doc": "The camera moved so the chunk now wants another detail step. The old step is kept for now to avoid visible popping while the camera hovers at a boundary."
+    },
+    {
+      "from": "stable",
+      "to": "stable",
+      "event": "select",
+      "actions": [
+        "want = band == 2 ? 4 : (band == 1 ? 2 : 1)",
+        "frames = 0",
+        "ret = want"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:83",
+      "doc": "The wanted step equals the current one, or the chunk had no step yet: it is used at once."
+    },
+    {
+      "from": "switching",
+      "to": "switching",
+      "event": "select",
+      "guard": "prev > 0 && (band == 2 ? 4 : (band == 1 ? 2 : 1)) != prev && frames < 8",
+      "actions": [
+        "want = band == 2 ? 4 : (band == 1 ? 2 : 1)",
+        "pending = want",
+        "frames++",
+        "ret = prev"
+      ],
+      "src": "d3_SelectFloorChunkLod.c:79",
+      "doc": "The other step is still wanted; the chunk keeps counting calls and still draws the old step."
+    },
+    {
+      "from": "switching",
+      "to": "stable",
+      "event": "select",
+      "actions": [
+        "want = band == 2 ? 4 : (band == 1 ? 2 : 1)",
+        "frames = 0",
+        "ret = want"
+      ],
+      "doc": "Ninth consecutive call with a different step, or the wanted step equals the old one again.",
+      "src": "d3_SelectFloorChunkLod.c:83"
+    }
+  ],
+  "notes": [
+    "Distance bands: t = chunk distance / floor cell size; far when t > coarseLodDistance + chunk radius + s, medium when t > mediumLodDistance + chunk radius + s, with s = (40 - n) * 0.4 and n the fourth argument.",
+    "GOLD keeps the same fields in D3_FLOOR_CHUNK_GOLD (previousLodStep, pendingLodStep, lodChangeFrames).",
+    "The caller stores the returned step; in GOLD that is d3_UpdateFloorChunkLods (see d3-floor-chunk-lod-smoothing)."
+  ]
+}

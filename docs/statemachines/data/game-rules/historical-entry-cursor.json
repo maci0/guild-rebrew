@@ -1,0 +1,100 @@
+{
+  "id": "historical-entry-cursor",
+  "title": "Historical entry cursor",
+  "level": 4,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Two cursors walk the lists of historical office holders and historical rulers. Each time amt_InitRulerEntity creates such a person the matching cursor moves on: the pending id becomes the current one and the following list entry becomes pending.",
+  "stateVar": "gm_NextHistoricalOfficeId / gm_NextHistoricalRulerId",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c",
+      "function": "gm_AdvanceHistoricalEntry",
+      "module": "GOLDTL",
+      "va": "0x004adfe0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceRulerHistoricalEntry.c",
+      "function": "gm_AdvanceRulerHistoricalEntry",
+      "module": "GOLDTL",
+      "va": "0x004adf80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The pending id occurs as key in the list."
+    },
+    {
+      "name": "is_last",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The matching entry is the last one of the list."
+    }
+  ],
+  "events": [
+    {
+      "id": "advance",
+      "label": "gm_AdvanceHistoricalEntry()",
+      "doc": "A historical person was just created by amt_InitRulerEntity (lines 131 and 146)."
+    }
+  ],
+  "initial": "pending",
+  "states": [
+    {
+      "id": "pending",
+      "label": "Next entry pending",
+      "doc": "Another historical person is waiting in the list. gm_NextHistoricalOfficeId holds its key."
+    },
+    {
+      "id": "exhausted",
+      "label": "List exhausted",
+      "value": "-1",
+      "doc": "The last historical person has appeared. The pending id is -1 and the cursor no longer moves."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "advance",
+      "guard": "found && !is_last",
+      "doc": "The pending person becomes the current one and the next list entry becomes pending.",
+      "src": "gm_AdvanceHistoricalEntry.c:21"
+    },
+    {
+      "from": "pending",
+      "to": "exhausted",
+      "event": "advance",
+      "guard": "found && is_last",
+      "doc": "The last person of the list becomes the current one. Nothing is pending any more.",
+      "src": "gm_AdvanceHistoricalEntry.c:24"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "advance",
+      "doc": "The pending id is not in the list, so nothing changes.",
+      "src": "gm_AdvanceHistoricalEntry.c:17"
+    },
+    {
+      "from": "exhausted",
+      "to": "exhausted",
+      "event": "advance",
+      "doc": "With pending id -1 no entry matches and the cursor stays where it is.",
+      "src": "gm_AdvanceHistoricalEntry.c:17"
+    }
+  ],
+  "notes": [
+    "gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (lines 17 to 26 of its file).",
+    "In Gold the two functions are named gm_AdvancePrimaryQueryCursor (0x004adec0) and gm_AdvanceSecondaryQueryCursor (0x004ade60). The pairing with the GoldTL names follows the address order and was not checked against the globals.",
+    "Who writes the first pending id was not read."
+  ]
+}

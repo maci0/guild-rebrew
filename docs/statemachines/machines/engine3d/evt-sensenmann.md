@@ -1,0 +1,94 @@
+# Sensenmann (grim reaper) event
+
+Generated from [`data/engine3d/evt-sensenmann.json`](../../data/engine3d/evt-sensenmann.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
+
+The Sensenmann (grim reaper) event sends a reaper figure through the town while the track 'Der Seuchenzug' (the plague procession) plays. He walks to a building, the camera is placed on him, he strikes, and the next building is chosen until his visit count is used up.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/evt-sensenmann)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 2 (Feature) | 4 | 11 | `HE_ACTION_RECORD.action_state` |
+
+![Sensenmann (grim reaper) event](../../svg/engine3d/evt-sensenmann.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Walking to the target" as s0
+    state "At the building" as s1
+    state "Ending" as s2
+    state "Removed" as s3
+    state "any state" as any_state
+    [*] --> s0
+    s2 --> s3: run
+    any_state --> s3: run [!has_obj && !spawn_ok]
+    s0 --> s0: run [move == 1]
+    s0 --> s1: run [move == 2 && visits == 0 && cam_ok]
+    s0 --> s1: run [move == 2 && visits ＞ 0 && target_found && cam_…]
+    s0 --> s2: run [move == 2 && visits ＞ 0 && target_found]
+    s0 --> s2: run [move == 2 && visits == 0]
+    s0 --> s2: run [move == 2]
+    s0 --> s2: run
+    s1 --> s0: run [aim_ok]
+    s1 --> s2: run
+    s3 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Walking to the target | `0` | initial | The reaper moves toward the current target building, re-run every 2 time units. |  |
+| At the building | `2` | normal | The reaper arrived, the next target is set and the camera was placed on him. The event waits 15 time units, then aims him at the new target. |  |
+| Ending | `-1` | normal | The event is over (also entered with -2 from outside). The next run removes the figure. |  |
+| Removed |  | final | The figure is destroyed, the normal music is restored and the action record is freed. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Ending | run |  | Removed | Cleanup run: the reaper disappears and the plague music stops. |  | `d3_DestroyObject` `msx_RestoreMusicIfAllowed` `he_FreeAction` | `EvtSensenmann.c:63` |
+| 1 | any state | run | `!has_obj && !spawn_ok` | Removed | The figure does not exist yet and cannot be created, so the event is dropped. |  | `he_SpawnSensenmann` `he_FreeAction` `msx_RestoreMusicIfAllowed` | `EvtSensenmann.c:74` |
+| 2 | Walking to the target | run | `move == 1` | Walking to the target | He has not arrived yet; check again in 2 time units. | `delay = 2` | `he_StepSensenmannMove` | `EvtSensenmann.c:93` |
+| 3 | Walking to the target | run | `move == 2 && visits == 0 && cam_ok` | At the building | All visits are done: the stored start place (+0xac) becomes the last target, so he walks back out. | `visits = -1`<br>`delay = 15` | `he_PlaceSensenmannCamera` | `EvtSensenmann.c:104` |
+| 4 | Walking to the target | run | `move == 2 && visits > 0 && target_found && cam_ok` | At the building | A next building was found by scanning up to 256 building slots in steps of +0xbc for one that is placed and whose category is in the mask 0x807c4110 or is 32. Which building kinds those categories are was not looked up. | `visits -= 1`<br>`delay = 15` | `he_PlaceSensenmannCamera` | `EvtSensenmann.c:145` |
+| 5 | Walking to the target | run | `move == 2 && visits > 0 && target_found` | Ending | A target exists but the camera could not be placed; the event ends. | `visits -= 1`<br>`delay = 2` |  | `EvtSensenmann.c:149` |
+| 6 | Walking to the target | run | `move == 2 && visits == 0` | Ending | On the way out the camera could not be placed; the event ends. | `delay = 2` |  | `EvtSensenmann.c:109` |
+| 7 | Walking to the target | run | `move == 2` | Ending | After the walk out (visit count below 0), or with no suitable building left, the event ends. |  |  | `EvtSensenmann.c:112` |
+| 8 | Walking to the target | run |  | Ending | The walk failed, so the event ends. | `delay = 2` |  | `EvtSensenmann.c:153` |
+| 9 | At the building | run | `aim_ok` | Walking to the target | He is turned toward the new target and starts walking. | `delay = 2` | `he_AimSensenmann` | `EvtSensenmann.c:158` |
+| 10 | At the building | run |  | Ending | He cannot be aimed at a target: the reaper event is broadcast and the event ends. What the broadcast does is outside this file. | `delay = 2` | `he_BroadcastReaperEvent` | `EvtSensenmann.c:161` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `run` | EvtSensenmann(e) | The event scheduler runs the reaper's action record when its next run time is reached. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `has_obj` | input | bool | 1 |  | The action record's scene object (+0xc8) exists. |
+| `spawn_ok` | input | bool | 1 |  | he_SpawnSensenmann created the figure. |
+| `move` | input | int | 1 | 0 = failed, 1 = still walking, 2 = arrived | Result of he_StepSensenmannMove. |
+| `target_found` | input | bool | 1 |  | The building scan found a next target. |
+| `cam_ok` | input | bool | 1 |  | he_PlaceSensenmannCamera succeeded. |
+| `aim_ok` | input | bool | 1 |  | he_AimSensenmann succeeded. |
+| `visits` | internal | int | 3 | -1..16 | Remaining building visits (+0xc0). |
+| `delay` | output | int | 0 |  | Game time units added before the next run. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `EvtSensenmann` | C source | RELOC | GOLDTL `0x00558e80` | [`EvtSensenmann.c`](../../../../src/Develop/Units/d3/EvtSensenmann.c) |
+
+## Notes
+
+- Every run first makes sure the music 'cd2\DerSeuchenzug.mp3' plays (he_SensenmannMusicActive) and stamps the record's next run time (+0x52) with the current game time before adding the delay.
+- The initial visit count and the code that sets action_state to -2 are outside this file; the simulator starts with 3 visits.
+- Lines 112 and 137 both end the event without a delay; they are one transition here.
+- Same code in GOLD (0x00550db0), GOLDTL (0x00558e80) and GOLDDETL (0x0053f1e0), all RELOC.

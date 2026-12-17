@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1052 509" width="1052" height="509" role="img" aria-labelledby="t d" data-machine="cut-prozess-ai-choice" data-body="0 74 1052 435">
+<title id="t">Computer decisions in court</title><desc id="d">Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb that is used.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1052" height="509" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · cutscenes · 3 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Computer decisions in court</text>
+<line class="fa-rule" x1="24" y1="66" x2="510" y2="66"/><line class="fa-rule" x1="542" y1="66" x2="1028" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="526.0" cy="66.0" r="7"/><circle cx="526.0" cy="66.0" r="2.4"/><line x1="533.0" y1="66.0" x2="536.0" y2="66.0"/><line x1="530.9" y1="70.9" x2="533.1" y2="73.1"/><line x1="526.0" y1="73.0" x2="526.0" y2="76.0"/><line x1="521.1" y1="70.9" x2="518.9" y2="73.1"/><line x1="519.0" y1="66.0" x2="516.0" y2="66.0"/><line x1="521.1" y1="61.1" x2="518.9" y2="58.9"/><line x1="526.0" y1="59.0" x2="526.0" y2="56.0"/><line x1="530.9" y1="61.1" x2="533.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,198.0 C40.0,198.0 62.0,198.0 84.0,198.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,198.0 C40.0,198.0 62.0,198.0 84.0,198.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M203.0,198.0 C225.0,198.0 260.5,198.0 296.0,198.0 C331.5,198.0 367.0,198.0 389.0,198.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M203.0,198.0 C225.0,198.0 260.5,198.0 296.0,198.0 C331.5,198.0 367.0,198.0 389.0,198.0"/>
+<rect class="fa-lbg" x="247.0" y="180.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="296.0" y="194.0" text-anchor="middle">ask</text>
+<text class="fa-ac" x="296.0" y="208.0" text-anchor="middle">/ answer = -1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M578.0,185.0 C621.0,58.0 642.5,58.0 664.6,58.0 C686.7,58.0 709.3,58.0 732.0,58.0 C754.7,58.0 777.3,58.0 799.4,58.0 C821.5,58.0 843.0,58.0 886.0,185.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,185.0 C621.0,58.0 642.5,58.0 664.6,58.0 C686.7,58.0 709.3,58.0 732.0,58.0 C754.7,58.0 777.3,58.0 799.4,58.0 C821.5,58.0 843.0,58.0 886.0,185.0"/>
+<rect class="fa-lbg" x="673.5" y="47.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="732.0" y="61.0" text-anchor="middle">[concerned == 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M578.0,189.0 C621.0,100.0 642.5,100.0 664.6,100.0 C686.7,100.0 709.3,100.0 732.0,100.0 C754.7,100.0 777.3,100.0 799.4,100.0 C821.5,100.0 843.0,100.0 886.0,189.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,189.0 C621.0,100.0 642.5,100.0 664.6,100.0 C686.7,100.0 709.3,100.0 732.0,100.0 C754.7,100.0 777.3,100.0 799.4,100.0 C821.5,100.0 843.0,100.0 886.0,189.0"/>
+<rect class="fa-lbg" x="664.0" y="82.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="96.0" text-anchor="middle">[phase == 0]</text>
+<text class="fa-ac" x="732.0" y="110.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M578.0,194.0 C621.0,149.0 642.5,149.0 664.6,149.0 C686.7,149.0 709.3,149.0 732.0,149.0 C754.7,149.0 777.3,149.0 799.4,149.0 C821.5,149.0 843.0,149.0 886.0,194.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,194.0 C621.0,149.0 642.5,149.0 664.6,149.0 C686.7,149.0 709.3,149.0 732.0,149.0 C754.7,149.0 777.3,149.0 799.4,149.0 C821.5,149.0 843.0,149.0 886.0,194.0"/>
+<rect class="fa-lbg" x="664.0" y="131.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="145.0" text-anchor="middle">[phase == 1]</text>
+<text class="fa-ac" x="732.0" y="159.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M578.0,198.0 C621.0,198.0 676.5,198.0 732.0,198.0 C787.5,198.0 843.0,198.0 886.0,198.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,198.0 C621.0,198.0 676.5,198.0 732.0,198.0 C787.5,198.0 843.0,198.0 886.0,198.0"/>
+<rect class="fa-lbg" x="664.0" y="180.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="194.0" text-anchor="middle">[phase == 2]</text>
+<text class="fa-ac" x="732.0" y="208.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M578.0,202.0 C621.0,247.0 642.5,247.0 664.6,247.0 C686.7,247.0 709.3,247.0 732.0,247.0 C754.7,247.0 777.3,247.0 799.4,247.0 C821.5,247.0 843.0,247.0 886.0,202.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,202.0 C621.0,247.0 642.5,247.0 664.6,247.0 C686.7,247.0 709.3,247.0 732.0,247.0 C754.7,247.0 777.3,247.0 799.4,247.0 C821.5,247.0 843.0,247.0 886.0,202.0"/>
+<rect class="fa-lbg" x="664.0" y="229.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="243.0" text-anchor="middle">[phase == 3]</text>
+<text class="fa-ac" x="732.0" y="257.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M578.0,207.0 C621.0,296.0 642.5,296.0 664.6,296.0 C686.7,296.0 709.3,296.0 732.0,296.0 C754.7,296.0 777.3,296.0 799.4,296.0 C821.5,296.0 843.0,296.0 886.0,207.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,207.0 C621.0,296.0 642.5,296.0 664.6,296.0 C686.7,296.0 709.3,296.0 732.0,296.0 C754.7,296.0 777.3,296.0 799.4,296.0 C821.5,296.0 843.0,296.0 886.0,207.0"/>
+<rect class="fa-lbg" x="664.0" y="278.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="292.0" text-anchor="middle">[phase == 4]</text>
+<text class="fa-ac" x="732.0" y="306.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M578.0,211.0 C621.0,345.0 642.5,345.0 664.6,345.0 C686.7,345.0 709.3,345.0 732.0,345.0 C754.7,345.0 777.3,345.0 799.4,345.0 C821.5,345.0 843.0,345.0 886.0,211.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,211.0 C621.0,345.0 642.5,345.0 664.6,345.0 C686.7,345.0 709.3,345.0 732.0,345.0 C754.7,345.0 777.3,345.0 799.4,345.0 C821.5,345.0 843.0,345.0 886.0,211.0"/>
+<rect class="fa-lbg" x="664.0" y="327.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="341.0" text-anchor="middle">[phase == 5]</text>
+<text class="fa-ac" x="732.0" y="355.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M578.0,216.0 C621.0,394.0 642.5,394.0 664.6,394.0 C686.7,394.0 709.3,394.0 732.0,394.0 C754.7,394.0 777.3,394.0 799.4,394.0 C821.5,394.0 843.0,394.0 886.0,216.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,216.0 C621.0,394.0 642.5,394.0 664.6,394.0 C686.7,394.0 709.3,394.0 732.0,394.0 C754.7,394.0 777.3,394.0 799.4,394.0 C821.5,394.0 843.0,394.0 886.0,216.0"/>
+<rect class="fa-lbg" x="664.0" y="376.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="732.0" y="390.0" text-anchor="middle">[phase == 6]</text>
+<text class="fa-ac" x="732.0" y="404.0" text-anchor="middle">/ answer = decision</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M578.0,180.0 C621.0,24.0 642.5,24.0 664.6,24.0 C686.7,24.0 709.3,24.0 732.0,24.0 C754.7,24.0 777.3,24.0 799.4,24.0 C821.5,24.0 843.0,24.0 886.0,180.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,180.0 C621.0,24.0 642.5,24.0 664.6,24.0 C686.7,24.0 709.3,24.0 732.0,24.0 C754.7,24.0 777.3,24.0 799.4,24.0 C821.5,24.0 843.0,24.0 886.0,180.0"/>
+</g>
+<circle class="fa-dot" cx="32" cy="198" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="176" width="119" height="44" rx="22"/>
+<text x="143.5" y="203" text-anchor="middle">Listening</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="389" y="176" width="189" height="44" rx="22"/>
+<text x="483.5" y="203" text-anchor="middle">Is it my decision?</text>
+</g>
+<g class="fa-state fa-final" data-id="answered">
+<rect x="886" y="176" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="889.5" y="179.5" width="135" height="37" rx="18.5"/>
+<text x="957" y="203" text-anchor="middle">Answer given</text>
+</g>
+</g></svg>

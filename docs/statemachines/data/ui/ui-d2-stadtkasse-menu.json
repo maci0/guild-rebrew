@@ -1,0 +1,110 @@
+{
+  "id": "ui-d2-stadtkasse-menu",
+  "title": "Stadtkasse menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE only while byte +0x166 of the local player's entity slot is nonzero and opens the Gildenkasse dialog on a click.",
+  "sources": [
+    {
+      "function": "d2_RunStadtkasseMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunStadtkasseMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005a9120",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_166",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0x166 of the local player's entity slot is nonzero. Otherwise the handle is 0 and no click can match."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ShowGildenkasseDialog was started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunStadtkasseMenu(building)",
+      "doc": "The player stands at the Stadtkasse (town treasury) chest."
+    },
+    {
+      "id": "click-stadtkasse",
+      "label": "Click ob_STADTKASSE",
+      "doc": "The player clicks the Stadtkasse chest."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends because the player left the spot or the scene changed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The chest is offered as a hotspot only to a player whose slot byte +0x166 is set. That byte feeds amt_GetRoleLevel elsewhere, so it is most likely the held office. Frame mask 0x67fff."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player left the treasury spot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunStadtkasseMenu.c:21",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The old status texts are cleared and the treasury hotspot loop starts."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-stadtkasse",
+      "guard": "slot_166",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunStadtkasseMenu.c:30",
+      "calls": [
+        "d2_ShowGildenkasseDialog"
+      ],
+      "doc": "An entitled player opens the Gildenkasse (treasury) dialog of this building."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunStadtkasseMenu.c:22",
+      "doc": "The player leaves the treasury spot."
+    }
+  ],
+  "notes": [
+    "The meaning of slot byte +0x166 is not named in the source."
+  ]
+}

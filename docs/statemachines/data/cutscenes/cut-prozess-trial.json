@@ -1,0 +1,469 @@
+{
+  "id": "cut-prozess-trial",
+  "title": "Court trial (Prozess)",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Runs a whole trial in court, reversed from the native code. The accuser reads the charges, the defendant pleads guilty or not guilty, serious cases may lead to torture, then the Richter (judge) and two Beisitzer (assessors) vote, and the judge chooses the sentence. The losing side pays the court fee to the three judges.",
+  "stateVar": "msg.state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
+      "function": "cut_RunProzess",
+      "module": "GOLDTL",
+      "va": "0x004dcf50",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CalcProzessBasePenalty.c",
+      "function": "gm_CalcProzessBasePenalty",
+      "module": "GOLDTL",
+      "va": "0x00493be0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "parties_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Accuser, defendant, judge and both assessors still exist. In cases with more than two charges a torturer who was named must exist too."
+    },
+    {
+      "name": "charges",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 64,
+      "doc": "Number of crimes the defendant is charged with."
+    },
+    {
+      "name": "torturer",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A torturer (Folterknecht) takes part in the trial."
+    },
+    {
+      "name": "plea",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Answer of the defendant. 1 means guilty."
+    },
+    {
+      "name": "pays_torture",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The accuser is willing to pay the torture fee."
+    },
+    {
+      "name": "confesses",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The defendant confesses under torture."
+    },
+    {
+      "name": "votes",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Votes for not guilty among the three judges."
+    },
+    {
+      "name": "sentence",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 9,
+      "values": {
+        "0": "light public punishment",
+        "1": "small fine",
+        "2": "longer public punishment",
+        "3": "repeated fine",
+        "4": "blocked, shortest term",
+        "5": "loss of office",
+        "6": "blocked, middle term",
+        "7": "lower title",
+        "8": "blocked, longest term",
+        "9": "death"
+      },
+      "doc": "Sentence chosen by the judge."
+    },
+    {
+      "name": "severity",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 200,
+      "doc": "Weight of the case as a percentage of the sum of all charges. Pleading guilty lowers it by a share of the sympathy between the parties, torture changes it."
+    },
+    {
+      "name": "tortured",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The defendant was tortured and will lose health at the end."
+    },
+    {
+      "name": "fee_payer",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "undecided",
+        "1": "defendant",
+        "2": "accuser"
+      },
+      "doc": "Who pays the court fee."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Court opens",
+      "doc": "The trial begins at its planned time."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The current speech has been heard and the court moves on."
+    },
+    {
+      "id": "answered",
+      "label": "Decision made",
+      "doc": "The person who was asked has decided."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Before the trial",
+      "doc": "The trial is planned and the parties have been summoned."
+    },
+    {
+      "id": "check",
+      "label": "Checking the parties",
+      "kind": "choice",
+      "doc": "The court makes sure that everybody needed is alive."
+    },
+    {
+      "id": "opening",
+      "label": "Opening",
+      "doc": "The judge opens the session and names the parties."
+    },
+    {
+      "id": "charges-read",
+      "label": "Reading the charges",
+      "doc": "The accuser reads the charges. Crimes of the same kind are read once. The law and its strictness decide how heavy they weigh."
+    },
+    {
+      "id": "plea-asked",
+      "label": "Plea",
+      "value": "0",
+      "machine": "cut-prozess-prompt",
+      "doc": "The defendant is asked whether he is guilty."
+    },
+    {
+      "id": "after-plea",
+      "label": "Court hears the plea",
+      "kind": "choice",
+      "doc": "The plea decides whether there is doubt left."
+    },
+    {
+      "id": "torture-offer",
+      "label": "Torture offered",
+      "value": "1",
+      "machine": "cut-prozess-prompt",
+      "doc": "The accuser may pay to have the defendant tortured."
+    },
+    {
+      "id": "torture",
+      "label": "Torture",
+      "machine": "cut-prozess-torture",
+      "doc": "Accuser and torturer choose the treatment and the defendant holds out or confesses."
+    },
+    {
+      "id": "vote",
+      "label": "Judges vote",
+      "value": "4",
+      "machine": "cut-prozess-prompt",
+      "doc": "Judge and assessors each say guilty or not guilty."
+    },
+    {
+      "id": "count",
+      "label": "Counting the votes",
+      "kind": "choice",
+      "doc": "The votes are read out one after another."
+    },
+    {
+      "id": "sentencing",
+      "label": "Choosing the sentence",
+      "value": "5",
+      "machine": "cut-prozess-prompt",
+      "doc": "The judge picks one of three neighbouring sentences."
+    },
+    {
+      "id": "punish",
+      "label": "Sentence carried out",
+      "machine": "cut-prozess-punishment",
+      "doc": "The judge announces the sentence and the host puts it into effect."
+    },
+    {
+      "id": "acquitted",
+      "label": "Acquittal",
+      "doc": "The defendant leaves the court a free man."
+    },
+    {
+      "id": "closing",
+      "label": "Closing",
+      "kind": "choice",
+      "doc": "Fees are settled, torture wounds take effect, and the court empties."
+    },
+    {
+      "id": "done",
+      "label": "Trial over",
+      "kind": "final",
+      "doc": "The trial is finished."
+    },
+    {
+      "id": "aborted",
+      "label": "Trial abandoned",
+      "kind": "final",
+      "doc": "Somebody needed is missing, so nothing happens."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "start",
+      "calls": [
+        "gs_CollectStraftatenByState"
+      ],
+      "src": "0x004dd0c2",
+      "doc": "The court collects the open charges and calls the parties."
+    },
+    {
+      "from": "check",
+      "to": "aborted",
+      "guard": "parties_ok == 0",
+      "src": "0x004dd0e3",
+      "doc": "A party is dead or gone. The trial is dropped without a result."
+    },
+    {
+      "from": "check",
+      "to": "opening",
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004dd16c",
+      "doc": "Everybody is present and the judge opens the session."
+    },
+    {
+      "from": "opening",
+      "to": "charges-read",
+      "event": "step",
+      "src": "0x004dd3fc",
+      "doc": "The accuser steps forward."
+    },
+    {
+      "from": "charges-read",
+      "to": "plea-asked",
+      "event": "step",
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004dd798",
+      "doc": "All charges are read and the defendant has to answer."
+    },
+    {
+      "from": "plea-asked",
+      "to": "after-plea",
+      "event": "answered",
+      "calls": [
+        "gs_ClearStraftatenByIds"
+      ],
+      "src": "0x004dd7d0",
+      "doc": "The plea is given. The charges are used up and cannot be brought again."
+    },
+    {
+      "from": "after-plea",
+      "to": "vote",
+      "guard": "plea",
+      "actions": [
+        "severity = severity - 10"
+      ],
+      "calls": [
+        "gm_CalcEntityFavor"
+      ],
+      "src": "0x004dd867",
+      "doc": "The defendant pleads guilty. The case weighs less if accuser and defendant like each other."
+    },
+    {
+      "from": "after-plea",
+      "to": "torture-offer",
+      "guard": "torturer && charges > 2",
+      "calls": [
+        "gm_CalcTrialTortureFee"
+      ],
+      "src": "0x004dd91b",
+      "doc": "The defendant denies a serious case and a torturer is at hand."
+    },
+    {
+      "from": "after-plea",
+      "to": "vote",
+      "src": "0x004dd8cb",
+      "doc": "The defendant denies, but the case is too small for torture."
+    },
+    {
+      "from": "torture-offer",
+      "to": "torture",
+      "event": "answered",
+      "guard": "pays_torture",
+      "actions": [
+        "tortured = 1"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "0x004de023",
+      "doc": "The accuser pays the fee, a third to each judge."
+    },
+    {
+      "from": "torture-offer",
+      "to": "vote",
+      "event": "answered",
+      "src": "0x004ddb2f",
+      "doc": "The accuser does without torture."
+    },
+    {
+      "from": "torture",
+      "to": "vote",
+      "event": "answered",
+      "guard": "confesses",
+      "actions": [
+        "severity = severity * 110 / 100"
+      ],
+      "src": "0x004de689",
+      "doc": "The defendant confessed. The case weighs a tenth more."
+    },
+    {
+      "from": "torture",
+      "to": "vote",
+      "event": "answered",
+      "actions": [
+        "severity = severity * 80 / 100"
+      ],
+      "src": "0x004de66c",
+      "doc": "The defendant held out. The case weighs a fifth less."
+    },
+    {
+      "from": "vote",
+      "to": "count",
+      "event": "answered",
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004de869",
+      "doc": "All three judges have decided."
+    },
+    {
+      "from": "count",
+      "to": "sentencing",
+      "guard": "votes < 2",
+      "calls": [
+        "gm_CalcProzessBasePenalty"
+      ],
+      "src": "0x004deb4a",
+      "doc": "At most one judge believes the defendant, so he is guilty."
+    },
+    {
+      "from": "count",
+      "to": "acquitted",
+      "src": "0x004dee4f",
+      "doc": "At least two judges speak for him."
+    },
+    {
+      "from": "sentencing",
+      "to": "punish",
+      "event": "answered",
+      "calls": [
+        "cut_FormatProzessPunishment"
+      ],
+      "src": "0x004deba9",
+      "doc": "The judge has chosen the sentence."
+    },
+    {
+      "from": "punish",
+      "to": "closing",
+      "event": "step",
+      "actions": [
+        "fee_payer = 1"
+      ],
+      "calls": [
+        "cut_ExecuteProzessPunishment",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "0x004dede1",
+      "doc": "The defendant pays the court fee, a third to each judge."
+    },
+    {
+      "from": "acquitted",
+      "to": "closing",
+      "event": "step",
+      "actions": [
+        "fee_payer = 2"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "0x004def74",
+      "doc": "The accuser has to pay the court fee."
+    },
+    {
+      "from": "closing",
+      "to": "done",
+      "guard": "tortured",
+      "calls": [
+        "gm_ApplyEntityHealthDelta",
+        "cut_FadeToBlack"
+      ],
+      "src": "0x004df00b",
+      "doc": "The tortured defendant loses the health that torture cost him, and the court closes."
+    },
+    {
+      "from": "closing",
+      "to": "done",
+      "calls": [
+        "cut_FadeToBlack"
+      ],
+      "src": "0x004df09b",
+      "doc": "The court closes."
+    }
+  ],
+  "notes": [
+    "The reduction for a guilty plea is severity * sympathy * 0.002 (0x004dd875 to 0x004dd893); the model uses a fixed 10 points instead.",
+    "When a human accuser gets an office holder sentenced to level 4 or more, his mission counter 0x13 goes up (0x004debf1). Sentences 4, 6 and 8 against an office holder also raise a counter in the accuser table (0x004ded07); its meaning is unknown.",
+    "If the defendant carries special object 0x22e, the relation between him and each of the three judges drops by 26 points, while that between the accuser and each judge rises by 26 (0x004df01b to 0x004df093), and the base sentence is one level lower (gm_CalcProzessBasePenalty.c:75). Which item it is was not looked up.",
+    "The votes of the assessors are read from the two answer slots directly after the judge (0x004de998, 0x004dea60), so the parties must stay in their usual order.",
+    "The final cleanup releases one sample bank twice and another one never (0x004df19a, cut_RunProzess.c:908). Native code and C agree."
+  ],
+  "findings": [
+    "cut_RunProzess.c:338 reads the plea from the answer slot of the accuser, native 0x004dd7f5 from the slot of the defendant.",
+    "cut_RunProzess.c:538 reads the decision to go easy from the slot of the judge, native 0x004de2b5 from the slot of the torturer.",
+    "cut_RunProzess.c:418 passes the text 1 to the script prozess-folter-3.esc, native 0x004ddb0e passes an empty text."
+  ]
+}

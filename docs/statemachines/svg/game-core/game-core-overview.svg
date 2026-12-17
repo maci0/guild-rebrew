@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 552" width="1340" height="552" role="img" aria-labelledby="t d" data-machine="game-core-overview" data-body="0 74 1340 478">
+<title id="t">World records overview</title><desc id="d">The records the whole game is built on: the world tables, buildings (Gebaeude), objects (Objekte), characters, the market availability and the game clock.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1340" height="552" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 1 · game-core · 7 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">World records overview</text>
+<line class="fa-rule" x1="24" y1="66" x2="654" y2="66"/><line class="fa-rule" x1="686" y1="66" x2="1316" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="670.0" cy="66.0" r="7"/><circle cx="670.0" cy="66.0" r="2.4"/><line x1="677.0" y1="66.0" x2="680.0" y2="66.0"/><line x1="674.9" y1="70.9" x2="677.1" y2="73.1"/><line x1="670.0" y1="73.0" x2="670.0" y2="76.0"/><line x1="665.1" y1="70.9" x2="662.9" y2="73.1"/><line x1="663.0" y1="66.0" x2="660.0" y2="66.0"/><line x1="665.1" y1="61.1" x2="662.9" y2="58.9"/><line x1="670.0" y1="59.0" x2="670.0" y2="56.0"/><line x1="674.9" y1="61.1" x2="677.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M543.0,163.0 C543.0,163.0 593.0,170.7 643.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M543.0,163.0 C543.0,163.0 593.0,170.7 643.0,240.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M643.0,229.0 C593.0,45.0 568.0,45.0 535.8,45.0 C503.5,45.0 464.0,45.0 414.6,45.0 C365.3,45.0 306.0,45.0 284.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M643.0,229.0 C593.0,45.0 568.0,45.0 535.8,45.0 C503.5,45.0 464.0,45.0 414.6,45.0 C365.3,45.0 306.0,45.0 284.0,45.0"/>
+<rect class="fa-lbg" x="375.0" y="34.0" width="121" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="48.0" text-anchor="middle">to-gm-game-clock</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M284.0,65.0 C306.0,80.0 317.0,80.0 340.4,80.0 C363.8,80.0 399.7,80.0 435.5,80.0 C471.3,80.0 507.2,80.0 537.6,80.0 C568.0,80.0 593.0,80.0 643.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,65.0 C306.0,80.0 317.0,80.0 340.4,80.0 C363.8,80.0 399.7,80.0 435.5,80.0 C471.3,80.0 507.2,80.0 537.6,80.0 C568.0,80.0 593.0,80.0 643.0,232.0"/>
+<rect class="fa-lbg" x="415.0" y="69.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="83.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M643.0,236.0 C593.0,115.0 568.0,115.0 537.6,115.0 C507.2,115.0 471.3,115.0 435.5,115.0 C399.7,115.0 363.8,115.0 340.4,115.0 C317.0,115.0 306.0,115.0 284.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M643.0,236.0 C593.0,115.0 568.0,115.0 537.6,115.0 C507.2,115.0 471.3,115.0 435.5,115.0 C399.7,115.0 363.8,115.0 340.4,115.0 C317.0,115.0 306.0,115.0 284.0,137.0"/>
+<rect class="fa-lbg" x="335.0" y="104.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="118.0" text-anchor="middle">to-gm-world-tables-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M284.0,157.0 C306.0,212.0 317.0,212.0 340.4,212.0 C363.8,212.0 399.7,212.0 435.5,212.0 C471.3,212.0 507.2,212.0 537.6,212.0 C568.0,212.0 593.0,212.0 643.0,243.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,157.0 C306.0,212.0 317.0,212.0 340.4,212.0 C363.8,212.0 399.7,212.0 435.5,212.0 C471.3,212.0 507.2,212.0 537.6,212.0 C568.0,212.0 593.0,212.0 643.0,243.0"/>
+<rect class="fa-lbg" x="415.0" y="201.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="215.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M809.0,254.0 C831.0,275.0 842.0,275.0 862.1,275.0 C882.2,275.0 911.3,275.0 940.5,275.0 C969.7,275.0 998.8,275.0 1018.9,275.0 C1039.0,275.0 1050.0,275.0 1072.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M809.0,254.0 C831.0,275.0 842.0,275.0 862.1,275.0 C882.2,275.0 911.3,275.0 940.5,275.0 C969.7,275.0 998.8,275.0 1018.9,275.0 C1039.0,275.0 1050.0,275.0 1072.0,260.0"/>
+<rect class="fa-lbg" x="853.0" y="264.0" width="175" height="20" rx="4"/>
+<text class="fa-ev" x="940.5" y="278.0" text-anchor="middle">to-gm-gebaeude-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1072.0,240.0 C1050.0,240.0 995.3,240.0 940.5,240.0 C885.8,240.0 831.0,240.0 809.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1072.0,240.0 C1050.0,240.0 995.3,240.0 940.5,240.0 C885.8,240.0 831.0,240.0 809.0,240.0"/>
+<rect class="fa-lbg" x="920.0" y="229.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="940.5" y="243.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M643.0,254.0 C593.0,317.0 568.0,317.0 537.6,317.0 C507.2,317.0 471.3,317.0 435.5,317.0 C399.7,317.0 363.8,317.0 340.4,317.0 C317.0,317.0 306.0,317.0 284.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M643.0,254.0 C593.0,317.0 568.0,317.0 537.6,317.0 C507.2,317.0 471.3,317.0 435.5,317.0 C399.7,317.0 363.8,317.0 340.4,317.0 C317.0,317.0 306.0,317.0 284.0,321.0"/>
+<rect class="fa-lbg" x="328.0" y="306.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="320.0" text-anchor="middle">to-gm-market-availability-ref…</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M284.0,341.0 C306.0,352.0 317.0,352.0 340.4,352.0 C363.8,352.0 399.7,352.0 435.5,352.0 C471.3,352.0 507.2,352.0 537.6,352.0 C568.0,352.0 593.0,352.0 643.0,258.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,341.0 C306.0,352.0 317.0,352.0 340.4,352.0 C363.8,352.0 399.7,352.0 435.5,352.0 C471.3,352.0 507.2,352.0 537.6,352.0 C568.0,352.0 593.0,352.0 643.0,258.0"/>
+<rect class="fa-lbg" x="415.0" y="341.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="355.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M643.0,262.0 C593.0,387.0 568.0,387.0 537.6,387.0 C507.2,387.0 471.3,387.0 435.5,387.0 C399.7,387.0 363.8,387.0 340.4,387.0 C317.0,387.0 306.0,387.0 284.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M643.0,262.0 C593.0,387.0 568.0,387.0 537.6,387.0 C507.2,387.0 471.3,387.0 435.5,387.0 C399.7,387.0 363.8,387.0 340.4,387.0 C317.0,387.0 306.0,387.0 284.0,413.0"/>
+<rect class="fa-lbg" x="355.0" y="376.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="390.0" text-anchor="middle">to-gm-objekt-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M284.0,433.0 C306.0,422.0 317.0,422.0 340.4,422.0 C363.8,422.0 399.7,422.0 435.5,422.0 C471.3,422.0 507.2,422.0 537.6,422.0 C568.0,422.0 593.0,422.0 643.0,265.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,433.0 C306.0,422.0 317.0,422.0 340.4,422.0 C363.8,422.0 399.7,422.0 435.5,422.0 C471.3,422.0 507.2,422.0 537.6,422.0 C568.0,422.0 593.0,422.0 643.0,265.0"/>
+<rect class="fa-lbg" x="415.0" y="411.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="425.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M643.0,251.0 C593.0,282.0 568.0,282.0 537.6,282.0 C507.2,282.0 471.3,282.0 435.5,282.0 C399.7,282.0 363.8,282.0 340.4,282.0 C317.0,282.0 306.0,282.0 284.0,249.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M643.0,251.0 C593.0,282.0 568.0,282.0 537.6,282.0 C507.2,282.0 471.3,282.0 435.5,282.0 C399.7,282.0 363.8,282.0 340.4,282.0 C317.0,282.0 306.0,282.0 284.0,249.0"/>
+<rect class="fa-lbg" x="335.0" y="271.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="285.0" text-anchor="middle">to-gm-spieler-slot-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M284.0,229.0 C306.0,247.0 317.0,247.0 344.6,247.0 C372.2,247.0 416.3,247.0 471.5,247.0 C526.8,247.0 593.0,247.0 643.0,247.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,229.0 C306.0,247.0 317.0,247.0 344.6,247.0 C372.2,247.0 416.3,247.0 471.5,247.0 C526.8,247.0 593.0,247.0 643.0,247.0"/>
+<rect class="fa-lbg" x="415.0" y="236.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="435.5" y="250.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="535" cy="163" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="643" y="225" width="166" height="44" rx="22"/>
+<text x="726" y="252" text-anchor="middle">World unchanged</text>
+</g>
+<g class="fa-state fa-sub" data-id="gm-game-clock" data-child="gm-game-clock">
+<rect x="71" y="24" width="213" height="62" rx="31"/>
+<text x="177.5" y="51" text-anchor="middle">Game clock and season</text>
+<text class="fa-child" x="177.5" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gm-world-tables-lifecycle" data-child="gm-world-tables-lifecycle">
+<rect x="24" y="116" width="260" height="62" rx="31"/>
+<text x="154" y="143" text-anchor="middle">Game world tables lifecycle</text>
+<text class="fa-child" x="154" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gm-gebaeude-lifecycle" data-child="gm-gebaeude-lifecycle">
+<rect x="1072" y="219" width="244" height="62" rx="31"/>
+<text x="1194" y="246" text-anchor="middle">Gebaeude record lifecycle</text>
+<text class="fa-child" x="1194" y="264" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gm-market-availability-refresh" data-child="gm-market-availability-refresh">
+<rect x="24" y="300" width="260" height="62" rx="31"/>
+<text x="154" y="327" text-anchor="middle">Market availability refresh</text>
+<text class="fa-child" x="154" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gm-objekt-lifecycle" data-child="gm-objekt-lifecycle">
+<rect x="55" y="392" width="229" height="62" rx="31"/>
+<text x="169.5" y="419" text-anchor="middle">Objekt record lifecycle</text>
+<text class="fa-child" x="169.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gm-spieler-slot-lifecycle" data-child="gm-spieler-slot-lifecycle">
+<rect x="63" y="208" width="221" height="62" rx="31"/>
+<text x="173.5" y="235" text-anchor="middle">Spieler slot lifecycle</text>
+<text class="fa-child" x="173.5" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

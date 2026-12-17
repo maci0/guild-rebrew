@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 600" width="1390" height="600" role="img" aria-labelledby="t d" data-machine="ambient-audio" data-body="0 74 1390 526">
+<title id="t">Outdoor ambient sound</title><desc id="d">gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is. Rain, winter and interiors silence the loops.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1390" height="600" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 3 states · 13 transitions</text>
+<text class="fa-title" x="24" y="53">Outdoor ambient sound</text>
+<line class="fa-rule" x1="24" y1="66" x2="679" y2="66"/><line class="fa-rule" x1="711" y1="66" x2="1366" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="695.0" cy="66.0" r="7"/><circle cx="695.0" cy="66.0" r="2.4"/><line x1="702.0" y1="66.0" x2="705.0" y2="66.0"/><line x1="699.9" y1="70.9" x2="702.1" y2="73.1"/><line x1="695.0" y1="73.0" x2="695.0" y2="76.0"/><line x1="690.1" y1="70.9" x2="687.9" y2="73.1"/><line x1="688.0" y1="66.0" x2="685.0" y2="66.0"/><line x1="690.1" y1="61.1" x2="687.9" y2="58.9"/><line x1="695.0" y1="59.0" x2="695.0" y2="56.0"/><line x1="699.9" y1="61.1" x2="702.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M869.0,386.0 C869.0,386.0 857.6,422.0 755.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M869.0,386.0 C869.0,386.0 857.6,422.0 755.0,458.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M651.0,475.6 C641.0,475.6 638.0,477.8 638.0,480.0 C638.0,482.2 641.0,484.4 651.0,484.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,475.6 C641.0,475.6 638.0,477.8 638.0,480.0 C638.0,482.2 641.0,484.4 651.0,484.4"/>
+<rect class="fa-lbg" x="556.0" y="463.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="595.5" y="477.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="595.5" y="491.0" text-anchor="middle">[!outdoor]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1133.0,278.4 C734.0,309.0 734.0,323.5 734.0,337.8 C734.0,352.0 734.0,366.0 734.0,383.5 C734.0,401.0 734.0,422.0 734.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1133.0,278.4 C734.0,309.0 734.0,323.5 734.0,337.8 C734.0,352.0 734.0,366.0 734.0,383.5 C734.0,401.0 734.0,422.0 734.0,458.0"/>
+<rect class="fa-lbg" x="637.0" y="338.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="734.0" y="352.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="734.0" y="366.0" text-anchor="middle">[!outdoor || season_changed]</text>
+<text class="fa-ac" x="734.0" y="380.0" text-anchor="middle">/ primary = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M527.0,68.0 C121.0,97.0 121.0,111.5 121.0,125.2 C121.0,138.8 121.0,151.7 121.0,164.5 C121.0,177.3 121.0,190.2 121.0,214.2 C121.0,238.3 121.0,273.7 121.0,297.8 C121.0,321.8 121.0,334.7 121.0,347.5 C121.0,360.3 121.0,373.2 121.0,388.6 C121.0,404.0 121.0,422.0 672.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M527.0,68.0 C121.0,97.0 121.0,111.5 121.0,125.2 C121.0,138.8 121.0,151.7 121.0,164.5 C121.0,177.3 121.0,190.2 121.0,214.2 C121.0,238.3 121.0,273.7 121.0,297.8 C121.0,321.8 121.0,334.7 121.0,347.5 C121.0,360.3 121.0,373.2 121.0,388.6 C121.0,404.0 121.0,422.0 672.0,458.0"/>
+<rect class="fa-lbg" x="24.0" y="232.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="121.0" y="246.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="121.0" y="260.0" text-anchor="middle">[!outdoor || season_changed]</text>
+<text class="fa-ac" x="121.0" y="274.0" text-anchor="middle">/ primary = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1170.0,278.4 C1030.0,309.0 1030.0,323.5 1030.0,334.8 C1030.0,346.0 1030.0,354.0 1030.0,362.0 C1030.0,370.0 1030.0,378.0 1030.0,391.0 C1030.0,404.0 1030.0,422.0 776.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1170.0,278.4 C1030.0,309.0 1030.0,323.5 1030.0,334.8 C1030.0,346.0 1030.0,354.0 1030.0,362.0 C1030.0,370.0 1030.0,378.0 1030.0,391.0 C1030.0,404.0 1030.0,422.0 776.0,458.0"/>
+<rect class="fa-lbg" x="907.0" y="338.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1029.5" y="352.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1029.5" y="366.0" text-anchor="middle">[rain &gt; 100 || (season == 3 &amp;&amp; !cr…]</text>
+<text class="fa-ac" x="1029.5" y="380.0" text-anchor="middle">/ primary = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M571.0,68.0 C355.0,97.0 355.0,111.5 355.0,125.2 C355.0,138.8 355.0,151.7 355.0,164.5 C355.0,177.3 355.0,190.2 355.0,214.2 C355.0,238.3 355.0,273.7 355.0,297.8 C355.0,321.8 355.0,334.7 355.0,347.5 C355.0,360.3 355.0,373.2 355.0,388.6 C355.0,404.0 355.0,422.0 693.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M571.0,68.0 C355.0,97.0 355.0,111.5 355.0,125.2 C355.0,138.8 355.0,151.7 355.0,164.5 C355.0,177.3 355.0,190.2 355.0,214.2 C355.0,238.3 355.0,273.7 355.0,297.8 C355.0,321.8 355.0,334.7 355.0,347.5 C355.0,360.3 355.0,373.2 355.0,388.6 C355.0,404.0 355.0,422.0 693.0,458.0"/>
+<rect class="fa-lbg" x="232.0" y="232.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="354.5" y="246.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="354.5" y="260.0" text-anchor="middle">[rain &gt; 100 || (season == 3 &amp;&amp; !cr…]</text>
+<text class="fa-ac" x="354.5" y="274.0" text-anchor="middle">/ primary = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M713.0,458.0 C614.0,422.0 614.0,404.0 614.0,388.6 C614.0,373.2 614.0,360.3 614.0,347.5 C614.0,334.7 614.0,321.8 614.0,297.8 C614.0,273.7 614.0,238.3 614.0,211.8 C614.0,185.3 614.0,167.7 614.0,145.6 C614.0,123.5 614.0,97.0 614.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M713.0,458.0 C614.0,422.0 614.0,404.0 614.0,388.6 C614.0,373.2 614.0,360.3 614.0,347.5 C614.0,334.7 614.0,321.8 614.0,297.8 C614.0,273.7 614.0,238.3 614.0,211.8 C614.0,185.3 614.0,167.7 614.0,145.6 C614.0,123.5 614.0,97.0 614.0,68.0"/>
+<rect class="fa-lbg" x="491.0" y="232.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="613.5" y="246.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="613.5" y="260.0" text-anchor="middle">[cricket_due &amp;&amp; cricket_luck &amp;&amp; se…]</text>
+<text class="fa-ac" x="613.5" y="274.0" text-anchor="middle">/ primary = 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M796.0,458.0 C1266.0,422.0 1266.0,404.0 1266.0,391.0 C1266.0,378.0 1266.0,370.0 1266.0,362.0 C1266.0,354.0 1266.0,346.0 1266.0,334.8 C1266.0,323.5 1266.0,309.0 1208.0,278.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M796.0,458.0 C1266.0,422.0 1266.0,404.0 1266.0,391.0 C1266.0,378.0 1266.0,370.0 1266.0,362.0 C1266.0,354.0 1266.0,346.0 1266.0,334.8 C1266.0,323.5 1266.0,309.0 1208.0,278.4"/>
+<rect class="fa-lbg" x="1166.0" y="338.0" width="200" height="48" rx="4"/>
+<text class="fa-ev" x="1266.0" y="352.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1266.0" y="366.0" text-anchor="middle">[cricket_due &amp;&amp; cricket_luck]</text>
+<text class="fa-ac" x="1266.0" y="380.0" text-anchor="middle">/ primary = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1145.0,234.4 C734.0,203.0 734.0,188.5 734.0,177.3 C734.0,166.0 734.0,158.0 734.0,150.0 C734.0,142.0 734.0,134.0 734.0,122.8 C734.0,111.5 734.0,97.0 657.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1145.0,234.4 C734.0,203.0 734.0,188.5 734.0,177.3 C734.0,166.0 734.0,158.0 734.0,150.0 C734.0,142.0 734.0,134.0 734.0,122.8 C734.0,111.5 734.0,97.0 657.0,68.0"/>
+<rect class="fa-lbg" x="637.0" y="126.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="734.0" y="140.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="734.0" y="154.0" text-anchor="middle">[cricket_due &amp;&amp; season == 1]</text>
+<text class="fa-ac" x="734.0" y="168.0" text-anchor="middle">/ secondary = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M701.0,68.0 C942.0,97.0 942.0,111.5 942.0,122.8 C942.0,134.0 942.0,142.0 942.0,150.0 C942.0,158.0 942.0,166.0 942.0,177.3 C942.0,188.5 942.0,203.0 1195.0,234.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M701.0,68.0 C942.0,97.0 942.0,111.5 942.0,122.8 C942.0,134.0 942.0,142.0 942.0,150.0 C942.0,158.0 942.0,166.0 942.0,177.3 C942.0,188.5 942.0,203.0 1195.0,234.4"/>
+<rect class="fa-lbg" x="845.0" y="126.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="942.0" y="140.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="942.0" y="154.0" text-anchor="middle">[cricket_due &amp;&amp; season != 1]</text>
+<text class="fa-ac" x="942.0" y="168.0" text-anchor="middle">/ secondary = 0</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1095.0,252.0 C1085.0,252.0 1082.0,254.2 1082.0,256.4 C1082.0,258.6 1085.0,260.8 1095.0,260.8" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1095.0,252.0 C1085.0,252.0 1082.0,254.2 1082.0,256.4 C1082.0,258.6 1085.0,260.8 1095.0,260.8"/>
+<rect class="fa-lbg" x="834.0" y="239.4" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="956.5" y="253.4" text-anchor="middle">frame</text>
+<text class="fa-gd" x="956.5" y="267.4" text-anchor="middle">[cricket_due &amp;&amp; cricket_luck &amp;&amp; vo…]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1095.0,243.2 C820.0,243.2 817.0,249.8 817.0,256.4 C817.0,263.0 820.0,269.6 1095.0,269.6" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1095.0,243.2 C820.0,243.2 817.0,249.8 817.0,256.4 C817.0,263.0 820.0,269.6 1095.0,269.6"/>
+<rect class="fa-lbg" x="766.0" y="246.4" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="790.0" y="260.4" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M484.0,38.7 C474.0,38.7 471.0,42.3 471.0,46.0 C471.0,49.7 474.0,53.3 484.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M484.0,38.7 C474.0,38.7 471.0,42.3 471.0,46.0 C471.0,49.7 474.0,53.3 484.0,53.3"/>
+<rect class="fa-lbg" x="420.0" y="36.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="444.0" y="50.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M651.0,466.8 C542.0,466.8 539.0,473.4 539.0,480.0 C539.0,486.6 542.0,493.2 651.0,493.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,466.8 C542.0,466.8 539.0,473.4 539.0,480.0 C539.0,486.6 542.0,493.2 651.0,493.2"/>
+<rect class="fa-lbg" x="488.0" y="470.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="512.0" y="484.0" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="869" cy="378" r="6"/>
+<g class="fa-state fa-initial" data-id="silent">
+<rect x="651" y="458" width="166" height="44" rx="22"/>
+<text x="734" y="485" text-anchor="middle">No cricket loop</text>
+</g>
+<g class="fa-state" data-id="crickets">
+<rect x="1095" y="234.4" width="150" height="44" rx="22"/>
+<text x="1170" y="261.4" text-anchor="middle">Cricket voice</text>
+</g>
+<g class="fa-state" data-id="crickets-full">
+<rect x="484" y="24" width="260" height="44" rx="22"/>
+<text x="614" y="51" text-anchor="middle">Cricket voice and base loop</text>
+</g>
+</g></svg>

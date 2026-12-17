@@ -1,0 +1,117 @@
+{
+  "id": "ch-animation-pause",
+  "title": "Animation pause toggle",
+  "level": 4,
+  "parent": "ch-character-flags",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "ch_SetAnimationPaused deactivates or reactivates the current clip of a character that has an action, and mirrors the state in flag 0x4. ch_Update skips characters with that flag.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_animation_camera.c",
+      "function": "ch_SetAnimationPaused",
+      "module": "GOLDTL",
+      "va": "0x00405540",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_action",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Queue head (+0x128) is not null."
+    },
+    {
+      "name": "cur_anim",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Current clip (+0x70) is not null."
+    }
+  ],
+  "events": [
+    {
+      "id": "pause",
+      "label": "ch_SetAnimationPaused(obj, 1)",
+      "doc": "Game code freezes a character's animation, for example while a camera shot holds the scene."
+    },
+    {
+      "id": "resume",
+      "label": "ch_SetAnimationPaused(obj, 0)",
+      "doc": "Game code lets a frozen character animate again."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Running",
+      "value": "flag 0x4 clear",
+      "doc": "The character animates and takes part in the per frame update."
+    },
+    {
+      "id": "paused",
+      "label": "Paused",
+      "value": "flag 0x4 set",
+      "doc": "The character is frozen in its current pose and the per frame update skips it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "paused",
+      "event": "pause",
+      "guard": "has_action && cur_anim",
+      "calls": [
+        "d3_DeactivateObjectAnimation"
+      ],
+      "src": "ch_animation_camera.c:25",
+      "doc": "A character that is busy with an animated action is frozen in place."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "pause",
+      "src": "ch_animation_camera.c:17",
+      "doc": "The character has no action or no clip, so there is nothing to freeze."
+    },
+    {
+      "from": "paused",
+      "to": "paused",
+      "event": "pause",
+      "src": "ch_animation_camera.c:29",
+      "doc": "The character is already frozen."
+    },
+    {
+      "from": "paused",
+      "to": "running",
+      "event": "resume",
+      "guard": "has_action && cur_anim",
+      "calls": [
+        "d3_SetObjectAnimationActive"
+      ],
+      "src": "ch_animation_camera.c:32",
+      "doc": "The frozen clip plays on from where it stopped."
+    },
+    {
+      "from": "paused",
+      "to": "paused",
+      "event": "resume",
+      "doc": "Without an action or a clip the call returns and the flag stays set.",
+      "src": "ch_animation_camera.c:17"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "resume",
+      "src": "ch_animation_camera.c:37",
+      "doc": "The character was not frozen, so the resume changes nothing."
+    }
+  ],
+  "notes": [
+    "ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. It is a lookup and not part of this machine.",
+    "GOLD has ch_GetCameraView (0x00404c80) but no ch_SetAnimationPaused row."
+  ]
+}

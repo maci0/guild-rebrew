@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 607 690" width="607" height="690" role="img" aria-labelledby="t d" data-machine="action-delayed-entity-demotion" data-body="0 74 607 616">
+<title id="t">Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion</title><desc id="d">A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunDelayedEntityDemotion.c, the function he_RunMeisterpruefungFinish.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="607" height="690" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 4 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Meisterpruefung (master craftsman exam), kind 0x24 (…</text>
+<line class="fa-rule" x1="24" y1="66" x2="287.5" y2="66"/><line class="fa-rule" x1="319.5" y1="66" x2="583" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="303.5" cy="66.0" r="7"/><circle cx="303.5" cy="66.0" r="2.4"/><line x1="310.5" y1="66.0" x2="313.5" y2="66.0"/><line x1="308.4" y1="70.9" x2="310.6" y2="73.1"/><line x1="303.5" y1="73.0" x2="303.5" y2="76.0"/><line x1="298.6" y1="70.9" x2="296.4" y2="73.1"/><line x1="296.5" y1="66.0" x2="293.5" y2="66.0"/><line x1="298.6" y1="61.1" x2="296.4" y2="58.9"/><line x1="303.5" y1="59.0" x2="303.5" y2="56.0"/><line x1="308.4" y1="61.1" x2="310.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M362.0,40.0 C362.0,40.0 362.0,62.0 362.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M362.0,40.0 C362.0,40.0 362.0,62.0 362.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M362.0,128.0 C362.0,150.0 362.0,166.0 362.0,182.0 C362.0,198.0 362.0,214.0 362.0,238.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M362.0,128.0 C362.0,150.0 362.0,166.0 362.0,182.0 C362.0,198.0 362.0,214.0 362.0,238.0"/>
+<rect class="fa-lbg" x="334.0" y="172.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="361.5" y="186.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M404.0,282.0 C413.0,306.0 413.0,317.0 413.0,324.2 C413.0,331.3 413.0,334.7 413.0,338.0 C413.0,341.3 413.0,344.7 413.0,351.8 C413.0,359.0 413.0,370.0 512.0,394.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M404.0,282.0 C413.0,306.0 413.0,317.0 413.0,324.2 C413.0,331.3 413.0,334.7 413.0,338.0 C413.0,341.3 413.0,344.7 413.0,351.8 C413.0,359.0 413.0,370.0 512.0,394.0"/>
+<rect class="fa-lbg" x="385.0" y="328.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="412.5" y="342.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M512.0,438.0 C406.0,462.0 406.0,473.0 406.0,480.2 C406.0,487.3 406.0,490.7 406.0,494.0 C406.0,497.3 406.0,500.7 406.0,507.8 C406.0,515.0 406.0,526.0 398.0,548.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M512.0,438.0 C406.0,462.0 406.0,473.0 406.0,480.2 C406.0,487.3 406.0,490.7 406.0,494.0 C406.0,497.3 406.0,500.7 406.0,507.8 C406.0,515.0 406.0,526.0 398.0,548.0"/>
+<rect class="fa-lbg" x="385.0" y="484.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="405.5" y="498.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M279.0,252.7 C269.0,252.7 266.0,256.3 266.0,260.0 C266.0,263.7 269.0,267.3 279.0,267.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M279.0,252.7 C269.0,252.7 266.0,256.3 266.0,260.0 C266.0,263.7 269.0,267.3 279.0,267.3"/>
+<rect class="fa-lbg" x="24.0" y="236.0" width="239" height="48" rx="4"/>
+<text class="fa-ev" x="143.5" y="250.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="143.5" y="264.0" text-anchor="middle">[counter - 1 &gt;= 0 || !entity_found]</text>
+<text class="fa-ac" x="143.5" y="278.0" text-anchor="middle">/ counter--</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M362.0,282.0 C362.0,306.0 362.0,322.0 362.0,335.3 C362.0,348.7 362.0,359.3 362.0,380.0 C362.0,400.7 362.0,431.3 362.0,452.0 C362.0,472.7 362.0,483.3 362.0,496.7 C362.0,510.0 362.0,526.0 362.0,548.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M362.0,282.0 C362.0,306.0 362.0,322.0 362.0,335.3 C362.0,348.7 362.0,359.3 362.0,380.0 C362.0,400.7 362.0,431.3 362.0,452.0 C362.0,472.7 362.0,483.3 362.0,496.7 C362.0,510.0 362.0,526.0 362.0,548.0"/>
+<rect class="fa-lbg" x="313.0" y="392.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="362.0" y="406.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="362.0" y="420.0" text-anchor="middle">[is_player]</text>
+<text class="fa-ac" x="362.0" y="434.0" text-anchor="middle">/ counter-- …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M321.0,282.0 C250.0,306.0 250.0,317.0 250.0,326.0 C250.0,335.0 250.0,342.0 250.0,349.0 C250.0,356.0 250.0,363.0 250.0,381.8 C250.0,400.7 250.0,431.3 250.0,450.2 C250.0,469.0 250.0,476.0 250.0,483.0 C250.0,490.0 250.0,497.0 250.0,506.0 C250.0,515.0 250.0,526.0 327.0,548.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M321.0,282.0 C250.0,306.0 250.0,317.0 250.0,326.0 C250.0,335.0 250.0,342.0 250.0,349.0 C250.0,356.0 250.0,363.0 250.0,381.8 C250.0,400.7 250.0,431.3 250.0,450.2 C250.0,469.0 250.0,476.0 250.0,483.0 C250.0,490.0 250.0,497.0 250.0,506.0 C250.0,515.0 250.0,526.0 327.0,548.0"/>
+<rect class="fa-lbg" x="201.0" y="399.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="250.0" y="413.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="250.0" y="427.0" text-anchor="middle">/ counter-- …</text>
+</g>
+<circle class="fa-dot" cx="362" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="requested">
+<rect x="275" y="84" width="174" height="44" rx="22"/>
+<text x="362" y="111" text-anchor="middle">Record allocated</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="279" y="238" width="166" height="44" rx="22"/>
+<text x="362" y="265" text-anchor="middle">0 Counting down</text>
+</g>
+<g class="fa-state" data-id="sm2">
+<rect x="441" y="394" width="142" height="44" rx="22"/>
+<text x="512" y="421" text-anchor="middle">-2 Cancelled</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="291" y="548" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="294.5" y="551.5" width="135" height="37" rx="18.5"/>
+<text x="362" y="575" text-anchor="middle">Record freed</text>
+</g>
+</g></svg>

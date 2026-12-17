@@ -1,0 +1,378 @@
+{
+  "id": "ai-start-amtsbewerbung",
+  "title": "AI method 0xa Amtsbewerbung (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0xa: apply for an office (Amtsbewerbung). Entities below title level 2 first delegate to a sub-method that raises the title. Others apply for a random candidate office or, with none open, sometimes use privilege action 0x12 (Absetzen, removing an office holder).",
+  "sources": [
+    {
+      "function": "ai_StartAmtsbewerbung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c",
+      "module": "GOLDTL",
+      "va": "0x00496e60",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "xd",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Entity byte +0xd (title level)."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 25,
+      "doc": "Return value of ai_SelectBestMethod(10, entity, 1, ...)."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 14,
+      "doc": "gm_GameTimeHour."
+    },
+    {
+      "name": "x168",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Entity byte +0x168. Nonzero rejects."
+    },
+    {
+      "name": "years_left",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "doc": "gm_EstimateEntityDeathAge(actor) - age at +0xa."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "doc": "amt_SelectOfficeCandidates(actor, 2, ...) result count."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4), read when there is no candidate."
+    },
+    {
+      "name": "priv_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectPrivilegeAction with preset id 0x12 returns nonzero."
+    },
+    {
+      "name": "office_type",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Type of the randomly drawn candidate office."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartAmtsbewerbung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartAmtsbewerbung()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-busy",
+      "label": "busy == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-title",
+      "label": "Title level below 2?",
+      "kind": "choice",
+      "doc": "Offices require a minimum title (byte +0xd of at least 2). Below that the actor first works on its title."
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate: raise title",
+      "doc": "Request {type 0xd, a 2, b 1, f 0.44} with a zeroed second record and request code 1.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-time",
+      "label": "Hour >= 13?",
+      "kind": "choice",
+      "doc": "Applications are only considered from hour 13 on."
+    },
+    {
+      "id": "c-x168",
+      "label": "Byte +0x168 clear?",
+      "kind": "choice",
+      "doc": "A person can apply for only one office at a time. Byte +0x168 holds the office the actor already applies for, so a nonzero value blocks a new application."
+    },
+    {
+      "id": "c-age",
+      "label": "At least 3 years to live?",
+      "kind": "choice",
+      "doc": "An actor expected to die within three years does not apply."
+    },
+    {
+      "id": "c-cand",
+      "label": "Office candidates?",
+      "kind": "choice",
+      "doc": "The office system lists up to two offices the actor could apply for."
+    },
+    {
+      "id": "c-priv",
+      "label": "Privilege action 0x12",
+      "kind": "choice",
+      "machine": "ai-select-privilege-action",
+      "doc": "With no open office the actor may use privilege action 0x12 instead (Absetzen, removing an office holder)."
+    },
+    {
+      "id": "c-office",
+      "label": "Office type in 1..0x1b?",
+      "kind": "choice",
+      "doc": "A random candidate office is taken. Its type must be a regular office (1 to 0x1b)."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0xa, 0x27 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAmtsbewerbung.c:34",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAmtsbewerbung.c:34",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAmtsbewerbung.c:34",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "busy != 0",
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:45",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-title",
+      "src": "ai_StartAmtsbewerbung.c:47",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-title",
+      "to": "c-sub",
+      "guard": "xd < 2",
+      "src": "ai_StartAmtsbewerbung.c:49",
+      "doc": "The title is too low, so the actor asks for a method that raises it (request type 0xd)."
+    },
+    {
+      "from": "c-title",
+      "to": "c-time",
+      "src": "ai_StartAmtsbewerbung.c:86",
+      "doc": "The title is sufficient for an office."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartAmtsbewerbung.c:81",
+      "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:84",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    },
+    {
+      "from": "c-time",
+      "to": "rejected",
+      "guard": "hour < 0xd",
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:86",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-time",
+      "to": "c-x168",
+      "src": "ai_StartAmtsbewerbung.c:86",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-x168",
+      "to": "rejected",
+      "guard": "x168 != 0",
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:89",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-x168",
+      "to": "c-age",
+      "src": "ai_StartAmtsbewerbung.c:89",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-age",
+      "to": "rejected",
+      "guard": "years_left < 3",
+      "calls": [
+        "gm_EstimateEntityDeathAge"
+      ],
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:92",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-age",
+      "to": "c-cand",
+      "calls": [
+        "amt_SelectOfficeCandidates"
+      ],
+      "src": "ai_StartAmtsbewerbung.c:95",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-cand",
+      "to": "c-office",
+      "guard": "candidates != 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartAmtsbewerbung.c:110",
+      "doc": "At least one office is open to the actor."
+    },
+    {
+      "from": "c-cand",
+      "to": "rejected",
+      "guard": "rnd4 != 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:98",
+      "doc": "No office is open and the one in four roll for the privilege fallback failed."
+    },
+    {
+      "from": "c-cand",
+      "to": "c-priv",
+      "src": "ai_StartAmtsbewerbung.c:100",
+      "doc": "No office is open and the roll allows the privilege fallback."
+    },
+    {
+      "from": "c-priv",
+      "to": "selected",
+      "guard": "priv_ok",
+      "actions": [
+        "ret = 0x27"
+      ],
+      "calls": [
+        "ai_SelectPrivilegeAction"
+      ],
+      "returns": "0x27",
+      "src": "ai_StartAmtsbewerbung.c:106",
+      "doc": "The privilege action is possible. The actor will run method 0x27 (UseAmt) with it."
+    },
+    {
+      "from": "c-priv",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:117",
+      "doc": "The privilege action is not possible either."
+    },
+    {
+      "from": "c-office",
+      "to": "selected",
+      "guard": "office_type != 0 && office_type <= 0x1b",
+      "actions": [
+        "ret = 10"
+      ],
+      "returns": "10",
+      "doc": "The character will apply for the office that was drawn. out1 = {type 10, a office type}.",
+      "src": "ai_StartAmtsbewerbung.c:114"
+    },
+    {
+      "from": "c-office",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartAmtsbewerbung.c:117",
+      "doc": "The drawn candidate is not a regular office."
+    }
+  ],
+  "notes": [
+    "The privilege fallback returns method id 0x27, not 0xa."
+  ]
+}

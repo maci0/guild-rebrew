@@ -1,0 +1,379 @@
+{
+  "id": "ui-d2-mission-briefing-dialog",
+  "title": "Mission briefing dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows the special mission briefing as four timed pages in the form special_mission. Each page waits for its voice line to end, or for 0xfa game ticks when sound is not ready. The single button skips the current page.",
+  "sources": [
+    {
+      "function": "d2_RunMissionBriefingDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunMissionBriefingDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004b5630",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sound_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sbs_IsReady() is nonzero."
+    },
+    {
+      "name": "voice_started",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_CheckVoicePlaying is true right after d3snd_PlaySoundEffect."
+    },
+    {
+      "name": "page",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Page being shown, 0 when not running."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunMissionBriefingDialog(mission, loopFlags)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "skip",
+      "label": "Skip button",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is the list item of text 0x7d."
+    },
+    {
+      "id": "voice-end",
+      "label": "Voice line finished",
+      "doc": "sb_CheckVoicePlaying returns 0."
+    },
+    {
+      "id": "timeout",
+      "label": "0xfa ticks elapsed",
+      "doc": "gm_GameTicks reached the start tick plus 0xfa."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "p1-start",
+      "label": "Page 1 start",
+      "kind": "choice",
+      "doc": "The game puts up introduction text 1 and tries to play its narration. Text 0x1b9b. Plays AUFTRAEGE_ALLGEMEIN part 0 when the sound system is ready."
+    },
+    {
+      "id": "p1",
+      "label": "Page 1 shown",
+      "doc": "The player reads and hears part 1 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+    },
+    {
+      "id": "p2-start",
+      "label": "Page 2 start",
+      "kind": "choice",
+      "doc": "The game puts up introduction text 2 and tries to play its narration. Text 0x1b9c. Plays AUFTRAEGE_ALLGEMEIN part 1 when the sound system is ready."
+    },
+    {
+      "id": "p2",
+      "label": "Page 2 shown",
+      "doc": "The player reads and hears part 2 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+    },
+    {
+      "id": "p3-start",
+      "label": "Page 3 start",
+      "kind": "choice",
+      "doc": "The game puts up introduction text 3 and tries to play its narration. Text 0x1b9d. Plays AUFTRAEGE_ALLGEMEIN part 2 when the sound system is ready."
+    },
+    {
+      "id": "p3",
+      "label": "Page 3 shown",
+      "doc": "The player reads and hears part 3 of the general mission introduction. Loops on main_RunFrameLoop(0, loopFlags | 0x80) until the voice ends, 0xfa ticks pass, or the skip button is pressed."
+    },
+    {
+      "id": "p4-start",
+      "label": "Page 4 start",
+      "kind": "choice",
+      "doc": "The game puts up the mission specific text and tries to play its narration. Text 0x1b9e plus the mission text at mission+8. Plays AUFTRAEGE_ERFOLG_HS_<mission+0x10>."
+    },
+    {
+      "id": "p4",
+      "label": "Page 4 shown",
+      "doc": "The player reads and hears the goal of this specific mission."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The briefing is over and the mission begins. d2_DestroyForm."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "p1-start",
+      "event": "enter",
+      "actions": [
+        "page = 1"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:33",
+      "calls": [
+        "d3snd_StopTrackedVoices",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "A special mission starts. Running voices are stopped and the briefing form opens."
+    },
+    {
+      "from": "p1-start",
+      "to": "p2-start",
+      "guard": "sound_ready && !voice_started",
+      "actions": [
+        "page = 2"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:43",
+      "doc": "Sound is on but the narration for page 1 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on."
+    },
+    {
+      "from": "p1-start",
+      "to": "p1",
+      "src": "d2_RunMissionBriefingDialog.c:41",
+      "calls": [
+        "sbs_IsReady",
+        "d3snd_PlaySoundEffect",
+        "sb_CheckVoicePlaying"
+      ],
+      "doc": "Page 1 of the general mission introduction appears and its narration starts."
+    },
+    {
+      "from": "p1",
+      "to": "p2-start",
+      "event": "skip",
+      "actions": [
+        "page = 2"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:46",
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player presses the continue button. The narration is cut off and the next page follows."
+    },
+    {
+      "from": "p1",
+      "to": "p2-start",
+      "event": "voice-end",
+      "guard": "sound_ready",
+      "actions": [
+        "page = 2"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:52",
+      "doc": "The narrator has finished page 1 and the next page follows."
+    },
+    {
+      "from": "p1",
+      "to": "p2-start",
+      "event": "timeout",
+      "guard": "!sound_ready",
+      "actions": [
+        "page = 2"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:64",
+      "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
+    },
+    {
+      "from": "p2-start",
+      "to": "p3-start",
+      "guard": "sound_ready && !voice_started",
+      "actions": [
+        "page = 3"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:71",
+      "doc": "Sound is on but the narration for page 2 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on."
+    },
+    {
+      "from": "p2-start",
+      "to": "p2",
+      "src": "d2_RunMissionBriefingDialog.c:69",
+      "calls": [
+        "sbs_IsReady",
+        "d3snd_PlaySoundEffect",
+        "sb_CheckVoicePlaying"
+      ],
+      "doc": "Page 2 of the general mission introduction appears and its narration starts."
+    },
+    {
+      "from": "p2",
+      "to": "p3-start",
+      "event": "skip",
+      "actions": [
+        "page = 3"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:74",
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player presses the continue button. The narration is cut off and the next page follows."
+    },
+    {
+      "from": "p2",
+      "to": "p3-start",
+      "event": "voice-end",
+      "guard": "sound_ready",
+      "actions": [
+        "page = 3"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:80",
+      "doc": "The narrator has finished page 2 and the next page follows."
+    },
+    {
+      "from": "p2",
+      "to": "p3-start",
+      "event": "timeout",
+      "guard": "!sound_ready",
+      "actions": [
+        "page = 3"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:92",
+      "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
+    },
+    {
+      "from": "p3-start",
+      "to": "p4-start",
+      "guard": "sound_ready && !voice_started",
+      "actions": [
+        "page = 4"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:99",
+      "doc": "Sound is on but the narration for page 3 did not start, so the page is passed over at once. The voice did not start, so the page is not waited on."
+    },
+    {
+      "from": "p3-start",
+      "to": "p3",
+      "src": "d2_RunMissionBriefingDialog.c:97",
+      "calls": [
+        "sbs_IsReady",
+        "d3snd_PlaySoundEffect",
+        "sb_CheckVoicePlaying"
+      ],
+      "doc": "Page 3 of the general mission introduction appears and its narration starts."
+    },
+    {
+      "from": "p3",
+      "to": "p4-start",
+      "event": "skip",
+      "actions": [
+        "page = 4"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:102",
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player presses the continue button. The narration is cut off and the next page follows."
+    },
+    {
+      "from": "p3",
+      "to": "p4-start",
+      "event": "voice-end",
+      "guard": "sound_ready",
+      "actions": [
+        "page = 4"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:108",
+      "doc": "The narrator has finished page 3 and the next page follows."
+    },
+    {
+      "from": "p3",
+      "to": "p4-start",
+      "event": "timeout",
+      "guard": "!sound_ready",
+      "actions": [
+        "page = 4"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:120",
+      "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
+    },
+    {
+      "from": "p4-start",
+      "to": "closed",
+      "guard": "sound_ready && !voice_started",
+      "actions": [
+        "page = 0"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:130",
+      "doc": "Sound is on but the mission narration did not start, so the briefing ends at once."
+    },
+    {
+      "from": "p4-start",
+      "to": "p4",
+      "src": "d2_RunMissionBriefingDialog.c:127",
+      "calls": [
+        "sbs_IsReady",
+        "sprintf",
+        "d3snd_PlaySoundEffect",
+        "sb_CheckVoicePlaying"
+      ],
+      "doc": "The last page shows the goal of this mission and its own narration starts."
+    },
+    {
+      "from": "p4",
+      "to": "closed",
+      "event": "skip",
+      "actions": [
+        "page = 0"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:137",
+      "calls": [
+        "sb_StopVoice",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player presses the continue button and the briefing ends."
+    },
+    {
+      "from": "p4",
+      "to": "closed",
+      "event": "voice-end",
+      "guard": "sound_ready",
+      "actions": [
+        "page = 0"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:133",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The mission narration has finished and the briefing ends."
+    },
+    {
+      "from": "p4",
+      "to": "closed",
+      "event": "timeout",
+      "guard": "!sound_ready",
+      "actions": [
+        "page = 0"
+      ],
+      "src": "d2_RunMissionBriefingDialog.c:151",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "Without sound the mission page was shown for 0xfa game ticks and the briefing ends."
+    }
+  ],
+  "notes": [
+    "The loops pass handler 0 to main_RunFrameLoop and ignore its return value, so d2_DialogCloseRequested and right clicks do not end this dialog.",
+    "Only GOLDTL and GOLDDETL addresses are recorded in the C file. functions.tsv also lists a GOLD RELOC entry at 0x004b5460."
+  ]
+}

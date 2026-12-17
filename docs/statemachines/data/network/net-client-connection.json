@@ -1,0 +1,264 @@
+{
+  "id": "net-client-connection",
+  "title": "Client TCP connection to the server",
+  "level": 2,
+  "parent": "network-overview",
+  "subsystem": "network",
+  "kind": "lifecycle",
+  "summary": "The game client's single TCP connection to the game server. nt_ConnectTcp opens it at game start, nt_Recv and nt_FlushSend close it on a socket error or when the server closes, and nt_CloseClientConnection closes it at shutdown. The command layer tests nt_ClientSocket and nt_ConnectionClosed to tell single player, connected and lost.",
+  "stateVar": "nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "function": "nt_ConnectTcp",
+      "module": "GOLDTL",
+      "va": "0x00420db0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_CloseClientConnection.c",
+      "function": "nt_CloseClientConnection",
+      "module": "GOLDTL",
+      "va": "0x00421050",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_Recv.c",
+      "function": "nt_Recv",
+      "module": "GOLDTL",
+      "va": "0x004210a0",
+      "basis": "native",
+      "status": "NEAR_MATCHING"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_FlushSend.c",
+      "function": "nt_FlushSend",
+      "module": "GOLDTL",
+      "va": "0x00421290",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "connect_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_ConnectTcp reached the server within its 16 select rounds."
+    },
+    {
+      "name": "socket_valid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ClientSocket is not -1."
+    },
+    {
+      "name": "closed_flag",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ConnectionClosed."
+    },
+    {
+      "name": "wsa",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_WsaInitialized."
+    }
+  ],
+  "events": [
+    {
+      "id": "connect-none",
+      "label": "nt_ConnectTcp(0, 0)",
+      "doc": "The game starts without a server (main_RunGameLoop.c:282)."
+    },
+    {
+      "id": "connect-host",
+      "label": "nt_ConnectTcp(host, port)",
+      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:278)."
+    },
+    {
+      "id": "peer-closed",
+      "label": "recv returned 0",
+      "doc": "The server closed the connection."
+    },
+    {
+      "id": "socket-error",
+      "label": "recv or send failed",
+      "doc": "A winsock error other than WSAEWOULDBLOCK."
+    },
+    {
+      "id": "close",
+      "label": "nt_CloseClientConnection()",
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:140) and by the command layer."
+    }
+  ],
+  "initial": "offline",
+  "states": [
+    {
+      "id": "offline",
+      "label": "No connection",
+      "value": "-1",
+      "doc": "The game runs without a server link. Commands are executed locally."
+    },
+    {
+      "id": "connected",
+      "label": "Connected",
+      "doc": "The client exchanges commands with the server through nt_Recv and nt_FlushSend.",
+      "machine": "net-client-recv"
+    },
+    {
+      "id": "lost",
+      "label": "Connection closed",
+      "value": "-1",
+      "doc": "The link to the server is gone and nt_ConnectionClosed tells the command layer and waiting dialogs to give up."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "offline",
+      "to": "offline",
+      "event": "connect-none",
+      "actions": [
+        "closed_flag = 0"
+      ],
+      "doc": "Single player start: the connection state is reset and no socket is opened.",
+      "src": "nt_ConnectTcp.c:83"
+    },
+    {
+      "from": "offline",
+      "to": "connected",
+      "event": "connect-host",
+      "guard": "connect_ok",
+      "actions": [
+        "socket_valid = 1",
+        "closed_flag = 0",
+        "wsa = 1"
+      ],
+      "calls": [
+        "nt_ResetPacketStats"
+      ],
+      "doc": "The server answered and the client is now part of the network session.",
+      "src": "nt_ConnectTcp.c:154"
+    },
+    {
+      "from": "offline",
+      "to": "offline",
+      "event": "connect-host",
+      "actions": [
+        "closed_flag = 0",
+        "wsa = 0"
+      ],
+      "doc": "The server could not be reached. The game continues without a socket and the caller gets -1.",
+      "src": "nt_ConnectTcp.c:158"
+    },
+    {
+      "from": "lost",
+      "to": "lost",
+      "event": "connect-none",
+      "actions": [
+        "closed_flag = 0"
+      ],
+      "doc": "A new single player start clears the lost mark.",
+      "src": "nt_ConnectTcp.c:83"
+    },
+    {
+      "from": "lost",
+      "to": "connected",
+      "event": "connect-host",
+      "guard": "connect_ok",
+      "actions": [
+        "socket_valid = 1",
+        "closed_flag = 0",
+        "wsa = 1"
+      ],
+      "calls": [
+        "nt_ResetPacketStats"
+      ],
+      "doc": "A new session connects after an earlier one was lost.",
+      "src": "nt_ConnectTcp.c:154"
+    },
+    {
+      "from": "lost",
+      "to": "lost",
+      "event": "connect-host",
+      "actions": [
+        "closed_flag = 0",
+        "wsa = 0"
+      ],
+      "doc": "The new connection attempt failed. The lost mark is cleared all the same.",
+      "src": "nt_ConnectTcp.c:158"
+    },
+    {
+      "from": "connected",
+      "to": "lost",
+      "event": "peer-closed",
+      "actions": [
+        "socket_valid = 0",
+        "closed_flag = 1",
+        "wsa = 0"
+      ],
+      "calls": [
+        "nt_CloseClientConnection"
+      ],
+      "doc": "The server went away, so the client shuts its socket.",
+      "src": "0x00421150"
+    },
+    {
+      "from": "connected",
+      "to": "lost",
+      "event": "socket-error",
+      "actions": [
+        "socket_valid = 0",
+        "closed_flag = 1",
+        "wsa = 0"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "nt_CloseClientConnection"
+      ],
+      "doc": "The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at nt_FlushSend.c:32.",
+      "src": "0x0042117a"
+    },
+    {
+      "from": "connected",
+      "to": "lost",
+      "event": "close",
+      "actions": [
+        "socket_valid = 0",
+        "closed_flag = 1",
+        "wsa = 0"
+      ],
+      "doc": "The game leaves the session on purpose: shutdown(2), closesocket, WSACleanup.",
+      "src": "nt_CloseClientConnection.c:12"
+    },
+    {
+      "from": "offline",
+      "to": "offline",
+      "event": "close",
+      "actions": [
+        "wsa = 0"
+      ],
+      "doc": "Without a socket only WSACleanup runs.",
+      "src": "nt_CloseClientConnection.c:18"
+    },
+    {
+      "from": "lost",
+      "to": "lost",
+      "event": "close",
+      "actions": [
+        "wsa = 0"
+      ],
+      "doc": "A second close only calls WSACleanup again.",
+      "src": "nt_CloseClientConnection.c:18"
+    }
+  ],
+  "notes": [
+    "nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp.c:77).",
+    "Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:86, cm_EnqueueClientPacket.c:32, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:20.",
+    "GOLD builds the connect function as nt_ConnectToHost (nt_ConnectToHost.c, 0x00424990, RELOC) and the receive function as nt_ReceivePacketFragments. GOLDDETL nt_ConnectTcp at 0x0041dc80 is NEAR_MATCHING and was not disassembled.",
+    "net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them (net.c:1)."
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "runtime-vfs-lifecycle",
+  "title": "Virtual file system lifecycle",
+  "level": 3,
+  "parent": "runtime-engine-lifecycle",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "vfs_init scans the game data folder and the archives inside it into a directory tree, so that game code can open files by a path relative to that root. vfs_exit frees the tree, reports and closes streams that are still open and releases the entry pool.",
+  "stateVar": "vfs_RootDir",
+  "sources": [
+    {
+      "function": "vfs_init",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x00431070",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_exit",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x004310f0",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_FreeDirs",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042fc50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "root_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The root folder exists on disk, so the scan returns a directory node."
+    },
+    {
+      "name": "verbose",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Argument of vfs_exit. The client passes 1 and so asks for the leftover stream warning."
+    },
+    {
+      "name": "open_streams",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "vfs_OpenStreamCount when vfs_exit runs: streams the game opened and never closed."
+    },
+    {
+      "name": "case_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument of vfs_init, stored as the name compare mode. The client passes 0."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of vfs_init: 1 when the root folder was found."
+    },
+    {
+      "name": "warned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The message \"%i vfs_file(s) were left open!\" was reported."
+    },
+    {
+      "name": "closed_leftovers",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Streams that vfs_exit closed on behalf of the game."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "vfs_init(root, flag)",
+      "doc": "Client start mounts the data folder named by main_GfxPath."
+    },
+    {
+      "id": "exit",
+      "label": "vfs_exit(verbose)",
+      "doc": "Client exit unmounts the file system."
+    }
+  ],
+  "initial": "unmounted",
+  "states": [
+    {
+      "id": "unmounted",
+      "label": "Not mounted",
+      "value": "vfs_RootDir == 0",
+      "doc": "No directory tree exists. Every lookup fails, so no game file can be opened for reading."
+    },
+    {
+      "id": "scanning",
+      "label": "Scanning the data folder",
+      "doc": "The root folder and everything below it, including archives, is being indexed.",
+      "kind": "choice",
+      "machine": "runtime-vfs-mount-path"
+    },
+    {
+      "id": "mounted",
+      "label": "Mounted",
+      "value": "vfs_RootDir != 0",
+      "doc": "Game code can open, read, write and remove files below the root. Each open file is a stream.",
+      "machine": "runtime-vfs-stream-lifecycle"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unmounted",
+      "to": "scanning",
+      "event": "init",
+      "actions": [
+        "warned = 0",
+        "closed_leftovers = 0"
+      ],
+      "calls": [
+        "vfs_MountPath",
+        "getcwd"
+      ],
+      "doc": "The open stream counter is reset, the name compare mode stored and the root folder scanned.",
+      "src": "vfs.c:3008"
+    },
+    {
+      "from": "scanning",
+      "to": "mounted",
+      "guard": "root_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The data folder was found and indexed. The game can now load its files.",
+      "src": "vfs.c:3016"
+    },
+    {
+      "from": "scanning",
+      "to": "unmounted",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail.",
+      "src": "vfs.c:3016"
+    },
+    {
+      "from": "mounted",
+      "to": "unmounted",
+      "event": "exit",
+      "guard": "open_streams != 0 && verbose",
+      "actions": [
+        "warned = 1",
+        "closed_leftovers = open_streams"
+      ],
+      "calls": [
+        "vfs_FreeDirs",
+        "ReportClientMessage",
+        "m_pool_first",
+        "CloseVfsStream",
+        "m_pool_next",
+        "m_pool_free_all"
+      ],
+      "doc": "Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed.",
+      "src": "vfs.c:3051"
+    },
+    {
+      "from": "mounted",
+      "to": "unmounted",
+      "event": "exit",
+      "actions": [
+        "warned = 0",
+        "closed_leftovers = open_streams"
+      ],
+      "calls": [
+        "vfs_FreeDirs",
+        "m_pool_first",
+        "CloseVfsStream",
+        "m_pool_free_all"
+      ],
+      "doc": "Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released.",
+      "src": "vfs.c:3047"
+    },
+    {
+      "from": "unmounted",
+      "to": "unmounted",
+      "event": "exit",
+      "actions": [
+        "warned = 0"
+      ],
+      "doc": "Unmounting without a tree only resets the stream counter and the compare mode.",
+      "src": "vfs.c:3061"
+    }
+  ],
+  "notes": [
+    "vfs_init has no guard against a second call. It would replace the root pointer without freeing the old tree.",
+    "The SERVER builds use the names vfs_ServerItemPool and vfs_ServerStreamPool for the same pools and log \"vfs_init(): enter\" style lines through LogMessageInternal. The client build compiles the log macro to nothing.",
+    "The source comment says the SERVER link discards the body of vfs_exit."
+  ]
+}

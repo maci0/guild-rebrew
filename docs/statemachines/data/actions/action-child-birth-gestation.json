@@ -1,0 +1,96 @@
+{
+  "id": "action-child-birth-gestation",
+  "title": "Pregnancy counter (+0xac in state 1)",
+  "level": 4,
+  "parent": "action-child-birth",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Counts the dispatches of the pregnant state of action kind 0x5d in the float at +0xac. Each dispatch below 3.0 adds 1.0; the dispatch that finds 3.0 or more requests the child and resets the value. Kind 0x5d is HE_NACHWUCHS (offspring) in he_ActionNames.",
+  "stateVar": "*(float*) (action + 0xac)",
+  "sources": [
+    {
+      "function": "he_RunChildBirth",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c",
+      "module": "GOLDTL",
+      "va": "0x005513d0",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "step",
+      "label": "state 1 dispatch",
+      "doc": "One dispatch of he_RunChildBirth with action_state 1 and a living couple."
+    }
+  ],
+  "initial": "g0",
+  "states": [
+    {
+      "id": "g0",
+      "label": "0.0",
+      "value": "0",
+      "doc": "The pregnancy has just begun."
+    },
+    {
+      "id": "g1",
+      "label": "1.0",
+      "value": "1",
+      "doc": "One step of the pregnancy has passed."
+    },
+    {
+      "id": "g2",
+      "label": "2.0",
+      "value": "2",
+      "doc": "Two steps of the pregnancy have passed."
+    },
+    {
+      "id": "g3",
+      "label": "3.0",
+      "value": "3",
+      "doc": "The pregnancy is complete. The next dispatch delivers the child."
+    },
+    {
+      "id": "born",
+      "label": "Child requested, value reset to 0",
+      "kind": "final",
+      "doc": "The child was requested from the game and the couple goes back to trying for the next one."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "g0",
+      "to": "g1",
+      "event": "step",
+      "src": "0x00551559",
+      "doc": "Time passes and the pregnancy advances by one step."
+    },
+    {
+      "from": "g1",
+      "to": "g2",
+      "event": "step",
+      "src": "0x00551559",
+      "doc": "Time passes and the pregnancy advances by one step."
+    },
+    {
+      "from": "g2",
+      "to": "g3",
+      "event": "step",
+      "src": "0x00551559",
+      "doc": "Time passes and the pregnancy advances by one step."
+    },
+    {
+      "from": "g3",
+      "to": "born",
+      "event": "step",
+      "calls": [
+        "cm_RequestAllocSpieler"
+      ],
+      "doc": "Comparison at 0x00551452 against the constant at 0x00662930.",
+      "src": "0x005514e6"
+    }
+  ],
+  "notes": [
+    "The same float holds the conception value in state 0. It is reset to 0 on both state changes."
+  ]
+}

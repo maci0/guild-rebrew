@@ -1,0 +1,202 @@
+{
+  "id": "action-gebaeude-reparieren",
+  "title": "Gebaeude renovieren (renovate a building) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x1c, Gebaeude reparieren (repair a building). While action_state is 0 each call converts the minutes since the last call into condition points, adds them to the building and subtracts them from the remaining work at +0xb0. When the work is used up it posts a message and sets action_state to -1; the next call clears the building's repair bit and frees the record. Kind 0x1c is HE_GEB_RENOVIEREN (renovate a building) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunGebaeudeReparieren.c",
+      "function": "he_RunGebaeudeReparieren",
+      "module": "GOLDTL",
+      "va": "0x005639a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeReparieren.c",
+      "function": "he_StartGebaeudeReparieren",
+      "module": "GOLDTL",
+      "va": "0x00563850",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) finds the building."
+    },
+    {
+      "name": "step",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "Condition points for this call: (int)(elapsed minutes since +0x60 * 0.1 + 0.5).",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "house_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "action->house is not 0xffff and the house entity slot has state 6 or 7. Gates the completion message."
+    },
+    {
+      "name": "owner_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building owner exists, its byte +2 is 1 and bit 0 of +0x1b4 is set. Selects message 0x60b instead of 0x5f6."
+    },
+    {
+      "name": "work_left",
+      "role": "internal",
+      "type": "int",
+      "init": 30,
+      "doc": "f_b0 (+0xb0): remaining repair points. The start value is set by the code that creates the action; 30 is a simulator default."
+    },
+    {
+      "name": "repaired",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Total points passed to gm_AdjustGebaeudeCondition."
+    },
+    {
+      "name": "repair_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends."
+    },
+    {
+      "name": "message_id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Message id of the completion box.",
+      "values": {
+        "0": "none",
+        "1526": "0x5f6",
+        "1547": "0x60b"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunGebaeudeReparieren(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Repairing",
+      "value": "0",
+      "doc": "The building is under repair and gains condition bit by bit. he_StartGebaeudeReparieren set the repair bit, set the times +0x44, +0x52 and +0x60 to now and planned the next call 10 minutes later."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Ending",
+      "value": "-1",
+      "doc": "Written by this function on completion (-1) or from outside (-1 or -2)."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The repair work has ended. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "he_FreeAction"
+      ],
+      "doc": "Building is gone: free at once. The repair bit is not cleared on this path.",
+      "src": "he_RunGebaeudeReparieren.c:39"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "building_found && work_left - step > 0",
+      "actions": [
+        "work_left -= step",
+        "repaired += step"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_AdjustGebaeudeCondition",
+        "gm_AddTime"
+      ],
+      "doc": "Apply the points, store now in +0x60 and schedule the next call 10 minutes later.",
+      "src": "he_RunGebaeudeReparieren.c:47"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "tick",
+      "guard": "building_found && work_left - step <= 0",
+      "actions": [
+        "work_left -= step",
+        "repaired += step",
+        "message_id = house_is_player ? (owner_flag ? 0x60b : 0x5f6) : 0"
+      ],
+      "calls": [
+        "gm_AdjustGebaeudeCondition",
+        "gm_FindBuildingOwner",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1.",
+      "src": "he_RunGebaeudeReparieren.c:74"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "repair_bit = building_found ? 0 : repair_bit"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free.",
+      "src": "he_RunGebaeudeReparieren.c:81"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The repair is broken off; the condition gained so far stays. Other code writes -1 or -2.",
+      "src": "he_RunGebaeudeReparieren.c:33"
+    }
+  ],
+  "notes": [
+    "action_state values below -2 or above 0 make the function return without doing anything (he_RunGebaeudeReparieren.c:30, :34).",
+    "he_StartGebaeudeReparieren frees the record immediately when the building is not found; in that case the machine never starts.",
+    "he_StartGebaeudeReparieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebaeudeReparieren does not read it.",
+    "GOLD 0x0055b780 and GOLDDETL 0x00549b70 are the same function, status RELOC."
+  ]
+}

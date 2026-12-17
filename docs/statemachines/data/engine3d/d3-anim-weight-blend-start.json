@@ -1,0 +1,108 @@
+{
+  "id": "d3-anim-weight-blend-start",
+  "title": "Animation weight blend start",
+  "level": 4,
+  "parent": "d3-object-spawn",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_StartAnimWeightBlend stores a weight ramp (from, to, start tick, end tick) on an animation record and sets the current weight for the present tick: the start weight before the ramp, a linear mix inside it, the end weight after it.",
+  "sources": [
+    {
+      "function": "d3_StartAnimWeightBlend",
+      "file": "src/Develop/Units/d3/d3_StartAnimWeightBlend.c",
+      "module": "GOLDTL",
+      "va": "0x00435710",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Record is not null, its pointer at +0x68 is set and start <= end."
+    },
+    {
+      "name": "when",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "before start",
+        "1": "inside",
+        "2": "at or after end"
+      },
+      "min": 0,
+      "max": 2,
+      "doc": "gm_GameTicks relative to the ramp."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d3_StartAnimWeightBlend(o, a, b, t0, t1)",
+      "doc": "Game code asks an animation to cross-fade its influence from weight a to weight b between two game ticks."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No ramp stored",
+      "doc": "The animation record has no weight ramp yet; its weight is whatever it was created with."
+    },
+    {
+      "id": "waiting",
+      "label": "Before start",
+      "doc": "Weight at +0x40 = a."
+    },
+    {
+      "id": "ramping",
+      "label": "Inside ramp",
+      "doc": "Weight = (b - a) * (now - t0) / (t1 - t0) + a."
+    },
+    {
+      "id": "done",
+      "label": "Past end",
+      "doc": "The ramp already lies in the past, so the animation plays at its end weight b at once."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "done",
+      "event": "start",
+      "guard": "valid && when == 2",
+      "src": "d3_StartAnimWeightBlend.c:27",
+      "doc": "The requested end tick is already over: the animation jumps to its end weight."
+    },
+    {
+      "from": "*",
+      "to": "waiting",
+      "event": "start",
+      "guard": "valid && when == 0",
+      "src": "d3_StartAnimWeightBlend.c:19",
+      "doc": "The ramp starts in the future: the animation holds the start weight until then."
+    },
+    {
+      "from": "*",
+      "to": "ramping",
+      "event": "start",
+      "guard": "valid && when == 1",
+      "src": "d3_StartAnimWeightBlend.c:22",
+      "doc": "The current tick lies inside the ramp: the weight starts at the matching point between a and b, so the blend is seamless."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "start",
+      "doc": "Invalid arguments: nothing is written.",
+      "src": "d3_StartAnimWeightBlend.c:11"
+    }
+  ],
+  "notes": [
+    "The fields are +0x34 start tick, +0x38 end tick, +0x40 current weight, +0x44 from, +0x48 to. The code that advances the weight on later frames is not covered by this machine.",
+    "Only a GOLDTL address is listed in functions.tsv; the file carries no ADDRESS annotation."
+  ]
+}

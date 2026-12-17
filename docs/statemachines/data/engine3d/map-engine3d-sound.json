@@ -1,0 +1,153 @@
+{
+  "id": "map-engine3d-sound",
+  "title": "Sounds in the 3D world",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Sounds in the 3D world: the 4 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d3snd_UpdateAmbientSources",
+      "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
+      "module": "GOLDTL",
+      "va": "0x00419990",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3snd_UpdateSoundSources",
+      "file": "src/Develop/Units/d3/d3snd_UpdateSoundSources.c",
+      "module": "GOLDTL",
+      "va": "0x00418e00",
+      "basis": "source"
+    },
+    {
+      "function": "d3snd_UpdateVoiceQueue",
+      "file": "src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c",
+      "module": "GOLDTL",
+      "va": "0x004c0b40",
+      "basis": "source"
+    },
+    {
+      "function": "d3snd_UpdateRainSoundTier",
+      "file": "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c",
+      "module": "GOLDTL",
+      "va": "0x004c0cd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3snd-ambient-water-sources",
+      "label": "Ambient water sound sources",
+      "doc": "The listener or a sound source moves: Ambient water sound sources."
+    },
+    {
+      "id": "to-d3snd-positional-source-voice",
+      "label": "Positional sound source voice",
+      "doc": "The listener or a sound source moves: Positional sound source voice."
+    },
+    {
+      "id": "to-d3snd-voice-queue",
+      "label": "Queued voice playback",
+      "doc": "The listener or a sound source moves: Queued voice playback."
+    },
+    {
+      "id": "to-d3snd-rain-sound-tier",
+      "label": "Rain sound intensity tiers",
+      "doc": "The listener or a sound source moves: Rain sound intensity tiers."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3snd-ambient-water-sources",
+      "label": "Ambient water sound sources",
+      "doc": "Finds water near the camera and plays up to two looping water sounds. The camera cell and rings of probe points around the camera (radius growing by 39.37 units per ring) are tested for water cells.",
+      "machine": "d3snd-ambient-water-sources"
+    },
+    {
+      "id": "d3snd-positional-source-voice",
+      "label": "Positional sound source voice",
+      "doc": "Each positional sound source (a sound attached to a 3D object, such as a workshop or an animal) owns at most one mixer voice. On every update a source in the active scene gets its volume from the distance to the camera and its pan from the direction.",
+      "machine": "d3snd-positional-source-voice"
+    },
+    {
+      "id": "d3snd-voice-queue",
+      "label": "Queued voice playback",
+      "doc": "A linked list of voices that are played one after another (d3snd_TrackedVoiceListHead). The head entry waits for its delay, is started, and is removed when it has finished. A sample whose name contains Fanfare fades the music out over 2000 ms when it starts.",
+      "machine": "d3snd-voice-queue"
+    },
+    {
+      "id": "d3snd-rain-sound-tier",
+      "label": "Rain sound intensity tiers",
+      "doc": "Picks the rain loop sounds from the number of drops in the rain effect.",
+      "machine": "d3snd-rain-sound-tier"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3snd-ambient-water-sources",
+      "event": "to-d3snd-ambient-water-sources",
+      "doc": "The listener or a sound source moves."
+    },
+    {
+      "from": "d3snd-ambient-water-sources",
+      "to": "idle",
+      "event": "done",
+      "doc": "Ambient water sound sources has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3snd-positional-source-voice",
+      "event": "to-d3snd-positional-source-voice",
+      "doc": "The listener or a sound source moves."
+    },
+    {
+      "from": "d3snd-positional-source-voice",
+      "to": "idle",
+      "event": "done",
+      "doc": "Positional sound source voice has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3snd-voice-queue",
+      "event": "to-d3snd-voice-queue",
+      "doc": "The listener or a sound source moves."
+    },
+    {
+      "from": "d3snd-voice-queue",
+      "to": "idle",
+      "event": "done",
+      "doc": "Queued voice playback has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3snd-rain-sound-tier",
+      "event": "to-d3snd-rain-sound-tier",
+      "doc": "The listener or a sound source moves."
+    },
+    {
+      "from": "d3snd-rain-sound-tier",
+      "to": "idle",
+      "event": "done",
+      "doc": "Rain sound intensity tiers has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

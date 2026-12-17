@@ -1,0 +1,277 @@
+{
+  "id": "msx-wave-driver",
+  "title": "Wave driver slot",
+  "level": 3,
+  "parent": "msx-ail-lifecycle",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "One of the 4 entries of msx_WaveDrivers. msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
+      "function": "msx_OpenDigOutput",
+      "module": "GOLDTL",
+      "va": "0x0042a120",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",
+      "function": "msx_ReleaseWaveDriver",
+      "module": "GOLDTL",
+      "va": "0x0042a2d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c",
+      "function": "msx_CloseAllWaveDrivers",
+      "module": "GOLDTL",
+      "va": "0x0042a350",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_ReleaseDigitalHandle.c",
+      "function": "msx_ReleaseDigitalHandle",
+      "module": "GOLDTL",
+      "va": "0x0042a390",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_ReacquireWaveDriver.c",
+      "function": "msx_ReacquireWaveDriver",
+      "module": "GOLDTL",
+      "va": "0x0042a410",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ail_up",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Miles sound library (AIL) has been started (msx_Initialized)."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_FindFreeWaveDriver returned an index."
+    },
+    {
+      "name": "wave_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Windows gave the sound library a wave output device."
+    },
+    {
+      "name": "first_driver",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_CountActiveWaveDrivers() == 1 and msx_SampleHandleLimit == 0."
+    },
+    {
+      "name": "limit_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "msx_SampleHandleLimit was taken from AIL preference 1."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result reported to the caller of the last function."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "msx_OpenDigOutput(out, channels, bits, rate)",
+      "doc": "The game opens an output device with a given channel count, sample size and rate."
+    },
+    {
+      "id": "release",
+      "label": "msx_ReleaseWaveDriver(driver)",
+      "doc": "The game closes one sound output device."
+    },
+    {
+      "id": "focus-lost",
+      "label": "msx_ReleaseDigitalHandle(driver)",
+      "doc": "The game window loses focus and gives the sound card back to the system."
+    },
+    {
+      "id": "focus-back",
+      "label": "msx_ReacquireWaveDriver(driver, window, message)",
+      "doc": "The game window gets focus again and takes the sound card back."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Slot free",
+      "doc": "This driver slot is unused. The game has up to 4 output drivers (music, ambient, samples)."
+    },
+    {
+      "id": "opening",
+      "label": "Record allocated",
+      "kind": "choice",
+      "doc": "The driver record with the requested sound format exists and the sound card output is being opened."
+    },
+    {
+      "id": "open",
+      "label": "Driver open",
+      "doc": "The sound output device is open and sounds can be played on it. sample_handle_limit copied from msx_SampleHandleLimit, active_handle_count 0, both handle tables zeroed.",
+      "machine": "msx-stream-handle"
+    },
+    {
+      "id": "suspended",
+      "label": "Digital handle released",
+      "doc": "The game stores no flag for this. Only AIL knows the handle is released."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "open",
+      "guard": "!ail_up || !free_slot",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "0x0042a1c2",
+      "doc": "The sound library is down or all 4 driver slots are taken. The caller gets no driver."
+    },
+    {
+      "from": "free",
+      "to": "opening",
+      "event": "open",
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "A record for the new sound output device is created. 0x1c byte record with the wave format: tag 1, channels, rate, block align = bits / 8 * channels.",
+      "src": "0x0042a14e"
+    },
+    {
+      "from": "opening",
+      "to": "free",
+      "guard": "!wave_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "AIL_waveOutOpen",
+        "m_FreeTracked"
+      ],
+      "src": "0x0042a1b4",
+      "doc": "The sound card refused the format. The record is freed and the caller gets no driver."
+    },
+    {
+      "from": "opening",
+      "to": "open",
+      "guard": "first_driver",
+      "actions": [
+        "limit_set = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_get_preference",
+        "msx_SetSampleHandleLimit",
+        "m_alloc"
+      ],
+      "src": "0x0042a1e6",
+      "doc": "This is the first driver ever opened: the number of simultaneous sounds is read from the sound library's setting and becomes the size of the handle tables."
+    },
+    {
+      "from": "opening",
+      "to": "open",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "src": "0x0042a207",
+      "doc": "A further driver is opened with the handle limit already known. Its empty sample and stream tables are created."
+    },
+    {
+      "from": "open",
+      "to": "free",
+      "event": "release",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_waveOutClose",
+        "m_FreeTracked"
+      ],
+      "src": "msx_ReleaseWaveDriver.c:28",
+      "doc": "The output device is closed and its record and handle tables are freed."
+    },
+    {
+      "from": "suspended",
+      "to": "free",
+      "event": "release",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_waveOutClose",
+        "m_FreeTracked"
+      ],
+      "src": "msx_ReleaseWaveDriver.c:28",
+      "doc": "The output device is closed while its sound card handle was given away. Record and tables are freed."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "release",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_ReleaseWaveDriver.c:31",
+      "doc": "Releasing a driver that is not registered fails with -1."
+    },
+    {
+      "from": "open",
+      "to": "suspended",
+      "event": "focus-lost",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_digital_handle_release"
+      ],
+      "doc": "The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0.",
+      "src": "msx_ReleaseDigitalHandle.c:3"
+    },
+    {
+      "from": "suspended",
+      "to": "open",
+      "event": "focus-back",
+      "guard": "ail_up",
+      "calls": [
+        "AIL_digital_handle_reacquire",
+        "PostMessageA"
+      ],
+      "doc": "The player is back in the game, so the sound card is taken back. When the reacquire fails (returns 0), the function posts the given window message (>= 0x400) to try again, and the handle stays released.",
+      "src": "msx_ReacquireWaveDriver.c:3"
+    }
+  ],
+  "notes": [
+    "msx_OpenDigOutput has status NEAR_MATCHING, so the open path was read from GOLDTL 0x0042a120. The C body follows the same branches.",
+    "Release does not close streams or samples still registered for the driver. Their table blocks are freed.",
+    "msx_SetSampleHandleLimit refuses a change when more than one driver is open.",
+    "msx_OpenDigOutput is NEAR_MATCHING. Checked in the native code: init test 0x0042a134, free index test 0x0042a13c and 0x0042a145, record allocation 0x0042a14e, AIL_waveOutOpen 0x0042a1a7, failure free 0x0042a1b4 with return -1 at 0x0042a1c9, the first driver test 0x0042a1ca to 0x0042a1e6, the two table allocations 0x0042a207 and 0x0042a22b and the return at 0x0042a2c6.",
+    "The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput.c:31 to msx_OpenDigOutput.c:38).",
+    "The two table allocations are not checked for failure.",
+    "Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it."
+  ]
+}

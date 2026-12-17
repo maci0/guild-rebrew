@@ -1,0 +1,379 @@
+{
+  "id": "cm-server-process-command-queue",
+  "title": "Server command queue processing",
+  "level": 2,
+  "parent": "commands-overview",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "The server walks the incoming queue of each of its 8 connection slots. A packet that may run is moved to the slot's free list and dispatched. Success is relayed to every connected client, failure is reported to the sender only.",
+  "sources": [
+    {
+      "function": "cm_ProcessCommandQueue",
+      "module": "SERVER",
+      "va": "0x1000aac0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "cm_CheckCommandGroup",
+      "module": "SERVER",
+      "va": "0x1000ca00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "packets",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 60,
+      "doc": "Packets left in the current slot's queue."
+    },
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "min": 0,
+      "max": 255,
+      "doc": "Packet byte 0."
+    },
+    {
+      "name": "sub",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Packet byte +0x10 (sub type of command 0x20)."
+    },
+    {
+      "name": "in_group",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 5 packet is held."
+    },
+    {
+      "name": "handler_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the handler. 0 means success."
+    },
+    {
+      "name": "sender_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 1 of the sender's connection flags."
+    },
+    {
+      "name": "multisync",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender's flag 0x40 is already set when a sync arrives."
+    },
+    {
+      "name": "sent_sender",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A packet went back to the sender."
+    },
+    {
+      "name": "sent_others",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The packet was relayed to the other clients."
+    },
+    {
+      "name": "out_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the packet sent back."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "cm_ProcessCommandQueue()",
+      "doc": "The game loop or server loop calls the queue walker."
+    },
+    {
+      "id": "next",
+      "label": "advance",
+      "doc": "The current step is finished and the loop moves on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The server is not processing this player's commands."
+    },
+    {
+      "id": "scan",
+      "label": "Examine packet",
+      "kind": "choice",
+      "doc": "Looks at one command a player sent."
+    },
+    {
+      "id": "group",
+      "label": "Group handling",
+      "machine": "cm-command-group-check",
+      "doc": "The command belongs to an all-or-nothing group, which is held until complete and then judged."
+    },
+    {
+      "id": "unlinked",
+      "label": "Moved to free list",
+      "kind": "choice",
+      "doc": "The command is taken out of the queue to be executed."
+    },
+    {
+      "id": "out-of-range",
+      "label": "Type 0x6a or above",
+      "doc": "A packet with an unknown command id, from a broken or tampered client. It is ignored. Logs 'Command-Type out of Range!'. Nothing is sent."
+    },
+    {
+      "id": "dispatch",
+      "label": "Dispatch by id",
+      "doc": "The server applies the command to its own copy of the world. This is the authoritative decision whether the player's action is allowed. cm_CommandDispatchTable[type](pkt, 0).",
+      "machine": "cm-command-dispatch"
+    },
+    {
+      "id": "result",
+      "label": "Handler returned",
+      "kind": "choice",
+      "doc": "The handler has said yes or no."
+    },
+    {
+      "id": "sync-stored",
+      "label": "Sync packet stored, not relayed",
+      "doc": "The player reported 'I am in sync'. The server remembers it per player and tells nobody. Command 0x20 sub type 0xe is copied to the sender's slot at +0x264154 (0x99 bytes)."
+    },
+    {
+      "id": "relayed",
+      "label": "Relayed to all clients",
+      "doc": "The action is allowed. Every player, the sender included, receives the command and applies it. The sender gets the packet with its handle. Field +4 is then set to -1 and every other active slot gets that copy."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "value": "2",
+      "doc": "The action is not allowed. Only the sender is told, and its request ends as failed. Byte 0 is set to 2 and the packet goes to the sender if active."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "scan",
+      "event": "call",
+      "guard": "packets > 0",
+      "src": "server.c:1646",
+      "doc": "The server's main loop turns to this player's incoming commands."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "src": "server.c:1646",
+      "doc": "This player has sent nothing."
+    },
+    {
+      "from": "scan",
+      "to": "group",
+      "guard": "in_group || type == 5",
+      "src": "server.c:1653",
+      "doc": "A group start arrives or a group is still open."
+    },
+    {
+      "from": "scan",
+      "to": "unlinked",
+      "src": "server.c:1673",
+      "doc": "An ordinary command, or a member of a group that has been judged."
+    },
+    {
+      "from": "unlinked",
+      "to": "out-of-range",
+      "guard": "type >= 0x6a",
+      "src": "server.c:1741",
+      "doc": "The id is not a known command."
+    },
+    {
+      "from": "unlinked",
+      "to": "dispatch",
+      "doc": "The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (server.c:1690).",
+      "src": "server.c:1694"
+    },
+    {
+      "from": "dispatch",
+      "to": "result",
+      "event": "next",
+      "src": "server.c:1694",
+      "doc": "The server has tried the player's command and knows whether it is allowed."
+    },
+    {
+      "from": "result",
+      "to": "sync-stored",
+      "guard": "handler_ret == 0 && type == 0x20 && sub == 0xe",
+      "actions": [
+        "sent_sender = 0",
+        "sent_others = 0"
+      ],
+      "src": "server.c:1697",
+      "doc": "A sync report succeeded. It only concerns the server's bookkeeping."
+    },
+    {
+      "from": "result",
+      "to": "relayed",
+      "guard": "handler_ret == 0",
+      "actions": [
+        "sent_sender = sender_active",
+        "sent_others = 1",
+        "out_type = type"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:1708",
+      "doc": "The handler accepted the command."
+    },
+    {
+      "from": "result",
+      "to": "rejected",
+      "actions": [
+        "out_type = 2",
+        "sent_sender = sender_active",
+        "sent_others = 0"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:1731",
+      "doc": "The handler refused the command, for example because the player lacks the money."
+    },
+    {
+      "from": "sync-stored",
+      "to": "scan",
+      "event": "next",
+      "guard": "packets > 1",
+      "actions": [
+        "packets--"
+      ],
+      "src": "server.c:1747",
+      "doc": "More packets from this player are waiting. The server looks at the next one."
+    },
+    {
+      "from": "sync-stored",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "packets = 0"
+      ],
+      "src": "server.c:1750",
+      "doc": "This player's queue is empty. The server is done with it for this round."
+    },
+    {
+      "from": "relayed",
+      "to": "scan",
+      "event": "next",
+      "guard": "packets > 1",
+      "actions": [
+        "packets--"
+      ],
+      "src": "server.c:1747",
+      "doc": "More packets from this player are waiting. The server looks at the next one."
+    },
+    {
+      "from": "relayed",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "packets = 0"
+      ],
+      "src": "server.c:1750",
+      "doc": "This player's queue is empty. The server is done with it for this round."
+    },
+    {
+      "from": "rejected",
+      "to": "scan",
+      "event": "next",
+      "guard": "packets > 1",
+      "actions": [
+        "packets--"
+      ],
+      "src": "server.c:1747",
+      "doc": "More packets from this player are waiting. The server looks at the next one."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "packets = 0"
+      ],
+      "src": "server.c:1750",
+      "doc": "This player's queue is empty. The server is done with it for this round."
+    },
+    {
+      "from": "out-of-range",
+      "to": "scan",
+      "event": "next",
+      "guard": "packets > 1",
+      "actions": [
+        "packets--"
+      ],
+      "src": "server.c:1747",
+      "doc": "More packets from this player are waiting. The server looks at the next one."
+    },
+    {
+      "from": "out-of-range",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "packets = 0"
+      ],
+      "src": "server.c:1750",
+      "doc": "This player's queue is empty. The server is done with it for this round."
+    },
+    {
+      "from": "group",
+      "to": "scan",
+      "event": "next",
+      "guard": "packets > 1",
+      "actions": [
+        "packets--"
+      ],
+      "src": "server.c:1747",
+      "doc": "More packets from this player are waiting. The server looks at the next one."
+    },
+    {
+      "from": "group",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "packets = 0"
+      ],
+      "src": "server.c:1750",
+      "doc": "This player's queue is empty. The server is done with it for this round."
+    }
+  ],
+  "notes": [
+    "A failed srv_PutConnSCommand makes the function return -1 at once (server.c:1709, 1718, 1735).",
+    "SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (server.c:1636-1644). The logic is the same.",
+    "The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs the same command again when it comes back and fills its own status slot.",
+    "Unlike the client walker, the server does not test fragment chains here.",
+    "The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.",
+    "held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.",
+    "A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1717). The model folds it into put_ok.",
+    "SERVERDE indexes the per slot queue tables by slot number (server.c:1638)."
+  ]
+}

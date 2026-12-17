@@ -1,0 +1,107 @@
+{
+  "id": "ui-d2-entity-status-popup-open",
+  "title": "Entity status popup slot",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows a small floating window over a character in the 3D view with a skill bar and a health gauge. Up to 32 popups exist at once. The first free slot of d2_EntityStatusPopupWinIds is used.",
+  "sources": [
+    {
+      "function": "d2_OpenEntityStatusPopup",
+      "file": "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c",
+      "module": "GOLDTL",
+      "va": "0x004cfab0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "on_screen",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_GetObjectScreenRect found a screen rectangle for the character's 3D object."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 32 popup slots holds -1."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenEntityStatusPopup(owner, target)",
+      "doc": "The game wants to show the status of a character, for example during a fight."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No popup for this character",
+      "doc": "Nothing floats over the character."
+    },
+    {
+      "id": "place",
+      "label": "Find place and slot",
+      "doc": "The popup is sized to the character's screen rectangle plus a 16 pixel margin and is at least 0x6e (110) pixels wide.",
+      "kind": "choice"
+    },
+    {
+      "id": "shown",
+      "label": "Popup shown",
+      "doc": "The player sees a frame around the character with a segmented bar for skill 3 and a health gauge in percent.",
+      "kind": "final"
+    },
+    {
+      "id": "none",
+      "label": "Not shown",
+      "doc": "No popup was created.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "place",
+      "event": "enter",
+      "calls": [
+        "d3_GetObjectScreenRect"
+      ],
+      "doc": "The game asks where the character is on screen.",
+      "src": "d2_OpenEntityStatusPopup.c:43"
+    },
+    {
+      "from": "place",
+      "to": "none",
+      "guard": "!on_screen",
+      "doc": "The character is not visible on screen, so there is nowhere to put a popup.",
+      "src": "d2_OpenEntityStatusPopup.c:44"
+    },
+    {
+      "from": "place",
+      "to": "none",
+      "guard": "!free_slot",
+      "doc": "All 32 popup slots are in use. The request is dropped without a message.",
+      "src": "d2_OpenEntityStatusPopup.c:70"
+    },
+    {
+      "from": "place",
+      "to": "shown",
+      "calls": [
+        "gm_FindOrCreateEntitySlot",
+        "d2_CreateWindow",
+        "d2_AddElementToWindow",
+        "d2_DrawSegmentedBar",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "A window is created over the character with two corner pieces, the skill bar and the health gauge, and its id is stored in the free slot.",
+      "src": "d2_OpenEntityStatusPopup.c:59"
+    }
+  ]
+}

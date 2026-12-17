@@ -1,0 +1,437 @@
+{
+  "id": "ui-d2-choose-history-dialog",
+  "title": "New game: history wizard",
+  "level": 3,
+  "parent": "ui-d2-choose-city-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Speed selection dialog that also drives the rest of the single player setup: mission choice, player data, character creation mode, then parents or profession. Each nested dialog can send the wizard back.",
+  "stateVar": "locals v2, retry and again",
+  "sources": [
+    {
+      "function": "d2_RunChooseHistoryDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0053dc20",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "option",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Radio item under d2_CurrentElementId: first, middle (absent when main_GetLanguage() is nonzero) or last."
+    },
+    {
+      "name": "again",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local again: last d2_RunChoosePlayerDialog result, cleared when the profession or intro dialog is left backwards."
+    },
+    {
+      "name": "scroll_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Argument of hst_SetHistoryScrollModeFlag, copied to d2_HistorySpeedMode."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value. Nonzero also sets bit 8 of gm_ClientModeFlags; zero clears the whole flag word."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunChooseHistoryDialog()",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "accept",
+      "label": "Accept (action 2) or Enter (0x1c)",
+      "doc": "d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Cancel (action 1)",
+      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+    },
+    {
+      "id": "key-esc",
+      "label": "Esc (scancode 1)",
+      "doc": "The player presses Esc."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "mission-set",
+      "label": "d2_RunChooseMissionDialog returns a value other than 0xff",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "mission-back",
+      "label": "d2_RunChooseMissionDialog returns 0xff",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "player-ok",
+      "label": "d2_RunChoosePlayerDialog returns nonzero",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "player-back",
+      "label": "d2_RunChoosePlayerDialog returns 0",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "intro-parents",
+      "label": "d2_RunChooseCharacterIntroDialog returns 1",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "intro-profession",
+      "label": "d2_RunChooseCharacterIntroDialog returns 0",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "intro-back",
+      "label": "d2_RunChooseCharacterIntroDialog returns -1",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "parents-ok",
+      "label": "d2_RunParentProfessionSelection returns nonzero",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "parents-back",
+      "label": "d2_RunParentProfessionSelection returns 0",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "profession-ok",
+      "label": "d2_ShowChooseProfessionDialog returns nonzero",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "profession-back",
+      "label": "d2_ShowChooseProfessionDialog returns 0",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "speed",
+      "label": "Speed options",
+      "doc": "Form Menu\\CHOOSEHISTORY, text 0x1ac0. The radio group is preset from d2_HistorySpeedMode."
+    },
+    {
+      "id": "mission",
+      "label": "Mission dialog",
+      "doc": "The speed form is hidden. The result is kept in v13.",
+      "machine": "ui-d2-choose-mission-dialog"
+    },
+    {
+      "id": "player",
+      "label": "Player data wizard",
+      "machine": "ui-d2-choose-player-dialog",
+      "doc": "The player enters name, gender, faith and coat of arms."
+    },
+    {
+      "id": "intro",
+      "label": "Creation mode dialog",
+      "machine": "ui-d2-choose-character-intro-dialog",
+      "doc": "The player chooses between guided creation with parents and a direct profession choice."
+    },
+    {
+      "id": "parents",
+      "label": "Parent profession selection",
+      "doc": "d2_SuppressOverlay is set and a message box with the parent text is opened first."
+    },
+    {
+      "id": "profession",
+      "label": "Profession dialog",
+      "doc": "The player picks a profession directly."
+    },
+    {
+      "id": "resume",
+      "label": "Speed options, resume pending",
+      "doc": "Local v2 is 1. Accept skips the mission dialog and reopens the player wizard. The cancel button is ignored."
+    },
+    {
+      "id": "c-close",
+      "label": "Return value?",
+      "kind": "choice",
+      "doc": "d2_ClearRadioGroup and d2_DestroyForm."
+    },
+    {
+      "id": "accepted",
+      "label": "Returned nonzero",
+      "kind": "final",
+      "doc": "The character is defined and the game can start."
+    },
+    {
+      "id": "cancelled",
+      "label": "Returned 0",
+      "kind": "final",
+      "doc": "The player backed out to the city map."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "speed",
+      "event": "open",
+      "actions": [
+        "again = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "main_GetLanguage",
+        "d2_CreateRadioGroup",
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "The wizard starts with the game speed question.",
+      "src": "0x0053dc20"
+    },
+    {
+      "from": "speed",
+      "to": "mission",
+      "event": "accept",
+      "actions": [
+        "scroll_mode = option == 0 ? 1 : (option == 1 ? 2 : 0)"
+      ],
+      "calls": [
+        "hst_SetHistoryScrollModeFlag",
+        "d2_SelectRadioGroup",
+        "d2_SetFormVisibility",
+        "d2_RunChooseMissionDialog"
+      ],
+      "doc": "The player confirms a game speed and moves on to the mission choice.",
+      "src": "0x0053de0b"
+    },
+    {
+      "from": "speed",
+      "to": "c-close",
+      "event": "click-cancel",
+      "doc": "The player presses the cancel button.",
+      "src": "0x0053ddd1"
+    },
+    {
+      "from": "speed",
+      "to": "c-close",
+      "event": "key-esc",
+      "doc": "The player presses Esc to leave the dialog.",
+      "src": "0x0053dd9f"
+    },
+    {
+      "from": "speed",
+      "to": "c-close",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "0x0053dd9f"
+    },
+    {
+      "from": "mission",
+      "to": "player",
+      "event": "mission-set",
+      "calls": [
+        "cut_PlayEventScript",
+        "cut_WaitForScript",
+        "d2_RunChoosePlayerDialog"
+      ],
+      "doc": "The mission value goes to g_7e242c. Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6.",
+      "src": "0x0053de80"
+    },
+    {
+      "from": "mission",
+      "to": "speed",
+      "event": "mission-back",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player backed out of the mission list.",
+      "src": "0x0053de7a"
+    },
+    {
+      "from": "player",
+      "to": "intro",
+      "event": "player-ok",
+      "actions": [
+        "again = 1"
+      ],
+      "calls": [
+        "d2_RunChooseCharacterIntroDialog"
+      ],
+      "doc": "The player data is complete.",
+      "src": "0x0053def0"
+    },
+    {
+      "from": "player",
+      "to": "mission",
+      "event": "player-back",
+      "actions": [
+        "again = 0"
+      ],
+      "calls": [
+        "cut_PlayEventScript",
+        "cut_WaitForScript",
+        "hst_SetHistoryScrollModeFlag",
+        "d2_RunChooseMissionDialog"
+      ],
+      "doc": "Script Startmenu/A_Stadtwahl.esc plays and retry is set, so the next frame runs the accept path again without input.",
+      "src": "0x0053dec7"
+    },
+    {
+      "from": "intro",
+      "to": "parents",
+      "event": "intro-parents",
+      "calls": [
+        "d2_OpenMessageBox",
+        "d2_RunParentProfessionSelection"
+      ],
+      "doc": "The player wants to choose parents.",
+      "src": "0x0053defd"
+    },
+    {
+      "from": "intro",
+      "to": "profession",
+      "event": "intro-profession",
+      "calls": [
+        "d2_ShowChooseProfessionDialog"
+      ],
+      "doc": "The player wants to pick a profession directly.",
+      "src": "0x0053df33"
+    },
+    {
+      "from": "intro",
+      "to": "resume",
+      "event": "intro-back",
+      "actions": [
+        "again = 0"
+      ],
+      "doc": "The player steps back from the creation mode question.",
+      "src": "0x0053dfac"
+    },
+    {
+      "from": "parents",
+      "to": "accepted",
+      "event": "parents-ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Parents and profession are chosen; the setup is complete.",
+      "src": "0x0053df85"
+    },
+    {
+      "from": "parents",
+      "to": "resume",
+      "event": "parents-back",
+      "calls": [
+        "d3_SelectSceneContext"
+      ],
+      "doc": "again keeps the nonzero player result.",
+      "src": "0x0053df25"
+    },
+    {
+      "from": "profession",
+      "to": "accepted",
+      "event": "profession-ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_GetStatRecord",
+        "gm_FindHeadIconIndex"
+      ],
+      "doc": "The player chose a profession and the new character is complete. The profession stat record is copied to the menu player setup and the head icon is set to patrizier_MANN2 + 0x639.",
+      "src": "0x0053df4a"
+    },
+    {
+      "from": "profession",
+      "to": "mission",
+      "event": "profession-back",
+      "actions": [
+        "again = 0"
+      ],
+      "calls": [
+        "d3_SelectSceneContext",
+        "hst_SetHistoryScrollModeFlag",
+        "d2_RunChooseMissionDialog"
+      ],
+      "doc": "The player backed out of the profession choice, so the wizard starts over at the mission choice. Sets retry like player-back.",
+      "src": "0x0053df96"
+    },
+    {
+      "from": "resume",
+      "to": "player",
+      "event": "accept",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunChoosePlayerDialog"
+      ],
+      "doc": "No script plays on this path.",
+      "src": "0x0053dde1"
+    },
+    {
+      "from": "resume",
+      "to": "c-close",
+      "event": "key-esc",
+      "doc": "The player presses Esc to leave the dialog.",
+      "src": "0x0053dd9f"
+    },
+    {
+      "from": "resume",
+      "to": "c-close",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "0x0053dd9f"
+    },
+    {
+      "from": "c-close",
+      "to": "accepted",
+      "guard": "again",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A complete player record exists, so the wizard reports success.",
+      "src": "0x0053dfea"
+    },
+    {
+      "from": "c-close",
+      "to": "cancelled",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Nothing was completed, so the wizard reports a cancel.",
+      "src": "0x0053e004"
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x0053dc20 and agree with the C body unless a note says otherwise.",
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "Quirk kept from the code: after a failed parent selection the local again is still nonzero, so Esc or a right click in the resume state returns nonzero and sets bit 8 of gm_ClientModeFlags (0x0053df2d, 0x0053dfea).",
+    "The retry paths read d2_CurrentElementId again before the mission dialog opens, so the speed flag is set from whatever control was clicked last.",
+    "GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global (C lines 36 to 77).",
+    "Loop flags 0xc6."
+  ]
+}

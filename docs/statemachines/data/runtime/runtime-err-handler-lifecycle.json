@@ -1,0 +1,188 @@
+{
+  "id": "runtime-err-handler-lifecycle",
+  "title": "Log and error handler lifecycle",
+  "level": 3,
+  "parent": "runtime-engine-lifecycle",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "Start and stop of the Error unit. The handler counts as started while the panic callback pointer is nonzero. The output flag word given at start selects log file, message box, debugger and console output for every later report.",
+  "stateVar": "err_PanicCallback",
+  "sources": [
+    {
+      "function": "InitializeLogAndErrorHandler",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041d6b0",
+      "basis": "source"
+    },
+    {
+      "function": "ShutdownClientLogAndErrorHandler",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041d850",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags_arg",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "values": {
+        "1": "log files",
+        "2": "message boxes",
+        "4": "OutputDebugString",
+        "8": "console",
+        "16": "crash dump lists all frames",
+        "32": "timestamp in log lines"
+      },
+      "doc": "Fourth argument of InitializeLogAndErrorHandler. The client passes 0x10 (main_InitRuntime.c:27)."
+    },
+    {
+      "name": "log_flags",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "err_LogOutputFlags (g_log_mode_flags)."
+    },
+    {
+      "name": "dump_all_frames",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_crash_dump_all_frames = (flags >> 4) & 1."
+    },
+    {
+      "name": "console",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A console was allocated and its output handle stored."
+    },
+    {
+      "name": "logs_checked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Each log file was opened and truncated if larger than 0x10000 bytes."
+    }
+  ],
+  "events": [
+    {
+      "id": "initialize",
+      "label": "InitializeLogAndErrorHandler(panic, crash, hwnd, flags)",
+      "doc": "Called by main_InitRuntime at client start with the engine shutdown routine as panic callback."
+    },
+    {
+      "id": "shutdown",
+      "label": "ShutdownClientLogAndErrorHandler()",
+      "doc": "Called at client exit, and by the window setup code when no Direct3D device could be created."
+    },
+    {
+      "id": "crash",
+      "label": "Unhandled exception",
+      "doc": "The game hits an exception that no code handles and Windows calls the installed filter."
+    }
+  ],
+  "initial": "stopped",
+  "states": [
+    {
+      "id": "stopped",
+      "label": "Not started",
+      "value": "err_PanicCallback == 0",
+      "doc": "Every report function shows the box \"ERROR-Handler has not been started...\" and returns."
+    },
+    {
+      "id": "started",
+      "label": "Started",
+      "value": "err_PanicCallback != 0",
+      "doc": "Reports are routed by runtime-err-report-dispatch. The unhandled exception filter is installed.",
+      "machine": "runtime-err-report-dispatch"
+    },
+    {
+      "id": "crashed",
+      "label": "Crash filter running",
+      "doc": "The game has crashed. The filter writes the crash log and the process ends.",
+      "kind": "final",
+      "machine": "runtime-err-crash-dump"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "started",
+      "to": "crashed",
+      "event": "crash",
+      "calls": [
+        "CrashDumpClientUnhandledExceptionFilter"
+      ],
+      "doc": "The crash filter installed at client start takes over instead of the plain Windows crash handling.",
+      "src": "Error.c:1334"
+    },
+    {
+      "from": "stopped",
+      "to": "started",
+      "event": "initialize",
+      "actions": [
+        "log_flags = flags_arg",
+        "dump_all_frames = (flags_arg >> 4) & 1",
+        "logs_checked = (flags_arg & 1) != 0",
+        "console = (flags_arg & 8) != 0"
+      ],
+      "calls": [
+        "SetUnhandledExceptionFilter",
+        "GetWindowTextA",
+        "GetModuleFileNameA",
+        "AllocConsole",
+        "DispatchLogOutput"
+      ],
+      "doc": "From now on errors are logged and a crash leaves a report. Stores both callbacks, the owner window and the flags, installs CrashDumpClientUnhandledExceptionFilter, derives the log directory from the module path and sends the banner line to every log level.",
+      "src": "Error.c:1329"
+    },
+    {
+      "from": "started",
+      "to": "started",
+      "event": "initialize",
+      "actions": [
+        "log_flags = flags_arg",
+        "dump_all_frames = (flags_arg >> 4) & 1",
+        "logs_checked = (flags_arg & 1) != 0",
+        "console = (flags_arg & 8) != 0"
+      ],
+      "doc": "The function has no started check. A second call overwrites the stored values.",
+      "src": "Error.c:1329"
+    },
+    {
+      "from": "started",
+      "to": "stopped",
+      "event": "shutdown",
+      "actions": [
+        "log_flags = 0",
+        "console = 0"
+      ],
+      "calls": [
+        "DispatchLogOutput",
+        "FreeConsole"
+      ],
+      "doc": "The program ends and errors are no longer logged. Writes \"Error-Handler closed.\" to all 12 log levels, frees the console if flag 8 was set, then clears the panic callback, the owner window and the flags.",
+      "src": "Error.c:1396"
+    },
+    {
+      "from": "stopped",
+      "to": "stopped",
+      "event": "shutdown",
+      "actions": [
+        "log_flags = 0",
+        "console = 0"
+      ],
+      "doc": "No started check. The closing line is dispatched with whatever flags are stored.",
+      "src": "Error.c:1396"
+    }
+  ],
+  "notes": [
+    "Log file table (client, 32 bytes per name, indexed by level bit): 1 _error.log, 2 _ai.log, 4 _sim.log, 8 _dbg.log, 0x10 _script.log, 0x20 _cutscene.log, 0x40 _meister.log, 0x80 _d3.log, 0x100 _stats.log, 0x200 _msx.log, 0x400 ___tracker.log, 0x800 _meister2.log (Error.c:87, Error.c:102).",
+    "SERVER and SERVERDE: three levels 1, 2, 8 with files __server.log, gilde_server.log, __dbg.log, and the functions are named InitializeLogAndErrorHandler and ShutdownLogAndErrorHandler (Error.c:1266, Error.c:1374).",
+    "With the client value 0x10 no report produces output: bits 1, 2, 4 and 8 are clear. Only the crash dump frame option is on.",
+    "The crash callback pointer is not cleared by the shutdown function."
+  ]
+}

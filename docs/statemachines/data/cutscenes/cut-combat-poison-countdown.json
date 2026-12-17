@@ -1,0 +1,164 @@
+{
+  "id": "cut-combat-poison-countdown",
+  "title": "Lingering damage of a fighter",
+  "level": 4,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "A fighter hit by weapon 0x16e keeps losing health for a few intervals. The hosting machine counts them down every 350 ticks. That the weapon is poison is inferred from this effect.",
+  "stateVar": "unit +8",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
+      "function": "cut_UpdateCombatEffects",
+      "module": "GOLDTL",
+      "va": "0x004d0070",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c",
+      "function": "gm_ResolveDuelHit",
+      "module": "GOLDTL",
+      "va": "0x004d4950",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "status",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "values": {
+        "0": "dead",
+        "2": "two intervals left",
+        "3": "three intervals left",
+        "4": "just hit, does not count as a fit fighter",
+        "100": "normal"
+      },
+      "doc": "Status byte +8 of the fighter."
+    },
+    {
+      "name": "hits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "How often the lingering damage was dealt."
+    }
+  ],
+  "events": [
+    {
+      "id": "poisoned",
+      "label": "Hit by weapon 0x16e",
+      "doc": "An enemy wounds the fighter with this weapon."
+    },
+    {
+      "id": "interval",
+      "label": "350 ticks passed",
+      "doc": "The host starts the next interval."
+    }
+  ],
+  "initial": "normal",
+  "states": [
+    {
+      "id": "normal",
+      "label": "Normal",
+      "value": "100",
+      "doc": "The fighter suffers no lingering damage."
+    },
+    {
+      "id": "struck",
+      "label": "Just hit",
+      "value": "4",
+      "doc": "The fighter is so weakened that he does not count when the sides are compared."
+    },
+    {
+      "id": "weakened",
+      "label": "Losing health",
+      "doc": "The worst is over, but health still drops."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "struck",
+      "event": "poisoned",
+      "actions": [
+        "status = 4"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "src": "gm_ResolveDuelHit.c:145",
+      "doc": "The weapon wounds the fighter and its effect begins. A message tells the player."
+    },
+    {
+      "from": "struck",
+      "to": "weakened",
+      "event": "interval",
+      "actions": [
+        "status = 3",
+        "hits++"
+      ],
+      "calls": [
+        "gm_LookupWeaponSpec",
+        "cm_RequestReduceLifespan"
+      ],
+      "src": "0x004d0117",
+      "doc": "The fighter loses health and counts as fit again."
+    },
+    {
+      "from": "weakened",
+      "to": "normal",
+      "event": "interval",
+      "guard": "status == 2",
+      "actions": [
+        "status = 100"
+      ],
+      "src": "0x004d00c2",
+      "doc": "The effect wears off without further damage."
+    },
+    {
+      "from": "weakened",
+      "to": "weakened",
+      "event": "interval",
+      "actions": [
+        "status = status - 1",
+        "hits++"
+      ],
+      "calls": [
+        "gm_LookupWeaponSpec",
+        "cm_RequestReduceLifespan"
+      ],
+      "src": "0x004d0117",
+      "doc": "The fighter loses health once more."
+    },
+    {
+      "from": "struck",
+      "to": "struck",
+      "event": "poisoned",
+      "actions": [
+        "status = 4"
+      ],
+      "src": "gm_ResolveDuelHit.c:145",
+      "doc": "A second hit changes nothing while the first is fresh."
+    },
+    {
+      "from": "weakened",
+      "to": "struck",
+      "event": "poisoned",
+      "actions": [
+        "status = 4"
+      ],
+      "src": "gm_ResolveDuelHit.c:145",
+      "doc": "A second hit starts the effect again."
+    }
+  ],
+  "notes": [
+    "Damage can kill the fighter at any time; that end is handled in duel-hit-resolution and the battle winner check."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "ai-run-bestechung",
+  "title": "Run: Bestechung (bribe)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 9: the character pays a bribe to a person. The money moves at once, the target's opinion of the briber rises by (level + 1) * 4, or * 6 when the briber has flag 0x800, and the briber is marked as having bribed (bit 0x400 of the flags at +0x1e8). A human target gets a news message.",
+  "sources": [
+    {
+      "function": "ai_RunBestechung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c",
+      "module": "GOLDTL",
+      "va": "0x00496ca0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "doc": "Kind of the first order: must be 7, the person to bribe.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 18,
+      "doc": "Kind of the second order: must be 0x12, the amount.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person still exists."
+    },
+    {
+      "name": "bonus",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Briber's flags_1cc bit 0x800: the bribe counts 6 instead of 4 per level."
+    },
+    {
+      "name": "target_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The target is a human player (kind 6 or 7)."
+    },
+    {
+      "name": "favor_factor",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Multiplier used for the favor gain."
+    },
+    {
+      "name": "notified",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A message was posted to the target."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunBestechung()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "bribed",
+      "label": "Bribe paid",
+      "doc": "Money and favor were transferred."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "o1_kind != 7 || o2_kind != 0x12 || !target_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Not a bribe order, or the person is gone.",
+      "src": "ai_RunBestechung.c:27"
+    },
+    {
+      "from": "*",
+      "to": "bribed",
+      "event": "run",
+      "actions": [
+        "ret = 9",
+        "favor_factor = bonus ? 6 : 4",
+        "notified = target_human"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_RequestChangeBits",
+        "he_PostEntityMessage"
+      ],
+      "returns": "9",
+      "doc": "The briber hands over the money. A human player reads who bribed them and how much (text 0x1751).",
+      "src": "ai_RunBestechung.c:37"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "Bits of the word at +0x1e8 are collected in ai-social-cooldown-flags."
+  ]
+}

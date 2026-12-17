@@ -1,0 +1,189 @@
+{
+  "id": "cut-start-scene-cutscene",
+  "title": "Scene cutscene start sequence",
+  "level": 3,
+  "parent": "d3-scene-context",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "cut_StartSceneCutscene loads a cutscene scene into a free context, sets floor detail from the terrain detail option, raises the cutscene depth counter and starts the black fade. Each step event is the next phase of the one call.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/cut_StartSceneCutscene.c",
+      "function": "cut_StartSceneCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e4730",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "skip_mode",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_SkipMode != 0."
+    },
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The loaded scene has a floor (d3_CurrentFloor != 0)."
+    },
+    {
+      "name": "terrain_detail",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "d3_TerrainDetailSetting."
+    },
+    {
+      "name": "render_flags",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Floor renderFlags byte."
+    },
+    {
+      "name": "detail_level",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Level passed to d3_SetFloorDetailLevel."
+    },
+    {
+      "name": "depth",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "cut_SceneCutsceneDepth."
+    },
+    {
+      "name": "ctx_id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "evt_ActiveContextId."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "cut_StartSceneCutscene(sceneName)",
+      "doc": "A scripted cutscene asks to play in the named scene."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The same call continues with its next block; no outside stimulus is involved."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not starting",
+      "doc": "No scene cutscene is being started."
+    },
+    {
+      "id": "loaded",
+      "label": "Scene loaded in a free context",
+      "doc": "The cutscene's own 3D scene sits in a spare context and is the current scene; the town scene is parked."
+    },
+    {
+      "id": "floor",
+      "label": "Floor detail applied",
+      "doc": "The cutscene terrain uses the detail level the player chose in the options."
+    },
+    {
+      "id": "armed",
+      "label": "Cutscene scene armed",
+      "doc": "The cutscene counts as running: the depth counter is raised and the event system is pointed away from the town context."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "start",
+      "guard": "skip_mode",
+      "doc": "The player is skipping cutscenes, so no scene is loaded and nothing is shown.",
+      "src": "cut_StartSceneCutscene.c:42"
+    },
+    {
+      "from": "idle",
+      "to": "loaded",
+      "event": "start",
+      "calls": [
+        "d3_FindFreeSceneContext",
+        "d3_SelectSceneContext",
+        "d3_LoadScene"
+      ],
+      "doc": "The free context s is selected, 'scenes/*<name>' is loaded, then context 0 is selected quietly and s again.",
+      "src": "cut_StartSceneCutscene.c:48"
+    },
+    {
+      "from": "loaded",
+      "to": "floor",
+      "event": "step",
+      "guard": "has_floor",
+      "actions": [
+        "render_flags = terrain_detail == 0 ? ((render_flags & 0xeb) | 8) : ((render_flags & 0xe7) | 4)",
+        "detail_level = terrain_detail == 0 ? 1 : 0"
+      ],
+      "calls": [
+        "d3_SetFloorDetailLevel"
+      ],
+      "doc": "Low terrain detail (option 0) gives the cutscene terrain the coarse mesh, any other setting the fine mesh.",
+      "src": "cut_StartSceneCutscene.c:56"
+    },
+    {
+      "from": "loaded",
+      "to": "armed",
+      "event": "step",
+      "actions": [
+        "ctx_id = -2",
+        "depth++"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d3_ApplySceneLightingPreset"
+      ],
+      "doc": "A cutscene scene without terrain skips the detail step and is armed directly.",
+      "src": "cut_StartSceneCutscene.c:72"
+    },
+    {
+      "from": "floor",
+      "to": "armed",
+      "event": "step",
+      "actions": [
+        "ctx_id = -2",
+        "depth++"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d3_ApplySceneLightingPreset"
+      ],
+      "doc": "The screen surface is cleared when cutscene flag 0x20 at +0x26 is set and the winter lighting preset is applied when gm_GetSeason returns 3.",
+      "src": "cut_StartSceneCutscene.c:72"
+    },
+    {
+      "from": "armed",
+      "to": "idle",
+      "event": "step",
+      "calls": [
+        "d3_PrecacheAllSceneTextures",
+        "d2_ReleaseOverlaySprite",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The scene UI callback at +0x210 of the +0x3c8 block is called with code 4, cut_SceneScriptId takes evt_LastGfxScriptId, textures are precached, the black overlay sprite is released and a fade from 'BLACK' over 0x5a ticks with flags 0xa starts.",
+      "src": "cut_StartSceneCutscene.c:74"
+    }
+  ],
+  "notes": [
+    "cut_SceneCutsceneDepth is decremented in cut_CleanupCutscene.c:69, outside this slice part."
+  ]
+}

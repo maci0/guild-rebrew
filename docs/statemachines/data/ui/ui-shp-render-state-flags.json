@@ -1,0 +1,137 @@
+{
+  "id": "ui-shp-render-state-flags",
+  "title": "Shape renderer state flags",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.",
+  "stateVar": "shp_SuppressDraw, shp_ShapeBlendMode",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/shp_InitRenderState.c",
+      "function": "shp_InitRenderState",
+      "module": "GOLDTL",
+      "va": "0x00477520",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
+      "function": "shp_ShowScaledShapeFromBank",
+      "module": "GOLDTL",
+      "va": "0x00479c30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suppressArg",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "First argument of shp_InitRenderState."
+    },
+    {
+      "name": "blendArg",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Second argument of shp_InitRenderState."
+    },
+    {
+      "name": "blendMode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "shp_ShapeBlendMode."
+    },
+    {
+      "name": "initialized",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Global at 0x7725f4 (GOLDDETL 0x71b914), set to 1 by every call."
+    },
+    {
+      "name": "blits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Draw calls that reached the blitter stage."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "shp_InitRenderState(suppressDraw, blendMode)",
+      "doc": "Code chooses how the following sprites are drawn, or that they are only measured."
+    },
+    {
+      "id": "draw",
+      "label": "shp_ShowScaledShapeFromBank(...)",
+      "doc": "A sprite is drawn, or measured when drawing is suppressed."
+    }
+  ],
+  "initial": "drawing",
+  "states": [
+    {
+      "id": "drawing",
+      "label": "0 Drawing enabled",
+      "value": "0",
+      "doc": "Shape calls put their pictures on the screen. shp_SuppressDraw is 0."
+    },
+    {
+      "id": "suppressed",
+      "label": "1 Drawing suppressed",
+      "value": "1",
+      "doc": "Shape calls draw nothing and only report the size of the picture. shp_SuppressDraw is nonzero."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "suppressed",
+      "event": "init",
+      "guard": "suppressArg",
+      "actions": [
+        "blendMode = blendArg",
+        "initialized = 1"
+      ],
+      "doc": "Also writes the 16 bit mask 0xbdef to 0x100eb6c (GOLDDETL 0xfb66a0). Returns 1.",
+      "src": "shp_InitRenderState.c:55"
+    },
+    {
+      "from": "*",
+      "to": "drawing",
+      "event": "init",
+      "actions": [
+        "blendMode = blendArg",
+        "initialized = 1"
+      ],
+      "src": "shp_InitRenderState.c:55",
+      "doc": "suppressDraw argument 0: drawing is enabled."
+    },
+    {
+      "from": "drawing",
+      "to": "drawing",
+      "event": "draw",
+      "actions": [
+        "blits++"
+      ],
+      "doc": "The draw call goes on to the type switch.",
+      "src": "shp_ShowScaledShapeFromBank.c:30"
+    },
+    {
+      "from": "suppressed",
+      "to": "suppressed",
+      "event": "draw",
+      "doc": "The blit is skipped. Only d2_LastDrawnShapeWidth and Height are written.",
+      "src": "shp_ShowScaledShapeFromBank.c:51"
+    }
+  ],
+  "notes": [
+    "Only one reader of shp_SuppressDraw was read for this machine (shp_ShowScaledShapeFromBank). Other shape draw functions may test the same flag. The readers of shp_ShapeBlendMode were not traced.",
+    "The initial value of shp_SuppressDraw before the first shp_InitRenderState call was not read from the image. The model starts with 0.",
+    "GOLD (0x00479de0) does more: when suppressDraw is 0 it first calls shp_BuildLightTable(0x30), then builds the half-brightness mask from the screen's channel shifts and widths instead of the constant 0xbdef, stores it as a word and as a doubled dword, and formats a debug string. GOLDTL and GOLDDETL use the fixed mask 0xbdef."
+  ]
+}

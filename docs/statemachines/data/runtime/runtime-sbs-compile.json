@@ -1,0 +1,217 @@
+{
+  "id": "runtime-sbs-compile",
+  "title": "Sound sample bank compile",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "sequence",
+  "summary": "sbs_Compile turns the loaded sample bank description into one memory block that the sound code plays from. It drops the previous bank, measures all sample files, allocates the block, writes a directory with one entry per single sample and per sample set and loads every sample file into the block. The file sits under Units/m_alloc by address, it is sound code.",
+  "sources": [
+    {
+      "function": "sbs_Compile",
+      "file": "src/Develop/Units/m_alloc/sbs_Compile.c",
+      "module": "GOLDTL",
+      "va": "0x004248a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_description",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sbs_BankManager is set: a bank description was parsed before."
+    },
+    {
+      "name": "sizes_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sbs_UpdateSampleSizes could measure every sample file."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc returns the block."
+    },
+    {
+      "name": "samples_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Every sample has a known audio format and its file could be read."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0 or -1."
+    },
+    {
+      "name": "bank_ready",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "sb_BankListHead points at a complete bank."
+    }
+  ],
+  "events": [
+    {
+      "id": "compile",
+      "label": "sbs_Compile(language)",
+      "doc": "The sound setup builds the bank for the given language name."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No compile running",
+      "doc": "The sound code uses whatever bank the last compile left."
+    },
+    {
+      "id": "description",
+      "label": "Check the description",
+      "doc": "The previous bank was released. A compile needs a parsed description.",
+      "kind": "choice"
+    },
+    {
+      "id": "measure",
+      "label": "Measure the samples",
+      "doc": "Single samples and sets are counted and each file size is looked up to size the block.",
+      "kind": "choice"
+    },
+    {
+      "id": "allocate",
+      "label": "Allocate the bank block",
+      "doc": "One block takes the 0x144 byte header, the directory with 0x40 bytes per entry and all sample data.",
+      "kind": "choice"
+    },
+    {
+      "id": "load",
+      "label": "Fill directory and load samples",
+      "doc": "Single samples become directory entries of type 1, sets become entries of type 2 with one 12 byte record per member. In file names the text %lang is replaced by the language name.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "description",
+      "event": "compile",
+      "actions": [
+        "bank_ready = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "sb_ReleaseSampleBank"
+      ],
+      "doc": "A compile always starts by dropping the bank in memory.",
+      "src": "0x004248b5"
+    },
+    {
+      "from": "description",
+      "to": "idle",
+      "guard": "!has_description",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "No description was loaded, so there is nothing to compile.",
+      "src": "0x004248c4"
+    },
+    {
+      "from": "description",
+      "to": "measure",
+      "calls": [
+        "sbs_CountRootSamples",
+        "sbs_CountSets",
+        "sbs_UpdateSampleSizes"
+      ],
+      "doc": "The description is walked to count entries and to refresh the sample sizes for the language.",
+      "src": "0x004248e6"
+    },
+    {
+      "from": "measure",
+      "to": "idle",
+      "guard": "!sizes_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "A sample file is missing or unreadable. The compile fails before any memory is taken.",
+      "src": "0x004248f3"
+    },
+    {
+      "from": "measure",
+      "to": "allocate",
+      "calls": [
+        "sbs_CalcCompiledSize",
+        "m_alloc"
+      ],
+      "doc": "The total size is known and the block requested.",
+      "src": "0x004248f4"
+    },
+    {
+      "from": "allocate",
+      "to": "idle",
+      "guard": "!alloc_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No memory for the bank. The function still returns 0, so the caller cannot tell this from success.",
+      "src": "0x00424910"
+    },
+    {
+      "from": "allocate",
+      "to": "load",
+      "calls": [
+        "strncpy"
+      ],
+      "doc": "The header gets the bank name and the entry count, and the memory use counter grows by the block size.",
+      "src": "0x00424901"
+    },
+    {
+      "from": "load",
+      "to": "idle",
+      "guard": "!samples_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "sbs_ExtractBaseName",
+        "sbs_GetAudioFormat",
+        "sbs_ReadSampleFile",
+        "sb_ReleaseSampleBank"
+      ],
+      "doc": "A sample has an unknown audio format or its file cannot be read. The half built bank is released again.",
+      "src": "0x00424dad"
+    },
+    {
+      "from": "load",
+      "to": "idle",
+      "actions": [
+        "ret = 0",
+        "bank_ready = 1"
+      ],
+      "calls": [
+        "sbs_ExtractBaseName",
+        "sbs_GetAudioFormat",
+        "sbs_ReadSampleFile",
+        "sbs_CountSetEntries",
+        "sbs_CalcSetDataSize"
+      ],
+      "doc": "All single samples (loop from 0x00424a29) and all sets (loop from 0x00424bdf) are loaded. The game has its sound effects in memory.",
+      "src": "0x00424dd0"
+    }
+  ],
+  "notes": [
+    "sbs_Compile is SIZE_MISMATCH. Call order, both early returns, the allocation failure path and the final release on -1 were read from the native code at the addresses cited. The C source shows the same structure at sbs_Compile.c:41 to sbs_Compile.c:185.",
+    "Unverified remainder: the offset arithmetic inside the two load loops (0x00424a29 to 0x00424d4b) was read in the C source only.",
+    "The first load loop stops at the first failing sample. The set loop keeps walking sets only while the result is 0 (sbs_Compile.c:114, sbs_Compile.c:123).",
+    "Directory entry layout from the C source: +0 data offset, +4 name (0x32 bytes), +0x36 type, +0x38 and +0x3c cleared."
+  ]
+}

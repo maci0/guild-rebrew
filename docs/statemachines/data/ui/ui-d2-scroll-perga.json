@@ -1,0 +1,124 @@
+{
+  "id": "ui-d2-scroll-perga",
+  "title": "Scroll parchment loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Modal loop around the scrolling parchment (Perga). It creates the parchment, updates it every frame and destroys it after a right click ends the frame loop.",
+  "sources": [
+    {
+      "function": "d2_RunScrollPerga",
+      "file": "src/Develop/Units/d2.v1/d2_RunScrollPerga.c",
+      "module": "GOLDTL",
+      "va": "0x005b4460",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "alive",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The parchment exists (between d2_CreateScrollPerga and d2_DestroyScrollPerga)."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunScrollPerga()",
+      "doc": "The game shows a scrolling parchment text. Which text it carries is set up in d2_CreateScrollPerga and is not visible here."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "scrolling",
+      "label": "Scrolling",
+      "doc": "The parchment is on screen and its text scrolls. Frame mask 0x657c7. d2_UpdateScrollPerga runs every frame."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The parchment is removed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "scrolling",
+      "event": "enter",
+      "actions": [
+        "alive = 1",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunScrollPerga.c:11",
+      "calls": [
+        "d2_CreateScrollPerga"
+      ],
+      "doc": "The parchment is created and starts scrolling."
+    },
+    {
+      "from": "scrolling",
+      "to": "scrolling",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunScrollPerga.c:14",
+      "doc": "The player ends the scroll with the right mouse button."
+    },
+    {
+      "from": "scrolling",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "alive = 0"
+      ],
+      "src": "d2_RunScrollPerga.c:18",
+      "calls": [
+        "d2_DestroyScrollPerga"
+      ],
+      "doc": "The parchment is taken off the screen."
+    },
+    {
+      "from": "scrolling",
+      "to": "scrolling",
+      "event": "frame",
+      "src": "d2_RunScrollPerga.c:13",
+      "calls": [
+        "d2_UpdateScrollPerga"
+      ],
+      "doc": "The text moves on by one frame."
+    }
+  ],
+  "notes": [
+    "Only a GOLDTL address (0x005b4460, RELOC) is recorded for this function."
+  ]
+}

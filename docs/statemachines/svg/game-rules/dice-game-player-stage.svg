@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 795 954" width="795" height="954" role="img" aria-labelledby="t d" data-machine="dice-game-player-stage" data-body="0 74 795 880">
+<title id="t">Dice game player stage</title><desc id="d">Stage of one of the two players in the Wirtshaus (tavern) dice game. gm_ExecuteDiceStage accepts a requested stage only if the pair (current, requested) is one of nine edges in a constant table, then pays the stake, rolls and stores the new stage.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="795" height="954" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · game-rules · 5 states · 14 transitions</text>
+<text class="fa-title" x="24" y="53">Dice game player stage</text>
+<line class="fa-rule" x1="24" y1="66" x2="381.5" y2="66"/><line class="fa-rule" x1="413.5" y1="66" x2="771" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="397.5" cy="66.0" r="7"/><circle cx="397.5" cy="66.0" r="2.4"/><line x1="404.5" y1="66.0" x2="407.5" y2="66.0"/><line x1="402.4" y1="70.9" x2="404.6" y2="73.1"/><line x1="397.5" y1="73.0" x2="397.5" y2="76.0"/><line x1="392.6" y1="70.9" x2="390.4" y2="73.1"/><line x1="390.5" y1="66.0" x2="387.5" y2="66.0"/><line x1="392.6" y1="61.1" x2="390.4" y2="58.9"/><line x1="397.5" y1="59.0" x2="397.5" y2="56.0"/><line x1="402.4" y1="61.1" x2="404.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M597.0,40.0 C597.0,40.0 597.0,62.0 597.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,40.0 C597.0,40.0 597.0,62.0 597.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M597.0,128.0 C597.0,150.0 597.0,173.0 597.0,196.0 C597.0,219.0 597.0,242.0 597.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,128.0 C597.0,150.0 597.0,173.0 597.0,196.0 C597.0,219.0 597.0,242.0 597.0,264.0"/>
+<rect class="fa-lbg" x="516.0" y="172.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="597.0" y="186.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="597.0" y="200.0" text-anchor="middle">[want == 1]</text>
+<text class="fa-ac" x="597.0" y="214.0" text-anchor="middle">/ stake_pot += stake0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M597.0,308.0 C597.0,330.0 597.0,353.0 597.0,376.0 C597.0,399.0 597.0,422.0 597.0,446.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,308.0 C597.0,330.0 597.0,353.0 597.0,376.0 C597.0,399.0 597.0,422.0 597.0,446.0"/>
+<rect class="fa-lbg" x="516.0" y="352.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="597.0" y="366.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="597.0" y="380.0" text-anchor="middle">[want == 2]</text>
+<text class="fa-ac" x="597.0" y="394.0" text-anchor="middle">/ stake_pot += stake1 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M541.0,308.0 C105.0,330.0 105.0,341.0 105.0,352.3 C105.0,363.7 105.0,375.3 105.0,387.0 C105.0,398.7 105.0,410.3 105.0,431.5 C105.0,452.7 105.0,483.3 105.0,504.5 C105.0,525.7 105.0,537.3 105.0,549.0 C105.0,560.7 105.0,572.3 105.0,583.7 C105.0,595.0 105.0,606.0 444.0,630.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M541.0,308.0 C105.0,330.0 105.0,341.0 105.0,352.3 C105.0,363.7 105.0,375.3 105.0,387.0 C105.0,398.7 105.0,410.3 105.0,431.5 C105.0,452.7 105.0,483.3 105.0,504.5 C105.0,525.7 105.0,537.3 105.0,549.0 C105.0,560.7 105.0,572.3 105.0,583.7 C105.0,595.0 105.0,606.0 444.0,630.0"/>
+<rect class="fa-lbg" x="24.0" y="444.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="105.0" y="458.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="105.0" y="472.0" text-anchor="middle">[want == 3]</text>
+<text class="fa-ac" x="105.0" y="486.0" text-anchor="middle">/ stake_pot += stake1 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M652.0,308.0 C729.0,330.0 729.0,341.0 729.0,352.3 C729.0,363.7 729.0,375.3 729.0,387.0 C729.0,398.7 729.0,410.3 729.0,431.5 C729.0,452.7 729.0,483.3 729.0,506.3 C729.0,529.3 729.0,544.7 729.0,560.0 C729.0,575.3 729.0,590.7 729.0,613.7 C729.0,636.7 729.0,667.3 729.0,688.5 C729.0,709.7 729.0,721.3 729.0,733.0 C729.0,744.7 729.0,756.3 729.0,767.7 C729.0,779.0 729.0,790.0 682.0,812.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M652.0,308.0 C729.0,330.0 729.0,341.0 729.0,352.3 C729.0,363.7 729.0,375.3 729.0,387.0 C729.0,398.7 729.0,410.3 729.0,431.5 C729.0,452.7 729.0,483.3 729.0,506.3 C729.0,529.3 729.0,544.7 729.0,560.0 C729.0,575.3 729.0,590.7 729.0,613.7 C729.0,636.7 729.0,667.3 729.0,688.5 C729.0,709.7 729.0,721.3 729.0,733.0 C729.0,744.7 729.0,756.3 729.0,767.7 C729.0,779.0 729.0,790.0 682.0,812.0"/>
+<rect class="fa-lbg" x="686.0" y="536.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="728.5" y="550.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="728.5" y="564.0" text-anchor="middle">[want == 4]</text>
+<text class="fa-ac" x="728.5" y="578.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M486.0,463.6 C476.0,463.6 473.0,465.8 473.0,468.0 C473.0,470.2 476.0,472.4 486.0,472.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M486.0,463.6 C476.0,463.6 473.0,465.8 473.0,468.0 C473.0,470.2 476.0,472.4 486.0,472.4"/>
+<rect class="fa-lbg" x="308.0" y="444.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="389.0" y="458.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="389.0" y="472.0" text-anchor="middle">[want == 2]</text>
+<text class="fa-ac" x="389.0" y="486.0" text-anchor="middle">/ stake_pot += stake1 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M560.0,490.0 C530.0,514.0 530.0,525.0 530.0,534.5 C530.0,544.0 530.0,552.0 530.0,560.0 C530.0,568.0 530.0,576.0 530.0,585.5 C530.0,595.0 530.0,606.0 502.0,630.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M560.0,490.0 C530.0,514.0 530.0,525.0 530.0,534.5 C530.0,544.0 530.0,552.0 530.0,560.0 C530.0,568.0 530.0,576.0 530.0,585.5 C530.0,595.0 530.0,606.0 502.0,630.0"/>
+<rect class="fa-lbg" x="449.0" y="536.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="530.0" y="550.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="530.0" y="564.0" text-anchor="middle">[want == 3]</text>
+<text class="fa-ac" x="530.0" y="578.0" text-anchor="middle">/ stake_pot += stake1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M633.0,490.0 C633.0,514.0 633.0,537.0 633.0,556.2 C633.0,575.3 633.0,590.7 633.0,613.7 C633.0,636.7 633.0,667.3 633.0,690.3 C633.0,713.3 633.0,728.7 633.0,747.8 C633.0,767.0 633.0,790.0 633.0,812.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M633.0,490.0 C633.0,514.0 633.0,537.0 633.0,556.2 C633.0,575.3 633.0,590.7 633.0,613.7 C633.0,636.7 633.0,667.3 633.0,690.3 C633.0,713.3 633.0,728.7 633.0,747.8 C633.0,767.0 633.0,790.0 633.0,812.0"/>
+<rect class="fa-lbg" x="590.0" y="628.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="632.5" y="642.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="632.5" y="656.0" text-anchor="middle">[want == 4]</text>
+<text class="fa-ac" x="632.5" y="670.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M386.0,647.6 C376.0,647.6 373.0,649.8 373.0,652.0 C373.0,654.2 376.0,656.4 386.0,656.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,647.6 C376.0,647.6 373.0,649.8 373.0,652.0 C373.0,654.2 376.0,656.4 386.0,656.4"/>
+<rect class="fa-lbg" x="208.0" y="628.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="289.0" y="642.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="289.0" y="656.0" text-anchor="middle">[want == 3]</text>
+<text class="fa-ac" x="289.0" y="670.0" text-anchor="middle">/ stake_pot += stake1 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M473.0,674.0 C569.0,698.0 569.0,709.0 569.0,718.5 C569.0,728.0 569.0,736.0 569.0,744.0 C569.0,752.0 569.0,760.0 569.0,769.5 C569.0,779.0 569.0,790.0 583.0,812.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M473.0,674.0 C569.0,698.0 569.0,709.0 569.0,718.5 C569.0,728.0 569.0,736.0 569.0,744.0 C569.0,752.0 569.0,760.0 569.0,769.5 C569.0,779.0 569.0,790.0 583.0,812.0"/>
+<rect class="fa-lbg" x="526.0" y="720.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="568.5" y="734.0" text-anchor="middle">execute</text>
+<text class="fa-gd" x="568.5" y="748.0" text-anchor="middle">[want == 4]</text>
+<text class="fa-ac" x="568.5" y="762.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M522.0,98.7 C512.0,98.7 509.0,102.3 509.0,106.0 C509.0,109.7 512.0,113.3 522.0,113.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M522.0,98.7 C512.0,98.7 509.0,102.3 509.0,106.0 C509.0,109.7 512.0,113.3 522.0,113.3"/>
+<rect class="fa-lbg" x="434.0" y="89.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="470.0" y="103.0" text-anchor="middle">execute</text>
+<text class="fa-ac" x="470.0" y="117.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M486.0,278.7 C476.0,278.7 473.0,282.3 473.0,286.0 C473.0,289.7 476.0,293.3 486.0,293.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M486.0,278.7 C476.0,278.7 473.0,282.3 473.0,286.0 C473.0,289.7 476.0,293.3 486.0,293.3"/>
+<rect class="fa-lbg" x="398.0" y="269.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="434.0" y="283.0" text-anchor="middle">execute</text>
+<text class="fa-ac" x="434.0" y="297.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M486.0,454.8 C294.0,454.8 291.0,461.4 291.0,468.0 C291.0,474.6 294.0,481.2 486.0,481.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M486.0,454.8 C294.0,454.8 291.0,461.4 291.0,468.0 C291.0,474.6 294.0,481.2 486.0,481.2"/>
+<rect class="fa-lbg" x="216.0" y="451.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="252.0" y="465.0" text-anchor="middle">execute</text>
+<text class="fa-ac" x="252.0" y="479.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M386.0,638.8 C194.0,638.8 191.0,645.4 191.0,652.0 C191.0,658.6 194.0,665.2 386.0,665.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,638.8 C194.0,638.8 191.0,645.4 191.0,652.0 C191.0,658.6 194.0,665.2 386.0,665.2"/>
+<rect class="fa-lbg" x="116.0" y="635.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="152.0" y="649.0" text-anchor="middle">execute</text>
+<text class="fa-ac" x="152.0" y="663.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M534.0,826.7 C524.0,826.7 521.0,830.3 521.0,834.0 C521.0,837.7 524.0,841.3 534.0,841.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M534.0,826.7 C524.0,826.7 521.0,830.3 521.0,834.0 C521.0,837.7 524.0,841.3 534.0,841.3"/>
+<rect class="fa-lbg" x="446.0" y="817.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="482.0" y="831.0" text-anchor="middle">execute</text>
+<text class="fa-ac" x="482.0" y="845.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<circle class="fa-dot" cx="597" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="st0">
+<rect x="522" y="84" width="150" height="44" rx="22"/>
+<text x="597" y="111" text-anchor="middle">0 Not started</text>
+</g>
+<g class="fa-state" data-id="st1">
+<rect x="486" y="264" width="221" height="44" rx="22"/>
+<text x="596.5" y="291" text-anchor="middle">1 First stake and roll</text>
+</g>
+<g class="fa-state" data-id="st2">
+<rect x="486" y="446" width="221" height="44" rx="22"/>
+<text x="596.5" y="473" text-anchor="middle">2 Stake and roll again</text>
+</g>
+<g class="fa-state" data-id="st3">
+<rect x="386" y="630" width="174" height="44" rx="22"/>
+<text x="473" y="657" text-anchor="middle">3 Stake, no roll</text>
+</g>
+<g class="fa-state" data-id="st4">
+<rect x="534" y="812" width="197" height="44" rx="22"/>
+<text x="632.5" y="839" text-anchor="middle">4 No stake, no roll</text>
+</g>
+</g></svg>

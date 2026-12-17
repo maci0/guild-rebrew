@@ -1,0 +1,168 @@
+{
+  "id": "voice-repeat-timer",
+  "title": "Voice timed repeat",
+  "level": 4,
+  "parent": "voice-playback",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "A voice started with a nonzero loopLimit plays its sample once and is started again repeat_interval ms after the update first saw it finished. repeat_start_tick is 0 until that first update.",
+  "stateVar": "SOUND_VOICE.repeat_start_tick",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
+      "function": "sb_UpdateVoices",
+      "module": "GOLDTL",
+      "va": "0x00422150",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_StartVoice.c",
+      "function": "sb_StartVoice",
+      "module": "GOLDTL",
+      "va": "0x00423670",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "interval",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 1,
+      "doc": "Time between two plays of the sound, in milliseconds (voice->repeat_interval)."
+    },
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Current game clock: gm_GameTicks times 13, in milliseconds."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "loop_count == 1 or one of the flag bits 2, 4, 8 is set."
+    },
+    {
+      "name": "start_tick",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Clock value at which the waiting time began (voice->repeat_start_tick)."
+    },
+    {
+      "name": "loop_count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "voice->loop_count. 0 repeats without limit."
+    },
+    {
+      "name": "restarts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How often the sound has been played again by the timer."
+    }
+  ],
+  "events": [
+    {
+      "id": "sample-done-tick",
+      "label": "sb_UpdateVoices: status is not 4",
+      "doc": "A sound update finds that the sample is no longer playing."
+    },
+    {
+      "id": "started",
+      "label": "sb_StartVoice finished",
+      "doc": "The voice was started again by the game."
+    }
+  ],
+  "initial": "playing",
+  "states": [
+    {
+      "id": "playing",
+      "label": "Sample playing",
+      "doc": "The repeated sound is being heard; the waiting time has not begun. repeat_start_tick was set to 0 by sb_StartVoice."
+    },
+    {
+      "id": "armed",
+      "label": "Interval running",
+      "doc": "The sound has ended and the waiting time until the next repeat runs. repeat_start_tick holds the time of the first update after the sample ended."
+    },
+    {
+      "id": "off",
+      "label": "Repeat off",
+      "doc": "The callback branch of sb_UpdateVoices runs instead."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "playing",
+      "to": "off",
+      "event": "sample-done-tick",
+      "guard": "blocked",
+      "src": "sb_UpdateVoices.c:94",
+      "doc": "The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead."
+    },
+    {
+      "from": "playing",
+      "to": "armed",
+      "event": "sample-done-tick",
+      "actions": [
+        "start_tick = now"
+      ],
+      "src": "sb_UpdateVoices.c:91",
+      "doc": "The sound finished and is set to repeat. The waiting time starts now."
+    },
+    {
+      "from": "armed",
+      "to": "off",
+      "event": "sample-done-tick",
+      "guard": "blocked",
+      "src": "sb_UpdateVoices.c:94",
+      "doc": "The voice was stopped while it waited for its repeat. The repeat is cancelled."
+    },
+    {
+      "from": "armed",
+      "to": "playing",
+      "event": "sample-done-tick",
+      "guard": "start_tick + interval < now",
+      "actions": [
+        "loop_count = loop_count != 0 ? loop_count - 1 : 0",
+        "start_tick = 0",
+        "restarts++"
+      ],
+      "calls": [
+        "sb_StartVoice"
+      ],
+      "doc": "The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1.",
+      "src": "sb_UpdateVoices.c:85"
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "sample-done-tick",
+      "src": "sb_UpdateVoices.c:82",
+      "doc": "The waiting time between two plays is not over yet."
+    },
+    {
+      "from": "off",
+      "to": "playing",
+      "event": "started",
+      "actions": [
+        "start_tick = 0"
+      ],
+      "src": "sb_StartVoice.c:92",
+      "doc": "A new start of the voice arms the repeat logic again."
+    }
+  ],
+  "notes": [
+    "loop_count counts down to 1, at which point the repeat stops. A loop_count of 0 is never decremented and repeats forever.",
+    "A voice with flag bit 4 gets repeat_interval 0 from sb_StartVoice, so it never repeats this way.",
+    "The comparison is unsigned in the code."
+  ]
+}

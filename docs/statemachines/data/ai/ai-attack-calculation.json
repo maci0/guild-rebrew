@@ -1,0 +1,323 @@
+{
+  "id": "ai-attack-calculation",
+  "title": "Attack calculation of a guard master (ai_CalcAngriff)",
+  "level": 4,
+  "parent": "ai-wache-duty",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "ai_CalcAngriff prepares and launches a raid on a rival building over several calls. The master keeps one target (ai_target_entity_id). It first sends up to eight men to spy on it (Gebaeude-Spionage, action 0x40). Once a spy report on the target exists in the guard house and is good enough, and at least three men are free, it sends the attack (action 0x49) and forgets the target.",
+  "stateVar": "meister->ai_target_entity_id",
+  "sources": [
+    {
+      "function": "ai_CalcAngriff",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c",
+      "module": "GOLDTL",
+      "va": "0x00480c60",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The stored target still exists and does not belong to the attacker's own owner."
+    },
+    {
+      "name": "candidate",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The scan of all 256 buildings found a rival building."
+    },
+    {
+      "name": "report",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The guard house holds an object of type 0xca whose field +0x2a is the target: a spy report."
+    },
+    {
+      "name": "report_good",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The report's quality byte (+0x37) is at least 50 plus a random 0..49."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The guard house already runs a building spy mission (0x40), burglary (0x3f) or attack (0x49) against this target."
+    },
+    {
+      "name": "men",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Free men passed in by the caller.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action kind sent: 0x40 spy, 0x49 attack, 0 none.",
+      "values": {
+        "0": "none",
+        "64": "0x40 spy on building",
+        "73": "0x49 attack building"
+      }
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the master's men are committed to the target (the caller then skips its other duties)."
+    }
+  ],
+  "events": [
+    {
+      "id": "calc",
+      "label": "ai_CalcAngriff(meister, men)",
+      "doc": "The guard master considers an attack."
+    }
+  ],
+  "initial": "no-target",
+  "states": [
+    {
+      "id": "no-target",
+      "label": "No target",
+      "doc": "The guard master has no building in mind to raid. ai_target_entity_id is -1, and the next calculation looks for a rival building."
+    },
+    {
+      "id": "targeted",
+      "label": "Target chosen",
+      "doc": "A rival building is stored as target; nothing has been sent yet or the last spy mission did not deliver a good report."
+    },
+    {
+      "id": "spying",
+      "label": "Spies under way",
+      "doc": "Action 0x40 runs against the target."
+    },
+    {
+      "id": "attacking",
+      "label": "Attack launched",
+      "doc": "Action 0x49 was sent. The target id is cleared, so the next calculation picks a new one."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "targeted",
+      "to": "no-target",
+      "event": "calc",
+      "guard": "!target_valid",
+      "actions": [
+        "msg = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "doc": "The target was torn down or now belongs to the attacker's own owner; it is dropped and a new one is chosen in the same call.",
+      "src": "0x00480c9c"
+    },
+    {
+      "from": "spying",
+      "to": "no-target",
+      "event": "calc",
+      "guard": "!target_valid",
+      "actions": [
+        "msg = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "doc": "The target vanished while spies were out.",
+      "src": "0x00480c9c"
+    },
+    {
+      "from": "no-target",
+      "to": "no-target",
+      "event": "calc",
+      "guard": "!candidate",
+      "actions": [
+        "msg = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "he_HasNoActiveAction0x62"
+      ],
+      "returns": "0",
+      "doc": "No rival building qualifies. Only owned, enabled buildings of type category 0x13, 4 or 0x10 that are not the town's and not already under action 0x62 are considered.",
+      "src": "0x00480f44"
+    },
+    {
+      "from": "no-target",
+      "to": "targeted",
+      "event": "calc",
+      "actions": [
+        "msg = 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_PosToStatsGrid",
+        "gm_GetBuildingProtLevel",
+        "gm_RandomMod",
+        "gm_CalcOwnerAndStockValue"
+      ],
+      "returns": "1",
+      "doc": "The most attractive rival building becomes the target. Attractive means: low protection level, a quarter with low values on the crime grid, and a rich owner with full stores; a random factor is mixed in.",
+      "src": "0x00480eb5"
+    },
+    {
+      "from": "targeted",
+      "to": "spying",
+      "event": "calc",
+      "guard": "(!report || !report_good) && !busy",
+      "actions": [
+        "msg = 0x40",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "he_StartHandlungSearch",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "1",
+      "doc": "There is no usable spy report and no mission is running: up to eight free men are sent to spy ('spioniert bei').",
+      "src": "0x00481058"
+    },
+    {
+      "from": "targeted",
+      "to": "targeted",
+      "event": "calc",
+      "guard": "busy",
+      "actions": [
+        "msg = 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "1",
+      "doc": "A mission against the target is already running ('hat schon eine Spionage laufen'); the master waits.",
+      "src": "0x0048138d"
+    },
+    {
+      "from": "spying",
+      "to": "spying",
+      "event": "calc",
+      "guard": "busy",
+      "actions": [
+        "msg = 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "1",
+      "doc": "The spies are still out, or the earlier mission is not finished ('hat aber noch eine Spionage nicht beendet').",
+      "src": "0x0048138d"
+    },
+    {
+      "from": "spying",
+      "to": "spying",
+      "event": "calc",
+      "guard": "!report || !report_good",
+      "actions": [
+        "msg = 0x40",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "1",
+      "doc": "The spies are back but the report is missing or too poor: they are sent again.",
+      "src": "0x00481058"
+    },
+    {
+      "from": "spying",
+      "to": "spying",
+      "event": "calc",
+      "guard": "men < 3",
+      "actions": [
+        "msg = 0",
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The report is good but fewer than three men are free; the attack has to wait.",
+      "src": "0x0048117e"
+    },
+    {
+      "from": "targeted",
+      "to": "targeted",
+      "event": "calc",
+      "guard": "men < 3",
+      "actions": [
+        "msg = 0",
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A good report exists but fewer than three men are free.",
+      "src": "0x0048117e"
+    },
+    {
+      "from": "spying",
+      "to": "attacking",
+      "event": "calc",
+      "actions": [
+        "msg = 0x49",
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "1",
+      "doc": "Good report, enough men, nothing else running: up to eight men attack the building ('greift an').",
+      "src": "0x00481260"
+    },
+    {
+      "from": "targeted",
+      "to": "attacking",
+      "event": "calc",
+      "actions": [
+        "msg = 0x49",
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "1",
+      "doc": "A good report from an earlier mission is still there: the attack starts at once.",
+      "src": "0x00481260"
+    },
+    {
+      "from": "attacking",
+      "to": "no-target",
+      "event": "calc",
+      "actions": [
+        "msg = 0",
+        "ret = 0"
+      ],
+      "doc": "The target was cleared when the attack was sent.",
+      "src": "0x00481345"
+    }
+  ],
+  "notes": [
+    "ai_CalcAngriff is SIZE_MISMATCH (GOLDTL 0x00480c60, 1861 bytes). The whole native body was read and agrees with the C: scoring, report quality test (byte +0x37 below gm_RandomMod(50) + 50 means spy again), limits of 8 and 3 men, message kinds and the places that write ai_target_entity_id (0x00480f06 sets it, 0x0048134d clears it).",
+    "When no rival building qualifies at all, the original reads the id through a null pointer at 0x00480f06 and would crash. A town normally has rival buildings, so the case stays hidden. The model shows it as 'no target'.",
+    "After choosing a new target the function continues in the same call with the report test; the model stops at 'targeted' and needs a second event for the spy mission.",
+    "The attack is only sent, and the target only cleared, when at least one man was found. Otherwise the function returns 1 without a message (0x00481395).",
+    "Action 0x62, whose targets are skipped in the scan, is HE_SCHUTZGELD (protection money). he_HasNoActiveAction0x62 rejects a building while such an action names it (+0xb0) and its field +0xb8 is 1."
+  ]
+}

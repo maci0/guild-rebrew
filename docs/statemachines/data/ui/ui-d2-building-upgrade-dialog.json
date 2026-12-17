@@ -1,0 +1,324 @@
+{
+  "id": "ui-d2-building-upgrade-dialog",
+  "title": "Building upgrade request",
+  "level": 2,
+  "parent": "map-ui-residence",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Check chain for upgrading a Gebaeude (building) to its next level. Each failed check ends with a message box; a confirmed and affordable upgrade sends the building_upgrade request.",
+  "sources": [
+    {
+      "function": "d2_RunBuildingUpgradeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c30e0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "at_max_level",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Prototype level >= level limit."
+    },
+    {
+      "name": "all_controllable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable. Skips the build permission check."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "gm_GetBuildingTypeCategory(type)."
+    },
+    {
+      "name": "can_build",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanBuildBuildingType(type + 1, local player) == 1."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Bauplatz (building site) prefix of type + 1 matches the site of this building."
+    },
+    {
+      "name": "confirm",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Answer to the cost message box (text 0x17d5, style 0x11)."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock (kinds other than 3 and 5) or d2_CheckFundsAndNotify (kinds 3 and 5)."
+    },
+    {
+      "name": "slot_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SearchTable67(building id) is nonzero and state flag 0x400 is clear."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind 5 only: gm_FindBuildingTreasury found an entity."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The upgrade request (message type 0x1e) was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunBuildingUpgradeDialog(building)",
+      "doc": "The game calls this function."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-level",
+      "label": "Level limit?",
+      "kind": "choice",
+      "doc": "Checks whether the building can grow any further."
+    },
+    {
+      "id": "c-permit",
+      "label": "May build next level?",
+      "kind": "choice",
+      "doc": "Checks whether the player has the rank or title for the bigger building."
+    },
+    {
+      "id": "c-site",
+      "label": "Site fits?",
+      "kind": "choice",
+      "doc": "Checks whether the plot is large enough for the bigger building."
+    },
+    {
+      "id": "c-kind",
+      "label": "Who pays?",
+      "kind": "choice",
+      "doc": "Cost is gm_GetTypeProductValue(type + 1) * 0.3."
+    },
+    {
+      "id": "c-own",
+      "label": "Player pays",
+      "kind": "choice",
+      "doc": "A private building: the player pays out of pocket."
+    },
+    {
+      "id": "c-public",
+      "label": "Guild or treasury pays",
+      "kind": "choice",
+      "doc": "A guild house or public building: its own funds pay."
+    },
+    {
+      "id": "max-level",
+      "label": "Refused: level limit",
+      "kind": "final",
+      "doc": "Message 0x17d7."
+    },
+    {
+      "id": "no-permit",
+      "label": "Refused: not allowed",
+      "kind": "final",
+      "doc": "Message 0x17d6 for kinds 1, 4 and 8, otherwise 0x17d9."
+    },
+    {
+      "id": "bad-site",
+      "label": "Refused: site too small",
+      "kind": "final",
+      "doc": "Message 0x17d8."
+    },
+    {
+      "id": "aborted",
+      "label": "No request",
+      "kind": "final",
+      "doc": "Declined, not affordable or building busy."
+    },
+    {
+      "id": "requested",
+      "label": "Upgrade requested",
+      "kind": "final",
+      "doc": "The upgrade order went to the server and the money was taken."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-level",
+      "event": "open",
+      "actions": [
+        "sent = 0"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "0x005c30e0"
+    },
+    {
+      "from": "c-level",
+      "to": "max-level",
+      "guard": "at_max_level",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The building is already at its highest level.",
+      "src": "0x005c3114"
+    },
+    {
+      "from": "c-level",
+      "to": "c-site",
+      "guard": "all_controllable",
+      "calls": [
+        "gm_GetBuildingTypeCategory"
+      ],
+      "doc": "Cheat or debug mode controls everything, so the permission check is skipped.",
+      "src": "0x005c315d"
+    },
+    {
+      "from": "c-level",
+      "to": "c-permit",
+      "calls": [
+        "gm_GetBuildingTypeCategory"
+      ],
+      "doc": "The normal case: the permission for the next level is checked.",
+      "src": "0x005c314c"
+    },
+    {
+      "from": "c-permit",
+      "to": "no-permit",
+      "guard": "!can_build",
+      "calls": [
+        "gm_CanBuildBuildingType",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player may not build the next level yet.",
+      "src": "0x005c3182"
+    },
+    {
+      "from": "c-permit",
+      "to": "c-site",
+      "doc": "The player is allowed to build the next level.",
+      "src": "0x005c318d"
+    },
+    {
+      "from": "c-site",
+      "to": "bad-site",
+      "guard": "!site_ok",
+      "calls": [
+        "lc_GetGebaeudeBauplatz",
+        "lc_GetBauplatzPrefix",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The plot does not fit the bigger building.",
+      "src": "0x005c3212"
+    },
+    {
+      "from": "c-site",
+      "to": "c-kind",
+      "calls": [
+        "gm_GetTypeProductValue",
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The plot fits, so the price is worked out and shown.",
+      "src": "0x005c3302"
+    },
+    {
+      "from": "c-kind",
+      "to": "c-public",
+      "guard": "kind == 3 || kind == 5",
+      "doc": "Guild houses and public buildings are paid from their own funds.",
+      "src": "0x005c3348"
+    },
+    {
+      "from": "c-kind",
+      "to": "c-own",
+      "doc": "All other buildings are paid by the player.",
+      "src": "0x005c3364"
+    },
+    {
+      "from": "c-own",
+      "to": "requested",
+      "guard": "confirm && can_pay && slot_ok",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "gm_CheckEntityStock",
+        "gm_SearchTable67",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "Credits move from the local player. A final message box (text 0x17da, style 4) confirms.",
+      "src": "0x005c33c0"
+    },
+    {
+      "from": "c-own",
+      "to": "aborted",
+      "doc": "The player declined, cannot pay, or the building is already being changed.",
+      "src": "0x005c336e"
+    },
+    {
+      "from": "c-public",
+      "to": "requested",
+      "guard": "confirm && can_pay && (kind == 3 || treasury)",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "gm_GetGuildHall",
+        "gm_QueryEntities",
+        "gm_FindBuildingTreasury",
+        "d2_ShowModalMessageBox",
+        "d2_CheckFundsAndNotify",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "Kind 3 pays from the guild hall entity, kind 5 from the building treasury. No closing message box on this path.",
+      "src": "0x005c352f"
+    },
+    {
+      "from": "c-public",
+      "to": "aborted",
+      "doc": "The player declined or the paying fund is missing or too small.",
+      "src": "0x005c3506"
+    }
+  ],
+  "notes": [
+    "Status NEAR_MATCHING in all three editions. The transitions were read from GoldTL 0x005c30e0 and agree with the C body.",
+    "This function has no frame loop of its own. Every dialog in it is a d2_ShowModalMessageBox call.",
+    "For kind 3 the native code does not test the queried guild hall entity for null before d2_CheckFundsAndNotify (0x005c34e0)."
+  ]
+}

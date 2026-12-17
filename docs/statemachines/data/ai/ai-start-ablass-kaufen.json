@@ -1,0 +1,311 @@
+{
+  "id": "ai-start-ablass-kaufen",
+  "title": "AI method 0x26 Ablass Kaufen (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x26: buy an indulgence (Ablass) at a church to clear crimes. It runs only in the time slot derived from the entity id, needs enough crime severity and a church owned by someone else, and pays either money or action points.",
+  "sources": [
+    {
+      "function": "ai_StartAblassKaufen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartAblassKaufen.c",
+      "module": "GOLDTL",
+      "va": "0x0049c310",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "slot_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "(entity id & 3) == game time % 4 and (entity id & 7) == game hour % 8."
+    },
+    {
+      "name": "severity",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "doc": "gm_SumStraftatSeverity(entity id)."
+    },
+    {
+      "name": "crimes",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "gm_CountStraftatenForEntity(entity id)."
+    },
+    {
+      "name": "rnd8",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "gm_RandomMod(8)."
+    },
+    {
+      "name": "churches",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a (at most 8 are kept)."
+    },
+    {
+      "name": "x194",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Action points of the actor (field +0x194). Below 4 selects the money path."
+    },
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 3200,
+      "doc": "Money path: clamp(severity * (200 - favor) * 0.01 * wealth * 0.005 * 0.01, 3200, 320000), halved when special object 0x2c6 is active."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "pay_kind",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "18": "0x12 money",
+        "15": "0xf action points"
+      },
+      "doc": "Byte written to *kind."
+    },
+    {
+      "name": "price",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to out+0x10."
+    },
+    {
+      "name": "cleared",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to out+0x14 (float): crimes to clear."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartAblassKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartAblassKaufen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-slot",
+      "label": "Top-level and own time slot?",
+      "kind": "choice",
+      "doc": "Each entity may think about indulgences only in the time slot given by its entity id, which spreads the purchases over the day."
+    },
+    {
+      "id": "c-severity",
+      "label": "Crime severity high enough?",
+      "kind": "choice",
+      "doc": "The actor only cares once its crimes weigh at least 8 to 15 severity points (random threshold)."
+    },
+    {
+      "id": "c-church",
+      "label": "Foreign church available?",
+      "kind": "choice",
+      "doc": "The indulgence is bought at a church (building category 7) owned by someone else."
+    },
+    {
+      "id": "c-path",
+      "label": "Pay with money or action points?",
+      "kind": "choice",
+      "doc": "An actor with fewer than 4 action points (+0x194) pays in money, others pay in action points (pay kind 0xf)."
+    },
+    {
+      "id": "c-afford",
+      "label": "Amount within 44% of funds?",
+      "kind": "choice",
+      "doc": "The money price grows with crime severity, the actor's wealth and how little the church owner likes the actor. The actor spends at most 44% of its funds."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x26)",
+      "value": "0x26",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-slot",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAblassKaufen.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-slot",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAblassKaufen.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-slot",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAblassKaufen.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-slot",
+      "to": "rejected",
+      "guard": "busy != 0 || !slot_match",
+      "returns": "0",
+      "src": "ai_StartAblassKaufen.c:36",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slot",
+      "to": "c-severity",
+      "src": "ai_StartAblassKaufen.c:36",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-severity",
+      "to": "rejected",
+      "guard": "rnd8 + 8 > severity",
+      "calls": [
+        "gm_SumStraftatSeverity",
+        "gm_CountStraftatenForEntity",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartAblassKaufen.c:40",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-severity",
+      "to": "c-church",
+      "src": "ai_StartAblassKaufen.c:40",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-church",
+      "to": "rejected",
+      "guard": "churches == 0",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
+      ],
+      "returns": "0",
+      "src": "ai_StartAblassKaufen.c:52",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-church",
+      "to": "c-path",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "A random church from the list becomes the target.",
+      "src": "ai_StartAblassKaufen.c:53"
+    },
+    {
+      "from": "c-path",
+      "to": "c-afford",
+      "guard": "x194 < 4",
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gm_CalcPersonWealth",
+        "gm_CalcEntityFavor",
+        "gm_HasActiveSpecialObject"
+      ],
+      "src": "ai_StartAblassKaufen.c:55",
+      "doc": "The actor is short of points and has to pay with money."
+    },
+    {
+      "from": "c-path",
+      "to": "selected",
+      "actions": [
+        "price = (x194 / 2 + ((x194 / 2) & 1)) / 2 > crimes ? crimes * 2 : x194 / 2 + ((x194 / 2) & 1)",
+        "cleared = min((x194 / 2 + ((x194 / 2) & 1)) / 2, crimes)",
+        "pay_kind = 0xf",
+        "ret = 0x26"
+      ],
+      "returns": "0x26",
+      "doc": "h = action points (+0x194) / 2 rounded up to even; clears h / 2 crimes, capped at the crime count.",
+      "src": "ai_StartAblassKaufen.c:79"
+    },
+    {
+      "from": "c-afford",
+      "to": "rejected",
+      "guard": "amount > funds * 44 / 100",
+      "returns": "0",
+      "src": "ai_StartAblassKaufen.c:66",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-afford",
+      "to": "selected",
+      "actions": [
+        "price = amount",
+        "cleared = max(crimes, 1)",
+        "pay_kind = 0x12",
+        "ret = 0x26"
+      ],
+      "returns": "0x26",
+      "src": "ai_StartAblassKaufen.c:70",
+      "doc": "The price is acceptable: the actor will buy the indulgence with money and have its crimes cleared."
+    }
+  ],
+  "notes": [
+    "ai_StartAblassKaufen exists in GOLDTL and GOLDDETL. The run callback ai_RunAblassKaufen is outside this slice part."
+  ]
+}

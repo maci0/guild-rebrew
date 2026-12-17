@@ -1,0 +1,82 @@
+{
+  "id": "ui-d2-message-box-active-lock",
+  "title": "Message box reentry lock",
+  "level": 4,
+  "parent": "ui-d2-message-box",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "The global d2_RunMsgBoxActiveLock. d2_RunMessageBox sets it after loading its form and clears it when its loop ends. A call made while it is set returns 0 at once.",
+  "stateVar": "d2_RunMsgBoxActiveLock",
+  "sources": [
+    {
+      "function": "d2_RunMessageBox",
+      "file": "src/Develop/Units/d2.v1/d2_RunMessageBox.c",
+      "module": "GOLDTL",
+      "va": "0x00526660",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "refused",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Calls refused while the lock was held."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "d2_RunMessageBox called",
+      "doc": "Any game code asks for a message box."
+    },
+    {
+      "id": "loop-end",
+      "label": "Box loop ends",
+      "doc": "The frame loop of the open box ends."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 free",
+      "value": "0",
+      "doc": "No message box is on screen."
+    },
+    {
+      "id": "held",
+      "label": "1 held",
+      "value": "1",
+      "doc": "A message box is on screen and owns the lock."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "held",
+      "event": "call",
+      "src": "d2_RunMessageBox.c:80",
+      "doc": "A message box opens and takes the lock."
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "call",
+      "actions": [
+        "refused++"
+      ],
+      "src": "d2_RunMessageBox.c:59",
+      "doc": "A second message box is requested while one is open. It is refused and counted."
+    },
+    {
+      "from": "held",
+      "to": "free",
+      "event": "loop-end",
+      "src": "d2_RunMessageBox.c:129",
+      "doc": "The open message box closes and releases the lock."
+    }
+  ]
+}

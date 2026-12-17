@@ -1,0 +1,104 @@
+{
+  "id": "action-0x42-random-event",
+  "title": "Action 0x42 (HE_RANDOM_EVENT) delayed entity message",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:59. The single dispatch delivers the entity message stored in the payload at +0xac with gm_DispatchEntityMessage, unless the owner became invalid, and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x42EntityMsg.c",
+      "function": "he_RunAction0x42EntityMsg",
+      "module": "GOLDTL",
+      "va": "0x0054d810",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x42EntityMsg.c",
+      "function": "he_StartRandomEvent",
+      "module": "GOLDTL",
+      "va": "0x0054d7b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "dispatched",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after gm_DispatchEntityMessage ran."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Scheduled",
+      "value": "0",
+      "doc": "due hour = 10 + gm_RandomMod(10), minute = gm_RandomMod(59)."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character the event belongs to no longer exists, so its message is never delivered. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The event message was delivered or dropped. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "dispatched = 1"
+      ],
+      "calls": [
+        "gm_DispatchEntityMessage",
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x42EntityMsg.c:11",
+      "doc": "The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed."
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x42 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x42EntityMsg.c:13",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "State -1 also dispatches the message (only -2 is tested)."
+  ]
+}

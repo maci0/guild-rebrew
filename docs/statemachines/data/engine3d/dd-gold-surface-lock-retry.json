@@ -1,0 +1,121 @@
+{
+  "id": "dd-gold-surface-lock-retry",
+  "title": "Surface lock with lost surface recovery (GOLD)",
+  "level": 4,
+  "parent": "dd-gold-drawing-buffer",
+  "subsystem": "engine3d",
+  "kind": "protocol",
+  "summary": "d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_LockSurface.c",
+      "function": "d3_LockSurface",
+      "module": "GOLD",
+      "va": "0x0041de30",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hr",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "ok",
+        "1": "0x887601c2 surface lost",
+        "2": "any other error"
+      },
+      "doc": "Result of IDirectDrawSurface::Lock."
+    },
+    {
+      "name": "restore_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Restore (vtable +0x6c) returned 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "lock-result",
+      "label": "Lock returns",
+      "doc": "DirectDraw answered one Lock call."
+    },
+    {
+      "id": "restore-result",
+      "label": "Restore returns",
+      "doc": "DirectDraw answered the Restore call for a lost surface."
+    }
+  ],
+  "initial": "trying",
+  "states": [
+    {
+      "id": "trying",
+      "label": "Lock requested",
+      "doc": "Lock is called with flags 0x801 added to the caller's flags and a 0x7c byte surface description."
+    },
+    {
+      "id": "restoring",
+      "label": "Restoring a lost surface",
+      "doc": "Windows took the video memory away; the surface is asked to reallocate it."
+    },
+    {
+      "id": "locked",
+      "label": "Locked",
+      "kind": "final",
+      "doc": "The pixel pointer is returned and bit depth, bytes per pixel, pitch and row step globals describe the surface."
+    },
+    {
+      "id": "failed",
+      "label": "Failed",
+      "kind": "final",
+      "doc": "The function returns 0 and the caller cannot draw on this surface now."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "trying",
+      "to": "locked",
+      "event": "lock-result",
+      "guard": "hr == 0",
+      "doc": "The picture memory is open and the game can draw into it.",
+      "src": "d3_LockSurface.c:33"
+    },
+    {
+      "from": "trying",
+      "to": "restoring",
+      "event": "lock-result",
+      "guard": "hr == 1",
+      "doc": "Result 0x887601c2 means the surface was lost, which can be repaired.",
+      "src": "d3_LockSurface.c:36"
+    },
+    {
+      "from": "trying",
+      "to": "failed",
+      "event": "lock-result",
+      "doc": "Any other error ends the attempt.",
+      "src": "d3_LockSurface.c:37"
+    },
+    {
+      "from": "restoring",
+      "to": "trying",
+      "event": "restore-result",
+      "guard": "restore_ok",
+      "doc": "The surface has memory again, so the lock is repeated.",
+      "src": "d3_LockSurface.c:36"
+    },
+    {
+      "from": "restoring",
+      "to": "failed",
+      "event": "restore-result",
+      "doc": "The surface cannot be restored yet, typically while the game is still in the background.",
+      "src": "d3_LockSurface.c:37"
+    }
+  ],
+  "notes": [
+    "In the DirectDraw headers 0x887601c2 is DDERR_SURFACELOST, and flags 0x801 are DDLOCK_WAIT with DDLOCK_NOSYSLOCK. The source does not name them.",
+    "dd_FillSurfaceRect in the same file uses the same loop around Blt (flags 0x1000400) but ignores the Restore result."
+  ]
+}

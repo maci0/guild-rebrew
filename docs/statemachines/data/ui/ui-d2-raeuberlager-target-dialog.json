@@ -1,0 +1,271 @@
+{
+  "id": "ui-d2-raeuberlager-target-dialog",
+  "title": "Raeuberlager (robber camp) Schutzgeld order dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "The player sends a man from the robber camp to demand Schutzgeld (protection money) from a building. Modal confirm dialog (form LOCATIONS\\RAEUBERLAGER\\STANDARD) that starts action 0x62, HE_SCHUTZGELD. Four prechecks can end it early, three of them with a message box. In the loop the first list item sends the action packet and closes, the second item or a right click closes without sending.",
+  "sources": [
+    {
+      "function": "d2_RunRaeuberlagerTargetDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunRaeuberlagerTargetDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0059d380",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_object",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The object argument is not null."
+    },
+    {
+      "name": "already_targeted",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A running action of type 0x62 has field +0xb0 equal to object+1 (the target id)."
+    },
+    {
+      "name": "any_slot_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one of the 0x300 entity records has a nonzero byte at unk_17c[12]."
+    },
+    {
+      "name": "action_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAction0x62(object) is nonzero: no action 0x62 on this building has its answer field +0xb8 at 1."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "text 0x1a91",
+        "2": "g_14abd04 text",
+        "3": "text 0x1a89"
+      },
+      "doc": "Message box shown by a failed precheck."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The type 0x62 packet was sent with cm_SendCopyEntityData."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRaeuberlagerTargetDialog(unusedFlags, object)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's usual way to back out of a dialog."
+    },
+    {
+      "id": "click-item1",
+      "label": "First list item pressed",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is item1."
+    },
+    {
+      "id": "click-item2",
+      "label": "Second list item pressed",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is item2."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "Before the dialog opens the game checks that the order makes sense. Each failed check tells the player why in a message box."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The dialog is on screen and waits for the player's choice. Frame mask 0x677c7. Text 0x1a8b fills the list, d2_DialogButtonAction starts at -1."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller. d2_DestroyForm. The function always returns 0."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The dialog never appeared because a precondition failed. No form was loaded. Returns 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "msgbox = 0",
+        "sent = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:74",
+      "doc": "The player picked a building to demand Schutzgeld (protection money) from, action 0x62. The source comment calls it the Jahrmarkt (fair) dialog, which does not fit."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!has_object",
+      "src": "d2_RunRaeuberlagerTargetDialog.c:75",
+      "doc": "No target object was passed, so there is nothing to ask."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "already_targeted",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:81",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Somebody already demands protection money from this building. The player is told so (text 0x1a91) and nothing opens."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!any_slot_flag",
+      "actions": [
+        "msgbox = 2"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:92",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No entity record in the whole table carries the required marker byte, so the action has nobody to act on. A fixed message is shown. What the marker stands for is unknown."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!action_free",
+      "actions": [
+        "msgbox = 3"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:97",
+      "calls": [
+        "he_HasNoActiveAction0x62",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The target already pays protection money: a running action 0x62 has the answer field +0xb8 at 1. The player is told so (text 0x1a89)."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "d2_RunRaeuberlagerTargetDialog.c:100",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "All checks passed. The player sees a two entry dialog: demand the money, or cancel."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:110",
+      "doc": "The player backs out with the right mouse button. Nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-item1",
+      "actions": [
+        "sent = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:116",
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "cm_SendCopyEntityData",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The player confirms. A worker voice acknowledges the order and the action request goes to the game. Packet: type 0x62, sender entity id of the local player, building id from d2_VisitedBuilding or d2_InteriorBuilding, time gm_GameTime, byte +0x36 = 2, target object+1, selected building id or -1, and the first context character whose byte +0x188 is set."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-item2",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRaeuberlagerTargetDialog.c:152",
+      "doc": "The player picks the second entry, which cancels. Nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunRaeuberlagerTargetDialog.c:154",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog was confirmed or cancelled, so the form is removed."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunRaeuberlagerTargetDialog.c:154",
+      "doc": "Nothing was decided this frame. The dialog stays up."
+    }
+  ],
+  "notes": [
+    "The German comment in the source calls this the Jahrmarkt dialog of an object. The form name was read from the GOLDTL string push at 0x0059d478.",
+    "Field +0x58 of the packet is left unset when no context character has byte +0x188 set."
+  ]
+}

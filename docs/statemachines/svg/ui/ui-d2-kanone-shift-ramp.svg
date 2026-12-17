@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" width="640" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-shift-ramp" data-body="0 74 640 516">
+<title id="t">Kanone shift key ramp</title><desc id="d">Ramp value at +0x20 of the Kanone (cannon) state. It rises while the shift speed key is down and falls twice as fast when it is up. The fire button of the cannon dialog is only enabled while the value is at most 0.01.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="640" height="590" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · ui · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Kanone shift key ramp</text>
+<line class="fa-rule" x1="24" y1="66" x2="304" y2="66"/><line class="fa-rule" x1="336" y1="66" x2="616" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="320.0" cy="66.0" r="7"/><circle cx="320.0" cy="66.0" r="2.4"/><line x1="327.0" y1="66.0" x2="330.0" y2="66.0"/><line x1="324.9" y1="70.9" x2="327.1" y2="73.1"/><line x1="320.0" y1="73.0" x2="320.0" y2="76.0"/><line x1="315.1" y1="70.9" x2="312.9" y2="73.1"/><line x1="313.0" y1="66.0" x2="310.0" y2="66.0"/><line x1="315.1" y1="61.1" x2="312.9" y2="58.9"/><line x1="320.0" y1="59.0" x2="320.0" y2="56.0"/><line x1="324.9" y1="61.1" x2="327.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M360.0,40.0 C360.0,40.0 360.0,62.0 360.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M360.0,40.0 C360.0,40.0 360.0,62.0 360.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M343.0,128.0 C343.0,150.0 343.0,173.0 343.0,196.0 C343.0,219.0 343.0,242.0 343.0,266.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M343.0,128.0 C343.0,150.0 343.0,173.0 343.0,196.0 C343.0,219.0 343.0,242.0 343.0,266.0"/>
+<rect class="fa-lbg" x="278.0" y="172.0" width="130" height="48" rx="4"/>
+<text class="fa-ev" x="343.0" y="186.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="343.0" y="200.0" text-anchor="middle">[!locked &amp;&amp; shift]</text>
+<text class="fa-ac" x="343.0" y="214.0" text-anchor="middle">/ level = 8 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M343.0,310.0 C343.0,334.0 343.0,357.0 343.0,380.0 C343.0,403.0 343.0,426.0 343.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M343.0,310.0 C343.0,334.0 343.0,357.0 343.0,380.0 C343.0,403.0 343.0,426.0 343.0,448.0"/>
+<rect class="fa-lbg" x="220.0" y="356.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="342.5" y="370.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="342.5" y="384.0" text-anchor="middle">[!locked &amp;&amp; shift &amp;&amp; level + 8 &gt;= …]</text>
+<text class="fa-ac" x="342.5" y="398.0" text-anchor="middle">/ level = 100</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M288.0,283.6 C278.0,283.6 275.0,285.8 275.0,288.0 C275.0,290.2 278.0,292.4 288.0,292.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M288.0,283.6 C278.0,283.6 275.0,285.8 275.0,288.0 C275.0,290.2 278.0,292.4 288.0,292.4"/>
+<rect class="fa-lbg" x="142.0" y="264.0" width="130" height="48" rx="4"/>
+<text class="fa-ev" x="207.0" y="278.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="207.0" y="292.0" text-anchor="middle">[!locked &amp;&amp; shift]</text>
+<text class="fa-ac" x="207.0" y="306.0" text-anchor="middle">/ level += 8</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M399.0,266.0 C519.0,242.0 519.0,231.0 519.0,221.5 C519.0,212.0 519.0,204.0 519.0,196.0 C519.0,188.0 519.0,180.0 519.0,170.5 C519.0,161.0 519.0,150.0 377.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M399.0,266.0 C519.0,242.0 519.0,231.0 519.0,221.5 C519.0,212.0 519.0,204.0 519.0,196.0 C519.0,188.0 519.0,180.0 519.0,170.5 C519.0,161.0 519.0,150.0 377.0,128.0"/>
+<rect class="fa-lbg" x="422.0" y="172.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="519.0" y="186.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="519.0" y="200.0" text-anchor="middle">[!locked &amp;&amp; level - 16 &lt;= 0]</text>
+<text class="fa-ac" x="519.0" y="214.0" text-anchor="middle">/ level = 0 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M288.0,274.8 C128.0,274.8 125.0,281.4 125.0,288.0 C125.0,294.6 128.0,301.2 288.0,301.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M288.0,274.8 C128.0,274.8 125.0,281.4 125.0,288.0 C125.0,294.6 128.0,301.2 288.0,301.2"/>
+<rect class="fa-lbg" x="24.0" y="264.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="73.0" y="278.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="73.0" y="292.0" text-anchor="middle">[!locked]</text>
+<text class="fa-ac" x="73.0" y="306.0" text-anchor="middle">/ level -= 16</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M377.0,448.0 C547.0,426.0 547.0,415.0 547.0,405.5 C547.0,396.0 547.0,388.0 547.0,380.0 C547.0,372.0 547.0,364.0 547.0,354.5 C547.0,345.0 547.0,334.0 399.0,310.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M377.0,448.0 C547.0,426.0 547.0,415.0 547.0,405.5 C547.0,396.0 547.0,388.0 547.0,380.0 C547.0,372.0 547.0,364.0 547.0,354.5 C547.0,345.0 547.0,334.0 399.0,310.0"/>
+<rect class="fa-lbg" x="479.0" y="356.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="547.0" y="370.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="547.0" y="384.0" text-anchor="middle">[!locked &amp;&amp; !shift]</text>
+<text class="fa-ac" x="547.0" y="398.0" text-anchor="middle">/ level -= 16</text>
+</g>
+<circle class="fa-dot" cx="360" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="zero">
+<rect x="308" y="84" width="104" height="44" rx="22"/>
+<text x="360" y="111" text-anchor="middle">0.0</text>
+</g>
+<g class="fa-state" data-id="partial">
+<rect x="288" y="266" width="166" height="44" rx="22"/>
+<text x="371" y="293" text-anchor="middle">Between 0 and 1</text>
+</g>
+<g class="fa-state" data-id="full">
+<rect x="308" y="448" width="104" height="44" rx="22"/>
+<text x="360" y="475" text-anchor="middle">1.0</text>
+</g>
+</g></svg>

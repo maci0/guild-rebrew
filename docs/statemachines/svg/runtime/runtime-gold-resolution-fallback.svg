@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1531 609" width="1531" height="609" role="img" aria-labelledby="t d" data-machine="runtime-gold-resolution-fallback" data-body="0 74 1531 535">
+<title id="t">GOLD resolution fallback</title><desc id="d">GOLD edition only. main_InitGraphicsAndUi asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one when the display has it. Otherwise it falls back to another supported resolution in a fixed order.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1531" height="609" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · runtime · 5 states · 13 transitions</text>
+<text class="fa-title" x="24" y="53">GOLD resolution fallback</text>
+<line class="fa-rule" x1="24" y1="66" x2="749.5" y2="66"/><line class="fa-rule" x1="781.5" y1="66" x2="1507" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="765.5" cy="66.0" r="7"/><circle cx="765.5" cy="66.0" r="2.4"/><line x1="772.5" y1="66.0" x2="775.5" y2="66.0"/><line x1="770.4" y1="70.9" x2="772.6" y2="73.1"/><line x1="765.5" y1="73.0" x2="765.5" y2="76.0"/><line x1="760.6" y1="70.9" x2="758.4" y2="73.1"/><line x1="758.5" y1="66.0" x2="755.5" y2="66.0"/><line x1="760.6" y1="61.1" x2="758.4" y2="58.9"/><line x1="765.5" y1="59.0" x2="765.5" y2="56.0"/><line x1="770.4" y1="61.1" x2="772.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,461.0 C40.0,461.0 62.0,461.0 84.0,461.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,461.0 C40.0,461.0 62.0,461.0 84.0,461.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M211.0,461.0 C233.0,461.0 271.8,461.0 310.5,461.0 C349.3,461.0 388.0,461.0 410.0,461.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M211.0,461.0 C233.0,461.0 271.8,461.0 310.5,461.0 C349.3,461.0 388.0,461.0 410.0,461.0"/>
+<rect class="fa-lbg" x="255.0" y="443.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="310.5" y="457.0" text-anchor="middle">init</text>
+<text class="fa-ac" x="310.5" y="471.0" text-anchor="middle">/ chosen = -1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M646.0,477.0 C668.0,496.0 679.0,496.0 706.9,496.0 C734.8,496.0 779.7,496.0 835.7,496.0 C891.7,496.0 959.0,496.0 1002.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M646.0,477.0 C668.0,496.0 679.0,496.0 706.9,496.0 C734.8,496.0 779.7,496.0 835.7,496.0 C891.7,496.0 959.0,496.0 1002.0,496.0"/>
+<rect class="fa-lbg" x="763.5" y="485.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="803.0" y="499.0" text-anchor="middle">[!enum_ok]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M646.0,461.0 C668.0,461.0 730.0,461.0 781.7,461.0 C833.3,461.0 874.7,461.0 906.1,461.0 C937.5,461.0 959.0,461.0 1002.0,482.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M646.0,461.0 C668.0,461.0 730.0,461.0 781.7,461.0 C833.3,461.0 874.7,461.0 906.1,461.0 C937.5,461.0 959.0,461.0 1002.0,482.0"/>
+<rect class="fa-lbg" x="690.0" y="450.0" width="226" height="20" rx="4"/>
+<text class="fa-gd" x="803.0" y="464.0" text-anchor="middle">[!has800 &amp;&amp; !has1024 &amp;&amp; !has1152]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M646.0,446.0 C646.0,446.0 668.0,246.2 729.6,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M646.0,446.0 C646.0,446.0 668.0,246.2 729.6,224.0"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M911.6,211.0 C959.0,77.0 980.5,77.0 1011.7,77.0 C1042.8,77.0 1083.7,77.0 1124.5,77.0 C1165.3,77.0 1206.2,77.0 1237.3,77.0 C1268.5,77.0 1290.0,77.0 1333.0,211.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,211.0 C959.0,77.0 980.5,77.0 1011.7,77.0 C1042.8,77.0 1083.7,77.0 1124.5,77.0 C1165.3,77.0 1206.2,77.0 1237.3,77.0 C1268.5,77.0 1290.0,77.0 1333.0,211.0"/>
+<rect class="fa-lbg" x="1031.0" y="59.0" width="187" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="73.0" text-anchor="middle">[configured == 0 &amp;&amp; has800]</text>
+<text class="fa-ac" x="1124.5" y="87.0" text-anchor="middle">/ chosen = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M911.6,215.0 C959.0,126.0 980.5,126.0 1011.7,126.0 C1042.8,126.0 1083.7,126.0 1124.5,126.0 C1165.3,126.0 1206.2,126.0 1237.3,126.0 C1268.5,126.0 1290.0,126.0 1333.0,215.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,215.0 C959.0,126.0 980.5,126.0 1011.7,126.0 C1042.8,126.0 1083.7,126.0 1124.5,126.0 C1165.3,126.0 1206.2,126.0 1237.3,126.0 C1268.5,126.0 1290.0,126.0 1333.0,215.0"/>
+<rect class="fa-lbg" x="1027.5" y="108.0" width="194" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="122.0" text-anchor="middle">[configured == 0 &amp;&amp; has1024]</text>
+<text class="fa-ac" x="1124.5" y="136.0" text-anchor="middle">/ chosen = 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M911.6,220.0 C959.0,175.0 980.5,175.0 1011.7,175.0 C1042.8,175.0 1083.7,175.0 1124.5,175.0 C1165.3,175.0 1206.2,175.0 1237.3,175.0 C1268.5,175.0 1290.0,175.0 1333.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,220.0 C959.0,175.0 980.5,175.0 1011.7,175.0 C1042.8,175.0 1083.7,175.0 1124.5,175.0 C1165.3,175.0 1206.2,175.0 1237.3,175.0 C1268.5,175.0 1290.0,175.0 1333.0,220.0"/>
+<rect class="fa-lbg" x="1063.0" y="157.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="171.0" text-anchor="middle">[configured == 0]</text>
+<text class="fa-ac" x="1124.5" y="185.0" text-anchor="middle">/ chosen = 2 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M911.6,224.0 C959.0,224.0 1041.8,224.0 1124.5,224.0 C1207.3,224.0 1290.0,224.0 1333.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,224.0 C959.0,224.0 1041.8,224.0 1124.5,224.0 C1207.3,224.0 1290.0,224.0 1333.0,224.0"/>
+<rect class="fa-lbg" x="1027.5" y="206.0" width="194" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="220.0" text-anchor="middle">[configured == 1 &amp;&amp; has1024]</text>
+<text class="fa-ac" x="1124.5" y="234.0" text-anchor="middle">/ chosen = 1 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M911.6,228.0 C959.0,273.0 980.5,273.0 1011.7,273.0 C1042.8,273.0 1083.7,273.0 1124.5,273.0 C1165.3,273.0 1206.2,273.0 1237.3,273.0 C1268.5,273.0 1290.0,273.0 1333.0,228.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,228.0 C959.0,273.0 980.5,273.0 1011.7,273.0 C1042.8,273.0 1083.7,273.0 1124.5,273.0 C1165.3,273.0 1206.2,273.0 1237.3,273.0 C1268.5,273.0 1290.0,273.0 1333.0,228.0"/>
+<rect class="fa-lbg" x="1027.5" y="255.0" width="194" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="269.0" text-anchor="middle">[configured == 2 &amp;&amp; has1152]</text>
+<text class="fa-ac" x="1124.5" y="283.0" text-anchor="middle">/ chosen = 2 …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M911.6,233.0 C959.0,322.0 980.5,322.0 1011.7,322.0 C1042.8,322.0 1083.7,322.0 1124.5,322.0 C1165.3,322.0 1206.2,322.0 1237.3,322.0 C1268.5,322.0 1290.0,322.0 1333.0,233.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,233.0 C959.0,322.0 980.5,322.0 1011.7,322.0 C1042.8,322.0 1083.7,322.0 1124.5,322.0 C1165.3,322.0 1206.2,322.0 1237.3,322.0 C1268.5,322.0 1290.0,322.0 1333.0,233.0"/>
+<rect class="fa-lbg" x="1002.0" y="304.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="318.0" text-anchor="middle">[(configured == 1 || configured ==…]</text>
+<text class="fa-ac" x="1124.5" y="332.0" text-anchor="middle">/ chosen = 0 …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M911.6,237.0 C959.0,371.0 980.5,371.0 1011.7,371.0 C1042.8,371.0 1083.7,371.0 1124.5,371.0 C1165.3,371.0 1206.2,371.0 1237.3,371.0 C1268.5,371.0 1290.0,371.0 1333.0,237.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,237.0 C959.0,371.0 980.5,371.0 1011.7,371.0 C1042.8,371.0 1083.7,371.0 1124.5,371.0 C1165.3,371.0 1206.2,371.0 1237.3,371.0 C1268.5,371.0 1290.0,371.0 1333.0,237.0"/>
+<rect class="fa-lbg" x="1002.0" y="353.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="367.0" text-anchor="middle">[(configured == 1 || configured ==…]</text>
+<text class="fa-ac" x="1124.5" y="381.0" text-anchor="middle">/ chosen = 1 …</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M911.6,242.0 C959.0,420.0 980.5,420.0 1011.7,420.0 C1042.8,420.0 1083.7,420.0 1124.5,420.0 C1165.3,420.0 1206.2,420.0 1237.3,420.0 C1268.5,420.0 1290.0,420.0 1333.0,242.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,242.0 C959.0,420.0 980.5,420.0 1011.7,420.0 C1042.8,420.0 1083.7,420.0 1124.5,420.0 C1165.3,420.0 1206.2,420.0 1237.3,420.0 C1268.5,420.0 1290.0,420.0 1333.0,242.0"/>
+<rect class="fa-lbg" x="1002.0" y="402.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="1124.5" y="416.0" text-anchor="middle">[configured == 1 || configured == 2]</text>
+<text class="fa-ac" x="1124.5" y="430.0" text-anchor="middle">/ chosen = 2 …</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M911.6,206.0 C959.0,35.0 980.5,35.0 1011.7,35.0 C1042.8,35.0 1083.7,35.0 1124.5,35.0 C1165.3,35.0 1206.2,35.0 1237.3,35.0 C1268.5,35.0 1290.0,35.0 1333.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M911.6,206.0 C959.0,35.0 980.5,35.0 1011.7,35.0 C1042.8,35.0 1083.7,35.0 1124.5,35.0 C1165.3,35.0 1206.2,35.0 1237.3,35.0 C1268.5,35.0 1290.0,35.0 1333.0,206.0"/>
+<rect class="fa-lbg" x="1043.5" y="24.0" width="162" height="20" rx="4"/>
+<text class="fa-ac" x="1124.5" y="38.0" text-anchor="middle">/ chosen = configured …</text>
+</g>
+<circle class="fa-dot" cx="32" cy="461" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="439" width="127" height="44" rx="22"/>
+<text x="147.5" y="466" text-anchor="middle">Not chosen</text>
+</g>
+<g class="fa-state fa-choice fa-sub" data-id="probe" data-child="runtime-dd-display-mode-enum">
+<rect x="410" y="430" width="236" height="62" rx="31"/>
+<text x="528" y="457" text-anchor="middle">Ask DirectDraw for modes</text>
+<text class="fa-child" x="528" y="475" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-choice" data-id="pick">
+<rect x="729.6" y="202" width="182" height="44" rx="22"/>
+<text x="820.6" y="229" text-anchor="middle">Pick a resolution</text>
+</g>
+<g class="fa-state fa-final" data-id="chosen">
+<rect x="1333" y="202" width="174" height="44" rx="22"/>
+<rect class="fa-inner" x="1336.5" y="205.5" width="167" height="37" rx="18.5"/>
+<text x="1420" y="229" text-anchor="middle">Resolution fixed</text>
+</g>
+<g class="fa-state fa-final" data-id="failed">
+<rect x="1002" y="467" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="1005.5" y="470.5" width="151" height="37" rx="18.5"/>
+<text x="1081" y="494" text-anchor="middle">No usable mode</text>
+</g>
+</g></svg>

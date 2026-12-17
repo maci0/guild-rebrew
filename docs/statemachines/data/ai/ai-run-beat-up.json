@@ -1,0 +1,109 @@
+{
+  "id": "ai-run-beat-up",
+  "title": "Run: Verpruegeln (beat up)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a is sent with the victim, a randomly chosen henchman candidate and the price.",
+  "sources": [
+    {
+      "function": "ai_RunBeatUp",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
+      "module": "GOLDTL",
+      "va": "0x00499950",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "doc": "Kind of the order: must be 7, the victim person.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "victim_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The victim still exists."
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunBeatUp()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "ordered",
+      "label": "Beating ordered",
+      "doc": "The beating is on its way (log tag 'pruegel'). The method's drive effects are scaled by the factor in the order."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "ordered",
+      "event": "run",
+      "guard": "o1_kind == 7 && victim_ok",
+      "actions": [
+        "ret = 0x18",
+        "msg = 0x1a"
+      ],
+      "calls": [
+        "gm_SelectRandomEntityCandidate",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x18",
+      "doc": "The character sends thugs after the victim.",
+      "src": "ai_RunBeatUp.c:32"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "No victim named, or the victim is gone.",
+      "src": "ai_RunBeatUp.c:25"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "Exists only in the TL clients (GOLDTL 0x00499950, GOLDDETL 0x00488390)."
+  ]
+}

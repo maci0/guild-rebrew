@@ -1,0 +1,169 @@
+{
+  "id": "d3-building-scene-scripts",
+  "title": "Character work animation scripts in buildings",
+  "level": 3,
+  "parent": "d3-scene-view-context",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Inside a building every visible character can run one location script that animates what the character is doing: a job named after its current action, or meister (master at work), pause (break), faulenzen (idling), besucher (visitor) or bewohner (resident). d3_UpdateBuildingSceneScripts starts a free numbered variant of the script per character and asks it to exit when the character stops working there.",
+  "sources": [
+    {
+      "function": "d3_UpdateBuildingSceneScripts",
+      "file": "src/Develop/Units/d3/d3_UpdateBuildingSceneScripts.c",
+      "module": "GOLDTL",
+      "va": "0x00530c60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "wants_script",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A job name was chosen for the character and it should be animated now."
+    },
+    {
+      "name": "file_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The script file locations\\<scene>\\<job><k>_<scene>.esc or its variant 0 exists and loads."
+    },
+    {
+      "name": "must_stop",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character works in this building and either is no employee type (byte +0x180 is 0), the closing hour of the season has passed, or a type 4 action with pending work waits."
+    },
+    {
+      "name": "is_job_script",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The running script name contains one of the he_ActionJobNames entries."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Scripts started."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateBuildingSceneScripts(building)",
+      "doc": "Runs while a building is viewed, for each of the 32 context characters that is in this building and scene."
+    },
+    {
+      "id": "script-ended",
+      "label": "Script finished",
+      "doc": "The script engine ended the script; the id at +0x28 of the character's scene info is -1 again. That write is not covered by this machine."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No script",
+      "value": "-1",
+      "doc": "The character stands in the building without a location script."
+    },
+    {
+      "id": "running",
+      "label": "Script running",
+      "value": "script id",
+      "doc": "The character plays its work, break or visitor animation loop at one of the up to eight numbered spots of the scene."
+    },
+    {
+      "id": "exiting",
+      "label": "Exit requested",
+      "value": "script id",
+      "doc": "The script was told to finish. The character completes the current animation step before it is released."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "running",
+      "event": "update",
+      "guard": "wants_script && file_exists",
+      "actions": [
+        "started++"
+      ],
+      "calls": [
+        "evt_LoadScript",
+        "evt_CallScriptFunction"
+      ],
+      "doc": "The lowest variant number not used by another character in the room is picked, so two workers do not stand at the same spot, and the script is started for this character.",
+      "src": "d3_UpdateBuildingSceneScripts.c:219"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "update",
+      "doc": "No script is wanted, or the scene has no script file for this job: the character just stands there.",
+      "src": "d3_UpdateBuildingSceneScripts.c:213"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "update",
+      "guard": "wants_script",
+      "calls": [
+        "evt_FindScriptById"
+      ],
+      "doc": "The character is already animated and still has the same reason to be.",
+      "src": "d3_UpdateBuildingSceneScripts.c:170"
+    },
+    {
+      "from": "running",
+      "to": "exiting",
+      "event": "update",
+      "guard": "must_stop && is_job_script",
+      "calls": [
+        "evt_RequestScriptExit"
+      ],
+      "doc": "Work is over (closing time, a new order, or the character is no longer employed here), so the work loop is asked to end.",
+      "src": "d3_UpdateBuildingSceneScripts.c:246"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "update",
+      "doc": "No reason to stop, or the running script is not a job script: it is left alone.",
+      "src": "d3_UpdateBuildingSceneScripts.c:226"
+    },
+    {
+      "from": "exiting",
+      "to": "exiting",
+      "event": "update",
+      "doc": "The script is still winding down.",
+      "src": "d3_UpdateBuildingSceneScripts.c:169"
+    },
+    {
+      "from": "running",
+      "to": "none",
+      "event": "script-ended",
+      "doc": "The script ended by itself. Line 172 is where the next update sees the cleared id.",
+      "src": "d3_UpdateBuildingSceneScripts.c:172"
+    },
+    {
+      "from": "exiting",
+      "to": "none",
+      "event": "script-ended",
+      "doc": "The requested exit completed and the character is free for a new script.",
+      "src": "d3_UpdateBuildingSceneScripts.c:172"
+    }
+  ],
+  "notes": [
+    "Job name selection (lines 88 to 166): he_FindActionMetaName gives the name of the current action; without one, category 0x16 buildings use besucher for the selected visitor, category 1 buildings use bewohner for residents, and employees of the building without a script use meister, faulenzen or pause. A character with action 0x1c and bit 0 of +0x1b4 always gets faulenzen.",
+    "The scene name is Training_Allgemein for character type 0x16, else the building scene name or the selected object's name (lines 198 to 208). The script path root is x:\\engine\\gfx\\scripts\\.",
+    "Every 500 game ticks the function also notifies the scene hook with code 6 (lines 73 to 80).",
+    "A stored script id whose script no longer exists is neither restarted nor cleared by this function (lines 169 to 172).",
+    "GOLD 0x0052b530 and GOLDDETL 0x005195e0 are RELOC twins."
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "id": "ambient-animal-slot",
+  "title": "Ambient animal slot",
+  "level": 3,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "lifecycle",
+  "summary": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks, updates one slot per call in rotation, and retires animals that are old, when winter comes or when the detail setting is lowered.",
+  "stateVar": "gm_AmbientAnimals[i].objekt, .done",
+  "sources": [
+    {
+      "function": "gm_UpdateAmbientAnimals",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
+      "module": "GOLDTL",
+      "va": "0x004bbd70",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocAmbientAnimalSlot",
+      "file": "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c",
+      "module": "GOLDTL",
+      "va": "0x004bc010",
+      "basis": "source"
+    },
+    {
+      "function": "gm_DestroyAmbientAnimal",
+      "file": "src/Develop/DieGildeAddOn/game/gm_DestroyAmbientAnimal.c",
+      "module": "GOLDTL",
+      "va": "0x004bc060",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "season",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_GetSeason(gm_GameTime); 3 is winter."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "values": {
+        "0": "details off",
+        "16": "medium",
+        "32": "high"
+      },
+      "min": 0,
+      "max": 32,
+      "doc": "Animal budget from the graphics detail setting: 0, 16 or 32."
+    },
+    {
+      "name": "spawn_due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "More than 0x15e (350) ticks passed since the last spawn attempt."
+    },
+    {
+      "name": "spawn_roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -32,
+      "max": 31,
+      "doc": "gm_RandomMod(limit * 2) - limit; must exceed the active count."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "dog",
+        "1": "cat",
+        "2": "birds",
+        "3": "cow",
+        "4": "sheep",
+        "5": "none",
+        "6": "livestock 6",
+        "7": "livestock 7"
+      },
+      "min": 0,
+      "max": 7,
+      "doc": "Rolled kind: 70 percent 3 to 7, else 0 or 1."
+    },
+    {
+      "name": "age",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "Ticks since the slot was allocated."
+    },
+    {
+      "name": "retire_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The random retirement test passed (only tried after 0x834 = 2100 ticks)."
+    },
+    {
+      "name": "off_screen",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x40 of the render node flags of the animal is set. Read as \"not visible\"; the bit name is not established."
+    },
+    {
+      "name": "active",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "gm_ActiveAmbientAnimalCount."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "gm_UpdateAmbientAnimals(), spawn part",
+      "doc": "Called from the city view update; may spawn into this slot."
+    },
+    {
+      "id": "cursor",
+      "label": "Retire cursor reaches this slot",
+      "doc": "Every call handles the slot at gm_AmbientAnimalRetireCursor and then moves the cursor on."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "objekt == 0",
+      "doc": "The slot holds no animal."
+    },
+    {
+      "id": "roaming",
+      "label": "Roaming",
+      "value": "objekt != 0, done == 0",
+      "doc": "The animal walks around the city. Cats and dogs use anm_UpdateCat, farm animals anm_UpdateSheep, birds gm_InitAmbientBirds."
+    },
+    {
+      "id": "retiring",
+      "label": "Marked for removal",
+      "value": "done == 1",
+      "doc": "The animal should go but is still on screen; it is removed when the player cannot see it pop out."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "roaming",
+      "event": "tick",
+      "guard": "spawn_due && spawn_roll > active && season != 3 && kind != 5 && kind != 2",
+      "actions": [
+        "active++"
+      ],
+      "calls": [
+        "gm_AllocAmbientAnimalSlot",
+        "gm_SpawnAmbientCat",
+        "ch_SpawnAmbientDog",
+        "gm_SpawnAmbientSheep",
+        "ch_SpawnAmbientCow",
+        "ch_SpawnAmbientLivestock"
+      ],
+      "doc": "A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter.",
+      "src": "gm_UpdateAmbientAnimals.c:47"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "tick",
+      "doc": "No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled.",
+      "src": "gm_UpdateAmbientAnimals.c:71"
+    },
+    {
+      "from": "roaming",
+      "to": "retiring",
+      "event": "cursor",
+      "guard": "season == 3",
+      "doc": "Winter has come: every animal is marked to leave.",
+      "src": "gm_UpdateAmbientAnimals.c:92"
+    },
+    {
+      "from": "roaming",
+      "to": "retiring",
+      "event": "cursor",
+      "guard": "age > 0x834 && retire_roll",
+      "doc": "The animal has been around for more than 2100 ticks and a random test retires it.",
+      "src": "gm_UpdateAmbientAnimals.c:98"
+    },
+    {
+      "from": "roaming",
+      "to": "roaming",
+      "event": "cursor",
+      "calls": [
+        "anm_UpdateCat",
+        "anm_UpdateSheep",
+        "gm_InitAmbientBirds"
+      ],
+      "doc": "The animal gets its movement update and stays.",
+      "src": "gm_UpdateAmbientAnimals.c:75"
+    },
+    {
+      "from": "retiring",
+      "to": "free",
+      "event": "cursor",
+      "guard": "off_screen || season == 3 || active > limit",
+      "actions": [
+        "active--"
+      ],
+      "calls": [
+        "gm_DestroyAmbientAnimal",
+        "ch_DestroyCharacter"
+      ],
+      "doc": "The animal is removed: it is out of view, it is winter, or there are more animals than the detail setting allows.",
+      "src": "gm_UpdateAmbientAnimals.c:110"
+    },
+    {
+      "from": "retiring",
+      "to": "retiring",
+      "event": "cursor",
+      "doc": "Still visible, so it stays a little longer.",
+      "src": "gm_UpdateAmbientAnimals.c:101"
+    }
+  ],
+  "notes": [
+    "Kind 5 has no spawn case. gm_AllocAmbientAnimalSlot has already counted the slot by then, so the active count goes up by one without an animal (the slot itself stays free because objekt is still 0).",
+    "Kind 2 (birds) is never produced by the spawn roll in this function; the update switch handles it, so birds are created elsewhere.",
+    "The retirement test is rand01 > (created + 0x834) / (now - (created + 0x834)) in unsigned integer division.",
+    "The render flag byte is at node +0x163d in GoldTL and GOLDDETL and +0x096d in Gold.",
+    "The scene context is switched to the city (context 0) for the call and restored afterwards."
+  ]
+}

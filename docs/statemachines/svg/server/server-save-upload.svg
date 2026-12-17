@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1191 632" width="1191" height="632" role="img" aria-labelledby="t d" data-machine="server-save-upload" data-body="0 74 1191 558">
+<title id="t">Savegame upload from the host</title><desc id="d">The host slot (flag 8) sends the savegame to the server. Command 8 announces the size, each command 9 carries 0x80 bytes. When the received count reaches the size, flag 8 is cleared and the receive loop of ServerMainThread ends.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1191" height="632" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Protocol · level 3 · server · 5 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Savegame upload from the host</text>
+<line class="fa-rule" x1="24" y1="66" x2="579.5" y2="66"/><line class="fa-rule" x1="611.5" y1="66" x2="1167" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="595.5" cy="66.0" r="7"/><circle cx="595.5" cy="66.0" r="2.4"/><line x1="602.5" y1="66.0" x2="605.5" y2="66.0"/><line x1="600.4" y1="70.9" x2="602.6" y2="73.1"/><line x1="595.5" y1="73.0" x2="595.5" y2="76.0"/><line x1="590.6" y1="70.9" x2="588.4" y2="73.1"/><line x1="588.5" y1="66.0" x2="585.5" y2="66.0"/><line x1="590.6" y1="61.1" x2="588.4" y2="58.9"/><line x1="595.5" y1="59.0" x2="595.5" y2="56.0"/><line x1="600.4" y1="61.1" x2="602.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M642.0,40.0 C642.0,40.0 642.0,62.0 642.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M642.0,40.0 C642.0,40.0 642.0,62.0 642.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M713.0,128.0 C1086.0,157.0 1086.0,171.5 1086.0,184.6 C1086.0,197.7 1086.0,209.3 1086.0,221.0 C1086.0,232.7 1086.0,244.3 1086.0,266.7 C1086.0,289.0 1086.0,322.0 1086.0,344.9 C1086.0,367.8 1086.0,380.7 1086.0,393.5 C1086.0,406.3 1086.0,419.2 1086.0,432.8 C1086.0,446.5 1086.0,461.0 917.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M713.0,128.0 C1086.0,157.0 1086.0,171.5 1086.0,184.6 C1086.0,197.7 1086.0,209.3 1086.0,221.0 C1086.0,232.7 1086.0,244.3 1086.0,266.7 C1086.0,289.0 1086.0,322.0 1086.0,344.9 C1086.0,367.8 1086.0,380.7 1086.0,393.5 C1086.0,406.3 1086.0,419.2 1086.0,432.8 C1086.0,446.5 1086.0,461.0 917.0,490.0"/>
+<rect class="fa-lbg" x="1005.0" y="278.0" width="162" height="48" rx="4"/>
+<text class="fa-ev" x="1086.0" y="292.0" text-anchor="middle">packet</text>
+<text class="fa-gd" x="1086.0" y="306.0" text-anchor="middle">[cmd == 8 &amp;&amp; size &lt;= 0]</text>
+<text class="fa-ac" x="1086.0" y="320.0" text-anchor="middle">/ total = size …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M642.0,128.0 C642.0,157.0 642.0,181.8 642.0,206.5 C642.0,231.3 642.0,256.0 642.0,280.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M642.0,128.0 C642.0,157.0 642.0,181.8 642.0,206.5 C642.0,231.3 642.0,256.0 642.0,280.0"/>
+<rect class="fa-lbg" x="583.0" y="186.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="641.5" y="200.0" text-anchor="middle">packet</text>
+<text class="fa-gd" x="641.5" y="214.0" text-anchor="middle">[cmd == 8]</text>
+<text class="fa-ac" x="641.5" y="228.0" text-anchor="middle">/ total = size …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M677.0,128.0 C875.0,157.0 875.0,171.5 875.0,184.6 C875.0,197.7 875.0,209.3 875.0,221.0 C875.0,232.7 875.0,244.3 875.0,266.7 C875.0,289.0 875.0,322.0 875.0,347.3 C875.0,372.7 875.0,390.3 875.0,412.4 C875.0,434.5 875.0,461.0 875.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M677.0,128.0 C875.0,157.0 875.0,171.5 875.0,184.6 C875.0,197.7 875.0,209.3 875.0,221.0 C875.0,232.7 875.0,244.3 875.0,266.7 C875.0,289.0 875.0,322.0 875.0,347.3 C875.0,372.7 875.0,390.3 875.0,412.4 C875.0,434.5 875.0,461.0 875.0,490.0"/>
+<rect class="fa-lbg" x="759.0" y="285.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="875.0" y="299.0" text-anchor="middle">packet</text>
+<text class="fa-ac" x="875.0" y="313.0" text-anchor="middle">/ received = cmd == 9 ? 0x80 : 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M686.0,324.0 C686.0,355.0 686.0,374.3 686.0,390.3 C686.0,406.3 686.0,419.2 686.0,432.8 C686.0,446.5 686.0,461.0 834.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M686.0,324.0 C686.0,355.0 686.0,374.3 686.0,390.3 C686.0,406.3 686.0,419.2 686.0,432.8 C686.0,446.5 686.0,461.0 834.0,490.0"/>
+<rect class="fa-lbg" x="563.0" y="384.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="685.5" y="398.0" text-anchor="middle">packet</text>
+<text class="fa-gd" x="685.5" y="412.0" text-anchor="middle">[cmd == 9 &amp;&amp; received + 0x80 &gt;= to…]</text>
+<text class="fa-ac" x="685.5" y="426.0" text-anchor="middle">/ received += 0x80 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M555.0,298.9 C545.0,298.9 542.0,300.4 542.0,302.0 C542.0,303.6 545.0,305.1 555.0,305.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M555.0,298.9 C545.0,298.9 542.0,300.4 542.0,302.0 C542.0,303.6 545.0,305.1 555.0,305.1"/>
+<rect class="fa-lbg" x="409.0" y="278.0" width="130" height="48" rx="4"/>
+<text class="fa-ev" x="474.0" y="292.0" text-anchor="middle">packet</text>
+<text class="fa-gd" x="474.0" y="306.0" text-anchor="middle">[cmd == 9]</text>
+<text class="fa-ac" x="474.0" y="320.0" text-anchor="middle">/ received += 0x80</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M555.0,292.6 C395.0,292.6 392.0,297.3 392.0,302.0 C392.0,306.7 395.0,311.4 555.0,311.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M555.0,292.6 C395.0,292.6 392.0,297.3 392.0,302.0 C392.0,306.7 395.0,311.4 555.0,311.4"/>
+<rect class="fa-lbg" x="272.0" y="278.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="330.5" y="292.0" text-anchor="middle">packet</text>
+<text class="fa-gd" x="330.5" y="306.0" text-anchor="middle">[cmd == 8]</text>
+<text class="fa-ac" x="330.5" y="320.0" text-anchor="middle">/ total = size …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M555.0,286.3 C258.0,286.3 255.0,294.1 255.0,302.0 C255.0,309.9 258.0,317.7 555.0,317.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M555.0,286.3 C258.0,286.3 255.0,294.1 255.0,302.0 C255.0,309.9 258.0,317.7 555.0,317.7"/>
+<rect class="fa-lbg" x="197.0" y="292.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="224.5" y="306.0" text-anchor="middle">packet</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M571.0,128.0 C55.0,157.0 55.0,171.5 55.0,184.6 C55.0,197.7 55.0,209.3 55.0,221.0 C55.0,232.7 55.0,244.3 55.0,266.7 C55.0,289.0 55.0,322.0 55.0,344.9 C55.0,367.8 55.0,380.7 55.0,393.5 C55.0,406.3 55.0,419.2 55.0,432.8 C55.0,446.5 55.0,461.0 212.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M571.0,128.0 C55.0,157.0 55.0,171.5 55.0,184.6 C55.0,197.7 55.0,209.3 55.0,221.0 C55.0,232.7 55.0,244.3 55.0,266.7 C55.0,289.0 55.0,322.0 55.0,344.9 C55.0,367.8 55.0,380.7 55.0,393.5 C55.0,406.3 55.0,419.2 55.0,432.8 C55.0,446.5 55.0,461.0 212.0,490.0"/>
+<rect class="fa-lbg" x="24.0" y="292.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="54.5" y="306.0" text-anchor="middle">io-fail</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M599.0,324.0 C437.0,355.0 437.0,369.5 437.0,380.8 C437.0,392.0 437.0,400.0 437.0,408.0 C437.0,416.0 437.0,424.0 437.0,435.3 C437.0,446.5 437.0,461.0 277.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M599.0,324.0 C437.0,355.0 437.0,369.5 437.0,380.8 C437.0,392.0 437.0,400.0 437.0,408.0 C437.0,416.0 437.0,424.0 437.0,435.3 C437.0,446.5 437.0,461.0 277.0,490.0"/>
+<rect class="fa-lbg" x="406.0" y="398.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="436.5" y="412.0" text-anchor="middle">io-fail</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M606.0,128.0 C133.0,157.0 133.0,171.5 133.0,184.6 C133.0,197.7 133.0,209.3 133.0,221.0 C133.0,232.7 133.0,244.3 133.0,266.7 C133.0,289.0 133.0,322.0 133.0,344.9 C133.0,367.8 133.0,380.7 133.0,393.5 C133.0,406.3 133.0,419.2 133.0,432.8 C133.0,446.5 133.0,461.0 444.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M606.0,128.0 C133.0,157.0 133.0,171.5 133.0,184.6 C133.0,197.7 133.0,209.3 133.0,221.0 C133.0,232.7 133.0,244.3 133.0,266.7 C133.0,289.0 133.0,322.0 133.0,344.9 C133.0,367.8 133.0,380.7 133.0,393.5 C133.0,406.3 133.0,419.2 133.0,432.8 C133.0,446.5 133.0,461.0 444.0,490.0"/>
+<rect class="fa-lbg" x="99.0" y="292.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="133.0" y="306.0" text-anchor="middle">shutdown</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M642.0,324.0 C515.0,355.0 515.0,369.5 515.0,383.2 C515.0,396.8 515.0,409.7 515.0,425.7 C515.0,441.7 515.0,461.0 515.0,490.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M642.0,324.0 C515.0,355.0 515.0,369.5 515.0,383.2 C515.0,396.8 515.0,409.7 515.0,425.7 C515.0,441.7 515.0,461.0 515.0,490.0"/>
+<rect class="fa-lbg" x="481.0" y="398.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="515.0" y="412.0" text-anchor="middle">shutdown</text>
+</g>
+<circle class="fa-dot" cx="642" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="await-size">
+<rect x="535" y="84" width="213" height="44" rx="22"/>
+<text x="641.5" y="111" text-anchor="middle">Waiting for command 8</text>
+</g>
+<g class="fa-state" data-id="receiving">
+<rect x="555" y="280" width="174" height="44" rx="22"/>
+<text x="642" y="307" text-anchor="middle">Receiving chunks</text>
+</g>
+<g class="fa-state fa-final" data-id="complete">
+<rect x="792" y="490" width="166" height="44" rx="22"/>
+<rect class="fa-inner" x="795.5" y="493.5" width="159" height="37" rx="18.5"/>
+<text x="875" y="517" text-anchor="middle">Upload complete</text>
+</g>
+<g class="fa-state fa-final" data-id="failed">
+<rect x="146" y="490" width="197" height="44" rx="22"/>
+<rect class="fa-inner" x="149.5" y="493.5" width="190" height="37" rx="18.5"/>
+<text x="244.5" y="517" text-anchor="middle">Datatransfer failed</text>
+</g>
+<g class="fa-state fa-final" data-id="aborted">
+<rect x="373" y="490" width="213" height="44" rx="22"/>
+<rect class="fa-inner" x="376.5" y="493.5" width="206" height="37" rx="18.5"/>
+<text x="479.5" y="517" text-anchor="middle">Loop left by shutdown</text>
+</g>
+</g></svg>

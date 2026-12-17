@@ -1,0 +1,169 @@
+{
+ "id": "ui-d2-choose-intro-menu",
+ "title": "New game: difficulty menu",
+ "level": 3,
+ "parent": "ui-d2-choose-city-dialog",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Radio list with five difficulty levels. Accept stores the selected level in gm_DifficultyLevel and returns 1; cancel, Esc and right click return 0.",
+ "sources": [
+  {
+   "function": "d2_RunChooseIntroMenu",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c",
+   "module": "GOLDTL",
+   "va": "0x0053e9a0",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "option",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 5,
+   "doc": "Radio item under d2_CurrentElementId. Item 5 is the sixth list entry and sets no level."
+  },
+  {
+   "name": "difficulty",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 4,
+   "doc": "gm_DifficultyLevel, copied to io_OptDifficultyLevel on exit."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseIntroMenu()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept (action 2)",
+   "doc": "d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button."
+  },
+  {
+   "id": "key-enter",
+   "label": "Enter (scancode 0x1c)",
+   "doc": "The player presses Enter."
+  },
+  {
+   "id": "click-cancel",
+   "label": "Cancel (action 1)",
+   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+  },
+  {
+   "id": "key-esc",
+   "label": "Esc (scancode 1)",
+   "doc": "The player presses Esc."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "open",
+   "label": "Levels shown",
+   "doc": "Text 0x1abf, six list items. The radio group starts on io_OptDifficultyLevel."
+  },
+  {
+   "id": "accepted",
+   "label": "Returned 1",
+   "kind": "final",
+   "doc": "A difficulty was chosen."
+  },
+  {
+   "id": "cancelled",
+   "label": "Returned 0",
+   "kind": "final",
+   "doc": "The player went back to the city map."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_CreateRadioGroup",
+    "d2_SelectRadioGroup"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseIntroMenu.c:47"
+  },
+  {
+   "from": "open",
+   "to": "accepted",
+   "event": "click-accept",
+   "actions": [
+    "difficulty = option < 5 ? option : difficulty",
+    "ret = 1"
+   ],
+   "doc": "The player confirms the highlighted difficulty.",
+   "src": "d2_RunChooseIntroMenu.c:64"
+  },
+  {
+   "from": "open",
+   "to": "accepted",
+   "event": "key-enter",
+   "actions": [
+    "difficulty = option < 5 ? option : difficulty",
+    "ret = 1"
+   ],
+   "doc": "The player confirms the highlighted difficulty with Enter.",
+   "src": "d2_RunChooseIntroMenu.c:64"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "click-cancel",
+   "doc": "The player presses the cancel button.",
+   "src": "d2_RunChooseIntroMenu.c:83"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "key-esc",
+   "doc": "The player presses Esc to leave the dialog.",
+   "src": "d2_RunChooseIntroMenu.c:60"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChooseIntroMenu.c:60"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The form is the same resource as the character intro dialog (str_menu_choosecharacter_intro).",
+  "Accept in the same frame as Esc wins: result is set to 0 first and to 1 afterwards (lines 60 to 81).",
+  "GOLD uses accept action 0."
+ ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "ai-start-aps-sparen",
+  "title": "AI method 0x1a ApsSparen (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x1a: save action points (APs sparen). It asks for the best other method under parent id 0x1a and keeps plain saving (0x1a) when that method would cost effect type 0.",
+  "sources": [
+    {
+      "function": "ai_StartApsSparen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartApsSparen.c",
+      "module": "GOLDTL",
+      "va": "0x00499cc0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_SelectBestMethod(0x1a, entity, 0, ...)."
+    },
+    {
+      "name": "costs_type0",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The chosen method has an effect or other_effect entry of type 0 with a negative value."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartApsSparen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartApsSparen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-busy",
+      "label": "busy == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-sub",
+      "label": "Sub-method result",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x1a or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartApsSparen.c:20",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartApsSparen.c:20",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartApsSparen.c:20",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "busy != 0",
+      "returns": "0",
+      "src": "ai_StartApsSparen.c:29",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-sub",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartApsSparen.c:37",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret == 0",
+      "actions": [
+        "ret = 0x1a"
+      ],
+      "returns": "0x1a",
+      "src": "ai_StartApsSparen.c:54",
+      "doc": "No other method wants the points, so the actor simply saves them."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "costs_type0",
+      "actions": [
+        "ret = 0x1a"
+      ],
+      "returns": "0x1a",
+      "doc": "Lines 41 and 46 test effects[] and other_effects[].",
+      "src": "ai_StartApsSparen.c:42"
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "doc": "out1, out2 take the sub-method records.",
+      "src": "ai_StartApsSparen.c:52"
+    }
+  ],
+  "notes": [
+    "With busy == 0 the callback never returns 0. The run callback of 0x1a is cm_RunApsSparen, outside this slice."
+  ]
+}

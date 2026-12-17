@@ -1,0 +1,112 @@
+{
+  "id": "amt-office-candidate-spawn-toggle",
+  "title": "Alternating spawn argument of office candidates",
+  "level": 4,
+  "parent": "amt-office-npc-candidate",
+  "subsystem": "offices",
+  "kind": "fsm",
+  "summary": "A static value that alternates between 0 and 1 on every outside candidate spawned, so that consecutive candidates differ. It starts at 2, which means not yet seeded, and is seeded with a random 0 or 1 on first use.",
+  "stateVar": "dword at GoldTL 0x0068de28 (GoldDETL 0x006383a8, Gold 0x0060f0f8), initial value 2",
+  "sources": [
+    {
+      "function": "amt_SpawnOfficeCandidate",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e9730",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Result of gm_RandomMod(2) on the first use."
+    },
+    {
+      "name": "passed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value passed as last argument of cm_RequestAllocSpieler for this candidate."
+    }
+  ],
+  "events": [
+    {
+      "id": "spawn",
+      "label": "amt_SpawnOfficeCandidate()",
+      "doc": "One outside candidate is requested."
+    }
+  ],
+  "initial": "unseeded",
+  "states": [
+    {
+      "id": "unseeded",
+      "label": "2 Not seeded",
+      "value": "2",
+      "doc": "Initial data value. No candidate was spawned in this session."
+    },
+    {
+      "id": "zero",
+      "label": "0",
+      "value": "0",
+      "doc": "The next candidate is spawned with argument 0."
+    },
+    {
+      "id": "one",
+      "label": "1",
+      "value": "1",
+      "doc": "The next candidate is spawned with argument 1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unseeded",
+      "to": "one",
+      "event": "spawn",
+      "guard": "rnd == 0",
+      "actions": [
+        "passed = 0"
+      ],
+      "doc": "The first candidate of the session gets a random 0 and the next one will get 1.",
+      "src": "aemter.c:2816"
+    },
+    {
+      "from": "unseeded",
+      "to": "zero",
+      "event": "spawn",
+      "actions": [
+        "passed = 1"
+      ],
+      "doc": "The first candidate of the session gets a random 1 and the next one will get 0.",
+      "src": "aemter.c:2816"
+    },
+    {
+      "from": "zero",
+      "to": "one",
+      "event": "spawn",
+      "actions": [
+        "passed = 0"
+      ],
+      "doc": "This candidate gets 0 and the value flips for the next one.",
+      "src": "aemter.c:2832"
+    },
+    {
+      "from": "one",
+      "to": "zero",
+      "event": "spawn",
+      "actions": [
+        "passed = 1"
+      ],
+      "doc": "This candidate gets 1 and the value flips for the next one.",
+      "src": "aemter.c:2832"
+    }
+  ],
+  "notes": [
+    "The meaning of the last argument of cm_RequestAllocSpieler is not established in this slice. amt_InitOfficeHolders passes 0, 1 and 2 in the same position. Alternating gender is the likely purpose.",
+    "The value is not saved. It restarts at 2 with each program start.",
+    "When amt_GetRankLimits fails the function returns before touching the value."
+  ]
+}

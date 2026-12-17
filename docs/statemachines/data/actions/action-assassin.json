@@ -1,0 +1,774 @@
+{
+  "id": "action-assassin",
+  "title": "Assassin action (kind 0x99)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs a hired assassin, kind 0x99. An assassin character is spawned at the home building (+0xb0). In modes 1, 2 and 4 he walks to the target building (+0xac), waits an hour, performs the job on the victim (+0xb4) and walks home. In mode 3 he hunts spies: he looks for kind 0x18 (Spionage) records and runs he_RunSpyKillerCheck on them for up to 0x5a0 minutes. At the end the character is removed and the record cancels itself.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAssassinAction.c",
+      "function": "he_RunAssassinAction",
+      "module": "GOLDTL",
+      "va": "0x00576c90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c",
+      "function": "he_StartAssassinAction",
+      "module": "GOLDTL",
+      "va": "0x00576b40",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (action+0x78): this peer holds a copy of the record and does not drive it."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (action+0x78) is set on this peer."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Create handler: another kind 0x99 record has the same house."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "+0xbc: job type.",
+      "min": 1,
+      "max": 4,
+      "values": {
+        "1": "attack victim (gm_ApplyAssassinDamage)",
+        "2": "collect evidence (gm_RecordAssassinEvidence)",
+        "3": "spy killer",
+        "4": "he_TryTriggerAction0x9b"
+      }
+    },
+    {
+      "name": "spawn_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(+0xcc) == 1 and cm_GetCommandResult(+0xcc) != 0."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the target building."
+    },
+    {
+      "name": "assassin_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb8) found the assassin character's entity."
+    },
+    {
+      "name": "walking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Assassin's character+0x128 != 0."
+    },
+    {
+      "name": "refs_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Owner slot, victim (+0xb4) and home building (+0xb0) all exist in state 3."
+    },
+    {
+      "name": "hit_success",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value of gm_ApplyAssassinDamage or gm_RecordAssassinEvidence."
+    },
+    {
+      "name": "elapsed_gt_1440",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GetElapsedMinutes(start time +0x44, now) > 0x5a0."
+    },
+    {
+      "name": "spy_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_FindNearestAction0x18(owner, assassin, +0xc4) returned a record."
+    },
+    {
+      "name": "spy_check",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of he_RunSpyKillerCheck.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How the hired assassin's job ended. The mode says which job was ordered: 1 attack the victim, 2 gather evidence against the victim, 4 trigger a follow-up action against the victim.",
+      "values": {
+        "0": "none",
+        "1": "mode 1 success",
+        "2": "mode 1 failure",
+        "3": "mode 2 success",
+        "4": "mode 2 failure",
+        "5": "mode 4 triggered"
+      }
+    },
+    {
+      "name": "assassin_removed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestKillSpieler(+0xb8, 1) was sent for the assassin character."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Wait for spawn",
+      "value": "0",
+      "doc": "The assassin character was requested at the client's home building. The action waits for the spawn to be confirmed."
+    },
+    {
+      "id": "s1",
+      "label": "1 Walk to target",
+      "value": "1",
+      "doc": "The assassin is walking to the target building."
+    },
+    {
+      "id": "s3",
+      "label": "3 Do the job",
+      "value": "3",
+      "doc": "The assassin has been at the target for an hour and now carries out the job on the victim."
+    },
+    {
+      "id": "s4",
+      "label": "4 Send home",
+      "value": "4",
+      "doc": "The job is done or given up. The assassin is told to walk home."
+    },
+    {
+      "id": "s5",
+      "label": "5 Walk home",
+      "value": "5",
+      "doc": "The assassin is walking home. On arrival he is removed and the action ends after a cooldown."
+    },
+    {
+      "id": "s6",
+      "label": "6 Spy hunt: search",
+      "value": "6",
+      "doc": "Spy killer mode: the assassin roams and looks for a running Spionage (spying) action against his client."
+    },
+    {
+      "id": "s7",
+      "label": "7 Spy hunt: check spy",
+      "value": "7",
+      "doc": "Spy killer mode: the assassin walked to a spy's location and checks whether he catches the spy."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "doc": "Replica: the create handler returns at once.",
+      "src": "he_StartAssassinAction.c:25"
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "duplicate",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_PostEntityMessage",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "doc": "The house already has a kind 0x99 record: text 0x3ff7 to the owner, cm_SendSetHE(-1), he_FreeAction.",
+      "src": "he_StartAssassinAction.c:39"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendAllocCharacter",
+        "cm_SendSetHE"
+      ],
+      "doc": "Start time and due time = now, due + 1 minute. +0xcc = cm_SendAllocCharacter(0xd, +0xb0, -1, 0x2d, 0, 0, ASSASSIN). pending_command_id = cm_SendSetHE(0).",
+      "src": "he_StartAssassinAction.c:48"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x99 is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "assassin_removed = host"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_RequestKillSpieler",
+        "he_PostEntityMessage",
+        "he_FreeAction"
+      ],
+      "doc": "With flags & 2: removes the assassin character if it exists and posts the stored end message (g_14b5304) to the owner.",
+      "src": "he_RunAssassinAction.c:305"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "assassin_removed = host"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_RequestKillSpieler",
+        "he_FreeAction"
+      ],
+      "doc": "Same cleanup without the message.",
+      "src": "he_RunAssassinAction.c:305"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAssassinAction.c:70",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunAssassinAction.c:74",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s0",
+      "to": "s6",
+      "event": "tick",
+      "guard": "spawn_ok && mode == 3",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_SendSetHE"
+      ],
+      "doc": "The assassin has arrived and is hired to kill spies, so he goes straight on the hunt instead of to a target building. +0xb8 = id of the spawned assassin. Mode 3: due time = now, cm_SendSetHE(6).",
+      "src": "he_RunAssassinAction.c:86"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "spawn_ok && !building_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:92",
+      "doc": "The target building no longer exists, so the contract is cancelled."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "spawn_ok",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "ch_StartMovement",
+        "cm_SendSetHE"
+      ],
+      "doc": "Walks the assassin to the target building (+0xac). +0xcc = movement command id. cm_SendSetHE(1) without storing the command id.",
+      "src": "he_RunAssassinAction.c:97"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Spawn command not finished with status 1 or no result.",
+      "src": "he_RunAssassinAction.c:101"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!assassin_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:108",
+      "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "walking",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The assassin is still walking to the target building. The action looks again in 4 minutes (due time = now + 4 minutes).",
+      "src": "he_RunAssassinAction.c:113"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:118",
+      "doc": "The target building disappeared while the assassin was on his way. The contract is cancelled."
+    },
+    {
+      "from": "s1",
+      "to": "s3",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Arrived. Due time = now + 1 hour, cm_SendSetHE(3).",
+      "src": "he_RunAssassinAction.c:123"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!assassin_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:129",
+      "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "refs_ok && mode == 1",
+      "actions": [
+        "outcome = hit_success ? 1 : 2"
+      ],
+      "calls": [
+        "gm_ApplyAssassinDamage",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "The assassin attacks the victim. Both sides learn how it went. Mode 1: gm_ApplyAssassinDamage(owner, victim, +0xc0). Success: texts 0x4004 to the owner and 0x4006 to the victim. Failure: 0x4005 and 0x400a.",
+      "src": "he_RunAssassinAction.c:171"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "refs_ok && mode == 2",
+      "actions": [
+        "outcome = hit_success ? 3 : 4"
+      ],
+      "calls": [
+        "gm_RecordAssassinEvidence",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "The assassin gathers evidence against the victim and only his employer is told the result. Mode 2: gm_RecordAssassinEvidence. Text 0x4019 on success, 0x401a on failure, to the owner.",
+      "src": "he_RunAssassinAction.c:171"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "refs_ok && mode == 3",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "An assassin hired to hunt spies has nothing to do here and is sent home. Mode 3: +0xc4 = -1, +0xc8 = 0, cm_SendSetHE(6), then the common cm_SendSetHE(4) after the inner switch. Both packets are sent; the later one sets 4.",
+      "src": "he_RunAssassinAction.c:171"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "refs_ok && mode == 4",
+      "actions": [
+        "outcome = 5"
+      ],
+      "calls": [
+        "he_TryTriggerAction0x9b",
+        "cm_SendSetHE"
+      ],
+      "doc": "The assassin tries to weaken the victim, whose skills count only half for two days if it works (follow-up action 0x9b). Both sides are told whether it worked. Mode 4: he_TryTriggerAction0x9b(building id, victim).",
+      "src": "he_RunAssassinAction.c:171"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Owner, victim (+0xb4) or home building (+0xb0) missing: nothing is done. cm_SendSetHE(4).",
+      "src": "he_RunAssassinAction.c:171"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!assassin_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:177",
+      "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "tick",
+      "calls": [
+        "ch_StartMovement",
+        "cm_SendSetHE"
+      ],
+      "doc": "Walks the assassin back to the home building (+0xb0). cm_SendSetHE(5).",
+      "src": "he_RunAssassinAction.c:182"
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!assassin_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:188",
+      "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "tick",
+      "guard": "walking",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The assassin is still on his way home. The action looks again in 4 minutes (due time = now + 4 minutes).",
+      "src": "he_RunAssassinAction.c:193"
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "tick",
+      "actions": [
+        "assassin_removed = 1"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_AddTime",
+        "cm_RequestKillSpieler",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due time = now + max(limit - elapsed minutes, 5), limit 0x5a0 for modes 1 and 3, 0x21c for mode 2, 0xb40 for mode 4. Removes the assassin character, cm_SendSetHE(-1). The record is freed at that later due time.",
+      "src": "he_RunAssassinAction.c:219"
+    },
+    {
+      "from": "s6",
+      "to": "s4",
+      "event": "tick",
+      "guard": "elapsed_gt_1440",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "More than 0x5a0 minutes since the start: give up and go home.",
+      "src": "he_RunAssassinAction.c:225"
+    },
+    {
+      "from": "s6",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!assassin_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:231",
+      "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
+    },
+    {
+      "from": "s6",
+      "to": "s7",
+      "event": "tick",
+      "guard": "spy_found",
+      "calls": [
+        "he_FindNearestAction0x18",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The assassin has found someone spying on his employer and walks to the building being spied on. he_FindNearestAction0x18 found a kind 0x18 (Spionage) record: +0xac = its +0xb4, +0xc4 = its serial, +0xc8 = 1. Due time = now + 5 minutes, cm_SendSetHE(7).",
+      "src": "he_RunAssassinAction.c:243"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "tick",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "No spy found: picks a place with ai_FindEntityInFavorRange, walks there, due time = now + 15 minutes, cm_SendSetHE(6).",
+      "src": "he_RunAssassinAction.c:256"
+    },
+    {
+      "from": "s7",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!assassin_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:263",
+      "doc": "The assassin character no longer exists, so the job is abandoned and the action cancels itself."
+    },
+    {
+      "from": "s7",
+      "to": "s4",
+      "event": "tick",
+      "guard": "elapsed_gt_1440",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAssassinAction.c:268",
+      "doc": "A full day (0x5a0 minutes) has passed since the contract began. The spy hunt ends and the assassin goes home."
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "spy_check == 0",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_RunSpyKillerCheck",
+        "cm_SendSetHE"
+      ],
+      "doc": "The spy is still too far away to be caught, so the assassin keeps after him. he_RunSpyKillerCheck returned 0: due time = now, cm_SendSetHE(7).",
+      "src": "he_RunAssassinAction.c:276"
+    },
+    {
+      "from": "s7",
+      "to": "s6",
+      "event": "tick",
+      "calls": [
+        "he_RunSpyKillerCheck",
+        "cm_SendSetHE"
+      ],
+      "doc": "Any other result: back to the hunt with cm_SendSetHE(6).",
+      "src": "he_RunAssassinAction.c:281"
+    }
+  ],
+  "notes": [
+    "No code path writes state 2.",
+    "Every state change goes through cm_SendSetHE, so the new state is visible only after the command round-trip. In states 0 (to 1) and the mode branches the command id is not always stored in pending_command_id.",
+    "Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction.c:164 and 171). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.",
+    "On a replica the handler returns before the switch; the state follows the driving peer's packets.",
+    "GoldDETL uses a different address for the movement label string (ADDR_6A7E3C), no logic difference."
+  ]
+}

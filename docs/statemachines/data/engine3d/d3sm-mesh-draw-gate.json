@@ -1,0 +1,206 @@
+{
+  "id": "d3sm-mesh-draw-gate",
+  "title": "Software height viewport: mesh and triangle gates",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits. Each triangle is then drawn normally, drawn widened when it is nearly vertical, or skipped when it faces away or has a corner outside the image.",
+  "stateVar": "none (control flow)",
+  "sources": [
+    {
+      "function": "d3sm_DrawMeshTriangles",
+      "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
+      "module": "GOLDTL",
+      "va": "0x0045a9d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_data",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The object has a mesh and a matrix."
+    },
+    {
+      "name": "excluded",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "viewport.flags & (object.flags & 3) is nonzero: the object is excluded from this pass."
+    },
+    {
+      "name": "always",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Object flag bit 4: draw in an excluded pass anyway."
+    },
+    {
+      "name": "steep",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The triangle normal's Y part is below 0.05 in size: a nearly vertical face."
+    },
+    {
+      "name": "no_widen",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Object flag bit 0x10: steep faces are not widened."
+    },
+    {
+      "name": "front",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The signed screen area is negative: the triangle faces the viewport."
+    },
+    {
+      "name": "on_image",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "All three corners lie inside 0 to width on both axes."
+    },
+    {
+      "name": "drawn",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Triangles sent to the rasterizer."
+    }
+  ],
+  "events": [
+    {
+      "id": "draw-mesh",
+      "label": "d3sm_DrawMeshTriangles(object, viewport)",
+      "doc": "One mesh is submitted."
+    },
+    {
+      "id": "triangle",
+      "label": "next triangle",
+      "doc": "The loop reaches one triangle of the mesh."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not drawing",
+      "doc": "No mesh is being processed, or the mesh was skipped."
+    },
+    {
+      "id": "mesh",
+      "label": "Mesh accepted",
+      "doc": "The vertices were transformed into image space and the triangles are walked."
+    },
+    {
+      "id": "classify",
+      "label": "Triangle test",
+      "doc": "Orientation and position of one triangle are tested.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "mesh",
+      "event": "draw-mesh",
+      "guard": "has_data && (!excluded || always)",
+      "actions": [
+        "drawn = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The mesh takes part in this pass. A temporary point buffer of 0x50 bytes per vertex is allocated.",
+      "src": "0x0045aa12"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "draw-mesh",
+      "doc": "No mesh data, or the object is excluded from this pass. The function returns 1 without drawing.",
+      "src": "0x0045aa0e"
+    },
+    {
+      "from": "mesh",
+      "to": "classify",
+      "event": "triangle",
+      "calls": [
+        "d3_CalculateTriangleNormal"
+      ],
+      "doc": "The triangle's plane is computed.",
+      "src": "0x0045ac8e"
+    },
+    {
+      "from": "classify",
+      "to": "mesh",
+      "guard": "steep && !no_widen && on_image",
+      "actions": [
+        "drawn++"
+      ],
+      "calls": [
+        "d3_RasterizeHeightTriangle"
+      ],
+      "doc": "A wall like face would cover almost no pixels. One corner is pushed against the normal and the other two along it by 0.875 pixels, so the face leaves a visible strip.",
+      "src": "0x0045aca2"
+    },
+    {
+      "from": "classify",
+      "to": "mesh",
+      "guard": "steep && !no_widen",
+      "doc": "A steep triangle with a corner outside the image is dropped.",
+      "src": "0x0045adf7"
+    },
+    {
+      "from": "classify",
+      "to": "mesh",
+      "guard": "!front",
+      "doc": "The triangle faces away from the viewport and is culled.",
+      "src": "0x0045acf4"
+    },
+    {
+      "from": "classify",
+      "to": "mesh",
+      "guard": "on_image",
+      "actions": [
+        "drawn++"
+      ],
+      "calls": [
+        "d3_RasterizeHeightTriangle"
+      ],
+      "doc": "A normal front facing triangle is drawn with its corners clamped to the image.",
+      "src": "d3sm_DrawMeshTriangles.c:263"
+    },
+    {
+      "from": "classify",
+      "to": "mesh",
+      "doc": "A triangle with a corner outside the image is dropped whole. There is no clipping.",
+      "src": "0x0045adf7"
+    },
+    {
+      "from": "mesh",
+      "to": "idle",
+      "event": "draw-mesh",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "All triangles are done and the point buffer is freed. In the simulator, fire draw-mesh again to end the mesh.",
+      "src": "d3sm_DrawMeshTriangles.c:273"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x0045a9d0 (C status SIZE_MISMATCH). Checked natively: the null returns at 0x0045a9e6 and 0x0045a9f4, the exclusion test, the steep test with constant 0.05 and flag 0x10, the back face test and the twelve corner tests ending at 0x0045adf7. The vertex transform and the widening arithmetic were taken from the C text.",
+    "Both image axes are tested against viewport.width, also in the C text (lines 185 to 216).",
+    "The flag byte passed to the rasterizer packs: not excluded, object flag 8, object flag 4.",
+    "steps = clamp((int)(50 / viewport.ext[0] + 0.5) / 4, 1, 4) is passed to the rasterizer. Its use there was not read.",
+    "GOLDDETL 0x0044fa90 has the same C status and was not read."
+  ]
+}

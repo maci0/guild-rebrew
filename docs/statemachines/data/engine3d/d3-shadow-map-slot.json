@@ -1,0 +1,185 @@
+{
+  "id": "d3-shadow-map-slot",
+  "title": "Shadow map slot per object and light",
+  "level": 3,
+  "parent": "d3-render-scene-frame",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Each shadow casting node owns four shadow slots in its model data. d3_UpdateNodeShadowMap binds a slot to a light, gives it a blob texture or a cached render texture, and re-renders the projected shadow when the light direction moved or the covered floor cells changed LOD.",
+  "sources": [
+    {
+      "function": "d3_UpdateNodeShadowMap",
+      "file": "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c",
+      "module": "GOLDTL",
+      "va": "0x00457290",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateObjectShadowMaps",
+      "file": "src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c",
+      "module": "GOLD",
+      "va": "0x0045ca10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ShadowTextureSize is nonzero, node kind below 5, node and light have bit 0 of +0x215, node has model data and the light radius at +0x94 is not 0."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the four slots has no texture."
+    },
+    {
+      "name": "blob",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of the node byte +0x215: use the shared blob texture Schatten."
+    },
+    {
+      "name": "tex_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot texture exists and its surface at +0x50 is loaded."
+    },
+    {
+      "name": "moved",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Light direction differs from the stored one beyond the tolerance, or the mesh is animated (+0x4a0)."
+    },
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A floor pointer was passed."
+    },
+    {
+      "name": "placed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot has a floor cell rectangle (+0x70 is not -1)."
+    },
+    {
+      "name": "cell_lod_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Largest LOD byte of the covered cells is nonzero and differs from the stored one (+0x18)."
+    },
+    {
+      "name": "submits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Shadow renders submitted."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateNodeShadowMap(node, light, floor)",
+      "doc": "From d3_ProjectNodeShadows, or in GOLD from d3_UpdateObjectShadowMaps for every active light."
+    }
+  ],
+  "initial": "unbound",
+  "states": [
+    {
+      "id": "unbound",
+      "label": "No slot for this light",
+      "doc": "The object casts no shadow from this light yet: none of its four shadow slots is tied to the light."
+    },
+    {
+      "id": "bound",
+      "label": "Slot bound",
+      "doc": "Slot fields reset, cell rectangle -1, texture chosen. Each use stamps the cache entry with d3_CurrentTick."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unbound",
+      "to": "bound",
+      "event": "update",
+      "guard": "eligible && free_slot && blob",
+      "calls": [
+        "d3_LoadOrReuseTexture",
+        "d3_LoadTextureSurfaceTl"
+      ],
+      "src": "d3_UpdateNodeShadowMap.c:165",
+      "doc": "A simple object (character or small prop) gets the shared round blob shadow texture named Schatten instead of its own rendered shadow."
+    },
+    {
+      "from": "unbound",
+      "to": "bound",
+      "event": "update",
+      "guard": "eligible && free_slot",
+      "calls": [
+        "d3_AcquireCachedShadowTexture"
+      ],
+      "doc": "Texture size starts at d3_ShadowTextureSize and doubles for each of two d3_ShadowSizeThresholds the model size passes, capped at d3_ShadowMaxTextureSize.",
+      "src": "d3_UpdateNodeShadowMap.c:194"
+    },
+    {
+      "from": "unbound",
+      "to": "unbound",
+      "event": "update",
+      "doc": "Not eligible or all four slots taken: return 0.",
+      "src": "d3_UpdateNodeShadowMap.c:146"
+    },
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "update",
+      "guard": "eligible && tex_ready && moved",
+      "actions": [
+        "submits++"
+      ],
+      "calls": [
+        "d3_RenderProjectedShadow",
+        "d3_SubmitShadowPatch"
+      ],
+      "src": "d3_UpdateNodeShadowMap.c:273",
+      "doc": "The sun or lamp moved relative to the object, or the object is animated, so its shadow outline is drawn again and laid on the ground."
+    },
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "update",
+      "guard": "eligible && tex_ready && has_floor && placed && !blob && cell_lod_changed",
+      "actions": [
+        "submits++"
+      ],
+      "calls": [
+        "d3_RenderProjectedShadow",
+        "d3_SubmitShadowPatch"
+      ],
+      "src": "d3_UpdateNodeShadowMap.c:263",
+      "doc": "The ground under the shadow switched to another terrain detail level, so the shadow patch is rebuilt to fit the new ground mesh."
+    },
+    {
+      "from": "bound",
+      "to": "bound",
+      "event": "update",
+      "doc": "Nothing changed or texture not ready: keep the existing shadow.",
+      "src": "d3_UpdateNodeShadowMap.c:269"
+    }
+  ],
+  "notes": [
+    "A slot is free when its texture pointer is 0. The release of slots is not in this file; the cached texture entry carries a last used tick (+8) for the cache owner.",
+    "Direction tolerance is 0.01 for directional lights (bit 2 of the light byte +0x215) and 1.0 for point lights.",
+    "The function always returns 0. GOLDDETL twin at 0x0044ca50; GOLD 0x0045c610 is SIZE_MISMATCH and was not compared.",
+    "GOLD d3_UpdateObjectShadowMaps calls it for each of the lights listed at 0x00fb91e0 when bit 2 of the object byte +0x211 is set."
+  ]
+}

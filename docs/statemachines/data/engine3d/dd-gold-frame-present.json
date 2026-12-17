@@ -1,0 +1,162 @@
+{
+  "id": "dd-gold-frame-present",
+  "title": "Frame clear and present cycle (GOLD)",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag.",
+  "stateVar": "0x00631222",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "function": "d3_ClearSoftwareViewport",
+      "module": "GOLD",
+      "va": "0x0041e100",
+      "status": "STUB",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "function": "dd_PresentDrawingBuffer",
+      "module": "GOLD",
+      "va": "0x0041e390",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 5,
+      "doc": "Display mode at 0x014635ac (0 GDI, 1 and 3 surface, 2 and 4 memory buffer)."
+    },
+    {
+      "name": "has_buffer",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The buffer or surface used by the mode exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "clear",
+      "label": "d3_ClearSoftwareViewport(rect, r, g, b)",
+      "doc": "The 3D renderer asks for the viewport to be filled with the background colour."
+    },
+    {
+      "id": "present",
+      "label": "dd_PresentDrawingBuffer()",
+      "doc": "The frame is complete and should appear on screen."
+    },
+    {
+      "id": "shown",
+      "label": "present returns",
+      "doc": "The present call returned."
+    }
+  ],
+  "initial": "dirty",
+  "states": [
+    {
+      "id": "dirty",
+      "label": "Viewport not cleared this frame",
+      "value": "0",
+      "doc": "The buffer still holds the last frame's picture."
+    },
+    {
+      "id": "cleared",
+      "label": "Viewport cleared",
+      "value": "1",
+      "doc": "The viewport rectangle was filled with the background colour; more clear calls in this frame are ignored so that already drawn content survives."
+    },
+    {
+      "id": "presenting",
+      "label": "Presenting the frame",
+      "machine": "dd-gold-present-dispatch",
+      "doc": "The finished frame is being copied or flipped to the screen."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "cleared",
+      "to": "cleared",
+      "event": "clear",
+      "doc": "Already cleared this frame: the call returns at once.",
+      "src": "0x0041e100"
+    },
+    {
+      "from": "dirty",
+      "to": "cleared",
+      "event": "clear",
+      "guard": "mode > 4",
+      "doc": "For an unknown display mode nothing is filled, but the flag is still set.",
+      "src": "0x0041e11b"
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "clear",
+      "guard": "!has_buffer",
+      "doc": "Without a buffer or surface the call returns and leaves the flag clear.",
+      "src": "0x0041e100"
+    },
+    {
+      "from": "dirty",
+      "to": "cleared",
+      "event": "clear",
+      "guard": "mode == 0",
+      "doc": "GDI mode: the rectangle is filled in the DIB, walking rows in the direction the DIB is stored.",
+      "src": "0x0041e1f2"
+    },
+    {
+      "from": "dirty",
+      "to": "cleared",
+      "event": "clear",
+      "guard": "mode == 1 || mode == 3",
+      "calls": [
+        "d3_PackSurfaceRgb",
+        "dd_FillSurfaceRect"
+      ],
+      "doc": "Surface modes: DirectDraw fills the rectangle with the colour packed for the surface format.",
+      "src": "0x0041e340"
+    },
+    {
+      "from": "dirty",
+      "to": "cleared",
+      "event": "clear",
+      "doc": "Memory buffer modes 2 and 4: the rectangle is filled in the engine's frame buffer.",
+      "src": "0x0041e128"
+    },
+    {
+      "from": "dirty",
+      "to": "presenting",
+      "event": "present",
+      "doc": "The frame is shown. The cleared flag and the neighbouring flag at 0x00631223 are reset first.",
+      "src": "0x0041e3b9"
+    },
+    {
+      "from": "cleared",
+      "to": "presenting",
+      "event": "present",
+      "doc": "The frame is shown and the cleared flag is reset for the next frame.",
+      "src": "0x0041e3b9"
+    },
+    {
+      "from": "presenting",
+      "to": "dirty",
+      "event": "shown",
+      "doc": "Presenting is over, whether or not it succeeded.",
+      "src": "0x0041e651"
+    }
+  ],
+  "notes": [
+    "Both functions were read from Europa1400Gold.exe (d3_ClearSoftwareViewport 0x0041e100 is a STUB in C, dd_PresentDrawingBuffer 0x0041e390 is SIZE_MISMATCH). No C text was used.",
+    "The fill loops per pixel format inside the three clear branches were not read in detail.",
+    "The purpose of the second flag at 0x00631223 is not established."
+  ]
+}

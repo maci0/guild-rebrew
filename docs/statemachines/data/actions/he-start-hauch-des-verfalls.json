@@ -1,0 +1,161 @@
+{
+  "id": "he-start-hauch-des-verfalls",
+  "title": "Hauch des Verfalls: create decision (kind 0x89)",
+  "level": 4,
+  "parent": "action-hauch-des-verfalls",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of the parent machine action-hauch-des-verfalls.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",
+      "function": "he_StartHauchDesVerfalls",
+      "module": "GOLDTL",
+      "va": "0x00578860",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x89 record of the same house with the same f_b0 exists."
+    },
+    {
+      "name": "f_b4_entity_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(f_b4) returned a record."
+    },
+    {
+      "name": "freed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the handler called he_FreeAction on the record."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "value": "0",
+      "doc": "The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game."
+    },
+    {
+      "id": "freed-duplicate",
+      "label": "Cancel sent and freed",
+      "kind": "final",
+      "doc": "The house already has this spell on the same target, so the second cast is thrown away on the spot and the house is told. cm_SendSetHE(-1) is sent and he_FreeAction runs in the same call. Text 0x40a2 goes to the acting house when the f_b0 entity exists.",
+      "value": "-1"
+    },
+    {
+      "id": "freed",
+      "label": "Freed: f_b4 entity missing",
+      "kind": "final",
+      "doc": "The entity referenced by f_b4 is gone, so the cast is discarded silently. What f_b4 identifies is unknown."
+    },
+    {
+      "id": "armed",
+      "label": "0 Armed",
+      "kind": "final",
+      "doc": "The Hauch des Verfalls (breath of decay) is active on the target: the caster has paid action points and the cast is logged as a crime. action_state = 0 written directly, f_bc = 0, due time now + 1 minute, the acting house loses f_b8 action points, crime type 0x1b is recorded.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "he_StartHauchDesVerfalls.c:26",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "freed-duplicate",
+      "event": "create",
+      "guard": "duplicate",
+      "actions": [
+        "requested_state = -1",
+        "freed = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "he_PostEntityMessage",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "src": "he_StartHauchDesVerfalls.c:31",
+      "doc": "A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately."
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "!f_b4_entity_found",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartHauchDesVerfalls.c:49",
+      "doc": "A required participant of the spell no longer exists."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_ModifyHealth",
+        "gm_TryRecordCrime"
+      ],
+      "src": "he_StartHauchDesVerfalls.c:53",
+      "doc": "The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x89; the per-step handler is he_RunHauchDesVerfalls, which owns the states after this decision.",
+    "Registered in he_RegisterFriedhofHandlers.c:31."
+  ]
+}

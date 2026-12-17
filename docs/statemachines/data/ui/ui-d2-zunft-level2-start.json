@@ -1,0 +1,113 @@
+{
+  "id": "ui-d2-zunft-level2-start",
+  "title": "Guild level 2 action start",
+  "level": 4,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c",
+      "function": "d2_StartZunftLevel2Action",
+      "module": "GOLDTL",
+      "va": "0x005aa390",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Result of amt_CanUpgradeBuildingTier2 for the local player: 1 allowed, -1 failed, other values blocked.",
+      "min": -1,
+      "max": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d2_StartZunftLevel2Action()",
+      "doc": "The player presses the guild action button."
+    },
+    {
+      "id": "picker-closed",
+      "label": "city map returns",
+      "doc": "The map picker has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not started",
+      "doc": "No picker is open."
+    },
+    {
+      "id": "check",
+      "label": "Permission check",
+      "doc": "The guild rule is evaluated.",
+      "kind": "choice"
+    },
+    {
+      "id": "city-map",
+      "label": "City map picker",
+      "doc": "The city map shows buildings matching the filter at g_7d4190; the title is the text at g_14aac9c.",
+      "machine": "ui-d2-city-scroll-map-dialog"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "start",
+      "calls": [
+        "amt_CanUpgradeBuildingTier2"
+      ],
+      "doc": "The action button was pressed.",
+      "src": "d2_StartZunftLevel2Action.c:31"
+    },
+    {
+      "from": "check",
+      "to": "city-map",
+      "guard": "can == 1",
+      "calls": [
+        "d2_RunCityScrollMapDialog",
+        "d2_RunZunftLevel2Dialog"
+      ],
+      "doc": "The player may use the action, so the map picker opens.",
+      "src": "d2_StartZunftLevel2Action.c:67"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "can == -1",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The check failed outright: the generic 'action failed' message is shown.",
+      "src": "d2_StartZunftLevel2Action.c:34"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message.",
+      "src": "d2_StartZunftLevel2Action.c:37"
+    },
+    {
+      "from": "city-map",
+      "to": "idle",
+      "event": "picker-closed",
+      "doc": "Control returns to the caller. This entry point does not restore the HUD itself.",
+      "src": "d2_StartZunftLevel2Action.c:67"
+    }
+  ],
+  "notes": [
+    "The follow up dialog is documented in ui-d2-zunft-level2-dialog."
+  ]
+}

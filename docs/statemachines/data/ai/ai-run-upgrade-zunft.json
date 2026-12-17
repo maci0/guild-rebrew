@@ -1,0 +1,158 @@
+{
+  "id": "ai-run-upgrade-zunft",
+  "title": "Run: upgrade the Zunft (guild house)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x39. Either the character donates money to the guild fund, or, as a guild leader with an inventory record in hand, has the guild house upgraded for 30 percent of its type value from that fund.",
+  "sources": [
+    {
+      "function": "ai_RunUpgradeZunft",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUpgradeZunft.c",
+      "module": "GOLDTL",
+      "va": "0x004a08a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Kind of the first order: 1 a fund record, 4 the guild building.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 18,
+      "doc": "Kind of the second order: 0x12 an amount, 1 a fund record.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "amount_positive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The amount in the second order is above 0."
+    },
+    {
+      "name": "resolved",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Every object named in the orders resolves."
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunUpgradeZunft()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "donated",
+      "label": "Money moved to the guild",
+      "doc": "The amount was transferred from the character to the fund."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "upgraded",
+      "label": "Guild house upgrade ordered",
+      "doc": "Upgrade action 0x1e sent and paid from the fund (log tag upgr_ai_zunfthaus)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "donated",
+      "event": "run",
+      "guard": "o1_kind == 1 && o2_kind == 0x12 && amount_positive && resolved",
+      "actions": [
+        "ret = 0x39",
+        "msg = 0"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits"
+      ],
+      "returns": "0x39",
+      "doc": "The character pays into the guild fund.",
+      "src": "ai_RunUpgradeZunft.c:27"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "o1_kind == 1 && o2_kind == 0x12 && amount_positive",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The character keeps its donation, because the guild fund named in the order no longer exists.",
+      "src": "ai_RunUpgradeZunft.c:30"
+    },
+    {
+      "from": "*",
+      "to": "upgraded",
+      "event": "run",
+      "guard": "o1_kind == 4 && o2_kind == 1 && resolved",
+      "actions": [
+        "ret = 0x39",
+        "msg = 0x1e"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x39",
+      "doc": "The guild house is extended.",
+      "src": "ai_RunUpgradeZunft.c:40"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The orders fit neither case or an object is gone.",
+      "src": "ai_RunUpgradeZunft.c:70"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "Source header lists only GOLDDETL; GOLD 0x004a0e60 and GOLDTL 0x004a08a0 from functions.tsv."
+  ]
+}

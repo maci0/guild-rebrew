@@ -1,0 +1,290 @@
+{
+  "id": "cm-prod-objekt",
+  "title": "Production step (command 0x12)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Command 0x12 produces goods in a storage (Lager). The requested count is cut down to what the raw materials and the free storage space allow, the materials are consumed, the product is added and the owner's statistics are updated.",
+  "sources": [
+    {
+      "function": "cm_ExProdObjekt",
+      "module": "SERVER",
+      "va": "0x1000e140",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lager_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Lager (storage) id resolves to an object."
+    },
+    {
+      "name": "lager_type_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Storage prototype is 0x2a or 0x116."
+    },
+    {
+      "name": "has_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The storage belongs to an owner record."
+    },
+    {
+      "name": "want",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 1000,
+      "doc": "Requested count at +0x16."
+    },
+    {
+      "name": "by_materials",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 1000,
+      "doc": "Count the scarcest raw material allows."
+    },
+    {
+      "name": "by_space",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 1000,
+      "doc": "Count the free storage space allows."
+    },
+    {
+      "name": "material_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A raw material disappeared between the two passes."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Creating the product object succeeded."
+    },
+    {
+      "name": "qty",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Count actually produced."
+    },
+    {
+      "name": "kind",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result byte 1: 8 for missing materials, 6 for a failed allocation, 3 on success."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No production command is being handled."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve storage and owner",
+      "kind": "choice",
+      "doc": "Finds the workshop storage and its owner."
+    },
+    {
+      "id": "limit",
+      "label": "Limit the count",
+      "kind": "choice",
+      "doc": "Works out how many units can really be made with the materials and space at hand."
+    },
+    {
+      "id": "consume",
+      "label": "Consume raw materials",
+      "kind": "choice",
+      "doc": "Takes the raw materials out of the storage."
+    },
+    {
+      "id": "store",
+      "label": "Add product",
+      "kind": "choice",
+      "doc": "Puts the finished goods into the storage."
+    },
+    {
+      "id": "done",
+      "label": "Produced, status 1",
+      "doc": "The goods are in the storage and the owner's production figures are updated."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns 1",
+      "doc": "Nothing was produced."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "resolve",
+      "event": "exec",
+      "actions": [
+        "kind = 0"
+      ],
+      "src": "command.c:4400",
+      "doc": "A workshop finishes a production cycle and asks for the goods."
+    },
+    {
+      "from": "resolve",
+      "to": "rejected",
+      "guard": "!lager_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The storage does not exist. Log: \"cm_ExProdObjekt() Invalid 'lager_id'\".",
+      "src": "command.c:4410"
+    },
+    {
+      "from": "resolve",
+      "to": "rejected",
+      "guard": "!lager_type_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:4419",
+      "doc": "The target is not a production storage."
+    },
+    {
+      "from": "resolve",
+      "to": "rejected",
+      "guard": "!has_owner",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:4429",
+      "doc": "The storage belongs to nobody, so nothing is produced there."
+    },
+    {
+      "from": "resolve",
+      "to": "limit",
+      "actions": [
+        "qty = min(want, min(by_materials, by_space))"
+      ],
+      "src": "command.c:4436",
+      "doc": "The storage and owner are valid."
+    },
+    {
+      "from": "limit",
+      "to": "rejected",
+      "guard": "qty == 0",
+      "actions": [
+        "kind = 8",
+        "ret = 1"
+      ],
+      "doc": "Raw materials or space allow not even one unit. Log: 'Nicht genuegend Rohstoffe' (not enough raw materials).",
+      "src": "command.c:4472"
+    },
+    {
+      "from": "limit",
+      "to": "consume",
+      "src": "command.c:4476",
+      "doc": "At least one unit can be made."
+    },
+    {
+      "from": "consume",
+      "to": "rejected",
+      "guard": "material_gone",
+      "actions": [
+        "kind = 8",
+        "ret = 1"
+      ],
+      "doc": "A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished).",
+      "src": "command.c:4489"
+    },
+    {
+      "from": "consume",
+      "to": "store",
+      "calls": [
+        "gm_RemoveObjectByType"
+      ],
+      "src": "command.c:4501",
+      "doc": "The raw materials are used up and the finished goods can be stored."
+    },
+    {
+      "from": "store",
+      "to": "rejected",
+      "guard": "!alloc_ok",
+      "actions": [
+        "kind = 6",
+        "ret = 1"
+      ],
+      "src": "command.c:4516",
+      "doc": "The product could not be created although the materials are already used up."
+    },
+    {
+      "from": "store",
+      "to": "done",
+      "actions": [
+        "kind = 3",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_AllocObjekt",
+        "eval_ObjektPreis2Credits",
+        "gm_EntityAccumulate"
+      ],
+      "src": "command.c:4539",
+      "doc": "The product is added and valued for the statistics."
+    },
+    {
+      "from": "done",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:4543",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:4410",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:4431-4458).",
+    "An allocation failure happens after the materials were consumed.",
+    "Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice."
+  ]
+}

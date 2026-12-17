@@ -1,0 +1,257 @@
+{
+  "id": "d3-debug-object-drag",
+  "title": "Debug object mouse drag",
+  "level": 3,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Developer tool: with a debug node selected (d3_DebugSelectedNode), holding the left mouse button rotates it and holding the right button moves it, relative to the debug camera chosen by d3_DebugLightAxisMode. Each button has a drag flag. The first held frame only records the cursor, later frames apply the cursor delta. Releasing a button ends the drag and recomputes the scene lighting.",
+  "stateVar": "d3_DebugObjLeftDragActive, d3_DebugObjRightDragActive",
+  "sources": [
+    {
+      "function": "d3_HandleDebugObjectInput",
+      "file": "src/Develop/Units/d3/d3_debug_object_input.c",
+      "module": "GOLDTL",
+      "va": "0x00449630",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_SelectDebugLightAxis",
+      "file": "src/Develop/Units/d3/d3_debug_object_input.c",
+      "module": "GOLDTL",
+      "va": "0x00449600",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_DebugSelectedNode is not 0."
+    },
+    {
+      "name": "left_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonHeld."
+    },
+    {
+      "name": "right_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_RightButtonHeld."
+    },
+    {
+      "name": "left_up",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonClicked: the left button was released in this frame."
+    },
+    {
+      "name": "right_up",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_RightButtonReleased."
+    },
+    {
+      "name": "left",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_DebugObjLeftDragActive (GoldTL 0x6b85b8)."
+    },
+    {
+      "name": "right",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_DebugObjRightDragActive (GoldTL 0x6b85bc)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_HandleDebugObjectInput()",
+      "doc": "One input frame of the debug tools."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No drag",
+      "doc": "No mouse button drag is in progress."
+    },
+    {
+      "id": "rotating",
+      "label": "Left drag: rotate",
+      "value": "left == 1",
+      "doc": "The left button is held. Cursor movement turns the selected node."
+    },
+    {
+      "id": "moving",
+      "label": "Right drag: move",
+      "value": "right == 1",
+      "doc": "The right button is held. Cursor movement shifts the selected node."
+    },
+    {
+      "id": "both",
+      "label": "Both drags",
+      "value": "left == 1 && right == 1",
+      "doc": "Both buttons are held, so the node is turned and shifted at once."
+    },
+    {
+      "id": "settle",
+      "label": "Release check",
+      "doc": "After the transform step the releases are processed.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "settle",
+      "event": "frame",
+      "guard": "selected && left_held && right_held",
+      "actions": [
+        "left = 1",
+        "right = 1"
+      ],
+      "doc": "Both buttons went down. The cursor position is recorded as the drag origin and nothing moves yet.",
+      "src": "0x004496e8"
+    },
+    {
+      "from": "idle",
+      "to": "settle",
+      "event": "frame",
+      "guard": "selected && left_held",
+      "actions": [
+        "left = 1"
+      ],
+      "doc": "The left button went down. The cursor position is recorded as the drag origin.",
+      "src": "0x004496e8"
+    },
+    {
+      "from": "idle",
+      "to": "settle",
+      "event": "frame",
+      "guard": "selected && right_held",
+      "actions": [
+        "right = 1"
+      ],
+      "doc": "The right button went down. The cursor position is recorded as the drag origin.",
+      "src": "0x004497ea"
+    },
+    {
+      "from": "rotating",
+      "to": "settle",
+      "event": "frame",
+      "guard": "selected",
+      "actions": [
+        "right = right_held ? 1 : right"
+      ],
+      "calls": [
+        "d3_StepObjectBasisTransform",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "The cursor delta, scaled to pi per screen width or height, rotates the node. The three fixed view cameras and nodes without the field +0x218 cannot be rotated.",
+      "src": "d3_debug_object_input.c:97"
+    },
+    {
+      "from": "moving",
+      "to": "settle",
+      "event": "frame",
+      "guard": "selected",
+      "actions": [
+        "left = left_held ? 1 : left"
+      ],
+      "calls": [
+        "d3_StepObjectBasisTransform",
+        "d3_SetNodePosition"
+      ],
+      "doc": "The cursor delta moves the node. Faster mouse movement is amplified up to three times.",
+      "src": "d3_debug_object_input.c:130"
+    },
+    {
+      "from": "both",
+      "to": "settle",
+      "event": "frame",
+      "guard": "selected",
+      "calls": [
+        "d3_StepObjectBasisTransform",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "Rotation and movement are applied in one transform step.",
+      "src": "d3_debug_object_input.c:200"
+    },
+    {
+      "from": "settle",
+      "to": "idle",
+      "guard": "(!left || left_up) && (!right || right_up)",
+      "actions": [
+        "left = 0",
+        "right = 0"
+      ],
+      "calls": [
+        "UpdateSceneLighting",
+        "d3_HandleDebugCameraHotkeys"
+      ],
+      "doc": "Every active drag ended. The lighting is recomputed once per released button so the moved node is lit correctly.",
+      "src": "0x00449a3b"
+    },
+    {
+      "from": "settle",
+      "to": "moving",
+      "guard": "right && (!left || left_up)",
+      "actions": [
+        "left = 0"
+      ],
+      "calls": [
+        "UpdateSceneLighting",
+        "d3_HandleDebugCameraHotkeys"
+      ],
+      "doc": "Only the right drag continues. If the left button was released the lighting is recomputed.",
+      "src": "0x00449a3b"
+    },
+    {
+      "from": "settle",
+      "to": "rotating",
+      "guard": "left && (!right || right_up)",
+      "actions": [
+        "right = 0"
+      ],
+      "calls": [
+        "UpdateSceneLighting",
+        "d3_HandleDebugCameraHotkeys"
+      ],
+      "doc": "Only the left drag continues. If the right button was released the lighting is recomputed.",
+      "src": "0x00449a63"
+    },
+    {
+      "from": "settle",
+      "to": "both",
+      "calls": [
+        "d3_HandleDebugCameraHotkeys"
+      ],
+      "doc": "Both buttons are still down.",
+      "src": "d3_debug_object_input.c:222"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x00449630 (C status SIZE_MISMATCH). The four flag writes and both UpdateSceneLighting(1) calls were checked. The float math of the transform was not compared with the C text.",
+    "A drag flag is cleared only by the release event of its button, not by the button no longer being held.",
+    "Modifier keys choose the axes: for most nodes Shift maps horizontal rotation to the Y axis and Control to the X axis, both with the vertical move on Z. The camera d3_MegaCamera uses its own mapping (C lines 171 to 198).",
+    "d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.",
+    "d3_SelectDebugLightAxis maps mode 1, 2, 3 to the top, front and side view cameras and anything else to d3_MegaCamera.",
+    "Without a selected node the function returns 0 before any of this and also skips the camera hotkeys.",
+    "No Gold or GOLDDETL address is annotated for these two functions."
+  ]
+}

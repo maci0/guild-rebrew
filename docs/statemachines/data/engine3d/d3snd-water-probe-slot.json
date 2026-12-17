@@ -1,0 +1,192 @@
+{
+  "id": "d3snd-water-probe-slot",
+  "title": "Water probe direction state",
+  "level": 4,
+  "parent": "d3snd-ambient-water-sources",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The water search looks in d3sndw_SlotCount directions around the camera and walks outward ring by ring. Each direction has a small state that tells whether its probe is still on the map and whether it has just crossed from land into water. Only a direction that has just reached water (state 2) can become a sound source.",
+  "stateVar": "d3sndw_SlotStates[slot]",
+  "sources": [
+    {
+      "function": "d3snd_UpdateAmbientSources",
+      "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
+      "module": "GOLDTL",
+      "va": "0x00419990",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ring",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Number of rings probed in this update."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset-in-water",
+      "label": "update starts, camera cell is water",
+      "doc": "The camera stands on a water cell with id 1 to 3."
+    },
+    {
+      "id": "reset-on-land",
+      "label": "update starts, camera cell is land",
+      "doc": "The camera cell has no water or an id above 3."
+    },
+    {
+      "id": "probe-water",
+      "label": "ring probe hits water",
+      "doc": "The probe point of this direction lies on a cell with a water id."
+    },
+    {
+      "id": "probe-land",
+      "label": "ring probe hits land",
+      "doc": "The probe point lies on the map but not on water."
+    },
+    {
+      "id": "probe-off-map",
+      "label": "ring probe leaves the map",
+      "doc": "d3_GetFloorHeight fails for the probe point."
+    }
+  ],
+  "initial": "land",
+  "states": [
+    {
+      "id": "off-map",
+      "label": "Off the map",
+      "value": "0",
+      "doc": "This direction ran off the terrain. It is not probed again in this update."
+    },
+    {
+      "id": "land",
+      "label": "On land",
+      "value": "1",
+      "doc": "The last probe in this direction was on dry ground."
+    },
+    {
+      "id": "shore",
+      "label": "Reached water",
+      "value": "2",
+      "doc": "This probe is the first one on water after land: a shore in this direction. It may produce a sound source if the ring is within the water's hearing range."
+    },
+    {
+      "id": "water",
+      "label": "In water",
+      "value": "3",
+      "doc": "The probe was already on water one ring earlier, or the camera itself is in water. No new source is created."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "water",
+      "event": "reset-in-water",
+      "actions": [
+        "ring = 0"
+      ],
+      "doc": "The camera's own water is already the first source, so no direction should report it again.",
+      "src": "0x00419bcf"
+    },
+    {
+      "from": "*",
+      "to": "land",
+      "event": "reset-on-land",
+      "actions": [
+        "ring = 0"
+      ],
+      "doc": "A fresh search starts from dry ground in every direction.",
+      "src": "0x00419c62"
+    },
+    {
+      "from": "land",
+      "to": "shore",
+      "event": "probe-water",
+      "actions": [
+        "ring++"
+      ],
+      "doc": "Walking outward, this direction reaches water for the first time.",
+      "src": "0x00419d97"
+    },
+    {
+      "from": "shore",
+      "to": "water",
+      "event": "probe-water",
+      "actions": [
+        "ring++"
+      ],
+      "doc": "Still water one ring further out. The shore was already reported.",
+      "src": "0x00419da5"
+    },
+    {
+      "from": "water",
+      "to": "water",
+      "event": "probe-water",
+      "actions": [
+        "ring++"
+      ],
+      "doc": "The search is still over water, so this is not a new shore and no new water sound.",
+      "src": "0x00419da0"
+    },
+    {
+      "from": "land",
+      "to": "land",
+      "event": "probe-land",
+      "actions": [
+        "ring++"
+      ],
+      "doc": "The search is still over dry ground, so there is no water to hear yet.",
+      "src": "0x00419db4"
+    },
+    {
+      "from": "shore",
+      "to": "land",
+      "event": "probe-land",
+      "actions": [
+        "ring++"
+      ],
+      "doc": "The water was narrow. The direction is back on land and can find another shore.",
+      "src": "0x00419db4"
+    },
+    {
+      "from": "water",
+      "to": "land",
+      "event": "probe-land",
+      "actions": [
+        "ring++"
+      ],
+      "doc": "The far bank is reached. A later water cell counts as a new shore.",
+      "src": "0x00419db4"
+    },
+    {
+      "from": "land",
+      "to": "off-map",
+      "event": "probe-off-map",
+      "doc": "The probe left the terrain, so this direction is finished.",
+      "src": "0x00419dbd"
+    },
+    {
+      "from": "shore",
+      "to": "off-map",
+      "event": "probe-off-map",
+      "doc": "The probe left the terrain, so this direction is finished.",
+      "src": "0x00419dbd"
+    },
+    {
+      "from": "water",
+      "to": "off-map",
+      "event": "probe-off-map",
+      "doc": "The probe left the terrain, so this direction is finished.",
+      "src": "0x00419dbd"
+    }
+  ],
+  "notes": [
+    "States live in the int array d3sndw_SlotStates, the water ids in d3sndw_SlotWaterIds.",
+    "When a shore direction becomes a source, every other direction with the same water id has its id cleared and its sine added to the pan average (0x00419ecc).",
+    "The ring loop ends after the ring count reaches the float at 0x677688 or after two sources were found."
+  ]
+}

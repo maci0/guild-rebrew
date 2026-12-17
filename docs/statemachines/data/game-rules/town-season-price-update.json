@@ -1,0 +1,395 @@
+{
+  "id": "town-season-price-update",
+  "title": "Yearly town price update",
+  "level": 3,
+  "parent": "round-update",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.",
+  "sources": [
+    {
+      "function": "gm_UpdateTownSeasonPrices",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c",
+      "module": "GOLDTL",
+      "va": "0x005020e0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateAllTownSeasonPrices",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c",
+      "module": "GOLDTL",
+      "va": "0x005016c0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateMarketStockSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+      "module": "GOLDTL",
+      "va": "0x005017a0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "curve_pos",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "at or past the last segment",
+        "1": "exactly the year of a point",
+        "2": "between two points",
+        "3": "before the first point"
+      },
+      "min": 0,
+      "max": 3,
+      "doc": "Where the current year lies on the curve."
+    },
+    {
+      "name": "value_a",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 100000,
+      "doc": "Curve value at the start of the segment."
+    },
+    {
+      "name": "value_b",
+      "role": "input",
+      "type": "int",
+      "init": 2000,
+      "min": 0,
+      "max": 100000,
+      "doc": "Curve value at the end of the segment, or the single value used outside the segments."
+    },
+    {
+      "name": "months",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 1200,
+      "doc": "Months since the start of the segment."
+    },
+    {
+      "name": "span",
+      "role": "input",
+      "type": "int",
+      "init": 120,
+      "min": 1,
+      "max": 1200,
+      "doc": "Length of the segment in months."
+    },
+    {
+      "name": "scale",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 10000,
+      "doc": "Town factor in thousandths (row field +4)."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Prototype kind byte of the good. 0x17 and 0x25 have no basis stock."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "min": 0,
+      "max": 100000,
+      "doc": "gm_CalcTownSlotTargetStock: demand of the town for the good, from its size."
+    },
+    {
+      "name": "active_town",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The town is gm_ActiveTownIndex, the one the game is played in."
+    },
+    {
+      "name": "supply_fixed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The good lists a building kind that produces it (entry kind at slot +0x40 is nonzero)."
+    },
+    {
+      "name": "production",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 0,
+      "max": 100000,
+      "doc": "Supply from the production buildings of the active town, or the stored supply of another town."
+    },
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "There is no client socket, so this machine owns the market."
+    },
+    {
+      "name": "town_size",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Town row field +0, used as the population when demand is computed for towns other than 0."
+    },
+    {
+      "name": "basis",
+      "role": "internal",
+      "type": "int",
+      "init": 20,
+      "doc": "Basis stock of the good (slot +0x20), the reference amount for its price."
+    },
+    {
+      "name": "supply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Supply of the good (slot +0x34)."
+    }
+  ],
+  "events": [
+    {
+      "id": "town",
+      "label": "gm_UpdateTownSeasonPrices(town, time)",
+      "doc": "The round update calls it for each town."
+    },
+    {
+      "id": "good",
+      "label": "Next good",
+      "doc": "The loop reaches the next of the 85 goods slots."
+    },
+    {
+      "id": "goods-end",
+      "label": "All goods done",
+      "doc": "The loop over the 85 slots is finished."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No town is being updated."
+    },
+    {
+      "id": "curve",
+      "label": "Find the year on the curve",
+      "kind": "choice",
+      "doc": "The curve lists town values with the years in which they are reached. The current year selects the part to use."
+    },
+    {
+      "id": "scale",
+      "label": "Apply the town factor",
+      "kind": "choice",
+      "doc": "The curve value is multiplied by the factor of the town in thousandths."
+    },
+    {
+      "id": "goods",
+      "label": "Going through the goods",
+      "doc": "The 85 goods slots of the town are refreshed one after the other."
+    },
+    {
+      "id": "supply",
+      "label": "Where does the supply come from?",
+      "kind": "choice",
+      "doc": "In the active town the supply is what its businesses can produce; elsewhere a stored figure is used."
+    },
+    {
+      "id": "fix-basis",
+      "label": "Produced in town?",
+      "kind": "choice",
+      "doc": "For a good with known producers the basis stock is the supply itself."
+    },
+    {
+      "id": "offer",
+      "label": "Refresh the offer?",
+      "kind": "choice",
+      "doc": "Only the host decides which goods are on sale."
+    },
+    {
+      "id": "done",
+      "label": "Town updated",
+      "doc": "Prices and stocks of the town are current."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "curve",
+      "event": "town",
+      "calls": [
+        "gm_PackGameTime"
+      ],
+      "doc": "The update of a town starts with the current date.",
+      "src": "0x005020f1"
+    },
+    {
+      "from": "done",
+      "to": "curve",
+      "event": "town",
+      "calls": [
+        "gm_PackGameTime"
+      ],
+      "doc": "The update of the next town starts.",
+      "src": "0x005020f1"
+    },
+    {
+      "from": "curve",
+      "to": "scale",
+      "guard": "curve_pos == 0",
+      "actions": [
+        "town_size = value_b"
+      ],
+      "doc": "The year is at or past the last segment: the last value stays in force.",
+      "src": "0x00502156"
+    },
+    {
+      "from": "curve",
+      "to": "scale",
+      "guard": "curve_pos == 1",
+      "actions": [
+        "town_size = months * (value_b - value_a) / span + value_a"
+      ],
+      "doc": "The year equals a point: the value moves from that point toward the next one, month by month.",
+      "src": "0x00502185"
+    },
+    {
+      "from": "curve",
+      "to": "scale",
+      "guard": "curve_pos == 2",
+      "actions": [
+        "town_size = months * (value_b - value_a) / span + value_a"
+      ],
+      "doc": "The year lies between two points: the value is interpolated by months.",
+      "src": "0x005021d7"
+    },
+    {
+      "from": "curve",
+      "to": "scale",
+      "actions": [
+        "town_size = value_b"
+      ],
+      "doc": "The year is before the first point: the value of the second entry is used.",
+      "src": "0x00502233"
+    },
+    {
+      "from": "scale",
+      "to": "goods",
+      "actions": [
+        "town_size = town_size * scale / 1000"
+      ],
+      "doc": "The town factor is applied. A second curve with the same rules fills row field +8 with factor +0xc.",
+      "src": "0x0050225b"
+    },
+    {
+      "from": "goods",
+      "to": "supply",
+      "event": "good",
+      "guard": "kind != 0x17 && kind != 0x25",
+      "actions": [
+        "basis = (target + basis) / 2"
+      ],
+      "calls": [
+        "gm_CalcTownSlotTargetStock"
+      ],
+      "doc": "The basis stock moves halfway toward the demand of the town.",
+      "src": "0x005023ae"
+    },
+    {
+      "from": "goods",
+      "to": "supply",
+      "event": "good",
+      "doc": "Goods of kind 0x17 and 0x25 keep their basis stock.",
+      "src": "0x005023cd"
+    },
+    {
+      "from": "supply",
+      "to": "fix-basis",
+      "guard": "active_town",
+      "actions": [
+        "supply = production"
+      ],
+      "calls": [
+        "gm_CalcTownSlotProductionSupply",
+        "gm_CalcMarketSlotPrice"
+      ],
+      "doc": "The output of the producing buildings in town is added up, then the price is recomputed.",
+      "src": "0x005023da"
+    },
+    {
+      "from": "supply",
+      "to": "fix-basis",
+      "actions": [
+        "supply = production"
+      ],
+      "calls": [
+        "gm_CalcMarketSlotPrice"
+      ],
+      "doc": "Another town uses its stored supply figure (slot +0x30), then the price is recomputed.",
+      "src": "0x005023e7"
+    },
+    {
+      "from": "fix-basis",
+      "to": "goods",
+      "guard": "supply_fixed",
+      "actions": [
+        "basis = supply"
+      ],
+      "doc": "The good has known producers, so its basis stock becomes the supply. The four trade counters of the slot are cleared.",
+      "src": "0x00502400"
+    },
+    {
+      "from": "fix-basis",
+      "to": "goods",
+      "doc": "The basis stock stays. The four trade counters of the slot are cleared.",
+      "src": "0x00502406"
+    },
+    {
+      "from": "goods",
+      "to": "offer",
+      "event": "goods-end",
+      "doc": "The town has new prices and stocks for all 85 goods. The last question is which of them are on offer.",
+      "src": "0x00502422"
+    },
+    {
+      "from": "offer",
+      "to": "done",
+      "guard": "host",
+      "calls": [
+        "gm_UpdateMarketStockSlots",
+        "cm_SendRandomMarktSlotDelta"
+      ],
+      "doc": "The host refreshes the list of goods on sale and may shift the price of one random good of the active town.",
+      "src": "0x0050242c"
+    },
+    {
+      "from": "offer",
+      "to": "done",
+      "doc": "A network client receives the offer from the host.",
+      "src": "0x0050243a"
+    }
+  ],
+  "notes": [
+    "gm_UpdateTownSeasonPrices is SIZE_MISMATCH in GoldTL and GOLDDETL. The GoldTL native code (0x005020e0, 866 bytes) was read in full and agrees with the C body.",
+    "Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. What the second curve (row field +8) stands for was not established.",
+    "The price is computed before the basis stock is replaced by the supply, so a new basis affects the price one round later.",
+    "How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_UpdateMarketStockSlots marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.",
+    "The Gold edition has the same function under the name gm_UpdateCityMarketAndPrices."
+  ],
+  "findings": [
+    "gm_UpdateCityMarketAndPrices.c lines 62 to 65 and 112 to 115 (Gold, STUB): C reads previousYear without ever assigning it, while native loads the year of the point before the current one (0x004ff659 for the first curve, 0x004ff78a for the second), as the GoldTL twin does."
+  ]
+}

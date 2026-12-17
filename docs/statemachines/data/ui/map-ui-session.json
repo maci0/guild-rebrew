@@ -1,0 +1,275 @@
+{
+  "id": "map-ui-session",
+  "title": "New game, mission and network screens",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_RunCreatePlayerWizard",
+      "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
+      "module": "GOLDTL",
+      "va": "0x005144a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunActiveHistoryMissionDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004b5b40",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c",
+      "function": "d2_ShowServerBrowser",
+      "module": "GOLDTL",
+      "va": "0x00539930",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
+      "function": "d2_StartLocalSessionSetup",
+      "module": "GOLDTL",
+      "va": "0x00539490",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
+      "function": "d2_StepTutorialStateMachine",
+      "module": "GOLDTL",
+      "va": "0x0057e0a0",
+      "basis": "native"
+    },
+    {
+      "function": "d2_OpenTutorialMainDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTutorialMainDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0057ffd0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c",
+      "function": "d2_RunTutorialOfficeStep",
+      "module": "GOLDTL",
+      "va": "0x0057fea0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_DispatchTutorialInput",
+      "file": "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c",
+      "module": "GOLDTL",
+      "va": "0x0057e880",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-create-player-wizard",
+      "label": "Create player wizard",
+      "doc": "The player sets up or ends a game: Create player wizard."
+    },
+    {
+      "id": "to-ui-d2-active-history-mission-dialog",
+      "label": "History mission end dialog",
+      "doc": "The player sets up or ends a game: History mission end dialog."
+    },
+    {
+      "id": "to-ui-d2-server-browser",
+      "label": "LAN server browser",
+      "doc": "The player sets up or ends a game: LAN server browser (multiplayer join)."
+    },
+    {
+      "id": "to-ui-d2-new-game-city-entry",
+      "label": "New game: city choice entry points",
+      "doc": "The player sets up or ends a game: New game: city choice entry points."
+    },
+    {
+      "id": "to-ui-d2-tutorial-lesson",
+      "label": "Tutorial lesson sequencer",
+      "doc": "The player sets up or ends a game: Tutorial lesson sequencer."
+    },
+    {
+      "id": "to-ui-d2-tutorial-main-dialog",
+      "label": "Tutorial main dialog: open and wait for",
+      "doc": "The player sets up or ends a game: Tutorial main dialog: open and wait for continue."
+    },
+    {
+      "id": "to-ui-d2-tutorial-office-step",
+      "label": "Tutorial office step",
+      "doc": "The player sets up or ends a game: Tutorial office step."
+    },
+    {
+      "id": "to-ui-d2-tutorial-input-dispatch",
+      "label": "Tutorial step input dispatch",
+      "doc": "The player sets up or ends a game: Tutorial step input dispatch."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-create-player-wizard",
+      "label": "Create player wizard",
+      "doc": "Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back into the record.",
+      "machine": "ui-d2-create-player-wizard"
+    },
+    {
+      "id": "ui-d2-active-history-mission-dialog",
+      "label": "History mission end dialog",
+      "doc": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or leave to the game loop. Each choice sends system message 10 and waits for the command.",
+      "machine": "ui-d2-active-history-mission-dialog"
+    },
+    {
+      "id": "ui-d2-server-browser",
+      "label": "LAN server browser",
+      "doc": "Multiplayer screen that lists games announced on the local network. The list is refreshed at entry, every 1500 game ticks and on demand. Join stores the chosen host in the ini file and returns 1; the third button asks for a host address by hand.",
+      "machine": "ui-d2-server-browser"
+    },
+    {
+      "id": "ui-d2-new-game-city-entry",
+      "label": "New game: city choice entry points",
+      "doc": "The two main menu entries that lead into the city choice. The local session entry first asks for the number of players and then publishes a session on 127.0.0.1. The single player entry sets one player and goes straight to the city choice.",
+      "machine": "ui-d2-new-game-city-entry"
+    },
+    {
+      "id": "ui-d2-tutorial-lesson",
+      "label": "Tutorial lesson sequencer",
+      "doc": "Walks the linked list of tutorial lessons.",
+      "machine": "ui-d2-tutorial-lesson"
+    },
+    {
+      "id": "ui-d2-tutorial-main-dialog",
+      "label": "Tutorial main dialog: open and wait for",
+      "doc": "The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once, d2_PollTutorialVoiceDone is polled every frame and reports when the player pressed continue or Enter, stopping the voice.",
+      "machine": "ui-d2-tutorial-main-dialog"
+    },
+    {
+      "id": "ui-d2-tutorial-office-step",
+      "label": "Tutorial office step",
+      "doc": "Tutorial helper with two actions. Action 0 triggers office action type 1. Action 1 finds the first entity slot of type 5 and applies it for the first office candidate.",
+      "machine": "ui-d2-tutorial-office-step"
+    },
+    {
+      "id": "ui-d2-tutorial-input-dispatch",
+      "label": "Tutorial step input dispatch",
+      "doc": "The tutorial reports player actions (a key, an opened window, a closed window) to the current tutorial step.",
+      "machine": "ui-d2-tutorial-input-dispatch"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-create-player-wizard",
+      "event": "to-ui-d2-create-player-wizard",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-create-player-wizard",
+      "to": "idle",
+      "event": "done",
+      "doc": "Create player wizard has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-active-history-mission-dialog",
+      "event": "to-ui-d2-active-history-mission-dialog",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-active-history-mission-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "History mission end dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-server-browser",
+      "event": "to-ui-d2-server-browser",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-server-browser",
+      "to": "idle",
+      "event": "done",
+      "doc": "LAN server browser has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-new-game-city-entry",
+      "event": "to-ui-d2-new-game-city-entry",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-new-game-city-entry",
+      "to": "idle",
+      "event": "done",
+      "doc": "New game: city choice entry points has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-tutorial-lesson",
+      "event": "to-ui-d2-tutorial-lesson",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-tutorial-lesson",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tutorial lesson sequencer has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-tutorial-main-dialog",
+      "event": "to-ui-d2-tutorial-main-dialog",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-tutorial-main-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tutorial main dialog: open and wait for has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-tutorial-office-step",
+      "event": "to-ui-d2-tutorial-office-step",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-tutorial-office-step",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tutorial office step has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-tutorial-input-dispatch",
+      "event": "to-ui-d2-tutorial-input-dispatch",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-tutorial-input-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tutorial step input dispatch has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

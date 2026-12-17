@@ -1,0 +1,412 @@
+{
+  "id": "ai-start-alchemistry-items",
+  "title": "AI method 0x48 Alchemistry Items (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0x48: obtain or use one of 15 alchemy objects (ids 0x2b8..0x2c6). With none owned it requests one; with one owned it uses a random owned object and picks a target that depends on the slot index.",
+  "sources": [
+    {
+      "function": "ai_StartAlchemistryItems",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartAlchemistryItems.c",
+      "module": "GOLDTL",
+      "va": "0x0048eba0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x48."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total from gm_CheckEntityObjectSlots."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 15,
+      "doc": "Counts.blocked over the 15 slots."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Counts.free: number of owned usable alchemy objects."
+    },
+    {
+      "name": "game_time",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "doc": "First dword of gm_GameTime."
+    },
+    {
+      "name": "xd",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Entity byte +0xd."
+    },
+    {
+      "name": "slot_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "game time % 8 == (entity id & 7)."
+    },
+    {
+      "name": "flag_30",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x40000000 of entity+0x1cc."
+    },
+    {
+      "name": "idx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 14,
+      "doc": "Slot index reached after the random start and linear probe."
+    },
+    {
+      "name": "victim_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slots 0..5: ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x20)+10) finds a target."
+    },
+    {
+      "name": "favor_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slot 6: a target is found through the feud target (range 0..100) or the entity itself (kind 6, gm_RandomMod(0x20)+16)."
+    },
+    {
+      "name": "x194",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Action points of the actor (field +0x194)."
+    },
+    {
+      "name": "request",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "acquire object",
+        "3": "use object"
+      },
+      "doc": "a.d written to the first record."
+    },
+    {
+      "name": "target_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "7": "entity",
+        "4": "favor target"
+      },
+      "doc": "b.type written to the second record."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartAlchemistryItems. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartAlchemistryItems()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level call for 0x48?",
+      "kind": "choice",
+      "doc": "The alchemy method serves only itself."
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory usable?",
+      "kind": "choice",
+      "doc": "The inventory must have room or already hold a usable alchemy object, and not every alchemy object may be blocked."
+    },
+    {
+      "id": "c-own",
+      "label": "Owns an alchemy object?",
+      "kind": "choice",
+      "doc": "With no alchemy object in the inventory the actor tries to get one. Otherwise it uses one it owns."
+    },
+    {
+      "id": "c-acquire",
+      "label": "Allowed to acquire now?",
+      "kind": "choice",
+      "doc": "Getting a new alchemy object is limited: not in the first 20 time units, only from title level 5, only in the actor's own time slot, and not while flag 0x40000000 is set (meaning not established)."
+    },
+    {
+      "id": "c-use",
+      "label": "Target by slot index",
+      "doc": "a = {type 1, object entity id of a random owned slot, 1, f 0.05, d 3}; b = {type 0, -1, -1}.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x48)",
+      "value": "0x48",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAlchemistryItems.c:62",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAlchemistryItems.c:62",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartAlchemistryItems.c:62",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "busy != 0 || (kind != 0x48 && kind != 0)",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:69",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-slots",
+      "src": "ai_StartAlchemistryItems.c:69",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 0xf",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:92",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slots",
+      "to": "c-own",
+      "src": "ai_StartAlchemistryItems.c:93",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-own",
+      "to": "c-acquire",
+      "guard": "cnt_total < 6 && cnt_free == 0",
+      "src": "ai_StartAlchemistryItems.c:94",
+      "doc": "The actor owns none and has a free slot, so it considers acquiring one."
+    },
+    {
+      "from": "c-own",
+      "to": "rejected",
+      "guard": "cnt_total >= 6 && cnt_free == 0",
+      "returns": "0",
+      "doc": "Excluded by the earlier check; kept as in the code.",
+      "src": "ai_StartAlchemistryItems.c:121"
+    },
+    {
+      "from": "c-own",
+      "to": "c-use",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartAlchemistryItems.c:123",
+      "doc": "The actor owns at least one usable alchemy object and picks one at random to use."
+    },
+    {
+      "from": "c-acquire",
+      "to": "rejected",
+      "guard": "game_time < 0x14",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:96",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-acquire",
+      "to": "rejected",
+      "guard": "xd <= 4",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:99",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-acquire",
+      "to": "rejected",
+      "guard": "!slot_match",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:102",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-acquire",
+      "to": "rejected",
+      "guard": "flag_30",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:105",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-acquire",
+      "to": "selected",
+      "actions": [
+        "request = 1",
+        "target_type = 0",
+        "ret = 0x48"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0x48",
+      "doc": "The character will get itself an alchemy object it does not have yet. a = {type 2, id of a random slot with availability 0, count 1, f 0.05, d 1}.",
+      "src": "ai_StartAlchemistryItems.c:107"
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "guard": "idx < 6 && victim_found",
+      "actions": [
+        "request = 3",
+        "target_type = 7",
+        "ret = 0x48"
+      ],
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
+      "returns": "0x48",
+      "src": "ai_StartAlchemistryItems.c:140",
+      "doc": "The first six objects are used against a disliked rival, who becomes the target."
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "guard": "idx < 6",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:176",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "guard": "idx == 6 && favor_found",
+      "actions": [
+        "request = 3",
+        "target_type = 4",
+        "ret = 0x48"
+      ],
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_RandomMod"
+      ],
+      "returns": "0x48",
+      "src": "ai_StartAlchemistryItems.c:161",
+      "doc": "Object 0x2bd is used on a building: that of the feud target, or one found through the favor filter."
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "guard": "idx == 6",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:167",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "guard": "idx == 7 && x194 < 3",
+      "returns": "0",
+      "src": "ai_StartAlchemistryItems.c:170",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "actions": [
+        "request = 3",
+        "target_type = 0",
+        "ret = 0x48"
+      ],
+      "returns": "0x48",
+      "src": "ai_StartAlchemistryItems.c:172",
+      "doc": "The remaining objects need no target and are simply used."
+    }
+  ],
+  "notes": [
+    "Slot order: 0x2b8, 0x2bb, 0x2bc, 0x2bf, 0x2c2, 0x2c3 (slots 0..5, need a victim), 0x2bd (slot 6, favor target), 0x2c1 (slot 7, needs 3 action points, +0x194), 0x2c4, 0x2c5, 0x2c6, 0x2ba, 0x2c0, 0x2be, 0x2b9.",
+    "The header comment in the C file (execution scene slot chooser) describes a different routine; the body is the alchemy pick callback registered in ai_RegisterDomizilMethods.c:188."
+  ]
+}

@@ -1,0 +1,116 @@
+# Game text compile at start
+
+Generated from [`data/runtime/runtime-txt-compile.json`](../../data/runtime/runtime-txt-compile.json). Do not edit.
+
+[Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
+
+txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). Every failure shows a message box and ends the function.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-txt-compile)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| sequence | 2 (Feature) | 9 | 16 |  |
+
+![Game text compile at start](../../svg/runtime/runtime-txt-compile.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Texts not loaded" as s0
+    state "Allocate the entry table" as s1
+    state "Read the definition file" as s2
+    state "Parse the text source files" as s3
+    state "Build the text bank" as s4
+    state "Write the .res file" as s5
+    state "Write the header file" as s6
+    state "Texts loaded" as s7
+    state "Compile failed" as s8
+    [*] --> s0
+    s0 --> s1: open
+    s1 --> s8: [fail_at == 1]
+    s1 --> s2
+    s2 --> s8: [fail_at == 2]
+    s2 --> s8: [fail_at == 3]
+    s2 --> s3
+    s3 --> s8: [fail_at == 4]
+    s3 --> s8: [fail_at == 5]
+    s3 --> s8: [fail_at == 6]
+    s3 --> s4
+    s4 --> s8: [fail_at == 7]
+    s4 --> s5
+    s5 --> s8: [fail_at == 8]
+    s5 --> s6
+    s6 --> s8: [write_header && fail_at == 9]
+    s6 --> s7
+    s7 --> [*]
+    s8 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Texts not loaded |  | initial | No text bank exists yet. Text lookups have nothing to return. |  |
+| Allocate the entry table |  | choice | A work table for all text entries (tag "txt_txt_t:TextArray") is requested from the allocator. |  |
+| Read the definition file |  | choice | The definition file lists where the output goes (#outputpath), the header name (#headerfile), the text source files (#include) and constants (#define). |  |
+| Parse the text source files |  | choice | Each included file is read line by line. Strings in quotes become text entries, names starting with '_' become labels. | [Text source line scanner](runtime-txt-source-tokenizer.md) |
+| Build the text bank |  | choice | All parsed strings are packed into one memory block (tag "txt_txt:txt_textbuffer") that the game reads its texts from. |  |
+| Write the .res file |  | choice | The packed bank is written next to the sources with the extension .res. |  |
+| Write the header file |  | choice | Optional developer output: a C header with one "#define " line per label. |  |
+| Texts loaded |  | final | The game can show its texts. The label count and the ready flag are stored. |  |
+| Compile failed |  | final | A message box told the user what went wrong and the function returned without a usable text bank. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Texts not loaded | open |  | Allocate the entry table | The engine start asks for the texts of the configured language (the string "german" is referenced at 0x0042c124 while the paths are built). | `loaded = 0`<br>`box = 0` |  | `0x0042bfb3` |
+| 1 | Allocate the entry table | automatic | `fail_at == 1` | Compile failed | The allocator has no memory for the entry table. | `box = 1` | `MessageBoxA` | `0x0042bfd3` |
+| 2 | Allocate the entry table | automatic |  | Read the definition file | The table exists and the definition file is opened. |  |  | `0x0042c0d8` |
+| 3 | Read the definition file | automatic | `fail_at == 2` | Compile failed | The definition file is missing, for example after a broken install. | `box = 2` | `MessageBoxA` `m_FreeTracked` | `0x0042c19c` |
+| 4 | Read the definition file | automatic | `fail_at == 3` | Compile failed | The definition file holds more #define lines than the fixed table takes. | `box = 3` | `MessageBoxA` | `0x0042c468` |
+| 5 | Read the definition file | automatic |  | Parse the text source files | The directives #outputpath (0x0042c1fd), #headerfile (0x0042c24e), #include (0x0042c2a3, at most 0x80 files) and #define (0x0042c40d) were collected. |  |  | `0x0042c2a3` |
+| 6 | Parse the text source files | automatic | `fail_at == 4` | Compile failed | An included text file cannot be opened. | `box = 4` | `sprintf` `MessageBoxA` `m_FreeTracked` | `0x0042d115` |
+| 7 | Parse the text source files | automatic | `fail_at == 5` | Compile failed | A text file breaks the syntax: a plain syntax error, a line that is too long, an unbalanced comment, a missing ';', too many labels ("Zuviele Label! Zeile:%i") or a string that is too long. The box names file and line. | `box = 5` | `sprintf` `MessageBoxA` | `0x0042d160` |
+| 8 | Parse the text source files | automatic | `fail_at == 6` | Compile failed | More than 0x4800 text entries were found. | `box = 6` | `MessageBoxA` | `0x0042d30f` |
+| 9 | Parse the text source files | automatic |  | Build the text bank | All files were parsed without error. |  |  | `0x0042ccfa` |
+| 10 | Build the text bank | automatic | `fail_at == 7` | Compile failed | The allocator has no memory for the text bank. | `box = 7` | `MessageBoxA` | `0x0042d355` |
+| 11 | Build the text bank | automatic |  | Write the .res file | The strings are copied into the bank. A consistency check can report "txt_OpenText():Zugriffsverletzung!" (access violation) through ReportClientMessage at 0x0042cddc. |  | `m_alloc` | `0x0042cd0a` |
+| 12 | Write the .res file | automatic | `fail_at == 8` | Compile failed | The .res file cannot be written, for example in a read only install folder. | `box = 8` | `MessageBoxA` | `0x0042d38d` |
+| 13 | Write the .res file | automatic |  | Write the header file | The file was written and the text "txt_OpenText(): %s compiled!" formatted. |  | `sprintf` | `0x0042d039` |
+| 14 | Write the header file | automatic | `write_header && fail_at == 9` | Compile failed | The header file was asked for and cannot be written. | `box = 9` | `MessageBoxA` | `0x0042d0d6` |
+| 15 | Write the header file | automatic |  | Texts loaded | The label count is stored (0x0042d53c) and the ready flag set to 1 (0x0042d548). | `loaded = 1` |  | `0x0042d548` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `open` | txt_OpenText(definitionPath, writeHeader) | The engine start loads the game texts for the configured language. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `fail_at` | input | int | 0 | 0 = none, 1 = work buffer allocation, 2 = definition file open, 3 = too many #define lines, 4 = text file open, 5 = syntax error in a text file, 6 = too many text entries, 7 = text bank allocation, 8 = .res file write, 9 = header file write | Which step fails in this run. |
+| `write_header` | input | bool | 0 |  | Second argument. The engine start passes 0, so no header file is written. |
+| `loaded` | output | bool | 0 |  | The text bank is in memory and the text system is marked ready. |
+| `box` | output | int | 0 | 0 = none, 1 = Konnte speicher nicht reservieren! (could not reserve memory), 2 = Could not open Textfiledefinition!, 3 = To many defines!, 4 = Could not open TextFile: '%s' !, 5 = Syntax error in file %s in line %i (and variants), 6 = Zuviele Textenums! (too many text enums), 7 = Memory could not be allocated!, 8 = Could not write ResourceFile!, 9 = Could not write HeaderFile! | Message box shown. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `txt_OpenText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0042bf20` | [`txt_OpenText.c`](../../../../src/Develop/Units/vfs/txt_OpenText.c) |
+| `txt_CompileTextResources` | native disassembly | SIZE_MISMATCH | GOLD `0x0042cbc0` | [`txt_CompileTextResources.c`](../../../../src/Develop/Units/vfs/txt_CompileTextResources.c) |
+
+## Sub-machines
+
+- [Text source line scanner](runtime-txt-source-tokenizer.md): Inside txt_OpenText each line of a text source file is scanned character by character through a jump table. The scanner keeps a comment depth and a flag that says a quoted text was started and still needs its closing ';'. Labels start with '_', text variants with '(' and random text lists with '{'.
+
+## Notes
+
+- txt_OpenText is SIZE_MISMATCH (8.9 KB of native code). Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.
+- Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of the .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.
+- The message boxes use MessageBoxA with style 0x30 and the caption "Error", "Error in textfile" or "txt_OpenText". The return value on failure was not traced for each path.
+- The output directory strings are "%s\resources\textbin_%s\" and "\project\DieGilde\gfx\textbin\" (0x0042c130, 0x0042c15a).
+- GOLD: the same compiler is txt_CompileTextResources at 0x0042cbc0 (SIZE_MISMATCH). It was not compared instruction by instruction with the GOLDTL function. GOLDDETL has txt_OpenText at 0x00425eb0.

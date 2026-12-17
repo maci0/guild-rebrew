@@ -1,0 +1,89 @@
+# Game clock and season
+
+Generated from [`data/game-core/gm-game-clock.json`](../../data/game-core/gm-game-clock.json). Do not edit.
+
+[Atlas](../../README.md) / [game-core](README.md) / [All systems of the game](../app/game-systems.md) / [World records overview](game-core-overview.md)
+
+The game clock is a 14-byte block: round counter, hour, minute, second. Adding time carries seconds into minutes, minutes into hours and hours into the round counter. The round counter modulo 4 is the season, and gm_PackGameTime shows the counter as the year 1400 + n with month 1, 4, 7 or 10.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/gm-game-clock)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 2 (Feature) | 5 | 5 | `gm_CurrentYear % 4` |
+
+![Game clock and season](../../svg/game-core/gm-game-clock.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Season 0 (month 1)" as s0
+    state "Season 1 (month 4)" as s1
+    state "Season 2 (month 7)" as s2
+    state "Season 3 (month 10)" as s3
+    state "Carry time units" as s4
+    state "any state" as any_state
+    [*] --> s0
+    any_state --> s4: add
+    s4 --> s0: [day % 4 == 0]
+    s4 --> s1: [day % 4 == 1]
+    s4 --> s2: [day % 4 == 2]
+    s4 --> s3
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Season 0 (month 1) | `0` | initial | First quarter of the four round cycle. Which quarter is spring is not stated in this file, the packed date shows month 1. |  |
+| Season 1 (month 4) | `1` | normal | Second quarter of the cycle, shown as month 4. |  |
+| Season 2 (month 7) | `2` | normal | Third quarter of the cycle, shown as month 7. |  |
+| Season 3 (month 10) | `3` | normal | Fourth quarter of the cycle, shown as month 10. |  |
+| Carry time units |  | choice | The new time has been summed and the season is read off the round counter. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | any state | add |  | Carry time units | Time moves on. Sixty seconds make a minute, sixty minutes an hour, and every 24 hours start the next round, which is also the next year on the calendar. | `minute = minute + (s + second) / 60`<br>`second = (s + second) % 60`<br>`hour = hour + (m + minute) / 60`<br>`minute = (m + minute) % 60`<br>`hour = hour + h`<br>`day = day + (hour >= 24 ? hour / 24 : 0)`<br>`hour = hour >= 24 ? hour % 24 : hour`<br>`borrow = hour < 0 ? (0 - 1 - hour) / 24 + 1 : 0`<br>`day = day - borrow`<br>`hour = hour + borrow * 24`<br>`year = day + 0x578` |  | `sim.c:1174` |
+| 1 | Carry time units | automatic | `day % 4 == 0` | Season 0 (month 1) | The round counter is a multiple of four. |  |  | `spiel.c:254` |
+| 2 | Carry time units | automatic | `day % 4 == 1` | Season 1 (month 4) | It is summer, one round into the cycle of four. |  |  | `spiel.c:254` |
+| 3 | Carry time units | automatic | `day % 4 == 2` | Season 2 (month 7) | It is autumn, two rounds into the cycle of four. |  |  | `spiel.c:254` |
+| 4 | Carry time units | automatic |  | Season 3 (month 10) | Three rounds into the cycle. |  |  | `spiel.c:254` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `add` | gm_AddTime(clock, h, m, s) | Game time passes, or a deadline is computed by adding an offset to a copy of the clock. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `h` | input | int | 0 |  | Hours to add. May be negative. |
+| `m` | input | int | 0 |  | Minutes to add. |
+| `s` | input | int | 0 |  | Seconds to add. |
+| `day` | internal | int | 0 | 0.. | Round counter at +0 (gm_CurrentYear). One unit is one game round. |
+| `hour` | internal | int | 0 | 0..23 | Hour of the game day, 0 to 23 (clock offset +4). Reaching 24 starts the next round. |
+| `minute` | internal | int | 0 | 0..59 | Minute at +6. |
+| `second` | internal | int | 0 | 0..59 | Second at +0xa. |
+| `borrow` | internal | int | 0 |  | Whole rounds borrowed when the hour sum is negative. |
+| `year` | output | int | 1400 |  | Displayed year from gm_PackGameTime: round counter + 0x578. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `gm_AddTime` | C source | EXACT | GOLDTL `0x00500bb0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_AdvanceGameClock` | C source | EXACT | SERVER `0x100155c0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_GetSeason` | C source | EXACT |  | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_PackGameTime` | C source | EXACT |  | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_DaytimeMinutesBetween` | C source | UNKNOWN |  | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+
+## Notes
+
+- The clients use gm_AddTime with two while loops (sim.c:1181..1188). SERVER divides once and loops over the carry (sim.c:1144..1157), SERVERDE uses a loop for the carry and one division for the borrow (sim.c:1126..1135). All three give the same result.
+- Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
+- gm_GetSeason and gm_PackGameTime in spiel.c are compiled for the servers only. The clients link their own copies from gm_GetSeason.c (GOLDTL 0x00500e20) and gm_PackGameTime.c (GOLDTL 0x00500d60), which were not read here.
+- gm_DaytimeMinutesBetween (spiel.c:6626) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
+- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (spiel.c:3221).

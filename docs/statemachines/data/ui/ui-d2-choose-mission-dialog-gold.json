@@ -1,0 +1,200 @@
+{
+  "id": "ui-d2-choose-mission-dialog-gold",
+  "title": "Mission choice dialog (GOLD)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "History mission menu of the GOLD edition (form Menu\\CHOOSEHISTORY). A radio group holds the free game entry and five missions, plus a sixth entry when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.",
+  "sources": [
+    {
+      "function": "d2_RunChooseMissionDialogGold",
+      "file": "src/Develop/Unassigned/d2_RunChooseMissionDialogGold.c",
+      "module": "GOLD",
+      "va": "0x004b4040",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "multiplayer",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_PlayerCount > 1: the entry for mission index 5 exists."
+    },
+    {
+      "name": "mission_slot",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Mission entry under the cursor, 0 to 5.",
+      "min": 0,
+      "max": 5
+    },
+    {
+      "name": "choose_result",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value of d2_ChooseMission. 0xff means the player backed out."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested as seen by this loop."
+    },
+    {
+      "name": "selected_mission",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "gm_SelectedMissionIndex. -1 is the free game."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value. 0xff means cancelled."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunChooseMissionDialogGold()",
+      "doc": "The GOLD new game flow asks the player which mission to play."
+    },
+    {
+      "id": "cancel",
+      "label": "Right button released, Escape, or button action 1",
+      "doc": "The player backs out with a right click, Escape or the cancel button."
+    },
+    {
+      "id": "pick-free-game",
+      "label": "Button action 0 on the first entry",
+      "doc": "The player accepts with the first list entry selected, which stands for a game without a mission."
+    },
+    {
+      "id": "pick-mission",
+      "label": "Button action 0 on a mission entry",
+      "doc": "The player accepts with one of the mission entries selected."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Menu loop",
+      "doc": "Frame mask main_LoopFlags. d2_UpdateRadioGroup runs every frame."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "d2_ClearRadioGroup and d2_FreeWindowSlot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "result = 0",
+        "close_requested = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterTopLevelWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_CreateRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddToRadioGroup"
+      ],
+      "doc": "The mission menu appears with the free game entry preselected.",
+      "src": "d2_RunChooseMissionDialogGold.c:41"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "result = 0xff",
+        "close_requested = 1"
+      ],
+      "doc": "The player backs out of the mission menu. The caller receives 0xff, which means no choice.",
+      "src": "d2_RunChooseMissionDialogGold.c:71"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-free-game",
+      "actions": [
+        "selected_mission = -1",
+        "result = 0",
+        "close_requested = 1"
+      ],
+      "doc": "The player picks the free game without a mission. Mission index -1 stands for no mission.",
+      "src": "d2_RunChooseMissionDialogGold.c:76"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-mission",
+      "guard": "mission_slot < 5 || multiplayer",
+      "actions": [
+        "selected_mission = mission_slot",
+        "result = choose_result",
+        "close_requested = choose_result != 0xff"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup",
+        "d2_ChooseMission"
+      ],
+      "doc": "The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out of it the menu stays open, otherwise it closes with the briefing result.",
+      "src": "d2_RunChooseMissionDialogGold.c:81"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_FreeWindowSlot"
+      ],
+      "doc": "The menu closes and its radio group and window are released.",
+      "src": "d2_RunChooseMissionDialogGold.c:110"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "calls": [
+        "d2_UpdateRadioGroup"
+      ],
+      "doc": "A frame without a decision. The highlighted entry follows mouse and keyboard.",
+      "src": "d2_RunChooseMissionDialogGold.c:108"
+    }
+  ],
+  "notes": [
+    "GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).",
+    "The back entry (text 0x7e) is added to the radio group. Its button action is expected to be 1, which the code treats as cancel; the form file was not read.",
+    "If button action 0 arrives on a control that matches none of the seven ids, the else branch at line 80 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex."
+  ]
+}

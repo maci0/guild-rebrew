@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1097 1012" width="1097" height="1012" role="img" aria-labelledby="t d" data-machine="app-overview" data-body="0 74 1097 938">
+<title id="t">Client program overview</title><desc id="d">The client process outside the game rules: start and end of the program, one frame, window messages, input, text formatting and interior scene loading.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1097" height="1012" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 1 · app · 11 states · 20 transitions</text>
+<text class="fa-title" x="24" y="53">Client program overview</text>
+<line class="fa-rule" x1="24" y1="66" x2="532.5" y2="66"/><line class="fa-rule" x1="564.5" y1="66" x2="1073" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="548.5" cy="66.0" r="7"/><circle cx="548.5" cy="66.0" r="2.4"/><line x1="555.5" y1="66.0" x2="558.5" y2="66.0"/><line x1="553.4" y1="70.9" x2="555.6" y2="73.1"/><line x1="548.5" y1="73.0" x2="548.5" y2="76.0"/><line x1="543.6" y1="70.9" x2="541.4" y2="73.1"/><line x1="541.5" y1="66.0" x2="538.5" y2="66.0"/><line x1="543.6" y1="61.1" x2="541.4" y2="58.9"/><line x1="548.5" y1="59.0" x2="548.5" y2="56.0"/><line x1="553.4" y1="61.1" x2="555.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M659.0,660.0 C659.0,660.0 744.0,642.2 829.0,482.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M659.0,660.0 C659.0,660.0 744.0,642.2 829.0,482.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M829.0,486.0 C744.0,744.0 701.5,744.0 662.3,744.0 C623.2,744.0 587.3,744.0 551.5,744.0 C515.7,744.0 479.8,744.0 454.7,744.0 C429.5,744.0 415.0,744.0 386.0,781.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,486.0 C744.0,744.0 701.5,744.0 662.3,744.0 C623.2,744.0 587.3,744.0 551.5,744.0 C515.7,744.0 479.8,744.0 454.7,744.0 C429.5,744.0 415.0,744.0 386.0,781.0"/>
+<rect class="fa-lbg" x="454.0" y="733.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="747.0" text-anchor="middle">to-app-winmain-program-flow</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M386.0,801.0 C415.0,779.0 429.5,779.0 454.7,779.0 C479.8,779.0 515.7,779.0 551.5,779.0 C587.3,779.0 623.2,779.0 662.3,779.0 C701.5,779.0 744.0,779.0 829.0,488.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,801.0 C415.0,779.0 429.5,779.0 454.7,779.0 C479.8,779.0 515.7,779.0 551.5,779.0 C587.3,779.0 623.2,779.0 662.3,779.0 C701.5,779.0 744.0,779.0 829.0,488.0"/>
+<rect class="fa-lbg" x="531.0" y="768.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="782.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M829.0,476.0 C744.0,542.0 701.5,542.0 662.3,542.0 C623.2,542.0 587.3,542.0 551.5,542.0 C515.7,542.0 479.8,542.0 454.7,542.0 C429.5,542.0 415.0,542.0 386.0,597.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,476.0 C744.0,542.0 701.5,542.0 662.3,542.0 C623.2,542.0 587.3,542.0 551.5,542.0 C515.7,542.0 479.8,542.0 454.7,542.0 C429.5,542.0 415.0,542.0 386.0,597.0"/>
+<rect class="fa-lbg" x="444.0" y="531.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="545.0" text-anchor="middle">to-app-io-append-text-directi…</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M386.0,617.0 C415.0,577.0 429.5,577.0 454.7,577.0 C479.8,577.0 515.7,577.0 551.5,577.0 C587.3,577.0 623.2,577.0 662.3,577.0 C701.5,577.0 744.0,577.0 829.0,478.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,617.0 C415.0,577.0 429.5,577.0 454.7,577.0 C479.8,577.0 515.7,577.0 551.5,577.0 C587.3,577.0 623.2,577.0 662.3,577.0 C701.5,577.0 744.0,577.0 829.0,478.0"/>
+<rect class="fa-lbg" x="531.0" y="566.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="580.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M829.0,456.0 C744.0,137.0 701.5,137.0 659.9,137.0 C618.3,137.0 577.7,137.0 526.8,137.0 C476.0,137.0 415.0,137.0 386.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,456.0 C744.0,137.0 701.5,137.0 659.9,137.0 C618.3,137.0 577.7,137.0 526.8,137.0 C476.0,137.0 415.0,137.0 386.0,137.0"/>
+<rect class="fa-lbg" x="487.5" y="126.0" width="128" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="140.0" text-anchor="middle">to-app-frame-loop</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M386.0,157.0 C415.0,172.0 429.5,172.0 454.7,172.0 C479.8,172.0 515.7,172.0 551.5,172.0 C587.3,172.0 623.2,172.0 662.3,172.0 C701.5,172.0 744.0,172.0 829.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,157.0 C415.0,172.0 429.5,172.0 454.7,172.0 C479.8,172.0 515.7,172.0 551.5,172.0 C587.3,172.0 623.2,172.0 662.3,172.0 C701.5,172.0 744.0,172.0 829.0,458.0"/>
+<rect class="fa-lbg" x="531.0" y="161.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="175.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M829.0,490.0 C744.0,814.0 701.5,814.0 662.3,814.0 C623.2,814.0 587.3,814.0 551.5,814.0 C515.7,814.0 479.8,814.0 454.7,814.0 C429.5,814.0 415.0,814.0 386.0,873.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,490.0 C744.0,814.0 701.5,814.0 662.3,814.0 C623.2,814.0 587.3,814.0 551.5,814.0 C515.7,814.0 479.8,814.0 454.7,814.0 C429.5,814.0 415.0,814.0 386.0,873.0"/>
+<rect class="fa-lbg" x="461.0" y="803.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="817.0" text-anchor="middle">to-app-init-scene-context</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M386.0,893.0 C415.0,849.0 429.5,849.0 454.7,849.0 C479.8,849.0 515.7,849.0 551.5,849.0 C587.3,849.0 623.2,849.0 662.3,849.0 C701.5,849.0 744.0,849.0 829.0,492.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,893.0 C415.0,849.0 429.5,849.0 454.7,849.0 C479.8,849.0 515.7,849.0 551.5,849.0 C587.3,849.0 623.2,849.0 662.3,849.0 C701.5,849.0 744.0,849.0 829.0,492.0"/>
+<rect class="fa-lbg" x="531.0" y="838.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="852.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M829.0,472.0 C744.0,472.0 669.0,472.0 606.5,472.0 C544.0,472.0 494.0,472.0 461.8,472.0 C429.5,472.0 415.0,472.0 386.0,505.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,472.0 C744.0,472.0 669.0,472.0 606.5,472.0 C544.0,472.0 494.0,472.0 461.8,472.0 C429.5,472.0 415.0,472.0 386.0,505.0"/>
+<rect class="fa-lbg" x="471.0" y="461.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="475.0" text-anchor="middle">to-app-window-messages</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M386.0,525.0 C415.0,507.0 429.5,507.0 454.7,507.0 C479.8,507.0 515.7,507.0 551.5,507.0 C587.3,507.0 623.2,507.0 662.3,507.0 C701.5,507.0 744.0,507.0 829.0,474.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,525.0 C415.0,507.0 429.5,507.0 454.7,507.0 C479.8,507.0 515.7,507.0 551.5,507.0 C587.3,507.0 623.2,507.0 662.3,507.0 C701.5,507.0 744.0,507.0 829.0,474.0"/>
+<rect class="fa-lbg" x="531.0" y="496.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="510.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M829.0,480.0 C744.0,612.0 701.5,612.0 662.3,612.0 C623.2,612.0 587.3,612.0 551.5,612.0 C515.7,612.0 479.8,612.0 454.7,612.0 C429.5,612.0 415.0,612.0 386.0,689.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,480.0 C744.0,612.0 701.5,612.0 662.3,612.0 C623.2,612.0 587.3,612.0 551.5,612.0 C515.7,612.0 479.8,612.0 454.7,612.0 C429.5,612.0 415.0,612.0 386.0,689.0"/>
+<rect class="fa-lbg" x="457.5" y="601.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="615.0" text-anchor="middle">to-app-io-input-frame-poll</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M386.0,709.0 C415.0,709.0 476.0,709.0 526.8,709.0 C577.7,709.0 618.3,709.0 659.9,709.0 C701.5,709.0 744.0,709.0 829.0,484.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,709.0 C415.0,709.0 476.0,709.0 526.8,709.0 C577.7,709.0 618.3,709.0 659.9,709.0 C701.5,709.0 744.0,709.0 829.0,484.0"/>
+<rect class="fa-lbg" x="531.0" y="698.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="712.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M829.0,468.0 C744.0,402.0 701.5,402.0 662.3,402.0 C623.2,402.0 587.3,402.0 551.5,402.0 C515.7,402.0 479.8,402.0 454.7,402.0 C429.5,402.0 415.0,402.0 386.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,468.0 C744.0,402.0 701.5,402.0 662.3,402.0 C623.2,402.0 587.3,402.0 551.5,402.0 C515.7,402.0 479.8,402.0 454.7,402.0 C429.5,402.0 415.0,402.0 386.0,413.0"/>
+<rect class="fa-lbg" x="451.0" y="391.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="405.0" text-anchor="middle">to-app-io-entity-name-format</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M386.0,433.0 C415.0,437.0 429.5,437.0 454.7,437.0 C479.8,437.0 515.7,437.0 551.5,437.0 C587.3,437.0 623.2,437.0 662.3,437.0 C701.5,437.0 744.0,437.0 829.0,470.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,433.0 C415.0,437.0 429.5,437.0 454.7,437.0 C479.8,437.0 515.7,437.0 551.5,437.0 C587.3,437.0 623.2,437.0 662.3,437.0 C701.5,437.0 744.0,437.0 829.0,470.0"/>
+<rect class="fa-lbg" x="531.0" y="426.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="440.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M829.0,460.0 C744.0,229.0 701.5,229.0 659.9,229.0 C618.3,229.0 577.7,229.0 526.8,229.0 C476.0,229.0 415.0,229.0 386.0,229.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,460.0 C744.0,229.0 701.5,229.0 659.9,229.0 C618.3,229.0 577.7,229.0 526.8,229.0 C476.0,229.0 415.0,229.0 386.0,229.0"/>
+<rect class="fa-lbg" x="471.0" y="218.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="232.0" text-anchor="middle">to-app-io-registry-key</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M386.0,249.0 C415.0,264.0 429.5,264.0 454.7,264.0 C479.8,264.0 515.7,264.0 551.5,264.0 C587.3,264.0 623.2,264.0 662.3,264.0 C701.5,264.0 744.0,264.0 829.0,462.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,249.0 C415.0,264.0 429.5,264.0 454.7,264.0 C479.8,264.0 515.7,264.0 551.5,264.0 C587.3,264.0 623.2,264.0 662.3,264.0 C701.5,264.0 744.0,264.0 829.0,462.0"/>
+<rect class="fa-lbg" x="531.0" y="253.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="267.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M829.0,452.0 C744.0,67.0 701.5,67.0 662.3,67.0 C623.2,67.0 587.3,67.0 551.5,67.0 C515.7,67.0 479.8,67.0 454.7,67.0 C429.5,67.0 415.0,67.0 386.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,452.0 C744.0,67.0 701.5,67.0 662.3,67.0 C623.2,67.0 587.3,67.0 551.5,67.0 C515.7,67.0 479.8,67.0 454.7,67.0 C429.5,67.0 415.0,67.0 386.0,45.0"/>
+<rect class="fa-lbg" x="444.0" y="56.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="70.0" text-anchor="middle">to-app-io-format-text-directi…</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M386.0,65.0 C415.0,102.0 429.5,102.0 454.7,102.0 C479.8,102.0 515.7,102.0 551.5,102.0 C587.3,102.0 623.2,102.0 662.3,102.0 C701.5,102.0 744.0,102.0 829.0,454.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,65.0 C415.0,102.0 429.5,102.0 454.7,102.0 C479.8,102.0 515.7,102.0 551.5,102.0 C587.3,102.0 623.2,102.0 662.3,102.0 C701.5,102.0 744.0,102.0 829.0,454.0"/>
+<rect class="fa-lbg" x="531.0" y="91.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="105.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="18">
+<path class="fa-line" d="M829.0,464.0 C744.0,321.0 701.5,321.0 659.9,321.0 C618.3,321.0 577.7,321.0 526.8,321.0 C476.0,321.0 415.0,321.0 386.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,464.0 C744.0,321.0 701.5,321.0 659.9,321.0 C618.3,321.0 577.7,321.0 526.8,321.0 C476.0,321.0 415.0,321.0 386.0,321.0"/>
+<rect class="fa-lbg" x="444.0" y="310.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="324.0" text-anchor="middle">to-app-rainier-protection-che…</text>
+</g>
+<g class="fa-edge" data-i="19">
+<path class="fa-line" d="M386.0,341.0 C415.0,356.0 429.5,356.0 454.7,356.0 C479.8,356.0 515.7,356.0 551.5,356.0 C587.3,356.0 623.2,356.0 662.3,356.0 C701.5,356.0 744.0,356.0 829.0,466.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,341.0 C415.0,356.0 429.5,356.0 454.7,356.0 C479.8,356.0 515.7,356.0 551.5,356.0 C587.3,356.0 623.2,356.0 662.3,356.0 C701.5,356.0 744.0,356.0 829.0,466.0"/>
+<rect class="fa-lbg" x="531.0" y="345.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="551.5" y="359.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="651" cy="660" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="829" y="450" width="244" height="44" rx="22"/>
+<text x="951" y="477" text-anchor="middle">Windows calls the program</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-winmain-program-flow" data-child="app-winmain-program-flow">
+<rect x="189" y="760" width="197" height="62" rx="31"/>
+<text x="287.5" y="787" text-anchor="middle">Client program flow</text>
+<text class="fa-child" x="287.5" y="805" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-io-append-text-directives" data-child="app-io-append-text-directives">
+<rect x="165" y="576" width="221" height="62" rx="31"/>
+<text x="275.5" y="603" text-anchor="middle">Dialog text directives</text>
+<text class="fa-child" x="275.5" y="621" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-frame-loop" data-child="app-frame-loop">
+<rect x="220" y="116" width="166" height="62" rx="31"/>
+<text x="303" y="143" text-anchor="middle">Frame loop body</text>
+<text class="fa-child" x="303" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-init-scene-context" data-child="app-init-scene-context">
+<rect x="32" y="852" width="354" height="62" rx="31"/>
+<text x="209" y="879" text-anchor="middle">Interior scene loading per building and</text>
+<text class="fa-child" x="209" y="897" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-window-messages" data-child="app-window-messages">
+<rect x="118" y="484" width="268" height="62" rx="31"/>
+<text x="252" y="511" text-anchor="middle">Main window message dispatch</text>
+<text class="fa-child" x="252" y="529" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-io-input-frame-poll" data-child="app-io-input-frame-poll">
+<rect x="110" y="668" width="276" height="62" rx="31"/>
+<text x="248" y="695" text-anchor="middle">Per-frame input polling order</text>
+<text class="fa-child" x="248" y="713" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-io-entity-name-format" data-child="app-io-entity-name-format">
+<rect x="189" y="392" width="197" height="62" rx="31"/>
+<text x="287.5" y="419" text-anchor="middle">Person name layouts</text>
+<text class="fa-child" x="287.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-io-registry-key" data-child="app-io-registry-key">
+<rect x="24" y="208" width="362" height="62" rx="31"/>
+<text x="205" y="235" text-anchor="middle">Registry key handle for display settings</text>
+<text class="fa-child" x="205" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-io-format-text-directives" data-child="app-io-format-text-directives">
+<rect x="134" y="24" width="252" height="62" rx="31"/>
+<text x="260" y="51" text-anchor="middle">Text formatting directives</text>
+<text class="fa-child" x="260" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="app-rainier-protection-check" data-child="app-rainier-protection-check">
+<rect x="87" y="300" width="299" height="62" rx="31"/>
+<text x="236.5" y="327" text-anchor="middle">math64.dll copy protection probe</text>
+<text class="fa-child" x="236.5" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

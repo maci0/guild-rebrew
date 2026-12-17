@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 946" width="660" height="946" role="img" aria-labelledby="t d" data-machine="cut-gfx-combat-intro" data-body="0 74 660 872">
+<title id="t">Combat intro flight and battle music</title><desc id="d">Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="660" height="946" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · cutscenes · 5 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Combat intro flight and battle music</text>
+<line class="fa-rule" x1="24" y1="66" x2="314" y2="66"/><line class="fa-rule" x1="346" y1="66" x2="636" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="330.0" cy="66.0" r="7"/><circle cx="330.0" cy="66.0" r="2.4"/><line x1="337.0" y1="66.0" x2="340.0" y2="66.0"/><line x1="334.9" y1="70.9" x2="337.1" y2="73.1"/><line x1="330.0" y1="73.0" x2="330.0" y2="76.0"/><line x1="325.1" y1="70.9" x2="322.9" y2="73.1"/><line x1="323.0" y1="66.0" x2="320.0" y2="66.0"/><line x1="325.1" y1="61.1" x2="322.9" y2="58.9"/><line x1="330.0" y1="59.0" x2="330.0" y2="56.0"/><line x1="334.9" y1="61.1" x2="337.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M307.0,40.0 C307.0,40.0 307.0,62.0 307.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M307.0,40.0 C307.0,40.0 307.0,62.0 307.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M307.0,128.0 C307.0,150.0 307.0,169.5 307.0,189.0 C307.0,208.5 307.0,228.0 307.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M307.0,128.0 C307.0,150.0 307.0,169.5 307.0,189.0 C307.0,208.5 307.0,228.0 307.0,250.0"/>
+<rect class="fa-lbg" x="235.0" y="172.0" width="143" height="34" rx="4"/>
+<text class="fa-ev" x="306.5" y="186.0" text-anchor="middle">advance</text>
+<text class="fa-ac" x="306.5" y="200.0" text-anchor="middle">/ overlay_hidden = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M279.0,294.0 C182.0,330.0 182.0,348.0 182.0,359.8 C182.0,371.7 182.0,377.3 182.0,383.0 C182.0,388.7 182.0,394.3 182.0,406.2 C182.0,418.0 182.0,436.0 271.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M279.0,294.0 C182.0,330.0 182.0,348.0 182.0,359.8 C182.0,371.7 182.0,377.3 182.0,383.0 C182.0,388.7 182.0,394.3 182.0,406.2 C182.0,418.0 182.0,436.0 271.0,472.0"/>
+<rect class="fa-lbg" x="123.0" y="373.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="181.5" y="387.0" text-anchor="middle">[!music_enabled]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M297.0,294.0 C297.0,330.0 297.0,356.5 297.0,383.0 C297.0,409.5 297.0,436.0 297.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M297.0,294.0 C297.0,330.0 297.0,356.5 297.0,383.0 C297.0,409.5 297.0,436.0 297.0,472.0"/>
+<rect class="fa-lbg" x="254.0" y="366.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="296.5" y="380.0" text-anchor="middle">[roll &lt; 20]</text>
+<text class="fa-ac" x="296.5" y="394.0" text-anchor="middle">/ track = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M316.0,294.0 C396.0,330.0 396.0,348.0 396.0,359.8 C396.0,371.7 396.0,377.3 396.0,383.0 C396.0,388.7 396.0,394.3 396.0,406.2 C396.0,418.0 396.0,436.0 323.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,294.0 C396.0,330.0 396.0,348.0 396.0,359.8 C396.0,371.7 396.0,377.3 396.0,383.0 C396.0,388.7 396.0,394.3 396.0,406.2 C396.0,418.0 396.0,436.0 323.0,472.0"/>
+<rect class="fa-lbg" x="353.0" y="366.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="395.5" y="380.0" text-anchor="middle">[roll &lt; 40]</text>
+<text class="fa-ac" x="395.5" y="394.0" text-anchor="middle">/ track = 2</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M334.0,294.0 C495.0,330.0 495.0,348.0 495.0,359.8 C495.0,371.7 495.0,377.3 495.0,383.0 C495.0,388.7 495.0,394.3 495.0,406.2 C495.0,418.0 495.0,436.0 349.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M334.0,294.0 C495.0,330.0 495.0,348.0 495.0,359.8 C495.0,371.7 495.0,377.3 495.0,383.0 C495.0,388.7 495.0,394.3 495.0,406.2 C495.0,418.0 495.0,436.0 349.0,472.0"/>
+<rect class="fa-lbg" x="452.0" y="366.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="494.5" y="380.0" text-anchor="middle">[roll &lt; 60]</text>
+<text class="fa-ac" x="494.5" y="394.0" text-anchor="middle">/ track = 3</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M352.0,294.0 C594.0,330.0 594.0,348.0 594.0,359.8 C594.0,371.7 594.0,377.3 594.0,383.0 C594.0,388.7 594.0,394.3 594.0,406.2 C594.0,418.0 594.0,436.0 375.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M352.0,294.0 C594.0,330.0 594.0,348.0 594.0,359.8 C594.0,371.7 594.0,377.3 594.0,383.0 C594.0,388.7 594.0,394.3 594.0,406.2 C594.0,418.0 594.0,436.0 375.0,472.0"/>
+<rect class="fa-lbg" x="551.0" y="366.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="593.5" y="380.0" text-anchor="middle">[roll &lt; 80]</text>
+<text class="fa-ac" x="593.5" y="394.0" text-anchor="middle">/ track = 4</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M261.0,294.0 C67.0,330.0 67.0,348.0 67.0,359.8 C67.0,371.7 67.0,377.3 67.0,383.0 C67.0,388.7 67.0,394.3 67.0,406.2 C67.0,418.0 67.0,436.0 245.0,472.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M261.0,294.0 C67.0,330.0 67.0,348.0 67.0,359.8 C67.0,371.7 67.0,377.3 67.0,383.0 C67.0,388.7 67.0,394.3 67.0,406.2 C67.0,418.0 67.0,436.0 245.0,472.0"/>
+<rect class="fa-lbg" x="24.0" y="373.0" width="85" height="20" rx="4"/>
+<text class="fa-ac" x="66.5" y="387.0" text-anchor="middle">/ track = 5</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M280.0,516.0 C280.0,538.0 280.0,552.0 280.0,563.7 C280.0,575.3 280.0,584.7 280.0,594.8 C280.0,605.0 280.0,616.0 181.0,638.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M280.0,516.0 C280.0,538.0 280.0,552.0 280.0,563.7 C280.0,575.3 280.0,584.7 280.0,594.8 C280.0,605.0 280.0,616.0 181.0,638.0"/>
+<rect class="fa-lbg" x="228.0" y="560.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="280.0" y="574.0" text-anchor="middle">advance</text>
+<text class="fa-gd" x="280.0" y="588.0" text-anchor="middle">[script_found]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M340.0,516.0 C354.0,538.0 354.0,549.0 354.0,559.2 C354.0,569.3 354.0,578.7 354.0,588.0 C354.0,597.3 354.0,606.7 354.0,626.0 C354.0,645.3 354.0,674.7 354.0,694.0 C354.0,713.3 354.0,722.7 354.0,732.0 C354.0,741.3 354.0,750.7 354.0,760.8 C354.0,771.0 354.0,782.0 309.0,804.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M340.0,516.0 C354.0,538.0 354.0,549.0 354.0,559.2 C354.0,569.3 354.0,578.7 354.0,588.0 C354.0,597.3 354.0,606.7 354.0,626.0 C354.0,645.3 354.0,674.7 354.0,694.0 C354.0,713.3 354.0,722.7 354.0,732.0 C354.0,741.3 354.0,750.7 354.0,760.8 C354.0,771.0 354.0,782.0 309.0,804.0"/>
+<rect class="fa-lbg" x="282.0" y="643.0" width="143" height="34" rx="4"/>
+<text class="fa-ev" x="353.5" y="657.0" text-anchor="middle">advance</text>
+<text class="fa-ac" x="353.5" y="671.0" text-anchor="middle">/ overlay_hidden = 0</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M181.0,682.0 C261.0,704.0 261.0,715.0 261.0,725.2 C261.0,735.3 261.0,744.7 261.0,756.3 C261.0,768.0 261.0,782.0 261.0,804.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M181.0,682.0 C261.0,704.0 261.0,715.0 261.0,725.2 C261.0,735.3 261.0,744.7 261.0,756.3 C261.0,768.0 261.0,782.0 261.0,804.0"/>
+<rect class="fa-lbg" x="189.0" y="726.0" width="143" height="34" rx="4"/>
+<text class="fa-ev" x="260.5" y="740.0" text-anchor="middle">advance</text>
+<text class="fa-ac" x="260.5" y="754.0" text-anchor="middle">/ overlay_hidden = 0</text>
+</g>
+<circle class="fa-dot" cx="307" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="begin">
+<rect x="236" y="84" width="142" height="44" rx="22"/>
+<text x="307" y="111" text-anchor="middle">Hide overlay</text>
+</g>
+<g class="fa-state fa-choice" data-id="music">
+<rect x="243" y="250" width="127" height="44" rx="22"/>
+<text x="306.5" y="277" text-anchor="middle">Pick music</text>
+</g>
+<g class="fa-state" data-id="prepare">
+<rect x="219" y="472" width="182" height="44" rx="22"/>
+<text x="310" y="499" text-anchor="middle">Weather and light</text>
+</g>
+<g class="fa-state" data-id="flight">
+<rect x="110" y="638" width="142" height="44" rx="22"/>
+<text x="181" y="665" text-anchor="middle">Intro flight</text>
+</g>
+<g class="fa-state fa-final" data-id="done">
+<rect x="214" y="804" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="217.5" y="807.5" width="135" height="37" rx="18.5"/>
+<text x="285" y="831" text-anchor="middle">Overlay back</text>
+</g>
+</g></svg>

@@ -1,0 +1,494 @@
+{
+  "id": "ai-meister-start-production",
+  "title": "Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)",
+  "level": 3,
+  "parent": "ai-master-production",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_StartMeisterProduction is the production pass of an AI Meister (workshop master) for a building of category 0xe, 8 or 0x20 (building names for these category ids were not looked up), called from ai_EvaluateMeister. The Meister keeps the product remembered at +0x1bc while it can still be made, otherwise follows the human owner's wish or picks a random producible good, then orders ingredients, hands tasks to free workers and ends with the trade pass.",
+  "sources": [
+    {
+      "function": "ai_StartMeisterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x0047ebc0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_stores",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building inventory holds both the production list (entity kind query 0xff) and the craft store (0x2a)."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_GameTimeHour."
+    },
+    {
+      "name": "kept_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The remembered good is in the plan table, its capacity covers one batch and ai_CanProduceGood(.., 1) accepts it (ingredients on hand)."
+    },
+    {
+      "name": "owner_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity that owns the building has kind 6 (a human player's character)."
+    },
+    {
+      "name": "wish_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "hp_PickWeightedProdItem returns a good that is in the plan table and passes the market checks."
+    },
+    {
+      "name": "wish_full",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_CanProduceGood(.., 1) accepts the wished good: ingredients are on hand."
+    },
+    {
+      "name": "wish_short",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_CanProduceGood(.., 0) accepts the wished good: producible once ingredients are bought."
+    },
+    {
+      "name": "scan_full",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The shuffled scan finds a good that passes the market checks and ai_CanProduceGood(.., 1)."
+    },
+    {
+      "name": "scan_short",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The second shuffled scan finds a good that passes the market checks and ai_CanProduceGood(.., 0)."
+    },
+    {
+      "name": "workers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 10,
+      "doc": "Number of free employees of the building counted by the worker scan."
+    },
+    {
+      "name": "other_rows",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Plan rows carrying flag 0x10 after planning."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "All four ingredient requests of the marked row hold at least the amount one batch needs."
+    },
+    {
+      "name": "latch",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x100 of the Meister flags at +0x1b4: the product was already reset in the current hour 8 or 13."
+    },
+    {
+      "name": "remembered",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "The remembered product id at +0x1bc is not 0."
+    },
+    {
+      "name": "marked",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "1 while the chosen plan row carries flag 8 (produce in this pass)."
+    },
+    {
+      "name": "choice",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing to produce",
+        "1": "remembered product kept",
+        "2": "owner's wish",
+        "3": "owner's wish, ingredients missing",
+        "4": "random good",
+        "5": "random good, ingredients missing"
+      },
+      "doc": "How the product of this pass was chosen."
+    },
+    {
+      "name": "dispatched",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of calls to ai_DispatchMeisterAction."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "ai_StartMeisterProduction()",
+      "doc": "ai_EvaluateMeister runs the Meister of this building, once per AI tick after 06:30."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not in a pass",
+      "doc": "The pass is not running. The remembered product (+0x1bc) and bit 0x100 keep their values between passes."
+    },
+    {
+      "id": "c-stores",
+      "label": "Production list and craft store present?",
+      "doc": "Both records are looked up in the building inventory. Without them the building cannot produce.",
+      "kind": "choice"
+    },
+    {
+      "id": "housekeeping",
+      "label": "Plan table and routine jobs",
+      "doc": "The goods plan table is rebuilt and the routine jobs are done: workers are hired or dismissed, building slots are upgraded automatically (threshold 0x4b), an extension (Ausbau) is requested (threshold 0x19) and stall goods are bought.",
+      "kind": "choice",
+      "machine": "ai-collect-building-goods-plan"
+    },
+    {
+      "id": "c-hour",
+      "label": "Reconsider the product?",
+      "doc": "At hour 8 and hour 13 the Meister drops his remembered product once and chooses afresh. At other hours he tries to keep it.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-keep",
+      "label": "Remembered product still producible?",
+      "doc": "The plan table is searched for the remembered good. It is kept when capacity allows a batch and the ingredients are on hand.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-owner",
+      "label": "Human owner's wish?",
+      "doc": "When a human player owns the building, the good the player set as preferred product goes first, even if ingredients still have to be bought.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-scan",
+      "label": "Random producible good?",
+      "doc": "The plan rows are visited in a shuffled order, first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Rows with flag 0x20 or 0x200 (service rows of this building type) are never chosen as product. Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock.",
+      "kind": "choice"
+    },
+    {
+      "id": "chosen",
+      "label": "Product chosen, order materials",
+      "doc": "The product id for this pass is stored at +0x1bc (0 when nothing can be made). Ingredient purchases are requested and the restocking of raw materials is planned.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-prune",
+      "label": "Ingredients really in store?",
+      "doc": "The produce mark (flag 8) survives only on rows whose four ingredient requests are covered by the store. Rows with flag 0x20 or 0x200 lose the mark as well, and a resource request flagged 0x10 with 0x20 or 0x200 puts flag 0x10 on its plan row.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-gate",
+      "label": "Workers and tasks?",
+      "doc": "Blocked worker actions are cancelled, then free workers are counted (employees not currently in action 0x14 or 0x15) and given an action slot. Tasks are the rows marked 8 or 0x10, at most one per worker.",
+      "kind": "choice"
+    },
+    {
+      "id": "dispatch",
+      "label": "Hand out tasks",
+      "doc": "Every marked plan row is handed to ai_DispatchMeisterAction, which sends the workers to do it.",
+      "kind": "choice"
+    },
+    {
+      "id": "trade",
+      "label": "Trade pass",
+      "doc": "Finished transports are collected and the Meister buys ingredients and sells products through the building's carts.",
+      "kind": "choice",
+      "machine": "ai-meister-trade"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-stores",
+      "event": "pass",
+      "actions": [
+        "choice = 0",
+        "dispatched = 0",
+        "marked = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "A new pass starts for this Meister.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-stores",
+      "to": "idle",
+      "guard": "!has_stores",
+      "doc": "The building has no production list or no craft store, so the pass ends at once.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-stores",
+      "to": "housekeeping",
+      "doc": "Both records exist and the pass goes on.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "housekeeping",
+      "to": "c-hour",
+      "calls": [
+        "ai_CollectBuildingGoodsPlan",
+        "ai_ManageMeisterWorkers",
+        "gm_TryAutoUpgradeBuildingSlots",
+        "ai_RequestAusbauUpgrade",
+        "ai_BuyStallGoods"
+      ],
+      "doc": "With the plan table built, the Meister turns to the product choice.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-hour",
+      "to": "c-owner",
+      "guard": "(hour == 8 || hour == 0xd) && !latch",
+      "actions": [
+        "latch = 1",
+        "remembered = 0"
+      ],
+      "doc": "First pass in hour 8 or 13: the remembered product is dropped and the latch is set so that this happens once per hour.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-hour",
+      "to": "c-keep",
+      "guard": "hour == 8 || hour == 0xd",
+      "doc": "A later pass in the same hour: the product chosen earlier in this hour is tried again.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-hour",
+      "to": "c-keep",
+      "actions": [
+        "latch = 0"
+      ],
+      "doc": "Any other hour: the latch is cleared and the Meister tries to keep his product.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-keep",
+      "to": "chosen",
+      "guard": "remembered && kept_ok",
+      "actions": [
+        "marked = 1",
+        "choice = 1"
+      ],
+      "calls": [
+        "ai_CanProduceGood",
+        "ai_PlanGoodIngredients"
+      ],
+      "doc": "The remembered product can still be made, so the row is marked for production and its ingredients are planned.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-keep",
+      "to": "c-owner",
+      "doc": "There is no remembered product or it cannot be made now, so a new one is chosen.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-owner",
+      "to": "chosen",
+      "guard": "owner_human && wish_ok && wish_full",
+      "actions": [
+        "marked = 1",
+        "remembered = 1",
+        "choice = 2"
+      ],
+      "calls": [
+        "hp_PickWeightedProdItem",
+        "gm_FindCityItemHolder",
+        "gm_eval_SlotVoll",
+        "ai_CanProduceGood",
+        "ai_PlanGoodIngredients"
+      ],
+      "doc": "The player's preferred good can be made now. The debug text reads 'Produktion von %s starten, da Humanplayer es so will' (start production because the human player wants it).",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-owner",
+      "to": "chosen",
+      "guard": "owner_human && wish_ok && wish_short",
+      "actions": [
+        "remembered = 1",
+        "choice = 3"
+      ],
+      "calls": [
+        "ai_CanProduceGood",
+        "ai_PlanGoodIngredients"
+      ],
+      "doc": "The player's preferred good lacks ingredients. It is still chosen and its ingredients are planned, but the row is not marked for production in this pass.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-owner",
+      "to": "c-scan",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "No player wish applies, so the Meister decides himself. The 32 table indices are shuffled.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-scan",
+      "to": "chosen",
+      "guard": "scan_full",
+      "actions": [
+        "marked = 1",
+        "remembered = 1",
+        "choice = 4"
+      ],
+      "calls": [
+        "gm_FindCityItemHolder",
+        "gm_eval_SlotVoll",
+        "ai_CanProduceGood",
+        "ai_PlanGoodIngredients"
+      ],
+      "doc": "A good that sells and can be made right now is found and marked for production.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-scan",
+      "to": "chosen",
+      "guard": "scan_short",
+      "actions": [
+        "remembered = 1",
+        "choice = 5"
+      ],
+      "calls": [
+        "ai_CanProduceGood",
+        "ai_PlanGoodIngredients"
+      ],
+      "doc": "Only a good with missing ingredients is found ('obwohl Rohstoffe fehlen', although raw materials are missing). It becomes the product and its ingredients are ordered.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "c-scan",
+      "to": "chosen",
+      "actions": [
+        "remembered = 0",
+        "choice = 0"
+      ],
+      "doc": "Nothing can be produced. The remembered product is cleared.",
+      "src": "0x0047ebc0"
+    },
+    {
+      "from": "chosen",
+      "to": "c-prune",
+      "calls": [
+        "ai_RequestProductionGoods",
+        "ai_PlanResourceRestock"
+      ],
+      "doc": "Purchases for the missing ingredients are requested and restocking is planned.",
+      "src": "0x0047f29c"
+    },
+    {
+      "from": "c-prune",
+      "to": "c-gate",
+      "guard": "marked == 1 && !stock_ok",
+      "actions": [
+        "marked = 0"
+      ],
+      "doc": "An ingredient is short in the store, so the produce mark is removed and nothing is produced from this row in this pass.",
+      "src": "0x0047f29c"
+    },
+    {
+      "from": "c-prune",
+      "to": "c-gate",
+      "doc": "The marks stand as they are.",
+      "src": "0x0047f29c"
+    },
+    {
+      "from": "c-gate",
+      "to": "trade",
+      "guard": "workers == 0 || (marked == 0 && other_rows == 0)",
+      "calls": [
+        "ai_CancelBlockedActions",
+        "he_AssignActionSlot"
+      ],
+      "doc": "No free worker or no task: nothing is dispatched and only the trade pass runs.",
+      "src": "0x0047f29c"
+    },
+    {
+      "from": "c-gate",
+      "to": "dispatch",
+      "calls": [
+        "ai_CancelBlockedActions",
+        "he_AssignActionSlot"
+      ],
+      "doc": "There are workers and tasks. The task count is clamped to the number of workers.",
+      "src": "0x0047f29c"
+    },
+    {
+      "from": "dispatch",
+      "to": "trade",
+      "actions": [
+        "dispatched = marked + other_rows"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20 and as 0x15 when it carries 0x200. Otherwise a row marked 8 is dispatched as production (action kind 4).",
+      "src": "0x0047f29c"
+    },
+    {
+      "from": "trade",
+      "to": "idle",
+      "calls": [
+        "ai_MeisterCollectTrans",
+        "ai_MeisterTrade"
+      ],
+      "doc": "The pass ends with the trade pass and returns to ai_EvaluateMeister.",
+      "src": "0x0047f29c"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in GOLD, GOLDTL and GOLDDETL. Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047ebc0 and agree with ai_StartMeisterProduction.c.",
+    "Unverified remainder: the debug snapshot loops (copies to ai_TrackedMeisterGoodsPlans and ai_MeisterDebugProdRecords when the building is the one in the debug view) and the exact field offsets of the worker scan were taken from the C source and not compared instruction by instruction. They do not change the planning.",
+    "ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.",
+    "The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.",
+    "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
+    "Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction.c:101 and :147.",
+    "The hour latch works as in ai-meister-building-update-hour-latch."
+  ]
+}

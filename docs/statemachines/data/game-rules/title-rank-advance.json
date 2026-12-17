@@ -1,0 +1,194 @@
+{
+  "id": "title-rank-advance",
+  "title": "Title rank advance",
+  "level": 3,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_AdvanceTitle checks one person's wealth against the threshold of the next Titel (title of nobility, byte +0x0d, 1 to 9). Persons of the lowest title are only invited to acquire the next one. From title 2 on the title rises by one step.",
+  "stateVar": "ENTITY_RECORD title byte (+0x0d)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c",
+      "function": "gm_AdvanceTitle",
+      "module": "GOLDTL",
+      "va": "0x004f6d60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllBuildingLevels.c",
+      "function": "gm_UpdateAllTitles",
+      "module": "GOLDTL",
+      "va": "0x004f7100",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot is used, its kind is 1 to 9 and health is not 0."
+    },
+    {
+      "name": "title",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 9,
+      "doc": "Title byte +0x0d of the person."
+    },
+    {
+      "name": "rich_enough",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CalcPersonWealth exceeds gm_TitleWealthThresholds[min(title + 1, 10)]."
+    },
+    {
+      "name": "office_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A building of category 0x0f exists and contains an object of kind 0x110, the place where the title can be acquired."
+    },
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind byte is 6 or 7, a human player."
+    },
+    {
+      "name": "is_dynasty",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind byte is 5, 6 or 7, a player or rival dynasty."
+    },
+    {
+      "name": "invited",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x4000 of flags +0x1c8 was requested."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "gm_AdvanceTitle(entityIndex)",
+      "doc": "gm_UpdateAllTitles calls this for each of the 768 entity slots."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The person's title is not being checked."
+    },
+    {
+      "id": "decide",
+      "label": "Compare wealth",
+      "doc": "The person's wealth is compared with the threshold of the next title.",
+      "kind": "choice"
+    },
+    {
+      "id": "unchanged",
+      "label": "No change",
+      "doc": "The person keeps the title: not valid, not rich enough or already at title 9."
+    },
+    {
+      "id": "invited",
+      "label": "Invited to first title",
+      "doc": "A person of the lowest title is rich enough for the next. The eligibility flag is set and a player is told where to go."
+    },
+    {
+      "id": "promoted",
+      "label": "Title raised",
+      "doc": "The person holds the next higher title, or the ceremony action that grants it has been started."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "decide",
+      "event": "check",
+      "doc": "The yearly title check reaches this person.",
+      "src": "gm_AdvanceTitle.c:50"
+    },
+    {
+      "from": "decide",
+      "to": "unchanged",
+      "guard": "!valid",
+      "doc": "Empty slots, non persons and the dead have no title to raise.",
+      "src": "gm_AdvanceTitle.c:52"
+    },
+    {
+      "from": "decide",
+      "to": "unchanged",
+      "guard": "rich_enough && title == 1 && !office_found",
+      "doc": "The person would qualify, but the town has no place to acquire the title.",
+      "src": "gm_AdvanceTitle.c:72"
+    },
+    {
+      "from": "decide",
+      "to": "invited",
+      "guard": "rich_enough && title == 1",
+      "actions": [
+        "invited = 1"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "cm_RequestChangeBits",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "The first step up is not automatic. The person is marked as eligible (bit 0x4000) and a human player gets message 0x161d with a jump to the object in the category 0x0f building where the title is acquired.",
+      "src": "gm_AdvanceTitle.c:78"
+    },
+    {
+      "from": "decide",
+      "to": "promoted",
+      "guard": "rich_enough && title < 9 && !is_player",
+      "actions": [
+        "title++"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "An AI person simply receives the next title.",
+      "src": "gm_AdvanceTitle.c:100"
+    },
+    {
+      "from": "decide",
+      "to": "promoted",
+      "guard": "rich_enough && title < 9",
+      "actions": [
+        "title++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "gm_AddTime"
+      ],
+      "doc": "For a human player action 0x69 is created with the new title, which presents the award. The model raises the title at once; in the game that action applies it.",
+      "src": "gm_AdvanceTitle.c:138"
+    },
+    {
+      "from": "decide",
+      "to": "unchanged",
+      "doc": "Not rich enough for the next title, or already at title 9.",
+      "src": "gm_AdvanceTitle.c:194"
+    }
+  ],
+  "notes": [
+    "After a promotion of a dynasty member (kinds 5, 6, 7) every other human player also gets an action 0x69 naming the promoted person (lines 140 to 192). For kind 5 its time is delayed by a random amount.",
+    "How a person of title 1 moves to title 2 after the invitation is outside this function and was not read.",
+    "The threshold values in gm_TitleWealthThresholds were not read.",
+    "The comment above the function in the C file (theft counter) does not match the code.",
+    "The caller gm_UpdateAllTitles lives in gm_UpdateAllBuildingLevels.c."
+  ]
+}

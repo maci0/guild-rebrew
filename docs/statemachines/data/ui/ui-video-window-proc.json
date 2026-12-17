@@ -1,0 +1,169 @@
+{
+  "id": "ui-video-window-proc",
+  "title": "Video window message dispatch",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Window procedure of the movie playback window. It closes the video when the window is destroyed, when Space or Escape is pressed, or when the playback graph reports completion through message 0x9021.",
+  "sources": [
+    {
+      "function": "VideoWindowProc",
+      "file": "src/Develop/Units/d2.v1/VideoWindowProc.c",
+      "module": "GOLDTL",
+      "va": "0x0041e530",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "video_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "FindVideoByWindow(hwnd) returned a node."
+    },
+    {
+      "name": "key",
+      "role": "input",
+      "type": "int",
+      "init": 27,
+      "doc": "wParam of WM_KEYDOWN.",
+      "values": {
+        "27": "VK_ESCAPE",
+        "32": "VK_SPACE",
+        "65": "other key"
+      }
+    },
+    {
+      "name": "playback_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "PollVideoEvents(id, &p1, &p2) == 1."
+    },
+    {
+      "name": "default_proc",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Messages passed to DefWindowProcA."
+    }
+  ],
+  "events": [
+    {
+      "id": "wm-destroy",
+      "label": "WM_DESTROY",
+      "doc": "Windows tells the movie window that it is being destroyed."
+    },
+    {
+      "id": "wm-keydown",
+      "label": "WM_KEYDOWN",
+      "doc": "The player presses a key while a movie plays."
+    },
+    {
+      "id": "graph-notify",
+      "label": "Message 0x9021",
+      "doc": "lParam is the video id."
+    },
+    {
+      "id": "other",
+      "label": "Any other message",
+      "doc": "Any other window message, including the playback notification 0x9021."
+    }
+  ],
+  "initial": "playing",
+  "states": [
+    {
+      "id": "playing",
+      "label": "Video playing",
+      "doc": "A movie (intro, outro or cutscene video) plays in its own window."
+    },
+    {
+      "id": "closed",
+      "label": "Video closed",
+      "kind": "final",
+      "doc": "The video object is released. The game continues after the movie."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "playing",
+      "to": "closed",
+      "event": "wm-destroy",
+      "guard": "video_found",
+      "calls": [
+        "FindVideoByWindow",
+        "CloseVideo"
+      ],
+      "doc": "Windows destroys the movie window, so the video that belongs to it is closed.",
+      "src": "VideoWindowProc.c:31"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "wm-destroy",
+      "doc": "The window is destroyed but no video is registered for it. Nothing to close.",
+      "src": "VideoWindowProc.c:36"
+    },
+    {
+      "from": "playing",
+      "to": "closed",
+      "event": "wm-keydown",
+      "guard": "(key == 32 || key == 27) && video_found",
+      "calls": [
+        "FindVideoByWindow",
+        "CloseVideo",
+        "DestroyWindow"
+      ],
+      "doc": "The player skips the movie with Space or Escape. Method 9 of the control interface stored at node +0x120 is called first (Stop, if the interface is IMediaControl), then the video and its window are closed.",
+      "src": "VideoWindowProc.c:38"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "wm-keydown",
+      "doc": "Another key, or no video for this window. The movie keeps playing.",
+      "src": "VideoWindowProc.c:48"
+    },
+    {
+      "from": "playing",
+      "to": "closed",
+      "event": "graph-notify",
+      "guard": "playback_done",
+      "calls": [
+        "PollVideoEvents",
+        "CloseVideo",
+        "DestroyWindow"
+      ],
+      "doc": "The playback graph reports that the movie reached its end. Video and window are closed.",
+      "src": "VideoWindowProc.c:51"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "graph-notify",
+      "calls": [
+        "PollVideoEvents"
+      ],
+      "doc": "The playback graph sent a notification that is not the end of the movie.",
+      "src": "VideoWindowProc.c:56"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "other",
+      "actions": [
+        "default_proc++"
+      ],
+      "calls": [
+        "DefWindowProcA"
+      ],
+      "doc": "Messages the movie window does not care about get the Windows default handling.",
+      "src": "VideoWindowProc.c:58"
+    }
+  ],
+  "notes": [
+    "Same code in GOLD 0x00422c90 and GOLDDETL 0x0041bf80 (all RELOC, 205 bytes)."
+  ]
+}

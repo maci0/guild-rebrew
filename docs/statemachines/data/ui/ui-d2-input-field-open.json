@@ -1,0 +1,137 @@
+{
+  "id": "ui-d2-input-field-open",
+  "title": "Input field creation",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Creates an edit field: finds a free slot in the 128 entry field table, fills in defaults and binds a control of kind 0x41 to it. The flags decide whether it is a number field sized to its digits, a short text field, or starts inactive.",
+  "sources": [
+    {
+      "function": "d2_OpenInputIcon",
+      "file": "src/Develop/Units/d2.v1/d2_OpenInputIcon.c",
+      "module": "GOLDTL",
+      "va": "0x00467240",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 128,
+      "doc": "First field slot from 1 on whose used flag is 0."
+    },
+    {
+      "name": "flag_number",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 2: numeric field. The width is measured from the widest number."
+    },
+    {
+      "name": "flag_text",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 1: text field. The maximum is the length 0x20 (32) instead of the value 999."
+    },
+    {
+      "name": "flag_passive",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 0x30: control field +0x78 is set to 1 (the renderer skips labels with this field, exact meaning for fields unknown)."
+    },
+    {
+      "name": "max",
+      "role": "output",
+      "type": "int",
+      "init": 999,
+      "doc": "Largest value, or the text length for text fields."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: the control id, or -1 when the table is full."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenInputIcon(x, y, w, h, flags)",
+      "doc": "A form or the markup renderer needs an edit field."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No field",
+      "doc": "The field does not exist yet."
+    },
+    {
+      "id": "slot",
+      "label": "Find a free slot",
+      "doc": "Slot 0 is never used. The search starts at slot 1.",
+      "kind": "choice"
+    },
+    {
+      "id": "created",
+      "label": "Field created",
+      "doc": "The field has position, size, font and limits and its control draws in mode 2 (fresh, needs a first full draw).",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Table full",
+      "doc": "No field was created. The caller gets -1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "slot",
+      "event": "enter",
+      "doc": "The game looks for an unused entry in the field table.",
+      "src": "d2_OpenInputIcon.c:133"
+    },
+    {
+      "from": "slot",
+      "to": "failed",
+      "guard": "free_slot > 0x7f",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "All 127 usable slots are taken. An error message is reported.",
+      "src": "d2_OpenInputIcon.c:140"
+    },
+    {
+      "from": "slot",
+      "to": "created",
+      "actions": [
+        "max = flag_text ? 0x20 : 999"
+      ],
+      "calls": [
+        "d2_FindResourceByName",
+        "d2_AllocateElement",
+        "d2_MeasureTextWidth"
+      ],
+      "doc": "The slot gets its defaults: three digits, step 1, default font, no default value. A number field is made as wide as its largest number. A new control is bound to the field.",
+      "src": "d2_OpenInputIcon.c:194"
+    }
+  ],
+  "notes": [
+    "Line numbers are for the GOLDTL body (lines 133-194)."
+  ]
+}

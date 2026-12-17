@@ -1,0 +1,160 @@
+{
+  "id": "ai-run-buy-object",
+  "title": "Run: Objekt kaufen (buy an item for someone)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x0b, the generic prerequisite 'get me this item'. The second order says for whom (an inventory record, a building or a person), the first which goods type and how many. When the purchase was requested by the guild upgrade method (field d == 0x39) the price is paid from the buyer's home treasury and the routine answers as method 0x39.",
+  "sources": [
+    {
+      "function": "ai_RunBuyObject",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuyObject.c",
+      "module": "GOLDTL",
+      "va": "0x004973a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "doc": "Kind of the second order: 1 record, 4 building, 7 person.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "recipient_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The recipient named in the second order exists."
+    },
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Kind of the first order: must be 2, goods type and amount.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "requester",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field d of the first order: 0x39 when the guild upgrade asked for it.",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "name": "home_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The paying home object resolves."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunBuyObject()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "bought-for-guild",
+      "label": "Bought with guild money",
+      "doc": "The season price is taken from the home treasury and the goods are delivered free to the recipient."
+    },
+    {
+      "id": "bought",
+      "label": "Bought at season price",
+      "doc": "A normal purchase at the current price was sent."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "!(o2_kind == 1 || o2_kind == 4 || o2_kind == 7) || !recipient_ok || o1_kind != 2",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "No recipient or not a goods order.",
+      "src": "ai_RunBuyObject.c:57"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "requester == 0x39 && !home_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The guild purchase has nobody to pay for it.",
+      "src": "ai_RunBuyObject.c:66"
+    },
+    {
+      "from": "*",
+      "to": "bought-for-guild",
+      "event": "run",
+      "guard": "requester == 0x39",
+      "actions": [
+        "ret = 0x39"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_RequestMoveCredits",
+        "cm_SendSellObjekt"
+      ],
+      "returns": "0x39",
+      "doc": "The purchase is part of a guild house upgrade.",
+      "src": "ai_RunBuyObject.c:63"
+    },
+    {
+      "from": "*",
+      "to": "bought",
+      "event": "run",
+      "actions": [
+        "ret = 0x0b"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt"
+      ],
+      "returns": "0x0b",
+      "doc": "The character buys the item it needs.",
+      "src": "ai_RunBuyObject.c:73"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "TL clients only (GOLDTL 0x004973a0, GOLDDETL 0x00485e40); functions.tsv also lists GOLD 0x004979c0."
+  ]
+}

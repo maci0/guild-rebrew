@@ -1,0 +1,435 @@
+{
+  "id": "cut-combat-turn-round",
+  "title": "Turn round of a cutscene",
+  "level": 3,
+  "parent": "cut-execute-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "protocol",
+  "summary": "Asks every participant of a cutscene for a decision, once each. It serves trials, duels, auctions, office sessions and combat. Human players get the dialog of the event type, computer characters get its AI function. In network games the answers are exchanged and everybody waits until all are in.",
+  "stateVar": "cut_DuelTurnPhase",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c",
+      "function": "cut_RunTurnRound",
+      "module": "GOLDTL",
+      "va": "0x004e51d0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_AreAllPlayersDone.c",
+      "function": "cut_AreAllPlayersDone",
+      "module": "GOLDTL",
+      "va": "0x004e4fc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_FindPrevActiveSlot.c",
+      "function": "cut_FindPrevActiveSlot",
+      "module": "GOLDTL",
+      "va": "0x004e51a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_ResetEventSlots.c",
+      "function": "cut_ResetEventSlots",
+      "module": "GOLDTL",
+      "va": "0x004e4f10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player game. All decisions are made on this machine."
+    },
+    {
+      "name": "simultaneous",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Network games: the event type lets all players decide at the same time. True for combat (type 3) and auctions (type 10); other types go one after another."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 16,
+      "doc": "Number of places on the participant list."
+    },
+    {
+      "name": "exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The participant whose turn it is still exists."
+    },
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The participant whose turn it is, is a human player."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the event and plays the computer characters."
+    },
+    {
+      "name": "local_takes_part",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The local player is on the participant list."
+    },
+    {
+      "name": "prev_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The participant before the local player has decided, or the local player is first."
+    },
+    {
+      "name": "skip",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cutscene is only computed, so nobody waits for the others at the start."
+    },
+    {
+      "name": "i",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Number of the participant whose turn it is."
+    },
+    {
+      "name": "turn_counter",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "cut_DuelTurnCounter, the number of finished turn rounds. Handlers use it to tell the first round from later ones."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Start a round",
+      "doc": "The running cutscene needs a decision from everybody."
+    },
+    {
+      "id": "synced",
+      "label": "All machines arrived",
+      "doc": "Every network player has reached this point of the story."
+    },
+    {
+      "id": "decided",
+      "label": "Decision made",
+      "doc": "The participant has answered, or his time ran out."
+    },
+    {
+      "id": "all-done",
+      "label": "All answers received",
+      "doc": "The answers of all participants have arrived over the network."
+    },
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "One frame passes while waiting for other players."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between rounds",
+      "doc": "The story is being told and no decision is needed."
+    },
+    {
+      "id": "sync",
+      "label": "Waiting for all machines",
+      "doc": "The players see a waiting message until everybody has reached the same point."
+    },
+    {
+      "id": "mode",
+      "label": "Choosing the procedure",
+      "kind": "choice",
+      "doc": "The kind of game and event decides who may answer when."
+    },
+    {
+      "id": "next",
+      "label": "Next participant",
+      "kind": "choice",
+      "doc": "Single player: the next person on the list is called."
+    },
+    {
+      "id": "human-turn",
+      "label": "Player decides",
+      "doc": "The player sees the dialog of the event and the turn clock runs."
+    },
+    {
+      "id": "ai-turn",
+      "label": "Computer decides",
+      "doc": "The AI of the event type chooses for a computer character."
+    },
+    {
+      "id": "sim-ai",
+      "label": "Host plays the AI",
+      "doc": "Everybody decides at once. The host first answers for all computer characters."
+    },
+    {
+      "id": "sim-own",
+      "label": "Own decision",
+      "doc": "The local player decides at the same time as the others."
+    },
+    {
+      "id": "seq-wait",
+      "label": "Waiting for the predecessor",
+      "doc": "Players answer one after another and see the names of those still missing."
+    },
+    {
+      "id": "seq-own",
+      "label": "Own turn",
+      "doc": "It is the turn of the local player."
+    },
+    {
+      "id": "wait-all",
+      "label": "Waiting for the others",
+      "doc": "The own answer is sent and the remaining answers are awaited."
+    },
+    {
+      "id": "done",
+      "label": "Round complete",
+      "kind": "final",
+      "entry": [
+        "turn_counter++"
+      ],
+      "doc": "Everybody has decided."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "mode",
+      "event": "start",
+      "guard": "single || skip",
+      "actions": [
+        "i = 0"
+      ],
+      "calls": [
+        "cut_ResetEventSlots"
+      ],
+      "src": "0x004e51eb",
+      "doc": "All answer slots are cleared and the round begins at once."
+    },
+    {
+      "from": "idle",
+      "to": "sync",
+      "event": "start",
+      "actions": [
+        "i = 0"
+      ],
+      "calls": [
+        "cut_ResetEventSlots",
+        "cm_RequestSysMessage",
+        "cm_WaitNetworkSyncBanner"
+      ],
+      "src": "0x004e5267",
+      "doc": "All answer slots are cleared. In a network game the host names the event type and all machines line up."
+    },
+    {
+      "from": "sync",
+      "to": "mode",
+      "event": "synced",
+      "src": "0x004e5274",
+      "doc": "Everybody is at the same point of the story."
+    },
+    {
+      "from": "mode",
+      "to": "next",
+      "guard": "single",
+      "src": "0x004e5283",
+      "doc": "In a single player game the list is simply worked through."
+    },
+    {
+      "from": "mode",
+      "to": "sim-ai",
+      "guard": "simultaneous",
+      "src": "0x004e5397",
+      "doc": "Fights and auctions do not wait for turns."
+    },
+    {
+      "from": "mode",
+      "to": "seq-wait",
+      "src": "0x004e5628",
+      "doc": "Trials, duels and council votes go around the table."
+    },
+    {
+      "from": "next",
+      "to": "done",
+      "guard": "i >= count",
+      "src": "0x004e5353",
+      "doc": "Everybody on the list has been asked."
+    },
+    {
+      "from": "next",
+      "to": "next",
+      "guard": "exists == 0",
+      "actions": [
+        "i++"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "0x004e52bd",
+      "doc": "This person is gone. The place is struck off the list."
+    },
+    {
+      "from": "next",
+      "to": "human-turn",
+      "guard": "human",
+      "src": "0x004e52fb",
+      "doc": "The player is asked and gets a full turn of time."
+    },
+    {
+      "from": "next",
+      "to": "ai-turn",
+      "src": "0x004e531e",
+      "doc": "A computer character is asked."
+    },
+    {
+      "from": "human-turn",
+      "to": "next",
+      "event": "decided",
+      "actions": [
+        "i++"
+      ],
+      "calls": [
+        "io_AppendText"
+      ],
+      "src": "0x004e5332",
+      "doc": "The answer of the player appears in the text window."
+    },
+    {
+      "from": "ai-turn",
+      "to": "next",
+      "event": "decided",
+      "actions": [
+        "i++"
+      ],
+      "calls": [
+        "io_AppendText"
+      ],
+      "src": "0x004e5332",
+      "doc": "The answer of the computer character appears in the text window."
+    },
+    {
+      "from": "sim-ai",
+      "to": "sim-own",
+      "event": "decided",
+      "guard": "local_takes_part",
+      "calls": [
+        "cm_RequestSendCutInfo"
+      ],
+      "src": "0x004e54e8",
+      "doc": "The host has sent the answers of the computer characters. Other machines skip this part."
+    },
+    {
+      "from": "sim-ai",
+      "to": "wait-all",
+      "event": "decided",
+      "src": "0x004e5527",
+      "doc": "The local player only watches this event."
+    },
+    {
+      "from": "sim-own",
+      "to": "wait-all",
+      "event": "decided",
+      "calls": [
+        "cm_StageRawPacketPayload",
+        "cm_RequestSendCutInfo"
+      ],
+      "src": "0x004e55bd",
+      "doc": "The own answer goes out to all machines."
+    },
+    {
+      "from": "seq-wait",
+      "to": "seq-own",
+      "event": "frame",
+      "guard": "local_takes_part && prev_done",
+      "src": "0x004e5754",
+      "doc": "The person before has finished, so the local player is next."
+    },
+    {
+      "from": "seq-wait",
+      "to": "seq-wait",
+      "event": "frame",
+      "guard": "is_host",
+      "calls": [
+        "cut_FindPrevActiveSlot",
+        "cm_RequestSendCutInfo"
+      ],
+      "src": "0x004e58c3",
+      "doc": "The host answers for the next computer character whose predecessor is done."
+    },
+    {
+      "from": "seq-wait",
+      "to": "seq-wait",
+      "event": "frame",
+      "calls": [
+        "d2_AppendPendingPlayerNames"
+      ],
+      "src": "0x004e5685",
+      "doc": "Others are still thinking."
+    },
+    {
+      "from": "seq-own",
+      "to": "wait-all",
+      "event": "decided",
+      "calls": [
+        "cm_RequestSendCutInfo"
+      ],
+      "src": "0x004e578d",
+      "doc": "The own answer goes out to all machines."
+    },
+    {
+      "from": "seq-wait",
+      "to": "done",
+      "event": "all-done",
+      "calls": [
+        "cut_AreAllPlayersDone"
+      ],
+      "src": "0x004e5933",
+      "doc": "All answers arrived while the local player was watching."
+    },
+    {
+      "from": "wait-all",
+      "to": "done",
+      "event": "all-done",
+      "calls": [
+        "cut_AreAllPlayersDone",
+        "cut_SetRandSeed"
+      ],
+      "src": "0x004e55ee",
+      "doc": "The last answer has arrived and the story goes on."
+    }
+  ],
+  "notes": [
+    "After his own turn in the one-by-one mode the host keeps answering for computer characters; the model folds this into the wait-all state.",
+    "The random seed is saved at the start and restored at the end (0x004e595e), so thinking time does not change the story."
+  ],
+  "findings": [
+    "cut_RunTurnRound.c:235 advances the pointer to the done flag by one int per participant, while the native loop around 0x004e585b advances it by a whole 0x35c byte answer slot, so the C tests the wrong field from the second participant on."
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "net-broadcast-socket",
+  "title": "Client UDP broadcast socket",
+  "level": 2,
+  "parent": "network-overview",
+  "subsystem": "network",
+  "kind": "lifecycle",
+  "summary": "A UDP socket the client opens once when it hosts a network session. The game uses it to broadcast leaderboard records on port 0x3039 (12345). It is closed at game shutdown.",
+  "stateVar": "nt_BroadcastSocket",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_InitBroadcastSocket.c",
+      "function": "nt_InitBroadcastSocket",
+      "module": "GOLDTL",
+      "va": "0x00402220",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_SendBroadcast.c",
+      "function": "nt_SendBroadcast",
+      "module": "GOLDTL",
+      "va": "0x00402340",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_CloseBroadcastSocket.c",
+      "function": "nt_CloseBroadcastSocket",
+      "module": "GOLDTL",
+      "va": "0x00402320",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/broadcast.c",
+      "function": "SendBroadcastPacket",
+      "module": "SERVER",
+      "va": "0x10001130",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "socket_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "socket(2, 2, 0) did not return -1."
+    },
+    {
+      "name": "datagrams",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "sendto calls made."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "nt_InitBroadcastSocket(0x3039)",
+      "doc": "Called when the client started the local server (main_RunGameLoop.c:275)."
+    },
+    {
+      "id": "send",
+      "label": "nt_SendBroadcast(buf, len)",
+      "doc": "he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:62)."
+    },
+    {
+      "id": "close",
+      "label": "nt_CloseBroadcastSocket()",
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:139)."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No socket",
+      "value": "-1",
+      "doc": "The client cannot broadcast. Broadcast calls do nothing."
+    },
+    {
+      "id": "open",
+      "label": "Socket open",
+      "doc": "The socket is bound to any address and port 0, has broadcast permission (option 0x20) and the destination 255.255.255.255 with the given port is stored in nt_BroadcastAddr."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "init",
+      "guard": "socket_ok",
+      "calls": [
+        "WSAStartup",
+        "socket",
+        "setsockopt",
+        "bind"
+      ],
+      "doc": "The hosting client prepares to announce game data on the local network.",
+      "src": "nt_InitBroadcastSocket.c:40"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "init",
+      "calls": [
+        "GetLastError",
+        "FormatMessageA"
+      ],
+      "doc": "No socket could be created. The system error text is fetched and dropped.",
+      "src": "nt_InitBroadcastSocket.c:41"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "init",
+      "doc": "The socket already exists, so a second call changes nothing.",
+      "src": "nt_InitBroadcastSocket.c:36"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "send",
+      "actions": [
+        "datagrams++"
+      ],
+      "doc": "One record goes out to every machine on the local network.",
+      "src": "nt_SendBroadcast.c:27"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "send",
+      "doc": "Without a socket the record is silently dropped.",
+      "src": "nt_SendBroadcast.c:16"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "close",
+      "doc": "The game shuts down and releases the socket.",
+      "src": "nt_CloseBroadcastSocket.c:12"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "close",
+      "doc": "Nothing is open, so nothing is closed.",
+      "src": "nt_CloseBroadcastSocket.c:11"
+    }
+  ],
+  "notes": [
+    "The server does not keep a socket. SendBroadcastPacket (broadcast.c:13) creates a UDP socket, sends 0x6a bytes to 255.255.255.255 and closes it on every call. broadcast.c also defines CloseBroadcastSocket for the same global, which is the server build's copy of nt_CloseBroadcastSocket.",
+    "nt_InitBroadcastSocket does not check setsockopt or bind.",
+    "The meaning of the records sent by he_BroadcastLeaderboard was not analysed here. It belongs to another slice."
+  ]
+}

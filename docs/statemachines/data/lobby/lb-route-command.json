@@ -1,0 +1,204 @@
+{
+  "id": "lb-route-command",
+  "title": "Lobby chat routing",
+  "level": 3,
+  "parent": "lb-server-lobby-command-dispatch",
+  "subsystem": "lobby",
+  "kind": "sequence",
+  "summary": "Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log.",
+  "sources": [
+    {
+      "function": "cm_RouteCommand",
+      "module": "SERVER",
+      "va": "0x10014ca0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "function": "lb_AppendChatLog",
+      "module": "GOLDTL",
+      "va": "0x004cdf40",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lb_AppendChatLog.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_game_or_leaving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 65535,
+      "doc": "Target player id at +0x18. 0 means everybody."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A lobby connection has the target id."
+    },
+    {
+      "name": "recipients",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "none",
+        "1": "target and sender",
+        "2": "whole lobby"
+      },
+      "doc": "Who received the message."
+    },
+    {
+      "name": "reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nothing sent",
+        "1": "update sent to the lobby",
+        "2": "refusal sent to the sender"
+      },
+      "doc": "What the server sent in answer."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "lobby request 6",
+      "doc": "A player typed a chat line in the lobby."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the dispatcher."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No chat line is being routed."
+    },
+    {
+      "id": "route",
+      "label": "Choose recipients",
+      "doc": "The server looks at the sender's state and the target.",
+      "kind": "choice"
+    },
+    {
+      "id": "whisper",
+      "label": "Delivered to one player",
+      "doc": "A private message. Only the target and the sender see it."
+    },
+    {
+      "id": "broadcast",
+      "label": "Delivered to the lobby",
+      "doc": "A public chat line. Every lobby member sees it."
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "value": "2",
+      "doc": "The message is not delivered and the sender is told."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "request",
+      "doc": "A player has written a chat line.",
+      "src": "lobbycommands.c:476"
+    },
+    {
+      "from": "route",
+      "to": "refused",
+      "guard": "in_game_or_leaving",
+      "actions": [
+        "reply = 2",
+        "recipients = 0"
+      ],
+      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "src": "lobbycommands.c:478"
+    },
+    {
+      "from": "route",
+      "to": "whisper",
+      "guard": "target != 0 && target_found",
+      "actions": [
+        "recipients = 1",
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The message names a player who is in the lobby. It goes there, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:483-498).",
+      "src": "lobbycommands.c:488"
+    },
+    {
+      "from": "route",
+      "to": "refused",
+      "guard": "target != 0",
+      "actions": [
+        "reply = 2",
+        "recipients = 0"
+      ],
+      "doc": "The named player is not in the lobby (any more).",
+      "src": "lobbycommands.c:499"
+    },
+    {
+      "from": "route",
+      "to": "broadcast",
+      "actions": [
+        "recipients = 2",
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "No target: the line is sent to everybody in the lobby.",
+      "src": "lobbycommands.c:502"
+    },
+    {
+      "from": "whisper",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:498"
+    },
+    {
+      "from": "broadcast",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:515"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:500"
+    }
+  ],
+  "notes": [
+    "The function is named cm_RouteCommand but lives in lobbycommands.c and only serves lobby request 6. It is not the game command dispatcher; that is documented in the commands slice (cm-command-dispatch).",
+    "That the payload is chat text follows from the client side: d3_ApplyLobbySceneUpdate case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:84-86). The server does not look at the text.",
+    "A player who whispers to itself receives the line once (lobbycommands.c:491-493)."
+  ]
+}

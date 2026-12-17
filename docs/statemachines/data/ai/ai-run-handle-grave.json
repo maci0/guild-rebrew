@@ -1,0 +1,135 @@
+{
+  "id": "ai-run-handle-grave",
+  "title": "Run: handle a family grave",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x3e: the character rents a grave for a dead relative or moves the remains to another slot.",
+  "sources": [
+    {
+      "function": "ai_RunHandleGrave",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunHandleGrave.c",
+      "module": "GOLDTL",
+      "va": "0x00490130",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The graveyard object named in field c resolves."
+    },
+    {
+      "name": "op",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Field +0x10 of the first order.",
+      "min": 0,
+      "max": 8,
+      "values": {
+        "4": "4 rent grave",
+        "5": "5 move to other slot"
+      }
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunHandleGrave()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "rented",
+      "label": "Grave rented",
+      "doc": "A rent request for 10 units of time was sent."
+    },
+    {
+      "id": "moved",
+      "label": "Remains moved",
+      "doc": "A move request to the slot named in the second order was sent."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "!target_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The dead relative gets no new grave, because the graveyard named in the order no longer exists.",
+      "src": "ai_RunHandleGrave.c:14"
+    },
+    {
+      "from": "*",
+      "to": "rented",
+      "event": "run",
+      "guard": "op == 4",
+      "actions": [
+        "ret = 0x3e"
+      ],
+      "calls": [
+        "gv_RequestRentGrave"
+      ],
+      "returns": "0x3e",
+      "doc": "The family rents a grave for its dead relative. Operation 4 calls gv_RequestRentGrave with the duration 10.",
+      "src": "ai_RunHandleGrave.c:17"
+    },
+    {
+      "from": "*",
+      "to": "moved",
+      "event": "run",
+      "guard": "op == 5",
+      "actions": [
+        "ret = 0x3e"
+      ],
+      "calls": [
+        "gv_SendMoveSlotEntry"
+      ],
+      "returns": "0x3e",
+      "doc": "The family moves its dead to a better grave.",
+      "src": "ai_RunHandleGrave.c:21"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Nothing happens to the dead, because the order names neither renting (4) nor moving (5).",
+      "src": "ai_RunHandleGrave.c:32"
+    }
+  ],
+  "notes": [
+    "The meaning of the constant 10 passed to gv_RequestRentGrave (duration or price class) is not established."
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "cm-war-event-upsert",
+  "title": "War event record create or update (command 0x5e)",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "lifecycle",
+  "summary": "Command 0x5e keeps one object of prototype 0xca per attacker in the target building's object list. The handler reuses the object that already names the attacker or allocates a new one, copies the event data and adds to a level byte capped at 100.",
+  "sources": [
+    {
+      "function": "cm_ExUpdateWarEvent",
+      "module": "GOLDTL",
+      "va": "0x004cd860",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_graveyard_war_commands.c"
+    },
+    {
+      "function": "cm_ExAllocWarEvent",
+      "module": "SERVER",
+      "va": "0x10010140",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "attacker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SearchTable67 finds the id at +0x26."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SearchTable67 finds the id at +0x14."
+    },
+    {
+      "name": "exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An object 0xca with this attacker id is already in the list."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_AllocObjekt succeeded."
+    },
+    {
+      "name": "delta",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 0,
+      "max": 255,
+      "doc": "Byte at +0x33."
+    },
+    {
+      "name": "level",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Object byte +0x37."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No attack record is being handled."
+    },
+    {
+      "id": "lookup",
+      "label": "Look up attacker, target and record",
+      "kind": "choice",
+      "doc": "Finds the attacker, the attacked building and any record of an earlier attack by the same attacker."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns 1",
+      "doc": "Attacker or target is unknown, or no new record could be created. Nothing changes."
+    },
+    {
+      "id": "created",
+      "label": "New record allocated",
+      "doc": "This attacker had no record at this building yet, so one is created. Its id becomes the last created object id."
+    },
+    {
+      "id": "reused",
+      "label": "Existing record reused",
+      "doc": "This attacker already has a record at this building. It is continued."
+    },
+    {
+      "id": "updated",
+      "label": "Record updated",
+      "doc": "The record now holds the latest attack time and data, and its level has grown. Time stamp (14 bytes), attacker id, value +0x2e and byte +0x32 copied."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lookup",
+      "event": "exec",
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "src": "cm_graveyard_war_commands.c:41",
+      "doc": "An attack on a building is reported."
+    },
+    {
+      "from": "lookup",
+      "to": "rejected",
+      "guard": "!attacker_ok || !target_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_graveyard_war_commands.c:43",
+      "doc": "The attacker or the building does not exist."
+    },
+    {
+      "from": "lookup",
+      "to": "reused",
+      "guard": "exists",
+      "src": "cm_graveyard_war_commands.c:51",
+      "doc": "An earlier attack by the same attacker is on file."
+    },
+    {
+      "from": "lookup",
+      "to": "rejected",
+      "guard": "!alloc_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_graveyard_war_commands.c:56",
+      "doc": "A new record was needed and could not be allocated."
+    },
+    {
+      "from": "lookup",
+      "to": "created",
+      "actions": [
+        "level = 0"
+      ],
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "src": "cm_graveyard_war_commands.c:54",
+      "doc": "First attack by this attacker on this building."
+    },
+    {
+      "from": "created",
+      "to": "updated",
+      "event": "return",
+      "actions": [
+        "level = min(level + delta, 100)",
+        "ret = 0"
+      ],
+      "src": "cm_graveyard_war_commands.c:60",
+      "doc": "The attack strength is added to the record's level, at most 100."
+    },
+    {
+      "from": "reused",
+      "to": "updated",
+      "event": "return",
+      "actions": [
+        "level = min(level + delta, 100)",
+        "ret = 0"
+      ],
+      "src": "cm_graveyard_war_commands.c:60",
+      "doc": "The attack strength is added to the existing level, at most 100."
+    },
+    {
+      "from": "updated",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_graveyard_war_commands.c:69",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_graveyard_war_commands.c:43",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "Server twin cm_ExAllocWarEvent: command.c:7576-7629, same steps. It also writes gm_NextObjectId into the packet at +0x10 so that clients allocate the same id.",
+    "The level byte is added as an unsigned 8 bit value and then capped, so a sum above 255 wraps before the cap.",
+    "What the level byte and the other fields mean in game terms was not traced."
+  ]
+}

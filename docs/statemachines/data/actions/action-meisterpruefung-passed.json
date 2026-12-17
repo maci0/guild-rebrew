@@ -1,0 +1,331 @@
+{
+  "id": "action-meisterpruefung-passed",
+  "title": "Meisterpruefung passed diploma (action 0x26)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x26. Runs only on the client of the owning house while the world HUD is shown and after the time at +0x44. Opens the diploma popup Berufe\\Meisterpruefung_BESTANDEN, sets the character's new job level, tells the other player houses, plays the spoken diploma, then waits for the popup to be closed. Kind 0x26 is HE_MEISTER_BESTANDEN (master exam passed) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPassed.c",
+      "function": "he_RunMeisterpruefungPassed",
+      "module": "GOLDTL",
+      "va": "0x00565350",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungPassed.c",
+      "function": "he_InitMeisterpruefungPassed",
+      "module": "GOLDTL",
+      "va": "0x005652f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+    },
+    {
+      "name": "slot_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The popup slot pointer at +0x74 is still nonzero in the wait state."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's id (slot + 8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "0",
+        "1": "1 (decline / close)",
+        "2": "2 (accept)"
+      },
+      "doc": "d2_DialogButtonAction: -1 nothing pressed. 2 and 1 both close the diploma; 1 also clears d2_UiActionModalActive."
+    },
+    {
+      "name": "local_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LocalPlayerSlot is the action's house, gm_InWorldHud is set and the time at +0x44 is not in the future."
+    },
+    {
+      "name": "modal",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_UiActionModalActive."
+    },
+    {
+      "name": "hud_is_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tp_d2_ActiveHudSlot equals the popup slot."
+    },
+    {
+      "name": "level_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestSetEntityLevel sent the level byte +0xb1."
+    },
+    {
+      "name": "modal_cleared",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The function reset d2_UiActionModalActive to 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMeisterpruefungPassed(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open diploma",
+      "value": "0",
+      "doc": "A character has passed the master exam and the diploma is about to be shown. he_InitMeisterpruefungPassed sets +0x52 to now and cancels a pending training notice (action 0x25) of the house."
+    },
+    {
+      "id": "s1",
+      "label": "1 Speak diploma",
+      "value": "1",
+      "doc": "Queues the fanfare (short, medium or long by level) and the spoken diploma lines."
+    },
+    {
+      "id": "s2",
+      "label": "2 Wait for close",
+      "value": "2",
+      "doc": "The diploma is on screen and its text has been spoken. The action waits for the player to close it."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The diploma was closed or could not be shown. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!local_ready",
+      "src": "he_RunMeisterpruefungPassed.c:54",
+      "doc": "Only the owning player sees the diploma, and only in the world view after the scheduled time. Until then nothing happens."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!local_ready",
+      "src": "he_RunMeisterpruefungPassed.c:54",
+      "doc": "Only the owning player sees the diploma, and only in the world view. Until then nothing happens."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!local_ready",
+      "src": "he_RunMeisterpruefungPassed.c:54",
+      "doc": "Only the owning player sees the diploma, and only in the world view. Until then nothing happens."
+    },
+    {
+      "from": "cancelled",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!local_ready",
+      "doc": "The gates run before the state switch.",
+      "src": "he_RunMeisterpruefungPassed.c:54"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPassed.c:74",
+      "doc": "No popup could be opened, so the diploma is not shown and the action ends. The new job level is not set in this case."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "popup_ok",
+      "actions": [
+        "level_set = 1"
+      ],
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText",
+        "cm_RequestSetEntityLevel",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared.",
+      "src": "he_RunMeisterpruefungPassed.c:111"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "sb_FindBankByName",
+        "d3snd_QueueSound"
+      ],
+      "src": "he_RunMeisterpruefungPassed.c:156",
+      "doc": "The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature."
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!slot_alive",
+      "doc": "Popup slot lost: state written to 0, the diploma opens again.",
+      "src": "he_RunMeisterpruefungPassed.c:170"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!prompt_active && !(modal && hud_is_slot)",
+      "src": "he_RunMeisterpruefungPassed.c:173",
+      "doc": "Another popup has the input and no menu forces this one shut, so the diploma stays open."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "button == -1 && !(modal && hud_is_slot)",
+      "src": "he_RunMeisterpruefungPassed.c:181",
+      "doc": "The player has not pressed anything yet, so the diploma stays open."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 2",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPassed.c:190",
+      "doc": "The player confirms the diploma and it closes."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 1",
+      "actions": [
+        "modal_cleared = 1"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPassed.c:195",
+      "doc": "The player closes the diploma with the other button; a menu action that was waiting behind it is cleared too."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "modal",
+      "actions": [
+        "modal_cleared = 1"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "A modal UI action is active: the diploma is closed.",
+      "src": "he_RunMeisterpruefungPassed.c:207"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "src": "he_RunMeisterpruefungPassed.c:202",
+      "doc": "The pressed button is not one the diploma knows and no menu action is waiting, so it stays open."
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPassed.c:160",
+      "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungPassed.c:160",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungPassed.c:160",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungPassed.c:160",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "In GOLD the accept value is 0 instead of 2 (compile time constant in the source). GOLD 0x0055d0e0 is 1192 bytes, GOLDTL and GOLDDETL 1196.",
+    "Before the switch, when byte +0xb1 is 0, the function copies the character's level byte (+0x164) into +0xb0 and level - 1 into +0xb1.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer."
+  ]
+}

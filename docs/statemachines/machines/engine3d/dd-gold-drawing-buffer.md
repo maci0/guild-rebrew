@@ -1,0 +1,87 @@
+# Drawing buffer lock (GOLD)
+
+Generated from [`data/engine3d/dd-gold-drawing-buffer.json`](../../data/engine3d/dd-gold-drawing-buffer.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
+
+The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/dd-gold-drawing-buffer)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| lifecycle | 3 (Component) | 3 | 8 | `0x01463590 (pixel pointer)` |
+
+![Drawing buffer lock (GOLD)](../../svg/engine3d/dd-gold-drawing-buffer.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Buffer not locked" as s0
+    state "Locking the DirectDraw surface" as s1
+    state "Buffer locked" as s2
+    [*] --> s0
+    s0 --> s2: lock [mode == 2 || mode == 4]
+    s0 --> s2: lock [mode == 0]
+    s0 --> s1: lock [mode == 1 || mode == 3]
+    s0 --> s0: lock
+    s1 --> s2: surface-result [lock_ok]
+    s1 --> s0: surface-result
+    s2 --> s0: unlock
+    s0 --> s0: unlock
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Buffer not locked |  | initial | Drawing code must not write pixels; in the surface modes DirectDraw owns the surface. |  |
+| Locking the DirectDraw surface |  | normal | Modes 1 and 3 draw straight onto the surface at 0x00631208, which has to be locked first. | [Surface lock with lost surface recovery (GOLD)](dd-gold-surface-lock-retry.md) |
+| Buffer locked |  | normal | The pixel pointer at 0x01463590, the pitch and the row step are valid and sprites, text and polygons can be drawn. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Buffer not locked | lock | `mode == 2 \|\| mode == 4` | Buffer locked | Memory buffer modes need no lock: the pointer is the engine's own frame buffer. | `ret = 1` |  | `d3_LockSurface.c:61` |
+| 1 | Buffer not locked | lock | `mode == 0` | Buffer locked | GDI mode: when a DIB section exists its pointer is used with negative pitch and row step, because Windows DIBs are stored bottom row first; otherwise the memory buffer is used. | `ret = 1` |  | `d3_LockSurface.c:66` |
+| 2 | Buffer not locked | lock | `mode == 1 \|\| mode == 3` | Locking the DirectDraw surface | Surface modes: dd_LockDrawingBuffer calls dd_LockPrimarySurface, the WithWait variant calls d3_LockSurface with flags 0. |  | `dd_LockPrimarySurface` `d3_LockSurface` | `d3_LockSurface.c:80` |
+| 3 | Buffer not locked | lock |  | Buffer not locked | An unknown display mode cannot be locked. | `ret = 0` |  | `d3_LockSurface.c:84` |
+| 4 | Locking the DirectDraw surface | surface-result | `lock_ok` | Buffer locked | The surface memory is mapped and its pointer stored. | `ret = 1` |  | `d3_LockSurface.c:82` |
+| 5 | Locking the DirectDraw surface | surface-result |  | Buffer not locked | The lock failed, so the caller must skip drawing this frame. The stored pointer is 0. | `ret = 0` |  | `d3_LockSurface.c:82` |
+| 6 | Buffer locked | unlock |  | Buffer not locked | In modes 1 and 3 the surface is unlocked (vtable slot 32). The buffer modes have nothing to release. |  |  | `d3_LockSurface.c:131` |
+| 7 | Buffer not locked | unlock |  | Buffer not locked | With a null pixel pointer the unlock call does nothing. |  |  | `d3_LockSurface.c:126` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `lock` | dd_LockDrawingBuffer() or dd_LockDrawingBufferWithWait() | Drawing code is about to write pixels and asks for the frame buffer. |
+| `surface-result` | surface lock returns | DirectDraw answered the surface lock request. |
+| `unlock` | dd_UnlockDrawingBuffer() | Drawing code finished writing pixels. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `mode` | input | int | 3 | 0 = GDI DIB section, 1 = DirectDraw, draw on surface (windowed), 2 = DirectDraw, memory buffer then Blt, 3 = DirectDraw, draw on surface then Flip, 4 = DirectDraw, memory buffer then Flip | Display mode at 0x014635ac. |
+| `lock_ok` | input | bool | 1 |  | The surface lock returned a pixel pointer. |
+| `ret` | output | bool | 0 |  | Return value of the lock call. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `dd_LockDrawingBuffer` | C source | RELOC | GOLD `0x0041dec0` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
+| `dd_LockDrawingBufferWithWait` | C source | RELOC | GOLD `0x0041df80` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
+| `dd_UnlockDrawingBuffer` | C source | RELOC | GOLD `0x0041e050` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
+| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
+
+## Sub-machines
+
+- [Surface lock with lost surface recovery (GOLD)](dd-gold-surface-lock-retry.md): d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.
+
+## Notes
+
+- dd_UnlockDrawingBuffer does not clear the pixel pointer in the C text, so 'unlocked' after a successful lock is a calling convention and not a stored value.
+- A second lock call while locked is not guarded by these functions.
+- All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them.

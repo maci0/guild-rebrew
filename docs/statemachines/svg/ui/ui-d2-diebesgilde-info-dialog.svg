@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 558" width="441" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-diebesgilde-info-dialog" data-body="0 74 441 484">
+<title id="t">Diebesgilde info list</title><desc id="d">List in the Diebesgilde (thieves' guild) of up to eight linked objects of kind 0xca, each shown with its target building and loot value. The button removes the selected entry and rebuilds the list.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="441" height="558" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · ui · 4 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Diebesgilde info list</text>
+<line class="fa-rule" x1="24" y1="66" x2="204.5" y2="66"/><line class="fa-rule" x1="236.5" y1="66" x2="417" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="220.5" cy="66.0" r="7"/><circle cx="220.5" cy="66.0" r="2.4"/><line x1="227.5" y1="66.0" x2="230.5" y2="66.0"/><line x1="225.4" y1="70.9" x2="227.6" y2="73.1"/><line x1="220.5" y1="73.0" x2="220.5" y2="76.0"/><line x1="215.6" y1="70.9" x2="213.4" y2="73.1"/><line x1="213.5" y1="66.0" x2="210.5" y2="66.0"/><line x1="215.6" y1="61.1" x2="213.4" y2="58.9"/><line x1="220.5" y1="59.0" x2="220.5" y2="56.0"/><line x1="225.4" y1="61.1" x2="227.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M80.0,40.0 C80.0,40.0 80.0,62.0 80.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M80.0,40.0 C80.0,40.0 80.0,62.0 80.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M80.0,128.0 C80.0,150.0 80.0,167.5 80.0,182.1 C80.0,196.7 80.0,208.3 80.0,219.7 C80.0,231.0 80.0,242.0 157.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M80.0,128.0 C80.0,150.0 80.0,167.5 80.0,182.1 C80.0,196.7 80.0,208.3 80.0,219.7 C80.0,231.0 80.0,242.0 157.0,264.0"/>
+<rect class="fa-lbg" x="59.0" y="186.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="79.5" y="200.0" text-anchor="middle">open</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M252.0,264.0 C327.0,242.0 327.0,231.0 327.0,219.7 C327.0,208.3 327.0,196.7 327.0,182.1 C327.0,167.5 327.0,150.0 327.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M252.0,264.0 C327.0,242.0 327.0,231.0 327.0,219.7 C327.0,208.3 327.0,196.7 327.0,182.1 C327.0,167.5 327.0,150.0 327.0,128.0"/>
+<rect class="fa-lbg" x="303.0" y="186.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="327.0" y="200.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M295.0,128.0 C202.0,150.0 202.0,161.0 202.0,170.5 C202.0,180.0 202.0,188.0 202.0,196.0 C202.0,204.0 202.0,212.0 202.0,221.5 C202.0,231.0 202.0,242.0 205.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M295.0,128.0 C202.0,150.0 202.0,161.0 202.0,170.5 C202.0,180.0 202.0,188.0 202.0,196.0 C202.0,204.0 202.0,212.0 202.0,221.5 C202.0,231.0 202.0,242.0 205.0,264.0"/>
+<rect class="fa-lbg" x="114.0" y="172.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="201.5" y="186.0" text-anchor="middle">click-remove</text>
+<text class="fa-gd" x="201.5" y="200.0" text-anchor="middle">[entries &gt; 0 &amp;&amp; selected]</text>
+<text class="fa-ac" x="201.5" y="214.0" text-anchor="middle">/ removed++</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M358.0,128.0 C373.0,150.0 373.0,161.0 373.0,172.3 C373.0,183.7 373.0,195.3 373.0,207.0 C373.0,218.7 373.0,230.3 373.0,250.8 C373.0,271.3 373.0,300.7 373.0,318.8 C373.0,337.0 373.0,344.0 373.0,351.0 C373.0,358.0 373.0,365.0 373.0,374.0 C373.0,383.0 373.0,394.0 341.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M358.0,128.0 C373.0,150.0 373.0,161.0 373.0,172.3 C373.0,183.7 373.0,195.3 373.0,207.0 C373.0,218.7 373.0,230.3 373.0,250.8 C373.0,271.3 373.0,300.7 373.0,318.8 C373.0,337.0 373.0,344.0 373.0,351.0 C373.0,358.0 373.0,365.0 373.0,374.0 C373.0,383.0 373.0,394.0 341.0,416.0"/>
+<rect class="fa-lbg" x="329.0" y="276.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="373.0" y="290.0" text-anchor="middle">right-click</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M205.0,308.0 C307.0,330.0 307.0,341.0 307.0,350.0 C307.0,359.0 307.0,366.0 307.0,374.7 C307.0,383.5 307.0,394.0 307.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M205.0,308.0 C307.0,330.0 307.0,341.0 307.0,350.0 C307.0,359.0 307.0,366.0 307.0,374.7 C307.0,383.5 307.0,394.0 307.0,416.0"/>
+<rect class="fa-lbg" x="263.0" y="352.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="307.0" y="366.0" text-anchor="middle">right-click</text>
+</g>
+<circle class="fa-dot" cx="80" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="24" y="84" width="111" height="44" rx="22"/>
+<text x="79.5" y="111" text-anchor="middle">Not open</text>
+</g>
+<g class="fa-state" data-id="dirty">
+<rect x="110" y="264" width="189" height="44" rx="22"/>
+<text x="204.5" y="291" text-anchor="middle">List needs rebuild</text>
+</g>
+<g class="fa-state" data-id="listed">
+<rect x="263" y="84" width="127" height="44" rx="22"/>
+<text x="326.5" y="111" text-anchor="middle">List shown</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="272" y="416" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="275.5" y="419.5" width="97" height="37" rx="18.5"/>
+<text x="324" y="443" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

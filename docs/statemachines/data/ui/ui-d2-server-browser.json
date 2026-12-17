@@ -1,0 +1,266 @@
+{
+  "id": "ui-d2-server-browser",
+  "title": "LAN server browser (multiplayer join)",
+  "level": 3,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Multiplayer screen that lists games announced on the local network. The list is refreshed at entry, every 1500 game ticks and on demand. Join stores the chosen host in the ini file and returns 1; the third button asks for a host address by hand.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c",
+      "function": "d2_ShowServerBrowser",
+      "module": "GOLDTL",
+      "va": "0x00539930",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "loadMode",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument: 1 when the player wants to continue a saved multiplayer game, 0 for a new game."
+    },
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A server row is selected in the radio group."
+    },
+    {
+      "name": "hostEntered",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_PromptNetworkHost returned nonzero."
+    },
+    {
+      "name": "refresh",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "A list refresh is due."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 when a host was chosen."
+    },
+    {
+      "name": "scans",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of network scans done."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Frame",
+      "doc": "One pass of the browser frame loop."
+    },
+    {
+      "id": "ticks1500",
+      "label": "Auto refresh due",
+      "doc": "More than 0x5dc game ticks have passed since the last scan."
+    },
+    {
+      "id": "btn-join",
+      "label": "First button: join",
+      "doc": "The player presses the join button; it is enabled only while a server row is selected."
+    },
+    {
+      "id": "btn-refresh",
+      "label": "Second button: refresh",
+      "doc": "The player asks for a new scan."
+    },
+    {
+      "id": "btn-host",
+      "label": "Third button: enter host",
+      "doc": "The player wants to type a host address."
+    },
+    {
+      "id": "returned",
+      "label": "Host prompt returns",
+      "doc": "The host address prompt has closed."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to back out of a dialog."
+    },
+    {
+      "id": "esc",
+      "label": "Escape key",
+      "doc": "io_LastKeyScancode == 1."
+    }
+  ],
+  "initial": "list",
+  "states": [
+    {
+      "id": "list",
+      "label": "Server list shown",
+      "doc": "Form Menu\\SEARCH_NETWORK with title text 0x1ca5. Each listed server shows its town coat of arms, name and player numbers (text 0x1cbc). Loop flags 0x24087."
+    },
+    {
+      "id": "scanning",
+      "label": "Scanning the network",
+      "doc": "A message box (text g_14ac5e4) is shown while nt_ListenForServerAnnouncements listens on port 0x3039 for up to 3000 ms and collects at most 8 announcements."
+    },
+    {
+      "id": "host-prompt",
+      "label": "In d2_PromptNetworkHost (browser hidden)",
+      "doc": "The player types the address of a host that did not show up in the list."
+    },
+    {
+      "id": "closed",
+      "label": "Browser closed",
+      "doc": "The radio group and the form are released; the caller continues with the join when the result is 1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "list",
+      "to": "scanning",
+      "event": "frame",
+      "guard": "refresh",
+      "calls": [
+        "d2_OpenMessageBox",
+        "nt_ListenForServerAnnouncements"
+      ],
+      "doc": "A scan is due, at entry or after a refresh request, so the game listens for server announcements.",
+      "src": "0x00539a47"
+    },
+    {
+      "from": "list",
+      "to": "scanning",
+      "event": "ticks1500",
+      "calls": [
+        "d2_OpenMessageBox",
+        "nt_ListenForServerAnnouncements"
+      ],
+      "doc": "The list is older than 1500 game ticks and is refreshed automatically.",
+      "src": "0x00539a47"
+    },
+    {
+      "from": "scanning",
+      "to": "list",
+      "event": "frame",
+      "actions": [
+        "refresh = 0",
+        "scans++"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "d2_ClearWindowChildren",
+        "d2_CreateRadioGroup",
+        "ls_LoadSavegameHeader",
+        "d2_AddElementToWindow",
+        "d2_AddToRadioGroup"
+      ],
+      "doc": "The list is rebuilt from the announcements. Open lobbies (announcement state 0x3f) are listed only for a new game and are greyed out when full. Running saved games (state 0x7f) are listed only in load mode and only if the local copy Gamedata\\network\\<name>.SAV exists and its player ids match the announcement.",
+      "src": "0x00539a84"
+    },
+    {
+      "from": "list",
+      "to": "list",
+      "event": "btn-refresh",
+      "actions": [
+        "refresh = 1"
+      ],
+      "doc": "The player asks for a fresh scan, which runs on the next frame.",
+      "src": "0x00539d8b"
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "btn-join",
+      "guard": "selected",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "WritePrivateProfileStringA",
+        "ls_LoadSavegameHeader",
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player joins the selected server. Its address is written to the ini file as [Network] Host and copied for the connect step. In load mode with a saved game the save name is remembered, game flag 0x40 is set and town and player data are taken from the local savegame header.",
+      "src": "0x00539e0e"
+    },
+    {
+      "from": "list",
+      "to": "host-prompt",
+      "event": "btn-host",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_PromptNetworkHost"
+      ],
+      "doc": "The player chooses to enter a host address by hand.",
+      "src": "0x00539fad"
+    },
+    {
+      "from": "host-prompt",
+      "to": "closed",
+      "event": "returned",
+      "guard": "hostEntered",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "doc": "An address was entered, so the browser closes and reports a chosen host.",
+      "src": "0x00539fb6"
+    },
+    {
+      "from": "host-prompt",
+      "to": "list",
+      "event": "returned",
+      "guard": "!hostEntered",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The prompt was cancelled and the server list is shown again.",
+      "src": "0x00539fc2"
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player right clicks to leave the multiplayer search without joining.",
+      "src": "0x00539d8b"
+    },
+    {
+      "from": "list",
+      "to": "closed",
+      "event": "esc",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player presses Escape to leave the multiplayer search without joining.",
+      "src": "0x00539d8b"
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "The meaning of announcement states 0x3f and 0x7f (open lobby and saved game in progress) is inferred from how each is filtered and from the savegame lookup; the sender side was not read.",
+    "The coat of arms resource is _STADTWAPPEN_<TOWN> with _STADTWAPPEN_BERLIN as fallback.",
+    "GOLD (0x00532e10) is 1739 bytes, GOLDTL and GOLDDETL 1771; the difference was not analysed.",
+    "The main menu and the multiplayer menu that call this browser are not covered by this machine."
+  ]
+}

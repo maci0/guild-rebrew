@@ -1,0 +1,184 @@
+{
+  "id": "ui-d2-amt-chamber-menu",
+  "title": "Amt (office) chamber overview menu",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal overview with seven office building buttons (form of d2_OpenTargetPicker without the first and last building). A click hides the overview, calls the caller's callback with the office group number and shows the overview again.",
+  "sources": [
+    {
+      "function": "d2_RunAmtChamberMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005cde50",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunAmtCandidatesMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005cde30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenTagesordnungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005ce0f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The caller passed a function that shows the content of an office building."
+    },
+    {
+      "name": "enable_first",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Third argument. 0 leaves button 0 unclickable."
+    },
+    {
+      "name": "sel",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Which of the seven office building pictures the player clicked."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "office",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Office group passed to the callback: 8, 6, 4, 5, 1, 2, 3 for buttons 0..6."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAmtChamberMenu(cb, textId, enableFirst)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "office-button",
+      "label": "Office button pressed",
+      "doc": "Player input: office button pressed."
+    },
+    {
+      "id": "callback-returned",
+      "label": "Callback returns",
+      "doc": "The nested dialog ended and control is back in this loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "open",
+      "label": "Overview open",
+      "doc": "The player sees a picture of seven office buildings of the town and clicks one to look inside."
+    },
+    {
+      "id": "callback",
+      "label": "Callback dialog",
+      "doc": "d2_RunAmtCandidatesMenu passes d2_RunAmtCandidatesDialog, d2_OpenTagesordnungDialog passes d2_RunTagesordnungDialog.",
+      "machine": "ui-d2-amt-candidates-dialog"
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm",
+        "d2_AddElementToWindow",
+        "d2_ShowCenteredText"
+      ],
+      "doc": "The player opens the office overview, for example to see candidates or the Tagesordnung (agenda).",
+      "src": "d2_RunAmtChamberMenu.c:47"
+    },
+    {
+      "from": "open",
+      "to": "callback",
+      "event": "office-button",
+      "guard": "has_callback && (sel != 0 || enable_first)",
+      "actions": [
+        "office = sel == 0 ? 8 : sel == 1 ? 6 : sel == 2 ? 4 : sel == 3 ? 5 : sel == 4 ? 1 : sel == 5 ? 2 : 3"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player clicks an office building. The overview is hidden and the caller's dialog for that office group opens.",
+      "src": "d2_RunAmtChamberMenu.c:110"
+    },
+    {
+      "from": "callback",
+      "to": "open",
+      "event": "callback-returned",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The office dialog closed. The overview is shown again so another building can be chosen.",
+      "src": "d2_RunAmtChamberMenu.c:113"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_RunAmtChamberMenu.c:99"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The overview is removed from the screen and the caller restores the camera.",
+      "src": "d2_RunAmtChamberMenu.c:116"
+    }
+  ],
+  "notes": [
+    "Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). Both callers in this slice pass 1.",
+    "d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu.c:10) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog.c:10) call d3_EndCameraAndUiMode after the menu returns.",
+    "The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state."
+  ]
+}

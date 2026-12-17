@@ -1,0 +1,293 @@
+{
+  "id": "app-sv-click-target",
+  "title": "Scene click handling (sv_HandleObjects)",
+  "level": 3,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "Runs once per frame when the loop allows clicks (flag 0x10). A left click inside the 3D view on the hovered object is turned into one of several reactions: fly the camera to a spot, select a character, focus a building or an item, or drop the selection. The same path is taken without a click when the player has just entered a building and its entrance object must be activated.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
+      "function": "sv_HandleObjects",
+      "module": "GOLDTL",
+      "va": "0x005305d0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_ClearObjectSelection.c",
+      "function": "sv_ClearObjectSelection",
+      "module": "GOLDTL",
+      "va": "0x005305a0",
+      "basis": "source",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_LeftButtonClicked, no camera animation running, cursor inside the viewport, no window or scene dialog under it."
+    },
+    {
+      "name": "enter_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InsideBuildingActive (0x7e2700) is set and the entered building's entrance object was found in the scene."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "nothing",
+        "1": "camera spot",
+        "2": "character",
+        "3": "Gebaeude",
+        "4": "Objekt",
+        "5": "door or gate"
+      },
+      "doc": "What sv_UpdateSceneHover found."
+    },
+    {
+      "name": "controllable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetEntityUiFlags bit 0x800 for the character, and it is not a role 0x1c person with bit 1 at +0x1b4."
+    },
+    {
+      "name": "guard_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectionGuardFlag (0x7746f4)."
+    },
+    {
+      "name": "selected_persons",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "sv_SelectedPersonCount (0x7746f0)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "sv_HandleObjects()",
+      "doc": "The frame loop calls the click handler once per frame when scene clicks are allowed."
+    },
+    {
+      "id": "done",
+      "label": "Reaction finished",
+      "doc": "The reaction to the click is finished within the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No click this frame",
+      "doc": "The per-frame click results (sv_ClickedObjekt, sv_SelectedObjekt, sv_ActiveSceneCharacter, sv_SelectedInteriorItem, he_StreifeTargetGroup) are zeroed at the start of every call."
+    },
+    {
+      "id": "camera-flight",
+      "label": "Camera flies to the spot",
+      "doc": "The clicked object has flag 0x40 at +0x214 and is not a door, class 6 item or gate. The camera animates to it and the object's script callback at +0x108 is called with code 2."
+    },
+    {
+      "id": "character-selected",
+      "label": "Character selected",
+      "doc": "The player picked one of the controllable people. It becomes d2_SelectedPerson, gets its selected flag and a click sound is played."
+    },
+    {
+      "id": "character-clicked",
+      "label": "Character clicked, not selected",
+      "doc": "The person is not the player's to command. The click is still recorded as the active scene character for other code, and the selection is cleared."
+    },
+    {
+      "id": "building-focus",
+      "label": "Gebaeude focused",
+      "doc": "The clicked building becomes d2_SelectedBuilding and the camera focus object."
+    },
+    {
+      "id": "item-focus",
+      "label": "Objekt focused",
+      "doc": "The clicked item becomes d2_SelectedItem and the focus object. An item of prototype class 0x1d clears the person selection."
+    },
+    {
+      "id": "door",
+      "label": "Door or gate clicked",
+      "doc": "The click is recorded for sv_UpdateObjectSelection, which sends the selected people through the gate."
+    },
+    {
+      "id": "selection-reset",
+      "label": "Selection reset",
+      "doc": "The player clicked into empty space, so the current selection is dropped."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "frame",
+      "guard": "!clicked && !enter_pending",
+      "doc": "No usable click: nothing happens this frame.",
+      "src": "0x00530797"
+    },
+    {
+      "from": "idle",
+      "to": "selection-reset",
+      "event": "frame",
+      "guard": "target == 0 && !guard_flag",
+      "actions": [
+        "selected_persons = 0"
+      ],
+      "calls": [
+        "sv_ResetSelectionState"
+      ],
+      "doc": "A click on nothing deselects everything.",
+      "src": "0x005309ed"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "frame",
+      "guard": "target == 0",
+      "doc": "A click on nothing while the selection guard is set is ignored.",
+      "src": "0x005309e1"
+    },
+    {
+      "from": "idle",
+      "to": "camera-flight",
+      "event": "frame",
+      "guard": "target == 1",
+      "calls": [
+        "d3_AnimateCameraToNode"
+      ],
+      "doc": "The player clicked a place the camera can travel to.",
+      "src": "0x00530840"
+    },
+    {
+      "from": "idle",
+      "to": "character-selected",
+      "event": "frame",
+      "guard": "target == 2 && controllable",
+      "actions": [
+        "selected_persons = 1"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags",
+        "sv_ClearObjectSelection",
+        "d3snd_PlayObjectClickSound"
+      ],
+      "doc": "The old selection is cleared and this person alone is selected.",
+      "src": "0x005308ee"
+    },
+    {
+      "from": "idle",
+      "to": "character-clicked",
+      "event": "frame",
+      "guard": "target == 2",
+      "actions": [
+        "selected_persons = 0"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "A person the player cannot command was clicked; the old selection is cleared.",
+      "src": "0x005308ca"
+    },
+    {
+      "from": "idle",
+      "to": "building-focus",
+      "event": "frame",
+      "guard": "target == 3",
+      "doc": "The player clicked a building, which becomes the selected building.",
+      "src": "0x00530992"
+    },
+    {
+      "from": "idle",
+      "to": "item-focus",
+      "event": "frame",
+      "guard": "target == 4",
+      "calls": [
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The player clicked an item, which becomes the selected item.",
+      "src": "0x005309a7"
+    },
+    {
+      "from": "idle",
+      "to": "door",
+      "event": "frame",
+      "guard": "target == 5",
+      "doc": "The player clicked a door or gate.",
+      "src": "0x00530820"
+    },
+    {
+      "from": "camera-flight",
+      "to": "idle",
+      "event": "done",
+      "doc": "The click is consumed; the flight continues over the next frames. d2_CameraUiFrameLoopDepth remembers the loop depth at the click.",
+      "src": "0x00530893"
+    },
+    {
+      "from": "character-selected",
+      "to": "idle",
+      "event": "done",
+      "doc": "The selection stays until it is changed or cleared.",
+      "src": "0x00530960"
+    },
+    {
+      "from": "character-clicked",
+      "to": "idle",
+      "event": "done",
+      "doc": "The click is handled and nobody is selected any more.",
+      "src": "0x00530960"
+    },
+    {
+      "from": "building-focus",
+      "to": "idle",
+      "event": "done",
+      "doc": "The focus stays on the building.",
+      "src": "0x005309a1"
+    },
+    {
+      "from": "item-focus",
+      "to": "idle",
+      "event": "done",
+      "doc": "The focus stays on the item.",
+      "src": "0x005309b7"
+    },
+    {
+      "from": "door",
+      "to": "idle",
+      "event": "done",
+      "doc": "The click on the door is stored for the next step: sv_UpdateObjectSelection acts on it later in the same frame.",
+      "src": "0x0053082b"
+    },
+    {
+      "from": "selection-reset",
+      "to": "idle",
+      "event": "done",
+      "doc": "The selection is dropped and nothing is selected.",
+      "src": "0x005309ed"
+    }
+  ],
+  "notes": [
+    "Read from the GoldTL bytes at 0x5305d0 (SIZE_MISMATCH in all three client editions). The native control flow agrees with the C source.",
+    "One click can combine several reactions in the code (for example camera flight plus building focus); the dispatcher shows the main one per target.",
+    "sv_ClearObjectSelection clears d2_SelectedPerson, the selected flag of all 0x300 entity slots and sv_SelectedPersonCount.",
+    "The purpose of sv_SelectionGuardFlag is not visible in this function.",
+    "Every handled click on a scene object stores the hovered Gebaeude and the hovered Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.",
+    "GoldDETL 0x518f50 and Gold 0x52aea0 have the same size (1069 bytes) and were not compared.",
+    "The building-entry path (d2_InsideBuildingActive with d2_EnteredBuildingEntity, d2_EnteredBuildingObjekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag."
+  ]
+}

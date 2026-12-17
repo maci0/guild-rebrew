@@ -1,0 +1,227 @@
+{
+  "id": "ai-start-buergermeister-upgrade",
+  "title": "AI method 0x30 Buergermeister upgrade (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x30 for the mayor (Buergermeister, office code 0xf) that upgrades a public building. It tries up to four times to find a building through the favor filter with a missing upgrade and a sub-method that buys it.",
+  "sources": [
+    {
+      "function": "ai_StartBuergermeisterUpgrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterUpgrade.c",
+      "module": "GOLDTL",
+      "va": "0x0049d7c0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Entity byte +0x166. Must be 0xf."
+    },
+    {
+      "name": "out1_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the incoming first record. Must be 0."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id)."
+    },
+    {
+      "name": "drive",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "doc": "entity.current_drive_id."
+    },
+    {
+      "name": "try_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "In the current try: a building is found (kind 2, filter 2/0), resolves, has a missing upgrade, and ai_SelectBestMethod(0x15, ..., 1) returns nonzero."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Sub-method id returned in the successful try."
+    },
+    {
+      "name": "tries",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Loop counter, starts at 4."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBuergermeisterUpgrade. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBuergermeisterUpgrade()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Mayor with empty request?",
+      "kind": "choice",
+      "doc": "Only the mayor (office code 0xf) acts here, and only when no request was preset."
+    },
+    {
+      "id": "c-drive",
+      "label": "Nested call only with drive 6 or 9?",
+      "kind": "choice",
+      "doc": "When another method asks, the mayor only cooperates while drive 6 or 9 is the current one. The drive names are not established."
+    },
+    {
+      "id": "c-try",
+      "label": "Try a building",
+      "doc": "Request {type 2, item, 1} and {type 1 container or type 4 building, 1, f 0.44}.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBuergermeisterUpgrade.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBuergermeisterUpgrade.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBuergermeisterUpgrade.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "busy != 0 || office != 0xf || out1_type != 0",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterUpgrade.c:47",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-drive",
+      "src": "ai_StartBuergermeisterUpgrade.c:47",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-drive",
+      "to": "rejected",
+      "guard": "kind != 0 && drive != 6 && drive != 9",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterUpgrade.c:50",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-drive",
+      "to": "c-try",
+      "actions": [
+        "tries = 4"
+      ],
+      "src": "ai_StartBuergermeisterUpgrade.c:54",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-try",
+      "to": "selected",
+      "guard": "try_ok && sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById",
+        "ai_FindMissingBuildingUpgrade",
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartBuergermeisterUpgrade.c:77",
+      "doc": "A public building lacks an upgrade and a method can buy it."
+    },
+    {
+      "from": "c-try",
+      "to": "c-try",
+      "guard": "tries > 1",
+      "actions": [
+        "tries--"
+      ],
+      "src": "ai_StartBuergermeisterUpgrade.c:85",
+      "doc": "This attempt found nothing, so another building is tried."
+    },
+    {
+      "from": "c-try",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterUpgrade.c:86",
+      "doc": "Four attempts found nothing to buy."
+    }
+  ],
+  "notes": [
+    "In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.",
+    "The callback is registered as method 0x30 (am_RegisterGameMethods.c:1709) and never returns its own id."
+  ]
+}

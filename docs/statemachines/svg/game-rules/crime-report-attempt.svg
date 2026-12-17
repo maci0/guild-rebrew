@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 743 650" width="743" height="650" role="img" aria-labelledby="t d" data-machine="crime-report-attempt" data-body="0 74 743 576">
+<title id="t">Crime report attempt</title><desc id="d">gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). The law table entry for the deed kind compares its value with the deed parameter, then the culprit can escape notice by a chance roll, and an alibi object halves what is left. A recorded crime is sent to all machines.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="743" height="650" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · game-rules · 5 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Crime report attempt</text>
+<line class="fa-rule" x1="24" y1="66" x2="355.5" y2="66"/><line class="fa-rule" x1="387.5" y1="66" x2="719" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="371.5" cy="66.0" r="7"/><circle cx="371.5" cy="66.0" r="2.4"/><line x1="378.5" y1="66.0" x2="381.5" y2="66.0"/><line x1="376.4" y1="70.9" x2="378.6" y2="73.1"/><line x1="371.5" y1="73.0" x2="371.5" y2="76.0"/><line x1="366.6" y1="70.9" x2="364.4" y2="73.1"/><line x1="364.5" y1="66.0" x2="361.5" y2="66.0"/><line x1="366.6" y1="61.1" x2="364.4" y2="58.9"/><line x1="371.5" y1="59.0" x2="371.5" y2="56.0"/><line x1="376.4" y1="61.1" x2="378.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M261.0,146.0 C261.0,146.0 261.0,168.0 261.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M261.0,146.0 C261.0,146.0 261.0,168.0 261.0,190.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M261.0,234.0 C261.0,256.0 261.0,272.0 261.0,288.0 C261.0,304.0 261.0,320.0 261.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M261.0,234.0 C261.0,256.0 261.0,272.0 261.0,288.0 C261.0,304.0 261.0,320.0 261.0,342.0"/>
+<rect class="fa-lbg" x="240.0" y="278.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="260.5" y="292.0" text-anchor="middle">deed</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M434.0,234.0 C316.0,256.0 316.0,267.0 316.0,276.0 C316.0,285.0 316.0,292.0 316.0,300.7 C316.0,309.5 316.0,320.0 316.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M434.0,234.0 C316.0,256.0 316.0,267.0 316.0,276.0 C316.0,285.0 316.0,292.0 316.0,300.7 C316.0,309.5 316.0,320.0 316.0,342.0"/>
+<rect class="fa-lbg" x="295.0" y="278.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="315.5" y="292.0" text-anchor="middle">deed</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M232.0,508.0 C111.0,479.0 111.0,464.5 111.0,455.6 C111.0,446.7 111.0,443.3 111.0,440.0 C111.0,436.7 111.0,433.3 111.0,426.2 C111.0,419.0 111.0,408.0 205.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M232.0,508.0 C111.0,479.0 111.0,464.5 111.0,455.6 C111.0,446.7 111.0,443.3 111.0,440.0 C111.0,436.7 111.0,433.3 111.0,426.2 C111.0,419.0 111.0,408.0 205.0,386.0"/>
+<rect class="fa-lbg" x="90.0" y="430.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="110.5" y="444.0" text-anchor="middle">deed</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M261.0,386.0 C261.0,408.0 261.0,425.8 261.0,443.5 C261.0,461.3 261.0,479.0 261.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M261.0,386.0 C261.0,408.0 261.0,425.8 261.0,443.5 C261.0,461.3 261.0,479.0 261.0,508.0"/>
+<rect class="fa-lbg" x="145.0" y="430.0" width="232" height="20" rx="4"/>
+<text class="fa-gd" x="261.0" y="444.0" text-anchor="middle">[!law_found || cmp &lt; 1 || cmp &gt; 7]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M316.0,386.0 C514.0,408.0 514.0,419.0 514.0,426.2 C514.0,433.3 514.0,436.7 514.0,440.0 C514.0,443.3 514.0,446.7 514.0,455.6 C514.0,464.5 514.0,479.0 290.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,386.0 C514.0,408.0 514.0,419.0 514.0,426.2 C514.0,433.3 514.0,436.7 514.0,440.0 C514.0,443.3 514.0,446.7 514.0,455.6 C514.0,464.5 514.0,479.0 290.0,508.0"/>
+<rect class="fa-lbg" x="391.0" y="430.0" width="245" height="20" rx="4"/>
+<text class="fa-gd" x="513.5" y="444.0" text-anchor="middle">[(cmp == 1 &amp;&amp; value != param) || (…]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M205.0,342.0 C186.0,320.0 186.0,309.0 186.0,300.0 C186.0,291.0 186.0,284.0 186.0,277.0 C186.0,270.0 186.0,263.0 186.0,244.8 C186.0,226.7 186.0,197.3 186.0,176.7 C186.0,156.2 186.0,144.3 186.0,129.5 C186.0,114.8 186.0,97.0 186.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M205.0,342.0 C186.0,320.0 186.0,309.0 186.0,300.0 C186.0,291.0 186.0,284.0 186.0,277.0 C186.0,270.0 186.0,263.0 186.0,244.8 C186.0,226.7 186.0,197.3 186.0,176.7 C186.0,156.2 186.0,144.3 186.0,129.5 C186.0,114.8 186.0,97.0 186.0,68.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M153.0,68.0 C67.0,97.0 67.0,111.5 67.0,122.3 C67.0,133.0 67.0,140.0 67.0,147.0 C67.0,154.0 67.0,161.0 67.0,179.2 C67.0,197.3 67.0,226.7 67.0,246.7 C67.0,266.7 67.0,277.3 67.0,288.0 C67.0,298.7 67.0,309.3 67.0,329.3 C67.0,349.3 67.0,378.7 67.0,396.8 C67.0,415.0 67.0,422.0 67.0,429.0 C67.0,436.0 67.0,443.0 67.0,453.8 C67.0,464.5 67.0,479.0 203.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M153.0,68.0 C67.0,97.0 67.0,111.5 67.0,122.3 C67.0,133.0 67.0,140.0 67.0,147.0 C67.0,154.0 67.0,161.0 67.0,179.2 C67.0,197.3 67.0,226.7 67.0,246.7 C67.0,266.7 67.0,277.3 67.0,288.0 C67.0,298.7 67.0,309.3 67.0,329.3 C67.0,349.3 67.0,378.7 67.0,396.8 C67.0,415.0 67.0,422.0 67.0,429.0 C67.0,436.0 67.0,443.0 67.0,453.8 C67.0,464.5 67.0,479.0 203.0,508.0"/>
+<rect class="fa-lbg" x="24.0" y="278.0" width="85" height="20" rx="4"/>
+<text class="fa-gd" x="66.5" y="292.0" text-anchor="middle">[unnoticed]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M253.0,68.0 C658.0,97.0 658.0,111.5 658.0,122.3 C658.0,133.0 658.0,140.0 658.0,147.0 C658.0,154.0 658.0,161.0 658.0,179.2 C658.0,197.3 658.0,226.7 658.0,246.7 C658.0,266.7 658.0,277.3 658.0,288.0 C658.0,298.7 658.0,309.3 658.0,329.3 C658.0,349.3 658.0,378.7 658.0,396.8 C658.0,415.0 658.0,422.0 658.0,429.0 C658.0,436.0 658.0,443.0 658.0,453.8 C658.0,464.5 658.0,479.0 319.0,508.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M253.0,68.0 C658.0,97.0 658.0,111.5 658.0,122.3 C658.0,133.0 658.0,140.0 658.0,147.0 C658.0,154.0 658.0,161.0 658.0,179.2 C658.0,197.3 658.0,226.7 658.0,246.7 C658.0,266.7 658.0,277.3 658.0,288.0 C658.0,298.7 658.0,309.3 658.0,329.3 C658.0,349.3 658.0,378.7 658.0,396.8 C658.0,415.0 658.0,422.0 658.0,429.0 C658.0,436.0 658.0,443.0 658.0,453.8 C658.0,464.5 658.0,479.0 319.0,508.0"/>
+<rect class="fa-lbg" x="596.0" y="278.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="657.5" y="292.0" text-anchor="middle">[has_22a &amp;&amp; coin]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M220.0,68.0 C434.0,97.0 434.0,111.5 434.0,122.3 C434.0,133.0 434.0,140.0 434.0,148.7 C434.0,157.5 434.0,168.0 434.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M220.0,68.0 C434.0,97.0 434.0,111.5 434.0,122.3 C434.0,133.0 434.0,140.0 434.0,148.7 C434.0,157.5 434.0,168.0 434.0,190.0"/>
+<rect class="fa-lbg" x="382.0" y="126.0" width="104" height="20" rx="4"/>
+<text class="fa-ac" x="434.0" y="140.0" text-anchor="middle">/ recorded = 1</text>
+</g>
+<circle class="fa-dot" cx="261" cy="138" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="209" y="190" width="104" height="44" rx="22"/>
+<text x="261" y="217" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="law">
+<rect x="150" y="342" width="221" height="44" rx="22"/>
+<text x="260.5" y="369" text-anchor="middle">Is it against the law?</text>
+</g>
+<g class="fa-state fa-choice" data-id="notice">
+<rect x="120" y="24" width="166" height="44" rx="22"/>
+<text x="203" y="51" text-anchor="middle">Was it noticed?</text>
+</g>
+<g class="fa-state" data-id="recorded">
+<rect x="343" y="190" width="182" height="44" rx="22"/>
+<text x="434" y="217" text-anchor="middle">Straftat recorded</text>
+</g>
+<g class="fa-state" data-id="dropped">
+<rect x="174" y="508" width="174" height="44" rx="22"/>
+<text x="261" y="535" text-anchor="middle">Nothing recorded</text>
+</g>
+</g></svg>

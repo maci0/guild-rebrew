@@ -1,0 +1,154 @@
+{
+  "id": "gm-objekt-query-traversal",
+  "title": "Object query traversal stack",
+  "level": 4,
+  "parent": "gm-objekt-query-iterator",
+  "subsystem": "game-core",
+  "kind": "fsm",
+  "summary": "In list mode with tag 6 the iterator walks a tree depth first. It keeps a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. The stack is pushed when a record with children is reached and popped when a sibling list ends.",
+  "stateVar": "gm_ObjectQueryTraversalDepth",
+  "sources": [
+    {
+      "function": "gm_NextEntityQueryMatch",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00502850",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "include_children",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ObjectQueryIncludeChildren."
+    },
+    {
+      "name": "has_sibling",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current record's next pointer (+0x3f) is non-null."
+    },
+    {
+      "name": "has_kids",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The record the cursor lands on has a child list (+0x14 non-null)."
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "gm_ObjectQueryTraversalDepth."
+    }
+  ],
+  "events": [
+    {
+      "id": "first",
+      "label": "first step of a query",
+      "doc": "The first object of a lookup is about to be tested."
+    },
+    {
+      "id": "advance",
+      "label": "advance cursor after testing a record",
+      "doc": "The lookup moves on to the following object."
+    }
+  ],
+  "initial": "walking",
+  "states": [
+    {
+      "id": "walking",
+      "label": "Cursor on a record",
+      "doc": "The lookup is positioned on an object and will test it against the filters."
+    },
+    {
+      "id": "ended",
+      "label": "Cursor null",
+      "doc": "Every object reachable from the start container has been visited."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "first",
+      "guard": "include_children && has_kids",
+      "actions": [
+        "depth++"
+      ],
+      "doc": "Only while gm_QueryActive is set: the start record's child list is pushed.",
+      "src": "spiel.c:1617"
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "first",
+      "doc": "The start object has no contents to remember, or nested search is off.",
+      "src": "spiel.c:1616"
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "advance",
+      "guard": "has_sibling && include_children && has_kids",
+      "actions": [
+        "depth++"
+      ],
+      "doc": "Move to the sibling and push its child list head.",
+      "src": "spiel.c:1697"
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "advance",
+      "guard": "has_sibling",
+      "doc": "The lookup moves to the next object in the same container.",
+      "src": "spiel.c:1692"
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "advance",
+      "guard": "include_children && depth > 0 && has_kids",
+      "doc": "Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged.",
+      "src": "spiel.c:1704"
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "advance",
+      "guard": "include_children && depth > 0",
+      "actions": [
+        "depth--"
+      ],
+      "doc": "Pop one child list head as the new cursor.",
+      "src": "spiel.c:1704"
+    },
+    {
+      "from": "walking",
+      "to": "ended",
+      "event": "advance",
+      "doc": "Cursor becomes 0 and the next call returns null.",
+      "src": "spiel.c:1693"
+    },
+    {
+      "from": "ended",
+      "to": "walking",
+      "event": "first",
+      "actions": [
+        "depth = 0"
+      ],
+      "doc": "A new gm_ff_Objekt call resets the depth to 0 and sets a new cursor.",
+      "src": "spiel.c:1895"
+    }
+  ],
+  "notes": [
+    "Push writes gm_ObjectQueryTraversalStack[depth] and then increments. Pop reads gm_ObjectQueryTraversalStackPopBase[depth] and then decrements. The two symbols are declared separately (spiel.c:161, 164). Their relative placement was not checked, so whether the pop reads the slot pushed last is taken from the code's intent, not proven here.",
+    "No bound check on the depth is present in the code."
+  ]
+}

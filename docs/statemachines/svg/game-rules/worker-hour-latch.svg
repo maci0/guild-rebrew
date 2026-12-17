@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781 406" width="781" height="406" role="img" aria-labelledby="t d" data-machine="worker-hour-latch" data-body="0 74 781 332">
+<title id="t">Shift hour latch</title><desc id="d">gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="781" height="406" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · game-rules · 2 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Shift hour latch</text>
+<line class="fa-rule" x1="24" y1="66" x2="374.5" y2="66"/><line class="fa-rule" x1="406.5" y1="66" x2="757" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="390.5" cy="66.0" r="7"/><circle cx="390.5" cy="66.0" r="2.4"/><line x1="397.5" y1="66.0" x2="400.5" y2="66.0"/><line x1="395.4" y1="70.9" x2="397.6" y2="73.1"/><line x1="390.5" y1="73.0" x2="390.5" y2="76.0"/><line x1="385.6" y1="70.9" x2="383.4" y2="73.1"/><line x1="383.5" y1="66.0" x2="380.5" y2="66.0"/><line x1="385.6" y1="61.1" x2="383.4" y2="58.9"/><line x1="390.5" y1="59.0" x2="390.5" y2="56.0"/><line x1="395.4" y1="61.1" x2="397.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M376.0,40.0 C376.0,40.0 376.0,62.0 376.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M376.0,40.0 C376.0,40.0 376.0,62.0 376.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M402.0,128.0 C635.0,150.0 635.0,161.0 635.0,170.5 C635.0,180.0 635.0,188.0 635.0,196.0 C635.0,204.0 635.0,212.0 635.0,221.5 C635.0,231.0 635.0,242.0 422.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M402.0,128.0 C635.0,150.0 635.0,161.0 635.0,170.5 C635.0,180.0 635.0,188.0 635.0,196.0 C635.0,204.0 635.0,212.0 635.0,221.5 C635.0,231.0 635.0,242.0 422.0,264.0"/>
+<rect class="fa-lbg" x="512.0" y="172.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="634.5" y="186.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="634.5" y="200.0" text-anchor="middle">[(hour == 7 || hour == 12 || hour …]</text>
+<text class="fa-ac" x="634.5" y="214.0" text-anchor="middle">/ latched = 1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M376.0,128.0 C376.0,150.0 376.0,173.0 376.0,196.0 C376.0,219.0 376.0,242.0 376.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M376.0,128.0 C376.0,150.0 376.0,173.0 376.0,196.0 C376.0,219.0 376.0,242.0 376.0,264.0"/>
+<rect class="fa-lbg" x="253.0" y="172.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="375.5" y="186.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="375.5" y="200.0" text-anchor="middle">[hour == 7 || hour == 12 || hour =…]</text>
+<text class="fa-ac" x="375.5" y="214.0" text-anchor="middle">/ latched = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M324.0,98.7 C314.0,98.7 311.0,102.3 311.0,106.0 C311.0,109.7 314.0,113.3 324.0,113.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M324.0,98.7 C314.0,98.7 311.0,102.3 311.0,106.0 C311.0,109.7 314.0,113.3 324.0,113.3"/>
+<rect class="fa-lbg" x="253.0" y="96.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="280.5" y="110.0" text-anchor="middle">update</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M285.0,278.7 C275.0,278.7 272.0,282.3 272.0,286.0 C272.0,289.7 275.0,293.3 285.0,293.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M285.0,278.7 C275.0,278.7 272.0,282.3 272.0,286.0 C272.0,289.7 275.0,293.3 285.0,293.3"/>
+<rect class="fa-lbg" x="24.0" y="269.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="146.5" y="283.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="146.5" y="297.0" text-anchor="middle">[hour == 7 || hour == 12 || hour =…]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M331.0,264.0 C190.0,242.0 190.0,231.0 190.0,221.5 C190.0,212.0 190.0,204.0 190.0,196.0 C190.0,188.0 190.0,180.0 190.0,170.5 C190.0,161.0 190.0,150.0 350.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M331.0,264.0 C190.0,242.0 190.0,231.0 190.0,221.5 C190.0,212.0 190.0,204.0 190.0,196.0 C190.0,188.0 190.0,180.0 190.0,170.5 C190.0,161.0 190.0,150.0 350.0,128.0"/>
+<rect class="fa-lbg" x="141.0" y="179.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="190.0" y="193.0" text-anchor="middle">update</text>
+<text class="fa-ac" x="190.0" y="207.0" text-anchor="middle">/ latched = 0</text>
+</g>
+<circle class="fa-dot" cx="376" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="armed">
+<rect x="324" y="84" width="104" height="44" rx="22"/>
+<text x="376" y="111" text-anchor="middle">Armed</text>
+</g>
+<g class="fa-state" data-id="done">
+<rect x="285" y="264" width="182" height="44" rx="22"/>
+<text x="376" y="291" text-anchor="middle">Handled this hour</text>
+</g>
+</g></svg>

@@ -1,0 +1,134 @@
+{
+  "id": "he-run-worker-bonus",
+  "title": "Gelage (feast for the workers), kind 0x38",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "kind": "sequence",
+  "summary": "A house pays for a feast and its workers like it better for it. Runs action kind 0x38, HE_GELAGE (feast, drinking party) in he_ActionNames, due 4 hours after creation. On its first call it raises the favor of every worker of the Gebaeude (building) at +0x10 toward the paying house by an amount derived from the sum at +0xac, tells the player and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunWorkerBonus.c",
+      "function": "he_RunWorkerBonus",
+      "module": "GOLDTL",
+      "va": "0x00566b80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Gebaeude at +0x10 resolves."
+    },
+    {
+      "name": "player_house",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The house slot's entity_state is 6 or 7."
+    },
+    {
+      "name": "applied",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The favor changes were sent."
+    },
+    {
+      "name": "notified",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x19ab (code 0x5ec) was posted."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Run handler call",
+      "doc": "One call of the Run function for this action record, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state := -1 or -2",
+      "doc": "Something outside the handler (a cancel command or a cm_SendSetHE(-1) from another step) ends the action early."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Pending",
+      "value": "0",
+      "doc": "A house has paid a feast for the workers of one of its businesses and the effect is about to be applied."
+    },
+    {
+      "id": "neg",
+      "label": "-1 / -2 End",
+      "value": "-1",
+      "doc": "The action was cancelled or told to end; the next handler call only cleans up."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action record is released and the action no longer exists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "neg",
+      "event": "cancel",
+      "src": "he_RunWorkerBonus.c:38",
+      "doc": "The action is cancelled from outside before it finished its work."
+    },
+    {
+      "from": "neg",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunWorkerBonus.c:74",
+      "doc": "A cancelled action is dropped without doing anything more."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "building_found",
+      "actions": [
+        "applied = 1",
+        "notified = player_house"
+      ],
+      "calls": [
+        "gm_ConvertUnitsToAmount",
+        "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "doc": "Every worker of the business likes the paying house more, the more so the more was spent, and a human player gets a confirmation. step = (+0xac / gm_ConvertUnitsToAmount(1000, active town)) * 20. cm_RequestCopyEntityData(house id, worker id, step, 0) for each of the 768 slots whose +0x16c is the Gebaeude.",
+      "src": "he_RunWorkerBonus.c:43"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunWorkerBonus.c:74",
+      "doc": "The business no longer exists, so the feast has no effect."
+    }
+  ],
+  "notes": [
+    "State values below -2 and above 0 return without freeing.",
+    "RELOC in GOLDTL 0x00566b80 and GOLDDETL 0x0054cc10; no GOLD address is recorded. Registered with he_InitAction0x38 in he_RegisterActionHandlers.c:204."
+  ],
+  "subsystem": "actions"
+}

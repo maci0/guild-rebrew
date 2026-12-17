@@ -1,0 +1,1202 @@
+{
+  "id": "cm-command-dispatch-00-1f",
+  "title": "Command ids 0x00 to 0x1f",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Handler routing for command ids 0x00 to 0x1f: control, allocation, economy and attribute commands. Each id has one client handler and one server handler.",
+  "stateVar": "*(unsigned char*) node",
+  "sources": [
+    {
+      "function": "cm_ExecCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4b00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "client command table (data, 106 handler pointers)",
+      "module": "GOLDTL",
+      "va": "0x0068a9e0",
+      "basis": "native"
+    },
+    {
+      "function": "cm_ProcessCommandQueue",
+      "module": "SERVER",
+      "va": "0x1000aac0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "cm_CommandDispatchTable",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "module": "SERVER",
+      "va": "0x1002c3f8",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "Packet byte 0, the command id."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec-client",
+      "label": "client dispatch (cm_ExecCommand)",
+      "doc": "A client's queue walker (cm_ExecCommand) runs the command after the server relayed it, or at once in single player."
+    },
+    {
+      "id": "exec-server",
+      "label": "server dispatch (cm_ProcessCommandQueue)",
+      "doc": "The server's queue walker (cm_ProcessCommandQueue) runs the command when a player sent it."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No packet is being dispatched. The queue walker is between packets."
+    },
+    {
+      "id": "c00",
+      "label": "0x00 plain packet type check",
+      "value": "0x00",
+      "doc": "Plain packet with no game effect. The client only marks the request as done. Spent payload fragments also end up with this type. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+    },
+    {
+      "id": "c01",
+      "label": "0x01 status 1 (accepted) marker",
+      "value": "0x01",
+      "doc": "Marker that a command group passed its checks. It carries no game change; the group's members follow and run normally. Client handler: cm_MarkAndReturn. Server handler: cm_MarkAndReturn."
+    },
+    {
+      "id": "c02",
+      "label": "0x02 status 2 (rejected) marker",
+      "value": "0x02",
+      "doc": "Marker that a command group failed its checks. The handler returns failure, so the player's request ends as refused and nothing changes. Client handler: cm_RejectCommand. Server handler: cm_RejectCommand."
+    },
+    {
+      "id": "c03",
+      "label": "0x03 queue init handshake",
+      "value": "0x03",
+      "doc": "Handshake a client sends when it sets up its command queue. Inside the game dispatch it has no effect; the server answers it in the lobby receive path. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+    },
+    {
+      "id": "c04",
+      "label": "0x04 net sync flags",
+      "value": "0x04",
+      "doc": "Carries network sync flag bits. The client ORs them into its sync flags, which the game loop uses to pause or resume for other players. Client handler: cm_OrCommandFlags. Server handler: cm_MarkAndReturn."
+    },
+    {
+      "id": "c05",
+      "label": "0x05 group begin",
+      "value": "0x05",
+      "doc": "Start of a command group, a set of commands that must all be allowed or all be refused. The queue walker normally rewrites it to 1 or 2 before it is dispatched. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+    },
+    {
+      "id": "c06",
+      "label": "0x06 group end",
+      "value": "0x06",
+      "doc": "End of a command group. Like the group start it is normally rewritten to 1 or 2 before dispatch. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+    },
+    {
+      "id": "c07",
+      "label": "0x07 raw payload fragment",
+      "value": "0x07",
+      "doc": "One 128 byte piece of a long payload (for example a chat text or a record). The client never runs it; it is consumed when its owning command is reassembled. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+    },
+    {
+      "id": "c08",
+      "label": "0x08 load buffer allocate",
+      "value": "0x08",
+      "doc": "Tells the client how large an incoming bulk transfer is so it can allocate the load buffer. What is transferred (most likely the host's game state for a joining player) was not traced. Client handler: cm_AllocateLoadBuffer. Server handler: cm_MarkAndReturn."
+    },
+    {
+      "id": "c09",
+      "label": "0x09 load buffer chunk",
+      "value": "0x09",
+      "doc": "Carries one chunk of the bulk transfer and appends it to the load buffer. Client handler: cm_AppendLoadChunk. Server handler: cm_MarkAndReturn."
+    },
+    {
+      "id": "c0a",
+      "label": "0x0a cmdt_ALLOC_RAUM",
+      "value": "0x0a",
+      "doc": "Creates a Raum (room) or Gebaeude (building) record. The new id is remembered so later commands of the same batch can refer to it as -3. Client handler: cm_CreateGebaeude. Server handler: cm_ExAllocRaum."
+    },
+    {
+      "id": "c0b",
+      "label": "0x0b cmdt_ALLOC_SPIELER",
+      "value": "0x0b",
+      "doc": "Creates a Spieler record, the game's word for any person: dynasty member, worker or townsman. The new id is remembered as -2. Client handler: cm_ExAllocSpieler. Server handler: cm_ExAllocSpieler."
+    },
+    {
+      "id": "c0c",
+      "label": "0x0c cmdt_ALLOC_CLIENT_SPIELER",
+      "value": "0x0c",
+      "doc": "Creates the Spieler record of a connected human player's own character. Client handler: cm_ExAllocClientSpieler. Server handler: cm_ExAllocClientSpieler."
+    },
+    {
+      "id": "c0d",
+      "label": "0x0d cmdt_CHANGE_PLAYER_IDENTITY",
+      "value": "0x0d",
+      "doc": "Changes a player's identity through gm_ChangePlayerIdentityImpl, used when control passes to another family member. Details of the swap were not traced. Client handler: cm_ExChangePlayerIdentity. Server handler: cm_ExChangePlayerIdentity."
+    },
+    {
+      "id": "c0e",
+      "label": "0x0e cmdt_FREE",
+      "value": "0x0e",
+      "doc": "Deletes a record (person, building or object) by id. Client handler: cm_ExFreeEntity. Server handler: cm_ExFree."
+    },
+    {
+      "id": "c0f",
+      "label": "0x0f cmdt_MOVE_CREDITS",
+      "value": "0x0f",
+      "doc": "Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough. Client handler: cm_ClientExMoveCredits. Server handler: cm_ExMoveCredits. Group check: cm_ChkMoveCredits (client), cm_ChkMoveCredits (server)."
+    },
+    {
+      "id": "c10",
+      "label": "0x10 cmdt_TRANSFER_CURRENCY_NO_KILL",
+      "value": "0x10",
+      "doc": "Moves money like 0x0f but subtracts with gm_SubObjectNoKill, which keeps the payer's money record alive when it reaches zero. Client handler: cm_ExTransferCurrency. Server handler: cm_ExTransferCurrencyNoKill."
+    },
+    {
+      "id": "c11",
+      "label": "0x11 cmdt_SELL_OBJEKT",
+      "value": "0x11",
+      "doc": "Sells or hands over wares: moves a number of items from one owner to another and pays the price the other way. Client handler: cm_ExSellObjekt. Server handler: cm_ExSellObjekt. Group check: cm_ChkClientSellObjekt (client), cm_ChkSellObjekt (server)."
+    },
+    {
+      "id": "c12",
+      "label": "0x12 cmdt_PROD_OBJEKT",
+      "value": "0x12",
+      "doc": "Runs one production step in a workshop storage: consumes raw materials and adds the product. Client handler: cm_ExProdObjekt. Server handler: cm_ExProdObjekt."
+    },
+    {
+      "id": "c13",
+      "label": "0x13 cmdt_MOVE_OBJEKT",
+      "value": "0x13",
+      "doc": "Moves an item from one storage or inventory slot to another. Client handler: cm_ExMoveObjekt. Server handler: cm_ExMoveObjekt."
+    },
+    {
+      "id": "c14",
+      "label": "0x14 cmdt_CLEAR_LAGERSLOT",
+      "value": "0x14",
+      "doc": "Empties one Lagerslot (storage slot). Client handler: cm_ExClearStorageSlot. Server handler: cm_ExClearLagerslot."
+    },
+    {
+      "id": "c15",
+      "label": "0x15 cmdt_ALLOC_OBJEKT",
+      "value": "0x15",
+      "doc": "Creates an Objekt (item or ware) in an owner's possession. The new id is remembered as -4. Client handler: cm_ExAllocObjektCmd. Server handler: cm_ExAllocObjekt."
+    },
+    {
+      "id": "c16",
+      "label": "0x16 cmdt_CHANGE_ATTRIBUTE",
+      "value": "0x16",
+      "doc": "Adds signed amounts to numeric fields of a person, building or object, for example skill points or a marriage link. Client handler: cm_ApplyFieldDeltaPacket. Server handler: cm_ExChangeAttribute. Group check: cm_ValidateAttributeDelta (client), cm_ChkChangeAttribute (server)."
+    },
+    {
+      "id": "c17",
+      "label": "0x17 cmdt_SET_ATTRIBUTE",
+      "value": "0x17",
+      "doc": "Overwrites numeric fields of a person, building or object with given values. Client handler: cm_ExSetAttribute. Server handler: cm_ExSetAttribute."
+    },
+    {
+      "id": "c18",
+      "label": "0x18 cmdt_CHANGE_DESIRE",
+      "value": "0x18",
+      "doc": "Raises or lowers a character's desires (needs that drive AI behaviour), clamped to 0..1000. Client handler: cm_ExChangeDesire. Server handler: cm_ExChangeDesire."
+    },
+    {
+      "id": "c19",
+      "label": "0x19 cmdt_CHANGE_BITS",
+      "value": "0x19",
+      "doc": "Clears and sets flag bits of a record, for example the 'has a lover' flag of a person. Client handler: cm_ExModifyEntityFieldBits. Server handler: cm_ExChangeBits. Group check: cm_ChkChangeBits (client), cm_ChkChangeBits (server)."
+    },
+    {
+      "id": "c1a",
+      "label": "0x1a cmdt_CHANGE_FLOAT",
+      "value": "0x1a",
+      "doc": "Adds an amount to a floating point field of a record. Client handler: cm_ClientExChangeFloat. Server handler: cm_ExChangeFloat."
+    },
+    {
+      "id": "c1b",
+      "label": "0x1b cmdt_COPY_ENTITY_DATA",
+      "value": "0x1b",
+      "doc": "Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values. Client handler: cm_ExUpdateRelationMatrix. Server handler: cm_ExCopyEntityData."
+    },
+    {
+      "id": "c1c",
+      "label": "0x1c cmdt_SET_HE",
+      "value": "0x1c",
+      "doc": "Creates a Handlung, the record of an ongoing action or event (a trial, a journey, a job). The server numbers it. Client handler: cm_ExCreateEvent. Server handler: cm_ExSetHE."
+    },
+    {
+      "id": "c1d",
+      "label": "0x1d cm_ExSetHE",
+      "value": "0x1d",
+      "doc": "Client only: updates an existing Handlung record. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSetHE. Server handler: cm_ChainNoop."
+    },
+    {
+      "id": "c1e",
+      "label": "0x1e cm_ExAdvanceGameTick",
+      "value": "0x1e",
+      "doc": "Client only: advances the simulation by one game tick, so all machines step the world at the same command. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExAdvanceGameTick. Server handler: cm_ChainNoop."
+    },
+    {
+      "id": "c1f",
+      "label": "0x1f cm_ExExitToMainFrame",
+      "value": "0x1f",
+      "doc": "Client only: leaves the running game and returns to the main frame, for example when a session ends. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c00",
+      "event": "exec-client",
+      "guard": "cmd == 0x00",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Plain packet with no game effect. The client only marks the request as done. Spent payload fragments also end up with this type.",
+      "src": "0x0068a9e0"
+    },
+    {
+      "from": "idle",
+      "to": "c00",
+      "event": "exec-server",
+      "guard": "cmd == 0x00",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2050"
+    },
+    {
+      "from": "c00",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c01",
+      "event": "exec-client",
+      "guard": "cmd == 0x01",
+      "calls": [
+        "cm_MarkAndReturn"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Marker that a command group passed its checks. It carries no game change; the group's members follow and run normally.",
+      "src": "0x0068a9e4"
+    },
+    {
+      "from": "idle",
+      "to": "c01",
+      "event": "exec-server",
+      "guard": "cmd == 0x01",
+      "calls": [
+        "cm_MarkAndReturn"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2051"
+    },
+    {
+      "from": "c01",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c02",
+      "event": "exec-client",
+      "guard": "cmd == 0x02",
+      "calls": [
+        "cm_RejectCommand"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Marker that a command group failed its checks. The handler returns failure, so the player's request ends as refused and nothing changes.",
+      "src": "0x0068a9e8"
+    },
+    {
+      "from": "idle",
+      "to": "c02",
+      "event": "exec-server",
+      "guard": "cmd == 0x02",
+      "calls": [
+        "cm_RejectCommand"
+      ],
+      "doc": "The server reports failure for this packet, so it goes back to its sender only and no other player sees it.",
+      "src": "command.c:2052"
+    },
+    {
+      "from": "c02",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c03",
+      "event": "exec-client",
+      "guard": "cmd == 0x03",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Handshake a client sends when it sets up its command queue. Inside the game dispatch it has no effect; the server answers it in the lobby receive path.",
+      "src": "0x0068a9ec"
+    },
+    {
+      "from": "idle",
+      "to": "c03",
+      "event": "exec-server",
+      "guard": "cmd == 0x03",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2053"
+    },
+    {
+      "from": "c03",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c04",
+      "event": "exec-client",
+      "guard": "cmd == 0x04",
+      "calls": [
+        "cm_OrCommandFlags"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Carries network sync flag bits. The client ORs them into its sync flags, which the game loop uses to pause or resume for other players.",
+      "src": "0x0068a9f0"
+    },
+    {
+      "from": "idle",
+      "to": "c04",
+      "event": "exec-server",
+      "guard": "cmd == 0x04",
+      "calls": [
+        "cm_MarkAndReturn"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2054"
+    },
+    {
+      "from": "c04",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c05",
+      "event": "exec-client",
+      "guard": "cmd == 0x05",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Start of a command group, a set of commands that must all be allowed or all be refused. The queue walker normally rewrites it to 1 or 2 before it is dispatched.",
+      "src": "0x0068a9f4"
+    },
+    {
+      "from": "idle",
+      "to": "c05",
+      "event": "exec-server",
+      "guard": "cmd == 0x05",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2055"
+    },
+    {
+      "from": "c05",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c06",
+      "event": "exec-client",
+      "guard": "cmd == 0x06",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. End of a command group. Like the group start it is normally rewritten to 1 or 2 before dispatch.",
+      "src": "0x0068a9f8"
+    },
+    {
+      "from": "idle",
+      "to": "c06",
+      "event": "exec-server",
+      "guard": "cmd == 0x06",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2056"
+    },
+    {
+      "from": "c06",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c07",
+      "event": "exec-client",
+      "guard": "cmd == 0x07",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. One 128 byte piece of a long payload (for example a chat text or a record). The client never runs it; it is consumed when its owning command is reassembled.",
+      "src": "0x0068a9fc"
+    },
+    {
+      "from": "idle",
+      "to": "c07",
+      "event": "exec-server",
+      "guard": "cmd == 0x07",
+      "calls": [
+        "cm_ChkCommandType"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2057"
+    },
+    {
+      "from": "c07",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c08",
+      "event": "exec-client",
+      "guard": "cmd == 0x08",
+      "calls": [
+        "cm_AllocateLoadBuffer"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Tells the client how large an incoming bulk transfer is so it can allocate the load buffer. What is transferred (most likely the host's game state for a joining player) was not traced.",
+      "src": "0x0068aa00"
+    },
+    {
+      "from": "idle",
+      "to": "c08",
+      "event": "exec-server",
+      "guard": "cmd == 0x08",
+      "calls": [
+        "cm_MarkAndReturn"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2058"
+    },
+    {
+      "from": "c08",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c09",
+      "event": "exec-client",
+      "guard": "cmd == 0x09",
+      "calls": [
+        "cm_AppendLoadChunk"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Carries one chunk of the bulk transfer and appends it to the load buffer.",
+      "src": "0x0068aa04"
+    },
+    {
+      "from": "idle",
+      "to": "c09",
+      "event": "exec-server",
+      "guard": "cmd == 0x09",
+      "calls": [
+        "cm_MarkAndReturn"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2059"
+    },
+    {
+      "from": "c09",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c0a",
+      "event": "exec-client",
+      "guard": "cmd == 0x0a",
+      "calls": [
+        "cm_CreateGebaeude"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates a Raum (room) or Gebaeude (building) record. The new id is remembered so later commands of the same batch can refer to it as -3.",
+      "src": "0x0068aa08"
+    },
+    {
+      "from": "idle",
+      "to": "c0a",
+      "event": "exec-server",
+      "guard": "cmd == 0x0a",
+      "calls": [
+        "cm_ExAllocRaum"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocRaum), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Raum (room) or Gebaeude (building) record. The new id is remembered so later commands of the same batch can refer to it as -3.",
+      "src": "command.c:2060"
+    },
+    {
+      "from": "c0a",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c0b",
+      "event": "exec-client",
+      "guard": "cmd == 0x0b",
+      "calls": [
+        "cm_ExAllocSpieler"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates a Spieler record, the game's word for any person: dynasty member, worker or townsman. The new id is remembered as -2.",
+      "src": "0x0068aa0c"
+    },
+    {
+      "from": "idle",
+      "to": "c0b",
+      "event": "exec-server",
+      "guard": "cmd == 0x0b",
+      "calls": [
+        "cm_ExAllocSpieler"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Spieler record, the game's word for any person: dynasty member, worker or townsman. The new id is remembered as -2.",
+      "src": "command.c:2061"
+    },
+    {
+      "from": "c0b",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c0c",
+      "event": "exec-client",
+      "guard": "cmd == 0x0c",
+      "calls": [
+        "cm_ExAllocClientSpieler"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates the Spieler record of a connected human player's own character.",
+      "src": "0x0068aa10"
+    },
+    {
+      "from": "idle",
+      "to": "c0c",
+      "event": "exec-server",
+      "guard": "cmd == 0x0c",
+      "calls": [
+        "cm_ExAllocClientSpieler"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocClientSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates the Spieler record of a connected human player's own character.",
+      "src": "command.c:2062"
+    },
+    {
+      "from": "c0c",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c0d",
+      "event": "exec-client",
+      "guard": "cmd == 0x0d",
+      "calls": [
+        "cm_ExChangePlayerIdentity"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes a player's identity through gm_ChangePlayerIdentityImpl, used when control passes to another family member. Details of the swap were not traced.",
+      "src": "0x0068aa14"
+    },
+    {
+      "from": "idle",
+      "to": "c0d",
+      "event": "exec-server",
+      "guard": "cmd == 0x0d",
+      "calls": [
+        "cm_ExChangePlayerIdentity"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangePlayerIdentity), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a player's identity through gm_ChangePlayerIdentityImpl, used when control passes to another family member. Details of the swap were not traced.",
+      "src": "command.c:2063"
+    },
+    {
+      "from": "c0d",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c0e",
+      "event": "exec-client",
+      "guard": "cmd == 0x0e",
+      "calls": [
+        "cm_ExFreeEntity"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Deletes a record (person, building or object) by id.",
+      "src": "0x0068aa18"
+    },
+    {
+      "from": "idle",
+      "to": "c0e",
+      "event": "exec-server",
+      "guard": "cmd == 0x0e",
+      "calls": [
+        "cm_ExFree"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a record (person, building or object) by id.",
+      "src": "command.c:2064"
+    },
+    {
+      "from": "c0e",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c0f",
+      "event": "exec-client",
+      "guard": "cmd == 0x0f",
+      "calls": [
+        "cm_ClientExMoveCredits"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough.",
+      "src": "0x0068aa1c"
+    },
+    {
+      "from": "idle",
+      "to": "c0f",
+      "event": "exec-server",
+      "guard": "cmd == 0x0f",
+      "calls": [
+        "cm_ExMoveCredits"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExMoveCredits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough.",
+      "src": "command.c:2065"
+    },
+    {
+      "from": "c0f",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c10",
+      "event": "exec-client",
+      "guard": "cmd == 0x10",
+      "calls": [
+        "cm_ExTransferCurrency"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves money like 0x0f but subtracts with gm_SubObjectNoKill, which keeps the payer's money record alive when it reaches zero.",
+      "src": "0x0068aa20"
+    },
+    {
+      "from": "idle",
+      "to": "c10",
+      "event": "exec-server",
+      "guard": "cmd == 0x10",
+      "calls": [
+        "cm_ExTransferCurrencyNoKill"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExTransferCurrencyNoKill), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money like 0x0f but subtracts with gm_SubObjectNoKill, which keeps the payer's money record alive when it reaches zero.",
+      "src": "command.c:2066"
+    },
+    {
+      "from": "c10",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c11",
+      "event": "exec-client",
+      "guard": "cmd == 0x11",
+      "calls": [
+        "cm_ExSellObjekt"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sells or hands over wares: moves a number of items from one owner to another and pays the price the other way.",
+      "src": "0x0068aa24"
+    },
+    {
+      "from": "idle",
+      "to": "c11",
+      "event": "exec-server",
+      "guard": "cmd == 0x11",
+      "calls": [
+        "cm_ExSellObjekt"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSellObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Sells or hands over wares: moves a number of items from one owner to another and pays the price the other way.",
+      "src": "command.c:2067"
+    },
+    {
+      "from": "c11",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c12",
+      "event": "exec-client",
+      "guard": "cmd == 0x12",
+      "calls": [
+        "cm_ExProdObjekt"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs one production step in a workshop storage: consumes raw materials and adds the product.",
+      "src": "0x0068aa28"
+    },
+    {
+      "from": "idle",
+      "to": "c12",
+      "event": "exec-server",
+      "guard": "cmd == 0x12",
+      "calls": [
+        "cm_ExProdObjekt"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExProdObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs one production step in a workshop storage: consumes raw materials and adds the product.",
+      "src": "command.c:2068"
+    },
+    {
+      "from": "c12",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c13",
+      "event": "exec-client",
+      "guard": "cmd == 0x13",
+      "calls": [
+        "cm_ExMoveObjekt"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves an item from one storage or inventory slot to another.",
+      "src": "0x0068aa2c"
+    },
+    {
+      "from": "idle",
+      "to": "c13",
+      "event": "exec-server",
+      "guard": "cmd == 0x13",
+      "calls": [
+        "cm_ExMoveObjekt"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExMoveObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an item from one storage or inventory slot to another.",
+      "src": "command.c:2069"
+    },
+    {
+      "from": "c13",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c14",
+      "event": "exec-client",
+      "guard": "cmd == 0x14",
+      "calls": [
+        "cm_ExClearStorageSlot"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Empties one Lagerslot (storage slot).",
+      "src": "0x0068aa30"
+    },
+    {
+      "from": "idle",
+      "to": "c14",
+      "event": "exec-server",
+      "guard": "cmd == 0x14",
+      "calls": [
+        "cm_ExClearLagerslot"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExClearLagerslot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Empties one Lagerslot (storage slot).",
+      "src": "command.c:2070"
+    },
+    {
+      "from": "c14",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c15",
+      "event": "exec-client",
+      "guard": "cmd == 0x15",
+      "calls": [
+        "cm_ExAllocObjektCmd"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates an Objekt (item or ware) in an owner's possession. The new id is remembered as -4.",
+      "src": "0x0068aa34"
+    },
+    {
+      "from": "idle",
+      "to": "c15",
+      "event": "exec-server",
+      "guard": "cmd == 0x15",
+      "calls": [
+        "cm_ExAllocObjekt"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates an Objekt (item or ware) in an owner's possession. The new id is remembered as -4.",
+      "src": "command.c:2071"
+    },
+    {
+      "from": "c15",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c16",
+      "event": "exec-client",
+      "guard": "cmd == 0x16",
+      "calls": [
+        "cm_ApplyFieldDeltaPacket"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Adds signed amounts to numeric fields of a person, building or object, for example skill points or a marriage link.",
+      "src": "0x0068aa38"
+    },
+    {
+      "from": "idle",
+      "to": "c16",
+      "event": "exec-server",
+      "guard": "cmd == 0x16",
+      "calls": [
+        "cm_ExChangeAttribute"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangeAttribute), filling in ids or random seeds where clients must agree, and relays it only if that worked. Adds signed amounts to numeric fields of a person, building or object, for example skill points or a marriage link.",
+      "src": "command.c:2072"
+    },
+    {
+      "from": "c16",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c17",
+      "event": "exec-client",
+      "guard": "cmd == 0x17",
+      "calls": [
+        "cm_ExSetAttribute"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Overwrites numeric fields of a person, building or object with given values.",
+      "src": "0x0068aa3c"
+    },
+    {
+      "from": "idle",
+      "to": "c17",
+      "event": "exec-server",
+      "guard": "cmd == 0x17",
+      "calls": [
+        "cm_ExSetAttribute"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSetAttribute), filling in ids or random seeds where clients must agree, and relays it only if that worked. Overwrites numeric fields of a person, building or object with given values.",
+      "src": "command.c:2073"
+    },
+    {
+      "from": "c17",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c18",
+      "event": "exec-client",
+      "guard": "cmd == 0x18",
+      "calls": [
+        "cm_ExChangeDesire"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Raises or lowers a character's desires (needs that drive AI behaviour), clamped to 0..1000.",
+      "src": "0x0068aa40"
+    },
+    {
+      "from": "idle",
+      "to": "c18",
+      "event": "exec-server",
+      "guard": "cmd == 0x18",
+      "calls": [
+        "cm_ExChangeDesire"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangeDesire), filling in ids or random seeds where clients must agree, and relays it only if that worked. Raises or lowers a character's desires (needs that drive AI behaviour), clamped to 0..1000.",
+      "src": "command.c:2074"
+    },
+    {
+      "from": "c18",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c19",
+      "event": "exec-client",
+      "guard": "cmd == 0x19",
+      "calls": [
+        "cm_ExModifyEntityFieldBits"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Clears and sets flag bits of a record, for example the 'has a lover' flag of a person.",
+      "src": "0x0068aa44"
+    },
+    {
+      "from": "idle",
+      "to": "c19",
+      "event": "exec-server",
+      "guard": "cmd == 0x19",
+      "calls": [
+        "cm_ExChangeBits"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangeBits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Clears and sets flag bits of a record, for example the 'has a lover' flag of a person.",
+      "src": "command.c:2075"
+    },
+    {
+      "from": "c19",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c1a",
+      "event": "exec-client",
+      "guard": "cmd == 0x1a",
+      "calls": [
+        "cm_ClientExChangeFloat"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Adds an amount to a floating point field of a record.",
+      "src": "0x0068aa48"
+    },
+    {
+      "from": "idle",
+      "to": "c1a",
+      "event": "exec-server",
+      "guard": "cmd == 0x1a",
+      "calls": [
+        "cm_ExChangeFloat"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExChangeFloat), filling in ids or random seeds where clients must agree, and relays it only if that worked. Adds an amount to a floating point field of a record.",
+      "src": "command.c:2076"
+    },
+    {
+      "from": "c1a",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c1b",
+      "event": "exec-client",
+      "guard": "cmd == 0x1b",
+      "calls": [
+        "cm_ExUpdateRelationMatrix"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values.",
+      "src": "0x0068aa4c"
+    },
+    {
+      "from": "idle",
+      "to": "c1b",
+      "event": "exec-server",
+      "guard": "cmd == 0x1b",
+      "calls": [
+        "cm_ExCopyEntityData"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExCopyEntityData), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values.",
+      "src": "command.c:2077"
+    },
+    {
+      "from": "c1b",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c1c",
+      "event": "exec-client",
+      "guard": "cmd == 0x1c",
+      "calls": [
+        "cm_ExCreateEvent"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates a Handlung, the record of an ongoing action or event (a trial, a journey, a job). The server numbers it.",
+      "src": "0x0068aa50"
+    },
+    {
+      "from": "idle",
+      "to": "c1c",
+      "event": "exec-server",
+      "guard": "cmd == 0x1c",
+      "calls": [
+        "cm_ExSetHE"
+      ],
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSetHE), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Handlung, the record of an ongoing action or event (a trial, a journey, a job). The server numbers it.",
+      "src": "command.c:2078"
+    },
+    {
+      "from": "c1c",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c1d",
+      "event": "exec-client",
+      "guard": "cmd == 0x1d",
+      "calls": [
+        "cm_ExSetHE"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client only: updates an existing Handlung record. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "src": "0x0068aa54"
+    },
+    {
+      "from": "idle",
+      "to": "c1d",
+      "event": "exec-server",
+      "guard": "cmd == 0x1d",
+      "calls": [
+        "cm_ChainNoop"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2079"
+    },
+    {
+      "from": "c1d",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c1e",
+      "event": "exec-client",
+      "guard": "cmd == 0x1e",
+      "calls": [
+        "cm_ExAdvanceGameTick"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client only: advances the simulation by one game tick, so all machines step the world at the same command. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "src": "0x0068aa58"
+    },
+    {
+      "from": "idle",
+      "to": "c1e",
+      "event": "exec-server",
+      "guard": "cmd == 0x1e",
+      "calls": [
+        "cm_ChainNoop"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2080"
+    },
+    {
+      "from": "c1e",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "idle",
+      "to": "c1f",
+      "event": "exec-client",
+      "guard": "cmd == 0x1f",
+      "calls": [
+        "cm_ExExitToMainFrame"
+      ],
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client only: leaves the running game and returns to the main frame, for example when a session ends. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "src": "0x0068aa5c"
+    },
+    {
+      "from": "idle",
+      "to": "c1f",
+      "event": "exec-server",
+      "guard": "cmd == 0x1f",
+      "calls": [
+        "cm_ChainNoop"
+      ],
+      "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
+      "src": "command.c:2081"
+    },
+    {
+      "from": "c1f",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    }
+  ],
+  "notes": [
+    "Client transitions cite the address of the table slot in the GOLDTL binary. Server transitions cite the table row in command.c.",
+    "State labels use the names from command_ids.h where one exists, otherwise the client handler name. The names in command_ids.h are inferred, not original.",
+    "cm_ChainNoop (server) and cm_ExNoop (client) return 0 and change nothing."
+  ]
+}

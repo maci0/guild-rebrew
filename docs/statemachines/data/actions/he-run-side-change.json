@@ -1,0 +1,182 @@
+{
+  "id": "he-run-side-change",
+  "title": "Side change of city entities",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action. Read from native code because the C body is SIZE_MISMATCH.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSideChange.c",
+      "function": "he_RunSideChange",
+      "module": "GOLDTL",
+      "va": "0x0055a920",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartSideChange.c",
+      "function": "he_StartSideChange",
+      "module": "GOLDTL",
+      "va": "0x0055a8e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "passes",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "f_b0, passes left.",
+      "min": 0
+    },
+    {
+      "name": "remaining",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "doc": "f_ac, entities still to change.",
+      "min": 0
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Entities in the 0x300 slots with a valid index, type <= 4 and side == f_b4.",
+      "min": 0,
+      "max": 768
+    },
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78."
+    },
+    {
+      "name": "changed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Entities changed in the last pass."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunSideChange()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 or -2",
+      "doc": "A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Pass due",
+      "value": "0",
+      "doc": "City entities are waiting to be moved to the other side. he_StartSideChange copies the start time to the due time and sends state 0 unless the hold flag is set."
+    },
+    {
+      "id": "cx",
+      "label": "-1/-2 Cancel requested",
+      "value": "-1, -2",
+      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Any negative action_state frees the record on the next call."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "cx",
+      "event": "cancel",
+      "src": "0x0055a947",
+      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0055ab2a",
+      "doc": "The side change is over or was cancelled; the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "passes <= 0 || remaining <= 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0055a955",
+      "doc": "No passes or no entities are left to convert, so the side change is complete."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "hold",
+      "doc": "The side change is on hold, so nobody changes sides in this call. What sets the hold flag was not traced.",
+      "src": "0x0055a971"
+    },
+    {
+      "from": "s0",
+      "to": "cx",
+      "event": "step",
+      "guard": "candidates < remaining",
+      "actions": [
+        "changed = candidates"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Fewer candidates than the target: every candidate is changed, then cm_SendSetHE(-1) with a due time five minutes ahead ends the action.",
+      "src": "0x0055aaa9"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "actions": [
+        "changed = remaining",
+        "passes--",
+        "remaining = 0"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Target reached: f_b0 decrements, f_ac drops by the target, cm_SendSetHE(0) with a due time 0x18 hours ahead.",
+      "src": "0x0055ab13"
+    }
+  ],
+  "notes": [
+    "The per-pass target is computed at 0x0055a977 to 0x0055a9d0 as: f_ac if ceil(f_ac + f_b0) > f_ac, otherwise ceil(f_ac + f_b0). The guard before it requires f_b0 > 0, so the target always equals f_ac and the first full pass sets f_ac to 0. The next call then frees the record. The C body at he_RunSideChange.c:46 writes the same comparison.",
+    "The function is SIZE_MISMATCH in GOLD, GOLDTL and GOLDDETL (538 bytes each). Only the GoldTL bytes were read.",
+    "The field delta written per entity is one byte at offset 0xc with the value 1 - f_b4."
+  ]
+}

@@ -1,0 +1,725 @@
+{
+  "id": "combat-unit-task",
+  "title": "Tactical combat unit task",
+  "level": 2,
+  "parent": "map-game-rules-combat",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.",
+  "stateVar": "task + 4 (16 records at side context + 0x94, stride 0x2c)",
+  "sources": [
+    {
+      "function": "gm_UpdateTaskProgress",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
+      "module": "GOLDTL",
+      "va": "0x004d8d00",
+      "basis": "native"
+    },
+    {
+      "function": "gm_StartGroundCollectAction",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c",
+      "module": "GOLDTL",
+      "va": "0x004d8660",
+      "basis": "source"
+    },
+    {
+      "function": "gm_StartGroundPickupAnimation",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundPickupAnimation.c",
+      "module": "GOLDTL",
+      "va": "0x004d8700",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "order",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "move",
+        "2": "attack",
+        "3": "move and hide",
+        "4": "capture flag",
+        "5": "cancel",
+        "6": "carry loot",
+        "7": "move (second kind)",
+        "8": "halt"
+      },
+      "min": 1,
+      "max": 8,
+      "doc": "Task state written by the order code."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The command id in the timer field (+8) is the idle value or cm_GetCommandStatus reports it finished. Until then the task waits."
+    },
+    {
+      "name": "unit_lost",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit record is missing or its alive byte +8 is 0, while combat gear was still found for it."
+    },
+    {
+      "name": "walking",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Task byte +0xc: a walk order was issued for this task."
+    },
+    {
+      "name": "tile_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindNearestWalkableTile found a free tile near the goal."
+    },
+    {
+      "name": "arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit stands within the tolerance of the goal (30 world units for moves, 50 for hide and loot, 49.5 for the flag)."
+    },
+    {
+      "name": "target_out",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Attack target is dead, flagged as out of the fight (character +0x218 == 1), or the attacker itself is dead."
+    },
+    {
+      "name": "no_ammo",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Ranged gear (gear field +0x58 is 1 or 2) and the active item of the unit has no charges left."
+    },
+    {
+      "name": "flag_holder",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nobody",
+        "1": "living enemy within 49.5 units",
+        "2": "enemy dead or farther away",
+        "3": "living unit of the own side",
+        "4": "dead unit of the own side"
+      },
+      "min": 0,
+      "max": 4,
+      "doc": "Who holds the conquer flag (flag object +0x204), with his distance to it."
+    },
+    {
+      "name": "standing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character of the unit has no current action (character +0x128 is null), so it is not walking."
+    },
+    {
+      "name": "loot_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The named loot object no longer exists in the scene."
+    },
+    {
+      "name": "reports",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of \"task finished\" updates sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "order",
+      "label": "Order written",
+      "doc": "The battle AI or the player gives the unit a task (state 1 to 8 with its parameters)."
+    },
+    {
+      "id": "tick",
+      "label": "gm_UpdateTaskProgress(side)",
+      "doc": "Called for each side from the tactical combat loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "0 No task",
+      "value": "0",
+      "doc": "The record is free or its task is finished. The updater skips it."
+    },
+    {
+      "id": "route",
+      "label": "Which order?",
+      "kind": "choice",
+      "doc": "The order kind becomes the task state."
+    },
+    {
+      "id": "move",
+      "label": "1 Move to tile",
+      "value": "1",
+      "doc": "The unit walks to a grid tile and reports when it is within 30 units of it."
+    },
+    {
+      "id": "attack",
+      "label": "2 Attack target",
+      "value": "2",
+      "doc": "The unit closes in on its target or shooting position and strikes or shoots when in range. Each attack rolls a hit chance and a damage value."
+    },
+    {
+      "id": "hide",
+      "label": "3 Move and hide",
+      "value": "3",
+      "doc": "The unit walks to a tile and is hidden there (cut command 1, QUEUE_HIDE_CHARACTER), for example when it retreats into a building."
+    },
+    {
+      "id": "flag",
+      "label": "4 Capture flag",
+      "value": "4",
+      "doc": "The unit goes to a conquer flag. A living enemy holder standing at the flag is attacked; a free or abandoned flag is taken (cut command 3, UPDATE_CONQUER_FLAG); a flag held by the own side is left alone."
+    },
+    {
+      "id": "cancel",
+      "label": "5 Cancel",
+      "value": "5",
+      "doc": "All queued actor actions of the unit are cancelled (cut command 7) and the task ends."
+    },
+    {
+      "id": "loot",
+      "label": "6 Carry loot",
+      "value": "6",
+      "machine": "loot-carry-phase",
+      "doc": "The unit picks up a goods item from the ground and carries it to the goods store of its side. The child machine has the three phases."
+    },
+    {
+      "id": "move2",
+      "label": "7 Move to tile, second kind",
+      "value": "7",
+      "doc": "Same steps as state 1. Why a second move state exists is not established; the order code that picks it was not read."
+    },
+    {
+      "id": "halt",
+      "label": "8 Halt",
+      "value": "8",
+      "doc": "The action queue of the unit is cancelled once (cut command 6). The task stays in this state until another order replaces it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "order",
+      "actions": [
+        "walking = 0"
+      ],
+      "doc": "A new order arrives for the unit.",
+      "src": "0x004d8db4"
+    },
+    {
+      "from": "route",
+      "to": "move",
+      "guard": "order == 1",
+      "doc": "The fighter is to walk to a place on the battlefield (order 1).",
+      "src": "0x004d8e10"
+    },
+    {
+      "from": "route",
+      "to": "attack",
+      "guard": "order == 2",
+      "doc": "Attack order with a target unit or a target tile.",
+      "src": "0x004d8ef8"
+    },
+    {
+      "from": "route",
+      "to": "hide",
+      "guard": "order == 3",
+      "doc": "The fighter is to retreat out of sight, for example into a building (order 3).",
+      "src": "0x004d9771"
+    },
+    {
+      "from": "route",
+      "to": "flag",
+      "guard": "order == 4",
+      "doc": "The fighter is to take a flag (order 4).",
+      "src": "0x004d9b1e"
+    },
+    {
+      "from": "route",
+      "to": "cancel",
+      "guard": "order == 5",
+      "doc": "The fighter is to drop everything it was told to do (order 5).",
+      "src": "0x004d8dbb"
+    },
+    {
+      "from": "route",
+      "to": "loot",
+      "guard": "order == 6",
+      "doc": "The fighter is to fetch goods from the ground for its side (order 6).",
+      "src": "0x004d987c"
+    },
+    {
+      "from": "route",
+      "to": "move2",
+      "guard": "order == 7",
+      "doc": "The fighter is to walk to a place on the battlefield (order 7). How this order differs from order 1 is unknown.",
+      "src": "0x004d9d85"
+    },
+    {
+      "from": "route",
+      "to": "halt",
+      "doc": "The fighter is to stop and stay where it is (order 8).",
+      "src": "0x004d9e7e"
+    },
+    {
+      "from": "move",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The unit died: the record is released (type -1, state 0) and the update of this side stops for this frame.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "move",
+      "to": "move",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The last command of the unit is still running; wait.",
+      "src": "0x004d8e19"
+    },
+    {
+      "from": "move",
+      "to": "move",
+      "event": "tick",
+      "guard": "!walking && tile_found",
+      "actions": [
+        "walking = 1"
+      ],
+      "calls": [
+        "gm_FindNearestWalkableTile",
+        "cm_SendCutCommand55",
+        "cm_RequestChTalkAction"
+      ],
+      "doc": "First step: the old action queue is cancelled and a walk to the nearest free tile is requested.",
+      "src": "0x004d8e93"
+    },
+    {
+      "from": "move",
+      "to": "idle",
+      "event": "tick",
+      "guard": "walking && arrived",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The unit reached the tile. Its queue is cleared and the task is reported as done.",
+      "src": "0x004d8eee"
+    },
+    {
+      "from": "move",
+      "to": "move",
+      "event": "tick",
+      "doc": "Still on the way, or no free tile was found yet.",
+      "src": "0x004d8ecb"
+    },
+    {
+      "from": "attack",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The attacker died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "attack",
+      "to": "attack",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The last strike or walk is still running; wait.",
+      "src": "0x004d8f01"
+    },
+    {
+      "from": "attack",
+      "to": "idle",
+      "event": "tick",
+      "guard": "target_out",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The target is down or out of the fight, so the attack ends.",
+      "src": "0x004d8fa9"
+    },
+    {
+      "from": "attack",
+      "to": "idle",
+      "event": "tick",
+      "guard": "no_ammo",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "gm_FindEntityActiveItem",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "A ranged unit has run out of charges and gives up the attack.",
+      "src": "0x004d8f77"
+    },
+    {
+      "from": "attack",
+      "to": "attack",
+      "event": "tick",
+      "calls": [
+        "gm_CalcEntityFlatDistance",
+        "gm_RandomMod",
+        "cut_RandMod",
+        "cm_RequestChTalkAction",
+        "cm_SendCutCommand55",
+        "cut_AssignTargetOrder"
+      ],
+      "doc": "The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). A struck defender who is still armed gets a counter attack order.",
+      "src": "0x004d969f"
+    },
+    {
+      "from": "hide",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The unit died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "hide",
+      "to": "hide",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The last command is still running; wait.",
+      "src": "0x004d977a"
+    },
+    {
+      "from": "hide",
+      "to": "idle",
+      "event": "tick",
+      "guard": "arrived",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The unit is at the hiding place: it is hidden and the task is done.",
+      "src": "0x004d986b"
+    },
+    {
+      "from": "hide",
+      "to": "hide",
+      "event": "tick",
+      "guard": "!walking && tile_found",
+      "actions": [
+        "walking = 1"
+      ],
+      "calls": [
+        "gm_FindNearestWalkableTile",
+        "cm_RequestChTalkAction"
+      ],
+      "doc": "The walk to the hiding place is requested.",
+      "src": "0x004d981a"
+    },
+    {
+      "from": "hide",
+      "to": "hide",
+      "event": "tick",
+      "doc": "The fighter is still on the way to its hiding place and is not hidden yet.",
+      "src": "0x004d9853"
+    },
+    {
+      "from": "flag",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The unit died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "flag",
+      "to": "flag",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The last command is still running; wait.",
+      "src": "0x004d9b27"
+    },
+    {
+      "from": "flag",
+      "to": "flag",
+      "event": "tick",
+      "guard": "(flag_holder == 0 || flag_holder == 2) && !walking && !arrived && tile_found",
+      "actions": [
+        "walking = 1"
+      ],
+      "calls": [
+        "gm_FindNearestWalkableTile",
+        "cm_SendCutCommand55",
+        "cm_RequestChTalkAction"
+      ],
+      "doc": "The flag can be taken but is out of reach, so a walk to it is requested.",
+      "src": "0x004d9c3b"
+    },
+    {
+      "from": "flag",
+      "to": "flag",
+      "event": "tick",
+      "guard": "(flag_holder == 0 || flag_holder == 2) && walking && standing && !arrived",
+      "actions": [
+        "walking = 0"
+      ],
+      "doc": "The unit stopped short of the flag; the walk will be requested again on the next frame.",
+      "src": "0x004d9c7b"
+    },
+    {
+      "from": "flag",
+      "to": "idle",
+      "event": "tick",
+      "guard": "(flag_holder == 0 || flag_holder == 2) && arrived",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "No living enemy guards the flag and the unit is next to it: it raises its own flag and the task is done.",
+      "src": "0x004d9cb2"
+    },
+    {
+      "from": "flag",
+      "to": "flag",
+      "event": "tick",
+      "guard": "flag_holder == 1",
+      "calls": [
+        "gm_EntitiesDifferByOwnerPtr",
+        "cut_ExecuteCombatAttack"
+      ],
+      "doc": "A living enemy stands at the flag he holds, so the unit fights him, from wherever it is.",
+      "src": "0x004d9d44"
+    },
+    {
+      "from": "flag",
+      "to": "idle",
+      "event": "tick",
+      "guard": "flag_holder == 4",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The flag already belongs to the own side although its holder has died: nothing is left to do here.",
+      "src": "0x004d9d78"
+    },
+    {
+      "from": "flag",
+      "to": "flag",
+      "event": "tick",
+      "doc": "Still on the way, or a living comrade already holds the flag; the unit waits.",
+      "src": "0x004d9d53"
+    },
+    {
+      "from": "cancel",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The unit died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "cancel",
+      "to": "idle",
+      "event": "tick",
+      "guard": "cmd_done",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The actor actions are cancelled and the task is reported as done.",
+      "src": "0x004d8dee"
+    },
+    {
+      "from": "cancel",
+      "to": "cancel",
+      "event": "tick",
+      "doc": "The last command is still running; wait.",
+      "src": "0x004d8dc4"
+    },
+    {
+      "from": "loot",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The carrier died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "loot",
+      "to": "idle",
+      "event": "tick",
+      "guard": "cmd_done && loot_gone",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "d3_FindSceneObject",
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The loot item is no longer on the ground (someone else took it), so the task is reported as done.",
+      "src": "0x004d98d8"
+    },
+    {
+      "from": "loot",
+      "to": "idle",
+      "event": "tick",
+      "guard": "cmd_done && arrived && walking",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The last phase of the child machine finished: the loot is delivered.",
+      "src": "0x004d9b11"
+    },
+    {
+      "from": "loot",
+      "to": "loot",
+      "event": "tick",
+      "doc": "One of the carry phases is in progress.",
+      "src": "0x004d98ec"
+    },
+    {
+      "from": "move2",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The unit died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "move2",
+      "to": "move2",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The last command is still running; wait.",
+      "src": "0x004d9d8e"
+    },
+    {
+      "from": "move2",
+      "to": "move2",
+      "event": "tick",
+      "guard": "!walking && tile_found",
+      "actions": [
+        "walking = 1"
+      ],
+      "calls": [
+        "gm_FindNearestWalkableTile",
+        "cm_SendCutCommand55",
+        "cm_RequestChTalkAction"
+      ],
+      "doc": "The fighter sets out for its goal. A free tile near the goal was found and the walk is requested.",
+      "src": "0x004d9e08"
+    },
+    {
+      "from": "move2",
+      "to": "idle",
+      "event": "tick",
+      "guard": "walking && arrived",
+      "actions": [
+        "reports++"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The unit arrived and the task is done.",
+      "src": "0x004d9e74"
+    },
+    {
+      "from": "move2",
+      "to": "move2",
+      "event": "tick",
+      "doc": "The fighter is still on the way to its goal.",
+      "src": "0x004d9e40"
+    },
+    {
+      "from": "halt",
+      "to": "idle",
+      "event": "tick",
+      "guard": "unit_lost",
+      "doc": "The unit died; the record is released.",
+      "src": "0x004d8da1"
+    },
+    {
+      "from": "halt",
+      "to": "halt",
+      "event": "tick",
+      "guard": "cmd_done && !walking",
+      "actions": [
+        "walking = 1"
+      ],
+      "calls": [
+        "cm_SendCutCommand55"
+      ],
+      "doc": "The unit stops what it is doing. The flag at +0xc makes sure this happens only once.",
+      "src": "0x004d9ead"
+    },
+    {
+      "from": "halt",
+      "to": "halt",
+      "event": "tick",
+      "doc": "Already halted; nothing more happens.",
+      "src": "0x004d9e87"
+    },
+    {
+      "from": "halt",
+      "to": "route",
+      "event": "order",
+      "actions": [
+        "walking = 0"
+      ],
+      "doc": "A new order replaces the halt.",
+      "src": "0x004d8db4"
+    }
+  ],
+  "notes": [
+    "gm_UpdateTaskProgress is SIZE_MISMATCH in GoldTL (0x004d8d00, 4600 bytes) and GOLDDETL. Verified against the GoldTL native code: the record loop, the dead unit release, the jump table at 0x004d9ef8 (case 1 0x4d8e10, 2 0x4d8ef8, 3 0x4d9771, 4 0x4d9b1e, 5 0x4d8dbb, 6 0x4d987c, 7 0x4d9d85, 8 0x4d9e7e), the command wait at the head of every case, and the bodies of all eight cases with their tolerances, hit roll, damage roll and the 1.25 bonus for special object 0x2b9.",
+    "Completion is not a local write: the unit id and state 0 are sent with cm_SendUpdateCutsceneEntitySlot and the record changes when that command is applied. The command id is kept in the timer field so the next tick waits for it.",
+    "The record of state 5 holds an entity id and is resolved with gm_LookupEntityRecordById; all other states use the 32 slot battle table.",
+    "cm_SendCutCommand55 codes are named in cutscene_action_ids.h: 1 QUEUE_HIDE_CHARACTER, 2 START_COMBAT_ATTACK, 3 UPDATE_CONQUER_FLAG, 4 START_GROUND_COLLECT_ACTION, 5 START_GROUND_PICKUP_ANIMATION, 6 CANCEL_ENTITY_ACTION_QUEUE, 7 CANCEL_ACTOR_ACTIONS.",
+    "A flag object that is missing from the scene is not handled in state 4: native and C both go on to read it. The machine has no transition for that case.",
+    "Quirk in native and C: the first distance test of state 3 reads the goal vector before d3_GridPointToWorld has filled it (0x004d97b3).",
+    "In state 6 a missing loot object makes the code send the finish command and still run the phase code of that frame.",
+    "If cut_CombatCancelledEntity is set the whole update returns before touching any record.",
+    "The order event is modelled from the idle and halt states. Orders can overwrite any state; the writers are outside this file set."
+  ],
+  "findings": [
+    "gm_UpdateTaskProgress.c line 368: after the walk order of a melee approach (gear field +0x58 == 0) C falls through to the ranged test \"f_58 == 1 || f_0 == 0x176\", while native jumps from 0x004d948d to 0x004d9588 past that block; the results differ only if gear type 0x176 has class 0."
+  ]
+}

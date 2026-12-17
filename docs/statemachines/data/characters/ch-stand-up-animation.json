@@ -1,0 +1,182 @@
+{
+  "id": "ch-stand-up-animation",
+  "title": "Stand up animation (kind 48)",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_CancelActionQueue queues it with sitzend/aufstehen for a sitting character.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_RunStandUpAnimation.c",
+      "function": "ch_RunStandUpAnimation",
+      "module": "GOLDTL",
+      "va": "0x004065c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_QueueStandUpAnimation.c",
+      "function": "ch_QueueStandUpAnimation",
+      "module": "GOLDTL",
+      "va": "0x00406670",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ClearSitting.c",
+      "function": "ch_ClearSitting",
+      "module": "GOLDTL",
+      "va": "0x00406560",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Current clip (+0x70) or morph (+0x7c) exists."
+    },
+    {
+      "name": "sitting",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character flag 0x10."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_AttachAni returned a clip."
+    },
+    {
+      "name": "finish_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-1": "finished",
+        "0": "running"
+      },
+      "doc": "Return value of ch_FinishAnimation."
+    },
+    {
+      "name": "claimed",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of the entry's feature byte (merkmale)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_RunStandUpAnimation()",
+      "doc": "The per frame run of this action while it is the head of the character's queue."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Waiting for free animation slots",
+      "doc": "The call counter is set to -1 so the next call sees 0 again.",
+      "value": "zustand 0"
+    },
+    {
+      "id": "playing",
+      "label": "Stand up clip running",
+      "machine": "ch-finish-animation",
+      "doc": "The character plays its stand up clip."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The character stands, or never sat, and the action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "tick",
+      "guard": "busy",
+      "src": "ch_RunStandUpAnimation.c:16",
+      "doc": "The character still plays or blends another animation, so standing up has to wait."
+    },
+    {
+      "from": "waiting",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!sitting",
+      "actions": [
+        "claimed = 1"
+      ],
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_RunStandUpAnimation.c:22",
+      "doc": "The character does not sit, so there is nothing to do."
+    },
+    {
+      "from": "waiting",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!attach_ok",
+      "actions": [
+        "claimed = 1"
+      ],
+      "calls": [
+        "ch_AttachAni",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_RunStandUpAnimation.c:28",
+      "doc": "The stand up clip could not be attached, so the action is dropped."
+    },
+    {
+      "from": "waiting",
+      "to": "playing",
+      "event": "tick",
+      "actions": [
+        "claimed = 1"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_RunStandUpAnimation.c:25",
+      "doc": "The character begins to stand up, because the stand up clip could be attached."
+    },
+    {
+      "from": "playing",
+      "to": "removed",
+      "event": "tick",
+      "guard": "finish_ret == -1",
+      "actions": [
+        "sitting = 0"
+      ],
+      "calls": [
+        "ch_FinishAnimation",
+        "ch_ClearSitting",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "The character has stood up and no longer counts as sitting. ch_ClearSitting also removes the seat clip held in +0x74.",
+      "src": "ch_RunStandUpAnimation.c:36"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick",
+      "calls": [
+        "ch_FinishAnimation"
+      ],
+      "src": "ch_RunStandUpAnimation.c:36",
+      "doc": "The stand up clip is still playing."
+    }
+  ],
+  "notes": [
+    "ch_QueueStandUpAnimation returns 0 without queueing when the character is not sitting."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "cut-combat-selection-box",
+  "title": "Selecting fighters with the mouse",
+  "level": 3,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatSelectionBox.c",
+      "function": "cut_UpdateCombatSelectionBox",
+      "module": "GOLDTL",
+      "va": "0x004d1790",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The mouse pointer is over the battle map and not over a button."
+    },
+    {
+      "name": "caught",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 32,
+      "doc": "Own living fighters inside the frame when it is released."
+    },
+    {
+      "name": "accepted",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clicked target allows an order."
+    },
+    {
+      "name": "selected",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 32,
+      "doc": "Selected fighters."
+    }
+  ],
+  "events": [
+    {
+      "id": "press",
+      "label": "Button held down",
+      "doc": "The left button is held long enough to start a frame."
+    },
+    {
+      "id": "release",
+      "label": "Button released",
+      "doc": "The left button is let go."
+    },
+    {
+      "id": "click",
+      "label": "Left click",
+      "doc": "A short click on the map."
+    },
+    {
+      "id": "right-click",
+      "label": "Right click",
+      "doc": "The right button is released."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Nobody selected",
+      "doc": "Clicks have no effect on fighters."
+    },
+    {
+      "id": "dragging",
+      "label": "Pulling a frame",
+      "doc": "The frame grows with the mouse."
+    },
+    {
+      "id": "chosen",
+      "label": "Fighters selected",
+      "doc": "The selected fighters are tinted and wait for an order."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "dragging",
+      "event": "press",
+      "guard": "free",
+      "actions": [
+        "selected = 0"
+      ],
+      "calls": [
+        "d3_BeginSelectionBox"
+      ],
+      "src": "cut_UpdateCombatSelectionBox.c:38",
+      "doc": "The player starts a frame."
+    },
+    {
+      "from": "chosen",
+      "to": "dragging",
+      "event": "press",
+      "guard": "free",
+      "actions": [
+        "selected = 0"
+      ],
+      "calls": [
+        "cut_ClearStatusOverlaySlots",
+        "d3_BeginSelectionBox"
+      ],
+      "src": "cut_UpdateCombatSelectionBox.c:37",
+      "doc": "A new frame replaces the old selection."
+    },
+    {
+      "from": "dragging",
+      "to": "chosen",
+      "event": "release",
+      "guard": "caught > 0",
+      "actions": [
+        "selected = caught"
+      ],
+      "calls": [
+        "d3_ClearSelectionBox"
+      ],
+      "src": "cut_UpdateCombatSelectionBox.c:32",
+      "doc": "The fighters inside the frame are selected."
+    },
+    {
+      "from": "dragging",
+      "to": "none",
+      "event": "release",
+      "calls": [
+        "d3_ClearSelectionBox"
+      ],
+      "src": "cut_UpdateCombatSelectionBox.c:32",
+      "doc": "The frame was empty."
+    },
+    {
+      "from": "chosen",
+      "to": "none",
+      "event": "click",
+      "guard": "accepted",
+      "actions": [
+        "selected = 0"
+      ],
+      "calls": [
+        "cut_DispatchTacticalOrder",
+        "d3snd_PlaySoundEffect"
+      ],
+      "src": "cut_UpdateCombatSelectionBox.c:60",
+      "doc": "All selected fighters take the order, say so, and are no longer selected."
+    },
+    {
+      "from": "chosen",
+      "to": "chosen",
+      "event": "click",
+      "src": "cut_UpdateCombatSelectionBox.c:61",
+      "doc": "The target makes no sense, so the selection stays."
+    },
+    {
+      "from": "chosen",
+      "to": "none",
+      "event": "right-click",
+      "actions": [
+        "selected = 0"
+      ],
+      "calls": [
+        "cut_ClearStatusOverlaySlots"
+      ],
+      "src": "cut_UpdateCombatSelectionBox.c:115",
+      "doc": "The player drops the selection."
+    }
+  ],
+  "notes": [
+    "Which fighters the frame catches is decided in the frame drawing code, not here; the count is an input of the model.",
+    "The recovered name io_LeftButtonDoubleClicked is misleading: the code uses the flag as the held button."
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "cm-cart-transfer",
+  "title": "Cart dispatch",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Sends a loaded cart from one building to another. Running actions for the cart are ended, a tutorial hook may veto the dispatch, then a transport action is requested and the escort fee is charged.",
+  "sources": [
+    {
+      "function": "cm_DispatchCartTransfer",
+      "module": "GOLDTL",
+      "va": "0x005b9df0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "allowed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchTutorialEvent(0x24, dest, 0, 0) == 1."
+    },
+    {
+      "name": "escorts",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10,
+      "doc": "Cart byte +0x28."
+    },
+    {
+      "name": "fee",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "doc": "gm_CalcEscortCost for the cart value and escort count."
+    },
+    {
+      "name": "is_local",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owner is the local player."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: the escort fee, or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "cm_DispatchCartTransfer(player, cart, origin, dest)",
+      "doc": "The player or the AI sends a cart on a trip."
+    },
+    {
+      "id": "return",
+      "label": "return to caller",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No cart is being dispatched."
+    },
+    {
+      "id": "cancel",
+      "label": "End running cart actions",
+      "doc": "Whatever the cart was doing is ended first. Every action found for the cart id gets the current game time as end stamp and action_state -1.",
+      "kind": "choice"
+    },
+    {
+      "id": "vetoed",
+      "label": "Not allowed, returns 0",
+      "doc": "The tutorial does not allow this trip right now. The cart stays."
+    },
+    {
+      "id": "requested",
+      "label": "Transport action requested",
+      "doc": "The trip is ordered. The cart will set off when the action starts. Message type 0xf with owner id, start time now plus one unit, cart id, origin id, target id and escort count, sent with cm_SendCopyEntityData.",
+      "kind": "choice"
+    },
+    {
+      "id": "paid",
+      "label": "Escort fee charged",
+      "doc": "The owner has paid for the armed escort. cm_RequestTransferCurrencyNoKill from the owner to nobody (-1)."
+    },
+    {
+      "id": "free",
+      "label": "No escort, no fee",
+      "doc": "The cart travels without escort and without fee."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "cancel",
+      "event": "dispatch",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "src": "cm_DispatchCartTransfer.c:47",
+      "doc": "The player sends a cart from one building to another."
+    },
+    {
+      "from": "cancel",
+      "to": "vetoed",
+      "guard": "!allowed",
+      "src": "cm_DispatchCartTransfer.c:51",
+      "doc": "The tutorial script refuses the destination."
+    },
+    {
+      "from": "cancel",
+      "to": "requested",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "src": "cm_DispatchCartTransfer.c:64",
+      "doc": "The trip is allowed, so the cart gets its transport order."
+    },
+    {
+      "from": "requested",
+      "to": "paid",
+      "guard": "escorts != 0",
+      "actions": [
+        "ret = fee"
+      ],
+      "calls": [
+        "gm_CalcEntityInventoryStats",
+        "gm_CalcEscortCost",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "cm_DispatchCartTransfer.c:68",
+      "doc": "The cart has escorts, which cost money by cart value and number of guards."
+    },
+    {
+      "from": "requested",
+      "to": "free",
+      "src": "cm_DispatchCartTransfer.c:75",
+      "doc": "The cart travels without guards, so there is nothing to pay."
+    },
+    {
+      "from": "paid",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_DispatchCartTransfer.c:79",
+      "doc": "The caller learns the escort fee, or 0."
+    },
+    {
+      "from": "free",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_DispatchCartTransfer.c:79",
+      "doc": "The caller learns the escort fee, or 0."
+    },
+    {
+      "from": "vetoed",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_DispatchCartTransfer.c:79",
+      "doc": "The caller learns the escort fee, or 0."
+    }
+  ],
+  "notes": [
+    "For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (cm_DispatchCartTransfer.c:75-77).",
+    "The escort count is also stored in cm_LastCartEscortCount.",
+    "cm_SendCopyEntityData is an inherited name. Here it sends an action message."
+  ]
+}

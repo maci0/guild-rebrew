@@ -1,0 +1,167 @@
+{
+  "id": "ui-d2-sabotage-actions-hud",
+  "title": "Sabotage actions menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu for the covert actions of a character. Each frame it registers four status texts and routes a click to the city map picker for sabotage, the person picker for a beating, the Talente (talents) dialog or the bribe payment picker.",
+  "sources": [
+    {
+      "function": "d2_RunSabotageActionsHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunSabotageActionsHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059f6c0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_RunCityScrollMapDialog with callback d2_RunSabotageDialog",
+        "2": "d2_OpenTargetPicker with callback d2_RunBeatupDialog",
+        "3": "d2_RunTalenteDialog(entity, mode, 2)",
+        "4": "d2_OpenPaymentTargetPicker"
+      },
+      "doc": "Last picker or dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSabotageActionsHud(entity, mode)",
+      "doc": "The player opened the covert actions of a character."
+    },
+    {
+      "id": "click-sabotage",
+      "label": "Click contact_SABOTAGE",
+      "doc": "The player clicks the Sabotage entry."
+    },
+    {
+      "id": "click-verpruegeln",
+      "label": "Click contact_VERPRUEGELN",
+      "doc": "The player clicks the Verpruegeln (beat up) entry."
+    },
+    {
+      "id": "click-nacht-und-nebel",
+      "label": "Click contact_BEI_NACHT_UND_NEBEL",
+      "doc": "The player clicks the Bei Nacht und Nebel entry."
+    },
+    {
+      "id": "click-bestechung",
+      "label": "Click contact_BESTECHUNG",
+      "doc": "The player clicks the Bestechung (bribery) entry."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop reports that the menu should end, for example after a right click or a scene change."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The covert action menu is not shown."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The player sees four clickable action texts: Sabotage, Verpruegeln (beat up), Bei Nacht und Nebel (under cover of night) and Bestechung (bribery). Frame mask 0x67fff. The first main_RunFrameLoop call happens before any text is registered."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The action menu is gone, because the player left it or the frame loop was told to end."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunSabotageActionsHud.c:53",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "Old status texts are cleared so the four action texts can be registered."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-sabotage",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunSabotageActionsHud.c:61",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_RunCityScrollMapDialog"
+      ],
+      "doc": "The player is sent to the city map to pick a building to sabotage. The pick continues in the sabotage order dialog. Building request: a = 1, size = -1, kind = 6, c = 0xe07c43b4, d = 3, id = 0x727, prompt text 0x16ff."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-verpruegeln",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunSabotageActionsHud.c:97",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_OpenTargetPicker",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player is asked to pick a person to have beaten up. The pick continues in the beat up dialog. Person request: size = 0x400, kind = 6, mask from gm_TargetPersonTypeMask and gm_TargetPersonFilter, id = 0x727, prompt text 0x1707."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-nacht-und-nebel",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunSabotageActionsHud.c:111",
+      "calls": [
+        "d2_RunTalenteDialog"
+      ],
+      "doc": "The talents dialog opens on page 2, which this menu uses for the night actions."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-bestechung",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunSabotageActionsHud.c:114",
+      "calls": [
+        "d2_OpenPaymentTargetPicker"
+      ],
+      "doc": "The player is asked to pick who should receive a bribe."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunSabotageActionsHud.c:118",
+      "doc": "The menu ends and the caller continues."
+    }
+  ],
+  "notes": [
+    "The status text names were read from the GOLDTL strings at 0x6aa714, 0x6aa700, 0x6aa6e4 and 0x6aa6d0.",
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL."
+  ]
+}

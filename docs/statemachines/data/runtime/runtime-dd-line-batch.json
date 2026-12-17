@@ -1,0 +1,293 @@
+{
+  "id": "runtime-dd-line-batch",
+  "title": "2D line batch",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "dd_BeginLines, dd_Line and dd_EndLines draw screen space lines in one batch. Begin locks the line vertex buffer, each line adds two vertices, and End unlocks the buffer and draws all lines as a line list. The vertex counter is -1 outside of a batch, and calls in the wrong order report a message.",
+  "stateVar": "dd_LineVertexCount",
+  "sources": [
+    {
+      "function": "dd_BeginLines",
+      "file": "src/Develop/Units/dd_vesa/dd_BeginLines.c",
+      "module": "GOLDTL",
+      "va": "0x0041b5b0",
+      "basis": "source"
+    },
+    {
+      "function": "dd_Line",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
+      "module": "GOLDTL",
+      "va": "0x0041b5f0",
+      "basis": "source"
+    },
+    {
+      "function": "dd_EndLines",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
+      "module": "GOLDTL",
+      "va": "0x0041b700",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scene_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "BeginScene on the Direct3D device succeeds."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 65,
+      "doc": "dd_LineVertexCount: vertices queued, -1 when no batch is open."
+    },
+    {
+      "name": "warned",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "Missing dd_EndLines!",
+        "2": "dd_Line called w/o dd_BeginLines!",
+        "3": "Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!",
+        "4": "dd_EndLines called w/o dd_BeginLines!"
+      },
+      "doc": "Message reported by the last call."
+    },
+    {
+      "name": "drawn",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Lines drawn by the last dd_EndLines."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "dd_BeginLines()",
+      "doc": "Drawing code starts a group of lines. The caller found is d3_DrawSelectionBox, the frame the player drags with the mouse."
+    },
+    {
+      "id": "line",
+      "label": "dd_Line(x1, y1, x2, y2, color)",
+      "doc": "One line in screen pixels with a colour."
+    },
+    {
+      "id": "end",
+      "label": "dd_EndLines()",
+      "doc": "The group is complete and should appear on screen."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No batch",
+      "value": "-1",
+      "doc": "The vertex buffer is not locked and lines cannot be queued properly."
+    },
+    {
+      "id": "open",
+      "label": "Batch open",
+      "value": "0..62",
+      "doc": "The vertex buffer is locked and has room for more lines."
+    },
+    {
+      "id": "full",
+      "label": "Batch full",
+      "value": "64",
+      "doc": "32 lines are queued. Further lines are dropped with a message."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "begin",
+      "actions": [
+        "count = 0",
+        "warned = 0"
+      ],
+      "doc": "A new batch starts: the counter is reset and the vertex buffer locked for writing.",
+      "src": "dd_BeginLines.c:19"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "begin",
+      "actions": [
+        "count = 0",
+        "warned = 1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "A batch was started while another is still open. The message is reported, the queued lines are discarded and the buffer is locked again.",
+      "src": "dd_BeginLines.c:17"
+    },
+    {
+      "from": "full",
+      "to": "open",
+      "event": "begin",
+      "actions": [
+        "count = 0",
+        "warned = 1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Same misuse with a full batch: its lines are discarded.",
+      "src": "dd_BeginLines.c:17"
+    },
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "line",
+      "actions": [
+        "count = 1",
+        "warned = 2"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "A line without a batch is reported but still written: the first vertex lands at index -1, in front of the buffer, and the counter ends at 1. The buffer is not locked in this case.",
+      "src": "d8_vesa.c:50"
+    },
+    {
+      "from": "open",
+      "to": "full",
+      "event": "line",
+      "guard": "count + 2 >= 64",
+      "actions": [
+        "count += 2",
+        "warned = 0"
+      ],
+      "doc": "The line takes the last two vertex places.",
+      "src": "d8_vesa.c:53"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "line",
+      "actions": [
+        "count += 2",
+        "warned = 0"
+      ],
+      "doc": "Start and end point are stored as two pre-transformed vertices (z 0, rhw 1) with the line colour.",
+      "src": "d8_vesa.c:53"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "line",
+      "actions": [
+        "warned = 3"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "The batch limit of 32 lines is reached. The line is dropped and the message names the constant to raise.",
+      "src": "d8_vesa.c:67"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "end",
+      "guard": "count > 0 && scene_ok",
+      "actions": [
+        "drawn = count / 2",
+        "count = -1",
+        "warned = 0"
+      ],
+      "calls": [
+        "Unlock",
+        "BeginScene",
+        "SetVertexShader",
+        "SetStreamSource",
+        "SetRenderState",
+        "DrawPrimitive",
+        "EndScene"
+      ],
+      "doc": "The buffer is unlocked and all queued lines are drawn in one call as a line list with depth testing off.",
+      "src": "d8_vesa.c:87"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "end",
+      "actions": [
+        "drawn = 0",
+        "count = -1",
+        "warned = 0"
+      ],
+      "calls": [
+        "Unlock"
+      ],
+      "doc": "Nothing to draw, or the device cannot begin a scene. The buffer is unlocked and the batch closed.",
+      "src": "d8_vesa.c:91"
+    },
+    {
+      "from": "full",
+      "to": "closed",
+      "event": "end",
+      "guard": "scene_ok",
+      "actions": [
+        "drawn = count / 2",
+        "count = -1",
+        "warned = 0"
+      ],
+      "calls": [
+        "Unlock",
+        "BeginScene",
+        "DrawPrimitive",
+        "EndScene"
+      ],
+      "doc": "A full batch draws its 32 lines.",
+      "src": "d8_vesa.c:87"
+    },
+    {
+      "from": "full",
+      "to": "closed",
+      "event": "end",
+      "actions": [
+        "drawn = 0",
+        "count = -1",
+        "warned = 0"
+      ],
+      "calls": [
+        "Unlock"
+      ],
+      "doc": "The device cannot begin a scene. The lines are lost and the batch closed.",
+      "src": "d8_vesa.c:91"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "end",
+      "actions": [
+        "drawn = 0",
+        "warned = 4"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "End without a batch is reported and nothing is drawn.",
+      "src": "d8_vesa.c:76"
+    }
+  ],
+  "notes": [
+    "The initial value -1 of dd_LineVertexCount is assumed from the checks in all three functions. Its initializer was not located.",
+    "A batch opened by the misuse case (count 1) keeps an odd counter. It passes the limit test at 63 and ends at 65, one vertex past the 64 the limit is meant for.",
+    "ReportClientMessage produces no output with the client's handler flags 0x10, see runtime-err-report-dispatch.",
+    "Render state 7 set to 0 is the depth buffer enable state in Direct3D 8. Vertex format 0x44 is position with rhw plus diffuse colour.",
+    "GOLDDETL: dd_BeginLines 0x00419250, dd_Line 0x00419290, dd_EndLines 0x004193a0."
+  ]
+}

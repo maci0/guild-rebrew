@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 678" width="706" height="678" role="img" aria-labelledby="t d" data-machine="d3snd-water-probe-slot" data-body="0 74 706 604">
+<title id="t">Water probe direction state</title><desc id="d">The water search looks in d3sndw_SlotCount directions around the camera and walks outward ring by ring. Each direction has a small state that tells whether its probe is still on the map and whether it has just crossed from land into water. Only a direction that has just reached water (state 2) can become a sound source.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="706" height="678" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · engine3d · 4 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Water probe direction state</text>
+<line class="fa-rule" x1="24" y1="66" x2="337" y2="66"/><line class="fa-rule" x1="369" y1="66" x2="682" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="353.0" cy="66.0" r="7"/><circle cx="353.0" cy="66.0" r="2.4"/><line x1="360.0" y1="66.0" x2="363.0" y2="66.0"/><line x1="357.9" y1="70.9" x2="360.1" y2="73.1"/><line x1="353.0" y1="73.0" x2="353.0" y2="76.0"/><line x1="348.1" y1="70.9" x2="345.9" y2="73.1"/><line x1="346.0" y1="66.0" x2="343.0" y2="66.0"/><line x1="348.1" y1="61.1" x2="345.9" y2="58.9"/><line x1="353.0" y1="59.0" x2="353.0" y2="56.0"/><line x1="357.9" y1="61.1" x2="360.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M429.0,326.0 C429.0,326.0 429.0,355.0 429.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M429.0,326.0 C429.0,326.0 429.0,355.0 429.0,384.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M236.0,68.0 C236.0,97.0 236.0,112.7 236.0,125.9 C236.0,139.0 236.0,149.5 236.0,160.2 C236.0,171.0 236.0,182.0 311.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,68.0 C236.0,97.0 236.0,112.7 236.0,125.9 C236.0,139.0 236.0,149.5 236.0,160.2 C236.0,171.0 236.0,182.0 311.0,204.0"/>
+<rect class="fa-lbg" x="182.0" y="126.0" width="108" height="34" rx="4"/>
+<text class="fa-ev" x="236.0" y="140.0" text-anchor="middle">reset-in-water</text>
+<text class="fa-ac" x="236.0" y="154.0" text-anchor="middle">/ ring = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M208.0,68.0 C90.0,97.0 90.0,111.5 90.0,123.4 C90.0,135.3 90.0,144.7 90.0,154.0 C90.0,163.3 90.0,172.7 90.0,192.0 C90.0,211.3 90.0,240.7 90.0,260.0 C90.0,279.3 90.0,288.7 90.0,298.0 C90.0,307.3 90.0,316.7 90.0,328.6 C90.0,340.5 90.0,355.0 394.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M208.0,68.0 C90.0,97.0 90.0,111.5 90.0,123.4 C90.0,135.3 90.0,144.7 90.0,154.0 C90.0,163.3 90.0,172.7 90.0,192.0 C90.0,211.3 90.0,240.7 90.0,260.0 C90.0,279.3 90.0,288.7 90.0,298.0 C90.0,307.3 90.0,316.7 90.0,328.6 C90.0,340.5 90.0,355.0 394.0,384.0"/>
+<rect class="fa-lbg" x="39.0" y="209.0" width="101" height="34" rx="4"/>
+<text class="fa-ev" x="89.5" y="223.0" text-anchor="middle">reset-on-land</text>
+<text class="fa-ac" x="89.5" y="237.0" text-anchor="middle">/ ring = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M446.0,384.0 C459.0,355.0 459.0,340.5 459.0,328.6 C459.0,316.7 459.0,307.3 459.0,298.0 C459.0,288.7 459.0,279.3 459.0,260.0 C459.0,240.7 459.0,211.3 459.0,189.6 C459.0,167.8 459.0,153.7 459.0,136.0 C459.0,118.3 459.0,97.0 459.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M446.0,384.0 C459.0,355.0 459.0,340.5 459.0,328.6 C459.0,316.7 459.0,307.3 459.0,298.0 C459.0,288.7 459.0,279.3 459.0,260.0 C459.0,240.7 459.0,211.3 459.0,189.6 C459.0,167.8 459.0,153.7 459.0,136.0 C459.0,118.3 459.0,97.0 459.0,68.0"/>
+<rect class="fa-lbg" x="415.0" y="209.0" width="88" height="34" rx="4"/>
+<text class="fa-ev" x="459.0" y="223.0" text-anchor="middle">probe-water</text>
+<text class="fa-ac" x="459.0" y="237.0" text-anchor="middle">/ ring++</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M429.0,68.0 C348.0,97.0 348.0,111.5 348.0,123.4 C348.0,135.3 348.0,144.7 348.0,156.3 C348.0,168.0 348.0,182.0 348.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M429.0,68.0 C348.0,97.0 348.0,111.5 348.0,123.4 C348.0,135.3 348.0,144.7 348.0,156.3 C348.0,168.0 348.0,182.0 348.0,204.0"/>
+<rect class="fa-lbg" x="304.0" y="126.0" width="88" height="34" rx="4"/>
+<text class="fa-ev" x="348.0" y="140.0" text-anchor="middle">probe-water</text>
+<text class="fa-ac" x="348.0" y="154.0" text-anchor="middle">/ ring++</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M274.0,218.7 C264.0,218.7 261.0,222.3 261.0,226.0 C261.0,229.7 264.0,233.3 274.0,233.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M274.0,218.7 C264.0,218.7 261.0,222.3 261.0,226.0 C261.0,229.7 264.0,233.3 274.0,233.3"/>
+<rect class="fa-lbg" x="170.0" y="209.0" width="88" height="34" rx="4"/>
+<text class="fa-ev" x="214.0" y="223.0" text-anchor="middle">probe-water</text>
+<text class="fa-ac" x="214.0" y="237.0" text-anchor="middle">/ ring++</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M377.0,398.7 C367.0,398.7 364.0,402.3 364.0,406.0 C364.0,409.7 367.0,413.3 377.0,413.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M377.0,398.7 C367.0,398.7 364.0,402.3 364.0,406.0 C364.0,409.7 367.0,413.3 377.0,413.3"/>
+<rect class="fa-lbg" x="280.0" y="389.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="320.5" y="403.0" text-anchor="middle">probe-land</text>
+<text class="fa-ac" x="320.5" y="417.0" text-anchor="middle">/ ring++</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M489.0,68.0 C558.0,97.0 558.0,111.5 558.0,123.4 C558.0,135.3 558.0,144.7 558.0,154.0 C558.0,163.3 558.0,172.7 558.0,192.0 C558.0,211.3 558.0,240.7 558.0,260.0 C558.0,279.3 558.0,288.7 558.0,298.0 C558.0,307.3 558.0,316.7 558.0,328.6 C558.0,340.5 558.0,355.0 464.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M489.0,68.0 C558.0,97.0 558.0,111.5 558.0,123.4 C558.0,135.3 558.0,144.7 558.0,154.0 C558.0,163.3 558.0,172.7 558.0,192.0 C558.0,211.3 558.0,240.7 558.0,260.0 C558.0,279.3 558.0,288.7 558.0,298.0 C558.0,307.3 558.0,316.7 558.0,328.6 C558.0,340.5 558.0,355.0 464.0,384.0"/>
+<rect class="fa-lbg" x="517.0" y="209.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="557.5" y="223.0" text-anchor="middle">probe-land</text>
+<text class="fa-ac" x="557.5" y="237.0" text-anchor="middle">/ ring++</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M348.0,248.0 C348.0,270.0 348.0,284.0 348.0,295.7 C348.0,307.3 348.0,316.7 348.0,328.6 C348.0,340.5 348.0,355.0 412.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M348.0,248.0 C348.0,270.0 348.0,284.0 348.0,295.7 C348.0,307.3 348.0,316.7 348.0,328.6 C348.0,340.5 348.0,355.0 412.0,384.0"/>
+<rect class="fa-lbg" x="307.0" y="292.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="347.5" y="306.0" text-anchor="middle">probe-land</text>
+<text class="fa-ac" x="347.5" y="320.0" text-anchor="middle">/ ring++</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M429.0,428.0 C429.0,450.0 429.0,466.0 429.0,482.0 C429.0,498.0 429.0,514.0 429.0,536.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M429.0,428.0 C429.0,450.0 429.0,466.0 429.0,482.0 C429.0,498.0 429.0,514.0 429.0,536.0"/>
+<rect class="fa-lbg" x="378.0" y="472.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="428.5" y="486.0" text-anchor="middle">probe-off-map</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M519.0,68.0 C632.0,97.0 632.0,111.5 632.0,123.4 C632.0,135.3 632.0,144.7 632.0,154.0 C632.0,163.3 632.0,172.7 632.0,192.0 C632.0,211.3 632.0,240.7 632.0,262.4 C632.0,284.2 632.0,298.3 632.0,312.5 C632.0,326.7 632.0,340.8 632.0,363.8 C632.0,386.7 632.0,418.3 632.0,437.7 C632.0,457.0 632.0,464.0 632.0,471.0 C632.0,478.0 632.0,485.0 632.0,494.0 C632.0,503.0 632.0,514.0 462.0,536.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M519.0,68.0 C632.0,97.0 632.0,111.5 632.0,123.4 C632.0,135.3 632.0,144.7 632.0,154.0 C632.0,163.3 632.0,172.7 632.0,192.0 C632.0,211.3 632.0,240.7 632.0,262.4 C632.0,284.2 632.0,298.3 632.0,312.5 C632.0,326.7 632.0,340.8 632.0,363.8 C632.0,386.7 632.0,418.3 632.0,437.7 C632.0,457.0 632.0,464.0 632.0,471.0 C632.0,478.0 632.0,485.0 632.0,494.0 C632.0,503.0 632.0,514.0 462.0,536.0"/>
+<rect class="fa-lbg" x="581.0" y="299.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="631.5" y="313.0" text-anchor="middle">probe-off-map</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M311.0,248.0 C75.0,270.0 75.0,281.0 75.0,291.7 C75.0,302.5 75.0,313.0 75.0,323.5 C75.0,334.0 75.0,344.5 75.0,365.6 C75.0,386.7 75.0,418.3 75.0,437.7 C75.0,457.0 75.0,464.0 75.0,471.0 C75.0,478.0 75.0,485.0 75.0,494.0 C75.0,503.0 75.0,514.0 395.0,536.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M311.0,248.0 C75.0,270.0 75.0,281.0 75.0,291.7 C75.0,302.5 75.0,313.0 75.0,323.5 C75.0,334.0 75.0,344.5 75.0,365.6 C75.0,386.7 75.0,418.3 75.0,437.7 C75.0,457.0 75.0,464.0 75.0,471.0 C75.0,478.0 75.0,485.0 75.0,494.0 C75.0,503.0 75.0,514.0 395.0,536.0"/>
+<rect class="fa-lbg" x="24.0" y="396.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="74.5" y="410.0" text-anchor="middle">probe-off-map</text>
+</g>
+<circle class="fa-dot" cx="429" cy="318" r="6"/>
+<g class="fa-any"><rect x="180" y="38" width="84" height="30" rx="15"/><text x="222" y="57" text-anchor="middle">any state</text></g>
+<g class="fa-state" data-id="off-map">
+<rect x="361" y="536" width="135" height="44" rx="22"/>
+<text x="428.5" y="563" text-anchor="middle">Off the map</text>
+</g>
+<g class="fa-state fa-initial" data-id="land">
+<rect x="377" y="384" width="104" height="44" rx="22"/>
+<text x="429" y="411" text-anchor="middle">On land</text>
+</g>
+<g class="fa-state" data-id="shore">
+<rect x="399" y="24" width="150" height="44" rx="22"/>
+<text x="474" y="51" text-anchor="middle">Reached water</text>
+</g>
+<g class="fa-state" data-id="water">
+<rect x="274" y="204" width="111" height="44" rx="22"/>
+<text x="329.5" y="231" text-anchor="middle">In water</text>
+</g>
+</g></svg>

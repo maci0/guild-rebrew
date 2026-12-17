@@ -1,0 +1,330 @@
+{
+  "id": "d3snd-ambient-voice-slot",
+  "title": "Ambient voice slot choice",
+  "level": 3,
+  "parent": "d3snd-ambient-water-sources",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller passes a hint that says which slot was used by the previous source of the same update, so two sources never share a slot. A slot is taken when it is idle (a new voice is prepared for the sample) or when it already plays the wanted sample.",
+  "stateVar": "*cacheSlot",
+  "sources": [
+    {
+      "function": "d3snd_AcquireAmbientVoice",
+      "file": "src/Develop/Units/d3/d3snd_AcquireAmbientVoice.c",
+      "module": "GOLDTL",
+      "va": "0x00419640",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hint",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 1,
+      "values": {
+        "-1": "first source: try A, then B",
+        "0": "A is taken: try B only",
+        "1": "B is taken: try A only"
+      },
+      "doc": "Caller's slot cursor, updated in place."
+    },
+    {
+      "name": "a_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot A reports a playing voice (d3snd_GetObjectVoiceStatus)."
+    },
+    {
+      "name": "b_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot B reports a playing voice."
+    },
+    {
+      "name": "a_same",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot A already holds the wanted sample name."
+    },
+    {
+      "name": "b_same",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot B already holds the wanted sample name."
+    },
+    {
+      "name": "prep_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_PrepareVoice returned a voice with sample data."
+    },
+    {
+      "name": "sel",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none (0)",
+        "1": "slot A",
+        "2": "slot B"
+      },
+      "doc": "Returned slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "acquire",
+      "label": "d3snd_AcquireAmbientVoice(sample, &hint)",
+      "doc": "One request for a voice slot."
+    },
+    {
+      "id": "new-update",
+      "label": "caller starts a new update",
+      "doc": "The caller resets its hint to -1 before the first request of an update."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No request yet",
+      "doc": "A new update began. No slot has been handed out in it."
+    },
+    {
+      "id": "route",
+      "label": "Hint",
+      "doc": "The hint decides which slots may be tried.",
+      "kind": "choice"
+    },
+    {
+      "id": "try-a",
+      "label": "Try slot A",
+      "doc": "Slot A is examined: free, or already on this sample.",
+      "kind": "choice"
+    },
+    {
+      "id": "try-a-only",
+      "label": "Try slot A only",
+      "doc": "Slot B was given to the previous source, so only A is left.",
+      "kind": "choice"
+    },
+    {
+      "id": "try-b",
+      "label": "Try slot B",
+      "doc": "Slot B is examined: free, or already on this sample.",
+      "kind": "choice"
+    },
+    {
+      "id": "got-a",
+      "label": "Slot A",
+      "doc": "The water sample uses voice slot A."
+    },
+    {
+      "id": "got-b",
+      "label": "Slot B",
+      "doc": "The water sample uses voice slot B."
+    },
+    {
+      "id": "none",
+      "label": "No slot",
+      "doc": "Both usable slots are busy with other samples or the voice could not be prepared. This source stays silent in this update."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "new-update",
+      "actions": [
+        "hint = -1",
+        "sel = 0"
+      ],
+      "doc": "The caller starts over with both slots available.",
+      "src": "d3snd_UpdateAmbientSources.c:331"
+    },
+    {
+      "from": "*",
+      "to": "route",
+      "event": "acquire",
+      "doc": "A water source asks for a voice.",
+      "src": "d3snd_AcquireAmbientVoice.c:33"
+    },
+    {
+      "from": "route",
+      "to": "try-a-only",
+      "guard": "hint == 1",
+      "doc": "B is in use by the other source.",
+      "src": "d3snd_AcquireAmbientVoice.c:34"
+    },
+    {
+      "from": "route",
+      "to": "try-a",
+      "guard": "hint == -1",
+      "doc": "First source of the update: A is preferred.",
+      "src": "d3snd_AcquireAmbientVoice.c:56"
+    },
+    {
+      "from": "route",
+      "to": "try-b",
+      "guard": "hint == 0",
+      "doc": "A is in use by the other source.",
+      "src": "d3snd_AcquireAmbientVoice.c:100"
+    },
+    {
+      "from": "route",
+      "to": "none",
+      "actions": [
+        "sel = 0"
+      ],
+      "doc": "Any other hint value returns nothing.",
+      "src": "d3snd_AcquireAmbientVoice.c:123"
+    },
+    {
+      "from": "try-a-only",
+      "to": "got-a",
+      "guard": "!a_busy && prep_ok",
+      "actions": [
+        "sel = 1",
+        "hint = 0"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10",
+        "strncpy"
+      ],
+      "doc": "A is idle: its old voice is unflagged and a fresh voice for the sample is prepared and reserved.",
+      "src": "d3snd_AcquireAmbientVoice.c:35"
+    },
+    {
+      "from": "try-a-only",
+      "to": "none",
+      "guard": "!a_busy",
+      "actions": [
+        "sel = 0",
+        "hint = 0"
+      ],
+      "doc": "A was idle but the sample could not be prepared.",
+      "src": "d3snd_AcquireAmbientVoice.c:48"
+    },
+    {
+      "from": "try-a-only",
+      "to": "got-a",
+      "guard": "a_same",
+      "actions": [
+        "sel = 1"
+      ],
+      "doc": "A already plays this water sample, so it is simply reused.",
+      "src": "d3snd_AcquireAmbientVoice.c:52"
+    },
+    {
+      "from": "try-a-only",
+      "to": "none",
+      "actions": [
+        "sel = 0"
+      ],
+      "doc": "A is busy with a different sample.",
+      "src": "d3snd_AcquireAmbientVoice.c:55"
+    },
+    {
+      "from": "try-a",
+      "to": "got-a",
+      "guard": "!a_busy && prep_ok",
+      "actions": [
+        "sel = 1",
+        "hint = 0"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10",
+        "strncpy"
+      ],
+      "doc": "A is idle: a fresh voice for the sample is prepared in A.",
+      "src": "d3snd_AcquireAmbientVoice.c:57"
+    },
+    {
+      "from": "try-a",
+      "to": "none",
+      "guard": "!a_busy",
+      "actions": [
+        "sel = 0"
+      ],
+      "doc": "A was idle but the sample could not be prepared. B is not tried.",
+      "src": "d3snd_AcquireAmbientVoice.c:70"
+    },
+    {
+      "from": "try-a",
+      "to": "got-a",
+      "guard": "a_same",
+      "actions": [
+        "sel = 1",
+        "hint = 0"
+      ],
+      "doc": "A already plays this water sample and is reused.",
+      "src": "d3snd_AcquireAmbientVoice.c:74"
+    },
+    {
+      "from": "try-a",
+      "to": "try-b",
+      "doc": "A is busy with another sample, so B is examined.",
+      "src": "d3snd_AcquireAmbientVoice.c:79"
+    },
+    {
+      "from": "try-b",
+      "to": "got-b",
+      "guard": "!b_busy && prep_ok",
+      "actions": [
+        "sel = 2",
+        "hint = 1"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10",
+        "strncpy"
+      ],
+      "doc": "B is idle: a fresh voice for the sample is prepared in B.",
+      "src": "d3snd_AcquireAmbientVoice.c:101"
+    },
+    {
+      "from": "try-b",
+      "to": "none",
+      "guard": "!b_busy",
+      "actions": [
+        "sel = 0"
+      ],
+      "doc": "B was idle but the sample could not be prepared.",
+      "src": "d3snd_AcquireAmbientVoice.c:114"
+    },
+    {
+      "from": "try-b",
+      "to": "got-b",
+      "guard": "b_same",
+      "actions": [
+        "sel = 2",
+        "hint = 1"
+      ],
+      "doc": "B already plays this water sample and is reused.",
+      "src": "d3snd_AcquireAmbientVoice.c:117"
+    },
+    {
+      "from": "try-b",
+      "to": "none",
+      "actions": [
+        "sel = 0"
+      ],
+      "doc": "B is busy with a different sample.",
+      "src": "d3snd_AcquireAmbientVoice.c:121"
+    }
+  ],
+  "notes": [
+    "Slot records: GoldTL 0x6b5d20 (A) and 0x6b5d74 (B), Gold 0x631148 and 0x63119c, GOLDDETL 0x65f040 and 0x65f094. The first 0x32 bytes hold the sample name, the voice pointer sits at +0x34.",
+    "The B branch reached from hint -1 is a separate copy in the C text (lines 79 to 98) with the same behaviour as the hint 0 branch."
+  ]
+}

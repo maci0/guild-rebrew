@@ -1,0 +1,160 @@
+{
+  "id": "ui-d2-net-lobby-setup-chat-input",
+  "title": "Lobby chat input toggle",
+  "level": 4,
+  "parent": "ui-d2-net-lobby-setup",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Flag in the lobby loop that tracks whether the chat edit control is active. Selecting the control or pressing Enter starts typing. Deselecting it or pressing Enter again reads the text, clears the control and sends a non-empty line to the selected player or to everyone.",
+  "stateVar": "flag (ebp-4)",
+  "sources": [
+    {
+      "function": "d2_RunNetLobbySetup",
+      "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
+      "module": "GOLDTL",
+      "va": "0x005926f0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "text_len",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 71,
+      "doc": "Length of the text in the chat control."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 8,
+      "doc": "d2_NetLobbySelectedPlayerId (0x779c40)."
+    },
+    {
+      "name": "sent_to",
+      "role": "output",
+      "type": "int",
+      "init": -2,
+      "values": {
+        "-2": "nothing sent",
+        "0": "everyone"
+      },
+      "doc": "First argument of the last cm_SendChatMessage call."
+    }
+  ],
+  "events": [
+    {
+      "id": "control-selected",
+      "label": "tp_d2_SelectedControl (0x7725d0) is nonzero",
+      "doc": "The chat edit control has the keyboard focus."
+    },
+    {
+      "id": "key-enter",
+      "label": "Key scancode 0x1c",
+      "doc": "The player presses the Enter key."
+    },
+    {
+      "id": "control-deselected",
+      "label": "tp_d2_SelectedControl is 0",
+      "doc": "The chat edit control lost the keyboard focus."
+    }
+  ],
+  "initial": "inactive",
+  "states": [
+    {
+      "id": "inactive",
+      "label": "0 Not typing",
+      "value": "0",
+      "doc": "The chat line is not being edited."
+    },
+    {
+      "id": "typing",
+      "label": "1 Typing",
+      "value": "1",
+      "doc": "The player is typing a chat line."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "inactive",
+      "to": "typing",
+      "event": "control-selected",
+      "src": "0x00592b5b",
+      "doc": "The player clicks into the chat line and starts typing."
+    },
+    {
+      "from": "inactive",
+      "to": "typing",
+      "event": "key-enter",
+      "src": "0x00592b6a",
+      "calls": [
+        "d2_SelectControl"
+      ],
+      "doc": "The player presses Enter to start a chat line; the chat control gets the keyboard focus."
+    },
+    {
+      "from": "typing",
+      "to": "inactive",
+      "event": "control-deselected",
+      "guard": "text_len != 0",
+      "actions": [
+        "sent_to = target != -1 ? target : 0"
+      ],
+      "src": "0x00592bd5",
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetElementValue",
+        "cm_SendChatMessage"
+      ],
+      "doc": "The player clicks away from the chat line. The typed text is sent to the chosen player, or to everyone when nobody is chosen."
+    },
+    {
+      "from": "typing",
+      "to": "inactive",
+      "event": "control-deselected",
+      "src": "0x00592ba7",
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetElementValue"
+      ],
+      "doc": "The player clicks away from an empty chat line; nothing is sent."
+    },
+    {
+      "from": "typing",
+      "to": "inactive",
+      "event": "key-enter",
+      "guard": "text_len != 0",
+      "actions": [
+        "sent_to = target != -1 ? target : 0"
+      ],
+      "src": "0x00592bd5",
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetElementValue",
+        "cm_SendChatMessage"
+      ],
+      "doc": "The player presses Enter to send the line to the chosen player, or to everyone when nobody is chosen."
+    },
+    {
+      "from": "typing",
+      "to": "inactive",
+      "event": "key-enter",
+      "src": "0x00592ba7",
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetElementValue"
+      ],
+      "doc": "The player presses Enter on an empty chat line; nothing is sent."
+    }
+  ],
+  "notes": [
+    "The text is copied into a 0x48 byte stack buffer with strcpy before the control is cleared.",
+    "In the inactive state a selected control is tested before the Enter key (0x00592b59)."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "ui-d2-net-lobby-setup-chat-target",
+  "title": "Lobby chat target selection",
+  "level": 4,
+  "parent": "ui-d2-net-lobby-setup",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control. A set control selects that player, a cleared control selects nobody. All other row controls are cleared.",
+  "stateVar": "d2_NetLobbySelectedPlayerId (0x779c40)",
+  "sources": [
+    {
+      "function": "d2_RunNetLobbySetup",
+      "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
+      "module": "GOLDTL",
+      "va": "0x005926f0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "row",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 7,
+      "doc": "Index of the clicked row in the table at 0x779cc0. The local player's own row (0x779ce0) is skipped by the search."
+    },
+    {
+      "name": "selected_row",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Row whose control field +0x38 is set, or -1."
+    },
+    {
+      "name": "target_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_NetLobbySelectedPlayerId is not -1."
+    }
+  ],
+  "events": [
+    {
+      "id": "click-row",
+      "label": "Click on a player row",
+      "doc": "The player clicks another player's entry in the lobby list."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "-1 Everyone",
+      "value": "-1",
+      "doc": "Chat lines go to every player in the lobby."
+    },
+    {
+      "id": "player",
+      "label": "Player selected",
+      "doc": "Chat lines go only to the highlighted player. Holds lb_LobbyPlayerList[row + 1]."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "player",
+      "event": "click-row",
+      "actions": [
+        "selected_row = row",
+        "target_set = 1"
+      ],
+      "src": "0x00592eb0",
+      "doc": "The player highlights another player; chat lines now go only to that player."
+    },
+    {
+      "from": "player",
+      "to": "none",
+      "event": "click-row",
+      "guard": "row == selected_row",
+      "actions": [
+        "selected_row = -1",
+        "target_set = 0"
+      ],
+      "src": "0x00592eb8",
+      "doc": "The player clicks the highlighted player again; chat lines go to everyone again."
+    },
+    {
+      "from": "player",
+      "to": "player",
+      "event": "click-row",
+      "actions": [
+        "selected_row = row",
+        "target_set = 1"
+      ],
+      "src": "0x00592eb0",
+      "doc": "The player highlights a different player; that player becomes the only chat recipient."
+    }
+  ],
+  "notes": [
+    "The loop that clears the other rows runs from 0x00592ece to 0x00592ef7.",
+    "The selection is reset to -1 on entry to d2_RunNetLobbySetup (0x0059273e). A list refresh after a scene change does not reset it in this function."
+  ]
+}

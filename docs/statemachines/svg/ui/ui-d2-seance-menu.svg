@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 572" width="666" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-seance-menu" data-body="0 74 666 498">
+<title id="t">Seance menu loop</title><desc id="d">Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="666" height="572" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · ui · 4 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Seance menu loop</text>
+<line class="fa-rule" x1="24" y1="66" x2="317" y2="66"/><line class="fa-rule" x1="349" y1="66" x2="642" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="333.0" cy="66.0" r="7"/><circle cx="333.0" cy="66.0" r="2.4"/><line x1="340.0" y1="66.0" x2="343.0" y2="66.0"/><line x1="337.9" y1="70.9" x2="340.1" y2="73.1"/><line x1="333.0" y1="73.0" x2="333.0" y2="76.0"/><line x1="328.1" y1="70.9" x2="325.9" y2="73.1"/><line x1="326.0" y1="66.0" x2="323.0" y2="66.0"/><line x1="328.1" y1="61.1" x2="325.9" y2="58.9"/><line x1="333.0" y1="59.0" x2="333.0" y2="56.0"/><line x1="337.9" y1="61.1" x2="340.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M206.0,40.0 C206.0,40.0 206.0,62.0 206.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,40.0 C206.0,40.0 206.0,62.0 206.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M206.0,128.0 C206.0,150.0 206.0,164.0 206.0,175.7 C206.0,187.3 206.0,196.7 206.0,208.6 C206.0,220.5 206.0,235.0 290.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,128.0 C206.0,150.0 206.0,164.0 206.0,175.7 C206.0,187.3 206.0,196.7 206.0,208.6 C206.0,220.5 206.0,235.0 290.0,264.0"/>
+<rect class="fa-lbg" x="163.0" y="172.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="205.5" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="205.5" y="200.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M257.0,281.6 C247.0,281.6 244.0,283.8 244.0,286.0 C244.0,288.2 247.0,290.4 257.0,290.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M257.0,281.6 C247.0,281.6 244.0,283.8 244.0,286.0 C244.0,288.2 247.0,290.4 257.0,290.4"/>
+<rect class="fa-lbg" x="92.0" y="269.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="166.5" y="283.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="166.5" y="297.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M357.0,264.0 C462.0,235.0 462.0,220.5 462.0,208.6 C462.0,196.7 462.0,187.3 462.0,175.7 C462.0,164.0 462.0,150.0 462.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M357.0,264.0 C462.0,235.0 462.0,220.5 462.0,208.6 C462.0,196.7 462.0,187.3 462.0,175.7 C462.0,164.0 462.0,150.0 462.0,128.0"/>
+<rect class="fa-lbg" x="397.0" y="172.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="462.0" y="186.0" text-anchor="middle">press-entry</text>
+<text class="fa-ac" x="462.0" y="200.0" text-anchor="middle">/ selected = entry</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M506.0,128.0 C592.0,150.0 592.0,161.0 592.0,169.3 C592.0,177.7 592.0,183.3 592.0,189.0 C592.0,194.7 592.0,200.3 592.0,210.4 C592.0,220.5 592.0,235.0 390.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M506.0,128.0 C592.0,150.0 592.0,161.0 592.0,169.3 C592.0,177.7 592.0,183.3 592.0,189.0 C592.0,194.7 592.0,200.3 592.0,210.4 C592.0,220.5 592.0,235.0 390.0,264.0"/>
+<rect class="fa-lbg" x="541.0" y="172.0" width="101" height="34" rx="4"/>
+<text class="fa-ev" x="591.5" y="186.0" text-anchor="middle">ritual-chosen</text>
+<text class="fa-ac" x="591.5" y="200.0" text-anchor="middle">/ ret = 1 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M419.0,128.0 C323.0,150.0 323.0,161.0 323.0,171.8 C323.0,182.5 323.0,193.0 323.0,206.1 C323.0,219.3 323.0,235.0 323.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M419.0,128.0 C323.0,150.0 323.0,161.0 323.0,171.8 C323.0,182.5 323.0,193.0 323.0,206.1 C323.0,219.3 323.0,235.0 323.0,264.0"/>
+<rect class="fa-lbg" x="262.0" y="179.0" width="121" height="20" rx="4"/>
+<text class="fa-ev" x="322.5" y="193.0" text-anchor="middle">ritual-cancelled</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M340.0,308.0 C340.0,330.0 340.0,349.5 340.0,369.0 C340.0,388.5 340.0,408.0 340.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M340.0,308.0 C340.0,330.0 340.0,349.5 340.0,369.0 C340.0,388.5 340.0,408.0 340.0,430.0"/>
+<rect class="fa-lbg" x="278.0" y="352.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="339.5" y="366.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="339.5" y="380.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M257.0,272.8 C78.0,272.8 75.0,279.4 75.0,286.0 C75.0,292.6 78.0,299.2 257.0,299.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M257.0,272.8 C78.0,272.8 75.0,279.4 75.0,286.0 C75.0,292.6 78.0,299.2 257.0,299.2"/>
+<rect class="fa-lbg" x="24.0" y="276.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="48.0" y="290.0" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="206" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="138" y="84" width="135" height="44" rx="22"/>
+<text x="205.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state" data-id="menu">
+<rect x="257" y="264" width="166" height="44" rx="22"/>
+<text x="340" y="291" text-anchor="middle">Entry list loop</text>
+</g>
+<g class="fa-state" data-id="ritual">
+<rect x="375" y="84" width="174" height="44" rx="22"/>
+<text x="462" y="111" text-anchor="middle">Ritual selection</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="288" y="430" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="291.5" y="433.5" width="97" height="37" rx="18.5"/>
+<text x="340" y="457" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

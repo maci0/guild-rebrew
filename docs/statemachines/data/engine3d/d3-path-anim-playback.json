@@ -1,0 +1,299 @@
+{
+  "id": "d3-path-anim-playback",
+  "title": "Object path animation playback",
+  "level": 3,
+  "parent": "d3-scene-update-cycle",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Playback of the keyframe path attached to a scene object at object+0x1d0 (records of 0x58 bytes: duration, position, rotation, tangents). Each scene update places the object between the current and next record (Hermite spline when bit 0x04 of state+0x2d is set, else linear), advances the clock, and at a path end stops, turns around or wraps. A finished path is freed or kept frozen.",
+  "stateVar": "state+0x2d, state+0x34",
+  "sources": [
+    {
+      "function": "d3_UpdateSceneObjectAnimCallback",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
+      "module": "GOLDTL",
+      "va": "0x00432480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_StepAnimFrame",
+      "file": "src/Develop/Units/d3/d3_anim_frames.c",
+      "module": "GOLDTL",
+      "va": "0x004321a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "min": 2,
+      "doc": "Record count at state+0x00."
+    },
+    {
+      "name": "pingpong",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x01 of state+0x2d."
+    },
+    {
+      "name": "keep",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x08 of state+0x2d."
+    },
+    {
+      "name": "hold",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0x10 of state+0x2d: stop at the path end."
+    },
+    {
+      "name": "loops",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Loop counter byte at state+0x2c."
+    },
+    {
+      "name": "cur",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Current record index at state+0x04."
+    },
+    {
+      "name": "next",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Next record index at state+0x08."
+    }
+  ],
+  "events": [
+    {
+      "id": "segment-end",
+      "label": "clock passed the record duration",
+      "doc": "Forward play: state+0x0c reached record[cur].duration."
+    },
+    {
+      "id": "clock-underflow",
+      "label": "clock fell below zero",
+      "doc": "Reverse play."
+    }
+  ],
+  "initial": "forward",
+  "states": [
+    {
+      "id": "forward",
+      "label": "Moving forward",
+      "doc": "The object travels along its path from the first point towards the last. Bit 0x02 of state+0x34 set, bit 0x02 of state+0x2d clear."
+    },
+    {
+      "id": "reverse",
+      "label": "Moving backward",
+      "doc": "The object travels along its path back towards the first point. Bit 0x02 of state+0x2d set."
+    },
+    {
+      "id": "finish",
+      "label": "Finish",
+      "doc": "The path ended. The object is put exactly on the end point. Position and rotation are set to record[next] plus the base offsets at state+0x14 and state+0x20.",
+      "kind": "choice"
+    },
+    {
+      "id": "held",
+      "label": "Finished, kept",
+      "doc": "The object rests at the end point and its path is kept. state+0x34 &= ~0x02, state+0x2d |= 0x20. Later updates return early."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The path is gone. The object stays where it was put. d3_FreeObjectAnimation(object).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "forward",
+      "to": "reverse",
+      "event": "segment-end",
+      "guard": "cur + 1 >= count - 1 && pingpong",
+      "actions": [
+        "cur = next",
+        "next = cur > 0 ? cur - 1 : 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "doc": "A back-and-forth path reached its last point and the object turns around. Sets bit 0x02 of state+0x2d. Clock = duration of the old record - play bit - 1.",
+      "src": "0x00433534"
+    },
+    {
+      "from": "forward",
+      "to": "forward",
+      "event": "segment-end",
+      "guard": "cur < count - 1 && (cur + 1 < count - 1 || !hold)",
+      "actions": [
+        "cur++",
+        "next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1"
+      ],
+      "calls": [
+        "d3_ComputeSplineTangents",
+        "d3_StepAnimFrame"
+      ],
+      "doc": "The object passed a path point and heads for the next one. d3_ComputeSplineTangents runs first when bit 0x10 of state+0x34 is set, bits 0x11 of state+0x2d are clear and bit 0x04 is set. It then clears bit 0x10 of state+0x34.",
+      "src": "0x00433568"
+    },
+    {
+      "from": "forward",
+      "to": "finish",
+      "event": "segment-end",
+      "guard": "hold",
+      "actions": [
+        "count--",
+        "cur = count",
+        "next = min(cur + 1, count - 1)"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "doc": "A one-shot path reached its last point and ends. The record count is decremented, the cursor moves to the new count and the clock to that record's duration minus 1.",
+      "src": "0x004335c1"
+    },
+    {
+      "from": "forward",
+      "to": "forward",
+      "event": "segment-end",
+      "actions": [
+        "cur = 0",
+        "loops = loops > 0 ? loops - 1 : 0",
+        "hold = loops == 1 ? 1 : hold",
+        "next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "doc": "A looping path reached its last point and the object jumps back to the first. Wrap to record 0. The old record duration is subtracted from the clock.",
+      "src": "0x004335e3"
+    },
+    {
+      "from": "reverse",
+      "to": "finish",
+      "event": "clock-underflow",
+      "guard": "next > 0 && cur - 1 == 0 && hold",
+      "actions": [
+        "cur = 0",
+        "next = cur > 0 ? cur - 1 : 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "src": "0x004334a6",
+      "doc": "A one-shot path played backward arrives at its first point and ends there."
+    },
+    {
+      "from": "reverse",
+      "to": "reverse",
+      "event": "clock-underflow",
+      "guard": "next > 0",
+      "actions": [
+        "cur--",
+        "next = cur > 0 ? cur - 1 : 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "doc": "Travelling backward, the object passed a path point and heads for the one before it. Adds record[next].duration to the clock and clears bit 0x10 of state+0x34.",
+      "src": "0x004334b3"
+    },
+    {
+      "from": "reverse",
+      "to": "finish",
+      "event": "clock-underflow",
+      "guard": "hold",
+      "actions": [
+        "cur = 0",
+        "next = cur > 0 ? cur - 1 : 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "src": "0x00433437",
+      "doc": "A one-shot path played backward has run past its first point and ends there."
+    },
+    {
+      "from": "reverse",
+      "to": "forward",
+      "event": "clock-underflow",
+      "guard": "pingpong",
+      "actions": [
+        "cur = 0",
+        "loops = loops > 0 ? loops - 1 : 0",
+        "hold = loops == 1 ? 1 : hold",
+        "next = cur >= count - 1 ? (hold ? min(cur + 1, count - 1) : (pingpong ? cur - 1 : 0)) : cur + 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "doc": "A back-and-forth path reached its first point and the object moves forward again. Clock is negated. Clears bit 0x02 of state+0x2d and bit 0x10 of state+0x34.",
+      "src": "0x0043344b"
+    },
+    {
+      "from": "reverse",
+      "to": "reverse",
+      "event": "clock-underflow",
+      "actions": [
+        "cur = count - 1",
+        "loops = loops > 0 ? loops - 1 : 0",
+        "hold = loops == 1 ? 1 : hold",
+        "next = cur > 0 ? cur - 1 : 1"
+      ],
+      "calls": [
+        "d3_StepAnimFrame"
+      ],
+      "doc": "A looping backward path reached its first point and the object jumps to the last. Wrap to the last record.",
+      "src": "0x00433479"
+    },
+    {
+      "from": "finish",
+      "to": "held",
+      "guard": "keep",
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "src": "0x00433757",
+      "doc": "The object stays at the end point with its path kept, so the movement can be reused."
+    },
+    {
+      "from": "finish",
+      "to": "freed",
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d3_FreeObjectAnimation"
+      ],
+      "src": "0x004336f5",
+      "doc": "The object stays at the end point and the path data is thrown away."
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x00432cc8 to 0x00433771 (second half of the callback, C status SIZE_MISMATCH).",
+    "The callback returns before this half when object+0x1d0 is null or bit 0x02 of state+0x34 is clear (0x00432cd8, 0x00432ce0).",
+    "Once per path, with bits 0x04 and 0x10 set, bit 0x01 clear and cur < count - 1, bit 0x20 of state+0x34 is set and the tangent fields of the last records are zeroed (0x0043310d to 0x004331ff). The exact record offsets written there were not re-derived from the native code.",
+    "Rotation is only written for objects whose kind at object+0x218 is below 5.",
+    "The creator of the path state and a path that starts in reverse are not covered by this machine. The machine starts at forward play.",
+    "The loop counter at state+0x2c works like the slot counter: reaching 1 sets bit 0x10."
+  ],
+  "findings": [
+    "C and native disagree at the last test of the loop: the native code returns when the clock is below record[next].duration (0x0043373b jl) and otherwise loops again only in reverse play. The C text at d3_UpdateSceneObjectAnimCallback.c:838 returns on the opposite comparison. The native reading is used."
+  ]
+}

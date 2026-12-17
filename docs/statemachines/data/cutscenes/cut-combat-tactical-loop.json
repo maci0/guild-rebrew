@@ -1,0 +1,223 @@
+{
+  "id": "cut-combat-tactical-loop",
+  "title": "Battle screen loop",
+  "level": 3,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Runs the real-time part of a fight on the battle map. Every frame it updates the battle picture, lets computer-led parties give new orders about every 420 timer ticks, and on the hosting machine moves the fighters and looks for a winner. In single player games the space bar stops the fight.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c",
+      "function": "cut_RunTacticalCombat",
+      "module": "GOLDTL",
+      "va": "0x004d9f20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_SkipCombatCutscene.c",
+      "function": "cut_SkipCombatCutscene",
+      "module": "GOLDTL",
+      "va": "0x004da170",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player game. Only there may the fight be paused."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the fight and computes movement, hits and the winner."
+    },
+    {
+      "name": "orders_due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "More than 420 (0x1a4) timer ticks have passed since the computer-led parties last gave orders. The first orders come after about 70 ticks."
+    },
+    {
+      "name": "gave_up",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatCancelledEntity is set: one side has lost or surrendered, or the clock ran out."
+    },
+    {
+      "name": "resolved",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatResolved is set: the fight was settled elsewhere, for example by an agreement in the opening dialog."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "One picture of the battle is drawn."
+    },
+    {
+      "id": "space",
+      "label": "Space bar",
+      "doc": "The player presses the space bar."
+    }
+  ],
+  "initial": "fighting",
+  "states": [
+    {
+      "id": "fighting",
+      "label": "Fight in progress",
+      "value": "0",
+      "doc": "Fighters move, attack and loot, and the player gives orders."
+    },
+    {
+      "id": "paused",
+      "label": "Fight paused",
+      "value": "1",
+      "machine": "cut-combat-pause",
+      "doc": "All fighters stand still and a pause message is shown. No orders are carried out."
+    },
+    {
+      "id": "ai-orders",
+      "label": "Computer parties decide",
+      "machine": "cut-combat-team-mode-assignment",
+      "doc": "Each party without a human leader hands out new tasks to its men."
+    },
+    {
+      "id": "judge",
+      "label": "Looking for a winner",
+      "kind": "choice",
+      "machine": "cut-combat-winner",
+      "doc": "The host checks whether a side is beaten and moves every fighter one step."
+    },
+    {
+      "id": "ended",
+      "label": "Battle over",
+      "kind": "final",
+      "doc": "The battle display closes and the ending of the scene follows."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "fighting",
+      "to": "paused",
+      "event": "space",
+      "guard": "single",
+      "calls": [
+        "ch_SetAnimationPaused"
+      ],
+      "src": "cut_RunTacticalCombat.c:91",
+      "doc": "The player stops the fight to think. Network games cannot be paused."
+    },
+    {
+      "from": "paused",
+      "to": "fighting",
+      "event": "space",
+      "guard": "single",
+      "calls": [
+        "ch_SetAnimationPaused"
+      ],
+      "src": "cut_RunTacticalCombat.c:92",
+      "doc": "The fight goes on."
+    },
+    {
+      "from": "paused",
+      "to": "ended",
+      "event": "frame",
+      "guard": "gave_up || resolved",
+      "src": "cut_RunTacticalCombat.c:107",
+      "doc": "The fight was settled while it was paused."
+    },
+    {
+      "from": "paused",
+      "to": "paused",
+      "event": "frame",
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "src": "cut_RunTacticalCombat.c:102",
+      "doc": "The pause message stays on screen."
+    },
+    {
+      "from": "fighting",
+      "to": "ended",
+      "event": "frame",
+      "guard": "gave_up || resolved",
+      "calls": [
+        "d2_DestroyCombatHud"
+      ],
+      "src": "cut_RunTacticalCombat.c:107",
+      "doc": "One side has lost, so the battle screen closes."
+    },
+    {
+      "from": "fighting",
+      "to": "ai-orders",
+      "event": "frame",
+      "guard": "orders_due",
+      "calls": [
+        "d2_UpdateCombatFrame",
+        "cut_AssignCombatTeamOrders"
+      ],
+      "src": "cut_RunTacticalCombat.c:111",
+      "doc": "The computer-led parties reconsider their tactics."
+    },
+    {
+      "from": "fighting",
+      "to": "judge",
+      "event": "frame",
+      "calls": [
+        "d2_UpdateCombatFrame"
+      ],
+      "src": "cut_RunTacticalCombat.c:123",
+      "doc": "A normal moment of the fight passes."
+    },
+    {
+      "from": "ai-orders",
+      "to": "judge",
+      "actions": [
+        "orders_due = 0"
+      ],
+      "src": "cut_RunTacticalCombat.c:121",
+      "doc": "The new orders are given and the fight goes on."
+    },
+    {
+      "from": "judge",
+      "to": "ended",
+      "guard": "is_host && gave_up",
+      "calls": [
+        "cut_ResolveCombatWinner"
+      ],
+      "src": "cut_RunTacticalCombat.c:131",
+      "doc": "The host just found a winner."
+    },
+    {
+      "from": "judge",
+      "to": "fighting",
+      "guard": "is_host",
+      "calls": [
+        "cut_ResolveCombatWinner",
+        "gm_UpdateTaskProgress"
+      ],
+      "src": "cut_RunTacticalCombat.c:127",
+      "doc": "Nobody is beaten yet. The host moves all fighters."
+    },
+    {
+      "from": "judge",
+      "to": "fighting",
+      "src": "cut_RunTacticalCombat.c:123",
+      "doc": "Other machines only show what the host reports."
+    }
+  ],
+  "notes": [
+    "The movement and attack steps of a single fighter are described in combat-unit-task, the frame update in ui-d2-combat-turn-frame."
+  ]
+}

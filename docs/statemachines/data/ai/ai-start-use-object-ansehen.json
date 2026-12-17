@@ -1,0 +1,386 @@
+{
+  "id": "ai-start-use-object-ansehen",
+  "title": "AI method 0x1c UseObject (Ansehen) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0x1c: use an object that raises reputation (Ansehen). Twelve objects are candidates. An owned one is used, with a person of the fitting gender as target for slots 9 and 10; otherwise one matching the actor's office level is bought.",
+  "sources": [
+    {
+      "function": "ai_StartUseObjectAnsehen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAnsehen.c",
+      "module": "GOLDTL",
+      "va": "0x0049a0c0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 12,
+      "doc": "Counts.blocked over the 12 slots."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Counts.free: owned usable objects."
+    },
+    {
+      "name": "has_role",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "amt_GetRoleTemplate finds the actor's role template."
+    },
+    {
+      "name": "role_level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Role level from the template."
+    },
+    {
+      "name": "idx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 11,
+      "doc": "Use path: slot index of the owned object reached from the random start."
+    },
+    {
+      "name": "person_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slots 9 and 10: ai_SelectRankedCandidates(score 10..gm_RandomMod(0x20)+40) finds a person of the wanted gender."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod."
+    },
+    {
+      "name": "buy_from",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "0 (role level below 4)",
+        "2": "2 (role level 4..6)",
+        "4": "4 (role level 7 and above)",
+        "7": "7 (no role)"
+      },
+      "doc": "Buy path: slot index the linear probe starts at."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseObjectAnsehen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseObjectAnsehen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory usable?",
+      "doc": "The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-own",
+      "label": "Owns a reputation object?",
+      "doc": "An owned object is used. Otherwise the actor buys one when a slot is free.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-buy",
+      "label": "Which object to buy?",
+      "doc": "The office level picks where in the list the search starts: more valuable objects for higher offices, slot 7 for actors without an office.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-buy-sub",
+      "label": "Delegate: buy the object",
+      "doc": "b = {type 2, object id, 1, f 0.05}, a = {type 7, actor id, 1}, request code 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-use",
+      "label": "Target by slot",
+      "doc": "Most objects are used on the actor itself. Slot 9 (0x167) and slot 10 (0x229) need another person, slot 8 (0x170) goes through a sub-method.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x1c or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectAnsehen.c:54",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectAnsehen.c:54",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectAnsehen.c:54",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || kind != 0",
+      "returns": "0",
+      "src": "ai_StartUseObjectAnsehen.c:71",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-top",
+      "to": "c-slots",
+      "src": "ai_StartUseObjectAnsehen.c:71",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 12",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "src": "ai_StartUseObjectAnsehen.c:90",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slots",
+      "to": "c-own",
+      "src": "ai_StartUseObjectAnsehen.c:96",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-own",
+      "to": "c-use",
+      "guard": "cnt_free != 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The actor owns at least one and picks one at random.",
+      "src": "ai_StartUseObjectAnsehen.c:140"
+    },
+    {
+      "from": "c-own",
+      "to": "rejected",
+      "guard": "cnt_total >= 6",
+      "returns": "0",
+      "doc": "No free slot for a purchase.",
+      "src": "ai_StartUseObjectAnsehen.c:105"
+    },
+    {
+      "from": "c-own",
+      "to": "c-buy",
+      "calls": [
+        "amt_GetRoleTemplate"
+      ],
+      "doc": "The actor owns none and decides which one to buy.",
+      "src": "ai_StartUseObjectAnsehen.c:108"
+    },
+    {
+      "from": "c-buy",
+      "to": "c-buy-sub",
+      "guard": "!has_role",
+      "actions": [
+        "buy_from = 7"
+      ],
+      "doc": "No office: start at object 0x16b.",
+      "src": "ai_StartUseObjectAnsehen.c:109"
+    },
+    {
+      "from": "c-buy",
+      "to": "c-buy-sub",
+      "guard": "role_level < 4",
+      "actions": [
+        "buy_from = 0"
+      ],
+      "doc": "Low office: start at object 0x155.",
+      "src": "ai_StartUseObjectAnsehen.c:113"
+    },
+    {
+      "from": "c-buy",
+      "to": "c-buy-sub",
+      "guard": "role_level < 7",
+      "actions": [
+        "buy_from = 2"
+      ],
+      "doc": "Middle office: start at object 0x157.",
+      "src": "ai_StartUseObjectAnsehen.c:116"
+    },
+    {
+      "from": "c-buy",
+      "to": "c-buy-sub",
+      "actions": [
+        "buy_from = 4"
+      ],
+      "doc": "High office: start at object 0x159.",
+      "src": "ai_StartUseObjectAnsehen.c:119"
+    },
+    {
+      "from": "c-buy-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A purchase method takes the request and is returned in place of 0x1c.",
+      "src": "ai_StartUseObjectAnsehen.c:132"
+    },
+    {
+      "from": "c-buy-sub",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No method can buy the object now.",
+      "src": "ai_StartUseObjectAnsehen.c:137"
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "guard": "(idx == 9 || idx == 10) && !person_found",
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "doc": "Nobody of the wanted gender is liked enough.",
+      "src": "ai_StartUseObjectAnsehen.c:156"
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "guard": "idx == 9 || idx == 10",
+      "actions": [
+        "ret = 0x1c"
+      ],
+      "returns": "0x1c",
+      "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (lines 154 and 165).",
+      "src": "ai_StartUseObjectAnsehen.c:158"
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "guard": "idx == 8 && sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "Object 0x170 is offered to the method table with request code 3 and a method takes it.",
+      "src": "ai_StartUseObjectAnsehen.c:174"
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "guard": "idx == 8",
+      "returns": "0",
+      "doc": "No method takes the use request for object 0x170.",
+      "src": "ai_StartUseObjectAnsehen.c:179"
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "actions": [
+        "ret = 0x1c"
+      ],
+      "returns": "0x1c",
+      "doc": "The object is used on the actor itself.",
+      "src": "ai_StartUseObjectAnsehen.c:181"
+    }
+  ],
+  "notes": [
+    "ai_StartUseObjectAnsehen has addresses in GOLD, GOLDTL and GOLDDETL (functions.tsv); the C file annotates GOLDTL and GOLDDETL.",
+    "Slot order: 0x155, 0x15d, 0x157, 0x15f, 0x159, 0x165, 0x166, 0x16b, 0x170, 0x167, 0x229, 0x2b6."
+  ]
+}

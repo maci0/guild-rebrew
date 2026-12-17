@@ -1,0 +1,264 @@
+{
+  "id": "ui-d2-beatup-dialog",
+  "title": "Beat up order dialog",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Scroll dialog (misc\\perga_rolle) that orders a beating of a person, action type 0x1a, HE_PRUEGEL (beating). The price is 0.85 percent of the player's wealth, halved with privilege 0x1b. Four prechecks can end it with a message box.",
+  "sources": [
+    {
+      "function": "d2_RunBeatupDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeatupDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005bf9e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "already_ordered",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 0x1a action of the player already targets this person."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, price, town) returned nonzero."
+    },
+    {
+      "name": "no_event_0x4b",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveEvent04b returned nonzero: no action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), runs between the two."
+    },
+    {
+      "name": "no_action_0x2e",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAction0x2e returned nonzero: no action 0x2e, HE_DROHEN (threaten), runs between the two."
+    },
+    {
+      "name": "no_action_0x88",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAction0x88 returned nonzero: no action 0x88, Heimsuchung (haunting), of the player against the target."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "res",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when the beating was ordered."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "text 0x170a",
+        "2": "text 0x170b",
+        "3": "text 0x170c",
+        "4": "text 0x409f",
+        "5": "text 0x1709, order placed"
+      },
+      "doc": "Which message box the player was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunBeatupDialog(target)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "decline",
+      "label": "Button action 1",
+      "doc": "The player presses the button that backs out without ordering anything."
+    },
+    {
+      "id": "confirm",
+      "label": "Order entry pressed",
+      "doc": "d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is the list item made from text 0x1708."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks that the beating is not already ordered, that the player can pay and that no fear, threat or haunting action already links the two."
+    },
+    {
+      "id": "open",
+      "label": "Scroll dialog open",
+      "doc": "The player sees a parchment scroll with the target's status and an entry to order the beating for the shown price."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_CheckPrivilege"
+      ],
+      "doc": "The player chose to have a person beaten up. The price is worked out from the player's wealth.",
+      "src": "d2_RunBeatupDialog.c:57"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "already_ordered",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already ordered a beating of this person. Message 0x170a says so and nothing starts.",
+      "src": "d2_RunBeatupDialog.c:64"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!stock_ok",
+      "doc": "The player cannot afford the price. The stock check shows its own message.",
+      "src": "d2_RunBeatupDialog.c:71"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!no_event_0x4b",
+      "actions": [
+        "msgbox = 2"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "An action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), runs with the target as its first party and the player as its second. Message 0x170b is shown and nothing starts.",
+      "src": "d2_RunBeatupDialog.c:78"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!no_action_0x2e",
+      "actions": [
+        "msgbox = 3"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "An action 0x2e, HE_DROHEN (threaten), runs with the player as its first party and the target as its second. Message 0x170c is shown and nothing starts.",
+      "src": "d2_RunBeatupDialog.c:83"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!no_action_0x88",
+      "actions": [
+        "msgbox = 4"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts.",
+      "src": "d2_RunBeatupDialog.c:88"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem",
+        "d2_DrawLawCandidateStatus"
+      ],
+      "doc": "All checks pass. The scroll appears with the target's status and the price.",
+      "src": "d2_RunBeatupDialog.c:93"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the scroll without ordering.",
+      "src": "d2_RunBeatupDialog.c:112"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "decline",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player declines. Nothing is ordered and the scroll closes.",
+      "src": "d2_RunBeatupDialog.c:112"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "actions": [
+        "res = 1",
+        "msgbox = 5",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "gm_SelectRandomEntityCandidate",
+        "cm_SendLogAction",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player orders the beating. A random thug is chosen, the order is sent and a message box confirms it.",
+      "src": "d2_RunBeatupDialog.c:120"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The scroll is removed. The caller learns from the result whether a beating was ordered.",
+      "src": "d2_RunBeatupDialog.c:111"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "id": "ui-d2-payment-target-dialog",
+  "title": "Payment to a person dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog on the parchment form misc\\perga_rolle that lets the local player pay money to another person. The amount control starts at a share of both fortunes. Accept checks the player's stock, moves the credits, sends an entity data command and waits for it, optionally posts a message, records crime type 0x10 and closes with result 1. Cancel or a right click close with result 0.",
+  "sources": [
+    {
+      "function": "d2_RunPaymentTargetDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c02a0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entity_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A recipient was passed in (the entity argument is not null)."
+    },
+    {
+      "name": "can_afford",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The local player has the chosen amount (gm_CheckEntityStock)."
+    },
+    {
+      "name": "target_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 20,
+      "doc": "Kind byte of the recipient (entity+2). Kinds 6 and 7 additionally receive a written message; what those kinds are (probably player dynasties) is not verified."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The dialog was asked to close (d2_DialogCloseRequested, 0x774654)."
+    },
+    {
+      "name": "message_posted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The recipient was sent message text 0x1751 naming the payer and the amount."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 if money was paid, 0 if the player backed out."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunPaymentTargetDialog(entity)",
+      "doc": "The player starts a payment to another person. The crime record written on success suggests this is a bribe; that reading is not verified."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player dismisses the parchment without paying."
+    },
+    {
+      "id": "accept",
+      "label": "Accept button",
+      "doc": "The player confirms the amount shown in the amount control."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button",
+      "doc": "The player clicks the cancel line (text 0x174e)."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One rendered frame has passed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "No payment parchment is on screen."
+    },
+    {
+      "id": "precheck",
+      "label": "Argument check",
+      "kind": "choice",
+      "doc": "Makes sure there is a recipient before anything is shown."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The parchment (text 0x174d naming the recipient) is on screen with an amount control. The suggested amount is a small share of both parties' combined wealth, limited by what the player can spend. Side windows show the recipient's status. Frame mask 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The parchment is gone; the caller learns through the result whether money changed hands."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "No recipient was given, so nothing was shown and the result is 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "result = 0",
+        "close_requested = 0",
+        "message_posted = 0"
+      ],
+      "src": "0x005c02a0",
+      "doc": "A payment to a person is requested."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!entity_valid",
+      "src": "0x005c02b8",
+      "doc": "Without a recipient the function returns at once."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "0x005c02d0",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation",
+        "io_AppendText",
+        "gm_CalcPersonWealth",
+        "gm_AccumulateTyped2",
+        "d2_ClampAmountToRange",
+        "d2_SetElementValue",
+        "d2_DrawLawCandidateStatus"
+      ],
+      "doc": "The parchment opens with the recipient's name and a pre-filled amount derived from both fortunes."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c0432",
+      "doc": "The player dismisses the parchment with the right mouse button; nothing is paid."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "guard": "can_afford",
+      "actions": [
+        "message_posted = target_kind == 6 || target_kind == 7",
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "0x005c049e",
+      "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "gm_GetEntityTableEntry",
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "he_PostEntityMessage",
+        "gm_TryRecordCrime"
+      ],
+      "doc": "The player pays. The money moves from the player to the recipient, a second command carries a value that grows with the amount relative to both fortunes (its use on the server side is unknown, probably a relation gain), recipients of kind 6 or 7 get a message, and the act is recorded as crime type 0x10 by the player against the recipient."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "src": "0x005c049e",
+      "calls": [
+        "gm_CheckEntityStock"
+      ],
+      "doc": "The player cannot afford the amount: nothing happens and the parchment stays open so the amount can be lowered."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c062d",
+      "doc": "The player cancels; nothing is paid."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005c064b",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The parchment is removed and the result is returned to the caller."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005c0641",
+      "doc": "An idle frame: the parchment stays open and the amount can be adjusted."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL are NEAR_MATCHING. The GOLDTL listing of 0x005c02a0 was read in full and has the same control flow as the C body.",
+    "The meaning of the value passed to cm_RequestCopyEntityData and of crime type 0x10 is not established here. The reading as a bribe is an inference from the crime record and the wealth based default amount."
+  ]
+}

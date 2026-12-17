@@ -1,0 +1,281 @@
+{
+ "id": "ui-d2-graveyard-picker-dialog",
+ "title": "Graveyard grave picker",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "dispatcher",
+ "summary": "Three pane picker of the Friedhof (cemetery) form Locations\\Friedhof\\Graves: up to 4 category tabs, up to 16 grave entries of the category and, in mode 0, up to 8 rows for the chosen entry. A final pick is written to the caller's result or handed to a callback while the picker stays open.",
+ "sources": [
+  {
+   "function": "d2_RunGraveyardPickerDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunGraveyardPickerDialog.c",
+   "module": "GOLDTL",
+   "va": "0x0058bb10",
+   "status": "SIZE_MISMATCH",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "mode",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "values": {
+    "0": "pick an entry and then one of its rows",
+    "1": "pick an entry and press the single button"
+   },
+   "doc": "Caller's mode."
+  },
+  {
+   "name": "has_callback",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "A callback was passed; it is called for every final pick and the picker stays open."
+  },
+  {
+   "name": "has_result",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "A result record was passed; it is filled on a final pick."
+  },
+  {
+   "name": "type",
+   "role": "internal",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 3,
+   "doc": "Selected category tab, 0..3."
+  },
+  {
+   "name": "selected",
+   "role": "internal",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 15,
+   "doc": "Selected grave entry, 0..15."
+  },
+  {
+   "name": "picked",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Number of final picks delivered."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunGraveyardPickerDialog(result, graveyard, titleId, mode, callback)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-tab",
+   "label": "Click another category tab",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-entry",
+   "label": "Click another grave entry",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-row",
+   "label": "Click a row of the entry",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-button",
+   "label": "Click the mode 1 button",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "refresh-due",
+   "label": "Game tick deadline passed",
+   "doc": "gm_GameTicks is past the tick at opening plus 0x96."
+  },
+  {
+   "id": "sub-closed",
+   "label": "Callback returns",
+   "doc": "The dialog opened from the menu has returned."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "browse",
+   "label": "Picker shown",
+   "doc": "The player moves through tabs and entries; only the panes whose content changed are rebuilt."
+  },
+  {
+   "id": "in-callback",
+   "label": "Caller's callback",
+   "doc": "The picker form is hidden while the caller handles the pick, for example with a confirmation dialog."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "The form is destroyed. Without a pick the result keeps item = 0."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "browse",
+   "event": "open",
+   "actions": [
+    "type = 0",
+    "selected = 0",
+    "picked = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_InitGraveyardSelectionList",
+    "d2_PopulateBuildingSlotList",
+    "d2_PopulateHireCandidateRows"
+   ],
+   "doc": "A cemetery action opens the picker with its title text.",
+   "src": "0x0058bb39"
+  },
+  {
+   "from": "browse",
+   "to": "browse",
+   "event": "click-tab",
+   "actions": [
+    "type = (type + 1) % 4",
+    "selected = 0"
+   ],
+   "calls": [
+    "d2_InitGraveyardSelectionList",
+    "d2_PopulateBuildingSlotList",
+    "d2_PopulateHireCandidateRows"
+   ],
+   "doc": "Another category is chosen; all three panes are rebuilt (dirty bits 7). The model steps to the next tab, the game takes the clicked one.",
+   "src": "0x0058bcd0"
+  },
+  {
+   "from": "browse",
+   "to": "browse",
+   "event": "click-entry",
+   "actions": [
+    "selected = (selected + 1) % 16"
+   ],
+   "calls": [
+    "d2_PopulateBuildingSlotList",
+    "d2_PopulateHireCandidateRows"
+   ],
+   "doc": "Another grave entry is chosen; entry list and rows are rebuilt (dirty bits 3). The model steps to the next entry, the game takes the clicked one.",
+   "src": "0x0058bd18"
+  },
+  {
+   "from": "browse",
+   "to": "browse",
+   "event": "refresh-due",
+   "calls": [
+    "d2_InitGraveyardSelectionList",
+    "d2_PopulateBuildingSlotList",
+    "d2_PopulateHireCandidateRows"
+   ],
+   "doc": "Once the deadline has passed all panes are rebuilt every frame, so changes in the cemetery show up.",
+   "src": "0x0058bc8d"
+  },
+  {
+   "from": "browse",
+   "to": "in-callback",
+   "event": "click-row",
+   "guard": "mode == 0 && has_callback",
+   "actions": [
+    "picked++"
+   ],
+   "calls": [
+    "gm_GetEntitySlotIndex",
+    "d2_SetFormVisibility"
+   ],
+   "doc": "Entry and row are final; the pick goes to the callback.",
+   "src": "0x0058be10"
+  },
+  {
+   "from": "browse",
+   "to": "closed",
+   "event": "click-row",
+   "guard": "mode == 0 && !has_callback && has_result",
+   "actions": [
+    "picked++"
+   ],
+   "calls": [
+    "gm_GetEntitySlotIndex"
+   ],
+   "doc": "Entry and row are written to the result and the picker closes.",
+   "src": "0x0058be32"
+  },
+  {
+   "from": "browse",
+   "to": "in-callback",
+   "event": "click-button",
+   "guard": "mode == 1 && has_callback",
+   "actions": [
+    "picked++"
+   ],
+   "calls": [
+    "gm_GetEntitySlotIndex",
+    "d2_SetFormVisibility"
+   ],
+   "doc": "The entry alone is final (row pointer 0, row value -1); the pick goes to the callback.",
+   "src": "0x0058bf08"
+  },
+  {
+   "from": "browse",
+   "to": "closed",
+   "event": "click-button",
+   "guard": "mode == 1 && !has_callback && has_result",
+   "actions": [
+    "picked++"
+   ],
+   "calls": [
+    "gm_GetEntitySlotIndex"
+   ],
+   "doc": "The entry is written to the result and the picker closes.",
+   "src": "0x0058bf1b"
+  },
+  {
+   "from": "in-callback",
+   "to": "browse",
+   "event": "sub-closed",
+   "calls": [
+    "d2_SetFormVisibility"
+   ],
+   "doc": "The picker is shown again for another pick.",
+   "src": "0x0058be1e"
+  },
+  {
+   "from": "browse",
+   "to": "closed",
+   "event": "right-click",
+   "doc": "The player leaves without a further pick.",
+   "src": "0x0058bf1b"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Status SIZE_MISMATCH in all editions. The native control flow of GoldTL 0x0058bb10..0x0058bfc4 was compared with the C body branch by branch and agrees: tab scan 0x58bcba, entry scan 0x58bd04, row scan 0x58bd55 (mode 0), button test 0x58be5e (mode 1), rebuild tests for bits 4, 2, 1 at 0x58bf30.",
+  "Not verified: the exact stack slots of the DialogState fields and the content of the three populate functions (d2_PopulateBuildingSlotList is SIZE_MISMATCH, d2_PopulateHireCandidateRows NEAR_MATCHING), so what the tabs, entries and rows stand for in game terms is taken from the form name and callers only.",
+  "With neither callback nor result a final click has no effect.",
+  "Loop flags 0x677c7."
+ ]
+}

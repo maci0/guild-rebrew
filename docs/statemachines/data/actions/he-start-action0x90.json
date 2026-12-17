@@ -1,0 +1,125 @@
+{
+  "id": "he-start-action0x90",
+  "title": "Action 0x90: create decision",
+  "level": 4,
+  "parent": "action-0x90-building-aura",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of action kind 0x90. Only one such action may exist per target building; the survivor spawns a kind 0x91 action, pays action points and is armed. Create step of the parent machine action-0x90-building-aura.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x90.c",
+      "function": "he_StartAction0x90",
+      "module": "GOLDTL",
+      "va": "0x0057a700",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "other_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x90 record with the same target (+0x10) exists."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "doc": "The record is on hold, so the handler only resets action_state and leaves the rest alone. action_state was still rewritten to 0 at line 40.",
+      "value": "0"
+    },
+    {
+      "id": "rejected",
+      "label": "-1 Cancel requested",
+      "kind": "final",
+      "value": "-1",
+      "doc": "The building already has an action of this kind running, so the new one cancels itself."
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested",
+      "kind": "final",
+      "doc": "The action is running on the target building: its companion kind 0x91 action has been requested and the acting house has paid the cost in action points, which grows with the two level fields. Due time now + 5 minutes. f_b8 = 0, f_b4 and f_b0 are clamped to at most 2, the acting house loses (f_b4 + 2) * (f_b0 + 2) action points.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "he_StartAction0x90.c:41",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "other_exists",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAction0x90.c:45",
+      "doc": "Only one action of this kind may run per building; the newcomer is cancelled."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "gm_ModifyHealth",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0.",
+      "src": "he_StartAction0x90.c:51"
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x90; the per-step handler is he_RunAction0x90, which owns the states after this decision.",
+    "Kind 0x91 is registered with he_StartNecromancerFog and he_UpdateNecromancerFog, which suggests 0x90 is the necromancer fog cast; the name is not confirmed in this file."
+  ]
+}

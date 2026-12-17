@@ -1,0 +1,353 @@
+{
+  "id": "ch-walk-on-path-58",
+  "title": "Walk on path action, variant 58",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body because the C body is SIZE_MISMATCH in every edition.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
+      "function": "ch_WalkOnPath58",
+      "module": "GOLDTL",
+      "va": "0x0040aa00",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
+      "function": "ch_WalkOnPath58",
+      "module": "GOLD",
+      "va": "0x00409bd0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
+      "function": "ch_WalkOnPath58",
+      "module": "GOLDDETL",
+      "va": "0x00409900",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ctx_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Context index of the character's scene equals the entry parameter at +0x38."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_AttachAni returned bewegung/gehen or bewegung/karren_ziehen."
+    },
+    {
+      "name": "cancel",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cancel_requested byte (+0x190)."
+    },
+    {
+      "name": "block_elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_UpdateTime reached the block time stamp (+0x154) plus 200."
+    },
+    {
+      "name": "anim_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x8 at +0x74 of the walk animation."
+    },
+    {
+      "name": "has_waypoint",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A non-zero waypoint exists within the next 32 buffer entries."
+    },
+    {
+      "name": "index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Waypoint index (+0xf8)."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 256,
+      "doc": "Waypoint count (+0xf0), set to 0x100."
+    },
+    {
+      "name": "started",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x104."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_WalkOnPath58()",
+      "doc": "One handler call per ch_Update pass."
+    },
+    {
+      "id": "block",
+      "label": "+0x154 set",
+      "doc": "The block time stamp is written outside this function."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New entry (call counter 0)",
+      "value": "zustand 0",
+      "doc": "The scripted walk was queued and has no waypoint buffer yet."
+    },
+    {
+      "id": "start-anim",
+      "label": "Buffer ready, animation not started",
+      "value": "+0x104 = 0",
+      "doc": "The waypoint buffer exists and the walk animation still has to be attached."
+    },
+    {
+      "id": "walking",
+      "label": "Walking",
+      "value": "+0x104 = 1",
+      "doc": "The character walks toward its current waypoint."
+    },
+    {
+      "id": "holding",
+      "label": "No waypoint ahead, animation flagged as arrived",
+      "doc": "The next waypoint slot is empty, so the character holds its place until one is filled in."
+    },
+    {
+      "id": "blocked-wait",
+      "label": "Blocked, waiting 200 ticks",
+      "value": "+0x154 != -1",
+      "doc": "The walk is paused for a short time after it was blocked."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The scripted walk ended or was cancelled and the action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "blocked-wait",
+      "to": "blocked-wait",
+      "event": "tick",
+      "guard": "!block_elapsed",
+      "src": "0x0040aa21",
+      "doc": "The pause after a block is not over yet."
+    },
+    {
+      "from": "blocked-wait",
+      "to": "walking",
+      "event": "tick",
+      "doc": "Animation speed (+0x60) back to 1.0, time stamp back to -1, then the call continues.",
+      "src": "0x0040aa53"
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!ctx_match",
+      "calls": [
+        "d3_GetContextIndex",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "0x0040ab0a",
+      "doc": "The character is not in the scene that is being updated, so the walk is dropped."
+    },
+    {
+      "from": "new",
+      "to": "start-anim",
+      "event": "tick",
+      "actions": [
+        "index = 0",
+        "count = 256",
+        "started = 0"
+      ],
+      "calls": [
+        "d3_RemoveObjectAnim",
+        "m_alloc",
+        "d3_GridPointToWorld"
+      ],
+      "doc": "Morph, pending and current animation slots are cleared, the speed ramp (+0x1a4) is set to 1.0, flag 0x8 is cleared, the blocker cache is zeroed and the target cell (+0x30, +0x34) is converted to the world position at +0x124.",
+      "src": "0x0040abac"
+    },
+    {
+      "from": "start-anim",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!attach_ok",
+      "calls": [
+        "ch_AttachAni",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "0x0040acad",
+      "doc": "The walk animation could not be attached, so the buffer is freed and the walk is dropped."
+    },
+    {
+      "from": "start-anim",
+      "to": "removed",
+      "event": "tick",
+      "guard": "cancel",
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "ch_AdjustHeightToGround",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "0x0040ad63",
+      "doc": "The walk was cancelled before the first step. The character is put on the ground and the action removed."
+    },
+    {
+      "from": "start-anim",
+      "to": "walking",
+      "event": "tick",
+      "actions": [
+        "started = 1"
+      ],
+      "calls": [
+        "ch_EnsureCharacterMeshes",
+        "ch_AttachAni"
+      ],
+      "doc": "Target speed (+0x5c) 30, 60 or 15 by walker class. The first walking step follows in the same call.",
+      "src": "0x0040ad59"
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "cancel",
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "ch_AdjustHeightToGround",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "0x0040ad63",
+      "doc": "The walk was cancelled. The animation stops, the character is put on the ground and the buffer is freed."
+    },
+    {
+      "from": "holding",
+      "to": "removed",
+      "event": "tick",
+      "guard": "cancel",
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "ch_AdjustHeightToGround",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "0x0040ad63",
+      "doc": "The walk was cancelled while the character held its place."
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "tick",
+      "guard": "index != 0 && !anim_arrived",
+      "calls": [
+        "ch_AdjustHeightToGround",
+        "d3_ComputeYawToTarget",
+        "d3_SetObjectEulerRotation"
+      ],
+      "doc": "Still moving to the current waypoint: footstep, turn and speed only.",
+      "src": "0x0040b241"
+    },
+    {
+      "from": "walking",
+      "to": "holding",
+      "event": "tick",
+      "guard": "!has_waypoint",
+      "doc": "All of the next 32 entries are zero. Animation bits: +0x74 loses 0x2 and gains 0x8, +0x6d gains 0x20.",
+      "src": "0x0040b011"
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "index + 1 >= count",
+      "actions": [
+        "index++"
+      ],
+      "calls": [
+        "ch_FinishAni",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "0x0040b09e",
+      "doc": "The last waypoint is reached, so the animation ends and the action is removed."
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "tick",
+      "actions": [
+        "index++"
+      ],
+      "calls": [
+        "d3_GridPointToWorld",
+        "d3_ComputeYawToTarget"
+      ],
+      "doc": "Zero entries are skipped first (0x0040b07e). The next waypoint goes to +0x124, yaw to +0x108, segment length to +0x10c.",
+      "src": "0x0040b093"
+    },
+    {
+      "from": "holding",
+      "to": "walking",
+      "event": "tick",
+      "guard": "has_waypoint && index + 1 < count",
+      "actions": [
+        "index++"
+      ],
+      "calls": [
+        "d3_GridPointToWorld",
+        "d3_ComputeYawToTarget"
+      ],
+      "src": "0x0040b093",
+      "doc": "A waypoint was filled in, so the character turns toward it and walks on."
+    },
+    {
+      "from": "holding",
+      "to": "holding",
+      "event": "tick",
+      "src": "0x0040b011",
+      "doc": "The character keeps standing where it is, because it still has no waypoint to walk to."
+    },
+    {
+      "from": "walking",
+      "to": "blocked-wait",
+      "event": "block",
+      "src": "0x0040aa21",
+      "doc": "The walk gets blocked and the block time is stored."
+    }
+  ],
+  "notes": [
+    "Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58.c agrees with it on every branch used here.",
+    "Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and no other writer was found in the reconstructed C. With an all-zero buffer the entry goes from walking to holding and stays there until it is cancelled. Whether another function fills the buffer is unverified.",
+    "No writer of the block time stamp (+0x154) for kind 58 was found. ch_ReplanBlockedPath only accepts kind 0x2d.",
+    "The missed waypoint check uses 1.2 times the segment length here, 1.4 in ch_WalkOnPathRotation.",
+    "Unverified remainder: the float constants of the inlined turn and speed code (0x0040b241 to 0x0040b6ff) were compared structurally with the C body, not value by value.",
+    "GOLD (0x00409bd0) and GOLDDETL (0x00409900) have the same 3370 byte size; only the GOLDTL body was read."
+  ],
+  "findings": [
+    "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c:93 to :95 read through the null waypoint pointer when m_alloc returns 0, while native GOLDTL executes an int3 at 0x0040ab39 after the test at 0x0040ab35 and then continues at 0x0040ab3a."
+  ]
+}

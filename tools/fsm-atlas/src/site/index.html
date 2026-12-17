@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Guild: State Machine Atlas</title>
+    <meta name="description" content="Every state machine recovered from Europa 1400: The Guild Gold, with an interactive simulator." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/almendra-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="#/" aria-label="Atlas home">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2.4" />
+          <path d="M12 26 V15 l8 -5 l8 5 v11 M16 26 v-6 h8 v6 M20 10 v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+        <span><b>The Guild</b><i>State Machine Atlas</i></span>
+      </a>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search machines, functions, states" aria-label="Search machines" autocomplete="off" spellcheck="false" />
+        <kbd>/</kbd>
+        <ul id="results" class="results" hidden></ul>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#/" data-nav="home">Atlas</a>
+        <a href="#/coverage" data-nav="coverage">Coverage</a>
+        <a href="#/functions" data-nav="functions">Functions</a>
+        <a href="#/questions" data-nav="questions">Open questions</a>
+        <a href="#/glossary" data-nav="glossary">Glossary</a>
+        <a href="https://github.com/maci0/guild-rebrew/tree/main/docs/statemachines" rel="noopener">Docs</a>
+        <button id="menu" class="menu" type="button" aria-label="Toggle machine tree" aria-expanded="false">Tree</button>
+      </nav>
+    </header>
+    <div class="frame">
+      <aside id="side" class="side" aria-label="Machine tree"></aside>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

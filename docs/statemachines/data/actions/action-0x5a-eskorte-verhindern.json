@@ -1,0 +1,125 @@
+{
+  "id": "action-0x5a-eskorte-verhindern",
+  "title": "Action 0x5a (HE_ESKORTE_VERHINDERN) 96 hour marker",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Kind 0x5a, HE_ESKORTE_VERHINDERN (prevent escort). The record is a timed marker: the create handler sets due_time 96 hours ahead, the first dispatch on the creating peer ends it with cm_SendSetHE(-1) two minutes later, and the next dispatch frees it.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x5a.c",
+      "function": "he_RunAction0x5a",
+      "module": "GOLDTL",
+      "va": "0x005511a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ScheduleDelayedAction.c",
+      "function": "he_ScheduleDelayedAction",
+      "module": "GOLDTL",
+      "va": "0x00551160",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78): this peer created the action."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Active",
+      "value": "0",
+      "doc": "For four days the game remembers that an escort is to be prevented. due_time = creation + 96 hours. Which code reads the marker was not traced."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The four days are over and the marker no longer counts. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who wanted to prevent the escort no longer exists. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The marker against the escort is gone. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "host",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x5a.c:23",
+      "doc": "The four days are over. The peer that created the marker tells everyone to drop it."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "doc": "Other peers wait for the creating peer's cm_SendSetHE(-1).",
+      "src": "he_RunAction0x5a.c:20"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x5a is not checked for a dead owner."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x5a.c:28",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x5a.c:28",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "States below -2 and above 0 are ignored by the handler (lines 17-19)."
+  ]
+}

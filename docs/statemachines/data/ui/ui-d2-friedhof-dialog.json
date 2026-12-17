@@ -1,0 +1,169 @@
+{
+ "id": "ui-d2-friedhof-dialog",
+ "title": "Friedhof grave slot dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Confirms placing an entry into a chosen grave slot. The graveyard owner pays nothing; anyone else pays 16000. The move is sent to the server and may be rejected.",
+ "sources": [
+  {
+   "function": "d2_RunFriedhofDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunFriedhofDialog.c",
+   "module": "GOLDTL",
+   "va": "0x0058c890",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "is_owner",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "The graveyard owner slot is the local player."
+  },
+  {
+   "name": "can_pay",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_CheckEntityStock(local player, 16000, town)."
+  },
+  {
+   "name": "server_ok",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "cm_GetCommandStatus of the move is not 2."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value: 1 when the slot was taken."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunFriedhofDialog(entity, a2, a3, choice)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-ok",
+   "label": "First item of text 0x4116",
+   "doc": "The player presses the OK entry."
+  },
+  {
+   "id": "click-cancel",
+   "label": "Second item of text 0x4116",
+   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "ask",
+   "label": "Question shown",
+   "doc": "Form Locations\\Friedhof\\Friedhof. The owner sees text 0x4115, others text 0x4114 with the slot name and the price."
+  },
+  {
+   "id": "taken",
+   "label": "Returned 1",
+   "kind": "final",
+   "doc": "The grave slot now holds the entry."
+  },
+  {
+   "id": "none",
+   "label": "Returned 0",
+   "kind": "final",
+   "doc": "Nothing changed."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "ask",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_InitWindowBounds"
+   ],
+   "doc": "A grave slot was picked and must be confirmed.",
+   "src": "d2_RunFriedhofDialog.c:41"
+  },
+  {
+   "from": "ask",
+   "to": "ask",
+   "event": "click-ok",
+   "guard": "!is_owner && !can_pay",
+   "calls": [
+    "gm_CheckEntityStock"
+   ],
+   "doc": "The player cannot pay the 16000, so nothing happens.",
+   "src": "d2_RunFriedhofDialog.c:64"
+  },
+  {
+   "from": "ask",
+   "to": "taken",
+   "event": "click-ok",
+   "guard": "server_ok",
+   "actions": [
+    "ret = 1"
+   ],
+   "calls": [
+    "gv_SendMoveSlotEntry",
+    "cm_GetCommandStatus",
+    "main_RunFrameLoop"
+   ],
+   "doc": "The server accepted the move.",
+   "src": "d2_RunFriedhofDialog.c:86"
+  },
+  {
+   "from": "ask",
+   "to": "ask",
+   "event": "click-ok",
+   "calls": [
+    "gv_SendMoveSlotEntry",
+    "io_FormatTextBuffer",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The server rejected the move (status 2); text 0x411b tells the player and the question stays.",
+   "src": "d2_RunFriedhofDialog.c:82"
+  },
+  {
+   "from": "ask",
+   "to": "none",
+   "event": "click-cancel",
+   "doc": "The player presses the cancel button.",
+   "src": "d2_RunFriedhofDialog.c:91"
+  },
+  {
+   "from": "ask",
+   "to": "none",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunFriedhofDialog.c:59"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "While waiting for the server the dialog pumps main_RunFrameLoop with flags 0x20007 and then sets main_LoopFlags to 0x677c7 (lines 77 to 80)."
+ ]
+}

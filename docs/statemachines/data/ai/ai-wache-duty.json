@@ -1,0 +1,297 @@
+{
+  "id": "ai-wache-duty",
+  "title": "Duty choice of the guard master (Wache)",
+  "level": 3,
+  "parent": "ai-meister-upkeep",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "After its housekeeping the master of a guard house decides, at most once in every third hour after 06:00, what its free men do: patrol the most crime ridden city quarter (action 0x43), inspect a business there (0x64), patrol the Umland outside the walls (0x65), or prepare an attack on a rival building (ai_CalcAngriff). At least half of the staff must be free.",
+  "stateVar": "meister->f_1b4 & 0x20",
+  "sources": [
+    {
+      "function": "ai_CalcMeisterWache",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
+      "module": "GOLDTL",
+      "va": "0x00480330",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "doc": "Current game hour (0..23).",
+      "min": 0,
+      "max": 23
+    },
+    {
+      "name": "slot_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "(entity id + hour) % 3 == 0: this master's hour."
+    },
+    {
+      "name": "latched",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1b4 bit 0x20: the duty was already chosen in this hour."
+    },
+    {
+      "name": "staff",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Workers employed and at home.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "free",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Of those, workers without a job.",
+      "min": 0,
+      "max": 12
+    },
+    {
+      "name": "owner_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The guard house belongs to a human player (kind 6 or 7)."
+    },
+    {
+      "name": "has_target",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_target_entity_id is set."
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(2) != 0, drawn for a human owner with a target."
+    },
+    {
+      "name": "choice",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Random duty draw gm_RandomMod(3).",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "0 city patrol",
+        "1": "1 inspect business",
+        "2": "2 Umland patrol"
+      }
+    },
+    {
+      "name": "bold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "AI owner only: gm_RandomFloat01 above 0.85, three or more free men, and the game year is at least 7 minus the difficulty level."
+    },
+    {
+      "name": "attack_planned",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_CalcAngriff returned nonzero."
+    },
+    {
+      "name": "place_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A building exists in the most crime ridden city quarter."
+    },
+    {
+      "name": "last_relation",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Relation value stored last while the inspection compares the owners of the buildings in the quarter. It decides whether the inspection is sent at all.",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action kind sent, 0 for none.",
+      "values": {
+        "0": "none",
+        "67": "0x43 Streife (city patrol)",
+        "100": "0x64 Betriebspruefung (inspection)",
+        "101": "0x65 Umland patrol"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "duty",
+      "label": "duty block of ai_CalcMeisterWache",
+      "doc": "Reached at the end of every upkeep pass."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Waiting for the duty hour",
+      "doc": "Outside the master's hour the latch is clear."
+    },
+    {
+      "id": "chosen",
+      "label": "Duty chosen this hour",
+      "doc": "Further passes in the same hour do nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "armed",
+      "event": "duty",
+      "guard": "hour <= 6 || !slot_ok",
+      "actions": [
+        "latched = 0",
+        "msg = 0"
+      ],
+      "doc": "Night, or not this master's hour: the latch is released.",
+      "src": "0x00480c3b"
+    },
+    {
+      "from": "chosen",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "latched",
+      "actions": [
+        "msg = 0"
+      ],
+      "doc": "The duty for this hour was already chosen.",
+      "src": "0x004803f9"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "free < min(staff / 2, staff - staff / 2)",
+      "actions": [
+        "latched = 1",
+        "msg = 0"
+      ],
+      "doc": "Fewer than half of the men are free: 'hat gerade keine Leute' (has no people right now).",
+      "src": "0x004804a6"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "!owner_human && bold && attack_planned && free >= 2",
+      "actions": [
+        "latched = 1",
+        "msg = 0x65"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "ai_CalcAngriff",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "An AI owned guard house 'moechte angreifen' (wants to attack) and ai_CalcAngriff has a raid in preparation. The men it left over go on patrol outside the town.",
+      "src": "0x00480579"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "((!owner_human && bold && !attack_planned) || (!(!owner_human && bold) && (choice == 0 || (owner_human && has_target && coin)))) && place_found && free > 0",
+      "actions": [
+        "latched = 1",
+        "msg = 0x43"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_PosToStatsGrid",
+        "gm_GetEntityRelation",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "City patrol (Streife): the quarter with the most crime is found on the 8 by 8 grid, a building there is chosen (the one whose owner the master likes best), and up to four free men are sent.",
+      "src": "0x004806e7"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "!(!owner_human && bold) && choice == 1 && place_found && last_relation == 0 && free > 0",
+      "actions": [
+        "latched = 1",
+        "msg = 0x64"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_GetEntityRelation",
+        "gm_SetupEntityQuery",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Inspection (Betriebspruefung): in the same quarter the building whose owner the master likes least is chosen and one free man is sent.",
+      "src": "0x0048096c"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "!(!owner_human && bold) && choice == 1 && place_found",
+      "actions": [
+        "latched = 1",
+        "msg = 0"
+      ],
+      "doc": "The inspection is dropped without a message because the last compared relation value is not zero.",
+      "src": "0x00480a38"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "guard": "free >= 2",
+      "actions": [
+        "latched = 1",
+        "msg = 0x65"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_SetupEntityQuery",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Umland patrol: up to six free men go to one of eight named places outside the town. This is also the fallback when the city has no suitable building. At least two men are needed.",
+      "src": "0x00480ab5"
+    },
+    {
+      "from": "armed",
+      "to": "chosen",
+      "event": "duty",
+      "actions": [
+        "latched = 1",
+        "msg = 0"
+      ],
+      "doc": "The free men stay in the guard house this hour, because there are too few of them for any duty.",
+      "src": "0x00480ab5"
+    }
+  ],
+  "notes": [
+    "ai_CalcMeisterWache is SIZE_MISMATCH. The duty block 0x004803d3 to 0x00480c53 was read natively from end to end and its decisions agree with the C body.",
+    "The inspection almost never happens. Before the worker search the code returns unless the stack slot tested at 0x00480a21 and 0x00480a38 is zero; that slot holds the last relation value stored at 0x00480924 (or the master's name pointer when none was stored). The C expresses this as 'name != 0' (ai_CalcMeisterWache.c:349). This is original behaviour, not a reconstruction error.",
+    "A test for draw 4 exists natively too (0x00480572). gm_RandomMod(3) never yields 4, so it is dead.",
+    "The patrol message carries gm_RandomMod(4) + 2 in byte +0x89. Its meaning was not traced.",
+    "Patrol and inspection share the send call at 0x00480aa2, the Umland patrol sends at 0x00480c28."
+  ]
+}

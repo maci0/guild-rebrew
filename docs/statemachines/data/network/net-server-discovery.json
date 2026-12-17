@@ -1,0 +1,328 @@
+{
+  "id": "net-server-discovery",
+  "title": "LAN server discovery",
+  "level": 2,
+  "parent": "network-overview",
+  "subsystem": "network",
+  "kind": "protocol",
+  "summary": "How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds. The server browser listens on that port for 3000 ms, keeps one entry per sender address and stops early when its list of 8 is full.",
+  "stateVar": "hostCount (local), timeGetTime() - startTick",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_ListenForServerAnnouncements.c",
+      "function": "nt_ListenForServerAnnouncements",
+      "module": "GOLDTL",
+      "va": "0x00402370",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/broadcast.c",
+      "function": "SendBroadcastPacket",
+      "module": "SERVER",
+      "va": "0x10001130",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "max",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 8,
+      "doc": "Size of the caller's host list. The browser passes 8."
+    },
+    {
+      "name": "setup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "WSAStartup, socket, bind and ioctlsocket (FIONBIO) all succeeded."
+    },
+    {
+      "name": "size",
+      "role": "input",
+      "type": "int",
+      "init": 106,
+      "min": -1,
+      "max": 256,
+      "doc": "Result of recvfrom. -1 means no datagram was waiting."
+    },
+    {
+      "name": "word0",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Word at offset 0 of the buffer. Must be 1."
+    },
+    {
+      "name": "word2",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "values": {
+        "1": "short record",
+        "4": "long record"
+      },
+      "doc": "Word at offset 2: the record type."
+    },
+    {
+      "name": "word4",
+      "role": "input",
+      "type": "int",
+      "init": 106,
+      "doc": "Word at offset 4: the record size. Must be 0x6a."
+    },
+    {
+      "name": "known_sender",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender address is already in the list."
+    },
+    {
+      "name": "hosts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "hostCount: servers found so far in this scan."
+    },
+    {
+      "name": "entry_size",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "0x3f": "short record",
+        "0x7f": "long record"
+      },
+      "doc": "The size field stored with the last entry."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-2": "max is 0 or less",
+        "-1": "socket setup failed"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "nt_ListenForServerAnnouncements(0x3039, 3000, hosts, 8)",
+      "doc": "The server browser refreshes its list (d2_ShowServerBrowser.c:154)."
+    },
+    {
+      "id": "poll",
+      "label": "recvfrom returns",
+      "doc": "One pass of the listen loop."
+    },
+    {
+      "id": "timeout",
+      "label": "3000 ms passed",
+      "doc": "timeGetTime() - startTick reached the timeout."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not listening",
+      "doc": "The browser is not scanning. The player sees the list from the last scan."
+    },
+    {
+      "id": "setup",
+      "label": "Open listen socket",
+      "doc": "The host list is cleared and a non blocking UDP socket is bound to the discovery port.",
+      "kind": "choice"
+    },
+    {
+      "id": "listening",
+      "label": "Listening",
+      "doc": "The browser shows its scan message while announcements are collected. The loop polls without sleeping."
+    },
+    {
+      "id": "full",
+      "label": "List full?",
+      "doc": "The scan ends early when every list entry is used.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Scan finished",
+      "doc": "The socket is closed and the number of servers found is returned to the browser.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Scan failed",
+      "doc": "The scan could not start and the browser gets a negative count.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "failed",
+      "event": "call",
+      "guard": "max <= 0",
+      "actions": [
+        "ret = -2"
+      ],
+      "doc": "The caller gave no room for results.",
+      "src": "nt_ListenForServerAnnouncements.c:55"
+    },
+    {
+      "from": "idle",
+      "to": "setup",
+      "event": "call",
+      "actions": [
+        "hosts = 0"
+      ],
+      "doc": "A new scan starts with an empty list.",
+      "src": "nt_ListenForServerAnnouncements.c:58"
+    },
+    {
+      "from": "setup",
+      "to": "failed",
+      "guard": "!setup_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "WSACleanup"
+      ],
+      "doc": "The discovery port could not be opened, for example because another program on the machine holds it.",
+      "src": "nt_ListenForServerAnnouncements.c:81"
+    },
+    {
+      "from": "setup",
+      "to": "listening",
+      "calls": [
+        "WSAStartup",
+        "socket",
+        "bind",
+        "ioctlsocket"
+      ],
+      "doc": "The client now hears server broadcasts.",
+      "src": "nt_ListenForServerAnnouncements.c:102"
+    },
+    {
+      "from": "listening",
+      "to": "listening",
+      "event": "poll",
+      "guard": "size >= 0 && size < 6",
+      "doc": "A datagram too short to hold the three header words is ignored.",
+      "src": "nt_ListenForServerAnnouncements.c:105"
+    },
+    {
+      "from": "listening",
+      "to": "listening",
+      "event": "poll",
+      "guard": "word4 != 0x6a",
+      "doc": "The record does not have the session record size, so it is not a server announcement.",
+      "src": "nt_ListenForServerAnnouncements.c:108"
+    },
+    {
+      "from": "listening",
+      "to": "listening",
+      "event": "poll",
+      "guard": "word2 != 1 && word2 != 4",
+      "doc": "Only record types 1 and 4 describe a joinable session. Type 3 is the leaderboard broadcast, for example.",
+      "src": "nt_ListenForServerAnnouncements.c:111"
+    },
+    {
+      "from": "listening",
+      "to": "listening",
+      "event": "poll",
+      "guard": "word0 != 1",
+      "doc": "The first word is not the expected marker 1.",
+      "src": "nt_ListenForServerAnnouncements.c:114"
+    },
+    {
+      "from": "listening",
+      "to": "listening",
+      "event": "poll",
+      "guard": "known_sender",
+      "doc": "This server is already listed. Each address appears once.",
+      "src": "nt_ListenForServerAnnouncements.c:117"
+    },
+    {
+      "from": "listening",
+      "to": "full",
+      "event": "poll",
+      "guard": "word2 == 1",
+      "actions": [
+        "hosts++",
+        "entry_size = 0x3f"
+      ],
+      "doc": "A server with a short record is added: its address text and the first 0x2a bytes of the record.",
+      "src": "nt_ListenForServerAnnouncements.c:123"
+    },
+    {
+      "from": "listening",
+      "to": "full",
+      "event": "poll",
+      "actions": [
+        "hosts++",
+        "entry_size = 0x7f"
+      ],
+      "doc": "A server with a long record is added: its address text and all 0x6a bytes of the record.",
+      "src": "nt_ListenForServerAnnouncements.c:128"
+    },
+    {
+      "from": "full",
+      "to": "done",
+      "guard": "hosts >= max",
+      "actions": [
+        "ret = hosts"
+      ],
+      "calls": [
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "The list is full, so the scan stops before the time is up.",
+      "src": "nt_ListenForServerAnnouncements.c:103"
+    },
+    {
+      "from": "full",
+      "to": "listening",
+      "doc": "There is room for more servers.",
+      "src": "nt_ListenForServerAnnouncements.c:103"
+    },
+    {
+      "from": "listening",
+      "to": "done",
+      "event": "timeout",
+      "actions": [
+        "ret = hosts"
+      ],
+      "calls": [
+        "closesocket",
+        "WSACleanup"
+      ],
+      "doc": "The scan time is over and the browser shows what was found.",
+      "src": "nt_ListenForServerAnnouncements.c:103"
+    }
+  ],
+  "notes": [
+    "The length test casts the recvfrom result to unsigned (nt_ListenForServerAnnouncements.c:105). A result of -1 (no datagram on the non blocking socket) is therefore not below 6 and the buffer is examined again with its previous contents. Before the first datagram these are uninitialized stack bytes. After one, the duplicate address test stops a second entry.",
+    "On the failure paths after socket() the socket is not closed, only WSACleanup runs (nt_ListenForServerAnnouncements.c:94).",
+    "Server side: ServerMainThread writes the connected player count into byte 0x27 of the record and calls SendBroadcastPacket(0x3039, record) when more than 3000 ms passed (server.c:341). See server-lobby-announce-timer. The record is the one the host game passed to Init. Its type word 1 or 4 also selects where the server reads the player limit (server.c:288).",
+    "The meaning of the two stored size values 0x3f and 0x7f is not established. ls_LoadNetworkSaveHeader stores 0x7f in the same field of the published session slot (ls_LoadNetworkSaveHeader.c:85).",
+    "GOLD (0x00401ea0) and GOLDDETL (0x00401ce0) build the same body, status RELOC."
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "id": "voice-start",
+  "title": "sb_StartVoice start sequence",
+  "level": 3,
+  "parent": "voice-playback",
+  "subsystem": "audio",
+  "kind": "sequence",
+  "summary": "sb_StartVoice makes sure the sample payload is loaded, picks the variation, selects the decoder by the entry type, hands the data to the sample handle, applies volume, pan and loop settings and starts the sample. Any failed step returns -1.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/sb_StartVoice.c",
+      "function": "sb_StartVoice",
+      "module": "GOLDTL",
+      "va": "0x00423670",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_InitializeVoicePlayback.c",
+      "function": "sb_InitializeVoicePlayback",
+      "module": "GOLD",
+      "va": "0x00427110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "driver",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The output device for sound effects is open (sb_WaveDriver)."
+    },
+    {
+      "name": "loaded",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sound data is already in memory (sample->loaded_payload)."
+    },
+    {
+      "name": "bank",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_FindSampleBank found the bank of the sample."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sound data could be read from the sample bank when it was not in memory."
+    },
+    {
+      "name": "sample_type",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "1": "single sample",
+        "2": "variation group"
+      },
+      "doc": "Whether the sound is one recording or a group of variations, one of which is drawn."
+    },
+    {
+      "name": "fixed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "playback_flags & 4: use voice->priority as variation index."
+    },
+    {
+      "name": "entry_type",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "1": ".wav",
+        "2": ".mp3"
+      },
+      "doc": "File format of the chosen recording, which decides the decoder."
+    },
+    {
+      "name": "data_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sample handle accepted the sound data."
+    },
+    {
+      "name": "fade_in",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The caller wants the sound to swell up instead of starting at full loudness."
+    },
+    {
+      "name": "loop_limit",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Loop setting the caller asks for (loopLimit argument)."
+    },
+    {
+      "name": "random_variation",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The variation was drawn with rand() % count."
+    },
+    {
+      "name": "ext",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": ".wav",
+        "2": ".mp3"
+      },
+      "doc": "Decoder hint passed to msx_SetSampleData."
+    },
+    {
+      "name": "flag_fade_in",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The voice is marked as fading in (playback flag bit 1)."
+    },
+    {
+      "name": "repeat_interval",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "voice->repeat_interval after the call."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller; -1 means the sound does not play."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "sb_StartVoice(voice, fadeIn, loopLimit)",
+      "doc": "The game plays a sound on a voice it has prepared."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No start is in progress for the voice."
+    },
+    {
+      "id": "load",
+      "label": "Ensure payload",
+      "kind": "choice",
+      "doc": "The sound data of the sample must be in memory before it can play."
+    },
+    {
+      "id": "pick",
+      "label": "Pick entry",
+      "kind": "choice",
+      "doc": "A sample is either one recording or a group of variations, for example several takes of the same spoken line."
+    },
+    {
+      "id": "decoder",
+      "label": "Select decoder",
+      "kind": "choice",
+      "doc": "The chosen recording is stored as WAV or MP3, and the player needs to know which."
+    },
+    {
+      "id": "data",
+      "label": "Set sample data",
+      "kind": "choice",
+      "doc": "The recording is handed to the playback handle."
+    },
+    {
+      "id": "volume",
+      "label": "Volume and fade",
+      "kind": "choice",
+      "doc": "The starting loudness is set: silent for a fade in, the voice's loudness otherwise. Pan is applied."
+    },
+    {
+      "id": "loop",
+      "label": "Loop setup",
+      "kind": "choice",
+      "doc": "The voice is set either to repeat by timer or to loop as many times as its loop count says."
+    },
+    {
+      "id": "started",
+      "label": "Sample started",
+      "doc": "The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag bit 8 is cleared, msx_StartSample is called."
+    },
+    {
+      "id": "failed",
+      "label": "Returned -1",
+      "doc": "The sound could not be started. Nothing is heard."
+    },
+    {
+      "id": "no-driver",
+      "label": "No driver, returned 0",
+      "doc": "Sound is disabled (no sample driver). The call reports success without playing anything."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "load",
+      "event": "call",
+      "guard": "driver",
+      "actions": [
+        "random_variation = 0",
+        "ext = 0",
+        "flag_fade_in = 0",
+        "result = 0"
+      ],
+      "src": "sb_StartVoice.c:32",
+      "doc": "Sound is available, so the start sequence begins."
+    },
+    {
+      "from": "*",
+      "to": "no-driver",
+      "event": "call",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "sb_StartVoice.c:28",
+      "doc": "The game runs without a sample driver. Nothing is played."
+    },
+    {
+      "from": "load",
+      "to": "pick",
+      "guard": "loaded",
+      "src": "sb_StartVoice.c:43",
+      "doc": "The sound data is already in memory."
+    },
+    {
+      "from": "load",
+      "to": "failed",
+      "guard": "!bank",
+      "actions": [
+        "result = -1"
+      ],
+      "calls": [
+        "sb_FindSampleBank"
+      ],
+      "src": "sb_StartVoice.c:38",
+      "doc": "The sample belongs to no loaded sample bank, so its data cannot be fetched."
+    },
+    {
+      "from": "load",
+      "to": "failed",
+      "guard": "!load_ok",
+      "actions": [
+        "result = -1"
+      ],
+      "calls": [
+        "sb_LoadEntry"
+      ],
+      "doc": "The result of sb_LoadEntry is returned as is.",
+      "src": "sb_StartVoice.c:35"
+    },
+    {
+      "from": "load",
+      "to": "pick",
+      "calls": [
+        "sb_FindSampleBank",
+        "sb_LoadEntry"
+      ],
+      "src": "sb_StartVoice.c:35",
+      "doc": "The sound data was not in memory and is loaded from its sample bank file now."
+    },
+    {
+      "from": "pick",
+      "to": "decoder",
+      "guard": "sample_type == 1",
+      "src": "sb_StartVoice.c:45",
+      "doc": "The sample is a single recording. That recording is used."
+    },
+    {
+      "from": "pick",
+      "to": "decoder",
+      "guard": "sample_type == 2 && fixed",
+      "src": "sb_StartVoice.c:50",
+      "doc": "The caller fixed which variation to play (prioritised voice). The index comes from the voice's priority field."
+    },
+    {
+      "from": "pick",
+      "to": "decoder",
+      "guard": "sample_type == 2",
+      "actions": [
+        "random_variation = 1"
+      ],
+      "calls": [
+        "rand"
+      ],
+      "src": "sb_StartVoice.c:53",
+      "doc": "One variation of the group is picked at random so repeated sounds do not all sound the same."
+    },
+    {
+      "from": "pick",
+      "to": "failed",
+      "actions": [
+        "result = -1"
+      ],
+      "src": "sb_StartVoice.c:58",
+      "doc": "The sample record has an unknown kind. The start is aborted."
+    },
+    {
+      "from": "decoder",
+      "to": "data",
+      "guard": "entry_type == 1",
+      "actions": [
+        "ext = 1"
+      ],
+      "src": "sb_StartVoice.c:63",
+      "doc": "The recording is a WAV file."
+    },
+    {
+      "from": "decoder",
+      "to": "data",
+      "guard": "entry_type == 2",
+      "actions": [
+        "ext = 2"
+      ],
+      "src": "sb_StartVoice.c:66",
+      "doc": "The recording is an MP3 file."
+    },
+    {
+      "from": "decoder",
+      "to": "failed",
+      "actions": [
+        "result = -1"
+      ],
+      "src": "sb_StartVoice.c:69",
+      "doc": "The recording has an unknown format. The start is aborted."
+    },
+    {
+      "from": "data",
+      "to": "failed",
+      "guard": "!data_ok",
+      "actions": [
+        "result = -1"
+      ],
+      "calls": [
+        "msx_SetSampleData"
+      ],
+      "src": "sb_StartVoice.c:78",
+      "doc": "The sound library rejected the data. The start is aborted."
+    },
+    {
+      "from": "data",
+      "to": "volume",
+      "calls": [
+        "msx_SetSampleData"
+      ],
+      "src": "sb_StartVoice.c:81",
+      "doc": "The data was accepted. Loudness and pan are set next."
+    },
+    {
+      "from": "volume",
+      "to": "loop",
+      "guard": "fade_in",
+      "actions": [
+        "flag_fade_in = 1"
+      ],
+      "calls": [
+        "msx_SetSampleVolume",
+        "msx_SetSamplePan"
+      ],
+      "doc": "The sound begins silently and will swell up. fade_start_tick = now, volume 0.",
+      "src": "sb_StartVoice.c:83"
+    },
+    {
+      "from": "volume",
+      "to": "loop",
+      "calls": [
+        "msx_SetSampleVolume",
+        "msx_SetSamplePan"
+      ],
+      "src": "sb_StartVoice.c:87",
+      "doc": "No fade in was asked for. The sound will start at the voice's loudness."
+    },
+    {
+      "from": "loop",
+      "to": "started",
+      "guard": "!fixed && loop_limit != 0",
+      "actions": [
+        "repeat_interval = loop_limit"
+      ],
+      "calls": [
+        "msx_SetSampleLoopCount",
+        "msx_StartSample"
+      ],
+      "doc": "Sample loop count 1, repeat_start_tick 0. The repeat is done by sb_UpdateVoices.",
+      "src": "sb_StartVoice.c:93"
+    },
+    {
+      "from": "loop",
+      "to": "started",
+      "actions": [
+        "repeat_interval = 0"
+      ],
+      "calls": [
+        "msx_SetSampleLoopCount",
+        "msx_StartSample"
+      ],
+      "doc": "The sound is given the number of repetitions stored in the voice. Sample loop count = voice->loop_count.",
+      "src": "sb_StartVoice.c:97"
+    }
+  ],
+  "notes": [
+    "sb_InitializeVoicePlayback is the GOLD build's copy of this function (GOLD 0x00427110, status SIZE_MISMATCH). Its C body has the same steps with goto exits. The GOLD native code was not disassembled; the machine is sourced from the RELOC matched GOLDTL sb_StartVoice."
+  ]
+}

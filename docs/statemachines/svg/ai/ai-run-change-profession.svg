@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 307" width="513" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-change-profession" data-body="0 74 513 233">
+<title id="t">Run: change profession</title><desc id="d">Executes method 0x34: the character builds a business of a new trade and switches to it. On success its level is set from the order, it gains 8 action points and bit 0x1000000 of f_1c8 is set.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="513" height="307" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ai · 3 states · 2 transitions</text>
+<text class="fa-title" x="24" y="53">Run: change profession</text>
+<line class="fa-rule" x1="24" y1="66" x2="240.5" y2="66"/><line class="fa-rule" x1="272.5" y1="66" x2="489" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="256.5" cy="66.0" r="7"/><circle cx="256.5" cy="66.0" r="2.4"/><line x1="263.5" y1="66.0" x2="266.5" y2="66.0"/><line x1="261.4" y1="70.9" x2="263.6" y2="73.1"/><line x1="256.5" y1="73.0" x2="256.5" y2="76.0"/><line x1="251.6" y1="70.9" x2="249.4" y2="73.1"/><line x1="249.5" y1="66.0" x2="246.5" y2="66.0"/><line x1="251.6" y1="61.1" x2="249.4" y2="58.9"/><line x1="256.5" y1="59.0" x2="256.5" y2="56.0"/><line x1="261.4" y1="61.1" x2="263.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M108.0,113.0 C130.0,113.0 167.0,113.0 204.0,113.0 C241.0,113.0 278.0,113.0 300.0,113.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,113.0 C130.0,113.0 167.0,113.0 204.0,113.0 C241.0,113.0 278.0,113.0 300.0,113.0"/>
+<rect class="fa-lbg" x="152.0" y="88.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="204.0" y="102.0" text-anchor="middle">run</text>
+<text class="fa-gd" x="204.0" y="116.0" text-anchor="middle">[built]</text>
+<text class="fa-ac" x="204.0" y="130.0" text-anchor="middle">/ ret = 0x34 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M108.0,123.0 C130.0,169.0 141.0,169.0 155.2,169.0 C169.3,169.0 186.7,169.0 204.0,169.0 C221.3,169.0 238.7,169.0 252.8,169.0 C267.0,169.0 278.0,169.0 300.0,187.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,123.0 C130.0,169.0 141.0,169.0 155.2,169.0 C169.3,169.0 186.7,169.0 204.0,169.0 C221.3,169.0 238.7,169.0 252.8,169.0 C267.0,169.0 278.0,169.0 300.0,187.0"/>
+<rect class="fa-lbg" x="161.5" y="151.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="204.0" y="165.0" text-anchor="middle">run</text>
+<text class="fa-ac" x="204.0" y="179.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<circle class="fa-dot" cx="32" cy="46" r="6"/>
+<g class="fa-any"><rect x="24" y="103" width="84" height="30" rx="15"/><text x="66" y="122" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="24" width="252" height="44" rx="22"/>
+<text x="210" y="51" text-anchor="middle">Order stored, not executed</text>
+</g>
+<g class="fa-state" data-id="changed">
+<rect x="300" y="91" width="189" height="44" rx="22"/>
+<text x="394.5" y="118" text-anchor="middle">Profession changed</text>
+</g>
+<g class="fa-state" data-id="rejected">
+<rect x="300" y="165" width="111" height="44" rx="22"/>
+<text x="355.5" y="192" text-anchor="middle">Rejected</text>
+</g>
+</g></svg>

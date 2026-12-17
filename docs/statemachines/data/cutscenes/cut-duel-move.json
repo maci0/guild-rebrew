@@ -1,0 +1,322 @@
+{
+  "id": "cut-duel-move",
+  "title": "Action of one duellist",
+  "level": 3,
+  "parent": "cut-duel",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Plays the action one duellist chose for the round. A taunt that works spoils the aim of the opponent, a dodge that works softens the next hit.",
+  "stateVar": "d[0x94]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_PlayDuelIntroMove.c",
+      "function": "cut_PlayDuelIntroMove",
+      "module": "GOLDTL",
+      "va": "0x004e0210",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_ResolveDuelShot.c",
+      "function": "cut_ResolveDuelShot",
+      "module": "GOLDTL",
+      "va": "0x004dff50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "choice",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "2": "taunt",
+        "3": "dodge",
+        "4": "shoot"
+      },
+      "doc": "Action chosen for this round."
+    },
+    {
+      "name": "over",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The duel has already been decided."
+    },
+    {
+      "name": "success",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The skill check went well: skill 2 for dodging, skill 4 against skill 4 for taunting, skill 3 for shooting."
+    },
+    {
+      "name": "opp_dodges",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The opponent dodged successfully in this round."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 29,
+      "doc": "Random part of the damage."
+    },
+    {
+      "name": "downs",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The hit is too much for the opponent."
+    },
+    {
+      "name": "taunted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The opponent is irritated and aims worse (two thirds of his chance)."
+    },
+    {
+      "name": "dodged",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The duellist is harder to hit seriously."
+    },
+    {
+      "name": "damage",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Share of the full health the shot takes, in percent."
+    },
+    {
+      "name": "finished",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The duel is decided."
+    }
+  ],
+  "events": [
+    {
+      "id": "play",
+      "label": "Action begins",
+      "doc": "It is the turn of this duellist."
+    },
+    {
+      "id": "shot",
+      "label": "Shot fired",
+      "doc": "The pistol goes off."
+    },
+    {
+      "id": "end",
+      "label": "Action over",
+      "doc": "The short pause after the action has passed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting",
+      "doc": "The duellist waits for his turn."
+    },
+    {
+      "id": "route",
+      "label": "What did he choose?",
+      "kind": "choice",
+      "doc": "The choice decides."
+    },
+    {
+      "id": "aim",
+      "label": "Aiming",
+      "value": "4",
+      "doc": "He raises the pistol."
+    },
+    {
+      "id": "taunt",
+      "label": "Taunting",
+      "value": "2",
+      "doc": "He makes fun of his opponent."
+    },
+    {
+      "id": "dodge",
+      "label": "Dodging",
+      "value": "3",
+      "doc": "He keeps moving to be a bad target."
+    },
+    {
+      "id": "hit-check",
+      "label": "Hit or miss",
+      "kind": "choice",
+      "doc": "The bullet flies."
+    },
+    {
+      "id": "pause",
+      "label": "Pause",
+      "doc": "Both look at the result."
+    },
+    {
+      "id": "done",
+      "label": "Action finished",
+      "kind": "final",
+      "doc": "The other duellist may follow."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "done",
+      "event": "play",
+      "guard": "over",
+      "src": "cut_PlayDuelIntroMove.c:43",
+      "doc": "The duel is already over, so nothing happens."
+    },
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "play",
+      "calls": [
+        "gm_FindPlayerById"
+      ],
+      "src": "cut_PlayDuelIntroMove.c:47",
+      "doc": "The duellist acts."
+    },
+    {
+      "from": "route",
+      "to": "aim",
+      "guard": "choice == 4",
+      "calls": [
+        "ch_CreateQueuedAction"
+      ],
+      "src": "cut_PlayDuelIntroMove.c:55",
+      "doc": "He wants to end it."
+    },
+    {
+      "from": "route",
+      "to": "dodge",
+      "guard": "choice == 3 && success",
+      "actions": [
+        "dodged = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill"
+      ],
+      "src": "cut_PlayDuelIntroMove.c:71",
+      "doc": "He avoids the next bullet."
+    },
+    {
+      "from": "route",
+      "to": "dodge",
+      "guard": "choice == 3",
+      "src": "cut_PlayDuelIntroMove.c:78",
+      "doc": "He moves clumsily and gains nothing."
+    },
+    {
+      "from": "route",
+      "to": "taunt",
+      "guard": "choice == 2 && success",
+      "actions": [
+        "taunted = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill"
+      ],
+      "src": "cut_PlayDuelIntroMove.c:108",
+      "doc": "The insult hits home and the opponent trembles with rage."
+    },
+    {
+      "from": "route",
+      "to": "taunt",
+      "guard": "choice == 2",
+      "src": "cut_PlayDuelIntroMove.c:115",
+      "doc": "The opponent only laughs."
+    },
+    {
+      "from": "route",
+      "to": "pause",
+      "src": "cut_PlayDuelIntroMove.c:126",
+      "doc": "He made no choice and stands still."
+    },
+    {
+      "from": "aim",
+      "to": "hit-check",
+      "event": "shot",
+      "calls": [
+        "cut_ResolveDuelShot"
+      ],
+      "src": "cut_ResolveDuelShot.c:56",
+      "doc": "He pulls the trigger."
+    },
+    {
+      "from": "hit-check",
+      "to": "pause",
+      "guard": "success && downs",
+      "actions": [
+        "damage = opp_dodges ? 5 + roll / 2 : 15 + roll",
+        "finished = 1"
+      ],
+      "calls": [
+        "gm_CheckDuelKnockout"
+      ],
+      "src": "cut_ResolveDuelShot.c:117",
+      "doc": "The hit decides the duel."
+    },
+    {
+      "from": "hit-check",
+      "to": "pause",
+      "guard": "success",
+      "actions": [
+        "damage = opp_dodges ? 5 + roll / 2 : 15 + roll"
+      ],
+      "calls": [
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "src": "cut_ResolveDuelShot.c:104",
+      "doc": "The opponent is wounded and staggers."
+    },
+    {
+      "from": "hit-check",
+      "to": "pause",
+      "calls": [
+        "ch_QueuePlayAnimation"
+      ],
+      "src": "cut_ResolveDuelShot.c:109",
+      "doc": "The bullet misses."
+    },
+    {
+      "from": "taunt",
+      "to": "pause",
+      "event": "end",
+      "src": "cut_PlayDuelIntroMove.c:126",
+      "doc": "The words have been said."
+    },
+    {
+      "from": "dodge",
+      "to": "pause",
+      "event": "end",
+      "src": "cut_PlayDuelIntroMove.c:126",
+      "doc": "He stands still again."
+    },
+    {
+      "from": "pause",
+      "to": "done",
+      "event": "end",
+      "src": "cut_PlayDuelIntroMove.c:126",
+      "doc": "Four ticks later the next action may begin."
+    }
+  ],
+  "notes": [
+    "The chance to hit is 80 percent of skill 3. Special object 0x16f multiplies it by 1.5 and a taunt by 0.66. Special object 0x2b5 cuts the damage by a quarter (cut_ResolveDuelShot.c:49 to 67).",
+    "A dodge reduces the random damage to 5 to 19 instead of 15 to 44; the model halves the roll to show this."
+  ]
+}

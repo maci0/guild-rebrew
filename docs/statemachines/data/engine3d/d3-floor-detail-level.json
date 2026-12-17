@@ -1,0 +1,260 @@
+{
+  "id": "d3-floor-detail-level",
+  "title": "Terrain mesh detail step",
+  "level": 2,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4. The main view follows the terrain detail option, except that small 64 cell floors and wide city maps always use the finest mesh. Secondary render contexts never use step 4.",
+  "stateVar": "floor->renderFlags bits 2..4, d3_FloorDetailStep",
+  "sources": [
+    {
+      "function": "d3_UpdateSceneDetailLevel",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c",
+      "module": "GOLDTL",
+      "va": "0x00516de0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The floor pointer passed in is not null."
+    },
+    {
+      "name": "main_ctx",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CurrentContextIndex is 0: the main 3D view."
+    },
+    {
+      "name": "small_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first int of the floor is 0x40 (a 64 cell floor)."
+    },
+    {
+      "name": "wide_map",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CityMapWidth is at least 0x780 (1920)."
+    },
+    {
+      "name": "setting",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "option that selects step 4",
+        "1": "option that selects step 2",
+        "2": "option that selects step 1"
+      },
+      "doc": "d3_TerrainDetailSetting, the terrain detail option."
+    },
+    {
+      "name": "force",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument: rebuild even if the mode did not change."
+    },
+    {
+      "name": "step",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "every cell",
+        "2": "every second cell",
+        "4": "every fourth cell"
+      },
+      "doc": "Grid step handed to the floor (unit)."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "step 1",
+        "2": "step 2",
+        "4": "step 4"
+      },
+      "doc": "Bits 2 to 4 of floor renderFlags."
+    },
+    {
+      "name": "old",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Mode before the call."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateSceneDetailLevel(floor, force)",
+      "doc": "Called when the view or the detail option may have changed."
+    }
+  ],
+  "initial": "step-1",
+  "states": [
+    {
+      "id": "pick",
+      "label": "Pick step",
+      "doc": "The context, the floor size and the option decide the mesh step.",
+      "kind": "choice"
+    },
+    {
+      "id": "apply",
+      "label": "Apply if changed",
+      "doc": "The floor mesh is only rebuilt when the mode really changed or the caller forces it.",
+      "kind": "choice"
+    },
+    {
+      "id": "step-1",
+      "label": "Step 1, full mesh",
+      "value": "mode bits = 1",
+      "doc": "Every terrain cell is drawn. The ground looks smoothest."
+    },
+    {
+      "id": "step-2",
+      "label": "Step 2, half mesh",
+      "value": "mode bits = 2",
+      "doc": "Every second cell is drawn."
+    },
+    {
+      "id": "step-4",
+      "label": "Step 4, quarter mesh",
+      "value": "mode bits = 4",
+      "doc": "Every fourth cell is drawn. The coarsest and cheapest terrain."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "pick",
+      "event": "update",
+      "guard": "has_floor",
+      "actions": [
+        "old = mode"
+      ],
+      "doc": "The current mode is remembered and a new one is chosen.",
+      "src": "d3_UpdateSceneDetailLevel.c:100"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "guard": "main_ctx && (small_floor || wide_map)",
+      "actions": [
+        "mode = 1",
+        "step = 1"
+      ],
+      "doc": "Small floors and wide city maps always get the full mesh, whatever the option says.",
+      "src": "d3_UpdateSceneDetailLevel.c:103"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "guard": "main_ctx && setting == 0",
+      "actions": [
+        "mode = 4",
+        "step = 4"
+      ],
+      "doc": "Option value 0 selects the coarsest mesh.",
+      "src": "d3_UpdateSceneDetailLevel.c:115"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "guard": "main_ctx && setting == 1",
+      "actions": [
+        "mode = 2",
+        "step = 2"
+      ],
+      "doc": "Option value 1 selects the half mesh.",
+      "src": "d3_UpdateSceneDetailLevel.c:121"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "guard": "main_ctx && setting == 2",
+      "actions": [
+        "mode = 1",
+        "step = 1"
+      ],
+      "doc": "Option value 2 selects the full mesh.",
+      "src": "d3_UpdateSceneDetailLevel.c:127"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "guard": "main_ctx",
+      "doc": "Any other option value leaves the mode as it was.",
+      "src": "d3_UpdateSceneDetailLevel.c:102"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "guard": "setting == 2",
+      "actions": [
+        "mode = 1",
+        "step = 1"
+      ],
+      "doc": "A secondary view uses the full mesh only at option value 2. d3_FloorDetailStep is not written on this path.",
+      "src": "d3_UpdateSceneDetailLevel.c:135"
+    },
+    {
+      "from": "pick",
+      "to": "apply",
+      "actions": [
+        "mode = 2",
+        "step = 2"
+      ],
+      "doc": "A secondary view otherwise uses the half mesh and never the quarter mesh.",
+      "src": "d3_UpdateSceneDetailLevel.c:140"
+    },
+    {
+      "from": "apply",
+      "to": "step-1",
+      "guard": "mode == 1",
+      "calls": [
+        "d3_SetFloorDetailLevel"
+      ],
+      "doc": "The floor is in full mesh mode. d3_SetFloorDetailLevel(floor, step >> 1, 1) runs only if the mode changed or force is set.",
+      "src": "d3_UpdateSceneDetailLevel.c:146"
+    },
+    {
+      "from": "apply",
+      "to": "step-2",
+      "guard": "mode == 2",
+      "calls": [
+        "d3_SetFloorDetailLevel"
+      ],
+      "doc": "The floor is in half mesh mode. The rebuild call runs only if the mode changed or force is set.",
+      "src": "d3_UpdateSceneDetailLevel.c:146"
+    },
+    {
+      "from": "apply",
+      "to": "step-4",
+      "calls": [
+        "d3_SetFloorDetailLevel"
+      ],
+      "doc": "The floor is in quarter mesh mode. The rebuild call runs only if the mode changed or force is set.",
+      "src": "d3_UpdateSceneDetailLevel.c:146"
+    }
+  ],
+  "notes": [
+    "Which option label (low, medium, high) the player sees for setting 0, 1, 2 is not in this file. The code makes 0 the coarsest and 2 the finest mesh.",
+    "Gold 0x005135c0 has the same decisions and also sets the floor tile texture resolution: 0x80 at step 4, else 0x40 (d3_SetFloorTextureResolution), and calls d3_SetFloorRenderMode instead.",
+    "The initial state step-1 is a placeholder. The real initial mode comes from the loaded floor."
+  ]
+}

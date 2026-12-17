@@ -1,0 +1,208 @@
+{
+ "id": "ui-d2-choose-mission-dialog",
+ "title": "New game: mission list",
+ "level": 4,
+ "parent": "ui-d2-choose-history-dialog",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Radio list of the free game and the missions. Accept on a mission calls d2_ChooseMission; the dialog closes once a result other than 0xff exists.",
+ "sources": [
+  {
+   "function": "d2_RunChooseMissionDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialog.c",
+   "module": "GOLDTL",
+   "va": "0x004b41b0",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "option",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 6,
+   "doc": "List item under d2_CurrentElementId: 0 free game, 1 to 5 missions, 6 the extra item shown with more than one player."
+  },
+  {
+   "name": "mission_ret",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "doc": "d2_ChooseMission result. 0xff means the player backed out."
+  },
+  {
+   "name": "mission_index",
+   "role": "output",
+   "type": "int",
+   "init": -1,
+   "doc": "gm_SelectedMissionIndex."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value. 0xff means cancelled."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseMissionDialog()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept (action 2)",
+   "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+  },
+  {
+   "id": "click-cancel",
+   "label": "Cancel (action 1)",
+   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+  },
+  {
+   "id": "key-esc",
+   "label": "Esc (scancode 1)",
+   "doc": "The player presses Esc."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "open",
+   "label": "List shown",
+   "doc": "Form Menu\\CHOOSEHISTORY with texts 0x1ac5 and 0x1ac7 to 0x1acc."
+  },
+  {
+   "id": "c-pick",
+   "label": "Which item?",
+   "kind": "choice",
+   "doc": "Looks at which list entry was confirmed."
+  },
+  {
+   "id": "chosen",
+   "label": "Returned a mission result",
+   "kind": "final",
+   "doc": "A free game or a mission is selected."
+  },
+  {
+   "id": "cancelled",
+   "label": "Returned 0xff",
+   "kind": "final",
+   "doc": "The player went back without choosing."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_CreateRadioGroup",
+    "d2_AddToRadioGroup"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseMissionDialog.c:42"
+  },
+  {
+   "from": "open",
+   "to": "c-pick",
+   "event": "click-accept",
+   "doc": "The player confirms the highlighted entry.",
+   "src": "d2_RunChooseMissionDialog.c:64"
+  },
+  {
+   "from": "c-pick",
+   "to": "chosen",
+   "guard": "option == 0",
+   "actions": [
+    "mission_index = -1",
+    "ret = 0"
+   ],
+   "doc": "The player chose the free game without a mission.",
+   "src": "d2_RunChooseMissionDialog.c:66"
+  },
+  {
+   "from": "c-pick",
+   "to": "chosen",
+   "guard": "mission_ret != 0xff",
+   "actions": [
+    "mission_index = option - 1",
+    "ret = mission_ret"
+   ],
+   "calls": [
+    "d2_SelectRadioGroup",
+    "d2_ChooseMission"
+   ],
+   "doc": "The player chose a mission and confirmed its description.",
+   "src": "d2_RunChooseMissionDialog.c:90"
+  },
+  {
+   "from": "c-pick",
+   "to": "open",
+   "actions": [
+    "mission_index = option - 1",
+    "ret = 0xff"
+   ],
+   "calls": [
+    "d2_ChooseMission"
+   ],
+   "doc": "The mission dialog was left without a choice; the list stays open.",
+   "src": "d2_RunChooseMissionDialog.c:92"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "click-cancel",
+   "actions": [
+    "ret = 0xff"
+   ],
+   "doc": "The player presses the cancel button.",
+   "src": "d2_RunChooseMissionDialog.c:60"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "key-esc",
+   "actions": [
+    "ret = 0xff"
+   ],
+   "doc": "The player presses Esc to leave the dialog.",
+   "src": "d2_RunChooseMissionDialog.c:60"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "right-click",
+   "actions": [
+    "ret = 0xff"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChooseMissionDialog.c:60"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The loop passes main_LoopFlags unchanged to main_RunFrameLoop.",
+  "The file also holds 63138 bytes of layout padding data after the function; it is not code.",
+  "d2_RunChooseHistoryLevelDialog registers this function's address as its frame loop key."
+ ]
+}

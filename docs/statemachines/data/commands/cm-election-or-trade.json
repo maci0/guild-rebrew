@@ -1,0 +1,208 @@
+{
+  "id": "cm-election-or-trade",
+  "title": "Object 0x12c slot commands (command 0x53)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Command 0x53 works on a building's object of prototype 0x12c, which has three id slots and a year. Code 'cler' empties the slots when more than one year has passed. Code 'buy ' empties the one slot that holds a given id.",
+  "sources": [
+    {
+      "function": "cm_ExElectionOrTrade",
+      "module": "SERVER",
+      "va": "0x1000fc10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ChkElectionOrTrade",
+      "module": "SERVER",
+      "va": "0x1000d060",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "code",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "'cler' 0x636c6572",
+        "1": "'buy ' 0x62757920",
+        "2": "other"
+      },
+      "doc": "Action code at +0x10."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building at +0x18 and its object 0x12c exist."
+    },
+    {
+      "name": "buyer_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "'buy ' only: entity at +0x14 exists."
+    },
+    {
+      "name": "years",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 50,
+      "doc": "gm_CurrentYear minus the object's year at +0x28."
+    },
+    {
+      "name": "slot_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "'buy ' only: one of the three slots equals the id at +0x1c."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Handler return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No command 0x53 is being handled."
+    },
+    {
+      "id": "cleared",
+      "label": "'cler': three slots set to -1",
+      "doc": "All three entries of the object are emptied and its year is reset. What the entries stand for is unknown. The year is set to gm_CurrentYear - 1."
+    },
+    {
+      "id": "bought",
+      "label": "'buy ': matching slot set to -1",
+      "doc": "The entry that held the given id is emptied, as if it had been bought out. The game meaning is unknown."
+    },
+    {
+      "id": "passed",
+      "label": "Other code: nothing changed, status 1",
+      "doc": "An unknown code is accepted without effect."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns 1, status 2",
+      "doc": "The preconditions do not hold. Nothing changes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "cleared",
+      "event": "exec",
+      "guard": "code == 0 && found && years > 1",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "command.c:7189",
+      "doc": "A clear is requested and more than one game year has passed since the last one."
+    },
+    {
+      "from": "idle",
+      "to": "rejected",
+      "event": "exec",
+      "guard": "code == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7195",
+      "doc": "A clear is requested too early, or the object is missing."
+    },
+    {
+      "from": "idle",
+      "to": "bought",
+      "event": "exec",
+      "guard": "code == 1 && buyer_ok && found && slot_match",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "command.c:7221",
+      "doc": "A buy is requested for an id that is listed."
+    },
+    {
+      "from": "idle",
+      "to": "rejected",
+      "event": "exec",
+      "guard": "code == 1",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7219",
+      "doc": "A buy is requested but the buyer, the object or the entry is missing."
+    },
+    {
+      "from": "idle",
+      "to": "passed",
+      "event": "exec",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "command.c:7224",
+      "doc": "The code is neither clear nor buy."
+    },
+    {
+      "from": "cleared",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:7227",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "bought",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:7227",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "passed",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:7227",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:7195",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "The group check cm_ChkElectionOrTrade (command.c:2823) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the object's year at a different offset expression than the handler (command.c:2833 against command.c:7188); both are quoted as written.",
+    "The check queries prototype 300 and the handler 0x12c, the same number.",
+    "The names 'election' and 'trade' are inherited. What object 0x12c represents in the game was not traced, so states are labelled by their effect.",
+    "Client handler: cm_ClientExElectionOrTrade in cm_election_trade_commands.c (GOLDTL 0x004ccf10), not read for this slice."
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "abbitte-action",
+  "title": "Abbitte action",
+  "level": 4,
+  "parent": "privilege-request",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "Abbitte (apology) clears recorded Straftaten (crimes) against the actor for a chosen number of points. NPCs apply it at once from the request. The local player picks 1 to 9 on a slider in a modal dialog.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c",
+      "function": "gm_HandleAbbitte",
+      "module": "GOLDTL",
+      "va": "0x005d8e30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_local",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity kind byte +2 equals 6 (local player)."
+    },
+    {
+      "name": "ap",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 20,
+      "doc": "Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action."
+    },
+    {
+      "name": "result",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Local result variable."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    },
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 12,
+      "doc": "Action points to spend: request field +4 for NPCs, slider value for the player."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "gm_HandleAbbitte(entity, request)",
+      "doc": "The Abbitte privilege handler runs the action."
+    },
+    {
+      "id": "ok",
+      "label": "OK button",
+      "doc": "The player confirms the dialog."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button",
+      "doc": "The player presses cancel."
+    },
+    {
+      "id": "right-click",
+      "label": "right mouse button released",
+      "doc": "The game treats a right click as closing the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The action has not been started."
+    },
+    {
+      "id": "branch",
+      "label": "NPC or player",
+      "doc": "AI persons act at once from the request data. The human player is asked through the interface.",
+      "kind": "choice"
+    },
+    {
+      "id": "dialog",
+      "label": "Modal dialog open",
+      "doc": "The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set."
+    },
+    {
+      "id": "closed",
+      "label": "Dialog closing",
+      "doc": "The player closed the form. The result is passed on.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action function has returned to the privilege handler.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "branch",
+      "event": "start",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "An office holder starts an Abbitte (apology).",
+      "src": "gm_HandleAbbitte.c:25"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_local && (amount < 1 || amount > 9 || amount > ap)",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The AI asked for fewer than 1, more than 9, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "src": "gm_HandleAbbitte.c:39"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_local",
+      "actions": [
+        "ap -= amount",
+        "ret = 0"
+      ],
+      "calls": [
+        "gs_ClearTargetStraftaten",
+        "cm_RequestModifyHealth"
+      ],
+      "doc": "The AI person apologises: crimes recorded against the person are cleared according to the points spent.",
+      "src": "gm_HandleAbbitte.c:42"
+    },
+    {
+      "from": "branch",
+      "to": "dialog",
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetElementValue"
+      ],
+      "doc": "The player sees the Abbitte form (privillegien\\abbitte) with a slider from 1 to 9 action points.",
+      "src": "gm_HandleAbbitte.c:47"
+    },
+    {
+      "from": "dialog",
+      "to": "closed",
+      "event": "ok",
+      "guard": "blocker_ok",
+      "actions": [
+        "ap -= amount",
+        "result = 1"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "gs_ClearTargetStraftaten",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player confirms: the chosen points are spent, crimes recorded against the player are cleared and a message box reports the result.",
+      "src": "gm_HandleAbbitte.c:59"
+    },
+    {
+      "from": "dialog",
+      "to": "closed",
+      "event": "cancel",
+      "doc": "The player backs out with the cancel button. Nothing is spent.",
+      "src": "gm_HandleAbbitte.c:69"
+    },
+    {
+      "from": "dialog",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "A right click closes the dialog like cancel. Nothing is spent.",
+      "src": "gm_HandleAbbitte.c:73"
+    },
+    {
+      "from": "closed",
+      "to": "done",
+      "actions": [
+        "ret = result"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
+      "src": "gm_HandleAbbitte.c:77"
+    }
+  ],
+  "notes": [
+    "OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte.c:61).",
+    "How many Straftaten one point clears is decided inside gs_ClearTargetStraftaten, which was not read."
+  ]
+}

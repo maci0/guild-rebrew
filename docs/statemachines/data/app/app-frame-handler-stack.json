@@ -1,0 +1,318 @@
+{
+  "id": "app-frame-handler-stack",
+  "title": "Frame handler stack and loop unwinding",
+  "level": 3,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "Every modal loop passes its own function address to main_RunFrameLoop. The addresses are kept on a stack (main_FrameHandlerStack, 8 bytes per level, depth main_FrameLoopDepth). d2_DialogCloseRequested holds the number of levels that must still unwind: while it is positive each frame call from the top handler pops one level and returns 0, so that loop ends.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_ExitToFrameHandler.c",
+      "function": "main_ExitToFrameHandler",
+      "module": "GOLDTL",
+      "va": "0x005356b0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_ExitToGameLoop.c",
+      "function": "main_ExitToGameLoop",
+      "module": "GOLDTL",
+      "va": "0x004b5b20",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "levels",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Levels between the stack top and the handler named in main_ExitToFrameHandler."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A new handler address is already somewhere on the stack."
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 127,
+      "doc": "main_FrameLoopDepth (0x774650)."
+    },
+    {
+      "name": "close_req",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "exit_game_loop",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitGameLoopFlag."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value of main_RunFrameLoop."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame-top",
+      "label": "Frame call from the top handler",
+      "doc": "The frame loop is entered by the handler that is on top of the stack, the screen or dialog the player currently uses."
+    },
+    {
+      "id": "frame-new",
+      "label": "Frame call from a new handler",
+      "doc": "A nested modal loop makes its first call."
+    },
+    {
+      "id": "frame-none",
+      "label": "Frame call without handler",
+      "doc": "handler_fn == 0, used by fades and loading."
+    },
+    {
+      "id": "exit-to-handler",
+      "label": "main_ExitToFrameHandler(fn)",
+      "doc": "Code asks to close nested dialogs until the named handler is on top again."
+    },
+    {
+      "id": "exit-to-game-loop",
+      "label": "main_ExitToGameLoop()",
+      "doc": "Code asks to close every nested screen and return to the round loop."
+    },
+    {
+      "id": "close-one",
+      "label": "Close the top loop",
+      "doc": "d2_DialogCloseRequested = 1, written by dialogs and by main_RunFrameLoop itself."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Running",
+      "value": "0",
+      "doc": "d2_DialogCloseRequested == 0."
+    },
+    {
+      "id": "unwinding",
+      "label": "Unwinding",
+      "doc": "d2_DialogCloseRequested > 0."
+    },
+    {
+      "id": "popped",
+      "label": "Level popped",
+      "kind": "choice",
+      "doc": "One loop level was just closed. Checks whether more levels still have to close."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame-top",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "The loop that is already on top asks for another frame and may go on.",
+      "src": "main_RunFrameLoop.c:258"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame-new",
+      "guard": "duplicate",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Reports \"MASTER: Function already registrated\".",
+      "src": "main_RunFrameLoop.c:269"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame-new",
+      "actions": [
+        "depth++",
+        "result = 1"
+      ],
+      "doc": "A dialog or other modal loop opens on top of the current one.",
+      "src": "main_RunFrameLoop.c:275"
+    },
+    {
+      "from": "*",
+      "to": "running",
+      "event": "frame-none",
+      "guard": "close_req == 0",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "A fade or loading loop without handler runs a frame; it is never closed through the stack.",
+      "src": "main_RunFrameLoop.c:289"
+    },
+    {
+      "from": "*",
+      "to": "unwinding",
+      "event": "frame-none",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "A handler-less frame never pops.",
+      "src": "main_RunFrameLoop.c:289"
+    },
+    {
+      "from": "running",
+      "to": "unwinding",
+      "event": "exit-to-handler",
+      "guard": "levels > 0 && levels <= depth",
+      "actions": [
+        "close_req = levels"
+      ],
+      "doc": "Searches the stack from the top down for fn and requests that many pops. An fn that is not on the stack changes nothing.",
+      "src": "main_ExitToFrameHandler.c:13"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "exit-to-handler",
+      "doc": "The named loop is already on top or is not on the stack, so nothing has to close.",
+      "src": "main_ExitToFrameHandler.c:11"
+    },
+    {
+      "from": "unwinding",
+      "to": "unwinding",
+      "event": "exit-to-handler",
+      "guard": "levels > 0 && levels <= depth",
+      "actions": [
+        "close_req = levels"
+      ],
+      "doc": "A new exit request replaces the pending one with its own level count.",
+      "src": "main_ExitToFrameHandler.c:13"
+    },
+    {
+      "from": "*",
+      "to": "unwinding",
+      "event": "exit-to-game-loop",
+      "guard": "depth > 1",
+      "actions": [
+        "exit_game_loop = 1",
+        "close_req = depth - 1"
+      ],
+      "calls": [
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The player leaves the running game, so every open window and dialog above the game loop closes. main_RunGameLoop sits at level 1, so everything above it unwinds.",
+      "src": "main_ExitToGameLoop.c:10"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "exit-to-game-loop",
+      "actions": [
+        "exit_game_loop = 1"
+      ],
+      "doc": "Only the game loop is on the stack; it will end by its own check of the exit flag.",
+      "src": "main_ExitToGameLoop.c:10"
+    },
+    {
+      "from": "unwinding",
+      "to": "unwinding",
+      "event": "exit-to-game-loop",
+      "actions": [
+        "exit_game_loop = 1"
+      ],
+      "doc": "The game is told to end while loops are already closing; the pending count is kept.",
+      "src": "main_ExitToGameLoop.c:10"
+    },
+    {
+      "from": "running",
+      "to": "unwinding",
+      "event": "close-one",
+      "actions": [
+        "close_req = 1"
+      ],
+      "doc": "The top loop is asked to end, for example a dialog after its button was pressed.",
+      "src": "main_RunFrameLoop.c:590"
+    },
+    {
+      "from": "unwinding",
+      "to": "unwinding",
+      "event": "close-one",
+      "actions": [
+        "close_req = 1"
+      ],
+      "doc": "Another close request arrives while unwinding; the pending count becomes 1.",
+      "src": "main_RunFrameLoop.c:590"
+    },
+    {
+      "from": "unwinding",
+      "to": "popped",
+      "event": "frame-top",
+      "actions": [
+        "close_req--",
+        "depth = depth > 0 ? depth - 1 : 0",
+        "result = 0"
+      ],
+      "doc": "The stack slot is zeroed before the depth drops.",
+      "src": "main_RunFrameLoop.c:279"
+    },
+    {
+      "from": "unwinding",
+      "to": "unwinding",
+      "event": "frame-new",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "A new handler is refused while a close is pending and nothing is popped.",
+      "src": "main_RunFrameLoop.c:261"
+    },
+    {
+      "from": "popped",
+      "to": "running",
+      "guard": "close_req == 0",
+      "doc": "All requested loops are closed; the loop now on top continues normally.",
+      "src": "main_RunFrameLoop.c:280"
+    },
+    {
+      "from": "popped",
+      "to": "unwinding",
+      "doc": "More loops must close; the next one ends on its next frame.",
+      "src": "main_RunFrameLoop.c:280"
+    }
+  ],
+  "notes": [
+    "The stack has room for 0x400 bytes, 128 entries of 8 bytes. Only the first 4 bytes of an entry (the handler address) are used in these functions.",
+    "main_RunFrameLoop sets d2_DialogCloseRequested itself in three places: line 240 (dead local player during a kind 8 cutscene, value depth - base depth), line 301 (a cutscene started while the fast-forward dialog is open) and line 590 (round end requested while d2_RunWorldHudLoop is on top).",
+    "WinMain zeroes both the depth and the close request after every session (0x545349).",
+    "The exit-to-game-loop guard assumes main_RunGameLoop is at level 1, which holds when the session was started from WinMain with an empty stack."
+  ]
+}

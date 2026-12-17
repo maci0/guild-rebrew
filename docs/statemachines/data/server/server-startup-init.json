@@ -1,0 +1,398 @@
+{
+  "id": "server-startup-init",
+  "title": "srv_Init and listen socket setup",
+  "level": 3,
+  "parent": "server-main-thread-phases",
+  "subsystem": "server",
+  "kind": "sequence",
+  "summary": "Server start up: thread priority, log and allocator, game files, world reset, then the non blocking TCP listen socket. Each step either continues or jumps to a failure exit.",
+  "stateVar": "position in srv_Init and srv_CreateListenSocket; result in srv_ListenSocket",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_Init",
+      "module": "SERVER",
+      "va": "0x10009d30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_CreateListenSocket",
+      "module": "SERVER",
+      "va": "0x10009e60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "gm_open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_Open(GamePath + \"data\\\\\") returned 0 or more."
+    },
+    {
+      "name": "socket_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "socket(2, 1, 6) did not return -1."
+    },
+    {
+      "name": "reuse_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "setsockopt option 4 (SO_REUSEADDR) succeeded."
+    },
+    {
+      "name": "linger_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "setsockopt option 0xFFFFFF7F (SO_DONTLINGER) succeeded."
+    },
+    {
+      "name": "opt1002_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "setsockopt option 0x1002 with 0x20000 succeeded."
+    },
+    {
+      "name": "opt1001_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "setsockopt option 0x1001 with 0x20000 succeeded."
+    },
+    {
+      "name": "nonblock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ioctlsocket 0x8004667E (FIONBIO) succeeded."
+    },
+    {
+      "name": "bind_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "bind to INADDR_ANY and srv_ListenPort succeeded."
+    },
+    {
+      "name": "listen_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "listen(sock, 5) succeeded."
+    },
+    {
+      "name": "listen_socket",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not set",
+        "1": "valid handle",
+        "-1": "failed"
+      },
+      "doc": "srv_ListenSocket: 1 stands for a valid handle, -1 for failure."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Next call",
+      "doc": "The next statement group runs."
+    }
+  ],
+  "initial": "runtime",
+  "states": [
+    {
+      "id": "runtime",
+      "label": "Thread and runtime",
+      "doc": "The server gets its priority, its log and its memory. SetThreadPriority(current, 2), InitializeLogAndErrorHandler(srv_CleanupSockets, 0, 0, 3), m_init(0x7fa6)."
+    },
+    {
+      "id": "game-files",
+      "label": "Open game files",
+      "doc": "The server loads the same building and object data as the clients. gm_Open on srv_GameDataPath + \"data\\\\\"."
+    },
+    {
+      "id": "world-reset",
+      "label": "Reset world",
+      "doc": "The world is emptied: all characters are removed and the table of public offices is reset. Calls gm_KillAllSpieler and srv_InitBuildingTypeTable."
+    },
+    {
+      "id": "slot-reset",
+      "label": "Reset 8 slots",
+      "doc": "For the 8 player slots: flags = 0, socket = -1. The ninth (overflow) slot is not touched."
+    },
+    {
+      "id": "wsa",
+      "label": "WSAStartup(0x101)",
+      "doc": "Winsock is started and the TCP socket is created."
+    },
+    {
+      "id": "opt-reuse",
+      "label": "SO_REUSEADDR",
+      "doc": "The port may be reused right after a restart."
+    },
+    {
+      "id": "opt-linger",
+      "label": "Option 0xFFFFFF7F",
+      "doc": "Closing the socket shall not wait for unsent data."
+    },
+    {
+      "id": "opt-1002",
+      "label": "Option 0x1002 = 0x20000",
+      "doc": "A 128 KB socket buffer is requested."
+    },
+    {
+      "id": "opt-1001",
+      "label": "Option 0x1001 = 0x20000",
+      "doc": "The second 128 KB socket buffer is requested."
+    },
+    {
+      "id": "nonblock",
+      "label": "FIONBIO",
+      "doc": "The socket is switched to non blocking so that the lobby loop can poll it."
+    },
+    {
+      "id": "bind",
+      "label": "bind",
+      "doc": "The socket is bound to the configured port on all addresses."
+    },
+    {
+      "id": "listen",
+      "label": "listen backlog 5",
+      "doc": "The socket starts to queue up to five waiting clients."
+    },
+    {
+      "id": "close-socket",
+      "label": "shutdown and closesocket",
+      "doc": "Label close_sock."
+    },
+    {
+      "id": "listening",
+      "label": "Listening",
+      "doc": "Players can connect to the server. srv_ListenSocket holds the handle and srv_AllPlayersSynced is 0.",
+      "kind": "final"
+    },
+    {
+      "id": "no-game-files",
+      "label": "Game files missing",
+      "doc": "Log \"Could not open gamefiles path:%s\". No socket is created.",
+      "kind": "final"
+    },
+    {
+      "id": "socket-failed",
+      "label": "Socket setup failed",
+      "doc": "WSACleanup ran, srv_ListenSocket is -1, log \"***ERROR: Initialization of Socket failed!\".",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "runtime",
+      "to": "game-files",
+      "event": "step",
+      "calls": [
+        "SetThreadPriority",
+        "InitializeLogAndErrorHandler",
+        "m_init"
+      ],
+      "src": "server.c:835",
+      "doc": "The server thread raises its priority and starts logging and memory management."
+    },
+    {
+      "from": "game-files",
+      "to": "world-reset",
+      "event": "step",
+      "guard": "gm_open_ok",
+      "calls": [
+        "gm_Open"
+      ],
+      "src": "server.c:841",
+      "doc": "The game data directory was found."
+    },
+    {
+      "from": "game-files",
+      "to": "no-game-files",
+      "event": "step",
+      "src": "server.c:842",
+      "doc": "The game data directory is missing, so the server has no world rules and opens no socket."
+    },
+    {
+      "from": "world-reset",
+      "to": "slot-reset",
+      "event": "step",
+      "calls": [
+        "gm_KillAllSpieler",
+        "srv_InitBuildingTypeTable"
+      ],
+      "src": "server.c:846",
+      "doc": "Old players are removed and the Gebaeude (building) type table is rebuilt."
+    },
+    {
+      "from": "slot-reset",
+      "to": "wsa",
+      "event": "step",
+      "src": "server.c:878",
+      "doc": "All player seats are marked free."
+    },
+    {
+      "from": "wsa",
+      "to": "opt-reuse",
+      "event": "step",
+      "guard": "socket_ok",
+      "calls": [
+        "WSAStartup",
+        "socket"
+      ],
+      "src": "server.c:887",
+      "doc": "The network library is up and a TCP socket exists."
+    },
+    {
+      "from": "wsa",
+      "to": "socket-failed",
+      "event": "step",
+      "actions": [
+        "listen_socket = -1"
+      ],
+      "calls": [
+        "WSACleanup"
+      ],
+      "src": "server.c:890",
+      "doc": "Windows gave no socket, so the server cannot accept players."
+    },
+    {
+      "from": "opt-reuse",
+      "to": "opt-linger",
+      "event": "step",
+      "guard": "reuse_ok",
+      "src": "server.c:896",
+      "doc": "The port can be used again right after a restart; that option was accepted."
+    },
+    {
+      "from": "opt-reuse",
+      "to": "close-socket",
+      "event": "step",
+      "src": "server.c:897",
+      "doc": "The option was refused, so the socket is abandoned."
+    },
+    {
+      "from": "opt-linger",
+      "to": "opt-1002",
+      "event": "step",
+      "guard": "linger_ok",
+      "src": "server.c:902",
+      "doc": "Closing will not wait for unsent data; that option was accepted."
+    },
+    {
+      "from": "opt-linger",
+      "to": "close-socket",
+      "event": "step",
+      "src": "server.c:903",
+      "doc": "The option was refused, so the socket is abandoned."
+    },
+    {
+      "from": "opt-1002",
+      "to": "opt-1001",
+      "event": "step",
+      "guard": "opt1002_ok",
+      "src": "server.c:908",
+      "doc": "The 128 KB receive buffer was accepted."
+    },
+    {
+      "from": "opt-1002",
+      "to": "close-socket",
+      "event": "step",
+      "doc": "The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF.",
+      "src": "server.c:910"
+    },
+    {
+      "from": "opt-1001",
+      "to": "nonblock",
+      "event": "step",
+      "guard": "opt1001_ok",
+      "src": "server.c:916",
+      "doc": "The 128 KB send buffer was accepted."
+    },
+    {
+      "from": "opt-1001",
+      "to": "close-socket",
+      "event": "step",
+      "doc": "The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF.",
+      "src": "server.c:918"
+    },
+    {
+      "from": "nonblock",
+      "to": "bind",
+      "event": "step",
+      "guard": "nonblock_ok",
+      "src": "server.c:924",
+      "doc": "The socket no longer blocks."
+    },
+    {
+      "from": "nonblock",
+      "to": "close-socket",
+      "event": "step",
+      "src": "server.c:925",
+      "doc": "Non blocking mode was refused, so the socket is abandoned."
+    },
+    {
+      "from": "bind",
+      "to": "listen",
+      "event": "step",
+      "guard": "bind_ok",
+      "src": "server.c:932",
+      "doc": "The port is reserved for the server."
+    },
+    {
+      "from": "bind",
+      "to": "close-socket",
+      "event": "step",
+      "src": "server.c:933",
+      "doc": "The port could not be reserved, for example because another program uses it."
+    },
+    {
+      "from": "listen",
+      "to": "listening",
+      "event": "step",
+      "guard": "listen_ok",
+      "actions": [
+        "listen_socket = 1"
+      ],
+      "src": "server.c:937",
+      "doc": "The server is open and players can connect."
+    },
+    {
+      "from": "listen",
+      "to": "close-socket",
+      "event": "step",
+      "src": "server.c:938",
+      "doc": "Listening failed, so the socket is abandoned."
+    },
+    {
+      "from": "close-socket",
+      "to": "socket-failed",
+      "event": "step",
+      "actions": [
+        "listen_socket = -1"
+      ],
+      "calls": [
+        "shutdown",
+        "closesocket",
+        "WSACleanup"
+      ],
+      "src": "server.c:944",
+      "doc": "The half built socket is closed and the server stays without a listen socket."
+    }
+  ],
+  "notes": [
+    "srv_Init is declared int but has no return statement. ServerMainThread does not read a result.",
+    "The source comments at server.c:906 and server.c:914 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001."
+  ]
+}

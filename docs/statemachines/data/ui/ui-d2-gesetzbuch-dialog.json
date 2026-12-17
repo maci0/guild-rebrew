@@ -1,0 +1,161 @@
+{
+ "id": "ui-d2-gesetzbuch-dialog",
+ "title": "Gesetzbuch (law book) dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "dispatcher",
+ "summary": "One of three law books in the town hall: Strafrecht (criminal law), Steuern (taxes) or Verfassung (constitution). The book lists its laws on two pages; a click on a law opens an info box with its current setting.",
+ "sources": [
+  {
+   "function": "d2_RunGesetzbuchDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunGesetzbuchDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005ce460",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "cmd",
+   "role": "input",
+   "type": "int",
+   "init": 273,
+   "values": {
+    "273": "0x111 Strafrecht: laws 0x11..0x1c, text base 0x1452, 6 on the left page",
+    "274": "0x112 Steuern: laws 9..0x10, text base 0x142a, 4 on the left page",
+    "275": "0x113 Verfassung: laws 0..8, text base 0x13fd, 5 on the left page"
+   },
+   "doc": "Clicked book object."
+  },
+  {
+   "name": "law_kind",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "values": {
+    "0": "value passed as a number",
+    "1": "value + text id 0x13dd",
+    "2": "value + text id 0x13e6",
+    "3": "value + text id 0x13ec"
+   },
+   "doc": "Kind byte of the clicked law from gm_GetLawEntry; selects how the value is shown."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunGesetzbuchDialog(cmd)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-law",
+   "label": "Click a law line",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "sub-closed",
+   "label": "Info box closes",
+   "doc": "The dialog opened from the menu has returned."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "c-book",
+   "label": "Known book?",
+   "kind": "choice",
+   "doc": "Only the three book commands open anything."
+  },
+  {
+   "id": "book",
+   "label": "Book open",
+   "doc": "Law names are listed on the left and right page; d2_UpdatePagedPanel runs each frame."
+  },
+  {
+   "id": "in-info",
+   "label": "d2_RunGesetzbuchInfoDialog",
+   "doc": "The info box for the clicked law is open.",
+   "machine": "ui-d2-gesetzbuch-info-dialog"
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "The book pager is closed and the camera mode ended, or nothing was opened."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "c-book",
+   "event": "open",
+   "doc": "The player clicks a law book.",
+   "src": "d2_RunGesetzbuchDialog.c:55"
+  },
+  {
+   "from": "c-book",
+   "to": "book",
+   "guard": "cmd >= 0x111 && cmd <= 0x113",
+   "calls": [
+    "d2_OpenJournalBook",
+    "gm_FormatLawName",
+    "d2_GetWindowListItem"
+   ],
+   "doc": "The book opens with its title and law list.",
+   "src": "d2_RunGesetzbuchDialog.c:57"
+  },
+  {
+   "from": "c-book",
+   "to": "closed",
+   "doc": "Any other command value is ignored.",
+   "src": "d2_RunGesetzbuchDialog.c:81"
+  },
+  {
+   "from": "book",
+   "to": "in-info",
+   "event": "click-law",
+   "calls": [
+    "gm_GetLawEntry",
+    "d2_RunGesetzbuchInfoDialog"
+   ],
+   "doc": "The law's text id is base + 5 * line index; the value shown depends on law_kind.",
+   "src": "d2_RunGesetzbuchDialog.c:110"
+  },
+  {
+   "from": "in-info",
+   "to": "book",
+   "event": "sub-closed",
+   "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+   "src": "d2_RunGesetzbuchDialog.c:127"
+  },
+  {
+   "from": "book",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d3_CloseBookPagerDialog",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunGesetzbuchDialog.c:128"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The per book constants (lines 56 to 79) are a lookup embedded in the function.",
+  "A law kind outside 0..3 opens no info box (switch without default, line 111).",
+  "Loop flags 0x677c7."
+ ]
+}

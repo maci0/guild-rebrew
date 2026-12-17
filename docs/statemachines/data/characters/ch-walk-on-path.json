@@ -1,0 +1,479 @@
+{
+  "id": "ch-walk-on-path",
+  "title": "Walk on path action (kind 45)",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 0x2d. The first call builds a grid path to the target cell, later calls start the walk animation, advance along the waypoints, turn the character and finish with a morph back to standing. The phase is spread over the call counter (+0xc), the started flag (+0x104), the block time stamp (+0x154) and the flag word (+0x160).",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath.c",
+      "function": "ch_WalkOnPath",
+      "module": "GOLDTL",
+      "va": "0x0040a600",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c",
+      "function": "ch_BuildWalkPath",
+      "module": "GOLDTL",
+      "va": "0x004094c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StartWalkAnimation.c",
+      "function": "ch_StartWalkAnimation",
+      "module": "GOLDTL",
+      "va": "0x00409ae0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateWalkOnPath.c",
+      "function": "ch_UpdateWalkOnPath",
+      "module": "GOLDTL",
+      "va": "0x00409c90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_walk_ground.c",
+      "function": "ch_AdjustHeightToGround",
+      "module": "GOLDTL",
+      "va": "0x00407610",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cancel",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cancel_requested byte (+0x190) of the entry."
+    },
+    {
+      "name": "scene_locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x3d5 of the character's scene."
+    },
+    {
+      "name": "path_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_BuildWalkPath found a path. It removes the entry itself on every failure."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_StartWalkAnimation attached bewegung/gehen or bewegung/karren_ziehen."
+    },
+    {
+      "name": "block_elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_UpdateTime reached the block time stamp plus 225."
+    },
+    {
+      "name": "turn_anim",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "running",
+        "2": "finished"
+      },
+      "doc": "Animation in +0x70 while flag 0x40 is set."
+    },
+    {
+      "name": "step_result",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "continue",
+        "1": "blocked, wait",
+        "2": "path finished",
+        "3": "retarget exact end position",
+        "4": "replan found no way"
+      },
+      "doc": "Outcome of ch_UpdateWalkOnPath in this call."
+    },
+    {
+      "name": "anim_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x8 at +0x74 of the walk animation: the target point is reached."
+    },
+    {
+      "name": "morph_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Morph animation (+0x7c) exists and is not finished."
+    },
+    {
+      "name": "rebuild_flag",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x20 of +0x160: rebuild the path on the next call."
+    },
+    {
+      "name": "started",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x104: the walk animation is attached."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_WalkOnPath()",
+      "doc": "One handler call per ch_Update pass."
+    },
+    {
+      "id": "rebuild-request",
+      "label": "flag 0x20 set",
+      "doc": "Set outside the reconstructed files."
+    },
+    {
+      "id": "turn-request",
+      "label": "flag 0x40 set",
+      "doc": "Set outside the reconstructed files."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New entry (call counter 0)",
+      "value": "zustand 0",
+      "doc": "The walk action was just queued and has no path yet."
+    },
+    {
+      "id": "walking",
+      "label": "Walking along waypoints",
+      "value": "+0x104 = 1",
+      "machine": "ch-walk-waypoint-advance",
+      "doc": "The character plays the walk animation and moves from waypoint to waypoint."
+    },
+    {
+      "id": "blocked-wait",
+      "label": "Blocked, waiting 225 ticks",
+      "value": "+0x154 != -1",
+      "doc": "Another character blocks the way and this one stands still for a short time before trying again."
+    },
+    {
+      "id": "turn-wait",
+      "label": "Waiting for the turn animation",
+      "value": "+0x160 & 0x40",
+      "doc": "The character plays a turn animation before it continues to walk."
+    },
+    {
+      "id": "final-approach",
+      "label": "Path used up, walking to the exact end position",
+      "value": "+0xf4 = 0, +0x160 & 0x10",
+      "doc": "The grid path is used up and the character walks the last piece to the exact target position."
+    },
+    {
+      "id": "arrival-morph",
+      "label": "Arrived, waiting for the stop morph",
+      "value": "+0x160 & 0x80",
+      "doc": "The character arrived and blends from walking back to standing."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The walk action is gone from the queue, either finished or given up."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "arrival-morph",
+      "to": "arrival-morph",
+      "event": "tick",
+      "guard": "morph_running",
+      "src": "ch_WalkOnPath.c:71",
+      "doc": "The blend back to standing is still running."
+    },
+    {
+      "from": "arrival-morph",
+      "to": "removed",
+      "event": "tick",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_WalkOnPath.c:75",
+      "doc": "The blend to standing ended, so the walk action is finished and removed."
+    },
+    {
+      "from": "*",
+      "to": "removed",
+      "event": "tick",
+      "guard": "cancel",
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "ch_AdjustHeightToGround",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "The walk animation is removed without a morph and the waypoint buffer is freed.",
+      "src": "ch_WalkOnPath.c:78"
+    },
+    {
+      "from": "blocked-wait",
+      "to": "blocked-wait",
+      "event": "tick",
+      "guard": "!block_elapsed",
+      "src": "ch_WalkOnPath.c:102",
+      "doc": "The wait after a blocked step is not over yet."
+    },
+    {
+      "from": "blocked-wait",
+      "to": "walking",
+      "event": "tick",
+      "doc": "Animation speed (+0x60) is reset to 1.0 and the time stamp to -1. The call continues with the walking step.",
+      "src": "ch_WalkOnPath.c:109"
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "scene_locked",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_WalkOnPath.c:116",
+      "doc": "The scene's path grid is locked, so the walk is given up before it starts."
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!path_ok",
+      "calls": [
+        "ch_BuildWalkPath",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "No grid cell under the character, wrong context index or FindPath returned -1. The optional failure callback at +0x15c runs on the FindPath failure.",
+      "src": "ch_BuildWalkPath.c:176"
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!attach_ok",
+      "calls": [
+        "ch_StartWalkAnimation",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_StartWalkAnimation.c:76",
+      "doc": "The walk animation could not be started, so the walk is given up."
+    },
+    {
+      "from": "new",
+      "to": "walking",
+      "event": "tick",
+      "actions": [
+        "started = 1",
+        "rebuild_flag = 0"
+      ],
+      "calls": [
+        "ch_BuildWalkPath",
+        "ch_StartWalkAnimation"
+      ],
+      "doc": "Path build and animation start happen in the same call, then the first walking step runs.",
+      "src": "ch_WalkOnPath.c:152"
+    },
+    {
+      "from": "turn-wait",
+      "to": "turn-wait",
+      "event": "tick",
+      "guard": "turn_anim == 1",
+      "src": "ch_WalkOnPath.c:134",
+      "doc": "The turn animation is still playing."
+    },
+    {
+      "from": "turn-wait",
+      "to": "walking",
+      "event": "tick",
+      "guard": "turn_anim == 2",
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "d3_FreeObjectAnimation"
+      ],
+      "doc": "The finished turn clip and the turn transform animation (+0x78) are released.",
+      "src": "ch_WalkOnPath.c:127"
+    },
+    {
+      "from": "turn-wait",
+      "to": "walking",
+      "event": "tick",
+      "src": "ch_WalkOnPath.c:136",
+      "doc": "The turn animation ended and the character walks on."
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "rebuild_flag && scene_locked",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_WalkOnPath.c:116",
+      "doc": "A new path was requested while the path grid is locked, so the walk is given up."
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "rebuild_flag && !path_ok",
+      "calls": [
+        "ch_BuildWalkPath"
+      ],
+      "src": "ch_BuildWalkPath.c:176",
+      "doc": "A new path was requested but none was found, so the walk ends."
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "rebuild_flag && !attach_ok",
+      "calls": [
+        "ch_StartWalkAnimation"
+      ],
+      "src": "ch_StartWalkAnimation.c:76",
+      "doc": "A new path was found but the walk animation could not be restarted, so the walk ends."
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "tick",
+      "guard": "rebuild_flag",
+      "actions": [
+        "rebuild_flag = 0"
+      ],
+      "calls": [
+        "ch_BuildWalkPath",
+        "ch_StartWalkAnimation"
+      ],
+      "doc": "Flag 0x20 resets the call counter to 0, which rebuilds the path.",
+      "src": "ch_WalkOnPath.c:112"
+    },
+    {
+      "from": "walking",
+      "to": "blocked-wait",
+      "event": "tick",
+      "guard": "step_result == 1",
+      "calls": [
+        "ch_ReplanBlockedPath"
+      ],
+      "doc": "Animation speed drops to 0.01 and +0x154 takes ch_UpdateTime.",
+      "src": "ch_UpdateWalkOnPath.c:115"
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "step_result == 2",
+      "calls": [
+        "ch_FinishAni",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateWalkOnPath.c:203",
+      "doc": "The waypoint step reported that the path is finished, so the animation is ended and the action removed."
+    },
+    {
+      "from": "walking",
+      "to": "removed",
+      "event": "tick",
+      "guard": "step_result == 4",
+      "calls": [
+        "ch_FinishAni",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateWalkOnPath.c:127",
+      "doc": "The waypoint step reported a dead end, so the path buffer is freed and the action removed."
+    },
+    {
+      "from": "walking",
+      "to": "final-approach",
+      "event": "tick",
+      "guard": "step_result == 3",
+      "doc": "The waypoint buffer is freed and the animation is aimed at the exact end position (+0x144).",
+      "src": "ch_UpdateWalkOnPath.c:194"
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "tick",
+      "calls": [
+        "ch_AdjustHeightToGround",
+        "ch_PlayFootstepSound",
+        "ch_UpdateWalkOnPath",
+        "ch_WalkOnPathRotation"
+      ],
+      "src": "ch_WalkOnPath.c:175",
+      "doc": "A normal walk frame: the character follows the ground, footsteps sound, the waypoint advances and the character turns toward it."
+    },
+    {
+      "from": "walking",
+      "to": "walking",
+      "event": "rebuild-request",
+      "actions": [
+        "rebuild_flag = 1"
+      ],
+      "src": "ch_WalkOnPath.c:111",
+      "doc": "Something changed on the map, so the walker is told to compute its path again."
+    },
+    {
+      "from": "walking",
+      "to": "turn-wait",
+      "event": "turn-request",
+      "src": "ch_WalkOnPath.c:124",
+      "doc": "The next waypoint lies at a sharp angle, so the character turns on the spot first."
+    },
+    {
+      "from": "final-approach",
+      "to": "arrival-morph",
+      "event": "tick",
+      "guard": "anim_arrived",
+      "calls": [
+        "ch_FinishAni",
+        "d3_SetNodePosition",
+        "ch_PlaceOnGround"
+      ],
+      "doc": "The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position.",
+      "src": "ch_WalkOnPath.c:187"
+    },
+    {
+      "from": "final-approach",
+      "to": "final-approach",
+      "event": "tick",
+      "calls": [
+        "ch_WalkOnPathRotation"
+      ],
+      "src": "ch_WalkOnPath.c:197",
+      "doc": "The character keeps turning and walking toward the exact end position."
+    }
+  ],
+  "notes": [
+    "No reconstructed C file sets flags 0x20 or 0x40 of +0x160. They are modeled as external events.",
+    "ch_WalkOnPath.c:157 to 174 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.",
+    "Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and the two constants g_6629b4 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.",
+    "The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_ReplanBlockedPath lowers it near blockers.",
+    "ch_SceneDebugSwitch makes every removal path set flag 0x8 on the character.",
+    "GOLD reads the model field at +0x200 where GOLDTL and GOLDDETL read +0x204."
+  ]
+}

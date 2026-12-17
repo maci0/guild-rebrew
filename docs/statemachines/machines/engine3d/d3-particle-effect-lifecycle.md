@@ -1,0 +1,86 @@
+# Particle effect object lifecycle
+
+Generated from [`data/engine3d/d3-particle-effect-lifecycle.json`](../../data/engine3d/d3-particle-effect-lifecycle.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Effects and battle objects](map-engine3d-effects.md)
+
+A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-particle-effect-lifecycle)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| lifecycle | 2 (Feature) | 3 | 4 |  |
+
+![Particle effect object lifecycle](../../svg/engine3d/d3-particle-effect-lifecycle.svg)
+
+```mermaid
+stateDiagram-v2
+    state "No effect" as s0
+    state "Running" as s1
+    state "Freed" as s2
+    [*] --> s0
+    s0 --> s1: create
+    s1 --> s2: frame [!has_callback || !cb_alive]
+    s1 --> s1: frame [live ＞ 0]
+    s1 --> s1: frame
+    s2 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| No effect |  | initial | The effect does not exist yet. Nothing is drawn. |  |
+| Running |  | normal | The effect is in the scene. Its callback moves, fades and respawns particles each frame; the visible ones are drawn as camera facing quads. | [Emitter particle slot life](d3-emitter-particle-slot.md) |
+| Freed |  | final | The callback reported the end of the effect, so the object and its particle buffers were released. The player no longer sees it. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | No effect | create |  | Running | An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here. |  | `d3_CreateParticleSystem` | `d3_SpawnRockDebrisEffect.c:38` |
+| 1 | Running | frame | `!has_callback \|\| !cb_alive` | Freed | The update callback returned 0 (all particles burned out) or the effect never had one. The effect removes itself; no owner has to clean it up. |  | `d3_FreeMeshObject` | `0x00452ba5` |
+| 2 | Running | frame | `live > 0` | Running | Live particles are grouped by texture variant and drawn with the blend mode of the effect, so the player sees the puff, spray or sparks for this frame. | `draws++` | `d3_FindTextureVariant` `d3_ComposeObserverMatrix` `d3_SetRenderMaterialState` | `0x004527b5` |
+| 3 | Running | frame |  | Running | The effect is still running but no particle is visible right now, for example between two bursts. Nothing is drawn. |  |  | `0x00452761` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `create` | d3_CreateParticleSystem() | Game code spawns an effect, for example d3_SpawnRockDebrisEffect when a mine goes off. |
+| `frame` | d3_UpdateAndRenderEffect(effect) | The scene pass visits the effect once per frame. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `has_callback` | input | bool | 1 |  | The effect has an update callback at +0x310. Each effect type installs its own, for example d3_UpdateRockDebrisParticles. |
+| `cb_alive` | input | bool | 1 |  | The callback returned nonzero: the effect still has something to show. |
+| `live` | input | int | 4 | 0..64 | Particles with the alive bit (+0x51 bit 0) and an alpha above 0. |
+| `draws` | output | int | 0 |  | Frames in which at least one particle batch was drawn. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d3_UpdateAndRenderEffect` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
+| `d3_SpawnRockDebrisEffect` | C source | RELOC | GOLDTL `0x004185a0` | [`d3_SpawnRockDebrisEffect.c`](../../../../src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c) |
+| `d3_UpdateRain` | C source | SIZE_MISMATCH | GOLDTL `0x00415710` | [`d3_UpdateRain.c`](../../../../src/Develop/Units/d3/d3_UpdateRain.c) |
+
+## Sub-machines
+
+- [Blood spray burst](d3-blood-spray-particles.md): Callback of the blood spray effect shown when a character is hit. Bit 0 of the emitter field f_20 is a burst request and the remaining bits hold half the particle capacity. Drops fall under gravity and die below the ground; a requested burst reseeds up to half the slots; the effect ends when no burst is pending and every drop is dead.
+- [Bouncing particle system](d3-bounce-particle-system.md): d3_UpdateParticleSystem drives particles that fly out, bounce off the terrain and fade. The system word at +0x20 carries two bits: bit 0 asks for all dead particles to be respawned, bit 1 reports that the last update found no live particle.
+- [Continuous spark particle respawn](d3-spark-particle-respawn.md): d3_UpdateParticleEmitter keeps a continuous effect alive: each particle rises and dims while alive, is marked dead when its brightness reaches 0, and is reseeded on the next call. The callback always returns 1, so the effect lasts until its owner removes it.
+- [Emitter particle slot life](d3-emitter-particle-slot.md): d3_StepParticleEmitter runs the generic emitter used for smoke, fire and dust. Every particle slot is either empty or carries a particle that fades in, holds full opacity, fades out and dies by its age in game ticks. Empty slots are refilled while the emitter has spawn budget.
+- [Explosion fragment track](d3-explosion-particles.md): d3_UpdateExplosionParticles moves the fragments of an explosion outward along stored directions for a fixed duration. Progress runs from 0 to 1 over the duration; after that the callback returns 0 and the effect is freed.
+- [Spark burst particles](d3-lens-flare-particles.md): d3_UpdateLensFlareParticles (reconstruction name) updates a burst of bright particles. A pending spawn request at +0x20 seeds every dead particle with a random velocity; live particles fall, bounce at the stored floor height, lose alpha and die at alpha 0.
+
+## Notes
+
+- C status SIZE_MISMATCH in GOLDTL and GOLDDETL (0x00447ff0), STUB in GOLD (0x00455a80, 2239 bytes). Read from GOLDTL bytes: the callback load at 0x0045274b and call at 0x00452761, the alive and alpha tests at 0x004527b5 and 0x004527bb, the material state call at 0x004528a4 and the free call at 0x00452ba5.
+- Unverified remainder: the vertex fill loops between 0x004528b0 and 0x00452b10 (quad corners, colour packing) were not checked instruction by instruction, and the GOLD body was not read at all.
+- Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3_UpdateRockDebrisParticles is not covered by this machine (see d3-rock-debris-particles).
+- d3_SpawnRockDebrisEffect creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.
+- d3_UpdateRain (SIZE_MISMATCH, 1627 bytes) is a callback of the same family. Its C text recycles every drop that falls below the ground to the top of the rain volume around the camera and keeps no per call state; its bytes were not read.

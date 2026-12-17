@@ -1,0 +1,123 @@
+{
+  "id": "ui-d2-message-filter-mask",
+  "title": "Message filter mask bits",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Nine independent bits in main_MessageFilterMask, one per message type id 0x605 to 0x60d. The message filter dialog writes them and message code tests them to decide whether a message of that type is shown.",
+  "stateVar": "main_MessageFilterMask",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c",
+      "function": "d2_ToggleMessageFilterFlag",
+      "module": "GOLDTL",
+      "va": "0x0057df50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c",
+      "function": "d2_TestTutorialFlag",
+      "module": "GOLD",
+      "va": "0x00575900",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "id",
+      "role": "input",
+      "type": "int",
+      "init": 1541,
+      "doc": "Message type id, 0x605 to 0x60d.",
+      "min": 1541,
+      "max": 1549
+    },
+    {
+      "name": "on",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Requested value of the bit."
+    },
+    {
+      "name": "mask",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "main_MessageFilterMask. Bit n belongs to id 0x605 + n."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Result of the last test: 1 when the bit of the id is set."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d2_ToggleMessageFilterFlag(id, on)",
+      "doc": "The filter dialog stores one check box."
+    },
+    {
+      "id": "test",
+      "label": "d2_TestTutorialFlag(id)",
+      "doc": "Code asks whether the bit of a message type is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Mask at rest",
+      "doc": "The mask keeps its bits between calls."
+    },
+    {
+      "id": "apply",
+      "label": "Write one bit",
+      "doc": "The bit for the given id is being set or cleared.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "apply",
+      "event": "set",
+      "doc": "The dialog reports one check box state for a message type.",
+      "src": "d2_ToggleMessageFilterFlag.c:6"
+    },
+    {
+      "from": "apply",
+      "to": "idle",
+      "guard": "id >= 0x605 && id <= 0x60d",
+      "actions": [
+        "mask = on ? (mask | (1 << (id - 0x605))) : (mask & ~(1 << (id - 0x605)))"
+      ],
+      "doc": "The id is one of the nine known types: its bit is set when the box is ticked and cleared otherwise.",
+      "src": "d2_ToggleMessageFilterFlag.c:7"
+    },
+    {
+      "from": "apply",
+      "to": "idle",
+      "doc": "The id is none of the nine message types that can be filtered, so no setting changes.",
+      "src": "d2_ToggleMessageFilterFlag.c:79"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "test",
+      "actions": [
+        "ret = (id >= 0x605 && id <= 0x60d) ? ((mask >> (id - 0x605)) & 1) : 0"
+      ],
+      "doc": "The bit of the id is reported. Ids outside the range report 0.",
+      "src": "d2_TestTutorialFlag.c:8"
+    }
+  ],
+  "notes": [
+    "d2_TestTutorialFlag exists only in the GOLD list (0x00575900) and reads g_6f263c, the GOLD address of the same mask. The name is the project's; the function is the reader of the filter bits.",
+    "What each of the nine message types is was not established here. See ui-d2-message-filter-dialog for the check boxes."
+  ]
+}

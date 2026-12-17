@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 509 572" width="509" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-game-options" data-body="0 74 509 498">
+<title id="t">Game options screen</title><desc id="d">Options page for game speed, mouse, scrolling, camera, tooltips, panel layout and help. Values are only written back when the accept button closed the page; a changed panel layout rebuilds the HUD panels.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="509" height="572" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Game options screen</text>
+<line class="fa-rule" x1="24" y1="66" x2="238.5" y2="66"/><line class="fa-rule" x1="270.5" y1="66" x2="485" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="254.5" cy="66.0" r="7"/><circle cx="254.5" cy="66.0" r="2.4"/><line x1="261.5" y1="66.0" x2="264.5" y2="66.0"/><line x1="259.4" y1="70.9" x2="261.6" y2="73.1"/><line x1="254.5" y1="73.0" x2="254.5" y2="76.0"/><line x1="249.6" y1="70.9" x2="247.4" y2="73.1"/><line x1="247.5" y1="66.0" x2="244.5" y2="66.0"/><line x1="249.6" y1="61.1" x2="247.4" y2="58.9"/><line x1="254.5" y1="59.0" x2="254.5" y2="56.0"/><line x1="259.4" y1="61.1" x2="261.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M327.0,40.0 C327.0,40.0 327.0,62.0 327.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M327.0,40.0 C327.0,40.0 327.0,62.0 327.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M272.0,128.0 C42.0,150.0 42.0,161.0 42.0,171.2 C42.0,181.3 42.0,190.7 42.0,200.0 C42.0,209.3 42.0,218.7 42.0,238.0 C42.0,257.3 42.0,286.7 42.0,306.0 C42.0,325.3 42.0,334.7 42.0,344.0 C42.0,353.3 42.0,362.7 42.0,374.6 C42.0,386.5 42.0,401.0 225.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M272.0,128.0 C42.0,150.0 42.0,161.0 42.0,171.2 C42.0,181.3 42.0,190.7 42.0,200.0 C42.0,209.3 42.0,218.7 42.0,238.0 C42.0,257.3 42.0,286.7 42.0,306.0 C42.0,325.3 42.0,334.7 42.0,344.0 C42.0,353.3 42.0,362.7 42.0,374.6 C42.0,386.5 42.0,401.0 225.0,430.0"/>
+<rect class="fa-lbg" x="24.0" y="262.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="41.5" y="276.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M345.0,128.0 C373.0,150.0 373.0,161.0 373.0,171.2 C373.0,181.3 373.0,190.7 373.0,200.0 C373.0,209.3 373.0,218.7 373.0,238.0 C373.0,257.3 373.0,286.7 373.0,306.0 C373.0,325.3 373.0,334.7 373.0,344.0 C373.0,353.3 373.0,362.7 373.0,374.6 C373.0,386.5 373.0,401.0 292.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M345.0,128.0 C373.0,150.0 373.0,161.0 373.0,171.2 C373.0,181.3 373.0,190.7 373.0,200.0 C373.0,209.3 373.0,218.7 373.0,238.0 C373.0,257.3 373.0,286.7 373.0,306.0 C373.0,325.3 373.0,334.7 373.0,344.0 C373.0,353.3 373.0,362.7 373.0,374.6 C373.0,386.5 373.0,401.0 292.0,430.0"/>
+<rect class="fa-lbg" x="355.0" y="262.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="372.5" y="276.0" text-anchor="middle">esc</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M382.0,128.0 C445.0,150.0 445.0,161.0 445.0,171.2 C445.0,181.3 445.0,190.7 445.0,200.0 C445.0,209.3 445.0,218.7 445.0,238.0 C445.0,257.3 445.0,286.7 445.0,306.0 C445.0,325.3 445.0,334.7 445.0,344.0 C445.0,353.3 445.0,362.7 445.0,374.6 C445.0,386.5 445.0,401.0 315.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M382.0,128.0 C445.0,150.0 445.0,161.0 445.0,171.2 C445.0,181.3 445.0,190.7 445.0,200.0 C445.0,209.3 445.0,218.7 445.0,238.0 C445.0,257.3 445.0,286.7 445.0,306.0 C445.0,325.3 445.0,334.7 445.0,344.0 C445.0,353.3 445.0,362.7 445.0,374.6 C445.0,386.5 445.0,401.0 315.0,430.0"/>
+<rect class="fa-lbg" x="404.0" y="262.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="444.5" y="276.0" text-anchor="middle">btn-cancel</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M309.0,128.0 C309.0,150.0 309.0,164.0 309.0,175.7 C309.0,187.3 309.0,196.7 309.0,206.8 C309.0,217.0 309.0,228.0 207.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M309.0,128.0 C309.0,150.0 309.0,164.0 309.0,175.7 C309.0,187.3 309.0,196.7 309.0,206.8 C309.0,217.0 309.0,228.0 207.0,250.0"/>
+<rect class="fa-lbg" x="266.0" y="172.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="308.5" y="186.0" text-anchor="middle">btn-accept</text>
+<text class="fa-ac" x="308.5" y="200.0" text-anchor="middle">/ apply = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M246.0,294.0 C270.0,316.0 270.0,327.0 270.0,337.8 C270.0,348.5 270.0,359.0 270.0,372.1 C270.0,385.2 270.0,401.0 270.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M246.0,294.0 C270.0,316.0 270.0,327.0 270.0,337.8 C270.0,348.5 270.0,359.0 270.0,372.1 C270.0,385.2 270.0,401.0 270.0,430.0"/>
+<rect class="fa-lbg" x="189.0" y="338.0" width="162" height="34" rx="4"/>
+<text class="fa-gd" x="270.0" y="352.0" text-anchor="middle">[panelChanged &amp;&amp; inHud]</text>
+<text class="fa-ac" x="270.0" y="366.0" text-anchor="middle">/ saved = 1 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M168.0,294.0 C133.0,316.0 133.0,327.0 133.0,335.3 C133.0,343.7 133.0,349.3 133.0,355.0 C133.0,360.7 133.0,366.3 133.0,376.4 C133.0,386.5 133.0,401.0 247.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M168.0,294.0 C133.0,316.0 133.0,327.0 133.0,335.3 C133.0,343.7 133.0,349.3 133.0,355.0 C133.0,360.7 133.0,366.3 133.0,376.4 C133.0,386.5 133.0,401.0 247.0,430.0"/>
+<rect class="fa-lbg" x="90.0" y="345.0" width="85" height="20" rx="4"/>
+<text class="fa-ac" x="132.5" y="359.0" text-anchor="middle">/ saved = 1</text>
+</g>
+<circle class="fa-dot" cx="327" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="open">
+<rect x="236" y="84" width="182" height="44" rx="22"/>
+<text x="327" y="111" text-anchor="middle">Options page open</text>
+</g>
+<g class="fa-state fa-choice" data-id="commit">
+<rect x="89" y="250" width="236" height="44" rx="22"/>
+<text x="207" y="277" text-anchor="middle">Accepted: store settings</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="202" y="430" width="135" height="44" rx="22"/>
+<rect class="fa-inner" x="205.5" y="433.5" width="128" height="37" rx="18.5"/>
+<text x="269.5" y="457" text-anchor="middle">Page closed</text>
+</g>
+</g></svg>

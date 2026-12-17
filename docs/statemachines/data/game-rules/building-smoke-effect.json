@@ -1,0 +1,130 @@
+{
+  "id": "building-smoke-effect",
+  "title": "Workshop chimney smoke",
+  "level": 3,
+  "parent": "map-game-rules-economy",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "A building smokes while someone works in it. gm_UpdateBuildingSmokeEffect starts the script effekte\\Schornstein_dunkel.esc at the chimney marker when a worker of the building is in work state 4 during opening hours, and stops it when nobody works.",
+  "stateVar": "building + 0x95",
+  "sources": [
+    {
+      "function": "gm_UpdateBuildingSmokeEffect",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c",
+      "module": "GOLDTL",
+      "va": "0x0052db70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "worker_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Some living character (kind not 10) has this building as workplace (+0x16c) and work state byte +0x180 equal to 4."
+    },
+    {
+      "name": "worker_hidden",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character object of that worker has field +0xc8 set. Its meaning is not established; when set the smoke is stopped."
+    },
+    {
+      "name": "open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The hour is inside gm_BuildingOpenHours and gm_BuildingCloseHours of the season."
+    },
+    {
+      "name": "has_chimney",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building model has a marker dummy_RAUCH_0 and the script loads."
+    },
+    {
+      "name": "smoking",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building +0x95 holds a script id."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "gm_UpdateBuildingSmokeEffect(building)",
+      "doc": "Called for buildings from the world HUD loop and after the world scene is rebuilt."
+    }
+  ],
+  "initial": "off",
+  "states": [
+    {
+      "id": "off",
+      "label": "No smoke",
+      "value": "-1",
+      "doc": "The chimney is cold: +0x95 is -1."
+    },
+    {
+      "id": "on",
+      "label": "Smoking",
+      "value": "script id",
+      "doc": "A smoke script runs at the chimney marker; its id is stored in the building."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "off",
+      "to": "on",
+      "event": "update",
+      "guard": "worker_busy && !worker_hidden && open && has_chimney",
+      "actions": [
+        "smoking = 1"
+      ],
+      "calls": [
+        "d3_FindSceneObject",
+        "evt_LoadGfxScript",
+        "evt_CallScriptFunction"
+      ],
+      "doc": "Work has started: the smoke script is started at the world position of the chimney marker.",
+      "src": "gm_UpdateBuildingSmokeEffect.c:86"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "update",
+      "doc": "Nobody works, it is outside opening hours, or the building has no chimney marker.",
+      "src": "gm_UpdateBuildingSmokeEffect.c:72"
+    },
+    {
+      "from": "on",
+      "to": "off",
+      "event": "update",
+      "guard": "!worker_busy || worker_hidden",
+      "actions": [
+        "smoking = 0"
+      ],
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "Work has stopped: the script is asked to exit and the id is cleared.",
+      "src": "gm_UpdateBuildingSmokeEffect.c:59"
+    },
+    {
+      "from": "on",
+      "to": "on",
+      "event": "update",
+      "doc": "Still working; the running script is left alone, also after closing time.",
+      "src": "gm_UpdateBuildingSmokeEffect.c:68"
+    }
+  ],
+  "notes": [
+    "Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.",
+    "The same field +0x95 gates the workshop ambience track in interior-ambient-track.",
+    "The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4."
+  ]
+}

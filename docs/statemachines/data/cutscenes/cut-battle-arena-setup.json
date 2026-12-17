@@ -1,0 +1,436 @@
+{
+  "id": "cut-battle-arena-setup",
+  "title": "Battle arena setup",
+  "level": 3,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Builds the battlefield for a shown fight: picks the scenario scene from the fight type and the target building, clears all per-battle tables, loads weapon sounds and the voice sets of both sides, spawns the fighters, puts the raided carts and their goods on the map and blocks the map border.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_SetupBattleArena.c",
+      "function": "cut_SetupBattleArena",
+      "module": "GOLDTL",
+      "va": "0x004d1ff0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Fight type byte at cutscene +0x7c.",
+      "min": 0,
+      "max": 15,
+      "values": {
+        "1": "cart raid",
+        "2": "building attack",
+        "4": "mountain pass ambush",
+        "8": "cart raid inside town"
+      }
+    },
+    {
+      "name": "special_site",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckEntityType on the target building returns nonzero. In that branch the categories 0x10, 0xc, 0xb and 0xd (robber camp, quarry, forest, mine) are tested."
+    },
+    {
+      "name": "category",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Category byte of the target building's prototype.",
+      "min": 0,
+      "max": 32,
+      "values": {
+        "4": "thieves' den line",
+        "11": "forest plot (Waldstueck)",
+        "12": "quarry (Steinbruch)",
+        "13": "mine",
+        "16": "robber camp (Raeuberlager)",
+        "19": "town guard (Stadtwache)"
+      }
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Building level 1 to 3, used for thieves' dens and guard houses.",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "name": "type_two",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cut_GetBuildingCombatType of party two's building (+0x10c).",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "mercenaries (Soeldner)",
+        "1": "robbers (Raeuber)",
+        "2": "thieves (Diebe)"
+      }
+    },
+    {
+      "name": "type_target",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cut_GetBuildingCombatType of the building at +0x14.",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "mercenaries (Soeldner)",
+        "1": "robbers (Raeuber)",
+        "2": "thieves (Diebe)"
+      }
+    },
+    {
+      "name": "local_is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cut_CombatActive (the cutscene's owning player id) equals the local player's id."
+    },
+    {
+      "name": "scenario",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Scenario scene that was loaded.",
+      "values": {
+        "0": "none loaded",
+        "1": "STADT",
+        "2": "BERGPASS",
+        "3": "RAEUBERLAGER",
+        "4": "STEINBRUCH",
+        "5": "WALDSTUECK",
+        "6": "MINE",
+        "7": "SCHMUGGLERLOCH",
+        "8": "UNTERSCHLUPF",
+        "9": "DIEBESGILDE",
+        "10": "STADTWACHE_KLEIN",
+        "11": "STADTWACHE_MITTEL",
+        "12": "STADTWACHE_GROSS"
+      }
+    },
+    {
+      "name": "border",
+      "role": "output",
+      "type": "int",
+      "init": 10,
+      "doc": "Width in map cells of the blocked rim around the arena (15 in the robber camp).",
+      "min": 10,
+      "max": 15
+    },
+    {
+      "name": "shared_voices",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when both sides use the same voice set, so it is loaded once."
+    }
+  ],
+  "events": [
+    {
+      "id": "advance",
+      "label": "next step",
+      "doc": "The current setup step is finished."
+    }
+  ],
+  "initial": "pick",
+  "states": [
+    {
+      "id": "pick",
+      "label": "Pick scenario",
+      "doc": "The scenario .ed3 scene is chosen.",
+      "kind": "choice"
+    },
+    {
+      "id": "reset",
+      "label": "Reset battle tables",
+      "doc": "Status popups, action timers, bombs, thrown pots, the 32 combat unit records and the unit cards are cleared."
+    },
+    {
+      "id": "sounds",
+      "label": "Load weapon sounds",
+      "doc": "Sample banks kampf, armbrust (crossbow), bombeundtopf (bomb and pot), dolche (daggers), pistole and schwerter (swords) are loaded."
+    },
+    {
+      "id": "voices",
+      "label": "Load voice sets",
+      "doc": "Click, attack, order, taunt and pain voices are loaded for both sides by combat type.",
+      "kind": "choice"
+    },
+    {
+      "id": "map",
+      "label": "Prepare map",
+      "doc": "The boot marker model is acquired, the walk map is created if the scene has none, camera pan speed is set and the arena markers are collected."
+    },
+    {
+      "id": "cart-sync",
+      "label": "Sync raided carts",
+      "doc": "The owning machine sends one sell command per raided cart and waits until the command queue is empty."
+    },
+    {
+      "id": "spawn",
+      "label": "Spawn fighters",
+      "doc": "Party one's fighters appear at dummy_OFFENSE_ENTRY with texture set 5, party two's at dummy_DEFENSE_ENTRY with texture set 4 and a 1.2 times scale factor on field +0x1a0."
+    },
+    {
+      "id": "carts",
+      "label": "Place carts and goods",
+      "doc": "All nine WARE markers are hidden, then each raided cart gets a small, medium or large cart model and up to three goods crates on shuffled WARE markers that can be clicked."
+    },
+    {
+      "id": "border",
+      "label": "Block border",
+      "doc": "The walk map is rebuilt and the outer rim cells are marked 0xd, not walkable."
+    },
+    {
+      "id": "done",
+      "label": "Arena ready",
+      "doc": "The damage scale is set from the building's tech effect 6 plus 1.4, or 1.0 without a building.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "(flags & 1) && (flags & 8)",
+      "actions": [
+        "scenario = 1"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d2014",
+      "doc": "Cart raid inside the town."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "(flags & 1) || (flags & 4)",
+      "actions": [
+        "scenario = 2"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d2022",
+      "doc": "Cart raid on the road, or an ambush: the mountain pass."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "special_site && category == 0x10",
+      "actions": [
+        "scenario = 3",
+        "border = 15"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d2067",
+      "doc": "Attack on a robber camp. The blocked rim grows to 15 cells."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "special_site && category == 0xc",
+      "actions": [
+        "scenario = 4"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d2082",
+      "doc": "Attack on a quarry."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "special_site && category == 0xb",
+      "actions": [
+        "scenario = 5"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d2090",
+      "doc": "Attack on a forest plot."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "special_site && category == 0xd",
+      "actions": [
+        "scenario = 6"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d209b",
+      "doc": "Attack on a mine."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "!special_site && category == 4",
+      "actions": [
+        "scenario = 6 + level"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d20c6",
+      "doc": "Attack on a level 1 to 3 thieves' building: smugglers' hole, hideout or thieves' guild."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "guard": "!special_site && category == 0x13",
+      "actions": [
+        "scenario = 9 + level"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene"
+      ],
+      "src": "0x004d20f2",
+      "doc": "Attack on a small, medium or large town guard house."
+    },
+    {
+      "from": "pick",
+      "to": "reset",
+      "src": "0x004d2115",
+      "doc": "No rule matches, so no scenario scene is loaded and the current scene is used."
+    },
+    {
+      "from": "reset",
+      "to": "sounds",
+      "event": "advance",
+      "calls": [
+        "d3_UpdateSeasonTextures"
+      ],
+      "src": "0x004d21f3",
+      "doc": "Tables are cleared."
+    },
+    {
+      "from": "sounds",
+      "to": "voices",
+      "event": "advance",
+      "calls": [
+        "sb_LoadSampleBank"
+      ],
+      "src": "0x004d2269",
+      "doc": "Weapon banks are loaded."
+    },
+    {
+      "from": "voices",
+      "to": "map",
+      "guard": "type_two == type_target",
+      "actions": [
+        "shared_voices = 1"
+      ],
+      "calls": [
+        "sb_LoadLocalizedSampleBank"
+      ],
+      "src": "0x004d23a7",
+      "doc": "Both buildings have the same combat type, so party two's five banks are reused."
+    },
+    {
+      "from": "voices",
+      "to": "map",
+      "actions": [
+        "shared_voices = 0"
+      ],
+      "calls": [
+        "sb_LoadLocalizedSampleBank"
+      ],
+      "src": "0x004d23ad",
+      "doc": "The sides differ, so a second voice set (DIEBE, RAEUBER or SOELDNER) is loaded."
+    },
+    {
+      "from": "map",
+      "to": "cart-sync",
+      "event": "advance",
+      "guard": "local_is_host && (flags & 1)",
+      "calls": [
+        "cm_BeginCommandSync",
+        "cm_SendSellObjekt",
+        "cm_EndCommandSync",
+        "cm_StepCommandQueue"
+      ],
+      "src": "0x004d25a9",
+      "doc": "This machine owns the cutscene and the fight is a cart raid."
+    },
+    {
+      "from": "map",
+      "to": "spawn",
+      "event": "advance",
+      "calls": [
+        "cut_SpawnCombatActor",
+        "SelectTextureSet"
+      ],
+      "src": "0x004d2608",
+      "doc": "No cart bookkeeping is needed."
+    },
+    {
+      "from": "cart-sync",
+      "to": "spawn",
+      "event": "advance",
+      "calls": [
+        "cut_SpawnCombatActor",
+        "SelectTextureSet"
+      ],
+      "src": "0x004d2604",
+      "doc": "All queued commands are confirmed."
+    },
+    {
+      "from": "spawn",
+      "to": "carts",
+      "event": "advance",
+      "calls": [
+        "d3_TraverseSceneObjects",
+        "d3_FindSceneObject",
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x004d270b",
+      "doc": "The units standing in the arena scene are collected into ch_ContextCharacters."
+    },
+    {
+      "from": "carts",
+      "to": "border",
+      "event": "advance",
+      "calls": [
+        "d3sm_Rebuild"
+      ],
+      "src": "0x004d297a",
+      "doc": "Carts and crates are placed."
+    },
+    {
+      "from": "border",
+      "to": "done",
+      "event": "advance",
+      "calls": [
+        "gm_GetBuildingTechEffect"
+      ],
+      "src": "0x004d2a21",
+      "doc": "The rim is blocked."
+    }
+  ],
+  "notes": [
+    "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
+    "GOLDTL status is NEAR_MATCHING. Every branch, call and string reference of 0x004d1ff0 was compared with the C body and agrees. Not checked instruction by instruction: the loop bounds of the table resets (0x4d2170 to 0x4d21f0), the float constants of the scale and damage factors, and the index arithmetic of the border loop (0x4d2988 to 0x4d2a1a). Those details follow cut_SetupBattleArena.c:201 to 226 and 442 to 461.",
+    "Cart entity types 0x134, 0x135 and 0x136 select the small, medium and large cart model.",
+    "The sample bank globals are named Attacker* for the building at +0x10c and Defender* for the building at +0x14."
+  ]
+}

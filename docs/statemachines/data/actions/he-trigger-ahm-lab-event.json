@@ -1,0 +1,198 @@
+{
+  "id": "he-trigger-ahm-lab-event",
+  "title": "Alchemist laboratory event picker",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "dispatcher",
+  "summary": "Called from he_RunAhmAction0x98 for a building of category 0x1e (alchemist domicile). Marks which of four outcomes are possible, picks one starting at a random index, runs it and stores the chosen number in the calling action's +0xac field.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_TriggerAhmLabEvent.c",
+      "function": "he_TriggerAhmLabEvent",
+      "module": "GOLDTL",
+      "va": "0x00576750",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_lab",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building prototype category is 0x1e."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_RandomMod(4) + 1, the first outcome tried.",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "name": "elig1",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the objects 0x24b, 0x256, 0x266 exists in the building with field +0x1c equal to 0."
+    },
+    {
+      "name": "elig2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building condition_percent is above 10."
+    },
+    {
+      "name": "elig4",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "mode is not 2 and one of the six recipe slots has an id and a value above 0.2."
+    },
+    {
+      "name": "selected",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Outcome number written to owner->f_ac.",
+      "values": {
+        "0": "none",
+        "1": "discovery",
+        "2": "accident",
+        "3": "stat gain",
+        "4": "slot value loss"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "trigger",
+      "label": "he_TriggerAhmLabEvent()",
+      "doc": "The laboratory action asks for one random incident in this alchemist building."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No laboratory event has been rolled for this call of the alchemist action yet."
+    },
+    {
+      "id": "pick",
+      "label": "Pick outcome",
+      "doc": "Tries roll, roll+1, ... modulo 5, skipping 0, for at most five tries. Outcome 3 is always possible.",
+      "kind": "choice"
+    },
+    {
+      "id": "o1",
+      "label": "1 Discovery",
+      "value": "1",
+      "doc": "The alchemist makes a discovery and one of his special laboratory objects is unlocked. +0x1c = 1 and +0x20 = 3..6 are set on one eligible object and he_NotifyAlchemistDiscovery tells a player owner.",
+      "kind": "final"
+    },
+    {
+      "id": "o2",
+      "label": "2 Accident",
+      "value": "2",
+      "doc": "An accident in the laboratory damages the building. Its condition (+0x5c, in percent) falls by 4 to 10: 4 to 6 at prototype level 3, 6 to 8 at level 2, 8 to 10 otherwise. The sent byte (0xfc, 0xfa or 0xf8 minus 0..2) is a negative number that cm_ExChangeAttribute adds. he_NotifyDomizilAccident tells a player owner.",
+      "kind": "final"
+    },
+    {
+      "id": "o3",
+      "label": "3 Stat gain",
+      "value": "3",
+      "doc": "The alchemist learns from his work and one of his stats improves. gm_IncreaseEntityStat(city, 1..3) is called and he_NotifyDomizilEvent tells a player owner.",
+      "kind": "final"
+    },
+    {
+      "id": "o4",
+      "label": "4 Recipe slot value loss",
+      "value": "4",
+      "doc": "Lowers the value of one eligible recipe slot by 0.05 to 0.15 through ahm_RequestSetMatchingSlotValue and calls he_NotifyDomizilSkillGain.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "trigger",
+      "guard": "!is_lab",
+      "doc": "Not an alchemist building: return.",
+      "src": "he_TriggerAhmLabEvent.c:40"
+    },
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "trigger",
+      "src": "he_TriggerAhmLabEvent.c:68",
+      "doc": "The building is an alchemist laboratory, so one random laboratory incident is rolled."
+    },
+    {
+      "from": "pick",
+      "to": "o4",
+      "guard": "roll == 4 && elig4",
+      "actions": [
+        "selected = 4"
+      ],
+      "calls": [
+        "ahm_RequestSetMatchingSlotValue",
+        "he_NotifyDomizilSkillGain"
+      ],
+      "src": "he_TriggerAhmLabEvent.c:128",
+      "doc": "The roll landed on the recipe mishap and the alchemist has a recipe slot that can lose quality."
+    },
+    {
+      "from": "pick",
+      "to": "o1",
+      "guard": "(roll == 1 || roll == 4) && elig1",
+      "actions": [
+        "selected = 1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "he_NotifyAlchemistDiscovery"
+      ],
+      "src": "he_TriggerAhmLabEvent.c:77",
+      "doc": "The roll (or the fallback after an impossible outcome) gives a discovery: one of the special laboratory objects is unlocked and the owner is told."
+    },
+    {
+      "from": "pick",
+      "to": "o2",
+      "guard": "roll != 3 && elig2",
+      "actions": [
+        "selected = 2"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "he_NotifyDomizilAccident"
+      ],
+      "src": "he_TriggerAhmLabEvent.c:101",
+      "doc": "The laboratory is in good enough condition to be damaged, so the incident is an accident that damages the building."
+    },
+    {
+      "from": "pick",
+      "to": "o3",
+      "actions": [
+        "selected = 3"
+      ],
+      "calls": [
+        "gm_IncreaseEntityStat",
+        "he_NotifyDomizilEvent"
+      ],
+      "src": "he_TriggerAhmLabEvent.c:120",
+      "doc": "Fallback that is always possible: the alchemist simply gains a stat point and gets a message."
+    }
+  ],
+  "notes": [
+    "The guards fold the retry loop at lines 69 to 75: from roll 1 the order is 1, 2, 3; from 2 it is 2, 3; from 3 it is 3; from 4 it is 4, 1, 2, 3.",
+    "Outcome 1 picks its object starting at a random index of three; outcome 4 picks its recipe slot starting at a random index of six.",
+    "The caller he_RunAhmAction0x98 belongs to another part of this slice; this machine is not linked from it."
+  ]
+}

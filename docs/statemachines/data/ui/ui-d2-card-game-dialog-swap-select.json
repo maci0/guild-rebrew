@@ -1,0 +1,183 @@
+{
+  "id": "ui-d2-card-game-dialog-swap-select",
+  "title": "Card game dialog: exchange toggles",
+  "level": 4,
+  "parent": "ui-d2-card-game-dialog-round",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "The two card toggle buttons of the exchange step. Clicking one inverts it and clears the other; the swap button is enabled while one is set.",
+  "stateVar": "control field +0x38 of toggles +0x20 and +0x24",
+  "sources": [
+    {
+      "function": "d2_RunCardGameDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e6e00",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "swap_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SetElementEnabled state of the swap button (control +0xc)."
+    }
+  ],
+  "events": [
+    {
+      "id": "pick-card1",
+      "label": "Card toggle 1 (control +0x20)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "pick-card2",
+      "label": "Card toggle 2 (control +0x24)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-swap",
+      "label": "Swap button (control +0xc)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-continue",
+      "label": "Continue button (control +0x10)",
+      "doc": "The player clicks this control of the dialog."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No card picked",
+      "value": "0",
+      "doc": "Neither card is marked, so the swap button is greyed out."
+    },
+    {
+      "id": "card1",
+      "label": "Card 1 picked",
+      "doc": "The player has marked the first card for exchange. The swap button then calls gm_ReplaceActivePlayerCardSlot(0)."
+    },
+    {
+      "id": "card2",
+      "label": "Card 2 picked",
+      "doc": "The player has marked the second card for exchange. The swap button then calls gm_ReplaceActivePlayerCardSlot(1)."
+    },
+    {
+      "id": "done",
+      "label": "Exchange step left",
+      "kind": "final",
+      "doc": "The exchange step is over and the toggles are hidden again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "card1",
+      "event": "pick-card1",
+      "actions": [
+        "swap_enabled = 1"
+      ],
+      "doc": "The player marks the first card.",
+      "src": "0x005e74d4"
+    },
+    {
+      "from": "card1",
+      "to": "none",
+      "event": "pick-card1",
+      "actions": [
+        "swap_enabled = 0"
+      ],
+      "doc": "The player unmarks the first card.",
+      "src": "0x005e74d4"
+    },
+    {
+      "from": "card2",
+      "to": "card1",
+      "event": "pick-card1",
+      "actions": [
+        "swap_enabled = 1"
+      ],
+      "doc": "The player switches the mark to the first card.",
+      "src": "0x005e74d4"
+    },
+    {
+      "from": "none",
+      "to": "card2",
+      "event": "pick-card2",
+      "actions": [
+        "swap_enabled = 1"
+      ],
+      "doc": "The player marks the second card.",
+      "src": "0x005e751d"
+    },
+    {
+      "from": "card2",
+      "to": "none",
+      "event": "pick-card2",
+      "actions": [
+        "swap_enabled = 0"
+      ],
+      "doc": "The player unmarks the second card.",
+      "src": "0x005e751d"
+    },
+    {
+      "from": "card1",
+      "to": "card2",
+      "event": "pick-card2",
+      "actions": [
+        "swap_enabled = 1"
+      ],
+      "doc": "The player switches the mark to the second card.",
+      "src": "0x005e751d"
+    },
+    {
+      "from": "card1",
+      "to": "done",
+      "event": "click-swap",
+      "actions": [
+        "swap_enabled = 0"
+      ],
+      "calls": [
+        "gm_ReplaceActivePlayerCardSlot",
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The player swaps the first card for a new one.",
+      "src": "0x005e75ac"
+    },
+    {
+      "from": "card2",
+      "to": "done",
+      "event": "click-swap",
+      "actions": [
+        "swap_enabled = 0"
+      ],
+      "calls": [
+        "gm_ReplaceActivePlayerCardSlot",
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The player swaps the second card for a new one.",
+      "src": "0x005e75ac"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "click-continue",
+      "actions": [
+        "swap_enabled = 0"
+      ],
+      "calls": [
+        "gm_StepCardGameRound"
+      ],
+      "doc": "The player keeps the hand and moves on.",
+      "src": "0x005e7635"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x005e6e00 (C status SIZE_MISMATCH).",
+    "The toggle value lives in field +0x38 of each control record (stride 0x2f4, table pointer at 0x1015ea0)."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+ "id": "ui-d2-choose-routing-good-dialog",
+ "title": "Trade route: choose good",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Icon picker for the goods of a trade route. One button per route item with a value and positive weight, plus an empty entry and an OK item. Returns the picked good or 0.",
+ "sources": [
+  {
+   "function": "d2_RunChooseRoutingGoodDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseRoutingGoodDialog.c",
+   "module": "GOLDTL",
+   "va": "0x004bea00",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "good",
+   "role": "input",
+   "type": "int",
+   "init": 5,
+   "min": 1,
+   "max": 255,
+   "doc": "Value of the clicked item (resource id is value + 0xdf)."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value: picked good, 0 for none."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseRoutingGoodDialog(ctx, list)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-good",
+   "label": "Click a good icon",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-empty",
+   "label": "Click the empty entry (resource 0x527)",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-ok",
+   "label": "OK item (text 0x7d)",
+   "doc": "The player presses the OK entry."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  },
+  {
+   "id": "frame",
+   "label": "Next frame",
+   "doc": "One more pass of the frame loop without player input."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "open",
+   "label": "Icons shown",
+   "doc": "Form misc\\routing_choose_good_enhanced. Icons are laid out four per row, 64 pixels apart."
+  },
+  {
+   "id": "picked",
+   "label": "Good picked",
+   "doc": "result is nonzero; the close is requested in the next frame."
+  },
+  {
+   "id": "closed",
+   "label": "Returned",
+   "kind": "final",
+   "doc": "d2_DestroyForm and io_ClearInputState."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_AddElementToWindow"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseRoutingGoodDialog.c:77"
+  },
+  {
+   "from": "open",
+   "to": "picked",
+   "event": "click-good",
+   "actions": [
+    "ret = good"
+   ],
+   "doc": "The player picks a good for the route.",
+   "src": "d2_RunChooseRoutingGoodDialog.c:106"
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "click-empty",
+   "actions": [
+    "ret = 0"
+   ],
+   "doc": "The empty entry carries value 0, so it does not close the dialog.",
+   "src": "d2_RunChooseRoutingGoodDialog.c:106"
+  },
+  {
+   "from": "picked",
+   "to": "closed",
+   "event": "frame",
+   "doc": "The pick is taken over and the picker closes.",
+   "src": "d2_RunChooseRoutingGoodDialog.c:99"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "click-ok",
+   "doc": "The player closes the picker without a good.",
+   "src": "d2_RunChooseRoutingGoodDialog.c:100"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChooseRoutingGoodDialog.c:99"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "At most 10 entry ids fit the local array; the code does not bound the count (lines 52 and 82).",
+  "GOLD loads the form from an absolute address and uses other control field offsets (lines 15 to 29).",
+  "Loop flags 0x657c7."
+ ]
+}

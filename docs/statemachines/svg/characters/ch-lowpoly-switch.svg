@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 392" width="1520" height="392" role="img" aria-labelledby="t d" data-machine="ch-lowpoly-switch" data-body="0 74 1520 318">
+<title id="t">Low poly model switch</title><desc id="d">A character can carry a second, low poly model (+0x22c). ch_Updatelowpoly decides on every call which of the two models is shown: by the global low poly mode, the force flag, the camera distance in the city and whether the character is in the rendered sector.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1520" height="392" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · characters · 3 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Low poly model switch</text>
+<line class="fa-rule" x1="24" y1="66" x2="744" y2="66"/><line class="fa-rule" x1="776" y1="66" x2="1496" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="760.0" cy="66.0" r="7"/><circle cx="760.0" cy="66.0" r="2.4"/><line x1="767.0" y1="66.0" x2="770.0" y2="66.0"/><line x1="764.9" y1="70.9" x2="767.1" y2="73.1"/><line x1="760.0" y1="73.0" x2="760.0" y2="76.0"/><line x1="755.1" y1="70.9" x2="752.9" y2="73.1"/><line x1="753.0" y1="66.0" x2="750.0" y2="66.0"/><line x1="755.1" y1="61.1" x2="752.9" y2="58.9"/><line x1="760.0" y1="59.0" x2="760.0" y2="56.0"/><line x1="764.9" y1="61.1" x2="767.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M537.0,174.0 C537.0,174.0 540.8,203.0 575.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M537.0,174.0 C537.0,174.0 540.8,203.0 575.0,232.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M814.0,54.0 C1077.0,97.0 1077.0,118.5 1077.0,134.5 C1077.0,150.5 1077.0,161.0 1077.0,174.1 C1077.0,187.3 1077.0,203.0 1077.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M814.0,54.0 C1077.0,97.0 1077.0,118.5 1077.0,134.5 C1077.0,150.5 1077.0,161.0 1077.0,174.1 C1077.0,187.3 1077.0,203.0 1077.0,232.0"/>
+<rect class="fa-lbg" x="1002.0" y="140.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="1076.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="1076.5" y="168.0" text-anchor="middle">[mode == 0 &amp;&amp; hidden]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M789.0,54.0 C618.0,97.0 618.0,118.5 618.0,134.5 C618.0,150.5 618.0,161.0 618.0,174.1 C618.0,187.3 618.0,203.0 618.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M789.0,54.0 C618.0,97.0 618.0,118.5 618.0,134.5 C618.0,150.5 618.0,161.0 618.0,174.1 C618.0,187.3 618.0,203.0 618.0,232.0"/>
+<rect class="fa-lbg" x="575.0" y="140.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="617.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="617.5" y="168.0" text-anchor="middle">[mode == 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M772.0,54.0 C297.0,97.0 297.0,118.5 297.0,134.5 C297.0,150.5 297.0,161.0 297.0,174.1 C297.0,187.3 297.0,203.0 297.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M772.0,54.0 C297.0,97.0 297.0,118.5 297.0,134.5 C297.0,150.5 297.0,161.0 297.0,174.1 C297.0,187.3 297.0,203.0 297.0,232.0"/>
+<rect class="fa-lbg" x="264.0" y="140.0" width="66" height="34" rx="4"/>
+<text class="fa-ev" x="297.0" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="297.0" y="168.0" text-anchor="middle">[forced]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M822.0,54.0 C1288.0,97.0 1288.0,118.5 1288.0,132.1 C1288.0,145.7 1288.0,151.3 1288.0,157.0 C1288.0,162.7 1288.0,168.3 1288.0,178.4 C1288.0,188.5 1288.0,203.0 1116.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M822.0,54.0 C1288.0,97.0 1288.0,118.5 1288.0,132.1 C1288.0,145.7 1288.0,151.3 1288.0,157.0 C1288.0,162.7 1288.0,168.3 1288.0,178.4 C1288.0,188.5 1288.0,203.0 1116.0,232.0"/>
+<rect class="fa-lbg" x="1165.0" y="140.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="1287.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="1287.5" y="168.0" text-anchor="middle">[in_city &amp;&amp; mode == 1 &amp;&amp; camera_ne…]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M797.0,54.0 C797.0,97.0 797.0,116.3 797.0,132.3 C797.0,148.3 797.0,161.2 797.0,174.8 C797.0,188.5 797.0,203.0 660.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M797.0,54.0 C797.0,97.0 797.0,116.3 797.0,132.3 C797.0,148.3 797.0,161.2 797.0,174.8 C797.0,188.5 797.0,203.0 660.0,232.0"/>
+<rect class="fa-lbg" x="674.0" y="140.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="796.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="796.5" y="168.0" text-anchor="middle">[in_city &amp;&amp; mode == 1 &amp;&amp; camera_ne…]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M763.0,54.0 C137.0,97.0 137.0,118.5 137.0,132.1 C137.0,145.7 137.0,151.3 137.0,157.0 C137.0,162.7 137.0,168.3 137.0,178.4 C137.0,188.5 137.0,203.0 228.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M763.0,54.0 C137.0,97.0 137.0,118.5 137.0,132.1 C137.0,145.7 137.0,151.3 137.0,157.0 C137.0,162.7 137.0,168.3 137.0,178.4 C137.0,188.5 137.0,203.0 228.0,232.0"/>
+<rect class="fa-lbg" x="24.0" y="140.0" width="226" height="34" rx="4"/>
+<text class="fa-ev" x="137.0" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="137.0" y="168.0" text-anchor="middle">[in_city &amp;&amp; in_sector &amp;&amp; !hidden]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M831.0,54.0 C1460.0,97.0 1460.0,118.5 1460.0,132.1 C1460.0,145.7 1460.0,151.3 1460.0,157.0 C1460.0,162.7 1460.0,168.3 1460.0,178.4 C1460.0,188.5 1460.0,203.0 1156.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M831.0,54.0 C1460.0,97.0 1460.0,118.5 1460.0,132.1 C1460.0,145.7 1460.0,151.3 1460.0,157.0 C1460.0,162.7 1460.0,168.3 1460.0,178.4 C1460.0,188.5 1460.0,203.0 1156.0,232.0"/>
+<rect class="fa-lbg" x="1424.0" y="140.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="1460.0" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="1460.0" y="168.0" text-anchor="middle">[in_city]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M780.0,54.0 C422.0,97.0 422.0,118.5 422.0,132.1 C422.0,145.7 422.0,151.3 422.0,157.0 C422.0,162.7 422.0,168.3 422.0,178.4 C422.0,188.5 422.0,203.0 533.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M780.0,54.0 C422.0,97.0 422.0,118.5 422.0,132.1 C422.0,145.7 422.0,151.3 422.0,157.0 C422.0,162.7 422.0,168.3 422.0,178.4 C422.0,188.5 422.0,203.0 533.0,232.0"/>
+<rect class="fa-lbg" x="344.0" y="140.0" width="155" height="34" rx="4"/>
+<text class="fa-ev" x="421.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="421.5" y="168.0" text-anchor="middle">[in_sector &amp;&amp; !hidden]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M805.0,54.0 C961.0,97.0 961.0,118.5 961.0,132.1 C961.0,145.7 961.0,151.3 961.0,157.0 C961.0,162.7 961.0,168.3 961.0,178.4 C961.0,188.5 961.0,203.0 1037.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M805.0,54.0 C961.0,97.0 961.0,118.5 961.0,132.1 C961.0,145.7 961.0,151.3 961.0,157.0 C961.0,162.7 961.0,168.3 961.0,178.4 C961.0,188.5 961.0,203.0 1037.0,232.0"/>
+<rect class="fa-lbg" x="933.0" y="147.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="960.5" y="161.0" text-anchor="middle">update</text>
+</g>
+<circle class="fa-dot" cx="537" cy="166" r="6"/>
+<g class="fa-any"><rect x="755" y="24" width="84" height="30" rx="15"/><text x="797" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="high">
+<rect x="490" y="232" width="213" height="44" rx="22"/>
+<text x="596.5" y="259" text-anchor="middle">High poly model shown</text>
+</g>
+<g class="fa-state fa-sub" data-id="low" data-child="ch-lowpoly-walk-anim">
+<rect x="160" y="232" width="205" height="62" rx="31"/>
+<text x="262.5" y="259" text-anchor="middle">Low poly model shown</text>
+<text class="fa-child" x="262.5" y="277" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="none">
+<rect x="998" y="232" width="197" height="44" rx="22"/>
+<text x="1096.5" y="259" text-anchor="middle">Neither model shown</text>
+</g>
+</g></svg>

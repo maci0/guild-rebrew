@@ -1,0 +1,201 @@
+{
+  "id": "interior-ambient-track",
+  "title": "Interior ambience track",
+  "level": 3,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. The volume follows the number of people in the room.",
+  "stateVar": "msx_ActiveAmbientTrackIdx",
+  "sources": [
+    {
+      "function": "gm_UpdateAmbientAudio",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
+      "module": "GOLDTL",
+      "va": "0x004c16c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "inside",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding is set and ambient sound is enabled."
+    },
+    {
+      "name": "place",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "tavern: category 0x16, room 0x120",
+        "2": "scriptorium: category 7, room 0xf7",
+        "3": "workshop: category 0x12, 0x14, 8, 0x15 or 0x0e"
+      },
+      "min": 0,
+      "max": 3,
+      "doc": "Which ambience applies."
+    },
+    {
+      "name": "producing",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building field +0x95 is not -1. The same field holds the smoke effect id, so it reads as \"the workshop is working\"."
+    },
+    {
+      "name": "people",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 30,
+      "doc": "ch_CountCharacters in the current scene."
+    },
+    {
+      "name": "volume",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "Track volume, capped at 64."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "gm_UpdateAmbientAudio()",
+      "doc": "Called from main_RunFrameLoop every frame."
+    }
+  ],
+  "initial": "off",
+  "states": [
+    {
+      "id": "off",
+      "label": "No track",
+      "value": "0",
+      "doc": "No interior ambience plays."
+    },
+    {
+      "id": "playing",
+      "label": "Track playing",
+      "value": "track index",
+      "doc": "One of Athmos\\Athmo_Witshaus.mp3, Athmo_Schreibstube.mp3 or Athmo_Handwerk.mp3 loops."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "off",
+      "to": "playing",
+      "event": "frame",
+      "guard": "inside && place == 1",
+      "actions": [
+        "volume = 5"
+      ],
+      "calls": [
+        "msx_StartAmbientTrack"
+      ],
+      "doc": "The player enters the tavern guest room and the tavern track starts quietly.",
+      "src": "gm_UpdateAmbientAudio.c:301"
+    },
+    {
+      "from": "off",
+      "to": "playing",
+      "event": "frame",
+      "guard": "inside && place == 2",
+      "actions": [
+        "volume = min(64, people * 6)"
+      ],
+      "calls": [
+        "msx_StartAmbientTrack"
+      ],
+      "doc": "The player enters the scriptorium room and its track starts.",
+      "src": "gm_UpdateAmbientAudio.c:316"
+    },
+    {
+      "from": "off",
+      "to": "playing",
+      "event": "frame",
+      "guard": "inside && place == 3 && producing",
+      "actions": [
+        "volume = min(64, people * 6)"
+      ],
+      "calls": [
+        "msx_StartAmbientTrack"
+      ],
+      "doc": "The player enters a working workshop and the craft noise starts.",
+      "src": "gm_UpdateAmbientAudio.c:328"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "frame",
+      "doc": "Outdoors, in a room without ambience, or in an idle workshop.",
+      "src": "gm_UpdateAmbientAudio.c:340"
+    },
+    {
+      "from": "playing",
+      "to": "off",
+      "event": "frame",
+      "guard": "!inside || place == 0",
+      "actions": [
+        "volume = 0"
+      ],
+      "calls": [
+        "msx_StopAmbientTrack"
+      ],
+      "doc": "The player left the room: the track stops.",
+      "src": "gm_UpdateAmbientAudio.c:343"
+    },
+    {
+      "from": "playing",
+      "to": "off",
+      "event": "frame",
+      "guard": "place == 3 && !producing",
+      "actions": [
+        "volume = 0"
+      ],
+      "calls": [
+        "msx_StopAmbientTrack"
+      ],
+      "doc": "Work in the workshop stopped, so the craft noise stops too.",
+      "src": "gm_UpdateAmbientAudio.c:332"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "frame",
+      "guard": "place == 1",
+      "actions": [
+        "volume = min(64, people * 9)"
+      ],
+      "calls": [
+        "msx_SetTrackVolume"
+      ],
+      "doc": "A fuller tavern is louder: 9 volume steps per guest.",
+      "src": "gm_UpdateAmbientAudio.c:304"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "frame",
+      "actions": [
+        "volume = min(64, people * 6)"
+      ],
+      "calls": [
+        "msx_SetTrackVolume"
+      ],
+      "doc": "Scriptorium and workshops: 6 volume steps per person.",
+      "src": "gm_UpdateAmbientAudio.c:336"
+    }
+  ],
+  "notes": [
+    "The track is not swapped when the place changes while one plays; the first track keeps running until a frame with no ambience stops it.",
+    "Room ids 0x120 and 0xf7 are the same room object types as in gebaeude-visit-room-dispatch (0x120 tavern host, 0xf7 Schreibstube).",
+    "Reading +0x95 as \"working\" is an inference from gm_UpdateBuildingSmokeEffect, which stores the smoke script id there."
+  ]
+}

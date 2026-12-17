@@ -1,0 +1,261 @@
+{
+  "id": "ui-d2-tabbed-selection-dialog",
+  "title": "Tabbed building or person list dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "List dialog panel\\geb_liste with eight tabs. Each tab has a function that builds up to 16 rows of entities and one that draws them. The loop keeps a small work code for the next frame: rebuild everything, switch tab, handle a picked row, or redraw the favour bars for a person the player holds the right button on.",
+  "stateVar": "state (local)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c",
+      "function": "d2_ShowTabbedSelectionDialog",
+      "module": "GOLDTL",
+      "va": "0x005ccca0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tab_has_rows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clicked tab's builder reports at least one row."
+    },
+    {
+      "name": "has_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The caller passed a callback that handles a picked row."
+    },
+    {
+      "name": "callback_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The callback returned nonzero for the picked row."
+    },
+    {
+      "name": "row_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The row under the cursor has a live entity (pointer set, id not 0xffff)."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 stands for the picked entity pointer, 0 for none."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ShowTabbedSelectionDialog(ent, title, tab, callback)",
+      "doc": "A caller opens the list, optionally forcing a tab 0 to 7."
+    },
+    {
+      "id": "tab-click",
+      "label": "click on a tab button",
+      "doc": "The player clicks one of the eight tab buttons."
+    },
+    {
+      "id": "row-click",
+      "label": "click on a row",
+      "doc": "The player clicks a list row (row key1 matches the clicked element)."
+    },
+    {
+      "id": "right-hold-row",
+      "label": "right button held on a row",
+      "doc": "The player keeps the right mouse button down over a row."
+    },
+    {
+      "id": "right-release",
+      "label": "right button released",
+      "doc": "The player lets go of the right mouse button after a hold."
+    },
+    {
+      "id": "refresh-due",
+      "label": "0xd8 ticks passed and the list is not scrolling",
+      "doc": "The periodic refresh timer ran out while no button is pressed."
+    },
+    {
+      "id": "right-click",
+      "label": "right mouse button released",
+      "doc": "The player dismisses the dialog."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog closed",
+      "doc": "The list is not on screen."
+    },
+    {
+      "id": "s3",
+      "label": "3 Rebuild all tabs",
+      "value": "3",
+      "doc": "Every tab is counted again, empty tabs are disabled, and the active tab's rows are rebuilt and drawn."
+    },
+    {
+      "id": "s0",
+      "label": "0 Idle",
+      "value": "0",
+      "doc": "The list is shown and the loop waits for input or the refresh timer."
+    },
+    {
+      "id": "s1",
+      "label": "1 Switch tab",
+      "value": "1",
+      "doc": "The clicked tab is counted. If it has rows it becomes the active tab and is drawn."
+    },
+    {
+      "id": "s2",
+      "label": "2 Row picked",
+      "value": "2",
+      "doc": "A row was chosen. The refresh timer is cleared so the list is rebuilt on the next idle frame."
+    },
+    {
+      "id": "s4",
+      "label": "4 Update favour bars",
+      "value": "4",
+      "doc": "The favour bars of the rows are recomputed relative to a reference person."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "s3",
+      "event": "open",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "d2_ClearTabGroups",
+        "d2_LoadForm",
+        "d2_AddWindowTextButton"
+      ],
+      "doc": "The tab group is cleared, all eight tabs are counted, the first tab with rows is chosen if the wanted one is empty, and the tab buttons are laid out.",
+      "src": "d2_ShowTabbedSelectionDialog.c:96"
+    },
+    {
+      "from": "s3",
+      "to": "s0",
+      "calls": [
+        "d2_SetElementEnabled",
+        "d2_UpdateMatchAttitudeBars",
+        "d2_ClearAndScrollSubform"
+      ],
+      "doc": "All tabs are recounted and the active list is redrawn. It scrolls to the top only when its row count changed.",
+      "src": "d2_ShowTabbedSelectionDialog.c:145"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "A tab with rows becomes active and its rows are drawn from the top. A tab that turned out empty is disabled instead.",
+      "src": "d2_ShowTabbedSelectionDialog.c:193"
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "doc": "The refresh timer is set to 0, which makes the next idle frame rebuild the lists.",
+      "src": "d2_ShowTabbedSelectionDialog.c:222"
+    },
+    {
+      "from": "s4",
+      "to": "s0",
+      "calls": [
+        "d2_UpdateMatchAttitudeBars"
+      ],
+      "doc": "The bars show the favour between the reference person and each row.",
+      "src": "d2_ShowTabbedSelectionDialog.c:219"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tab-click",
+      "doc": "The player wants another tab.",
+      "src": "d2_ShowTabbedSelectionDialog.c:262"
+    },
+    {
+      "from": "s0",
+      "to": "closed",
+      "event": "row-click",
+      "guard": "!has_callback",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "No callback was given: the picked entity is the result and the dialog closes.",
+      "src": "d2_ShowTabbedSelectionDialog.c:272"
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "row-click",
+      "guard": "has_callback",
+      "actions": [
+        "result = callback_ok"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The dialog hides while the caller's callback handles the picked entity, then shows again and stays open.",
+      "src": "d2_ShowTabbedSelectionDialog.c:277"
+    },
+    {
+      "from": "s0",
+      "to": "s4",
+      "event": "right-hold-row",
+      "guard": "row_valid",
+      "doc": "The held row's person becomes the reference, so the bars show how everybody stands toward that person.",
+      "src": "d2_ShowTabbedSelectionDialog.c:238"
+    },
+    {
+      "from": "s0",
+      "to": "s4",
+      "event": "right-release",
+      "doc": "The reference returns to the local player and the bars are recomputed.",
+      "src": "d2_ShowTabbedSelectionDialog.c:251"
+    },
+    {
+      "from": "s0",
+      "to": "s3",
+      "event": "refresh-due",
+      "doc": "Time for the periodic rebuild. The next one is due 0xd8 ticks later.",
+      "src": "d2_ShowTabbedSelectionDialog.c:289"
+    },
+    {
+      "from": "*",
+      "to": "closed",
+      "event": "right-click",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes without a pick.",
+      "src": "d2_ShowTabbedSelectionDialog.c:227"
+    }
+  ],
+  "notes": [
+    "The work code is the local variable state. It is consumed at the top of each loop pass and set at the bottom, before main_RunFrameLoop(handler, 0x657c7).",
+    "With a callback the result is overwritten with 0 on the next pass, so a nonzero return needs the callback itself to request the close.",
+    "The code name io_MiddleButtonHeld is misleading: io_UpdateMouseClickState sets it when the right button is held.",
+    "A right button hold while another person is already the reference goes to the normal click handling.",
+    "d2_SelectionDialogActiveTab keeps the last tab between calls; 8 means no tab has rows.",
+    "GOLD differs in struct layout only (1972 against 1952 bytes)."
+  ]
+}

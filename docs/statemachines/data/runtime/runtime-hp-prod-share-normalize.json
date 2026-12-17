@@ -1,0 +1,187 @@
+{
+  "id": "runtime-hp-prod-share-normalize",
+  "title": "Workshop production share update",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "sequence",
+  "summary": "hp_UpdateProdSetting keeps the production plan of a building valid. A plan holds up to seven goods, each with a share in percent. The function adds goods the building can make that are missing from the plan and then shifts the shares one percent at a time until they add up to 100. The file sits under Units/m_alloc by address, it is production planning code.",
+  "sources": [
+    {
+      "function": "hp_UpdateProdSetting",
+      "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+      "module": "GOLDTL",
+      "va": "0x005b1980",
+      "basis": "source"
+    },
+    {
+      "function": "hp_LookupProdEntry",
+      "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+      "module": "GOLDTL",
+      "va": "0x005b1aa0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "known_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "hp_LookupProdEntry finds the building type (the first byte of the building record) in the special table (types 0x1e, 0x1f, 0x20) or in the recipe table with 37 rows."
+    },
+    {
+      "name": "missing_goods",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 10,
+      "doc": "Goods the building type can make that are not in the plan yet. The type table lists up to 10."
+    },
+    {
+      "name": "goods",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Plan entries in use, of seven. Kept between calls."
+    },
+    {
+      "name": "total",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Sum of all shares in percent. Kept between calls through the plan."
+    },
+    {
+      "name": "added",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Goods added to the plan by this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "hp_UpdateProdSetting(building, setting)",
+      "doc": "A plan was just created for a building, or hp_SyncProdSetting refreshes it after the building changed."
+    },
+    {
+      "id": "pass",
+      "label": "One round over the plan",
+      "doc": "The adjustment loop visits all seven plan entries once."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Plan at rest",
+      "doc": "The plan is stored in the building's entry of hp_ProdEntryList and guides what the workshop makes."
+    },
+    {
+      "id": "fill",
+      "label": "Add missing goods",
+      "doc": "Every good of the building type that the plan lacks takes a free entry, as long as there is one.",
+      "kind": "choice"
+    },
+    {
+      "id": "check",
+      "label": "Check the sum",
+      "doc": "The shares of all used entries are added up. A valid plan has exactly 100 percent.",
+      "kind": "choice"
+    },
+    {
+      "id": "adjust",
+      "label": "Shift shares",
+      "doc": "The plan is off by some percent. Entry after entry gives up or gains one percent so the correction is spread evenly."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "update",
+      "guard": "!known_building",
+      "actions": [
+        "added = 0"
+      ],
+      "doc": "The building type makes no goods, so there is no plan to maintain.",
+      "src": "hp_UpdateProdSetting.c:55"
+    },
+    {
+      "from": "idle",
+      "to": "fill",
+      "event": "update",
+      "actions": [
+        "added = min(missing_goods, 7 - goods)"
+      ],
+      "calls": [
+        "hp_LookupProdEntry"
+      ],
+      "doc": "The list of goods for this building type is compared with the plan.",
+      "src": "hp_UpdateProdSetting.c:57"
+    },
+    {
+      "from": "fill",
+      "to": "check",
+      "actions": [
+        "goods += added",
+        "total += added * 14"
+      ],
+      "doc": "Each new good starts with a share of 14 percent, one seventh of the whole. Goods beyond seven entries are left out.",
+      "src": "hp_UpdateProdSetting.c:71"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "total == 100",
+      "doc": "The shares already add up and the plan stays as it is.",
+      "src": "hp_UpdateProdSetting.c:86"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "goods == 0",
+      "doc": "The plan is empty, so there is no share to adjust.",
+      "src": "hp_UpdateProdSetting.c:97"
+    },
+    {
+      "from": "check",
+      "to": "adjust",
+      "doc": "The shares are above or below 100 percent.",
+      "src": "hp_UpdateProdSetting.c:89"
+    },
+    {
+      "from": "adjust",
+      "to": "check",
+      "event": "pass",
+      "guard": "total > 100",
+      "actions": [
+        "total -= min(goods, total - 100)"
+      ],
+      "doc": "Too much is planned: each good loses one percent until the sum fits.",
+      "src": "hp_UpdateProdSetting.c:101"
+    },
+    {
+      "from": "adjust",
+      "to": "check",
+      "event": "pass",
+      "actions": [
+        "total += min(goods, 100 - total)"
+      ],
+      "doc": "Too little is planned: each good gains one percent until the sum fits.",
+      "src": "hp_UpdateProdSetting.c:101"
+    }
+  ],
+  "notes": [
+    "In the code the whole adjustment runs inside one call. The model uses one pass event per round over the plan.",
+    "A share never leaves the range 0 to 100 (hp_UpdateProdSetting.c:99). The model ignores that an entry at the limit is skipped in its round.",
+    "The loop does not look at the is_locked byte of a plan entry.",
+    "Goods that the building type cannot make any more are not removed from the plan.",
+    "ls_FreeProdNodes in the same file frees the list of plans recursively and has no state of its own."
+  ]
+}

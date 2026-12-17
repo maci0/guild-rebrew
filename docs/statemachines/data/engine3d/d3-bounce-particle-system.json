@@ -1,0 +1,118 @@
+{
+  "id": "d3-bounce-particle-system",
+  "title": "Bouncing particle system",
+  "level": 3,
+  "parent": "d3-particle-effect-lifecycle",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_UpdateParticleSystem drives particles that fly out, bounce off the terrain and fade. The system word at +0x20 carries two bits: bit 0 asks for all dead particles to be respawned, bit 1 reports that the last update found no live particle.",
+  "sources": [
+    {
+      "function": "d3_UpdateParticleSystem",
+      "file": "src/Develop/Units/d3/d3_UpdateParticleSystem.c",
+      "module": "GOLDTL",
+      "va": "0x00416d50",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "respawn",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0 of +0x20: respawn request, set by the effect's creator."
+    },
+    {
+      "name": "any_live",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one particle was alive and updated in this call."
+    },
+    {
+      "name": "idle_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of +0x20: nothing was alive."
+    }
+  ],
+  "events": [
+    {
+      "id": "burst",
+      "label": "Respawn requested",
+      "doc": "The owner sets bit 0 of +0x20 to throw a new set of particles."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateParticleSystem(system)",
+      "doc": "Per frame callback."
+    }
+  ],
+  "initial": "active",
+  "states": [
+    {
+      "id": "active",
+      "label": "Particles flying",
+      "value": "bit 1 = 0",
+      "doc": "At least one particle is in the air or a respawn is pending. Particles move, bounce where they meet the ground and lose brightness."
+    },
+    {
+      "id": "idle",
+      "label": "All particles dead",
+      "value": "bit 1 = 1",
+      "doc": "The last update had nothing to move. The system stays allocated and waits for its owner to ask for a new burst or to remove it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "active",
+      "event": "burst",
+      "actions": [
+        "respawn = 1"
+      ],
+      "doc": "The owner asks for a new throw of particles; the next update seeds them.",
+      "src": "0x00416d99"
+    },
+    {
+      "from": "*",
+      "to": "active",
+      "event": "update",
+      "guard": "respawn",
+      "actions": [
+        "respawn = 0",
+        "idle_bit = 0"
+      ],
+      "doc": "Dead slots are reseeded up to the spawn cap at +0x24, each with a random direction, and the request bit is cleared at the end of the call.",
+      "src": "0x00416dae"
+    },
+    {
+      "from": "*",
+      "to": "active",
+      "event": "update",
+      "guard": "any_live",
+      "actions": [
+        "idle_bit = 0"
+      ],
+      "doc": "Live particles are advanced. One is killed when it bounces off a surface facing down, or when its alpha or height reaches 0.",
+      "src": "0x00416d7c"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "update",
+      "actions": [
+        "idle_bit = 1"
+      ],
+      "doc": "No particle was alive and none was requested, so the idle bit is raised for the owner to see.",
+      "src": "0x00417165"
+    }
+  ],
+  "notes": [
+    "C status NEAR_MATCHING in all three editions (GOLD 0x004156a0, GOLDDETL 0x00415150). Read from GOLDTL bytes: bit 1 cleared at 0x00416d7c, bit 0 test at 0x00416d99, spawn cap compare at 0x00416dae, bit 0 cleared and bit 1 set in the tail at 0x00417159 to 0x0041716e.",
+    "Unverified remainder: the bounce arithmetic between 0x00416e00 and 0x00417130 (reflection about the terrain normal, damping factors) was not checked instruction by instruction.",
+    "The function returns 1 on every path, so this callback never ends its effect by itself. Which effects install it was not traced."
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "action-hire-journeyman",
+  "title": "Random journeyman (Geselle) hire action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 74. he_AllocRndGeselle requests a new worker for the building at +0xb0 and stores the command id at +0xbc. Each call of he_RunHireJourneymanAction reschedules itself 4 minutes ahead and, while action_state is 0, waits for that command. When it completes the new journeyman walks to the building, the house gets message 0x5ec and the record is freed. Kind 0x4a is HE_RANDOM_GESELLE (random journeyman) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunHireJourneymanAction.c",
+      "function": "he_RunHireJourneymanAction",
+      "module": "GOLDTL",
+      "va": "0x00550150",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocRndGeselle.c",
+      "function": "he_AllocRndGeselle",
+      "module": "GOLDTL",
+      "va": "0x005500a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById resolves the building id at +0xb0."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(+0xbc) != 0: the assign worker request has completed."
+    },
+    {
+      "name": "worker_created",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult(+0xbc) returns a record."
+    },
+    {
+      "name": "message_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Quickjump message 0x5ec (sound _NACHRICHTEN_HS_00) was posted to the entity at +0xac."
+    },
+    {
+      "name": "aborted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The record was freed by the -2 / missing target check."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunHireJourneymanAction(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -2",
+      "doc": "Code outside this function aborts the action."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Waiting for worker",
+      "value": "0",
+      "doc": "Reschedules +0x52 to now + 4 minutes on every call."
+    },
+    {
+      "id": "aborted",
+      "label": "-2 Aborted",
+      "value": "-2",
+      "doc": "The hire was called off and no journeyman arrives. State -2 is set from outside this function, for example by the scheduler when the acting house is gone or dead."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The journeyman was sent to the building or the hire was dropped. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!target_found",
+      "actions": [
+        "aborted = 1"
+      ],
+      "calls": [
+        "gm_ResolveEntityById",
+        "he_FreeAction"
+      ],
+      "doc": "Building gone: free. The function does not return here; see notes.",
+      "src": "he_RunHireJourneymanAction.c:31"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "target_found && !cmd_done",
+      "calls": [
+        "gm_AddTime",
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The new journeyman has not been created yet, so the building keeps waiting. The assign worker command at +0xbc is still pending; the next check is 4 minutes later.",
+      "src": "he_RunHireJourneymanAction.c:33"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_found && cmd_done",
+      "actions": [
+        "message_shown = worker_created"
+      ],
+      "calls": [
+        "cm_GetCommandResult",
+        "ch_StartMovement",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "doc": "If a worker record came back it walks to the building (ch_StartMovement, tag \"RndGeselle\") and the message is posted. The record is freed in both cases.",
+      "src": "he_RunHireJourneymanAction.c:65"
+    },
+    {
+      "from": "aborted",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "aborted = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The hire was aborted from outside; the record is freed and no journeyman message is shown.",
+      "src": "he_RunHireJourneymanAction.c:31"
+    },
+    {
+      "from": "s0",
+      "to": "aborted",
+      "event": "cancel",
+      "doc": "The hire is called off before the journeyman exists. Code outside this function writes -2; the scheduler does so when the acting house is gone or dead.",
+      "src": "he_RunHireJourneymanAction.c:30"
+    }
+  ],
+  "notes": [
+    "After the he_FreeAction at he_RunHireJourneymanAction.c:31 the function continues into the second test. If the target is missing while action_state is 0 and the command has completed, he_FreeAction runs a second time at line 65 and io_FormatTextBuffer receives a null target. The machine shows one free.",
+    "action_state -1 is not tested: with -1 the function only reschedules itself.",
+    "he_AllocRndGeselle sets the first wake-up to now + 6 minutes and calls cm_RequestAssignWorker(building, 0, prototype role +0x22f, 0). It frees the record when the building is missing but then continues with a null building pointer (he_AllocRndGeselle.c:22).",
+    "he_RunHireJourneymanAction.c carries only the GOLDDETL annotation; functions.tsv lists GOLD 0x005481e0, GOLDDETL 0x005365f0, GOLDTL 0x00550150, all RELOC."
+  ]
+}

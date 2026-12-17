@@ -1,0 +1,113 @@
+{
+  "id": "he-step-transport-carrier",
+  "title": "Transport stepper, carrier (type 1)",
+  "level": 4,
+  "parent": "he-run-transport-travel-step",
+  "kind": "fsm",
+  "summary": "Travel stepper for carriers on foot. The departed flag at +0xd0 splits it into a departure call and polling until the carrier stands at the destination door, then it moves the object in, posts the arrival message and requests state 3.",
+  "stateVar": "e[0xd0]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StepTransportCarrier.c",
+      "function": "he_StepTransportCarrier",
+      "module": "GOLDTL",
+      "va": "0x0055dab0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "transport_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+    },
+    {
+      "name": "origin_warehouse",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_IsWarehouse(origin)."
+    },
+    {
+      "name": "near_door",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_IsEntityNearBuildingDoor(transporter, destination)."
+    },
+    {
+      "name": "carry_started",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendCreateAction0x38(transporter, 1) was sent on departure."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_StepTransportCarrier()",
+      "doc": "One call from state 1 of he_RunTransport."
+    }
+  ],
+  "initial": "d0",
+  "states": [
+    {
+      "id": "d0",
+      "label": "0 Not departed",
+      "value": "0",
+      "doc": "The carrier is still at the origin building."
+    },
+    {
+      "id": "d1",
+      "label": "1 Under way",
+      "value": "1",
+      "doc": "The carrier is walking toward the destination with the goods."
+    },
+    {
+      "id": "arrived",
+      "label": "Arrived, state 3 requested",
+      "kind": "final",
+      "doc": "The carrier reached the destination door and the transport action is told to continue with its arrival state."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "d0",
+      "to": "d1",
+      "event": "step",
+      "guard": "transport_found",
+      "actions": [
+        "carry_started = !origin_warehouse"
+      ],
+      "calls": [
+        "he_ApplyTransportSpeedModifiers",
+        "cm_SendCancelCharacterActions",
+        "gm_IsWarehouse",
+        "cm_SendCreateAction0x38",
+        "ch_StartMovement",
+        "cm_RequestMoveObjekt"
+      ],
+      "doc": "The carrier picks up the load and sets off on foot. Unless the origin is a warehouse: character action 0x38 (fade in or out, not the Gelage action of the same number) with argument 1 and the move of the object from the origin into the transit Gebaeude.",
+      "src": "he_StepTransportCarrier.c:76"
+    },
+    {
+      "from": "d1",
+      "to": "arrived",
+      "event": "step",
+      "guard": "transport_found && near_door",
+      "calls": [
+        "ch_IsEntityNearBuildingDoor",
+        "cm_RequestMoveObjekt",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_SendSetHE"
+      ],
+      "doc": "The carrier stands at the destination door: the goods are booked in and the owner gets an arrival message that names the place. Moves the object from transit into the destination. Text 0x1c3b when the destination type is 0x47, 0x1c3d when the origin type is 0x47, else 0x1c3f (or 0x1c43 / 0x1c44 with code 0x608 for prototype categories 0x1d and 0x1f). Sound tags _NACHRICHTEN_HS_56 to _60 by destination type. Ends with cm_SendSetHE(3).",
+      "src": "he_StepTransportCarrier.c:88"
+    }
+  ],
+  "subsystem": "actions"
+}

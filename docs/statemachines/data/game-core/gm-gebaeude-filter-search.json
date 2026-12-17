@@ -1,0 +1,279 @@
+{
+  "id": "gm-gebaeude-filter-search",
+  "title": "Building filter search iterator",
+  "level": 3,
+  "parent": "gm-gebaeude-lifecycle",
+  "subsystem": "game-core",
+  "kind": "fsm",
+  "summary": "One global iterator over the 0x100 building records. gm_StartFilteredEntitySearch resets the filter globals, parses tagged arguments and returns the first match. gm_FindNextFilteredEntity returns each further match. A new start overwrites a running search.",
+  "stateVar": "gm_FilterCursor, gm_FilterAtStart, gm_FilterSearchCount",
+  "sources": [
+    {
+      "function": "gm_StartFilteredEntitySearch",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00503fe0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_FindNextFilteredEntity",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00503e80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_table",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lpGebaeudePROT is loaded."
+    },
+    {
+      "name": "scan",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "a used record that matches",
+        "1": "used records but none matches",
+        "2": "no used record left"
+      },
+      "doc": "What the scan from the cursor finds."
+    },
+    {
+      "name": "at_start",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_FilterAtStart."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_FilterSearchCount: records tested since start."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a building pointer is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "gm_StartFilteredEntitySearch(n, tags...)",
+      "doc": "Some game code begins a walk over buildings, for example over all buildings of a dynasty."
+    },
+    {
+      "id": "next",
+      "label": "gm_FindNextFilteredEntity()",
+      "doc": "The same code asks for the next building of the walk."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No search",
+      "doc": "No building search has been started since program start."
+    },
+    {
+      "id": "armed",
+      "label": "Filters set, first step pending",
+      "doc": "The search conditions are set and the first building is about to be tested. gm_FilterAtStart = 1, count 0, cursor at the first record.",
+      "kind": "choice",
+      "machine": "gm-gebaeude-filter-args"
+    },
+    {
+      "id": "found",
+      "label": "Match returned",
+      "doc": "The cursor points at the returned record."
+    },
+    {
+      "id": "past-end",
+      "label": "Cursor past the table",
+      "doc": "Returned 0 because no used record was left. The cursor stays at or beyond the end, so further calls return 0."
+    },
+    {
+      "id": "no-match",
+      "label": "Cursor null",
+      "doc": "Used records were left but none matched: gm_FilterCursor = 0 and 0 is returned."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "start",
+      "guard": "!has_table",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Without world tables there are no buildings to search.",
+      "src": "spiel.c:2844"
+    },
+    {
+      "from": "found",
+      "to": "found",
+      "event": "start",
+      "guard": "!has_table",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Without world tables there are no buildings to search.",
+      "src": "spiel.c:2844"
+    },
+    {
+      "from": "past-end",
+      "to": "past-end",
+      "event": "start",
+      "guard": "!has_table",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Without world tables there are no buildings to search.",
+      "src": "spiel.c:2844"
+    },
+    {
+      "from": "no-match",
+      "to": "no-match",
+      "event": "start",
+      "guard": "!has_table",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Without world tables there are no buildings to search.",
+      "src": "spiel.c:2844"
+    },
+    {
+      "from": "*",
+      "to": "armed",
+      "event": "start",
+      "actions": [
+        "at_start = 1",
+        "count = 0"
+      ],
+      "doc": "A new search replaces whatever search was running. The filters are set from the arguments.",
+      "src": "spiel.c:2854"
+    },
+    {
+      "from": "armed",
+      "to": "found",
+      "guard": "scan == 0",
+      "actions": [
+        "at_start = 0",
+        "count++",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "The first building that passes the filters is handed to the caller.",
+      "src": "spiel.c:2745"
+    },
+    {
+      "from": "armed",
+      "to": "no-match",
+      "guard": "scan == 1",
+      "actions": [
+        "at_start = 0",
+        "count++",
+        "ret = 0"
+      ],
+      "doc": "Buildings exist but none passes the filters.",
+      "src": "spiel.c:2826"
+    },
+    {
+      "from": "armed",
+      "to": "past-end",
+      "guard": "scan == 2",
+      "actions": [
+        "at_start = 0",
+        "ret = 0"
+      ],
+      "doc": "There are no buildings at all.",
+      "src": "spiel.c:2760"
+    },
+    {
+      "from": "found",
+      "to": "found",
+      "event": "next",
+      "guard": "count > 0x100",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Guard against endless walks. The cursor is not touched.",
+      "src": "spiel.c:2742"
+    },
+    {
+      "from": "found",
+      "to": "found",
+      "event": "next",
+      "guard": "scan == 0",
+      "actions": [
+        "count++",
+        "ret = 1"
+      ],
+      "doc": "The next matching building is handed to the caller.",
+      "src": "spiel.c:2755"
+    },
+    {
+      "from": "found",
+      "to": "no-match",
+      "event": "next",
+      "guard": "scan == 1",
+      "actions": [
+        "count++",
+        "ret = 0"
+      ],
+      "doc": "The remaining buildings do not pass the filters, the walk is over.",
+      "src": "spiel.c:2826"
+    },
+    {
+      "from": "found",
+      "to": "past-end",
+      "event": "next",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No buildings are left, the walk is over.",
+      "src": "spiel.c:2760"
+    },
+    {
+      "from": "past-end",
+      "to": "past-end",
+      "event": "next",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The search is over and finds no further building.",
+      "src": "spiel.c:2760"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "next",
+      "guard": "!has_table",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Without world tables the call returns nothing.",
+      "src": "spiel.c:2739"
+    }
+  ],
+  "notes": [
+    "A next call in the no-match state is not guarded: the cursor is 0, the function adds 0xa9 and reads that address. Every caller in spiel.c stops at the first null result, so the path is not taken there. No transition is modelled for it.",
+    "The same applies to next in the idle state with tables loaded, which the model leaves out.",
+    "count is incremented once per record tested, the model counts once per call.",
+    "Match rule per record: allow-any flag, prototype index (0xff = off), building id (-1 = off), owner slot +0x25 (0x7fff = off), slot +0x27 (0x7fff = off). A failed test ends the record. The category test (0xff = off) overwrites the match flag."
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "action-gamble-bet",
+  "title": "Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A player has put money into a venture and now learns the result. Kind 0x56 (86), HE_EVT_BETEILIGUNG (taking a share) in he_ActionNames, created by the prompt of kind 0x55 when the player accepts. The first call comes 24 hours after creation. The byte at +0xac counts down one per call (the prompt sets 4). When it is 0 the result is rolled: gm_RandomMod(0x100) < slot byte (unk_07c[4]) * 0.5 + 64 pays twice the stake at +0xb0 (text 0x10b5), otherwise half the stake is paid back (text 0x10b6). The record is then freed.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunGambleBet.c",
+      "function": "he_RunGambleBet",
+      "module": "GOLDTL",
+      "va": "0x00550be0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x56.c",
+      "function": "he_InitAction0x56",
+      "module": "GOLDTL",
+      "va": "0x00550ba0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "delay",
+      "role": "internal",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 255,
+      "doc": "f_ac.u8[0] (+0xac): calls left before the roll. he_RunMeisterpruefungExam sets 4; 2 is a simulator default."
+    },
+    {
+      "name": "win",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The venture succeeds: the random roll is below the threshold."
+    },
+    {
+      "name": "payout_x2",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "stake * 0.5",
+        "4": "stake * 2"
+      },
+      "doc": "Payout in half stakes: 4 = stake * 2, 1 = stake * 0.5."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunGambleBet(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Waiting / rolling",
+      "value": "0",
+      "doc": "Other nonzero states except -2 make the handler return."
+    },
+    {
+      "id": "cancelled",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "Only -2 is tested. The next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The stake is paid out or was called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "delay > 0",
+      "actions": [
+        "delay--"
+      ],
+      "src": "he_RunGambleBet.c:23",
+      "doc": "The venture has no result yet: the call counter drops by one and the player sees nothing."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "delay == 0 && win",
+      "actions": [
+        "payout_x2 = 4"
+      ],
+      "doc": "The venture pays off and the player gets twice the stake. Text 0x10b5 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 2), he_FreeAction (line 63).",
+      "calls": [
+        "gm_RandomMod",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_RequestMoveCredits",
+        "he_FreeAction"
+      ],
+      "src": "he_RunGambleBet.c:29"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "delay == 0 && !win",
+      "actions": [
+        "payout_x2 = 1"
+      ],
+      "doc": "The venture fails and the player gets only half of the stake back. Text 0x10b6 (icon 0x5ff), cm_RequestMoveCredits(entity, -1, town, stake * 0.5), he_FreeAction (line 63).",
+      "calls": [
+        "gm_RandomMod",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_RequestMoveCredits",
+        "he_FreeAction"
+      ],
+      "src": "he_RunGambleBet.c:46"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunGambleBet.c:63",
+      "doc": "The cancelled share is released without a payout or a message."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "The share is called off and nothing is paid out. Other code writes -2.",
+      "src": "he_RunGambleBet.c:16"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x00550be0 and GOLDDETL 0x00537010 are RELOC. There is no GOLD row in functions.tsv.",
+    "A state of -1 is not handled: the handler returns and the record stays allocated.",
+    "he_InitAction0x56 sets +0x52 to now + 24 hours (he_InitAction0x56.c:10). The handler does not rearm +0x52 while counting down, so the remaining calls follow on the next passes."
+  ]
+}

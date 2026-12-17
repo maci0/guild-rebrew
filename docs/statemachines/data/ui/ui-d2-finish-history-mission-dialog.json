@@ -1,0 +1,191 @@
+{
+  "id": "ui-d2-finish-history-mission-dialog",
+  "title": "History mission wrap up",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player choose how to go on: play on without a mission, quit to the main loop, or take the next mission level. The choice is reported to the game with system message 10.",
+  "sources": [
+    {
+      "function": "d2_FinishHistoryMissionDialog",
+      "file": "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004b62e0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "choice",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value of d2_RunChooseHistoryLevelDialog.",
+      "values": {
+        "0": "0 play on",
+        "255": "0xff quit",
+        "1": "level 1",
+        "2": "level 2",
+        "3": "level 3"
+      }
+    },
+    {
+      "name": "selected_mission",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_SelectedMissionIndex after the call (0 stands for unchanged)."
+    },
+    {
+      "name": "quit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitToGameLoop was called."
+    },
+    {
+      "name": "new_job",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllocMissionJob created the next mission job."
+    }
+  ],
+  "events": [
+    {
+      "id": "finish",
+      "label": "d2_FinishHistoryMissionDialog(flags)",
+      "doc": "The game logic found that the local player's history mission is over, won or lost."
+    },
+    {
+      "id": "next",
+      "label": "Blocking step returns",
+      "doc": "The dialog or movie that was on screen has ended."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Mission running",
+      "doc": "The player's mission job is still active."
+    },
+    {
+      "id": "debrief",
+      "label": "Debriefing and outro",
+      "doc": "The finished job is removed from the job table, the debriefing dialog for its mission is shown and the outro movie plays."
+    },
+    {
+      "id": "choose",
+      "label": "Choose how to continue",
+      "doc": "The level choice dialog offers the next mission level, free play or quitting.",
+      "machine": "ui-d2-choose-history-level-dialog"
+    },
+    {
+      "id": "route",
+      "label": "Act on the choice",
+      "kind": "choice",
+      "doc": "The dialog result is 0, 0xff or a level number."
+    },
+    {
+      "id": "continued",
+      "label": "Game continues",
+      "kind": "final",
+      "doc": "The game goes on, with or without a new mission job."
+    },
+    {
+      "id": "left",
+      "label": "Game left",
+      "kind": "final",
+      "doc": "Control jumps out to the outer game loop. The session ends for this player."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "debrief",
+      "event": "finish",
+      "actions": [
+        "quit = 0",
+        "new_job = 0"
+      ],
+      "calls": [
+        "gm_LookupMissionSpec",
+        "d2_RunMissionBriefingDialog",
+        "main_PlayOutroMovie"
+      ],
+      "doc": "The mission ended. The frame mask for the following dialogs gets bits 1 and 8 cleared and 0x100 set.",
+      "src": "0x004b633a"
+    },
+    {
+      "from": "debrief",
+      "to": "choose",
+      "event": "next",
+      "calls": [
+        "d2_RunChooseHistoryLevelDialog"
+      ],
+      "doc": "After the movie the player is asked what to do next. The offered level is the finished level plus one.",
+      "src": "0x004b636e"
+    },
+    {
+      "from": "choose",
+      "to": "route",
+      "event": "next",
+      "doc": "The player chose how to go on after the mission: next level, free play or quit.",
+      "src": "0x004b6378"
+    },
+    {
+      "from": "route",
+      "to": "continued",
+      "guard": "choice == 0",
+      "actions": [
+        "selected_mission = -1"
+      ],
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Play on without a mission. System message 10 with flag 0 is sent and awaited.",
+      "src": "0x004b6395"
+    },
+    {
+      "from": "route",
+      "to": "left",
+      "guard": "choice == 0xff",
+      "actions": [
+        "selected_mission = -1",
+        "quit = 1"
+      ],
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "main_ExitToGameLoop"
+      ],
+      "doc": "Quit. System message 10 with flag 1 is sent and awaited, then the game loop is left.",
+      "src": "0x004b63e7"
+    },
+    {
+      "from": "route",
+      "to": "continued",
+      "actions": [
+        "new_job = 1"
+      ],
+      "calls": [
+        "gm_AllocMissionJob",
+        "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Take the chosen mission level. A new mission job is created and system message 10 with flag 0 is sent.",
+      "src": "0x004b6425"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL (394 bytes). The three result branches and all calls were read from the GOLDTL listing and match the C body.",
+    "GOLD has no such function. Its d2_RunMissionDialog (GOLD 0x004b5c20) shows the three choices as buttons of form special\\mission; see ui-d2-mission-dialog.",
+    "What the flag in system message 10 (field +0x10) means to the receiver was not traced."
+  ]
+}

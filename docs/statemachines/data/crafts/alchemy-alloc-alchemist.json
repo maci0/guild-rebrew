@@ -1,0 +1,247 @@
+{
+  "id": "alchemy-alloc-alchemist",
+  "title": "Hire alchemist command (ahm_ExAllocAlchemist)",
+  "level": 3,
+  "parent": "alchemy-lab-lifecycle",
+  "subsystem": "crafts",
+  "kind": "sequence",
+  "summary": "ahm_ExAllocAlchemist executes the hire command for an alchemist. It checks the target laboratory, takes a character table entry, fills in a new character, resets the laboratory record and gives the laboratory the alchemist's first recipe. The result is the new character's index, or 0xffff on failure.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_ExAllocAlchemist",
+      "module": "SERVER",
+      "va": "0x1000bdf0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById found the building named in the command."
+    },
+    {
+      "name": "is_lab",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building is an alchemy laboratory (prototype category 0x1e)."
+    },
+    {
+      "name": "free_entry",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A character table entry with id 0xffff exists."
+    },
+    {
+      "name": "dead_entry",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An entry of kind 0xf (dead character) exists."
+    },
+    {
+      "name": "has_record",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "building+0x65 already points to a record."
+    },
+    {
+      "name": "store",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building's object list query (2, 6, 0, 0xff) returned its product store."
+    },
+    {
+      "name": "reused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The new alchemist took over the list entry of a dead character."
+    },
+    {
+      "name": "record_alloc",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The laboratory had no record yet and received a new one of 0x3c bytes."
+    },
+    {
+      "name": "ok",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The hiring succeeded and the laboratory has its alchemist."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "ahm_ExAllocAlchemist(cmd)",
+      "doc": "The command queue executes cmdt_ALLOC_ALCHEMIST (0x63)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No hire command is being executed."
+    },
+    {
+      "id": "target",
+      "label": "Check laboratory",
+      "doc": "The command names the building the alchemist is hired for.",
+      "kind": "choice"
+    },
+    {
+      "id": "entry",
+      "label": "Find character entry",
+      "doc": "The game holds at most 0x300 characters. A never used entry is preferred, otherwise the entry of a dead character is recycled.",
+      "kind": "choice"
+    },
+    {
+      "id": "character",
+      "label": "Create character",
+      "doc": "The entry is wiped and filled: next object id, kind from the command, random appearance bytes, a random skill value and random sympathy values toward all 0x300 characters. On the client the name is copied from the name tables and the 3D figure is placed in the building.",
+      "kind": "choice"
+    },
+    {
+      "id": "record",
+      "label": "Reset laboratory record",
+      "doc": "The laboratory record is created if needed and cleared, then takes the alchemist's id, a skill factor derived from the fourth essence byte, the four essence bytes and the first recipe id.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Alchemist hired",
+      "doc": "The laboratory's product list was emptied and now holds only the first recipe's product. The available goods of the town are recomputed."
+    },
+    {
+      "id": "failed",
+      "label": "0xffff Hire failed",
+      "value": "0xffff",
+      "doc": "No alchemist was created. The SERVER build logs the reason (cant find target geb, wrong type of target geb, array overflow)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "target",
+      "event": "exec",
+      "actions": [
+        "reused = 0",
+        "record_alloc = 0",
+        "ok = 0"
+      ],
+      "doc": "A hire command reaches the server or the client's command executor.",
+      "src": "alchemistry_logic.c:321"
+    },
+    {
+      "from": "target",
+      "to": "failed",
+      "guard": "!building",
+      "doc": "The building id in the command matches nothing, for example because the building was destroyed meanwhile.",
+      "src": "alchemistry_logic.c:327"
+    },
+    {
+      "from": "target",
+      "to": "failed",
+      "guard": "!is_lab",
+      "doc": "The building is not an alchemist laboratory.",
+      "src": "alchemistry_logic.c:340"
+    },
+    {
+      "from": "target",
+      "to": "entry",
+      "doc": "The laboratory is valid. A character entry is searched.",
+      "src": "alchemistry_logic.c:349"
+    },
+    {
+      "from": "entry",
+      "to": "character",
+      "guard": "free_entry",
+      "doc": "An unused character entry is taken.",
+      "src": "alchemistry_logic.c:378"
+    },
+    {
+      "from": "entry",
+      "to": "character",
+      "guard": "dead_entry",
+      "actions": [
+        "reused = 1"
+      ],
+      "doc": "All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first.",
+      "src": "alchemistry_logic.c:375"
+    },
+    {
+      "from": "entry",
+      "to": "failed",
+      "doc": "All 0x300 character entries hold living characters. The hire is refused.",
+      "src": "alchemistry_logic.c:365"
+    },
+    {
+      "from": "character",
+      "to": "record",
+      "guard": "has_record",
+      "calls": [
+        "gm_RandomMod",
+        "gm_RandomQuadratic"
+      ],
+      "doc": "The laboratory already had a record from an earlier alchemist. It is cleared and reused.",
+      "src": "alchemistry_logic.c:560"
+    },
+    {
+      "from": "character",
+      "to": "record",
+      "actions": [
+        "record_alloc = 1"
+      ],
+      "calls": [
+        "m_alloc",
+        "gm_RandomMod",
+        "gm_RandomQuadratic"
+      ],
+      "doc": "The laboratory never had an alchemist. A record is allocated for it.",
+      "src": "alchemistry_logic.c:556"
+    },
+    {
+      "from": "record",
+      "to": "done",
+      "guard": "store",
+      "actions": [
+        "ok = 1"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType",
+        "gm_AddObjekt",
+        "gm_ObjectsAvailble"
+      ],
+      "doc": "Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added.",
+      "src": "alchemistry_logic.c:598"
+    },
+    {
+      "from": "record",
+      "to": "done",
+      "actions": [
+        "ok = 1"
+      ],
+      "calls": [
+        "gm_ObjectsAvailble"
+      ],
+      "doc": "The building has no product store, so only the record is set up.",
+      "src": "alchemistry_logic.c:604"
+    }
+  ],
+  "notes": [
+    "Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290 and GOLDDETL 0x004da6d0 are NEAR_MATCHING and SERVERDE 0x1000b0d0 is RELOC. Unverified remainder: the client only blocks under #if !defined(REBREW_SERVER) (name copy from the tables at 0x14b5908 and 0x14b596c, init_SpawnBuildingCharacter, ch_AssignHeadIcon) were not checked against client disassembly.",
+    "The SERVERDE build returns 0xffff for a wrong building type without the log call.",
+    "The skill factor is ((essence3 / 252) + 1) * 0.5."
+  ]
+}

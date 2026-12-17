@@ -1,0 +1,1707 @@
+{
+  "id": "entity-turn-event-handlers-00-1b",
+  "title": "Random turn event handlers 0x00 to 0x1b",
+  "level": 3,
+  "parent": "entity-turn-event-dispatch",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Outcome of each random turn event (Zufallsereignis) handler in this opcode range. Every handler looks up the entity, tests its preconditions and returns 1 (entity missing), 0x400 (declined) or 0 (applied).",
+  "stateVar": "msg->op",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
+      "function": "gm_DispatchEntityMessage",
+      "module": "GOLDTL",
+      "va": "0x004bbbd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg00DebitWealth.c",
+      "function": "gm_HandleMsg00DebitWealth",
+      "module": "GOLDTL",
+      "va": "0x004b6650",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg01DebitWealth.c",
+      "function": "gm_HandleMsg01DebitWealth",
+      "module": "GOLDTL",
+      "va": "0x004b6740",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg02PayOfficeHolder.c",
+      "function": "gm_HandleMsg02PayOfficeHolder",
+      "module": "GOLDTL",
+      "va": "0x004b6830",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg03DebitWealth.c",
+      "function": "gm_HandleMsg03DebitWealth",
+      "module": "GOLDTL",
+      "va": "0x004b6a00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg04DebitWealth.c",
+      "function": "gm_HandleMsg04DebitWealth",
+      "module": "GOLDTL",
+      "va": "0x004b6af0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleDebitPercentMsg.c",
+      "function": "gm_HandleDebitPercentMsg",
+      "module": "GOLDTL",
+      "va": "0x004b6fe0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0aGrantBonus.c",
+      "function": "gm_HandleMsg0aGrantBonus",
+      "module": "GOLDTL",
+      "va": "0x004b70c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0bGrantBonus.c",
+      "function": "gm_HandleMsg0bGrantBonus",
+      "module": "GOLDTL",
+      "va": "0x004b71a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg0c.c",
+      "function": "gm_HandleEntityMsg0c",
+      "module": "GOLDTL",
+      "va": "0x004b7280",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0dGrantBonus.c",
+      "function": "gm_HandleMsg0dGrantBonus",
+      "module": "GOLDTL",
+      "va": "0x004b73b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg0eGrantBonus.c",
+      "function": "gm_HandleMsg0eGrantBonus",
+      "module": "GOLDTL",
+      "va": "0x004b74b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg11GrantBonus.c",
+      "function": "gm_HandleMsg11GrantBonus",
+      "module": "GOLDTL",
+      "va": "0x004b7800",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg14FineEntity.c",
+      "function": "gm_HandleMsg14FineEntity",
+      "module": "GOLDTL",
+      "va": "0x004b7b60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg15BoostFavor.c",
+      "function": "gm_HandleMsg15BoostFavor",
+      "module": "GOLDTL",
+      "va": "0x004b7c70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg16BoostFavor.c",
+      "function": "gm_HandleMsg16BoostFavor",
+      "module": "GOLDTL",
+      "va": "0x004b7d70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg17.c",
+      "function": "gm_HandleEntityMsg17",
+      "module": "GOLDTL",
+      "va": "0x004b7e70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg18.c",
+      "function": "gm_HandleEntityMsg18",
+      "module": "GOLDTL",
+      "va": "0x004b7f70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg19GrantBonusAndFavor.c",
+      "function": "gm_HandleMsg19GrantBonusAndFavor",
+      "module": "GOLDTL",
+      "va": "0x004b8130",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1aDropFavor.c",
+      "function": "gm_HandleMsg1aDropFavor",
+      "module": "GOLDTL",
+      "va": "0x004b82f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1bDropFavor.c",
+      "function": "gm_HandleMsg1bDropFavor",
+      "module": "GOLDTL",
+      "va": "0x004b8410",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityPercentDebit.c",
+      "function": "gm_ApplyEntityPercentDebit",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c",
+      "function": "gm_HandleEntityMsg06",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyType16PercentDebit.c",
+      "function": "gm_ApplyType16PercentDebit",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c",
+      "function": "gm_HandleEntityMsg08",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityPercentCredit.c",
+      "function": "gm_ApplyEntityPercentCredit",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyOfficePercentCredit.c",
+      "function": "gm_ApplyOfficePercentCredit",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyWealthPercentCredit.c",
+      "function": "gm_ApplyWealthPercentCredit",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyWealthPercentDebit.c",
+      "function": "gm_ApplyWealthPercentDebit",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "op",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 68,
+      "doc": "Event opcode."
+    },
+    {
+      "name": "entity_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(request.id) returned a record."
+    },
+    {
+      "name": "shielded",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_HasActiveSpecialObject(entity, 0x290) is nonzero. Only some handlers test it."
+    },
+    {
+      "name": "cond",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The handler specific precondition holds. Each decline transition documents it."
+    },
+    {
+      "name": "other_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of a handler outside this machine."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "applied",
+        "1": "entity missing",
+        "1024": "0x400 declined"
+      },
+      "doc": "Handler return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "handle",
+      "label": "handler(msg)",
+      "doc": "gm_DispatchEntityMessage calls the table entry."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No random event is being applied."
+    },
+    {
+      "id": "route",
+      "label": "Route by opcode",
+      "doc": "The event number selects which random event (Zufallsereignis) happens to the entity.",
+      "kind": "choice"
+    },
+    {
+      "id": "op-00",
+      "label": "0x00 gm_HandleMsg00DebitWealth",
+      "value": "0x00",
+      "doc": "A windfall: the entity gains 1 to 3 percent of its wealth."
+    },
+    {
+      "id": "op-01",
+      "label": "0x01 gm_HandleMsg01DebitWealth",
+      "value": "0x01",
+      "doc": "A money gain that holders of office 0x0e never get."
+    },
+    {
+      "id": "op-02",
+      "label": "0x02 gm_HandleMsg02PayOfficeHolder",
+      "value": "0x02",
+      "doc": "An office holder is paid by a higher official of the same office group."
+    },
+    {
+      "id": "op-03",
+      "label": "0x03 gm_HandleMsg03DebitWealth",
+      "value": "0x03",
+      "doc": "A second money gain that holders of office 0x0e never get."
+    },
+    {
+      "id": "op-04",
+      "label": "0x04 gm_HandleMsg04DebitWealth",
+      "value": "0x04",
+      "doc": "A money gain for every occupation group except group 7."
+    },
+    {
+      "id": "op-09",
+      "label": "0x09 gm_HandleDebitPercentMsg",
+      "value": "0x09",
+      "doc": "A windfall of 2 to 4 percent of the entity's wealth."
+    },
+    {
+      "id": "op-0a",
+      "label": "0x0a gm_HandleMsg0aGrantBonus",
+      "value": "0x0a",
+      "doc": "A small bonus of 1.25 or 2.5 percent of the entity's wealth."
+    },
+    {
+      "id": "op-0b",
+      "label": "0x0b gm_HandleMsg0bGrantBonus",
+      "value": "0x0b",
+      "doc": "A small bonus of a few 120ths of the entity's wealth."
+    },
+    {
+      "id": "op-0c",
+      "label": "0x0c gm_HandleEntityMsg0c",
+      "value": "0x0c",
+      "doc": "A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer."
+    },
+    {
+      "id": "op-0d",
+      "label": "0x0d gm_HandleMsg0dGrantBonus",
+      "value": "0x0d",
+      "doc": "A money loss."
+    },
+    {
+      "id": "op-0e",
+      "label": "0x0e gm_HandleMsg0eGrantBonus",
+      "value": "0x0e",
+      "doc": "A loss of 1 or 2 percent of wealth."
+    },
+    {
+      "id": "op-11",
+      "label": "0x11 gm_HandleMsg11GrantBonus",
+      "value": "0x11",
+      "doc": "A loss of 1 to 3 percent of wealth in a story that involves another person."
+    },
+    {
+      "id": "op-14",
+      "label": "0x14 gm_HandleMsg14FineEntity",
+      "value": "0x14",
+      "doc": "A fine of 1 to 3 percent of wealth."
+    },
+    {
+      "id": "op-15",
+      "label": "0x15 gm_HandleMsg15BoostFavor",
+      "value": "0x15",
+      "doc": "A random person comes to like the entity more."
+    },
+    {
+      "id": "op-16",
+      "label": "0x16 gm_HandleMsg16BoostFavor",
+      "value": "0x16",
+      "doc": "Someone already friendly comes to like the entity more."
+    },
+    {
+      "id": "op-17",
+      "label": "0x17 gm_HandleEntityMsg17",
+      "value": "0x17",
+      "doc": "Someone already friendly comes to like the entity more, by a wider random amount."
+    },
+    {
+      "id": "op-18",
+      "label": "0x18 gm_HandleEntityMsg18",
+      "value": "0x18",
+      "doc": "The entity spends money and wins favor with the owners of all category 7 buildings. The name of that building category was not resolved."
+    },
+    {
+      "id": "op-19",
+      "label": "0x19 gm_HandleMsg19GrantBonusAndFavor",
+      "value": "0x19",
+      "doc": "A person of imperial rank spends money and wins favor with everyone of the same occupation group."
+    },
+    {
+      "id": "op-1a",
+      "label": "0x1a gm_HandleMsg1aDropFavor",
+      "value": "0x1a",
+      "doc": "A random person comes to like the entity less."
+    },
+    {
+      "id": "op-1b",
+      "label": "0x1b gm_HandleMsg1bDropFavor",
+      "value": "0x1b",
+      "doc": "A random person comes to like the entity much less."
+    },
+    {
+      "id": "op-05",
+      "label": "0x05 gm_ApplyEntityPercentDebit",
+      "value": "0x05",
+      "doc": "A windfall: the entity gains 2 to 5 percent of its wealth."
+    },
+    {
+      "id": "op-06",
+      "label": "0x06 gm_HandleEntityMsg06",
+      "value": "0x06",
+      "doc": "A windfall: the entity gains 1 to 3 percent of its wealth."
+    },
+    {
+      "id": "op-07",
+      "label": "0x07 gm_ApplyType16PercentDebit",
+      "value": "0x07",
+      "doc": "A windfall tied to a building of category 0x16: the entity gains 2 to 6 percent of its wealth."
+    },
+    {
+      "id": "op-08",
+      "label": "0x08 gm_HandleEntityMsg08",
+      "value": "0x08",
+      "doc": "A windfall: the entity gains 1 to 3 percent of its wealth, 2 to 4 percent in GOLD."
+    },
+    {
+      "id": "op-0f",
+      "label": "0x0f gm_ApplyEntityPercentCredit",
+      "value": "0x0f",
+      "doc": "A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth."
+    },
+    {
+      "id": "op-10",
+      "label": "0x10 gm_ApplyOfficePercentCredit",
+      "value": "0x10",
+      "doc": "A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth."
+    },
+    {
+      "id": "op-12",
+      "label": "0x12 gm_ApplyWealthPercentCredit",
+      "value": "0x12",
+      "doc": "A small loss: the entity loses 1 or 2 percent of its wealth."
+    },
+    {
+      "id": "op-13",
+      "label": "0x13 gm_ApplyWealthPercentDebit",
+      "value": "0x13",
+      "doc": "A small loss with another text than event 0x12: the entity loses 1 or 2 percent of its wealth."
+    },
+    {
+      "id": "other",
+      "label": "Handler outside this machine",
+      "doc": "The event number belongs to a handler documented in a sibling machine."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The handler has answered: applied, declined or target missing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "handle",
+      "doc": "A random turn event arrives for one entity.",
+      "src": "gm_entity_turn_events.c:46"
+    },
+    {
+      "from": "done",
+      "to": "route",
+      "event": "handle",
+      "doc": "The next random turn event arrives.",
+      "src": "gm_entity_turn_events.c:46"
+    },
+    {
+      "from": "route",
+      "to": "op-00",
+      "guard": "op == 0x00",
+      "doc": "Event 0x00 is handled by gm_HandleMsg00DebitWealth. A windfall: the entity gains 1 to 3 percent of its wealth.",
+      "src": "0x006811b8"
+    },
+    {
+      "from": "op-00",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg00DebitWealth.c:28"
+    },
+    {
+      "from": "op-00",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth from nowhere (source -1). The entity is told by a message.",
+      "src": "gm_HandleMsg00DebitWealth.c:34"
+    },
+    {
+      "from": "route",
+      "to": "op-01",
+      "guard": "op == 0x01",
+      "doc": "Event 0x01 is handled by gm_HandleMsg01DebitWealth. A money gain that holders of office 0x0e never get.",
+      "src": "0x006811bc"
+    },
+    {
+      "from": "op-01",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg01DebitWealth.c:26"
+    },
+    {
+      "from": "op-01",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e (Amt byte +0x166).",
+      "src": "gm_HandleMsg01DebitWealth.c:29"
+    },
+    {
+      "from": "op-01",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives a random percentage of its wealth (source -1). The entity is told by a message.",
+      "src": "gm_HandleMsg01DebitWealth.c:37"
+    },
+    {
+      "from": "route",
+      "to": "op-02",
+      "guard": "op == 0x02",
+      "doc": "Event 0x02 is handled by gm_HandleMsg02PayOfficeHolder. An office holder is paid by a higher official of the same office group.",
+      "src": "0x006811c0"
+    },
+    {
+      "from": "op-02",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg02PayOfficeHolder.c:38"
+    },
+    {
+      "from": "op-02",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office of group 1 to 6 and a person of kind 3 or 4 holds a rank 3 office of that group.",
+      "src": "gm_HandleMsg02PayOfficeHolder.c:41"
+    },
+    {
+      "from": "op-02",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "amt_GetOfficeGroup",
+        "amt_FindOfficeSlotsByKind",
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message.",
+      "src": "gm_HandleMsg02PayOfficeHolder.c:91"
+    },
+    {
+      "from": "route",
+      "to": "op-03",
+      "guard": "op == 0x03",
+      "doc": "Event 0x03 is handled by gm_HandleMsg03DebitWealth. A second money gain that holders of office 0x0e never get.",
+      "src": "0x006811c4"
+    },
+    {
+      "from": "op-03",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg03DebitWealth.c:25"
+    },
+    {
+      "from": "op-03",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
+      "src": "gm_HandleMsg03DebitWealth.c:28"
+    },
+    {
+      "from": "op-03",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives a random percentage of its wealth (source -1). The entity is told by a message.",
+      "src": "gm_HandleMsg03DebitWealth.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-04",
+      "guard": "op == 0x04",
+      "doc": "Event 0x04 is handled by gm_HandleMsg04DebitWealth. A money gain for every occupation group except group 7.",
+      "src": "0x006811c8"
+    },
+    {
+      "from": "op-04",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg04DebitWealth.c:23"
+    },
+    {
+      "from": "op-04",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity's occupation is not in stat range 7 (gm_MapEntityStatRange).",
+      "src": "gm_HandleMsg04DebitWealth.c:26"
+    },
+    {
+      "from": "op-04",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives a random percentage of its wealth (source -1). The entity is told by a message.",
+      "src": "gm_HandleMsg04DebitWealth.c:33"
+    },
+    {
+      "from": "route",
+      "to": "op-09",
+      "guard": "op == 0x09",
+      "doc": "Event 0x09 is handled by gm_HandleDebitPercentMsg. A windfall of 2 to 4 percent of the entity's wealth.",
+      "src": "0x006811dc"
+    },
+    {
+      "from": "op-09",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleDebitPercentMsg.c:29"
+    },
+    {
+      "from": "op-09",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives (rand(3) + 2) percent of its wealth (source -1). The entity is told by a message.",
+      "src": "gm_HandleDebitPercentMsg.c:37"
+    },
+    {
+      "from": "route",
+      "to": "op-0a",
+      "guard": "op == 0x0a",
+      "doc": "Event 0x0a is handled by gm_HandleMsg0aGrantBonus. A small bonus of 1.25 or 2.5 percent of the entity's wealth.",
+      "src": "0x006811e0"
+    },
+    {
+      "from": "op-0a",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg0aGrantBonus.c:25"
+    },
+    {
+      "from": "op-0a",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives (rand(2) + 1) * 1.25 percent of its wealth (source -1). The entity is told by a message.",
+      "src": "gm_HandleMsg0aGrantBonus.c:32"
+    },
+    {
+      "from": "route",
+      "to": "op-0b",
+      "guard": "op == 0x0b",
+      "doc": "Event 0x0b is handled by gm_HandleMsg0bGrantBonus. A small bonus of a few 120ths of the entity's wealth.",
+      "src": "0x006811e4"
+    },
+    {
+      "from": "op-0b",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg0bGrantBonus.c:26"
+    },
+    {
+      "from": "op-0b",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives wealth * d / 120 (source -1), d from rand(3). The entity is told by a message.",
+      "src": "gm_HandleMsg0bGrantBonus.c:33"
+    },
+    {
+      "from": "route",
+      "to": "op-0c",
+      "guard": "op == 0x0c",
+      "doc": "Event 0x0c is handled by gm_HandleEntityMsg0c. A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer.",
+      "src": "0x006811e8"
+    },
+    {
+      "from": "op-0c",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleEntityMsg0c.c:27"
+    },
+    {
+      "from": "op-0c",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
+      "src": "gm_HandleEntityMsg0c.c:30"
+    },
+    {
+      "from": "op-0c",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleEntityMsg0c.c:33"
+    },
+    {
+      "from": "op-0c",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth (destination -1). The entity is told by a message.",
+      "src": "gm_HandleEntityMsg0c.c:41"
+    },
+    {
+      "from": "route",
+      "to": "op-0d",
+      "guard": "op == 0x0d",
+      "doc": "Event 0x0d is handled by gm_HandleMsg0dGrantBonus. A money loss.",
+      "src": "0x006811ec"
+    },
+    {
+      "from": "op-0d",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg0dGrantBonus.c:26"
+    },
+    {
+      "from": "op-0d",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg0dGrantBonus.c:29"
+    },
+    {
+      "from": "op-0d",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses a random percentage of its wealth (destination -1). The entity is told by a message.",
+      "src": "gm_HandleMsg0dGrantBonus.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-0e",
+      "guard": "op == 0x0e",
+      "doc": "Event 0x0e is handled by gm_HandleMsg0eGrantBonus. A loss of 1 or 2 percent of wealth.",
+      "src": "0x006811f0"
+    },
+    {
+      "from": "op-0e",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg0eGrantBonus.c:28"
+    },
+    {
+      "from": "op-0e",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg0eGrantBonus.c:31"
+    },
+    {
+      "from": "op-0e",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth. If the amount exceeds the wealth it returns 0 without a transfer (line 35). The entity is told by a message.",
+      "src": "gm_HandleMsg0eGrantBonus.c:39"
+    },
+    {
+      "from": "route",
+      "to": "op-11",
+      "guard": "op == 0x11",
+      "doc": "Event 0x11 is handled by gm_HandleMsg11GrantBonus. A loss of 1 to 3 percent of wealth in a story that involves another person.",
+      "src": "0x006811fc"
+    },
+    {
+      "from": "op-11",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg11GrantBonus.c:50"
+    },
+    {
+      "from": "op-11",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg11GrantBonus.c:53"
+    },
+    {
+      "from": "op-11",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when ai_FindEntityInFavorRange finds another person and gm_ResolveEntityById resolves it. The message names that person.",
+      "src": "gm_HandleMsg11GrantBonus.c:59"
+    },
+    {
+      "from": "op-11",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The entity is told by a message.",
+      "src": "gm_HandleMsg11GrantBonus.c:69"
+    },
+    {
+      "from": "route",
+      "to": "op-14",
+      "guard": "op == 0x14",
+      "doc": "Event 0x14 is handled by gm_HandleMsg14FineEntity. A fine of 1 to 3 percent of wealth.",
+      "src": "0x00681208"
+    },
+    {
+      "from": "op-14",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg14FineEntity.c:28"
+    },
+    {
+      "from": "op-14",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg14FineEntity.c:31"
+    },
+    {
+      "from": "op-14",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets a number rand(15) + 2. The entity is told by a message.",
+      "src": "gm_HandleMsg14FineEntity.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-15",
+      "guard": "op == 0x15",
+      "doc": "Event 0x15 is handled by gm_HandleMsg15BoostFavor. A random person comes to like the entity more.",
+      "src": "0x0068120c"
+    },
+    {
+      "from": "op-15",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg15BoostFavor.c:27"
+    },
+    {
+      "from": "op-15",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
+      "src": "gm_HandleMsg15BoostFavor.c:31"
+    },
+    {
+      "from": "op-15",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The favor between the entity and that person rises by rand(4) * 2 + 4. The entity is told by a message.",
+      "src": "gm_HandleMsg15BoostFavor.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-16",
+      "guard": "op == 0x16",
+      "doc": "Event 0x16 is handled by gm_HandleMsg16BoostFavor. Someone already friendly comes to like the entity more.",
+      "src": "0x00681210"
+    },
+    {
+      "from": "op-16",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg16BoostFavor.c:23"
+    },
+    {
+      "from": "op-16",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
+      "src": "gm_HandleMsg16BoostFavor.c:27"
+    },
+    {
+      "from": "op-16",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The favor between the two rises by 2 * rand(5) + 6. The entity is told by a message.",
+      "src": "gm_HandleMsg16BoostFavor.c:32"
+    },
+    {
+      "from": "route",
+      "to": "op-17",
+      "guard": "op == 0x17",
+      "doc": "Event 0x17 is handled by gm_HandleEntityMsg17. Someone already friendly comes to like the entity more, by a wider random amount.",
+      "src": "0x00681214"
+    },
+    {
+      "from": "op-17",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleEntityMsg17.c:25"
+    },
+    {
+      "from": "op-17",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds a person whose favor is between 33 and 100.",
+      "src": "gm_HandleEntityMsg17.c:29"
+    },
+    {
+      "from": "op-17",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The favor between the two rises by 2 * rand(7) + 6. The entity is told by a message.",
+      "src": "gm_HandleEntityMsg17.c:34"
+    },
+    {
+      "from": "route",
+      "to": "op-18",
+      "guard": "op == 0x18",
+      "doc": "Event 0x18 is handled by gm_HandleEntityMsg18. The entity spends money and wins favor with the owners of all category 7 buildings. The name of that building category was not resolved.",
+      "src": "0x00681218"
+    },
+    {
+      "from": "op-18",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleEntityMsg18.c:42"
+    },
+    {
+      "from": "op-18",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleEntityMsg18.c:45"
+    },
+    {
+      "from": "op-18",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when at least one building of category 7 has an owner.",
+      "src": "gm_HandleEntityMsg18.c:61"
+    },
+    {
+      "from": "op-18",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "returns": "0",
+      "doc": "The event happens. Favor with each distinct owner of a category 7 building rises by rand(4) * 2 + 6, and the entity pays (rand(4) + 2) percent of its wealth. The entity is told by a message.",
+      "src": "gm_HandleEntityMsg18.c:75"
+    },
+    {
+      "from": "route",
+      "to": "op-19",
+      "guard": "op == 0x19",
+      "doc": "Event 0x19 is handled by gm_HandleMsg19GrantBonusAndFavor. A person of imperial rank spends money and wins favor with everyone of the same occupation group.",
+      "src": "0x0068121c"
+    },
+    {
+      "from": "op-19",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg19GrantBonusAndFavor.c:37"
+    },
+    {
+      "from": "op-19",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when byte +0x169 is in 0x1e to 0x21 (the range the imperial rank privilege tests) and the occupation maps to a stat range.",
+      "src": "gm_HandleMsg19GrantBonusAndFavor.c:40"
+    },
+    {
+      "from": "op-19",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg19GrantBonusAndFavor.c:47"
+    },
+    {
+      "from": "op-19",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "returns": "0",
+      "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays a random percentage of its wealth. The entity is told by a message.",
+      "src": "gm_HandleMsg19GrantBonusAndFavor.c:57"
+    },
+    {
+      "from": "route",
+      "to": "op-1a",
+      "guard": "op == 0x1a",
+      "doc": "Event 0x1a is handled by gm_HandleMsg1aDropFavor. A random person comes to like the entity less.",
+      "src": "0x00681220"
+    },
+    {
+      "from": "op-1a",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg1aDropFavor.c:36"
+    },
+    {
+      "from": "op-1a",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg1aDropFavor.c:39"
+    },
+    {
+      "from": "op-1a",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person.",
+      "src": "gm_HandleMsg1aDropFavor.c:43"
+    },
+    {
+      "from": "op-1a",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The favor between the entity and that person drops by rand(5) * 2 + 6. The entity is told by a message.",
+      "src": "gm_HandleMsg1aDropFavor.c:50"
+    },
+    {
+      "from": "route",
+      "to": "op-1b",
+      "guard": "op == 0x1b",
+      "doc": "Event 0x1b is handled by gm_HandleMsg1bDropFavor. A random person comes to like the entity much less.",
+      "src": "0x00681224"
+    },
+    {
+      "from": "op-1b",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_HandleMsg1bDropFavor.c:30"
+    },
+    {
+      "from": "op-1b",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "src": "gm_HandleMsg1bDropFavor.c:33"
+    },
+    {
+      "from": "op-1b",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_FindEntityCandidatesInRange finds one other person whose record resolves.",
+      "src": "gm_HandleMsg1bDropFavor.c:37"
+    },
+    {
+      "from": "op-1b",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The favor between the entity and that person drops by 2 * rand(15) + 10. The entity is told by a message.",
+      "src": "gm_HandleMsg1bDropFavor.c:45"
+    },
+    {
+      "from": "route",
+      "to": "op-05",
+      "guard": "op == 0x05",
+      "doc": "Event 0x05 is handled by gm_ApplyEntityPercentDebit. A windfall: the entity gains 2 to 5 percent of its wealth.",
+      "src": "0x006811cc"
+    },
+    {
+      "from": "op-05",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_ApplyEntityPercentDebit.c:30"
+    },
+    {
+      "from": "op-05",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a random number from 3 to 8 whose meaning is in the text that was not read.",
+      "src": "gm_ApplyEntityPercentDebit.c:37"
+    },
+    {
+      "from": "route",
+      "to": "op-06",
+      "guard": "op == 0x06",
+      "doc": "Event 0x06 is handled by gm_HandleEntityMsg06. A windfall: the entity gains 1 to 3 percent of its wealth.",
+      "src": "0x006811d0"
+    },
+    {
+      "from": "op-06",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_entity_money_messages.c:28"
+    },
+    {
+      "from": "op-06",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth from nowhere (source -1) and is told by a message.",
+      "src": "gm_entity_money_messages.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-07",
+      "guard": "op == 0x07",
+      "doc": "Event 0x07 is handled by gm_ApplyType16PercentDebit. A windfall tied to a building of category 0x16: the entity gains 2 to 6 percent of its wealth.",
+      "src": "0x006811d4"
+    },
+    {
+      "from": "op-07",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_ApplyType16PercentDebit.c:40"
+    },
+    {
+      "from": "op-07",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the town has a building of category 0x16 (search filter 5).",
+      "src": "gm_ApplyType16PercentDebit.c:54"
+    },
+    {
+      "from": "op-07",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. One of up to 12 buildings of category 0x16 is looked up at random and its result is not used. The entity receives (rand(5) + 2) percent of its own wealth from nowhere (source -1) and is told by a message.",
+      "src": "gm_ApplyType16PercentDebit.c:63"
+    },
+    {
+      "from": "route",
+      "to": "op-08",
+      "guard": "op == 0x08",
+      "doc": "Event 0x08 is handled by gm_HandleEntityMsg08. A windfall: the entity gains 1 to 3 percent of its wealth, 2 to 4 percent in GOLD.",
+      "src": "0x006811d8"
+    },
+    {
+      "from": "op-08",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_entity_money_messages.c:28"
+    },
+    {
+      "from": "op-08",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity receives (rand(3) + 1) percent of its own wealth, or (rand(3) + 2) percent in GOLD, from nowhere (source -1) and is told by a message.",
+      "src": "gm_entity_money_messages.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-0f",
+      "guard": "op == 0x0f",
+      "doc": "Event 0x0f is handled by gm_ApplyEntityPercentCredit. A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth.",
+      "src": "0x006811f4"
+    },
+    {
+      "from": "op-0f",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_ApplyEntityPercentCredit.c:24"
+    },
+    {
+      "from": "op-0f",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
+      "src": "gm_ApplyEntityPercentCredit.c:27"
+    },
+    {
+      "from": "op-0f",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when gm_MapEntityStatRange of the occupation is not 7.",
+      "src": "gm_ApplyEntityPercentCredit.c:30"
+    },
+    {
+      "from": "op-0f",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(4) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
+      "src": "gm_ApplyEntityPercentCredit.c:36"
+    },
+    {
+      "from": "route",
+      "to": "op-10",
+      "guard": "op == 0x10",
+      "doc": "Event 0x10 is handled by gm_ApplyOfficePercentCredit. A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth.",
+      "src": "0x006811f8"
+    },
+    {
+      "from": "op-10",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_ApplyOfficePercentCredit.c:28"
+    },
+    {
+      "from": "op-10",
+      "to": "done",
+      "guard": "!cond",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office (byte +0x166 or the grade byte is not 0).",
+      "src": "gm_ApplyOfficePercentCredit.c:31"
+    },
+    {
+      "from": "op-10",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
+      "src": "gm_ApplyOfficePercentCredit.c:34"
+    },
+    {
+      "from": "op-10",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The office holder loses (rand(4) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
+      "src": "gm_ApplyOfficePercentCredit.c:40"
+    },
+    {
+      "from": "route",
+      "to": "op-12",
+      "guard": "op == 0x12",
+      "doc": "Event 0x12 is handled by gm_ApplyWealthPercentCredit. A small loss: the entity loses 1 or 2 percent of its wealth.",
+      "src": "0x00681200"
+    },
+    {
+      "from": "op-12",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_ApplyWealthPercentCredit.c:30"
+    },
+    {
+      "from": "op-12",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
+      "src": "gm_ApplyWealthPercentCredit.c:33"
+    },
+    {
+      "from": "op-12",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
+      "src": "gm_ApplyWealthPercentCredit.c:39"
+    },
+    {
+      "from": "route",
+      "to": "op-13",
+      "guard": "op == 0x13",
+      "doc": "Event 0x13 is handled by gm_ApplyWealthPercentDebit. A small loss with another text than event 0x12: the entity loses 1 or 2 percent of its wealth.",
+      "src": "0x00681204"
+    },
+    {
+      "from": "op-13",
+      "to": "done",
+      "guard": "!entity_found",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
+      "src": "gm_ApplyWealthPercentDebit.c:27"
+    },
+    {
+      "from": "op-13",
+      "to": "done",
+      "guard": "shielded",
+      "actions": [
+        "ret = 0x400"
+      ],
+      "returns": "0x400",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen.",
+      "src": "gm_ApplyWealthPercentDebit.c:30"
+    },
+    {
+      "from": "op-13",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage"
+      ],
+      "returns": "0",
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its own wealth to nobody (destination -1) and is told by a message.",
+      "src": "gm_ApplyWealthPercentDebit.c:36"
+    },
+    {
+      "from": "route",
+      "to": "other",
+      "doc": "Any other event number is handled elsewhere in the same table.",
+      "src": "0x006811b8"
+    },
+    {
+      "from": "other",
+      "to": "done",
+      "actions": [
+        "ret = other_ret"
+      ],
+      "doc": "The other handler's answer is passed through unchanged.",
+      "src": "gm_entity_turn_events.c:46"
+    }
+  ],
+  "notes": [
+    "Routing transitions cite the slot of the handler table at GoldTL 0x006811b8. The handler bodies are byte matched (RELOC or EXACT) in GoldTL.",
+    "All handlers format their text with id request.f4 + 0x12e7. The message kind is 0x603 unless a transition names another. The texts were not read, so the story of each event is inferred from its effect and its handler name.",
+    "cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. Only handlers that take money or favor from the entity test the protective object 0x290, which supports this reading.",
+    "Where a handler has several decline tests they are folded into cond; the transition cites the first one.",
+    "Building categories 1 and 2 are read as workshops because their residents are treated as workers. The category names were not resolved.",
+    "Percentages given as a random percentage use a double constant or a local whose value was not resolved."
+  ]
+}

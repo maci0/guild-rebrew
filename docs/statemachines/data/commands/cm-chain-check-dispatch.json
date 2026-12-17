@@ -1,0 +1,457 @@
+{
+  "id": "cm-chain-check-dispatch",
+  "title": "Group check handler dispatch",
+  "level": 4,
+  "parent": "cm-command-group-check",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others map to a no-op. cm_CheckCommandGroup calls the table once per member before any member runs.",
+  "sources": [
+    {
+      "function": "cm_CheckCommandGroup",
+      "module": "GOLDTL",
+      "va": "0x004c4d30",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_CommandChainHandlerTable",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "module": "SERVER",
+      "va": "0x1002c5a0",
+      "basis": "source"
+    },
+    {
+      "function": "client group check table (data, 106 handler pointers)",
+      "module": "GOLDTL",
+      "va": "0x0068ab88",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "min": 0,
+      "max": 105,
+      "doc": "Command id of the group member."
+    }
+  ],
+  "events": [
+    {
+      "id": "check-server",
+      "label": "server check",
+      "doc": "The server tests a group member before the group may run."
+    },
+    {
+      "id": "check-client",
+      "label": "client check",
+      "doc": "A client tests a group member when the group arrives."
+    },
+    {
+      "id": "return",
+      "label": "check returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No group member is being checked."
+    },
+    {
+      "id": "k0f",
+      "label": "0x0f cmdt_MOVE_CREDITS",
+      "value": "0x0f",
+      "doc": "The payer must exist and have the money. Otherwise a batch that spends it (a purchase, a fee) is refused as a whole. Server check: cm_ChkMoveCredits. Client check: cm_ChkMoveCredits. A nonzero return rejects the group."
+    },
+    {
+      "id": "k11",
+      "label": "0x11 cmdt_SELL_OBJEKT",
+      "value": "0x11",
+      "doc": "The seller must own the wares, the buyer must have storage room and the money. A trade can therefore not half happen. Server check: cm_ChkSellObjekt. Client check: cm_ChkClientSellObjekt. A nonzero return rejects the group."
+    },
+    {
+      "id": "k16",
+      "label": "0x16 cmdt_CHANGE_ATTRIBUTE",
+      "value": "0x16",
+      "doc": "A person's id may not be changed, and a marriage link may only point at an existing, unmarried partner. Server check: cm_ChkChangeAttribute. Client check: cm_ValidateAttributeDelta. A nonzero return rejects the group."
+    },
+    {
+      "id": "k19",
+      "label": "0x19 cmdt_CHANGE_BITS",
+      "value": "0x19",
+      "doc": "A person who already has a lover may not get the lover flag set again. Server check: cm_ChkChangeBits. Client check: cm_ChkChangeBits. A nonzero return rejects the group."
+    },
+    {
+      "id": "k38",
+      "label": "0x38 cmdt_SET_GEB_BESITZER",
+      "value": "0x38",
+      "doc": "The building and the new owner must be valid before a building changes hands. Server check: cm_ChkSetGebBesitzer. Client check: cm_ChkSetGebBesitzer. A nonzero return rejects the group."
+    },
+    {
+      "id": "k44",
+      "label": "0x44 cmdt_ASSIGN_OFFICE",
+      "value": "0x44",
+      "doc": "The office validator (amt_) must accept the candidate before a character is put into an office. Server check: cm_ChkOfficeCandidate. Client check: cm_ValidateOfficeCandidateCmd. A nonzero return rejects the group."
+    },
+    {
+      "id": "k45",
+      "label": "0x45 cmdt_EXECUTE_OFFICE",
+      "value": "0x45",
+      "doc": "The office validator (amt_) must accept the use of an office power. Server check: cm_ValidateGeneric. Client check: cm_ValidateGeneric. A nonzero return rejects the group."
+    },
+    {
+      "id": "k53",
+      "label": "0x53 cmdt_ELECTION_OR_TRADE",
+      "value": "0x53",
+      "doc": "The slots of object 0x12c may only be cleared after more than a year, and a buy needs a matching slot. Server check: cm_ChkElectionOrTrade. Client check: cm_ChkClientElectionOrTrade. A nonzero return rejects the group."
+    },
+    {
+      "id": "k54",
+      "label": "0x54 cmdt_JOIN_LEAVE_ELECTION",
+      "value": "0x54",
+      "doc": "A candidate can only join an election with a free slot and only leave one they are in. Server check: cm_ChkJoinLeaveElection. Client check: cm_ChkJoinLeaveElection. A nonzero return rejects the group."
+    },
+    {
+      "id": "k59",
+      "label": "0x59 cmdt_CUTSCENE_READY",
+      "value": "0x59",
+      "doc": "None of the characters may already be reserved for a different cutscene. Server check: cm_ChkCutsceneReady. Client check: cm_ChkCutsceneReady. A nonzero return rejects the group."
+    },
+    {
+      "id": "noop",
+      "label": "No check for this id",
+      "doc": "This command has no condition to check, so it never makes its group fail. The handler is cm_ChainNoop on the server and cm_ExNoop on the client; both return 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "k0f",
+      "event": "check-server",
+      "guard": "cmd == 0x0f",
+      "calls": [
+        "cm_ChkMoveCredits"
+      ],
+      "doc": "The server tests this member before anything in the group runs. The payer must exist and have the money. Otherwise a batch that spends it (a purchase, a fee) is refused as a whole.",
+      "src": "command.c:2178"
+    },
+    {
+      "from": "idle",
+      "to": "k0f",
+      "event": "check-client",
+      "guard": "cmd == 0x0f",
+      "calls": [
+        "cm_ChkMoveCredits"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The payer must exist and have the money. Otherwise a batch that spends it (a purchase, a fee) is refused as a whole.",
+      "src": "0x0068abc4"
+    },
+    {
+      "from": "k0f",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k11",
+      "event": "check-server",
+      "guard": "cmd == 0x11",
+      "calls": [
+        "cm_ChkSellObjekt"
+      ],
+      "doc": "The server tests this member before anything in the group runs. The seller must own the wares, the buyer must have storage room and the money. A trade can therefore not half happen.",
+      "src": "command.c:2180"
+    },
+    {
+      "from": "idle",
+      "to": "k11",
+      "event": "check-client",
+      "guard": "cmd == 0x11",
+      "calls": [
+        "cm_ChkClientSellObjekt"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The seller must own the wares, the buyer must have storage room and the money. A trade can therefore not half happen.",
+      "src": "0x0068abcc"
+    },
+    {
+      "from": "k11",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k16",
+      "event": "check-server",
+      "guard": "cmd == 0x16",
+      "calls": [
+        "cm_ChkChangeAttribute"
+      ],
+      "doc": "The server tests this member before anything in the group runs. A person's id may not be changed, and a marriage link may only point at an existing, unmarried partner.",
+      "src": "command.c:2185"
+    },
+    {
+      "from": "idle",
+      "to": "k16",
+      "event": "check-client",
+      "guard": "cmd == 0x16",
+      "calls": [
+        "cm_ValidateAttributeDelta"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. A person's id may not be changed, and a marriage link may only point at an existing, unmarried partner.",
+      "src": "0x0068abe0"
+    },
+    {
+      "from": "k16",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k19",
+      "event": "check-server",
+      "guard": "cmd == 0x19",
+      "calls": [
+        "cm_ChkChangeBits"
+      ],
+      "doc": "The server tests this member before anything in the group runs. A person who already has a lover may not get the lover flag set again.",
+      "src": "command.c:2188"
+    },
+    {
+      "from": "idle",
+      "to": "k19",
+      "event": "check-client",
+      "guard": "cmd == 0x19",
+      "calls": [
+        "cm_ChkChangeBits"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. A person who already has a lover may not get the lover flag set again.",
+      "src": "0x0068abec"
+    },
+    {
+      "from": "k19",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k38",
+      "event": "check-server",
+      "guard": "cmd == 0x38",
+      "calls": [
+        "cm_ChkSetGebBesitzer"
+      ],
+      "doc": "The server tests this member before anything in the group runs. The building and the new owner must be valid before a building changes hands.",
+      "src": "command.c:2219"
+    },
+    {
+      "from": "idle",
+      "to": "k38",
+      "event": "check-client",
+      "guard": "cmd == 0x38",
+      "calls": [
+        "cm_ChkSetGebBesitzer"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The building and the new owner must be valid before a building changes hands.",
+      "src": "0x0068ac68"
+    },
+    {
+      "from": "k38",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k44",
+      "event": "check-server",
+      "guard": "cmd == 0x44",
+      "calls": [
+        "cm_ChkOfficeCandidate"
+      ],
+      "doc": "The server tests this member before anything in the group runs. The office validator (amt_) must accept the candidate before a character is put into an office.",
+      "src": "command.c:2231"
+    },
+    {
+      "from": "idle",
+      "to": "k44",
+      "event": "check-client",
+      "guard": "cmd == 0x44",
+      "calls": [
+        "cm_ValidateOfficeCandidateCmd"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The office validator (amt_) must accept the candidate before a character is put into an office.",
+      "src": "0x0068ac98"
+    },
+    {
+      "from": "k44",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k45",
+      "event": "check-server",
+      "guard": "cmd == 0x45",
+      "calls": [
+        "cm_ValidateGeneric"
+      ],
+      "doc": "The server tests this member before anything in the group runs. The office validator (amt_) must accept the use of an office power.",
+      "src": "command.c:2232"
+    },
+    {
+      "from": "idle",
+      "to": "k45",
+      "event": "check-client",
+      "guard": "cmd == 0x45",
+      "calls": [
+        "cm_ValidateGeneric"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The office validator (amt_) must accept the use of an office power.",
+      "src": "0x0068ac9c"
+    },
+    {
+      "from": "k45",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k53",
+      "event": "check-server",
+      "guard": "cmd == 0x53",
+      "calls": [
+        "cm_ChkElectionOrTrade"
+      ],
+      "doc": "The server tests this member before anything in the group runs. The slots of object 0x12c may only be cleared after more than a year, and a buy needs a matching slot.",
+      "src": "command.c:2246"
+    },
+    {
+      "from": "idle",
+      "to": "k53",
+      "event": "check-client",
+      "guard": "cmd == 0x53",
+      "calls": [
+        "cm_ChkClientElectionOrTrade"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The slots of object 0x12c may only be cleared after more than a year, and a buy needs a matching slot.",
+      "src": "0x0068acd4"
+    },
+    {
+      "from": "k53",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k54",
+      "event": "check-server",
+      "guard": "cmd == 0x54",
+      "calls": [
+        "cm_ChkJoinLeaveElection"
+      ],
+      "doc": "The server tests this member before anything in the group runs. A candidate can only join an election with a free slot and only leave one they are in.",
+      "src": "command.c:2247"
+    },
+    {
+      "from": "idle",
+      "to": "k54",
+      "event": "check-client",
+      "guard": "cmd == 0x54",
+      "calls": [
+        "cm_ChkJoinLeaveElection"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. A candidate can only join an election with a free slot and only leave one they are in.",
+      "src": "0x0068acd8"
+    },
+    {
+      "from": "k54",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "k59",
+      "event": "check-server",
+      "guard": "cmd == 0x59",
+      "calls": [
+        "cm_ChkCutsceneReady"
+      ],
+      "doc": "The server tests this member before anything in the group runs. None of the characters may already be reserved for a different cutscene.",
+      "src": "command.c:2252"
+    },
+    {
+      "from": "idle",
+      "to": "k59",
+      "event": "check-client",
+      "guard": "cmd == 0x59",
+      "calls": [
+        "cm_ChkCutsceneReady"
+      ],
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. None of the characters may already be reserved for a different cutscene.",
+      "src": "0x0068acec"
+    },
+    {
+      "from": "k59",
+      "to": "idle",
+      "event": "return",
+      "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
+      "src": "command.c:1952"
+    },
+    {
+      "from": "idle",
+      "to": "noop",
+      "event": "check-server",
+      "guard": "!(cmd == 0x0f || cmd == 0x11 || cmd == 0x16 || cmd == 0x19 || cmd == 0x38 || cmd == 0x44 || cmd == 0x45 || cmd == 0x53 || cmd == 0x54 || cmd == 0x59)",
+      "calls": [
+        "cm_ChainNoop"
+      ],
+      "doc": "This command type has no precondition the server tests in advance. It can never make a group fail.",
+      "src": "command.c:2163"
+    },
+    {
+      "from": "idle",
+      "to": "noop",
+      "event": "check-client",
+      "guard": "!(cmd == 0x0f || cmd == 0x11 || cmd == 0x16 || cmd == 0x19 || cmd == 0x38 || cmd == 0x44 || cmd == 0x45 || cmd == 0x53 || cmd == 0x54 || cmd == 0x59)",
+      "calls": [
+        "cm_ExNoop"
+      ],
+      "doc": "Same on the client: no advance test for this command type.",
+      "src": "0x0068ab88"
+    },
+    {
+      "from": "noop",
+      "to": "idle",
+      "event": "return",
+      "doc": "The loop in cm_CheckCommandGroup moves on to the next member of the group.",
+      "src": "command.c:1952"
+    }
+  ],
+  "notes": [
+    "The client table address 0x0068ab88 comes from the call at GOLDTL 0x004c4d4e inside cm_CheckCommandGroup. Its ten non-default slots are the same ids as the server table.",
+    "cm_ChkOfficeCandidate (0x44) and cm_ValidateGeneric (0x45) return 1 when the amt_ validator returns 0."
+  ]
+}

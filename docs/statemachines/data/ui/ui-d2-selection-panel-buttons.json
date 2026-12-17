@@ -1,0 +1,319 @@
+{
+  "id": "ui-d2-selection-panel-buttons",
+  "title": "Selection info panel buttons",
+  "level": 3,
+  "parent": "ui-d2-selection-info-panel",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Click routing for the three action buttons of the selection info panel: the top button (options or tech tree), the inventory button and the target picker button. Each handler is a nested modal call. The function also sets the enabled state of the inventory button every frame.",
+  "stateVar": "d2_CurrentElementId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c",
+      "function": "d2_UpdateSelectionPanels",
+      "module": "GOLDTL",
+      "va": "0x0052f7b0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "visited",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding != 0."
+    },
+    {
+      "name": "interior",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InteriorBuilding != 0."
+    },
+    {
+      "name": "sv_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedBuilding != 0."
+    },
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectedBuilding != 0."
+    },
+    {
+      "name": "flag10",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x10 of gm_GetEntityUiFlags for the building the branch uses (stored in d2_ScratchEntityUiFlags)."
+    },
+    {
+      "name": "cat",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "gm_GetBuildingTypeCategory of the selected building's type."
+    },
+    {
+      "name": "is_town",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Selected building type byte is 0x47."
+    },
+    {
+      "name": "proto_special",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "First byte of the selected building's Gebaeude prototype is 0x10 or 0x1e."
+    },
+    {
+      "name": "tut_400",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(0x400) == 1."
+    },
+    {
+      "name": "tut_80",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(0x80) == 1."
+    },
+    {
+      "name": "q_2a",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x2a) found an entry."
+    },
+    {
+      "name": "q_116",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x116) found an entry."
+    },
+    {
+      "name": "inv_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Enabled state of d2_InfoPanelInventoryBtnId."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Frame without a button click",
+      "doc": "A frame passes while a building is selected and the player does not click one of the three buttons."
+    },
+    {
+      "id": "click-top",
+      "label": "Click d2_InfoPanelTopButtonId",
+      "doc": "main_LoopFlags has bit 0x2000, d2_DialogButtonAction != -1 and d2_CurrentElementId is the button."
+    },
+    {
+      "id": "click-inventory",
+      "label": "Click d2_InfoPanelInventoryBtnId",
+      "doc": "Same conditions for the inventory button."
+    },
+    {
+      "id": "click-picker",
+      "label": "Click d2_InfoPanelPickerBtnId",
+      "doc": "Same conditions for the picker button."
+    },
+    {
+      "id": "returned",
+      "label": "Handler returns",
+      "doc": "The player has closed the screen that the button opened."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for a click",
+      "doc": "No handler is running. Clicks are tested once per frame."
+    },
+    {
+      "id": "tech-tree",
+      "label": "In d2_RunTechTreeDialog",
+      "doc": "Upgrade tree of the visited or interior building."
+    },
+    {
+      "id": "optionen",
+      "label": "In d2_RunGebaeudeOptionenDialog",
+      "doc": "Gebaeude (building) options dialog."
+    },
+    {
+      "id": "options-view",
+      "label": "In d2_ShowGebaeudeOptions",
+      "doc": "Nested call of d2_ShowGebaeudeOptions for a selected building of category 3 or 5."
+    },
+    {
+      "id": "trade-inventory",
+      "label": "In d2_RunTradeInventoryPanel",
+      "doc": "Wrapped in d2_DispatchTutorialInput(0x12, building, 0 and 1, 0). Afterwards d2_SelectedBuilding is restored and d2_ResetUiInputAndBounds runs."
+    },
+    {
+      "id": "target-picker",
+      "label": "In d2_OpenTargetPicker",
+      "doc": "Query with field 5 set to 4, wrapped in d2_DispatchTutorialInput(0xf, 0, 0 and 1, 0)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "frame",
+      "actions": [
+        "inv_enabled = !selected || q_2a || q_116"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "Enable the inventory button unless a building is selected that lacks both queried entries.",
+      "src": "0x0052f829"
+    },
+    {
+      "from": "idle",
+      "to": "tech-tree",
+      "event": "click-top",
+      "guard": "visited && flag10",
+      "calls": [
+        "gm_GetEntityUiFlags",
+        "d2_RunTechTreeDialog"
+      ],
+      "doc": "Visited building with UI flag 0x10: open its tech tree.",
+      "src": "0x0052f90b"
+    },
+    {
+      "from": "idle",
+      "to": "optionen",
+      "event": "click-top",
+      "guard": "interior && !sv_building",
+      "calls": [
+        "d2_RunGebaeudeOptionenDialog"
+      ],
+      "doc": "Inside a building with no record picked: open the building options dialog.",
+      "src": "0x0052f92d"
+    },
+    {
+      "from": "idle",
+      "to": "tech-tree",
+      "event": "click-top",
+      "guard": "interior && flag10",
+      "calls": [
+        "d2_RunTechTreeDialog"
+      ],
+      "doc": "Second argument is the type word of the sv_SelectedBuilding record.",
+      "src": "0x0052f945"
+    },
+    {
+      "from": "idle",
+      "to": "options-view",
+      "event": "click-top",
+      "guard": "selected && (cat == 3 || cat == 5) && flag10",
+      "calls": [
+        "gm_GetBuildingTypeCategory",
+        "gm_GetEntityUiFlags",
+        "d2_ShowGebaeudeOptions"
+      ],
+      "doc": "Selected building of category 3 or 5 with UI flag 0x10: show its options.",
+      "src": "0x0052f99f"
+    },
+    {
+      "from": "idle",
+      "to": "optionen",
+      "event": "click-top",
+      "guard": "selected",
+      "calls": [
+        "d2_RunGebaeudeOptionenDialog"
+      ],
+      "doc": "Any other selected building: open the building options dialog.",
+      "src": "0x0052f9b3"
+    },
+    {
+      "from": "idle",
+      "to": "trade-inventory",
+      "event": "click-inventory",
+      "guard": "selected && !is_town && (cat == 1 || cat == 2 || cat == 4 || cat == 7 || cat == 8 || proto_special) && tut_400",
+      "calls": [
+        "d2_TutorialAllowsFlag",
+        "gm_GetEntityUiFlags",
+        "d2_DispatchTutorialInput",
+        "d2_RunTradeInventoryPanel",
+        "d2_ResetUiInputAndBounds"
+      ],
+      "doc": "Selected building with a trade inventory and the tutorial allows it: open the inventory panel.",
+      "src": "0x0052fa8a"
+    },
+    {
+      "from": "idle",
+      "to": "target-picker",
+      "event": "click-picker",
+      "guard": "tut_80",
+      "calls": [
+        "d2_TutorialAllowsFlag",
+        "d2_DispatchTutorialInput",
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The tutorial allows it: open the target picker.",
+      "src": "0x0052fb05"
+    },
+    {
+      "from": "tech-tree",
+      "to": "idle",
+      "event": "returned",
+      "doc": "The handler returned. The frame continues with the content refresh.",
+      "src": "0x0052fb18"
+    },
+    {
+      "from": "optionen",
+      "to": "idle",
+      "event": "returned",
+      "doc": "The handler returned. The frame continues with the content refresh.",
+      "src": "0x0052fb18"
+    },
+    {
+      "from": "options-view",
+      "to": "idle",
+      "event": "returned",
+      "doc": "The handler returned. The frame continues with the content refresh.",
+      "src": "0x0052fb18"
+    },
+    {
+      "from": "trade-inventory",
+      "to": "idle",
+      "event": "returned",
+      "doc": "The handler returned. The frame continues with the content refresh.",
+      "src": "0x0052fb18"
+    },
+    {
+      "from": "target-picker",
+      "to": "idle",
+      "event": "returned",
+      "doc": "The handler returned. The frame continues with the content refresh.",
+      "src": "0x0052fb18"
+    }
+  ],
+  "notes": [
+    "Read from the GOLDTL bytes (0x0052f7d7 to 0x0052fb18); the C body is SIZE_MISMATCH. The native test order is: bit 0x2000 and top button first, then inventory button, then picker button, each also requiring d2_DialogButtonAction != -1.",
+    "flag10 stands for one value per branch. Natively the top button path computes the flags for the visited building, the interior building (or its Objekt record when sv_SelectedBuilding is set) or the selected building, and recomputes them for the selected building before the category test at 0x0052f97d.",
+    "With no visited, interior or selected building the top button does nothing (0x0052f8d5).",
+    "The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.",
+    "The meaning of the query filters 0x2a and 0x116 was not traced.",
+    "After any handler the function continues with d2_UpdateSelectionPanel and the snapshot compare of ui-d2-selection-info-panel."
+  ]
+}

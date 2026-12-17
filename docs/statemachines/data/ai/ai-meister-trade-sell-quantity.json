@@ -1,0 +1,154 @@
+{
+  "id": "ai-meister-trade-sell-quantity",
+  "title": "Goods plan sell quantity (+0x44)",
+  "level": 4,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Field +0x44 of an ai_ProductionGoodsPlans record holds how many units of that good the Meister still wants to put on a trade cart. The goods plan collection zeroes it, the pricing pass sets it, and each cart load subtracts what fitted until it is 0 again.",
+  "stateVar": "ai_ProductionGoodsPlans[i].unk_44",
+  "sources": [
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectBuildingGoodsPlan",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+      "module": "GOLDTL",
+      "va": "0x004849b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stage_amount",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "max": 999,
+      "doc": "Quantity chosen by the pricing pass."
+    },
+    {
+      "name": "cart_room",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 999,
+      "doc": "gm_GetStorageSlotCapacity of the cart inventory for this good."
+    },
+    {
+      "name": "qty",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Current sell quantity."
+    }
+  ],
+  "events": [
+    {
+      "id": "collect",
+      "label": "goods plan rebuilt",
+      "doc": "ai_CollectBuildingGoodsPlan refills the table."
+    },
+    {
+      "id": "stage",
+      "label": "pricing pass picks the good",
+      "doc": "One of the three pricing loops selects this goods plan."
+    },
+    {
+      "id": "load",
+      "label": "cart lane takes a load",
+      "doc": "A free cart lane, or one holding the same goods, is found while fewer than 3 sale lines exist."
+    }
+  ],
+  "initial": "zero",
+  "states": [
+    {
+      "id": "zero",
+      "label": "0, nothing to sell",
+      "value": "0",
+      "doc": "The master does not want to sell this good at the moment."
+    },
+    {
+      "id": "staged",
+      "label": "Staged for sale",
+      "doc": "Nonzero. The load step of every later cart in the same and following calls picks it up."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "zero",
+      "event": "collect",
+      "actions": [
+        "qty = 0"
+      ],
+      "src": "ai_CollectBuildingGoodsPlan.c:84",
+      "doc": "The goods table is rebuilt; earlier sale plans are forgotten."
+    },
+    {
+      "from": "zero",
+      "to": "staged",
+      "event": "stage",
+      "guard": "stage_amount > 0",
+      "actions": [
+        "qty = stage_amount"
+      ],
+      "src": "0x00489e54",
+      "doc": "The pricing pass puts this good up for sale."
+    },
+    {
+      "from": "staged",
+      "to": "staged",
+      "event": "stage",
+      "guard": "stage_amount > 0",
+      "actions": [
+        "qty = stage_amount"
+      ],
+      "src": "0x00489e54",
+      "doc": "A later pricing loop replaces the planned amount."
+    },
+    {
+      "from": "staged",
+      "to": "zero",
+      "event": "load",
+      "guard": "cart_room >= qty",
+      "actions": [
+        "qty = 0"
+      ],
+      "calls": [
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048ad7e",
+      "doc": "A cart takes the whole planned amount."
+    },
+    {
+      "from": "staged",
+      "to": "staged",
+      "event": "load",
+      "guard": "cart_room > 0",
+      "actions": [
+        "qty -= cart_room"
+      ],
+      "calls": [
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048ad7e",
+      "doc": "A cart takes what fits; the rest waits for another lane or cart."
+    }
+  ],
+  "notes": [
+    "The load loop is at GOLDTL 0x48acaa to 0x48ade1. It tests the field at 0x48acc1, sends min(sell quantity, cart capacity) and repeats over the cart lanes until the field is 0 or the lanes run out. The exact position of the subtraction inside 0x48ad83 to 0x48adc3 was not read; the amount is taken from the reconstructed C.",
+    "Other stage sites: margin sale and Notverkauf loops of the pricing pass, and the same loops in ai_MeisterTradeAllgemein. The load step of ai_MeisterTradeAllgemein is at 0x48c039 to 0x48c164.",
+    "ai_ResourceRequests records have a twin field at +0x18. It is set in the surplus staging step (0x489b0b, 0x489b10), reduced by the same kind of cart load loop (0x48adf8 to 0x48affa) and zeroed at 0x48aed7 when the good has no city holder and is sold directly. Its reset on table rebuild was not traced.",
+    "ai_CollectBuildingGoodsPlan also writes 0 to the field at lines 153, 180 and 214 when it appends further records."
+  ]
+}

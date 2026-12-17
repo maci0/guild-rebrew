@@ -1,0 +1,135 @@
+{
+  "id": "action-0x17-geheim-treffen",
+  "title": "Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Dispatch handler of kind 0x17, named HE_GEHEIM_TREFFEN (secret meeting) in he_ActionNames. The handler itself never writes action_state. It only keeps the record alive one more minute while the state is 3 and frees it when the state is 9. All state values arrive from other code through cm_ExSetHE.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x17.c",
+      "function": "he_RunAction0x17",
+      "module": "GOLDTL",
+      "va": "0x00561280",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x17.c",
+      "function": "he_InitAction0x17",
+      "module": "GOLDTL",
+      "va": "0x00561250",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "rearmed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of times state 3 pushed due_time one minute ahead."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "set-3",
+      "label": "cm_ExSetHE state 3",
+      "doc": "Another function sends cm_SendSetHE(3, record)."
+    },
+    {
+      "id": "set-9",
+      "label": "cm_ExSetHE state 9",
+      "doc": "Another function sends cm_SendSetHE(9, record)."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Scheduled",
+      "value": "0",
+      "doc": "A secret meeting is arranged for a fixed time and nothing has happened yet. he_InitAction0x17 copied that time from +0xb4 into due_time. The handler does nothing in this state."
+    },
+    {
+      "id": "s3",
+      "label": "3 Hold",
+      "value": "3",
+      "doc": "The meeting is kept open until other code ends it. What step 3 means for the participants is unknown. Every dispatch sets due_time = now + 1 minute."
+    },
+    {
+      "id": "s9",
+      "label": "9 Done",
+      "value": "9",
+      "doc": "The secret meeting is over. The record only waits to be removed."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The secret meeting is over and gone from the action list. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "doc": "No case for 0: the handler returns.",
+      "src": "he_RunAction0x17.c:13"
+    },
+    {
+      "from": "s0",
+      "to": "s3",
+      "event": "set-3",
+      "src": "command.c:5567",
+      "doc": "The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "actions": [
+        "rearmed++"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunAction0x17.c:15",
+      "doc": "The meeting is still in step 3. The record asks to be looked at again in one minute."
+    },
+    {
+      "from": "s0",
+      "to": "s9",
+      "event": "set-9",
+      "src": "command.c:5567",
+      "doc": "The meeting is declared finished before it reached step 3. The sender is unknown."
+    },
+    {
+      "from": "s3",
+      "to": "s9",
+      "event": "set-9",
+      "src": "command.c:5567",
+      "doc": "The meeting is declared finished. The sender is unknown."
+    },
+    {
+      "from": "s9",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x17.c:19",
+      "doc": "The finished meeting is removed from the action list."
+    }
+  ],
+  "notes": [
+    "The writers of states 3 and 9 were not found among the files of this assignment. Values 1, 2 and 4 to 8 probably exist in the dialog or script that drives the meeting; the handler ignores every value except 3 and 9, including -1 and -2, so a record cancelled by he_CancelInvalidBuildingAction is not freed here."
+  ]
+}

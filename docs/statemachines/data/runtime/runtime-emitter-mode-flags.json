@@ -1,0 +1,448 @@
+{
+  "id": "runtime-emitter-mode-flags",
+  "title": "Particle emitter mode bits (script commands)",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "flags",
+  "summary": "Four script commands write the mode bits of an emitter object: a 5 bit texture mode, two unnamed flags, the is-trigger bit and the trigger-once bit, plus a scale. Each command first checks that its handle is a live allocator block and logs a script error otherwise. The files sit under Units/m_alloc by address, they are script command handlers.",
+  "stateVar": "emitter[0xd4] bit 7",
+  "sources": [
+    {
+      "function": "SetEmitterFlags",
+      "file": "src/Develop/Units/m_alloc/SetEmitterFlags.c",
+      "module": "GOLDTL",
+      "va": "0x004104e0",
+      "basis": "source"
+    },
+    {
+      "function": "SetEmitterTextureMode",
+      "file": "src/Develop/Units/m_alloc/SetEmitterTextureMode.c",
+      "module": "GOLDTL",
+      "va": "0x00410660",
+      "basis": "source"
+    },
+    {
+      "function": "SetEmitterIsTrigger",
+      "file": "src/Develop/Units/m_alloc/SetEmitterIsTrigger.c",
+      "module": "GOLDTL",
+      "va": "0x004106b0",
+      "basis": "source"
+    },
+    {
+      "function": "SetEmitterTriggerOnce",
+      "file": "src/Develop/Units/m_alloc/SetEmitterTriggerOnce.c",
+      "module": "GOLDTL",
+      "va": "0x00410710",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "handle_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_is_tracked accepts the object pointer."
+    },
+    {
+      "name": "arg_scale",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Scale argument in percent."
+    },
+    {
+      "name": "arg_texture_mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Texture mode argument, stored in 5 bits."
+    },
+    {
+      "name": "arg_flag5",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument for bit 5. Its meaning was not established."
+    },
+    {
+      "name": "arg_flag6",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument for bit 6. Its meaning was not established."
+    },
+    {
+      "name": "arg_is_trigger",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument for the is-trigger bit."
+    },
+    {
+      "name": "arg_trigger_once",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument for the trigger-once bit."
+    },
+    {
+      "name": "scale_percent",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "doc": "Scale stored at +0xb4 as percent times 0.01."
+    },
+    {
+      "name": "texture_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Bits 0 to 4 of the byte at +0xd4."
+    },
+    {
+      "name": "flag5",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 5 of the byte at +0xd4."
+    },
+    {
+      "name": "flag6",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 6 of the byte at +0xd4."
+    },
+    {
+      "name": "trigger_once",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0 of the byte at +0xd5."
+    },
+    {
+      "name": "script_error",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The command logged a script error."
+    }
+  ],
+  "events": [
+    {
+      "id": "set-flags",
+      "label": "SetEmitterFlags(obj, scale, mode, f5, f6, isTrigger, once)",
+      "doc": "A script configures an emitter completely."
+    },
+    {
+      "id": "set-texture-mode",
+      "label": "SetEmitterTextureMode(obj, mode)",
+      "doc": "A script changes how the emitter's texture is used."
+    },
+    {
+      "id": "set-is-trigger",
+      "label": "SetEmitterIsTrigger(obj, flag)",
+      "doc": "A script switches the trigger role."
+    },
+    {
+      "id": "set-trigger-once",
+      "label": "SetEmitterTriggerOnce(obj, flag)",
+      "doc": "A script switches the fire-once option."
+    }
+  ],
+  "initial": "emitter",
+  "states": [
+    {
+      "id": "emitter",
+      "label": "Plain emitter",
+      "value": "bit 7 of +0xd4 == 0",
+      "doc": "The is-trigger bit is clear. By its name the object acts as an ordinary emitter; the code that reads the bit is outside this slice."
+    },
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "value": "bit 7 of +0xd4 == 1",
+      "doc": "The is-trigger bit is set. By its name the object fires on a trigger condition, once only when trigger-once is also set; the code that reads the bits is outside this slice."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-flags",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterFlags.c:29"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-texture-mode",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterTextureMode.c:30"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-is-trigger",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterIsTrigger.c:22"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-trigger-once",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterTriggerOnce.c:21"
+    },
+    {
+      "from": "emitter",
+      "to": "trigger",
+      "event": "set-flags",
+      "guard": "arg_is_trigger",
+      "actions": [
+        "scale_percent = arg_scale",
+        "texture_mode = arg_texture_mode & 31",
+        "flag5 = arg_flag5",
+        "flag6 = arg_flag6",
+        "trigger_once = arg_trigger_once",
+        "script_error = 0"
+      ],
+      "doc": "The script sets the emitter scale (percent times 0.01) and all mode bits in one call. The emitter is a trigger afterwards.",
+      "src": "SetEmitterFlags.c:36"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-flags",
+      "actions": [
+        "scale_percent = arg_scale",
+        "texture_mode = arg_texture_mode & 31",
+        "flag5 = arg_flag5",
+        "flag6 = arg_flag6",
+        "trigger_once = arg_trigger_once",
+        "script_error = 0"
+      ],
+      "doc": "The script sets the emitter scale and all mode bits in one call. The emitter is not a trigger afterwards.",
+      "src": "SetEmitterFlags.c:36"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-texture-mode",
+      "actions": [
+        "texture_mode = arg_texture_mode & 31",
+        "script_error = 0"
+      ],
+      "doc": "Only the 5 bit texture mode changes.",
+      "src": "SetEmitterTextureMode.c:33"
+    },
+    {
+      "from": "emitter",
+      "to": "trigger",
+      "event": "set-is-trigger",
+      "guard": "arg_is_trigger",
+      "actions": [
+        "script_error = 0"
+      ],
+      "doc": "The script turns the trigger bit on.",
+      "src": "SetEmitterIsTrigger.c:25"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-is-trigger",
+      "actions": [
+        "script_error = 0"
+      ],
+      "doc": "The script turns the trigger bit off.",
+      "src": "SetEmitterIsTrigger.c:25"
+    },
+    {
+      "from": "emitter",
+      "to": "emitter",
+      "event": "set-trigger-once",
+      "actions": [
+        "trigger_once = arg_trigger_once",
+        "script_error = 0"
+      ],
+      "doc": "Only the trigger-once bit changes.",
+      "src": "SetEmitterTriggerOnce.c:24"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-flags",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterFlags.c:29"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-texture-mode",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterTextureMode.c:30"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-is-trigger",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterIsTrigger.c:22"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-trigger-once",
+      "guard": "!handle_valid",
+      "actions": [
+        "script_error = 1"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "evt_LogScriptError"
+      ],
+      "doc": "The script passed something that is not a live object. The script error \"invalid object\" (or the invalid handle text of SetEmitterIsTrigger) is logged and nothing changes.",
+      "src": "SetEmitterTriggerOnce.c:21"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-flags",
+      "guard": "arg_is_trigger",
+      "actions": [
+        "scale_percent = arg_scale",
+        "texture_mode = arg_texture_mode & 31",
+        "flag5 = arg_flag5",
+        "flag6 = arg_flag6",
+        "trigger_once = arg_trigger_once",
+        "script_error = 0"
+      ],
+      "doc": "The script sets the emitter scale (percent times 0.01) and all mode bits in one call. The emitter is a trigger afterwards.",
+      "src": "SetEmitterFlags.c:36"
+    },
+    {
+      "from": "trigger",
+      "to": "emitter",
+      "event": "set-flags",
+      "actions": [
+        "scale_percent = arg_scale",
+        "texture_mode = arg_texture_mode & 31",
+        "flag5 = arg_flag5",
+        "flag6 = arg_flag6",
+        "trigger_once = arg_trigger_once",
+        "script_error = 0"
+      ],
+      "doc": "The script sets the emitter scale and all mode bits in one call. The emitter is not a trigger afterwards.",
+      "src": "SetEmitterFlags.c:36"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-texture-mode",
+      "actions": [
+        "texture_mode = arg_texture_mode & 31",
+        "script_error = 0"
+      ],
+      "doc": "Only the 5 bit texture mode changes.",
+      "src": "SetEmitterTextureMode.c:33"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-is-trigger",
+      "guard": "arg_is_trigger",
+      "actions": [
+        "script_error = 0"
+      ],
+      "doc": "The script turns the trigger bit on.",
+      "src": "SetEmitterIsTrigger.c:25"
+    },
+    {
+      "from": "trigger",
+      "to": "emitter",
+      "event": "set-is-trigger",
+      "actions": [
+        "script_error = 0"
+      ],
+      "doc": "The script turns the trigger bit off.",
+      "src": "SetEmitterIsTrigger.c:25"
+    },
+    {
+      "from": "trigger",
+      "to": "trigger",
+      "event": "set-trigger-once",
+      "actions": [
+        "trigger_once = arg_trigger_once",
+        "script_error = 0"
+      ],
+      "doc": "Only the trigger-once bit changes.",
+      "src": "SetEmitterTriggerOnce.c:24"
+    }
+  ],
+  "notes": [
+    "m_is_tracked(0) returns 1, so a null handle passes the check and the write goes to a small address.",
+    "All four commands return 0 in every case.",
+    "GOLD: SetEmitterTextureMode (0x0040f750) writes at +0xcc instead of +0xd4 (SetEmitterTextureMode.c:15). The GOLD versions of the other three commands live in evt_SetEmitterFlags.c and d3_TriggerEmitter.c, which were not read.",
+    "The initial bit values of a new emitter were not established. The model starts with all bits clear."
+  ]
+}

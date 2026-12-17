@@ -1,0 +1,147 @@
+{
+  "id": "ui-d2-hire-candidate-rows",
+  "title": "Graveyard helper picker: info pane refresh",
+  "level": 4,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Rebuilds the two panes of the graveyard helper picker for the selected grave slot: the scroll list of candidates and the info pane. The info pane shows an 'empty' text for a free slot, or name, year and a percentage for an occupied one, plus an action button in picker mode 1.",
+  "sources": [
+    {
+      "function": "d2_PopulateHireCandidateRows",
+      "file": "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c",
+      "module": "GOLDTL",
+      "va": "0x0058b440",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The selected group's person id (group[1]) is -1."
+    },
+    {
+      "name": "picker_mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "values": {
+        "0": "view only",
+        "1": "with action button"
+      },
+      "doc": "Third argument: 1 when the picker was opened to act on the selected slot, 0 for viewing only."
+    },
+    {
+      "name": "action_button",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "state[0x4e], dword at +0x138: id of the action button or -1."
+    }
+  ],
+  "events": [
+    {
+      "id": "populate",
+      "label": "d2_PopulateHireCandidateRows(state, prevGroup, mode)",
+      "doc": "The picker opens or the player selects another grave slot."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Panes outdated",
+      "doc": "The panes still show the previously selected slot."
+    },
+    {
+      "id": "rows",
+      "label": "Candidate list rebuilt",
+      "doc": "Up to eight candidates of the selected group are listed with portrait, name, role and five skill values. Unused rows are cleared and the action button id is reset.",
+      "kind": "choice"
+    },
+    {
+      "id": "empty-info",
+      "label": "Info pane: free slot",
+      "doc": "The pane shows the text for an unused slot (format 0x4100 with the slot's name from he_GraveSlotTextIds).",
+      "kind": "final"
+    },
+    {
+      "id": "occupied-info",
+      "label": "Info pane: occupied slot",
+      "doc": "The pane shows three lines: who is in the slot (0x4101), the year as 'AD n' (0x4102) and a value in percent (0x4103, meaning not named in the code).",
+      "kind": "final"
+    },
+    {
+      "id": "occupied-action",
+      "label": "Info pane with action button",
+      "doc": "As the occupied pane, plus a button at the bottom whose id is stored for the dialog loop.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "rows",
+      "event": "populate",
+      "actions": [
+        "action_button = -1"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "d2_ShowTxt"
+      ],
+      "doc": "The candidates whose id is not -1 are collected and drawn. The scroll position is kept when the same group is shown again.",
+      "src": "0x0058b486"
+    },
+    {
+      "from": "rows",
+      "to": "empty-info",
+      "guard": "slot_empty",
+      "calls": [
+        "io_FormatTextBuffer",
+        "io_AppendText"
+      ],
+      "doc": "Nobody occupies the selected slot, so only the 'free' text is shown.",
+      "src": "0x0058b7ff"
+    },
+    {
+      "from": "rows",
+      "to": "occupied-action",
+      "guard": "picker_mode == 1",
+      "actions": [
+        "action_button = 1"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "io_AppendText",
+        "d2_AddWindowTextButton",
+        "d2_SetElementWidth"
+      ],
+      "doc": "The slot is occupied and the picker was opened to act on it. The three info lines and the action button are added.",
+      "src": "0x0058b96c"
+    },
+    {
+      "from": "rows",
+      "to": "occupied-info",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "d2_FormatWorkerFullName",
+        "io_AppendText"
+      ],
+      "doc": "The slot is occupied and the picker is view only. The name comes from the entity record or, if that is gone, from the matching candidate row.",
+      "src": "0x0058b92d"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status NEAR_MATCHING). Verified anchors: row filter cmp [edx], -1 at 0x0058b486, button id reset at 0x0058b4e6, slot empty test at 0x0058b7ff, gm_LookupEntityRecordById at 0x0058b83a, picker_mode == 1 test at 0x0058b92d, d2_AddWindowTextButton at 0x0058b96c and the store at 0x0058b977.",
+    "The row layout between 0x0058b4e6 and 0x0058b7ff was not read instruction by instruction. Its description follows the C body (d2_PopulateHireCandidateRows.c:139-187).",
+    "action_button = 1 stands for 'holds a control id'. The real value is the id returned by d2_AddWindowTextButton."
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "music-group-score",
+  "title": "Track group active flag and score",
+  "level": 4,
+  "parent": "music-scheduler",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "Each entry of msx_LocationTrackGroups has an active byte (+0x112) and a score. The score is the chance out of 128 that a location change interrupts the group's running track. Starts add to it and stops subtract from it.",
+  "stateVar": "msx_LocationTrackGroups[i].active",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+      "function": "msx_StartLocationTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2100",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+      "function": "msx_SelectOutdoorTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2430",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+      "function": "msx_StopOutdoorTrackOnSeason",
+      "module": "GOLDTL",
+      "va": "0x004c2860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_FindActiveGroup.c",
+      "function": "msx_FindActiveGroup",
+      "module": "GOLDTL",
+      "va": "0x004c27f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owned",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity search for one of the group's ids succeeded (location groups only)."
+    },
+    {
+      "name": "score",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "msx_LocationTrackGroups[i].score. The initial value comes from the data table and is not known here."
+    }
+  ],
+  "events": [
+    {
+      "id": "start-location",
+      "label": "msx_StartLocationTrack starts or resumes this group",
+      "doc": "A building's music group is started or resumed."
+    },
+    {
+      "id": "start-outdoor",
+      "label": "msx_SelectOutdoorTrack starts or resumes the outdoor group",
+      "doc": "The outdoor group is started or resumed."
+    },
+    {
+      "id": "replaced-by-location",
+      "label": "msx_StartLocationTrack with this group active",
+      "doc": "Location music is about to start while this group is active."
+    },
+    {
+      "id": "replaced-by-outdoor",
+      "label": "msx_SelectOutdoorTrack with this group active",
+      "doc": "Outdoor music is about to start while this group is active."
+    },
+    {
+      "id": "season-stop",
+      "label": "season change stops the outdoor group",
+      "doc": "The season changed and the outdoor piece is faded out."
+    },
+    {
+      "id": "track-ended",
+      "label": "scheduler: track reached its end",
+      "doc": "The piece of this group played to its end without the player leaving."
+    }
+  ],
+  "initial": "inactive",
+  "states": [
+    {
+      "id": "inactive",
+      "label": "0 Inactive",
+      "value": "0",
+      "doc": "The group's music is not the current background music."
+    },
+    {
+      "id": "active",
+      "label": "1 Active",
+      "value": "1",
+      "doc": "The group's music is the current background music. Its score is the chance out of 128 that a change of location interrupts it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "active",
+      "event": "start-location",
+      "actions": [
+        "score += owned ? 0x1e : 0x14"
+      ],
+      "src": "msx_StartLocationTrack.c:86",
+      "doc": "The group becomes the current music. It gains 30 points when it is tied to something the player owns, 20 otherwise, which makes it easier to interrupt later."
+    },
+    {
+      "from": "*",
+      "to": "active",
+      "event": "start-outdoor",
+      "actions": [
+        "score += 0x1e"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:39",
+      "doc": "The outdoor group becomes the current music and gains 30 points."
+    },
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "replaced-by-location",
+      "actions": [
+        "score -= owned ? 0x1e : 0x14"
+      ],
+      "doc": "The outdoor group always loses 0x1e here.",
+      "src": "msx_StartLocationTrack.c:59"
+    },
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "replaced-by-outdoor",
+      "actions": [
+        "score -= 0x1e"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:29",
+      "doc": "Outdoor music takes over. The group loses 30 points and is no longer current."
+    },
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "season-stop",
+      "actions": [
+        "score -= 0x1e"
+      ],
+      "src": "msx_StopOutdoorTrackOnSeason.c:75",
+      "doc": "The seasonal outdoor piece is stopped because the season changed. The outdoor group loses 30 points."
+    },
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "track-ended",
+      "doc": "No score change, so a group whose track plays to its end keeps the points it got at the start.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:104"
+    }
+  ],
+  "notes": [
+    "msx_FindActiveGroup returns the first group whose active byte is nonzero, so at most one group is treated as active.",
+    "A group started while it is already active gets the start bonus again."
+  ]
+}

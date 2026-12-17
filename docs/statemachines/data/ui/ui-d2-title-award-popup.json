@@ -1,0 +1,171 @@
+{
+  "id": "ui-d2-title-award-popup",
+  "title": "Title award popup",
+  "level": 3,
+  "parent": "map-ui-office",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Announces that a person received a title of the realm (Reichsamt). The action record is polled every frame. When its time has come a popup with fanfare and spoken address is created, and the record is freed once the player confirms it.",
+  "stateVar": "HE_ACTION_RECORD.action_state",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowTitleAward.c",
+      "function": "d2_ShowTitleAward",
+      "module": "GOLDTL",
+      "va": "0x0055b020",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "for_local_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The record's house is the local player's and the world HUD is active."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The record's time (+0x52) is not later than the game time."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The house slot is in use and the awarded person record still exists."
+    },
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A free action popup slot was available."
+    },
+    {
+      "name": "is_self",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The awarded person is the player's own character."
+    },
+    {
+      "name": "confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The popup's button reported action 2, or the popup is the active HUD popup and the generic modal confirm flag is set."
+    }
+  ],
+  "events": [
+    {
+      "id": "poll",
+      "label": "d2_ShowTitleAward(record)",
+      "doc": "The action system calls the handler for the record each frame."
+    }
+  ],
+  "initial": "pending",
+  "states": [
+    {
+      "id": "pending",
+      "label": "0 Waiting for its time",
+      "value": "0",
+      "doc": "The award exists as an action record but nothing is shown yet."
+    },
+    {
+      "id": "shown",
+      "label": "1 Popup shown",
+      "value": "1",
+      "doc": "The popup SPECIAL\\TITEL (own title) or SPECIAL\\TITEL_ANDERE (somebody else's) is on screen and waits for the player."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "doc": "The popup is closed and the action record is released.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pending",
+      "to": "freed",
+      "event": "poll",
+      "guard": "for_local_player && due && !valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The house or the person vanished before the award was shown, so the record is dropped.",
+      "src": "d2_ShowTitleAward.c:49"
+    },
+    {
+      "from": "pending",
+      "to": "freed",
+      "event": "poll",
+      "guard": "for_local_player && due && !popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "doc": "No popup slot was free. The award is dropped without being shown.",
+      "src": "d2_ShowTitleAward.c:94"
+    },
+    {
+      "from": "pending",
+      "to": "shown",
+      "event": "poll",
+      "guard": "for_local_player && due && is_self",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d3snd_QueueSound",
+        "io_AppendText"
+      ],
+      "doc": "The player's own award: a long fanfare, a spoken form of address by sex and rank, and the spoken title line are queued, and the popup text names the title.",
+      "src": "d2_ShowTitleAward.c:100"
+    },
+    {
+      "from": "pending",
+      "to": "shown",
+      "event": "poll",
+      "guard": "for_local_player && due",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "io_AppendText"
+      ],
+      "doc": "Another person's award: the popup names the person and the title, without sound.",
+      "src": "d2_ShowTitleAward.c:174"
+    },
+    {
+      "from": "shown",
+      "to": "freed",
+      "event": "poll",
+      "guard": "for_local_player && due && !valid",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The person or house vanished while the popup was open. Popup and record are removed.",
+      "src": "d2_ShowTitleAward.c:49"
+    },
+    {
+      "from": "shown",
+      "to": "freed",
+      "event": "poll",
+      "guard": "for_local_player && due && confirmed",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The player confirmed the popup. It is closed and the record is released.",
+      "src": "d2_ShowTitleAward.c:68"
+    }
+  ],
+  "notes": [
+    "Record states -1 and -2 are treated like an invalid record and free it.",
+    "State 1 with no popup pointer falls back to state 0 (line 62).",
+    "Title kinds come from record field +0xc0: 0x23, 0x24, 0x25 select text ids 0x42ad, 0x42af, 0x42ab (own) or 0x42ae, 0x42b0, 0x42ac (other). Person byte +0xd (8, 9 or other) selects the form of address.",
+    "No GOLD row exists for this file."
+  ]
+}

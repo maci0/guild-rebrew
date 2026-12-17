@@ -1,0 +1,90 @@
+{
+  "id": "ai-run-change-profession",
+  "title": "Run: change profession",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x34: the character builds a business of a new trade and switches to it. On success its level is set from the order, it gains 8 action points and bit 0x1000000 of f_1c8 is set.",
+  "sources": [
+    {
+      "function": "ai_RunChangeProfession",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunChangeProfession.c",
+      "module": "GOLDTL",
+      "va": "0x0049f230",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "built",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_ExecGebaeudeBauen placed the building."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunChangeProfession()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "changed",
+      "label": "Profession changed",
+      "doc": "New business built, level set, 8 action points gained."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "changed",
+      "event": "run",
+      "guard": "built",
+      "actions": [
+        "ret = 0x34"
+      ],
+      "calls": [
+        "amt_ExecGebaeudeBauen",
+        "cm_RequestChangeBits",
+        "cm_RequestSetEntityLevel",
+        "gm_ModifyHealth"
+      ],
+      "returns": "0x34",
+      "doc": "The character starts over in a new trade.",
+      "src": "ai_RunChangeProfession.c:11"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "No building could be placed.",
+      "src": "ai_RunChangeProfession.c:17"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ui-d2-building-interior-idle-loop",
+  "title": "Building interior idle loops (GOLD)",
+  "level": 4,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Three identical GOLD functions that serve as the screen of a building interior with no controls of its own. They clear the status text slots once and then run frames with loop flags 0x67fff until the frame loop ends.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingInteriorLoop.c",
+      "function": "d2_UpdateBuildingInteriorLoop",
+      "module": "GOLD",
+      "va": "0x005a50a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingInterior0x4d.c",
+      "function": "d2_UpdateBuildingInterior0x4d",
+      "module": "GOLD",
+      "va": "0x005a4040",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingInterior0xd6.c",
+      "function": "d2_UpdateBuildingInterior0xd6",
+      "module": "GOLD",
+      "va": "0x00596140",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "frames",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Frames run inside the interior."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "function called",
+      "doc": "The player enters an interior that uses one of these handlers."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns nonzero",
+      "doc": "One frame passed and the interior stays open."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "A close was requested, for example by a right click handled in the shared building UI code."
+    }
+  ],
+  "initial": "outside",
+  "states": [
+    {
+      "id": "outside",
+      "label": "Not in the interior",
+      "doc": "The handler is not on the frame handler stack."
+    },
+    {
+      "id": "inside",
+      "label": "Interior shown",
+      "doc": "The 3D interior is shown with the shared HUD. Flags 0x67fff enable every shared per frame service."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "outside",
+      "to": "inside",
+      "event": "enter",
+      "actions": [
+        "frames = 0"
+      ],
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "Hover texts left from the previous screen are cleared.",
+      "src": "d2_UpdateBuildingInteriorLoop.c:10"
+    },
+    {
+      "from": "inside",
+      "to": "inside",
+      "event": "frame",
+      "actions": [
+        "frames++"
+      ],
+      "calls": [
+        "main_RunFrameLoop"
+      ],
+      "doc": "The shared frame loop draws the scene and handles input.",
+      "src": "d2_UpdateBuildingInteriorLoop.c:12"
+    },
+    {
+      "from": "inside",
+      "to": "outside",
+      "event": "leave",
+      "doc": "The function returns to whoever opened the interior.",
+      "src": "d2_UpdateBuildingInteriorLoop.c:13"
+    }
+  ],
+  "notes": [
+    "GOLD only: 0x005a50a0, 0x005a4040 (name suffix 0x4d) and 0x00596140 (suffix 0xd6). Which buildings use which copy was not traced; the suffixes are taken from the function names."
+  ]
+}

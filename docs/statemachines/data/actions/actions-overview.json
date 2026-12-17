@@ -1,0 +1,152 @@
+{
+  "id": "actions-overview",
+  "title": "Actions (Handlungen) overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "actions",
+  "kind": "dispatcher",
+  "summary": "An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. Each kind of action is a child of the action record lifecycle.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c",
+      "function": "he_CreateEventFromRequest",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00545fe0"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c",
+      "function": "he_HandleMedicusRequest",
+      "module": "GOLDTL",
+      "va": "0x004f7460",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_TickEventDeals.c",
+      "function": "he_TickEventDeals",
+      "module": "GOLDTL",
+      "va": "0x00546ed0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_TickApEvents.c",
+      "function": "he_TickApEvents",
+      "module": "GOLDTL",
+      "va": "0x00546f80",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-action-record-lifecycle",
+      "label": "Action record lifecycle",
+      "doc": "An order or a world event creates, runs or ends an action record: Action record lifecycle (he_ActionSlots)."
+    },
+    {
+      "id": "to-action-request-mode-dispatch",
+      "label": "Action request handlers: query and",
+      "doc": "A menu or a computer player asks whether an action is possible, or orders it: Action request handlers: query and execute modes."
+    },
+    {
+      "id": "to-he-tick-event-deals",
+      "label": "Event deal countdown",
+      "doc": "The countdown of the event deals is due: Event deal countdown."
+    },
+    {
+      "id": "to-he-tick-ap-events",
+      "label": "Event slot countdown for action points",
+      "doc": "A round ends and gm_RunRoundUpdate counts the action point events down: Event slot countdown for action points and money (he_ApEvents)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Action table idle",
+      "doc": "The client walks its action table every frame. No record is being looked at."
+    },
+    {
+      "id": "action-record-lifecycle",
+      "label": "Action record lifecycle",
+      "doc": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots.",
+      "machine": "action-record-lifecycle"
+    },
+    {
+      "id": "action-request-mode-dispatch",
+      "label": "Action request handlers: query and",
+      "doc": "Shared routing of the he_Handle*Request functions. Each gets an entity and a request whose first int is the mode. Mode 1 asks whether the action is offered and fills the tooltip text; mode 3 executes it by opening the action's dialog.",
+      "machine": "action-request-mode-dispatch"
+    },
+    {
+      "id": "he-tick-event-deals",
+      "label": "Event deal countdown",
+      "doc": "Life of one event deal record (stride 0xa4, 256 records). Each call of he_TickEventDeals decrements the record's countdown byte and clears the dword 4 bytes before it when the countdown reaches exactly zero.",
+      "machine": "he-tick-event-deals"
+    },
+    {
+      "id": "he-tick-ap-events",
+      "label": "Event slot countdown for action points",
+      "doc": "Life of one of the 256 slots in he_ApEvents (0x50 bytes each).",
+      "machine": "he-tick-ap-events"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "action-record-lifecycle",
+      "event": "to-action-record-lifecycle",
+      "doc": "An order or a world event creates, runs or ends an action record."
+    },
+    {
+      "from": "action-record-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Action record lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "action-request-mode-dispatch",
+      "event": "to-action-request-mode-dispatch",
+      "doc": "A menu or a computer player asks whether an action is possible, or orders it."
+    },
+    {
+      "from": "action-request-mode-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Action request handlers: query and has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "he-tick-event-deals",
+      "event": "to-he-tick-event-deals",
+      "doc": "The countdown of the event deals is due."
+    },
+    {
+      "from": "he-tick-event-deals",
+      "to": "idle",
+      "event": "done",
+      "doc": "Event deal countdown has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "he-tick-ap-events",
+      "event": "to-he-tick-ap-events",
+      "doc": "A round ends and gm_RunRoundUpdate counts the action point events down."
+    },
+    {
+      "from": "he-tick-ap-events",
+      "to": "idle",
+      "event": "done",
+      "doc": "Event slot countdown for action points has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

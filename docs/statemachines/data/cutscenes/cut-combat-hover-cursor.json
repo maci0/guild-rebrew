@@ -1,0 +1,238 @@
+{
+  "id": "cut-combat-hover-cursor",
+  "title": "Mouse pointer on the battle map",
+  "level": 4,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "The mouse pointer shows what a click would do with the selected fighters. It is worked out anew every frame.",
+  "stateVar": "d2_CursorStateId",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c",
+      "function": "cut_UpdateCombatHoverTarget",
+      "module": "GOLDTL",
+      "va": "0x004d06d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "Selected fighters the player may command. Zero while the right shift key is held, because the code does not count them then."
+    },
+    {
+      "name": "weapon_cursor",
+      "role": "input",
+      "type": "int",
+      "init": 35,
+      "min": 0,
+      "max": 64,
+      "values": {
+        "0": "normal pointer",
+        "14": "goods",
+        "24": "weapon 0x160",
+        "25": "bomb (0x174)",
+        "26": "weapon 0x154",
+        "27": "conquest point",
+        "28": "exit",
+        "30": "weapon 0x16e (lingering damage)",
+        "31": "weapon 0x158",
+        "33": "weapon 0x15e",
+        "35": "weapon 0x156, no weapon, or several fighters",
+        "37": "pot (0x176)"
+      },
+      "doc": "Pointer picture of the weapon carried by the last selected fighter."
+    },
+    {
+      "name": "over_button",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The pointer is over a button of the battle display."
+    },
+    {
+      "name": "attackable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person under the pointer is not under the control of the player."
+    },
+    {
+      "name": "cursor",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "values": {
+        "0": "normal pointer",
+        "14": "goods",
+        "24": "weapon 0x160",
+        "25": "bomb (0x174)",
+        "26": "weapon 0x154",
+        "27": "conquest point",
+        "28": "exit",
+        "30": "weapon 0x16e (lingering damage)",
+        "31": "weapon 0x158",
+        "33": "weapon 0x15e",
+        "35": "weapon 0x156, no weapon, or several fighters",
+        "37": "pot (0x176)"
+      },
+      "doc": "Pointer picture shown (d2_CursorStateId)."
+    }
+  ],
+  "events": [
+    {
+      "id": "ground",
+      "label": "Over the ground",
+      "doc": "Nothing lies under the pointer."
+    },
+    {
+      "id": "exit",
+      "label": "Over an exit",
+      "doc": "The pointer is over an object named sp_ESCAPE."
+    },
+    {
+      "id": "point",
+      "label": "Over a conquest point",
+      "doc": "The pointer is over an object named sp_CONQUER."
+    },
+    {
+      "id": "goods",
+      "label": "Over goods",
+      "doc": "The pointer is over an object named WARE."
+    },
+    {
+      "id": "person",
+      "label": "Over a person",
+      "doc": "The pointer is over a character."
+    }
+  ],
+  "initial": "normal",
+  "states": [
+    {
+      "id": "normal",
+      "label": "Normal pointer",
+      "value": "0",
+      "entry": [
+        "cursor = 0"
+      ],
+      "doc": "A click orders nothing special."
+    },
+    {
+      "id": "escape",
+      "label": "Escape pointer",
+      "value": "28",
+      "entry": [
+        "cursor = 28"
+      ],
+      "doc": "A click sends the fighters to the exit."
+    },
+    {
+      "id": "conquer",
+      "label": "Conquest pointer",
+      "value": "27",
+      "entry": [
+        "cursor = 27"
+      ],
+      "doc": "A click lets the fighters take the point."
+    },
+    {
+      "id": "loot",
+      "label": "Goods pointer",
+      "value": "14",
+      "entry": [
+        "cursor = 14"
+      ],
+      "doc": "A click lets the fighters carry off the goods."
+    },
+    {
+      "id": "weapon",
+      "label": "Weapon pointer",
+      "entry": [
+        "cursor = selected > 1 ? 35 : weapon_cursor"
+      ],
+      "doc": "A click attacks the person. The picture shows the weapon."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "normal",
+      "event": "ground",
+      "src": "cut_UpdateCombatHoverTarget.c:79",
+      "doc": "The pointer leaves all targets."
+    },
+    {
+      "from": "*",
+      "to": "escape",
+      "event": "exit",
+      "guard": "selected > 0 && over_button == 0",
+      "src": "cut_UpdateCombatHoverTarget.c:130",
+      "doc": "The selected fighters could leave the battle here."
+    },
+    {
+      "from": "*",
+      "to": "conquer",
+      "event": "point",
+      "guard": "selected > 0 && over_button == 0",
+      "src": "cut_UpdateCombatHoverTarget.c:133",
+      "doc": "The selected fighters could take this point."
+    },
+    {
+      "from": "*",
+      "to": "loot",
+      "event": "goods",
+      "guard": "selected > 0 && over_button == 0",
+      "src": "cut_UpdateCombatHoverTarget.c:136",
+      "doc": "The selected fighters could take these goods."
+    },
+    {
+      "from": "*",
+      "to": "weapon",
+      "event": "person",
+      "guard": "selected > 0 && over_button == 0 && attackable",
+      "src": "cut_UpdateCombatHoverTarget.c:145",
+      "doc": "The selected fighters could attack this person."
+    },
+    {
+      "from": "*",
+      "to": "normal",
+      "event": "exit",
+      "src": "cut_UpdateCombatHoverTarget.c:125",
+      "doc": "Nobody is selected, or a button lies in between."
+    },
+    {
+      "from": "*",
+      "to": "normal",
+      "event": "point",
+      "src": "cut_UpdateCombatHoverTarget.c:125",
+      "doc": "Nobody is selected, or a button lies in between."
+    },
+    {
+      "from": "*",
+      "to": "normal",
+      "event": "goods",
+      "src": "cut_UpdateCombatHoverTarget.c:125",
+      "doc": "Nobody is selected, or a button lies in between."
+    },
+    {
+      "from": "*",
+      "to": "normal",
+      "event": "person",
+      "src": "cut_UpdateCombatHoverTarget.c:143",
+      "doc": "The person is one of the own men, or nobody is selected."
+    }
+  ],
+  "notes": [
+    "Item ids are given where the weapon name is not known from the code read here.",
+    "Line 144 would show the weapon pointer over own men with the right shift key, but line 88 counts no selected fighter while the key is held, so that case cannot occur.",
+    "The GOLDDETL build of this function is NEAR_MATCHING; the GOLDTL build used here matches."
+  ]
+}

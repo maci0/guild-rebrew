@@ -1,0 +1,240 @@
+{
+  "id": "ls-load-savegame-header",
+  "title": "ls_LoadSavegameHeader",
+  "level": 3,
+  "parent": "ls-load-savegame",
+  "subsystem": "loadsave",
+  "kind": "sequence",
+  "summary": "Reads the save header field by field. The first dword is the format version and decides which later fields exist. The header also carries the 160 by 120 preview picture shown in the load dialog.",
+  "stateVar": "ls_FileVersion, position in ls_LoadSavegameHeader",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "function": "ls_LoadSavegameHeader",
+      "module": "SERVER",
+      "va": "0x10012470",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+      "function": "ls_LoadSavegameHeader",
+      "module": "GOLDTL",
+      "va": "0x00521eb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "read_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The reads of the current step all returned data."
+    },
+    {
+      "name": "version",
+      "role": "input",
+      "type": "int",
+      "init": 65626,
+      "min": 65536,
+      "max": 65632,
+      "doc": "First dword of the file."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "failed",
+        "1": "header read"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Next field group",
+      "doc": "The next group of ls_ReadVfsDataChecked calls runs."
+    }
+  ],
+  "initial": "version",
+  "states": [
+    {
+      "id": "version",
+      "label": "Version",
+      "doc": "A 0xe100 byte scratch buffer is allocated and the version dword is read into ls_FileVersion."
+    },
+    {
+      "id": "basic",
+      "label": "Basic fields",
+      "doc": "Flag byte (+4), 0x20 byte title (+5), 8 bytes (+0x28) and one byte (+0x30). From version 0x10033 the player count byte (+0x31)."
+    },
+    {
+      "id": "extended",
+      "label": "Session fields",
+      "doc": "Only from version 0x10028: game clock (+0x32), player first name (+0x40), from 0x10054 the last name (+0x50) and two more fields, session settings (+0x60 to +0x6d), two dwords at +0x70 (from 0x1002b, else -1) and from 0x10034 eight dwords at +0x78."
+    },
+    {
+      "id": "preview",
+      "label": "Preview picture",
+      "doc": "0xe100 bytes of 24 bit pixels (160 by 120). The client converts them to the screen format for the load dialog. The server only skips them."
+    },
+    {
+      "id": "tail",
+      "label": "Tail fields",
+      "doc": "The scratch buffer is freed. A dword at +0x98 (from 0x10038, else 2) and 0x60 bytes at +0x9c (from 0x10039, else the legacy title) follow."
+    },
+    {
+      "id": "done",
+      "label": "Header read",
+      "doc": "The caller can test version and flags.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Read failed",
+      "doc": "The file ended early. 0 is returned straight from the failing read.",
+      "kind": "final"
+    },
+    {
+      "id": "too-old",
+      "label": "Version too old",
+      "doc": "Files below version 0x10025 are refused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "version",
+      "to": "failed",
+      "event": "step",
+      "guard": "!read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The file is empty or unreadable.",
+      "src": "loadsave.c:1375"
+    },
+    {
+      "from": "version",
+      "to": "basic",
+      "event": "step",
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The format version is known.",
+      "src": "loadsave.c:1378"
+    },
+    {
+      "from": "basic",
+      "to": "failed",
+      "event": "step",
+      "guard": "!read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The file ends inside the basic fields.",
+      "src": "loadsave.c:1379"
+    },
+    {
+      "from": "basic",
+      "to": "extended",
+      "event": "step",
+      "guard": "version >= 0x10028",
+      "doc": "The file is new enough to hold session fields and a preview.",
+      "src": "loadsave.c:1396"
+    },
+    {
+      "from": "basic",
+      "to": "tail",
+      "event": "step",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "A very old file has neither session fields nor a preview.",
+      "src": "loadsave.c:1464"
+    },
+    {
+      "from": "extended",
+      "to": "failed",
+      "event": "step",
+      "guard": "!read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The file ends inside the session fields.",
+      "src": "loadsave.c:1397"
+    },
+    {
+      "from": "extended",
+      "to": "preview",
+      "event": "step",
+      "doc": "The session fields are read.",
+      "src": "loadsave.c:1451"
+    },
+    {
+      "from": "preview",
+      "to": "failed",
+      "event": "step",
+      "guard": "!read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The file ends inside the preview picture.",
+      "src": "loadsave.c:1451"
+    },
+    {
+      "from": "preview",
+      "to": "tail",
+      "event": "step",
+      "calls": [
+        "d2_PackColorForPixelFormat",
+        "m_FreeTracked"
+      ],
+      "doc": "The preview is stored in ls_SavePreviewPixels (client only).",
+      "src": "loadsave.c:1464"
+    },
+    {
+      "from": "tail",
+      "to": "too-old",
+      "event": "step",
+      "guard": "version < 0x10025",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The game no longer reads this format.",
+      "src": "loadsave.c:1467"
+    },
+    {
+      "from": "tail",
+      "to": "failed",
+      "event": "step",
+      "guard": "!read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The file ends inside the tail fields.",
+      "src": "loadsave.c:1471"
+    },
+    {
+      "from": "tail",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Everything about the savegame is known: version, title, options and preview picture.",
+      "src": "loadsave.c:1487"
+    }
+  ],
+  "notes": [
+    "Field meanings named here come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. The flag byte at +4 is tested with 2 and 4 by srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread. Other fields are not named.",
+    "Every early return 0 before loadsave.c:1464 leaves the 0xe100 byte scratch buffer allocated.",
+    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (loadsave.c:1360). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
+  ]
+}

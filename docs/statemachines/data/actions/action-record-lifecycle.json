@@ -1,0 +1,559 @@
+{
+  "id": "action-record-lifecycle",
+  "title": "Action record lifecycle (he_ActionSlots)",
+  "level": 2,
+  "parent": "actions-overview",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Life of one HE_ACTION record (Handlung/Ereignis: a character action or world event) in the 1024 entry table he_ActionSlots. A create command fills a free slot and runs the kind's create handler; three dispatch passes then call the kind's run handler (by due time, every frame, or every round); the handler moves action_state forward, usually by broadcasting cm_SendSetHE; a negative action_state means cancelled and makes the handler free the record. Each action kind has its own child machine over action_state.",
+  "stateVar": "he_ActionSlots[i].kind and he_ActionSlots[i].action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c",
+      "function": "he_CreateEventFromRequest",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00545fe0"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c",
+      "function": "cm_ExCreateEvent",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004c9160"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RegisterHandler.c",
+      "function": "he_RegisterHandler",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00545580"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDueActions.c",
+      "function": "he_RunDueActions",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00546d10"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
+      "function": "he_RunQueuedActions",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00546d90"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_DispatchFlaggedEvents.c",
+      "function": "he_DispatchFlaggedEvents",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00546de0"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c",
+      "function": "he_CancelInvalidBuildingAction",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00546be0"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_FreeAction.c",
+      "function": "he_FreeAction",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00546190"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_FreeActionsByKind.c",
+      "function": "he_FreeActionsByKind",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00546ce0"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_SendSetHE.c",
+      "function": "cm_SendSetHE",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004c5620"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "function": "cm_ExSetHE",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004c9340"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c",
+      "function": "cm_ExAdvanceGameTick",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c",
+      "function": "he_AssignActionSlot",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x00529160"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind_registered",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The requested kind is below 0xa7 and he_RegisterHandler stored both a create and a run handler for it."
+    },
+    {
+      "name": "owner_given",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The action belongs to a character or dynasty (request owner id is not -1, record house index is not 0xffff). World events have no owner."
+    },
+    {
+      "name": "owner_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById finds the owner named in the request."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 1024 records has kind 0."
+    },
+    {
+      "name": "wants_active_list",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Request flag 8: the action wants a place in he_ActiveActions, the 256 entry list of actions stepped every frame (popups and dialogs)."
+    },
+    {
+      "name": "active_list_room",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_ActiveActions has an empty entry."
+    },
+    {
+      "name": "flagged",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Record flag 0x10: stepped once per round update by he_DispatchFlaggedEvents."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTime is later than the record's due time (+0x52)."
+    },
+    {
+      "name": "owner_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity slot named by the record no longer holds the owner id, or its entity type is 0xf."
+    },
+    {
+      "name": "owner_dead",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The owner's health is 0 or less."
+    },
+    {
+      "name": "dies_with_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The kind is one of the 24 kinds cancelled when the owner dies: 0x16, 0x18, 0x19, 0x1a, 0x2d, 0x2e, 0x2f, 0x35, 0x36, 0x37, 0x38, 0x41, 0x45, 0x46, 0x47, 0x4a, 0x4b, 0x5e, 0x5f, 0x60, 0x69, 0x6a, 0x6f, 0x7e."
+    },
+    {
+      "name": "handler_frees",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The handler called now ends the action with he_FreeAction (finished, rejected at creation, or reacting to a cancel value)."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Mode byte of an incoming SetHE packet. It becomes the new action_state. Negative values cancel.",
+      "min": -2,
+      "max": 127
+    },
+    {
+      "name": "action_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Record field +0x70. 0 after creation, then whatever the kind's machine uses. -1 cancelled or finished by request, -2 owner lost.",
+      "min": -2,
+      "max": 127
+    },
+    {
+      "name": "in_active_list",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The record is linked in he_ActiveActions (record flag 8)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create-request",
+      "label": "cm_ExCreateEvent()",
+      "doc": "A create event command arrives (from this client or the network) and calls he_CreateEventFromRequest."
+    },
+    {
+      "id": "game-tick",
+      "label": "he_RunDueActions()",
+      "doc": "cm_ExAdvanceGameTick moved gm_GameTime forward and the action tick is enabled."
+    },
+    {
+      "id": "frame",
+      "label": "he_RunQueuedActions()",
+      "doc": "One pass of main_RunFrameLoop over the active list."
+    },
+    {
+      "id": "round-update",
+      "label": "he_DispatchFlaggedEvents()",
+      "doc": "gm_RunRoundUpdate steps the records with flag 0x10."
+    },
+    {
+      "id": "set-he",
+      "label": "cm_ExSetHE()",
+      "doc": "A SetHE command (packet 0x1d, sent by cm_SendSetHE) is applied to this record on every peer."
+    },
+    {
+      "id": "actor-detached-cancel",
+      "label": "he_AssignActionSlot() cancels",
+      "doc": "A character is taken off this action and he_AssignActionSlot writes the cancel value itself."
+    },
+    {
+      "id": "actor-detached-free",
+      "label": "he_AssignActionSlot() frees",
+      "doc": "A character is taken off this action and he_AssignActionSlot frees the record at once."
+    },
+    {
+      "id": "estate-transfer",
+      "label": "he_FreeActionsByKind()",
+      "doc": "gm_TransferDynastyEstate re-checks every action of the character whose estate is handed over."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Slot free (kind 0)",
+      "doc": "The table entry is unused. Its bytes are all zero after he_FreeAction."
+    },
+    {
+      "id": "creating",
+      "label": "Create handler runs",
+      "doc": "The record has been filled from the request and the kind's create handler (he_Start*, he_Init* or he_Alloc*) decides whether the action can start, for example by rejecting a duplicate.",
+      "kind": "choice"
+    },
+    {
+      "id": "scheduled",
+      "label": "Live, waiting for its next step",
+      "doc": "The action exists and is waiting: for its due time, for the next frame if it is in the active list, or for the next round if flagged. Its action_state is 0 or positive and belongs to the kind's own machine.",
+      "machine": "action-queued-dispatch"
+    },
+    {
+      "id": "check",
+      "label": "Owner check",
+      "doc": "Before every handler call the framework checks that the acting character still exists and, for personal actions, is still alive.",
+      "kind": "choice"
+    },
+    {
+      "id": "handler",
+      "label": "Run handler called",
+      "doc": "The kind's run handler (he_Run*, he_Update*, he_Handle*) executes one step. It may wait for a pending command, advance its state, or free the record.",
+      "kind": "choice"
+    },
+    {
+      "id": "cancelled",
+      "label": "Cancelled (-1 or -2)",
+      "doc": "The action has been called off or is finished, and its handler gets one more call to clean up. action_state is negative (-1 or -2) and the due time was set to now. The record exists until that call.",
+      "value": "-1, -2"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "create-request",
+      "guard": "!kind_registered",
+      "doc": "The request names an action kind nobody registered, so nothing is created and the command fails.",
+      "src": "he_CreateEventFromRequest.c:59"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "create-request",
+      "guard": "owner_given && !owner_found",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The character who should own the action no longer exists, so the request is dropped.",
+      "src": "he_CreateEventFromRequest.c:62"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "create-request",
+      "guard": "!slot_free",
+      "doc": "All 1024 action records are in use. The request is dropped.",
+      "src": "he_CreateEventFromRequest.c:73"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "create-request",
+      "guard": "wants_active_list && !active_list_room",
+      "doc": "The action needs a place in the every-frame list but all 256 entries are taken. The request is dropped; the slot keeps kind 0 although owner and house were already written.",
+      "src": "he_CreateEventFromRequest.c:94"
+    },
+    {
+      "from": "free",
+      "to": "creating",
+      "event": "create-request",
+      "actions": [
+        "action_state = 0",
+        "in_active_list = wants_active_list"
+      ],
+      "doc": "A record is claimed: it gets the next serial number, the request parameters, actor ids and payload, action_state 0 and no pending command. Then the create handler of its kind is called.",
+      "src": "he_CreateEventFromRequest.c:102"
+    },
+    {
+      "from": "creating",
+      "to": "free",
+      "guard": "handler_frees",
+      "actions": [
+        "in_active_list = 0"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The create handler refused the action (target missing, same action already running, limit reached) and freed the record straight away.",
+      "src": "he_CreateEventFromRequest.c:118"
+    },
+    {
+      "from": "creating",
+      "to": "scheduled",
+      "doc": "The create handler accepted the action and set its first due time. The live action counter goes up by one.",
+      "src": "he_CreateEventFromRequest.c:119"
+    },
+    {
+      "from": "scheduled",
+      "to": "check",
+      "event": "game-tick",
+      "guard": "!in_active_list && !flagged && due",
+      "calls": [
+        "he_CreateEventGfxInfo",
+        "gm_CompareGameTime"
+      ],
+      "doc": "The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here.",
+      "src": "he_RunDueActions.c:20"
+    },
+    {
+      "from": "scheduled",
+      "to": "check",
+      "event": "frame",
+      "guard": "in_active_list",
+      "doc": "The record sits in the active (popup) list, so it is stepped on every frame without looking at its due time. Dialog style actions that wait for the player's answer run this way.",
+      "src": "he_RunQueuedActions.c:13"
+    },
+    {
+      "from": "scheduled",
+      "to": "check",
+      "event": "round-update",
+      "guard": "flagged",
+      "doc": "The record carries the round flag, so it is stepped once per round update instead of by due time.",
+      "src": "he_DispatchFlaggedEvents.c:18"
+    },
+    {
+      "from": "cancelled",
+      "to": "check",
+      "event": "game-tick",
+      "guard": "!in_active_list && !flagged && due",
+      "calls": [
+        "he_CreateEventGfxInfo",
+        "gm_CompareGameTime"
+      ],
+      "doc": "The game clock moved forward and this record's due time has passed, so the timed pass picks it up. Records in the popup list or with the round flag are skipped here.",
+      "src": "he_RunDueActions.c:20"
+    },
+    {
+      "from": "cancelled",
+      "to": "check",
+      "event": "frame",
+      "guard": "in_active_list",
+      "doc": "The record sits in the active (popup) list, so it is stepped on every frame without looking at its due time. Dialog style actions that wait for the player's answer run this way.",
+      "src": "he_RunQueuedActions.c:13"
+    },
+    {
+      "from": "cancelled",
+      "to": "check",
+      "event": "round-update",
+      "guard": "flagged",
+      "doc": "The record carries the round flag, so it is stepped once per round update instead of by due time.",
+      "src": "he_DispatchFlaggedEvents.c:18"
+    },
+    {
+      "from": "check",
+      "to": "handler",
+      "guard": "owner_given && (owner_gone || (owner_dead && dies_with_owner))",
+      "actions": [
+        "action_state = -2"
+      ],
+      "doc": "The acting character is gone (slot reused or turned into type 0xf) or has died while doing a personal action. The record is marked -2 and made due now, so its handler cleans up in this same call.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "check",
+      "to": "handler",
+      "doc": "The owner is still valid, or the action has no owner. The handler runs normally.",
+      "src": "he_CancelInvalidBuildingAction.c:36"
+    },
+    {
+      "from": "handler",
+      "to": "free",
+      "guard": "handler_frees",
+      "actions": [
+        "action_state = 0",
+        "in_active_list = 0"
+      ],
+      "calls": [
+        "he_FreeAction",
+        "m_FreeTracked",
+        "d2_CloseActionPopup"
+      ],
+      "doc": "The handler ended the action. he_FreeAction releases the record's extra data, closes its popup and unlinks it from the active list if it was there, lowers the live counter and zeroes the record.",
+      "src": "he_FreeAction.c:29"
+    },
+    {
+      "from": "handler",
+      "to": "cancelled",
+      "guard": "action_state < 0",
+      "doc": "The record is cancelled but this kind's handler did not free it in this call. A few handlers ignore negative states; their records stay until something else frees them.",
+      "src": "he_RunDueActions.c:25"
+    },
+    {
+      "from": "handler",
+      "to": "scheduled",
+      "doc": "The handler did one step and left the action alive, normally with a new due time or a pending SetHE command.",
+      "src": "he_RunDueActions.c:25"
+    },
+    {
+      "from": "scheduled",
+      "to": "cancelled",
+      "event": "set-he",
+      "guard": "mode < 0",
+      "actions": [
+        "action_state = mode"
+      ],
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 22, 136, 137, 141, 143 and 40 when the last participant leaves).",
+      "src": "command.c:5568"
+    },
+    {
+      "from": "scheduled",
+      "to": "scheduled",
+      "event": "set-he",
+      "actions": [
+        "action_state = mode"
+      ],
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The driving peer announced the next phase. Every peer copies the three timestamps and the 0xa0 byte payload and takes the mode as the new action_state, which keeps all clients in step.",
+      "src": "command.c:5568"
+    },
+    {
+      "from": "cancelled",
+      "to": "scheduled",
+      "event": "set-he",
+      "guard": "mode >= 0",
+      "actions": [
+        "action_state = mode"
+      ],
+      "doc": "A later SetHE with a normal mode overwrites the cancel value. Nothing in cm_ExSetHE prevents this.",
+      "src": "command.c:5568"
+    },
+    {
+      "from": "cancelled",
+      "to": "cancelled",
+      "event": "set-he",
+      "actions": [
+        "action_state = mode"
+      ],
+      "doc": "Another cancel mode arrives for an already cancelled record. Only the stored value changes.",
+      "src": "command.c:5568"
+    },
+    {
+      "from": "scheduled",
+      "to": "cancelled",
+      "event": "actor-detached-cancel",
+      "guard": "action_state < 3",
+      "actions": [
+        "action_state = -1"
+      ],
+      "doc": "A character is reassigned away from a gathering action (kinds 20 Kraeuter, 21 Getier, 140) that is still in an early phase (state below 3). The action is ended on the spot with -1 and made due now.",
+      "src": "0x005293ca"
+    },
+    {
+      "from": "scheduled",
+      "to": "free",
+      "event": "actor-detached-free",
+      "actions": [
+        "action_state = 0",
+        "in_active_list = 0"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "A character is taken off an action of kind 72 (Ueberfall), 73 (Angriff), 117 (Raubzug) or 161. These records are freed directly, without a cancel step.",
+      "src": "0x0052943f"
+    },
+    {
+      "from": "scheduled",
+      "to": "cancelled",
+      "event": "estate-transfer",
+      "guard": "owner_given && (owner_gone || (owner_dead && dies_with_owner))",
+      "actions": [
+        "action_state = -2"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "he_CancelInvalidBuildingAction"
+      ],
+      "doc": "An estate changes hands and one of the old owner's actions fails the owner check. It is marked -2 like in the dispatch passes.",
+      "src": "he_FreeActionsByKind.c:15"
+    }
+  ],
+  "notes": [
+    "Handlers are registered per kind by he_RegisterHandler(kind, create, run) from he_InitEventSystem and the he_Register*Handlers functions; kinds run from 0 to 0xa6.",
+    "Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (cm_ExCreateEvent.c:37), so flag 2 marks the driving peer and flag 4 a follower copy.",
+    "cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.",
+    "he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.",
+    "The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.",
+    "he_FreeAction returns early without zeroing the record when flag 8 is set but the record is not found in he_ActiveActions (he_FreeAction.c:47). Not modelled.",
+    "he_AssignActionSlot has status SIZE_MISMATCH. The two transitions taken from it were read from GOLDTL native code at 0x00529160; see action-slot-assignment.",
+    "he_FreeActionsByKind is named after its use; its body only calls he_CancelInvalidBuildingAction on each record that he_StartHandlungSearch(1, 2, id) returns, it frees nothing itself."
+  ]
+}

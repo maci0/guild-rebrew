@@ -1,0 +1,282 @@
+{
+  "id": "cm-validate-attribute-delta",
+  "title": "Group check for CHANGE_ATTRIBUTE",
+  "level": 4,
+  "parent": "cm-chain-check-dispatch",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Precondition check for command 0x16 inside a group. Walks the same descriptor list as the handler and rejects writes to a Spieler record's id field and spouse links that point at a missing or already married partner.",
+  "sources": [
+    {
+      "function": "cm_ValidateAttributeDelta",
+      "module": "GOLDTL",
+      "va": "0x004c7140",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c"
+    },
+    {
+      "function": "cm_ChkChangeAttribute",
+      "module": "SERVER",
+      "va": "0x1000cde0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById succeeded."
+    },
+    {
+      "name": "is_spieler",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The id resolved to a Spieler record."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 29,
+      "doc": "Descriptor count."
+    },
+    {
+      "name": "field",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "any other field",
+        "1": "record + 4 (entity id)",
+        "2": "record + 0x5c (spouse id)"
+      },
+      "doc": "Which field the current descriptor targets."
+    },
+    {
+      "name": "partner_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The new spouse id resolves to a record."
+    },
+    {
+      "name": "partner_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The partner's spouse field is -1 or already this entity."
+    },
+    {
+      "name": "i",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Descriptor index."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 rejects the whole group."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "check handler called",
+      "doc": "cm_CheckCommandGroup tests the command as a member of a group, before any member runs."
+    },
+    {
+      "id": "next",
+      "label": "descriptor accepted",
+      "doc": "The current step is finished and the loop moves on."
+    },
+    {
+      "id": "return",
+      "label": "return to caller",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No check is running."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve target",
+      "kind": "choice",
+      "doc": "Finds the record the change is aimed at."
+    },
+    {
+      "id": "walk",
+      "label": "Next descriptor",
+      "kind": "choice",
+      "doc": "Looks at the next field of the list."
+    },
+    {
+      "id": "field-ok",
+      "label": "Descriptor accepted",
+      "doc": "This field may be changed. The cursor skips count values of the descriptor's width."
+    },
+    {
+      "id": "rej-id",
+      "label": "Rejected: unknown id",
+      "doc": "Server log: 'cm_ChkChangeAttribute() Invalid Id'."
+    },
+    {
+      "id": "rej-change-id",
+      "label": "Rejected: would change the entity id",
+      "doc": "Server log: 'Invalid action on player <<Change ID>>'."
+    },
+    {
+      "id": "rej-partner-missing",
+      "label": "Rejected: partner does not exist",
+      "doc": "The partner id is the delta in the packet plus the current spouse field."
+    },
+    {
+      "id": "rej-partner-taken",
+      "label": "Rejected: partner already married",
+      "doc": "Server log: '<<PartnerID already set>>'."
+    },
+    {
+      "id": "ok",
+      "label": "Accepted, returns 0",
+      "doc": "The change is allowed. The group may go ahead as far as this command is concerned."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "resolve",
+      "event": "check",
+      "actions": [
+        "i = 0"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:22",
+      "doc": "An attribute change inside a group is tested in advance."
+    },
+    {
+      "from": "resolve",
+      "to": "rej-id",
+      "guard": "!found",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:24",
+      "doc": "The person, building or object to change does not exist, so the group is refused."
+    },
+    {
+      "from": "resolve",
+      "to": "walk",
+      "src": "cm_ValidateAttributeDelta.c:35",
+      "doc": "The target exists. Inspect the listed fields."
+    },
+    {
+      "from": "walk",
+      "to": "ok",
+      "guard": "i >= count",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:75",
+      "doc": "No listed field is forbidden."
+    },
+    {
+      "from": "walk",
+      "to": "rej-change-id",
+      "guard": "is_spieler && field == 1",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:43",
+      "doc": "The change would rewrite a person's id, which would corrupt every reference to that person."
+    },
+    {
+      "from": "walk",
+      "to": "rej-partner-missing",
+      "guard": "is_spieler && field == 2 && !partner_exists",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:50",
+      "doc": "The change would marry the person to somebody who does not exist."
+    },
+    {
+      "from": "walk",
+      "to": "rej-partner-taken",
+      "guard": "is_spieler && field == 2 && !partner_free",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:53",
+      "doc": "The change would marry the person to somebody who already has a spouse."
+    },
+    {
+      "from": "walk",
+      "to": "field-ok",
+      "src": "cm_ValidateAttributeDelta.c:57",
+      "doc": "This field may be changed freely; nothing special hangs on it."
+    },
+    {
+      "from": "field-ok",
+      "to": "walk",
+      "event": "next",
+      "actions": [
+        "i++"
+      ],
+      "src": "cm_ValidateAttributeDelta.c:36",
+      "doc": "The field passed. The check moves on to the next field of the list."
+    },
+    {
+      "from": "rej-id",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ValidateAttributeDelta.c:24",
+      "doc": "The verdict goes back to the group check."
+    },
+    {
+      "from": "rej-change-id",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ValidateAttributeDelta.c:43",
+      "doc": "The verdict goes back to the group check."
+    },
+    {
+      "from": "rej-partner-missing",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ValidateAttributeDelta.c:50",
+      "doc": "The verdict goes back to the group check."
+    },
+    {
+      "from": "rej-partner-taken",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ValidateAttributeDelta.c:53",
+      "doc": "The verdict goes back to the group check."
+    },
+    {
+      "from": "ok",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ValidateAttributeDelta.c:75",
+      "doc": "The verdict goes back to the group check."
+    }
+  ],
+  "notes": [
+    "Server twin cm_ChkChangeAttribute: command.c:2593-2692, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.",
+    "The check only runs for members of a 5..6 group. A lone command 0x16 goes straight to the handler."
+  ]
+}

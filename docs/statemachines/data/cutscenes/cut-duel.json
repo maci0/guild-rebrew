@@ -1,0 +1,375 @@
+{
+  "id": "cut-duel",
+  "title": "Duel (Duell)",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Two people settle a quarrel with pistols. Each may cheat by turning early. Then up to three rounds follow in which both choose to shoot, taunt or dodge. The loser also loses his office.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_MainDuell.c",
+      "function": "cut_MainDuell",
+      "module": "GOLDTL",
+      "va": "0x004e0620",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c",
+      "function": "cut_SelectDuellResponse",
+      "module": "GOLDTL",
+      "va": "0x004e1890",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "both_exist",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both duellists are on record."
+    },
+    {
+      "name": "skip",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The duel is only computed."
+    },
+    {
+      "name": "cheat_a",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first duellist (accuser side, event +0x34) turns early and shoots."
+    },
+    {
+      "name": "cheat_b",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The second duellist turns early and shoots."
+    },
+    {
+      "name": "knockout",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One duellist can no longer stand."
+    },
+    {
+      "name": "first_healthier",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At the end the first duellist has the larger share of his health left."
+    },
+    {
+      "name": "loser_office",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The loser holds an office."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the duel."
+    },
+    {
+      "name": "round",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Rounds fought."
+    },
+    {
+      "name": "loser",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nobody",
+        "1": "first duellist",
+        "2": "second duellist"
+      },
+      "doc": "The duellist who lost the duel and whose office is at stake."
+    },
+    {
+      "name": "office_lost",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The loser had to give up his office."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Duel begins",
+      "doc": "The planned time has come."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The current part of the scene has played."
+    },
+    {
+      "id": "chosen",
+      "label": "Both have decided",
+      "doc": "Both duellists have made their choice."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Before the duel",
+      "doc": "The challenge is accepted and the date is set."
+    },
+    {
+      "id": "check",
+      "label": "Both there?",
+      "kind": "choice",
+      "doc": "The duel needs both people."
+    },
+    {
+      "id": "computed",
+      "label": "Computed result",
+      "kind": "final",
+      "machine": "cut-duel-office-loss",
+      "doc": "Nobody watches, so skill decides."
+    },
+    {
+      "id": "intro",
+      "label": "Meeting at dawn",
+      "doc": "The seconds explain the rules and both stand back to back. The light depends on the season."
+    },
+    {
+      "id": "cheat-asked",
+      "label": "Turn around early?",
+      "machine": "cut-combat-turn-round",
+      "doc": "Each may secretly decide to cheat."
+    },
+    {
+      "id": "paces",
+      "label": "Walking the paces",
+      "doc": "Both walk to their places. A cheater stops early, turns and shoots, and the seconds protest."
+    },
+    {
+      "id": "round-asked",
+      "label": "Choose an action",
+      "doc": "Both decide between shooting, taunting and dodging."
+    },
+    {
+      "id": "moves",
+      "label": "Actions play out",
+      "machine": "cut-duel-move",
+      "doc": "Taunts and dodges come before shots when the second duellist chose one of them."
+    },
+    {
+      "id": "result",
+      "label": "Still standing?",
+      "kind": "choice",
+      "doc": "The seconds look at both men."
+    },
+    {
+      "id": "verdict",
+      "label": "Result",
+      "doc": "The result is announced. Wounds of honest duellists are treated, cheaters get no help."
+    },
+    {
+      "id": "office",
+      "label": "Consequences",
+      "kind": "choice",
+      "doc": "The loser may lose more than the duel."
+    },
+    {
+      "id": "leave",
+      "label": "Leaving the field",
+      "doc": "The scene ends."
+    },
+    {
+      "id": "done",
+      "label": "Over",
+      "kind": "final",
+      "doc": "The duel is history."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "start",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "0x004e07ba",
+      "doc": "Both duellists are called."
+    },
+    {
+      "from": "check",
+      "to": "done",
+      "guard": "both_exist == 0",
+      "src": "0x004e07bc",
+      "doc": "One of them is gone, so there is no duel."
+    },
+    {
+      "from": "check",
+      "to": "computed",
+      "guard": "skip",
+      "calls": [
+        "cut_HandleDuellOfficeLoss"
+      ],
+      "src": "0x004e07d4",
+      "doc": "The result is worked out without pictures."
+    },
+    {
+      "from": "check",
+      "to": "intro",
+      "calls": [
+        "cut_StartSceneCutscene",
+        "ch_SpawnEntityCharacter"
+      ],
+      "src": "0x004e07fa",
+      "doc": "The scene opens."
+    },
+    {
+      "from": "intro",
+      "to": "cheat-asked",
+      "event": "step",
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004e0afb",
+      "doc": "Back to back, each thinks about honour."
+    },
+    {
+      "from": "cheat-asked",
+      "to": "paces",
+      "event": "chosen",
+      "actions": [
+        "round = 0"
+      ],
+      "calls": [
+        "ch_QueueWalkToDummy",
+        "ch_CreateQueuedAction"
+      ],
+      "src": "0x004e0b12",
+      "doc": "Both start walking."
+    },
+    {
+      "from": "paces",
+      "to": "result",
+      "event": "step",
+      "src": "0x004e0cfa",
+      "doc": "The paces are done."
+    },
+    {
+      "from": "result",
+      "to": "verdict",
+      "guard": "knockout",
+      "actions": [
+        "loser = first_healthier ? 2 : 1"
+      ],
+      "calls": [
+        "gm_GetEntityHealthRatio"
+      ],
+      "src": "0x004e0e62",
+      "doc": "One man is down."
+    },
+    {
+      "from": "result",
+      "to": "verdict",
+      "guard": "round >= 3",
+      "src": "0x004e0ecc",
+      "doc": "Three rounds are over and both still stand. The duel ends without a loser."
+    },
+    {
+      "from": "result",
+      "to": "round-asked",
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004e0d20",
+      "doc": "Both still stand and the next round begins."
+    },
+    {
+      "from": "round-asked",
+      "to": "moves",
+      "event": "chosen",
+      "actions": [
+        "round++"
+      ],
+      "calls": [
+        "cut_PlayDuelIntroMove"
+      ],
+      "src": "0x004e0d4e",
+      "doc": "Both have chosen."
+    },
+    {
+      "from": "moves",
+      "to": "result",
+      "event": "step",
+      "src": "0x004e0dc4",
+      "doc": "The smoke clears. If both managed only to taunt or dodge, the doctor comments on it."
+    },
+    {
+      "from": "verdict",
+      "to": "office",
+      "event": "step",
+      "calls": [
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "src": "0x004e10f1",
+      "doc": "The wounded are treated."
+    },
+    {
+      "from": "office",
+      "to": "leave",
+      "guard": "loser != 0 && loser_office && is_host",
+      "actions": [
+        "office_lost = 1"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "he_PostEntityMessage"
+      ],
+      "src": "0x004e1192",
+      "doc": "The loser has to give up his office and all players read about it."
+    },
+    {
+      "from": "office",
+      "to": "leave",
+      "src": "0x004e123b",
+      "doc": "There is nothing more to lose."
+    },
+    {
+      "from": "leave",
+      "to": "done",
+      "event": "step",
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "cut_FadeToBlack",
+        "cut_CleanupCutscene"
+      ],
+      "src": "0x004e127f",
+      "doc": "The quarrel is settled. The relation between both improves by 15 points each way."
+    }
+  ],
+  "notes": [
+    "Computer duellists cheat in one of five cases. In later rounds they shoot in about half of the cases, taunt in about a third and dodge otherwise (cut_SelectDuellResponse.c:11 to 27).",
+    "The early shot of a cheater can already end the duel. The flag for a finished duel is cleared after the paces (0x004e0d04), so the first round is still played in that case.",
+    "That the health added after the duel stands for medical treatment is inferred from the value (points * 5) and from the fact that cheaters do not get it; the texts 0x111e to 0x1121 were not read."
+  ],
+  "findings": [
+    "cut_MainDuell.c:382 finds the local player with slot * 15, native 0x004e1169 to 0x004e1172 uses slot * 135 words, the size of an entity record. In the C only player 0 can trigger the loss of office."
+  ]
+}

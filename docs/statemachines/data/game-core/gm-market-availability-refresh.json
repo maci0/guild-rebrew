@@ -1,0 +1,183 @@
+{
+  "id": "gm-market-availability-refresh",
+  "title": "Market availability refresh (gm_ObjectsAvailble)",
+  "level": 2,
+  "parent": "game-core-overview",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when the product is an ingredient of an available one. Missing product objects are then created in the market stalls and the stall counters are refreshed.",
+  "sources": [
+    {
+      "function": "gm_ObjectsAvailble",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10015f70",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ObjectsAvailble",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLD",
+      "va": "0x004ff190",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "market_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A building with prototype category 0xa exists."
+    },
+    {
+      "name": "is_active_town",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The town argument equals gm_ActiveTownIndex."
+    },
+    {
+      "name": "done",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The refresh ran to the end."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "find-market",
+  "states": [
+    {
+      "id": "find-market",
+      "label": "Find market building",
+      "doc": "Result is stored in g_active_player_count (a misnamed global that holds the market building pointer)."
+    },
+    {
+      "id": "check-town",
+      "label": "Check town index",
+      "doc": "Only the town the game currently simulates has live buildings, so other towns are not refreshed."
+    },
+    {
+      "id": "clear-flags",
+      "label": "Clear slot flags",
+      "doc": "Slot dword +4 = 0 for all 0x55 slots."
+    },
+    {
+      "id": "mark-from-buildings",
+      "label": "Mark produced items",
+      "doc": "For every building whose category is not 0xa: find its 0xff container, and for each market slot whose product id is in that container set the flag. Also set the flag of every slot whose product equals one of the four ingredient ids (prototype +0x2e) of that product."
+    },
+    {
+      "id": "stock-market",
+      "label": "Create missing stall goods",
+      "doc": "For each slot: find the stall object named by slot +0x3c in the market building, then its 0xff container. When the slot is flagged and the product is absent, gm_AllocObjekt(container, product, 1)."
+    },
+    {
+      "id": "count-stalls",
+      "label": "Refresh stall counters",
+      "doc": "For stall types 0x92..0x97 and 0x2db: count the objects in the stall's 0xff container and store the count in byte +0x1c of the stall's kind 0x11 child when it differs."
+    },
+    {
+      "id": "done",
+      "label": "Finished",
+      "kind": "final",
+      "doc": "The market offers exactly what the town can currently produce."
+    },
+    {
+      "id": "skipped",
+      "label": "Returned early",
+      "kind": "final",
+      "doc": "Nothing was changed: the town has no market or is not the active one."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "find-market",
+      "to": "skipped",
+      "event": "step",
+      "guard": "!market_found",
+      "doc": "Servers log 'gm_ObjectsAvailble(): Kein Markt'.",
+      "src": "spiel.c:1243"
+    },
+    {
+      "from": "find-market",
+      "to": "check-town",
+      "event": "step",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "The town's market building was found.",
+      "src": "spiel.c:1242"
+    },
+    {
+      "from": "check-town",
+      "to": "skipped",
+      "event": "step",
+      "guard": "!is_active_town",
+      "doc": "The request is for another town, so nothing happens.",
+      "src": "spiel.c:1251"
+    },
+    {
+      "from": "check-town",
+      "to": "clear-flags",
+      "event": "step",
+      "doc": "The request is for the active town.",
+      "src": "spiel.c:1254"
+    },
+    {
+      "from": "clear-flags",
+      "to": "mark-from-buildings",
+      "event": "step",
+      "doc": "Every product starts as unavailable.",
+      "src": "spiel.c:1258"
+    },
+    {
+      "from": "mark-from-buildings",
+      "to": "stock-market",
+      "event": "step",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_ff_Objekt",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "Products that some workshop in town can make, and their ingredients, are now marked available.",
+      "src": "spiel.c:1286"
+    },
+    {
+      "from": "stock-market",
+      "to": "count-stalls",
+      "event": "step",
+      "calls": [
+        "gm_ff_Objekt",
+        "gm_AllocObjekt"
+      ],
+      "doc": "Each market stall now holds one unit of every available product it sells.",
+      "src": "spiel.c:1312"
+    },
+    {
+      "from": "count-stalls",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "gm_ff_Objekt",
+        "gm_NextEntityQueryMatch"
+      ],
+      "doc": "Each stall knows how many different goods it offers.",
+      "src": "spiel.c:1330"
+    }
+  ],
+  "notes": [
+    "Only GOLD and the servers have a row for this function in functions.tsv.",
+    "The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3885)."
+  ]
+}

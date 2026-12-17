@@ -1,0 +1,406 @@
+{
+  "id": "ai-start-buergermeister-kerker",
+  "title": "AI method 0x3c Buergermeister Kerker (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x3c: the mayor (Buergermeister, office code 0xf) maintains the dungeon (Kerker). In order it tries a repair, a missing upgrade, and an extension to the next building type when the city statistic and the public treasury allow it.",
+  "sources": [
+    {
+      "function": "ai_StartBuergermeisterKerker",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterKerker.c",
+      "module": "GOLDTL",
+      "va": "0x0049dd90",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ctx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Entity byte +0x166. Must be 0xf."
+    },
+    {
+      "name": "out1_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the incoming first record. Must be 0."
+    },
+    {
+      "name": "a0",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id)."
+    },
+    {
+      "name": "drive",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "doc": "entity.current_drive_id."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindEntityInFavorRange(kind 2, filter 0x40/0, 0..100) finds the building and it resolves."
+    },
+    {
+      "name": "treasury_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindPublicTreasury(1) returns an object."
+    },
+    {
+      "name": "needs_repair",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Target building lacks flag 4 at +0x5a and its condition byte is below gm_RandomMod(0x40)+0x25."
+    },
+    {
+      "name": "repair_ret",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Return value of ai_SelectBestMethod(0xf, actor, 0, ...)."
+    },
+    {
+      "name": "upgrade_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+    },
+    {
+      "name": "upgrade_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(0x15, actor, 1, ...)."
+    },
+    {
+      "name": "flags_41",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Target building has flag bits 0x41 at +0x5a."
+    },
+    {
+      "name": "btype",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "values": {
+        "17": "0x11",
+        "18": "0x12"
+      },
+      "doc": "Target building type byte."
+    },
+    {
+      "name": "stat_roll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Type 0x11: gm_RandomMod(0x200) + city_stats[6] >= 1250. Type 0x12: gm_RandomMod(0x400) + city_stats[6] >= 5000."
+    },
+    {
+      "name": "affordable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "0.4 * gm_GetTypeProductValue(next type) <= treasury value."
+    },
+    {
+      "name": "next_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "18": "0x12",
+        "19": "0x13"
+      },
+      "doc": "Building type written to out1.a."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBuergermeisterKerker. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBuergermeisterKerker()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Mayor with empty request?",
+      "kind": "choice",
+      "doc": "Only the mayor (office code 0xf) acts here, and only when no request was preset."
+    },
+    {
+      "id": "c-drive",
+      "label": "Nested call only with drive 6 or 7?",
+      "kind": "choice",
+      "doc": "When another method asks, the mayor only cooperates while one of two drives (6 or 7) is the current one. The drive names are not established."
+    },
+    {
+      "id": "c-target",
+      "label": "Target building found?",
+      "kind": "choice",
+      "doc": "The dungeon (Kerker) is found through the favor filter."
+    },
+    {
+      "id": "c-treasury",
+      "label": "Public treasury found?",
+      "kind": "choice",
+      "doc": "Public works are paid from the public treasury."
+    },
+    {
+      "id": "c-repair",
+      "label": "Repair needed?",
+      "doc": "Building without flag 4 at +0x5a and condition below gm_RandomMod(0x40)+0x25. Request: {type 4, building id, 1, d 50/30/10 for condition < 0x21, < 0x42, else} and {type 1, treasury object id, treasury value, d 1}.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-upgrade",
+      "label": "Missing upgrade?",
+      "doc": "Request {type 2, item, 1} and {type 1 container or type 4 building, 1, f 0.44}.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-extend",
+      "label": "Extend to next type?",
+      "kind": "choice",
+      "doc": "With nothing to repair or furnish the mayor may enlarge the building to its next size when the town is large enough and the public treasury cover 40% of the price."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x3c or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBuergermeisterKerker.c:44",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBuergermeisterKerker.c:44",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBuergermeisterKerker.c:44",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "ctx != 0 || office != 0xf || out1_type != 0",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:68",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-drive",
+      "src": "ai_StartBuergermeisterKerker.c:68",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-drive",
+      "to": "rejected",
+      "guard": "a0 != 0 && drive != 7 && drive != 6",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:71",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-drive",
+      "to": "c-target",
+      "src": "ai_StartBuergermeisterKerker.c:71",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_found",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById"
+      ],
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:76",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-target",
+      "to": "c-treasury",
+      "src": "ai_StartBuergermeisterKerker.c:76",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-treasury",
+      "to": "rejected",
+      "guard": "!treasury_found",
+      "calls": [
+        "gm_FindPublicTreasury",
+        "gm_SumQueryEntryValues"
+      ],
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:84",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-treasury",
+      "to": "c-repair",
+      "src": "ai_StartBuergermeisterKerker.c:88",
+      "doc": "The treasury exists and its value is read."
+    },
+    {
+      "from": "c-repair",
+      "to": "selected",
+      "guard": "needs_repair && repair_ret != 0",
+      "actions": [
+        "ret = repair_ret"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "ai_SelectBestMethod"
+      ],
+      "doc": "Sub-method under parent id 0xf, request code 0.",
+      "src": "ai_StartBuergermeisterKerker.c:103"
+    },
+    {
+      "from": "c-repair",
+      "to": "c-upgrade",
+      "calls": [
+        "ai_FindMissingBuildingUpgrade"
+      ],
+      "src": "ai_StartBuergermeisterKerker.c:111",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "selected",
+      "guard": "upgrade_found && upgrade_ret != 0",
+      "actions": [
+        "ret = upgrade_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "Sub-method under parent id 0x15, request code 1.",
+      "src": "ai_StartBuergermeisterKerker.c:126"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-extend",
+      "src": "ai_StartBuergermeisterKerker.c:133",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "flags_41",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:162",
+      "doc": "The building is under construction or otherwise blocked (flag bits 0x41)."
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "btype != 0x11 && btype != 0x12",
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:148",
+      "doc": "The building is already at its largest size."
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "!stat_roll_ok",
+      "calls": [
+        "gm_GetCityStatsSummary",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:138",
+      "doc": "The town statistic plus a random bonus is below the size threshold."
+    },
+    {
+      "from": "c-extend",
+      "to": "rejected",
+      "guard": "!affordable",
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "returns": "0",
+      "src": "ai_StartBuergermeisterKerker.c:162",
+      "doc": "The public treasury cannot cover 40% of the price."
+    },
+    {
+      "from": "c-extend",
+      "to": "selected",
+      "actions": [
+        "next_type = btype + 1",
+        "ret = 0x3c"
+      ],
+      "returns": "0x3c",
+      "doc": "The mayor will have the dungeon enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}.",
+      "src": "ai_StartBuergermeisterKerker.c:151"
+    }
+  ],
+  "notes": [
+    "ai_StartBuergermeisterKerker exists in GOLDTL and GOLDDETL only."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "ch-action-completion-latch",
+  "title": "Action completion callback latch",
+  "level": 4,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Byte +0x85 of the character remembers the started byte (+0x6c) of the animation for which the action's completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/character.c",
+      "function": "ch_ExecuteAction",
+      "module": "GOLDTL",
+      "va": "0x004054b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_AttachAni.c",
+      "function": "ch_AttachAni",
+      "module": "GOLDTL",
+      "va": "0x00404dc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c",
+      "function": "ch_CheckAniMorph",
+      "module": "GOLDDETL",
+      "va": "0x00403af0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entry field abschluss is not null."
+    },
+    {
+      "name": "cur_anim",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Current animation (+0x70) is not null."
+    },
+    {
+      "name": "pending_anim",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Pending animation stream (+0x80) is not null."
+    },
+    {
+      "name": "frame_reached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Animation frame is at or past the entry's threshold (stufe)."
+    },
+    {
+      "name": "fired",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The callback ran in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "attach",
+      "label": "animation attached",
+      "doc": "ch_AttachAni or ch_CheckAniMorph stored a new animation and set +0x85 to -1."
+    },
+    {
+      "id": "execute",
+      "label": "ch_ExecuteAction()",
+      "doc": "The per frame run of the character's head action, which also checks whether the completion callback is due."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Armed (+0x85 differs from the started byte)",
+      "value": "-1",
+      "doc": "The current animation has not triggered the action's completion callback yet."
+    },
+    {
+      "id": "latched",
+      "label": "Latched (+0x85 equals the started byte)",
+      "doc": "The callback already ran for the current animation and will not run again until a new animation is attached."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "armed",
+      "to": "latched",
+      "event": "execute",
+      "guard": "has_callback && cur_anim && !pending_anim && frame_reached",
+      "actions": [
+        "fired = 1"
+      ],
+      "src": "character.c:275",
+      "doc": "The animation reached the frame the action asked for, so the game calls the action's completion callback once."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "execute",
+      "actions": [
+        "fired = 0"
+      ],
+      "src": "character.c:271",
+      "doc": "The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires."
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "execute",
+      "actions": [
+        "fired = 0"
+      ],
+      "src": "character.c:273",
+      "doc": "The callback already ran for this animation, so the frame check is skipped."
+    },
+    {
+      "from": "latched",
+      "to": "armed",
+      "event": "attach",
+      "actions": [
+        "fired = 0"
+      ],
+      "src": "ch_AttachAni.c:70",
+      "doc": "A new animation was attached, so the callback may fire again for it."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "attach",
+      "actions": [
+        "fired = 0"
+      ],
+      "src": "ch_CheckAniMorph.c:158",
+      "doc": "A new animation replaced one whose callback never fired. The latch stays open."
+    }
+  ],
+  "notes": [
+    "ch_CheckAniMorph is RELOC for GOLD and GOLDDETL and SIZE_MISMATCH for GOLDTL with the same 1085 byte size as GOLDDETL. The GOLDDETL body is used as evidence."
+  ]
+}

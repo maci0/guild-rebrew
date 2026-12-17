@@ -1,0 +1,118 @@
+{
+  "id": "action-daily-council-candidate-slot",
+  "title": "Office candidate spawn slot",
+  "level": 4,
+  "parent": "action-daily-council-event",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "One of the two candidate command slots (+0xb4, +0xb8) of the daily office candidate event. A slot holds the id of an amt_SpawnOfficeCandidate command until the command finishes, then files the application and returns to -1.",
+  "stateVar": "e->b4 or e->b8 (-1 = empty)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c",
+      "function": "he_RunDailyCouncilEvent",
+      "module": "GOLDTL",
+      "va": "0x0055aca0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "spawn",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slot is used this round. Always 1 for +0xb4; gm_RandomMod(3) != 0 for +0xb8."
+    },
+    {
+      "name": "status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "cm_GetCommandStatus(slot)."
+    },
+    {
+      "name": "applied",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "amt_PurchaseOfficeApplication calls made for this slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "fill",
+      "label": "state 0 found an office",
+      "doc": "he_RunDailyCouncilEvent case 0 stores the spawn command id."
+    },
+    {
+      "id": "poll",
+      "label": "state 1 dispatch",
+      "doc": "he_RunDailyCouncilEvent case 1 polls the command."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "-1 Empty",
+      "value": "-1",
+      "doc": "Counts as resolved in the n == 2 test."
+    },
+    {
+      "id": "pending",
+      "label": "Command id stored",
+      "doc": "A candidate character was requested for the office and the spawn command has not been answered yet."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "pending",
+      "event": "fill",
+      "guard": "spawn",
+      "calls": [
+        "amt_SpawnOfficeCandidate"
+      ],
+      "doc": "Line 83 for +0xb4, line 84 for +0xb8.",
+      "src": "he_RunDailyCouncilEvent.c:83"
+    },
+    {
+      "from": "pending",
+      "to": "empty",
+      "event": "poll",
+      "guard": "status == 1",
+      "actions": [
+        "applied++"
+      ],
+      "calls": [
+        "cm_GetCommandResult",
+        "amt_PurchaseOfficeApplication"
+      ],
+      "doc": "Lines 90-94 for +0xb4, 106-110 for +0xb8.",
+      "src": "he_RunDailyCouncilEvent.c:94"
+    },
+    {
+      "from": "pending",
+      "to": "empty",
+      "event": "poll",
+      "guard": "status == 2",
+      "doc": "Failed spawn: slot cleared without an application (line 97, line 113).",
+      "src": "he_RunDailyCouncilEvent.c:97"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "poll",
+      "guard": "status == 0",
+      "doc": "Still running: the slot keeps its id and the event stays in state 1.",
+      "src": "he_RunDailyCouncilEvent.c:89"
+    }
+  ],
+  "notes": []
+}

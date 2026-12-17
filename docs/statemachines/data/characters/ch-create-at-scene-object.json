@@ -1,0 +1,123 @@
+{
+  "id": "ch-create-at-scene-object",
+  "title": "Create character at scene object",
+  "level": 3,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "lifecycle",
+  "summary": "ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c",
+      "function": "ch_CreateCharacterAtSceneObject",
+      "module": "GOLDTL",
+      "va": "0x0053b090",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "object_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindSceneObject found the named object (flags 0x100)."
+    },
+    {
+      "name": "create_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_CreateAtPosition returned a character."
+    },
+    {
+      "name": "walker_class",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Byte +0x240, passed to FindPath by the walk code."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x2c."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "ch_CreateCharacterAtSceneObject()",
+      "doc": "Game code spawns a character at a named marker of the scene, for example at a door."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No character",
+      "doc": "No character has been created by this call."
+    },
+    {
+      "id": "created",
+      "label": "Character created and placed",
+      "doc": "The character stands on the ground at the marker and faces the marker's direction."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "none",
+      "event": "create",
+      "guard": "!object_found",
+      "src": "ch_CreateCharacterAtSceneObject.c:51",
+      "doc": "The scene has no marker of that name, so no character is created."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "create",
+      "guard": "!create_ok",
+      "calls": [
+        "d3_TransformPoint",
+        "ch_CreateAtPosition"
+      ],
+      "src": "ch_CreateCharacterAtSceneObject.c:55",
+      "doc": "The marker exists but the character could not be created."
+    },
+    {
+      "from": "none",
+      "to": "created",
+      "event": "create",
+      "actions": [
+        "walker_class = 4",
+        "active = 1"
+      ],
+      "calls": [
+        "d3_SetObjectRotation",
+        "ch_PlaceOnGround",
+        "d3_InvalidateSubTreeFlags",
+        "ch_PreloadCharacterMotions",
+        "RegisterStatusText"
+      ],
+      "doc": "Preloads bewegung/gehen, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1.",
+      "src": "ch_CreateCharacterAtSceneObject.c:64"
+    },
+    {
+      "from": "created",
+      "to": "created",
+      "event": "create",
+      "actions": [
+        "walker_class = 4",
+        "active = 1"
+      ],
+      "doc": "Each call creates another character.",
+      "src": "ch_CreateCharacterAtSceneObject.c:54"
+    }
+  ],
+  "notes": [
+    "GOLD stores the owner pointer at model +0x200, GOLDTL and GOLDDETL at +0x204.",
+    "ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_character_motions.c:104)."
+  ]
+}

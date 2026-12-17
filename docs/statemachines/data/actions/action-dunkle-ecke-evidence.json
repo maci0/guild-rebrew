@@ -1,0 +1,126 @@
+{
+  "id": "action-dunkle-ecke-evidence",
+  "title": "Dunkle Ecke evidence and visit counters",
+  "level": 4,
+  "parent": "action-dunkle-ecke",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Two counters of the Dunkle Ecke record: remaining building visits (+0xbc) and gathered evidence (+0xc0). Each completed visit lowers the first and may raise the second; three pieces of evidence end the tour early.",
+  "stateVar": "((HE_ACTION_RECORD*) dlg)->f_bc, ((HE_ACTION_RECORD*) dlg)->f_c0",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c",
+      "function": "he_RunDunkleEcke",
+      "module": "GOLDTL",
+      "va": "0x00557460",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c",
+      "function": "he_InitDunkleEcke",
+      "module": "GOLDTL",
+      "va": "0x00557270",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "visits_init",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 5,
+      "max": 8,
+      "doc": "gm_RandomMod(4) + 5."
+    },
+    {
+      "name": "skill_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() * 0.5 < skill 2 of the visited building's owner."
+    },
+    {
+      "name": "visits_left",
+      "role": "internal",
+      "type": "int",
+      "init": 5,
+      "doc": "How many more buildings the informant will visit on this hunt (record field +0xbc). The hunt ends at 0."
+    },
+    {
+      "name": "evidence",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Pieces of evidence gathered so far (record field +0xc0). Three pieces end the hunt early."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "he_InitDunkleEcke()",
+      "doc": "Create handler seeds the counters."
+    },
+    {
+      "id": "visit",
+      "label": "informant arrived (state 2)",
+      "doc": "One state 2 dispatch with the informant at the target building."
+    }
+  ],
+  "initial": "touring",
+  "states": [
+    {
+      "id": "touring",
+      "label": "Visits remain",
+      "doc": "The informant still has buildings to visit and fewer than three pieces of evidence."
+    },
+    {
+      "id": "done",
+      "label": "Tour over",
+      "doc": "The informant has seen enough buildings or found three pieces of evidence. visits_left <= 0: he_RunDunkleEcke sends the informant home (state 3).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "touring",
+      "to": "touring",
+      "event": "init",
+      "actions": [
+        "visits_left = visits_init",
+        "evidence = 0"
+      ],
+      "src": "he_InitDunkleEcke.c:38",
+      "doc": "A new evidence hunt starts with 5 to 8 planned building visits and no evidence."
+    },
+    {
+      "from": "touring",
+      "to": "done",
+      "event": "visit",
+      "guard": "evidence + (evidence < 1 ? 1 : skill_roll) > 2 || visits_left - 1 <= 0",
+      "actions": [
+        "visits_left--",
+        "evidence += evidence < 1 ? 1 : skill_roll",
+        "visits_left = evidence > 2 ? 0 : visits_left"
+      ],
+      "doc": "The first visit always yields one piece (0x0055779a). Later visits add one on a successful roll (0x005577c1). More than 2 pieces zero the visit counter (0x005577d0).",
+      "src": "0x005577c7"
+    },
+    {
+      "from": "touring",
+      "to": "touring",
+      "event": "visit",
+      "actions": [
+        "visits_left--",
+        "evidence += evidence < 1 ? 1 : skill_roll"
+      ],
+      "src": "0x005577c1",
+      "doc": "The informant finished one visit and has more to do. The first visit always yields a piece of evidence, later ones depend on a skill roll."
+    }
+  ],
+  "notes": [
+    "Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke.c:160-170."
+  ]
+}

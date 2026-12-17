@@ -1,0 +1,259 @@
+{
+  "id": "d3-select-scene-context-steps",
+  "title": "d3_SelectSceneContext call phases",
+  "level": 3,
+  "parent": "d3-scene-context",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event is the next phase inside the same call.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c",
+      "function": "d3_SelectSceneContext",
+      "module": "GOLDTL",
+      "va": "0x004432d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_InitSceneLevel.c",
+      "function": "d3_InitSceneLevel",
+      "module": "GOLDTL",
+      "va": "0x00443030",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "index_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "contextIndex < 0x40."
+    },
+    {
+      "name": "same_index",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "contextIndex == d3_CurrentContextIndex."
+    },
+    {
+      "name": "target_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Target slot object list head (+0x80) is 0."
+    },
+    {
+      "name": "has_megacam",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Target slot MegaCam pointer (+0x88) is nonzero."
+    },
+    {
+      "name": "quiet",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument a1 is nonzero."
+    },
+    {
+      "name": "switched",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SceneContextSwitched."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "d3_SelectSceneContext(index, quiet)",
+      "doc": "Game code switches the 3D engine to another scene context, for example from the town map to a building interior."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "Continue inside the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not in a call",
+      "doc": "No context switch is running; the engine renders whichever scene is current."
+    },
+    {
+      "id": "save-outgoing",
+      "label": "Save outgoing context",
+      "doc": "List heads, floor, sky, flags, lighting, fog and MegaCam transform of d3_CurrentContextIndex are stored in its slot."
+    },
+    {
+      "id": "init-target",
+      "label": "Initialize empty target",
+      "doc": "d3_InitSceneLevel spawns the MegaCam, sets default ambient 200 and links the sentinels."
+    },
+    {
+      "id": "restore",
+      "label": "Load target into globals",
+      "doc": "Also sets d3_ActiveCamera to 0, d3_CurrentContextIndex and d3_ActiveScene. d3_DebugSelectedNode follows the MegaCam if it pointed at the old one."
+    },
+    {
+      "id": "camera",
+      "label": "Reapply MegaCam",
+      "doc": "The target scene's main camera (MegaCam) is put back where it stood when the scene was last left and becomes the active camera."
+    },
+    {
+      "id": "supermap",
+      "label": "Interior supermap",
+      "machine": "d3-interior-supermap",
+      "doc": "Indoor scenes without terrain get a shadow height map of their own; scenes with terrain drop it."
+    },
+    {
+      "id": "fog",
+      "label": "Fog and switched flag",
+      "doc": "The target scene's fog range is applied and the rest of the game is told that the visible scene changed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "!index_valid",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "An index of 64 or more is rejected and the call returns 0 without touching any scene.",
+      "src": "d3_SelectSceneContext.c:77"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "same_index",
+      "actions": [
+        "ret = 1",
+        "switched = quiet ? switched : 1"
+      ],
+      "doc": "The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch).",
+      "src": "d3_SelectSceneContext.c:260"
+    },
+    {
+      "from": "idle",
+      "to": "save-outgoing",
+      "event": "call",
+      "doc": "A real switch starts: the scene being left is written back to its slot so it can be resumed later.",
+      "src": "d3_SelectSceneContext.c:81"
+    },
+    {
+      "from": "save-outgoing",
+      "to": "init-target",
+      "event": "step",
+      "guard": "target_empty",
+      "calls": [
+        "d3_InitSceneLevel"
+      ],
+      "doc": "The target slot was never used, so it first gets a camera and default lighting.",
+      "src": "d3_SelectSceneContext.c:164"
+    },
+    {
+      "from": "save-outgoing",
+      "to": "restore",
+      "event": "step",
+      "doc": "The target slot already holds a scene; its saved state is loaded into the engine globals.",
+      "src": "d3_SelectSceneContext.c:167"
+    },
+    {
+      "from": "init-target",
+      "to": "restore",
+      "event": "step",
+      "doc": "The freshly initialized scene is loaded into the engine globals like any other.",
+      "src": "d3_SelectSceneContext.c:167"
+    },
+    {
+      "from": "restore",
+      "to": "camera",
+      "event": "step",
+      "guard": "has_megacam",
+      "calls": [
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d3_SetActiveCamera"
+      ],
+      "doc": "The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera.",
+      "src": "d3_SelectSceneContext.c:235"
+    },
+    {
+      "from": "restore",
+      "to": "idle",
+      "event": "step",
+      "guard": "quiet",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag.",
+      "src": "d3_SelectSceneContext.c:258"
+    },
+    {
+      "from": "restore",
+      "to": "supermap",
+      "event": "step",
+      "doc": "A visible switch without a main camera goes straight to the shadow map handling.",
+      "src": "d3_SelectSceneContext.c:240"
+    },
+    {
+      "from": "camera",
+      "to": "idle",
+      "event": "step",
+      "guard": "quiet",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Quiet switches stop after the camera is restored.",
+      "src": "d3_SelectSceneContext.c:258"
+    },
+    {
+      "from": "camera",
+      "to": "supermap",
+      "event": "step",
+      "doc": "A visible switch continues with the shadow map handling.",
+      "src": "d3_SelectSceneContext.c:240"
+    },
+    {
+      "from": "supermap",
+      "to": "fog",
+      "event": "step",
+      "doc": "d3_RenderedFaceCount is reset to 0.",
+      "src": "d3_SelectSceneContext.c:254"
+    },
+    {
+      "from": "fog",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "switched = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SetFog"
+      ],
+      "doc": "d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
+      "src": "d3_SelectSceneContext.c:255"
+    }
+  ],
+  "notes": [
+    "Line numbers refer to the GOLDTL and GOLDDETL body. The GOLD body is a STUB and was not read."
+  ]
+}

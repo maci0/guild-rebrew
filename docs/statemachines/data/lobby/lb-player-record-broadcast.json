@@ -1,0 +1,189 @@
+{
+  "id": "lb-player-record-broadcast",
+  "title": "Player record change handling",
+  "level": 3,
+  "parent": "lb-server-lobby-command-dispatch",
+  "subsystem": "lobby",
+  "kind": "sequence",
+  "summary": "Server handler of lobby request 4. A joined player sends a new version of its own lobby record. If the new colour slot belongs to another player, the sender keeps its old slot. The ready mark is kept, and every lobby member receives the result.",
+  "sources": [
+    {
+      "function": "lb_ExPlayerRecordBroadcast",
+      "module": "SERVER",
+      "va": "0x10014af0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_game_or_leaving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts."
+    },
+    {
+      "name": "own_id",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The id in the record equals the sender's connection id."
+    },
+    {
+      "name": "slot_taken",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another player currently has the requested slot index."
+    },
+    {
+      "name": "slot_kept",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The requested slot change was dropped."
+    },
+    {
+      "name": "reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nothing sent",
+        "1": "update sent to the lobby",
+        "2": "refusal sent to the sender"
+      },
+      "doc": "What the server sent in answer."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "lobby request 4",
+      "doc": "The player changed something in its lobby entry."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the dispatcher."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No record change is being handled."
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "doc": "The server checks who is asking.",
+      "kind": "choice"
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "value": "2",
+      "doc": "Only the sender is told. No entry changes."
+    },
+    {
+      "id": "keep-slot",
+      "label": "Slot change dropped",
+      "doc": "The player picked a colour slot somebody else has. The server does not refuse the whole change. It puts the sender's current slot back into the record, so the rest (for example the name) still changes."
+    },
+    {
+      "id": "stored",
+      "label": "Stored and broadcast",
+      "value": "1",
+      "doc": "The sender's record is replaced, except that its ready mark stays as it was, and all lobby members receive the new entry."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "request",
+      "doc": "A player has changed his own lobby entry, for example the colour.",
+      "src": "lobbycommands.c:312"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "in_game_or_leaving",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
+      "src": "lobbycommands.c:314"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "!own_id",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "A player tried to change somebody else's entry.",
+      "src": "lobbycommands.c:322"
+    },
+    {
+      "from": "validate",
+      "to": "keep-slot",
+      "guard": "slot_taken",
+      "actions": [
+        "slot_kept = 1"
+      ],
+      "doc": "The wanted slot is in use by another lobby player (search at lobbycommands.c:338-353).",
+      "src": "lobbycommands.c:350"
+    },
+    {
+      "from": "validate",
+      "to": "stored",
+      "actions": [
+        "slot_kept = 0",
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The wanted slot is free or unchanged.",
+      "src": "lobbycommands.c:355"
+    },
+    {
+      "from": "keep-slot",
+      "to": "stored",
+      "event": "return",
+      "actions": [
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The record with the old slot is stored and announced. The sender sees its colour jump back.",
+      "src": "lobbycommands.c:355"
+    },
+    {
+      "from": "stored",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:375"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:319"
+    }
+  ],
+  "notes": [
+    "The ready value of the stored record is copied back from the old record before the memcpy (lobbycommands.c:355-356), so a record change cannot set or clear ready.",
+    "The 'keep-slot' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.",
+    "The file also holds a client function with the same name, see lb-client-hatred-reply-check."
+  ]
+}

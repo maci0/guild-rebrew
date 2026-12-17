@@ -1,0 +1,152 @@
+{
+  "id": "action-friedhof-steal",
+  "title": "Friedhof (graveyard) theft action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "One-shot action. If the target entity (+0xac) has a home building and its relation to the building's dynasty is -26 or lower, one random item is taken from the building's storage object (type 0x2a, else 0x116) through cm_SendSellObjekt and the acting dynasty gets text 0x414b. The record is freed in the same call in every case.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunFriedhofStealAction.c",
+      "function": "he_RunFriedhofStealAction",
+      "module": "GOLDTL",
+      "va": "0x0057b7a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartFriedhofStealAction.c",
+      "function": "he_StartFriedhofStealAction",
+      "module": "GOLDTL",
+      "va": "0x0057b770",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Target entity and its home building exist and gm_GetEntityRelation(building slot, target index) <= -26."
+    },
+    {
+      "name": "item_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A storage object exists and holds at least one item."
+    },
+    {
+      "name": "stolen",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendSellObjekt was called for one item."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunFriedhofStealAction(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Pending",
+      "value": "0",
+      "doc": "Positive states make the handler return without doing anything."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The theft has been tried, with or without loot. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!target_ok",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_GetEntityRelation",
+        "he_FreeAction"
+      ],
+      "src": "he_RunFriedhofStealAction.c:48",
+      "doc": "The target is gone, homeless, or not disliked enough by the building's dynasty, so nothing is taken and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_ok && item_found",
+      "actions": [
+        "stolen = 1"
+      ],
+      "doc": "One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag \"_NACHRICHTEN_FRIEDHOF_06\", then he_FreeAction (line 112).",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_NextEntityQueryMatch",
+        "gm_RandomMod",
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "src": "he_RunFriedhofStealAction.c:69"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_ok && !item_found",
+      "calls": [
+        "gm_QueryEntities",
+        "he_FreeAction"
+      ],
+      "src": "he_RunFriedhofStealAction.c:112",
+      "doc": "The building has no storage object or it is empty, so nothing is taken and the record is released."
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunFriedhofStealAction.c:38",
+      "doc": "The cancelled action is released on its next call; nothing else happens."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunFriedhofStealAction.c:36",
+      "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
+    }
+  ],
+  "notes": [
+    "GOLD 0x00573290, GOLDTL 0x0057b7a0 and GOLDDETL 0x00561600 are RELOC with the same size.",
+    "he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction.c:7). The handler pair is registered in he_RegisterFriedhofHandlers.c:53.",
+    "The writer of -1 / -2 is outside this function."
+  ]
+}

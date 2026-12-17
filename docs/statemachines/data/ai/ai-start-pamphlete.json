@@ -1,0 +1,287 @@
+{
+  "id": "ai-start-pamphlete",
+  "title": "AI method 0x29 Pamphlete (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x29: spread pamphlets (Pamphlete) against someone. Same preparation as Drohen: get a residence, buy object 0x15, then pick the target.",
+  "sources": [
+    {
+      "function": "ai_StartPamphlete",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c",
+      "module": "GOLDTL",
+      "va": "0x0049cb20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "flag_100",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x100 of entity+0x1e8."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4), read when bit 0x100 is set."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+0x170 is set."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "flag_4",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of the byte at entity+0x1e8 (needed by kind 3 entities)."
+    },
+    {
+      "name": "has_0x15",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The residence contains object 0x15."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Return value of ai_SelectBestMethod."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectPamphletTarget returns nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartPamphlete. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartPamphlete()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-busy",
+      "label": "busy == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-cool",
+      "label": "Flag 0x100 roll passed?",
+      "kind": "choice",
+      "doc": "Flag 0x100 at +0x1e8 (meaning not established) makes the actor hold back three times out of four."
+    },
+    {
+      "id": "c-home",
+      "label": "Residence and object 0x15?",
+      "kind": "choice",
+      "doc": "Pamphlets are made at the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 4 instead."
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate to sub-method",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "c-target",
+      "label": "Target chosen?",
+      "kind": "choice",
+      "doc": "The victim of the pamphlets is chosen."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x29 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartPamphlete.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartPamphlete.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartPamphlete.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "busy != 0",
+      "returns": "0",
+      "src": "ai_StartPamphlete.c:31",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-cool",
+      "src": "ai_StartPamphlete.c:31",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-cool",
+      "to": "rejected",
+      "guard": "flag_100 && rnd4 != 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartPamphlete.c:35",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-cool",
+      "to": "c-home",
+      "src": "ai_StartPamphlete.c:39",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!has_home && !kind3",
+      "doc": "Request {type 5, a 4, b 1} under parent id 0x28, request code 1.",
+      "src": "ai_StartPamphlete.c:46"
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "kind3 && !flag_4",
+      "returns": "0",
+      "src": "ai_StartPamphlete.c:55",
+      "doc": "A kind 3 entity without flag bit 4 cannot spread pamphlets."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!kind3 && !has_0x15",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1.",
+      "src": "ai_StartPamphlete.c:66"
+    },
+    {
+      "from": "c-home",
+      "to": "c-target",
+      "src": "ai_StartPamphlete.c:73",
+      "doc": "The actor is equipped and chooses a victim."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at lines 48 or 68.",
+      "src": "ai_StartPamphlete.c:47"
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartPamphlete.c:51",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    },
+    {
+      "from": "c-target",
+      "to": "selected",
+      "guard": "target_ok",
+      "actions": [
+        "ret = 0x29"
+      ],
+      "calls": [
+        "ai_SelectPamphletTarget"
+      ],
+      "returns": "0x29",
+      "src": "ai_StartPamphlete.c:76",
+      "doc": "A victim was found and the pamphlet campaign is selected."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartPamphlete.c:80",
+      "doc": "The character spreads no pamphlets, because it knows nobody suitable to slander."
+    }
+  ],
+  "notes": [
+    "The residence request uses parent id 0x28 (Drohen), not 0x29 (line 46).",
+    "functions.tsv also lists a GOLD address 0x0049d0e0; the C file annotates GOLDTL and GOLDDETL."
+  ]
+}
