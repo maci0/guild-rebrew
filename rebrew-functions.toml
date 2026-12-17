@@ -633386,31 +633386,37 @@ kind = "FUNCTION"
 size = 6455
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "io_FormatTextBuffer"
-updated_by = "blocker"
-updated_at = "2026-12-17T08:26:14+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T08:30:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
-status = "STUB"
+status = "SIZE_MISMATCH"
 blocker = "Prologue, saved registers and frame match (chkstk 0x332c, loop index in ebx). Native shares 9 strlen+rep movs copy tails where this build emits 13: the S/s grammar_state 0 copy jumps into the slot98 case tail at 0x51c256, which reloads i from [esp+0x10]; this build inlines it and three others. The S/s 'e > -1' test is laid out with the sprintf(str_s_s) arm first in native. Object 6487 bytes against 6455, 171 hunks."
 blocker_delta = 32
+similarity = 86.178037
 
 ["GOLDTL.0x0051af00".verification]
-source_hash = "d34710a457cf9cb599f9a5a78eedca778d56c84aa22b9faeba82d2b725634006"
+source_hash = "c5d9713946c054d7c9871ecc3f7b81b5bb0cf5c2e0cd7fa7620bf1d3585b2bc5"
 reference_hash = "c6bd6d6ba884065835a337f9a38dbc2f121ae36caf3a92475315fbba33d9a8b4"
 reference_size = "6455"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ee2a7ba71128a7a5f141c89ff77ffafa305188730195a02693d575d0c24e4133"
+headers_hash = "2b7e6702fa11e27b7f593aaa4e74122656f5921a65626f9c2129c46271d224bb"
+compiler_hash = "99c8fa2b9dc09d48e7c64567fe112a6ddca9073c57e4515a37ae3c9e294603e5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x51af00"
 context_hash = ""
-defines = "[]"
-input_hash = "50dcfa1251ff5780123004e112bd415a5cb2f22afb36150fe2d94233b1df023c"
-status = "STUB"
+defines = "(none)"
+input_hash = "51e1ab1595453f3a773656904f05f1a9911bfcc138927dfe024bc8b1314e17d8"
+aligned_pairs = 1699
+target_instructions = 1957
+candidate_instructions = 1986
+hunks = 171
+similarity = 86.178037
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-11-03T07:31:23+00:00"
+measured_at = "2026-12-17T08:30:21+00:00"
 
 [["GOLDTL.0x0051af00".status_history]]
 old_status = "STUB"
@@ -633422,6 +633428,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-03T04:32:04.920086+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0051af00".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:30:21.686369+00:00"
 updated_by = "test"
 ["GOLD.0x00517700"]
 size = 6455
@@ -657251,13 +657263,14 @@ symbol = "_d3_SetupLeftEdgeStep"
 name = "d3_SetupLeftEdgeStep"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:23:28+00:00"
-status = "STUB"
-blocker = "Register allocation. Native keeps topIdx (then z0) in ebx, botIdx in ebp, dy (then sx) in esi and x0 in edi, and spills only y0 to the topIdx argument slot; this build gives ebx to botIdx and edi to topIdx and spills both y0 and x0, so 42/294 bytes agree at matching size. Statement order, a y0-free form, an explicit __int64 divisor, declaration order and flag sweeps did not move it."
-similarity = 55.958549
+updated_at = "2026-12-17T08:38:51+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Span tail. Loading x0 inside each branch reproduces the native registers (topIdx then z0 in ebx, botIdx in ebp, dy then sx in esi, x0 in edi, y0 spilled), and only the final span differs: native keeps y0 in ecx and builds the span with lea edx,[ecx+0xffff], and edx, sub edx,ecx, then multiplies sx and sz by edx; this build reloads y0 from its spill slot, rounds in place in ecx and copies it, 301 vs 294 bytes. A span variable, span -= y0, register or unsigned y0, and a y0-free form all compile to the same tail."
+similarity = 87.628865
+blocker_delta = 7
 
 ["GOLDTL.0x00456400".verification]
-source_hash = "4953431daa0d6850e14284816772842e6d2d60c10347928772a61290539f6401"
+source_hash = "ca07091ac096a10675639b834ec403d534914320081fd1613b45dc440475378c"
 reference_hash = "eaef6ba30e73a6a3d6f48464572fc27d2519c3aac7165c43b79390a747b8ea66"
 reference_size = "294"
 headers_hash = "b312e610fc557246d9846040ce905b1f8342734b34fc8c6667f76cb3f08a2d15"
@@ -657268,15 +657281,15 @@ module = "GOLDTL"
 va = "0x456400"
 context_hash = ""
 defines = "(none)"
-input_hash = "ad6742b985f5db36e5c27a4b87dfe30154fb1bf8e13e7956f8be61cc01ce8d92"
-aligned_pairs = 54
+input_hash = "1e937f7fe91ae277fc3ada2463b2b4a99e367af4077dd2152beea56f99f69a2b"
+aligned_pairs = 85
 target_instructions = 96
-candidate_instructions = 97
-hunks = 22
-similarity = 55.958549
-status = "STUB"
+candidate_instructions = 98
+hunks = 4
+similarity = 87.628865
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T08:23:12+00:00"
+measured_at = "2026-12-17T08:38:02+00:00"
 
 [["GOLDTL.0x00456400".status_history]]
 old_status = "STUB"
@@ -657289,6 +657302,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-13T12:22:02.462045+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00456400".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:38:02.241758+00:00"
+updated_by = "test"
 ["GOLDTL.0x004e04f0"]
 size = 294
 file = "src/Develop/DieGildeAddOn/game/cut_HandleDuellOfficeLoss.c"
@@ -772307,10 +772326,10 @@ name = "d3_SetupLeftEdgeStep"
 symbol = "_d3_SetupLeftEdgeStep"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 18.888888
+similarity = 15.469613
 
 ["GOLD.0x00459e40".verification]
-source_hash = "4953431daa0d6850e14284816772842e6d2d60c10347928772a61290539f6401"
+source_hash = "ca07091ac096a10675639b834ec403d534914320081fd1613b45dc440475378c"
 reference_hash = "3cce5705704d09603c91304cffc72d35f5cc3ebdcc3d95496361123e1f3bd46e"
 reference_size = "312"
 headers_hash = "b312e610fc557246d9846040ce905b1f8342734b34fc8c6667f76cb3f08a2d15"
@@ -772321,15 +772340,15 @@ module = "GOLD"
 va = "0x459e40"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9b4ba56ed712dd8b5407398bc8f419df8edae5446e2a13e7100fb89376b74c88"
-aligned_pairs = 17
+input_hash = "dcd489c0065f6d3f89b01f9cc39e9c543fe7d43036a6030bb502d4b8a9c856eb"
+aligned_pairs = 14
 target_instructions = 83
-candidate_instructions = 97
-hunks = 14
-similarity = 18.888888
+candidate_instructions = 98
+hunks = 13
+similarity = 15.469613
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T08:23:16+00:00"
+measured_at = "2026-12-17T08:38:36+00:00"
 
 [["GOLD.0x00459e40".binding_history]]
 action = "retire"
@@ -1110080,13 +1110099,14 @@ kind = "FUNCTION"
 symbol = "_d3_SetupLeftEdgeStep"
 size = 294
 updated_by = "blocker"
-updated_at = "2026-12-17T08:23:31+00:00"
-status = "STUB"
-similarity = 55.958549
-blocker = "Register allocation. Native keeps topIdx (then z0) in ebx, botIdx in ebp, dy (then sx) in esi and x0 in edi, and spills only y0 to the topIdx argument slot; this build gives ebx to botIdx and edi to topIdx and spills both y0 and x0, so 42/294 bytes agree at matching size. Statement order, a y0-free form, an explicit __int64 divisor, declaration order and flag sweeps did not move it."
+updated_at = "2026-12-17T08:38:54+00:00"
+status = "SIZE_MISMATCH"
+similarity = 87.628865
+blocker = "Span tail. Loading x0 inside each branch reproduces the native registers (topIdx then z0 in ebx, botIdx in ebp, dy then sx in esi, x0 in edi, y0 spilled), and only the final span differs: native keeps y0 in ecx and builds the span with lea edx,[ecx+0xffff], and edx, sub edx,ecx, then multiplies sx and sz by edx; this build reloads y0 from its spill slot, rounds in place in ecx and copies it, 301 vs 294 bytes. A span variable, span -= y0, register or unsigned y0, and a y0-free form all compile to the same tail."
+blocker_delta = 7
 
 ["GOLDDETL.0x0044bbc0".verification]
-source_hash = "4953431daa0d6850e14284816772842e6d2d60c10347928772a61290539f6401"
+source_hash = "ca07091ac096a10675639b834ec403d534914320081fd1613b45dc440475378c"
 reference_hash = "c654f3b603aad0bb46681dea778058a27e6fca0e5a5b2f4d71018abcc68ca227"
 reference_size = "294"
 headers_hash = "b312e610fc557246d9846040ce905b1f8342734b34fc8c6667f76cb3f08a2d15"
@@ -1110097,16 +1110117,21 @@ module = "GOLDDETL"
 va = "0x44bbc0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6a9b39bb2ea9186177283a9586043b2781a954872e86f411d3f5226f29bdc964"
-aligned_pairs = 54
+input_hash = "240ec1d62d3f002c3207509b959628bb683620efdb5375228f228e12c6a3c4a9"
+aligned_pairs = 85
 target_instructions = 96
-candidate_instructions = 97
-hunks = 22
-similarity = 55.958549
-status = "STUB"
+candidate_instructions = 98
+hunks = 4
+similarity = 87.628865
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T08:23:20+00:00"
+measured_at = "2026-12-17T08:38:11+00:00"
 
+[["GOLDDETL.0x0044bbc0".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:38:11.217545+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00452080"]
 file = "src/Develop/Units/d3/d3_CreateTexture.c"
 name = "d3_CreateTexture"
