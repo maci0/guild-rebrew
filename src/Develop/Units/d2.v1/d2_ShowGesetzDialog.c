@@ -45,7 +45,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 	int add;
 	int keep;
 	int ctl;
-	volatile int box;
+	int box;
 	int id;
 	int idx;
 	int delta;
@@ -114,6 +114,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 			ctl = d2_GetWindowListItem(dlg, 1, id);
 			box = d2_GetWindowListItem(dlg, 1, id + 1);
 			d2_SetElementValue(ctl, rec.minimum, rec.maximum, rec.value);
+			add = 0;
 			break;
 		case 1:
 			id = io_AppendText((char*) (0x13da), id, 0x13dd, rec.value + 0x13dd);
@@ -137,12 +138,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 		d2_DialogButtonAction = -1;
 		do {
 			if (keep) {
-				if (d2_GetControlValue(ctl) - add != rec.value && box != -1) {
-					d2_SetElementEnabled(box, 1);
-				}
-				else {
-					d2_SetElementEnabled(box, 0);
-				}
+				d2_SetElementEnabled(box, (d2_GetControlValue(ctl) - add != rec.value && box != -1) ? 1 : 0);
 			}
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
