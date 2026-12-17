@@ -347,7 +347,7 @@ check_raid_proximity:
 				*(int*) (buf.msg + 0x10c) = slot->entity_id.s32;
 				memcpy(buf.msg + 0xc0, obj + 0x8c, 0x20);
 				*(pos14_7f4c00*) (buf.msg + 0x18) = gm_GameTime;
-				gm_AddTime((pos14_7f4c00*) (buf.msg + 0x18), 0xf, 0, 0);
+				gm_AddTime((pos14_7f4c00*) (buf.msg + 0x18), 0, 0xf, 0);
 				((HE_ACTION_RECORD*) obj)->f_dc.s32 = cm_EnqueueStagedPacket(buf.msg);
 				*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 				((HE_ACTION_RECORD*) obj)->action_state = 2;
