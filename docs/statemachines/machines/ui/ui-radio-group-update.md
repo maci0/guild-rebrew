@@ -113,7 +113,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateRadioGroup` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00469630` | [`d2_UpdateRadioGroup.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c) |
+| `d2_UpdateRadioGroup` | native disassembly | RELOC | GOLDTL `0x00469630` | [`d2_UpdateRadioGroup.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c) |
 | `d2_SelectRadioGroup` | C source | RELOC | GOLDTL `0x004695a0` | [`d2_SelectRadioGroup.c`](../../../../src/Develop/Units/d2.v1/d2_SelectRadioGroup.c) |
 
 ## Notes

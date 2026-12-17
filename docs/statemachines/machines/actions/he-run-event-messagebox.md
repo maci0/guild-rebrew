@@ -131,7 +131,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunEventMessagebox` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0055f5c0` | [`he_event_messagebox.c`](../../../../src/Develop/DieGildeAddOn/game/he_event_messagebox.c) |
+| `he_RunEventMessagebox` | native disassembly | NEAR_MATCHING | GOLDTL `0x0055f5c0` | [`he_event_messagebox.c`](../../../../src/Develop/DieGildeAddOn/game/he_event_messagebox.c) |
 | `he_StartEventMessagebox` | C source | RELOC | GOLDTL `0x0055f590` | [`he_event_messagebox.c`](../../../../src/Develop/DieGildeAddOn/game/he_event_messagebox.c) |
 
 ## Notes

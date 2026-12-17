@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSideChange` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0055a920` | [`he_RunSideChange.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSideChange.c) |
+| `he_RunSideChange` | native disassembly | NEAR_MATCHING | GOLDTL `0x0055a920` | [`he_RunSideChange.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSideChange.c) |
 | `he_StartSideChange` | C source | RELOC | GOLDTL `0x0055a8e0` | [`he_StartSideChange.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartSideChange.c) |
 
 ## Notes

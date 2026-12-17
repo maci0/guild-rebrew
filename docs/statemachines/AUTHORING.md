@@ -92,6 +92,10 @@ those with a `switch`, a write to a state-like identifier, or a step-like
 function name. The publish workflow fails while one of them has no row; other
 files without a row only lower the percentage.
 
+C edits move lines. `bun run refs` (in `tools/fsm-atlas`) shifts every
+`file.c:line` reference from the commit in `refs-rev.txt` to `HEAD` and lists
+references whose line was edited; check those by hand.
+
 `native.json` rules on functions of the shipped programs that have no source
 file, keyed by `module` and `va`. It also accepts `twin` (the same function in
 another edition, with its address) and `library`. When one inventory entry holds

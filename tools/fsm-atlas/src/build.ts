@@ -70,7 +70,7 @@ function staleRefs(machines: Machine[]): string[] {
 
 export async function main(cmd: string | undefined, args: string[]): Promise<void> {
   if (cmd !== "build" && cmd !== "check") {
-    console.error("usage: cli.ts scan | validate [slice] | build [--site-only] | check");
+    console.error("usage: cli.ts scan | validate [slice] | refs [revision] | build [--site-only] | check");
     process.exit(2);
   }
   const loaded = loadMachines();

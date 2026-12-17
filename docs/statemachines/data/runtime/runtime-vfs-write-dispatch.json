@@ -120,7 +120,7 @@
         "backend = 0"
       ],
       "doc": "A null stream is rejected. SERVER builds log \"vfs_fwrite(): stream == NULL\".",
-      "src": "vfs.c:2439"
+      "src": "vfs.c:2437"
     },
     {
       "from": "idle",
@@ -132,7 +132,7 @@
         "backend = 0"
       ],
       "doc": "The stream was opened for reading. SERVER builds log \"vfs_fwrite(): stream is read-only\".",
-      "src": "vfs.c:2445"
+      "src": "vfs.c:2443"
     },
     {
       "from": "idle",
@@ -144,7 +144,7 @@
         "backend = 0"
       ],
       "doc": "A file stream without a handle is rejected.",
-      "src": "vfs.c:2451"
+      "src": "vfs.c:2449"
     },
     {
       "from": "idle",
@@ -156,7 +156,7 @@
         "backend = 0"
       ],
       "doc": "Nothing to write, or the raw memory buffer is full.",
-      "src": "vfs.c:2461"
+      "src": "vfs.c:2459"
     },
     {
       "from": "idle",
@@ -168,14 +168,14 @@
         "backend = 0"
       ],
       "doc": "No data was given, so nothing is written (null source).",
-      "src": "vfs.c:2465"
+      "src": "vfs.c:2463"
     },
     {
       "from": "idle",
       "to": "select",
       "event": "write",
       "doc": "The request is in order; next the kind of file decides how it is written.",
-      "src": "vfs.c:2470"
+      "src": "vfs.c:2468"
     },
     {
       "from": "select",
@@ -190,7 +190,7 @@
         "crc32"
       ],
       "doc": "Compressed memory stream: the data is deflated into the buffer and added to the running CRC that the close call stores in the gzip trailer.",
-      "src": "vfs.c:2474"
+      "src": "vfs.c:2472"
     },
     {
       "from": "select",
@@ -201,7 +201,7 @@
         "ret = min(total, room)"
       ],
       "doc": "Raw memory stream: bytes are copied into the buffer, at most as many as fit.",
-      "src": "vfs.c:2480"
+      "src": "vfs.c:2478"
     },
     {
       "from": "select",
@@ -215,7 +215,7 @@
         "gzwrite"
       ],
       "doc": "The data is compressed by the gzip layer and written to a file on disk.",
-      "src": "vfs.c:2509"
+      "src": "vfs.c:2507"
     },
     {
       "from": "select",
@@ -228,7 +228,7 @@
         "fwrite"
       ],
       "doc": "Plain C file. The result is the item count returned by fwrite.",
-      "src": "vfs.c:2512"
+      "src": "vfs.c:2510"
     }
   ],
   "notes": [

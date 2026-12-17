@@ -117,6 +117,7 @@ Then, with [Bun](https://bun.sh/) installed:
 ```sh
 cd tools/fsm-atlas
 bun install --frozen-lockfile
+bun run refs     # after C edits are committed: move file.c:line references
 bun run check    # validate definitions and list files without a ruling
 bun run build    # regenerate Markdown, SVGs, coverage and dist/
 python3 -m http.server -d dist    # preview the site

@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPacht` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00554b90` | [`he_RunPacht.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPacht.c) |
+| `he_RunPacht` | native disassembly | NEAR_MATCHING | GOLDTL `0x00554b90` | [`he_RunPacht.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPacht.c) |
 | `he_StartPacht` | C source | RELOC | GOLDTL `0x00554b20` | [`he_StartAction0x67.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x67.c) |
 
 ## Notes

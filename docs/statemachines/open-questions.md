@@ -3601,7 +3601,7 @@ instruction, and edition differences.
 
 ### [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md)
 
-- Setters: d3_InvalidateFloorChunks.c:12 and :30, d3_IsFloorBlockUniform.c:155 and :158 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks.c:30, d3_InitializeFloorGrid.c:47, d3_InitFloorGeometryBuffers.c:37, d3_InvalidateSceneRenderCache.c:28 and :54, PrepareFloorWater.c:809 and :1436. d3_CreateFloor.c:71 and d3_floor.c:281 mask renderFlags with 0xe1, which keeps bit 0.
+- Setters: d3_InvalidateFloorChunks.c:12 and :30, d3_IsFloorBlockUniform.c:155 and :158 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks.c:30, d3_InitializeFloorGrid.c:47, d3_InitFloorGeometryBuffers.c:37, d3_InvalidateSceneRenderCache.c:28 and :54, PrepareFloorWater.c:808 and :1436. d3_CreateFloor.c:71 and d3_floor.c:281 mask renderFlags with 0xe1, which keeps bit 0.
 - d3_RenderFloor is a STUB; the consumer was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor.c:126 and :248 show the same.
 - GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.
 
@@ -5706,7 +5706,7 @@ instruction, and edition differences.
 - PrepareFloorWater is SIZE_MISMATCH (4.5 KB). Verified in the native code: the order of the phases and their entry addresses, every allocation and free, the dry tile paths (0x0043dc23, 0x0043dc53) and the final flag write at 0x0043ecf1.
 - Unverified remainder: the per sample arithmetic of the mask build (0x0043dc53 to 0x0043de00), the diagonal case switch at 0x0043e07b, the fill routine d3_FillWaterRegion, and the per cell strip and triangle loops from 0x0043e42e to 0x0043ebce. They were read in the C source only, and the C source is not byte exact.
 - The label and mask frees at 0x0043ebd8 and 0x0043ebed and the cell cleanup at 0x0043ec0b to 0x0043ec76 are folded into the cleanup state.
-- GOLD has its own version at 0x00440360 (PrepareFloorWater.c:827) whose tiles own raw point and polygon arrays instead of strip tables. GOLDDETL: 0x00436740. Neither was compared with the GOLDTL code.
+- GOLD has its own version at 0x00440360 (PrepareFloorWater.c:826) whose tiles own raw point and polygon arrays instead of strip tables. GOLDDETL: 0x00436740. Neither was compared with the GOLDTL code.
 
 ### [Game text compile at start](machines/runtime/runtime-txt-compile.md)
 
@@ -5779,7 +5779,7 @@ instruction, and edition differences.
 ### [Open mode letters](machines/runtime/runtime-vfs-open-mode-flags.md)
 
 - The letter switch is a jump table at 0x00430540 with the index bytes at 0x0043055c, applied to toupper of each character.
-- vfs_OpenStream knows only R, W, Z and N (vfs.c:2845). There Z and N also switch off the gzip header autodetection of read streams.
+- vfs_OpenStream knows only R, W, Z and N (vfs.c:2843). There Z and N also switch off the gzip header autodetection of read streams.
 - Fast chunk and net save code use "rb".
 
 ### [Particle emitter mode bits (script commands)](machines/runtime/runtime-emitter-mode-flags.md)
@@ -5792,7 +5792,7 @@ instruction, and edition differences.
 ### [Pool item iterator](machines/runtime/runtime-m-pool-iterator.md)
 
 - it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1326).
-- vfs_exit uses this pair to close every stream that is still in vfs_StreamPool (vfs.c:3055).
+- vfs_exit uses this pair to close every stream that is still in vfs_StreamPool (vfs.c:3053).
 
 ### [Runtime services overview](machines/runtime/runtime-overview.md)
 
@@ -5823,12 +5823,12 @@ instruction, and edition differences.
 ### [Stream read dispatch](machines/runtime/runtime-vfs-read-dispatch.md)
 
 - The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.
-- For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2197).
+- For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2195).
 
 ### [Stream seek dispatch](machines/runtime/runtime-vfs-seek-dispatch.md)
 
-- The absolute forward seek reads off minus pos bytes (vfs.c:2541). The backward seek reads off bytes from the reopened start (vfs.c:2552).
-- gzseek and fseek results are mapped to 0 or -1 (vfs.c:2583, vfs.c:2587; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek.
+- The absolute forward seek reads off minus pos bytes (vfs.c:2539). The backward seek reads off bytes from the reopened start (vfs.c:2550).
+- gzseek and fseek results are mapped to 0 or -1 (vfs.c:2581, vfs.c:2585; vfs_fseek is RELOC in all three editions). The lib_ok input covers the failing library seek.
 
 ### [Stream write dispatch](machines/runtime/runtime-vfs-write-dispatch.md)
 
@@ -6896,7 +6896,7 @@ instruction, and edition differences.
 ### [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md)
 
 - Slot 0 is never handed out: the first allocation returns 1.
-- d2_ProcessMouseInput.c:247 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
+- d2_ProcessMouseInput.c:240 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.
 - The allocator writes the new count into sv_ActiveSceneDialogId (d2_hud_rect_slots.c:43). What that global means at this point is not established.
 
 ### [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md)

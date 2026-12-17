@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunChildBirth` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005513d0` | [`he_RunChildBirth.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunChildBirth.c) |
+| `he_RunChildBirth` | native disassembly | NEAR_MATCHING | GOLDTL `0x005513d0` | [`he_RunChildBirth.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunChildBirth.c) |
 | `he_InitAction0x5d` | C source | EXACT | GOLDTL `0x005513c0` | [`he_InitAction0x5d.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x5d.c) |
 
 ## Sub-machines

@@ -66,7 +66,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ch_ExecuteAction` | C source | EXACT | GOLDTL `0x004054b0` | [`character.c`](../../../../src/Develop/DieGildeAddOn/game/character.c) |
 | `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch_AttachAni.c`](../../../../src/Develop/DieGildeAddOn/game/ch_AttachAni.c) |
-| `ch_CheckAniMorph` | C source | SIZE_MISMATCH | GOLDDETL `0x00403af0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
+| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
 
 ## Notes
 

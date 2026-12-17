@@ -113,7 +113,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `evt_EvaluateExpression` | C source | RELOC | GOLDTL `0x00428800` | [`evt_EvaluateExpression.c`](../../../../src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c) |
 | `evt_EvaluateScriptExpression` | C source | SIZE_MISMATCH | GOLD `0x00429f30` | [`evt_EvaluateScriptExpression.c`](../../../../src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c) |
-| `evt_AllocScriptEngineBuffers` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
+| `evt_AllocScriptEngineBuffers` | native disassembly | NEAR_MATCHING | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
 
 ## Notes
 

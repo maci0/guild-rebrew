@@ -96,7 +96,7 @@ stateDiagram-v2
 | `ls_LoadSavegame` | C source | RELOC | GOLDTL `0x00521920` | [`ls_LoadSavegame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c) |
 | `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`ls_SaveGame.c`](../../../../src/Develop/Units/vfs/ls_SaveGame.c) |
 | `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`ls_SaveNetworkGame.c`](../../../../src/Develop/Units/vfs/ls_SaveNetworkGame.c) |
-| `ls_StartNetworkGame` | C source | SIZE_MISMATCH | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
+| `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
 | `srv_RecvGame` | C source | EXACT | SERVER `0x10014260` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Sub-machines

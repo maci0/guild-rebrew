@@ -82,6 +82,9 @@ if (import.meta.main) {
     for (const e of shown) console.error(e);
     console.log(`${machines.length} machines, ${shown.length} errors`);
     process.exit(shown.length ? 1 : 0);
+  } else if (cmd === "refs") {
+    const { updateRefs } = await import("./refs");
+    updateRefs(process.argv[3]);
   } else {
     const { main } = await import("./build");
     await main(cmd, process.argv.slice(3));

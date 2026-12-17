@@ -66,7 +66,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_UpdateAndRenderEffect` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
 | `d3_SpawnRockDebrisEffect` | C source | RELOC | GOLDTL `0x004185a0` | [`d3_SpawnRockDebrisEffect.c`](../../../../src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c) |
-| `d3_UpdateRain` | C source | SIZE_MISMATCH | GOLDTL `0x00415710` | [`d3_UpdateRain.c`](../../../../src/Develop/Units/d3/d3_UpdateRain.c) |
+| `d3_UpdateRain` | C source | NEAR_MATCHING | GOLDTL `0x00415710` | [`d3_UpdateRain.c`](../../../../src/Develop/Units/d3/d3_UpdateRain.c) |
 
 ## Sub-machines
 

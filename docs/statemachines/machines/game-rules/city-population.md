@@ -68,7 +68,7 @@ stateDiagram-v2
 | `gm_UpdateCityStats` | C source | RELOC | GOLDTL `0x004fb2c0` | [`gm_UpdateCityStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateCityStats.c) |
 | `gm_StepCityPopulation` | C source | RELOC | GOLDTL `0x004fc180` | [`gm_StepCityPopulation.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StepCityPopulation.c) |
 | `gm_UpdateEconomyStats` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fb390` | [`gm_UpdateEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c) |
-| `gm_UpdateCityEconomyStats` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004fb4e0` | [`gm_UpdateCityEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c) |
+| `gm_UpdateCityEconomyStats` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fb4e0` | [`gm_UpdateCityEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c) |
 
 ## Notes
 

@@ -131,7 +131,7 @@
         "getcwd"
       ],
       "doc": "The open stream counter is reset, the name compare mode stored and the root folder scanned.",
-      "src": "vfs.c:3008"
+      "src": "vfs.c:3006"
     },
     {
       "from": "scanning",
@@ -141,7 +141,7 @@
         "ret = 1"
       ],
       "doc": "The data folder was found and indexed. The game can now load its files.",
-      "src": "vfs.c:3016"
+      "src": "vfs.c:3014"
     },
     {
       "from": "scanning",
@@ -150,7 +150,7 @@
         "ret = 0"
       ],
       "doc": "The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail.",
-      "src": "vfs.c:3016"
+      "src": "vfs.c:3014"
     },
     {
       "from": "mounted",
@@ -170,7 +170,7 @@
         "m_pool_free_all"
       ],
       "doc": "Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed.",
-      "src": "vfs.c:3051"
+      "src": "vfs.c:3049"
     },
     {
       "from": "mounted",
@@ -187,7 +187,7 @@
         "m_pool_free_all"
       ],
       "doc": "Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released.",
-      "src": "vfs.c:3047"
+      "src": "vfs.c:3045"
     },
     {
       "from": "unmounted",
@@ -197,7 +197,7 @@
         "warned = 0"
       ],
       "doc": "Unmounting without a tree only resets the stream counter and the compare mode.",
-      "src": "vfs.c:3061"
+      "src": "vfs.c:3059"
     }
   ],
   "notes": [

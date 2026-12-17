@@ -431,7 +431,7 @@
         "err = 4"
       ],
       "doc": "A null buffer or a size of 0 or less is refused before a stream is allocated.",
-      "src": "vfs.c:2841"
+      "src": "vfs.c:2839"
     },
     {
       "from": "closed",
@@ -447,7 +447,7 @@
         "m_pool_free"
       ],
       "doc": "zlib cannot be set up, so the fresh stream record is returned to the pool.",
-      "src": "vfs.c:2939"
+      "src": "vfs.c:2937"
     },
     {
       "from": "closed",
@@ -464,7 +464,7 @@
         "inflateInit2_"
       ],
       "doc": "The buffer holds gzip data, detected by its magic bytes or demanded with Z. Inflate starts behind the 10 byte header.",
-      "src": "vfs.c:2888"
+      "src": "vfs.c:2886"
     },
     {
       "from": "closed",
@@ -480,7 +480,7 @@
         "m_PoolAlloc"
       ],
       "doc": "The buffer is read as it is: mode N, a buffer of 10 bytes or less, or no gzip magic.",
-      "src": "vfs.c:2883"
+      "src": "vfs.c:2881"
     },
     {
       "from": "closed",
@@ -496,7 +496,7 @@
         "m_pool_free"
       ],
       "doc": "A compressed write needs room for the 10 byte gzip header and the 8 byte trailer. A smaller buffer is refused.",
-      "src": "vfs.c:2900"
+      "src": "vfs.c:2898"
     },
     {
       "from": "closed",
@@ -513,7 +513,7 @@
         "deflateInit2_"
       ],
       "doc": "Compressed write into memory: a gzip header is stored at the start of the buffer and deflate is set up for the rest.",
-      "src": "vfs.c:2899"
+      "src": "vfs.c:2897"
     },
     {
       "from": "closed",
@@ -528,7 +528,7 @@
         "m_PoolAlloc"
       ],
       "doc": "Raw write into memory, mode letters W and N.",
-      "src": "vfs.c:2926"
+      "src": "vfs.c:2924"
     },
     {
       "from": "file-read",
@@ -543,7 +543,7 @@
         "m_pool_free"
       ],
       "doc": "The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2006"
+      "src": "vfs.c:2004"
     },
     {
       "from": "gz-read",
@@ -558,7 +558,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2003"
+      "src": "vfs.c:2001"
     },
     {
       "from": "zip-read",
@@ -574,7 +574,7 @@
         "m_pool_free"
       ],
       "doc": "The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:1999"
+      "src": "vfs.c:1997"
     },
     {
       "from": "file-write",
@@ -589,7 +589,7 @@
         "m_pool_free"
       ],
       "doc": "The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2006"
+      "src": "vfs.c:2004"
     },
     {
       "from": "gz-write",
@@ -604,7 +604,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2003"
+      "src": "vfs.c:2001"
     },
     {
       "from": "mem-read",
@@ -618,7 +618,7 @@
         "m_pool_free"
       ],
       "doc": "The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2010"
+      "src": "vfs.c:2008"
     },
     {
       "from": "mem-inflate",
@@ -633,7 +633,7 @@
         "m_pool_free"
       ],
       "doc": "The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:1964"
+      "src": "vfs.c:1962"
     },
     {
       "from": "mem-write",
@@ -647,7 +647,7 @@
         "m_pool_free"
       ],
       "doc": "The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:1992"
+      "src": "vfs.c:1990"
     },
     {
       "from": "mem-deflate",
@@ -663,7 +663,7 @@
         "m_pool_free"
       ],
       "doc": "Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:1967"
+      "src": "vfs.c:1965"
     },
     {
       "from": "closed",
@@ -673,7 +673,7 @@
         "ret = 0"
       ],
       "doc": "Closing a null stream does nothing.",
-      "src": "vfs.c:1960"
+      "src": "vfs.c:1958"
     }
   ],
   "notes": [

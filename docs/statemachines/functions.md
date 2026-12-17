@@ -426,8 +426,8 @@ Game functions cited as the source of a machine.
 | `ch_BuildWalkPath` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
 | `ch_BuildWalkPath` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | RELOC |
 | `ch_CancelActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | RELOC |
-| `ch_CheckAniMorph` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | SIZE_MISMATCH |
-| `ch_CheckAniMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | SIZE_MISMATCH |
+| `ch_CheckAniMorph` | [Action completion callback latch](machines/characters/ch-action-completion-latch.md) | source | RELOC |
+| `ch_CheckAniMorph` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
 | `ch_ClearActionQueue` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | RELOC |
 | `ch_ClearCharacters` | [Character slot table (ch_CharacterSlots)](machines/characters/ch-character-slot-lifecycle.md) | source | RELOC |
 | `ch_ClearSitting` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
@@ -956,10 +956,10 @@ Game functions cited as the source of a machine.
 | `d2_PopulateSaveSlotList` | [Savegame slot list fill](machines/ui/ui-d2-save-slot-list.md) | source | RELOC |
 | `d2_PositionControl` | [Control move by kind](machines/ui/ui-d2-position-control.md) | source | RELOC |
 | `d2_PositionControl` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
-| `d2_ProcessMouseInput` | [Dialog button action latch](machines/ui/ui-dialog-button-action.md) | native | SIZE_MISMATCH |
-| `d2_ProcessMouseInput` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | native | SIZE_MISMATCH |
-| `d2_ProcessMouseInput` | [Per frame mouse click dispatch](machines/ui/ui-d2-mouse-click-dispatch.md) | native | SIZE_MISMATCH |
-| `d2_ProcessMouseInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | SIZE_MISMATCH |
+| `d2_ProcessMouseInput` | [Dialog button action latch](machines/ui/ui-dialog-button-action.md) | native | RELOC |
+| `d2_ProcessMouseInput` | [Modal dialog run loop](machines/ui/ui-dialog-loop.md) | native | RELOC |
+| `d2_ProcessMouseInput` | [Per frame mouse click dispatch](machines/ui/ui-d2-mouse-click-dispatch.md) | native | RELOC |
+| `d2_ProcessMouseInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | RELOC |
 | `d2_PromptSoeldnerAmountDialog` | [Soeldner (mercenary) amount prompt](machines/ui/ui-d2-soeldner-amount-prompt.md) | source | RELOC |
 | `d2_QueueClippedTexturedQuad` | [2D textured quad queue](machines/ui/ui-d2-quad-queue.md) | source | RELOC |
 | `d2_QueueClippedTexturedQuad` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
@@ -978,7 +978,7 @@ Game functions cited as the source of a machine.
 | `d2_RenderAllElements` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | SIZE_MISMATCH |
 | `d2_RenderAllElements` | [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md) | native | SIZE_MISMATCH |
 | `d2_RenderFormToTextures` | [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md) | native | SIZE_MISMATCH |
-| `d2_RenderHoverTooltips` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | native | SIZE_MISMATCH |
+| `d2_RenderHoverTooltips` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | native | NEAR_MATCHING |
 | `d2_RenderMarkupLine` | [Text line drawing tokens](machines/ui/ui-d2-markup-line-tokens.md) | native | SIZE_MISMATCH |
 | `d2_RenderMarkupText` | [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md) | native | SIZE_MISMATCH |
 | `d2_RenderMarkupText` | [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md) | native | SIZE_MISMATCH |
@@ -1114,7 +1114,7 @@ Game functions cited as the source of a machine.
 | `d2_RunGraveyardDialog` | [Graveyard grave entry](machines/ui/ui-d2-graveyard-dialog.md) | source | RELOC |
 | `d2_RunGraveyardDialog` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunGraveyardPickerDialog` | [Graveyard grave picker](machines/ui/ui-d2-graveyard-picker-dialog.md) | native | SIZE_MISMATCH |
-| `d2_RunHandelSuchenDialog` | [Handel suchen (search for trade) dialog](machines/ui/ui-d2-handel-suchen-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunHandelSuchenDialog` | [Handel suchen (search for trade) dialog](machines/ui/ui-d2-handel-suchen-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunHighOfficePrivilegeDialog` | [High office privilege entry](machines/ui/ui-d2-high-office-privilege-dialog.md) | source | RELOC |
 | `d2_RunHighOfficePrivilegeDialog` | [Office, title and council screens](machines/ui/map-ui-office.md) | source | RELOC |
 | `d2_RunHolzfaellerInteriorHud` | [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) | source | RELOC |
@@ -1250,7 +1250,7 @@ Game functions cited as the source of a machine.
 | `d2_RunTutorialOfficeStep` | [Tutorial office step](machines/ui/ui-d2-tutorial-office-step.md) | source | RELOC |
 | `d2_RunTutorialSchmiedeHud` | [Tutorial Schmiede (smithy) HUD](machines/ui/ui-d2-tutorial-schmiede-hud.md) | source | RELOC |
 | `d2_RunTutorialSchmiedeHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
-| `d2_RunUnterschlagungDialog` | [Unterschlagung (embezzlement) dialog](machines/ui/ui-d2-unterschlagung-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunUnterschlagungDialog` | [Unterschlagung (embezzlement) dialog](machines/ui/ui-d2-unterschlagung-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunUpgradeTechTreeHud` | [Upgrade tech tree HUD](machines/ui/ui-d2-upgrade-tech-tree-hud.md) | source | RELOC |
 | `d2_RunUpgradeTechTreeHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunWacheInteriorHud` | [Wache (guard house) interior HUD](machines/ui/ui-d2-wache-interior-hud.md) | source | RELOC |
@@ -1446,8 +1446,8 @@ Game functions cited as the source of a machine.
 | `d2_UpdateProgressOverlay` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_UpdateQuickChatOverlay` | [Quick chat line overlay](machines/ui/ui-d2-quick-chat-overlay.md) | source | RELOC |
 | `d2_UpdateQuickChatOverlay` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
-| `d2_UpdateRadioGroup` | [Radio group selection update](machines/ui/ui-radio-group-update.md) | native | SIZE_MISMATCH |
-| `d2_UpdateRadioGroup` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | SIZE_MISMATCH |
+| `d2_UpdateRadioGroup` | [Radio group selection update](machines/ui/ui-radio-group-update.md) | native | RELOC |
+| `d2_UpdateRadioGroup` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | RELOC |
 | `d2_UpdateRentGraveOptions` | [Grave choice dialog](machines/ui/ui-d2-rent-grave-dialog.md) | source | RELOC |
 | `d2_UpdateRouteMapControlStates` | [Building marker in the trade route editor](machines/ui/ui-d2-trade-route-map-marker.md) | source | RELOC |
 | `d2_UpdateRoutePointImage` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | RELOC |
@@ -1461,9 +1461,9 @@ Game functions cited as the source of a machine.
 | `d2_UpdateSelectedControlDrag` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
 | `d2_UpdateSelectionPanel` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | SIZE_MISMATCH |
 | `d2_UpdateSelectionPanel` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
+| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | NEAR_MATCHING |
+| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | NEAR_MATCHING |
+| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | NEAR_MATCHING |
 | `d2_UpdateTrainingRows` | [Training dialog unit row](machines/ui/ui-d2-training-row.md) | source | RELOC |
 | `d2_UpdateTrainingRows` | [Training row item button](machines/ui/ui-d2-training-row-item-button.md) | source | RELOC |
 | `d2_UpdateTrainingRows` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
@@ -1824,7 +1824,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | RELOC |
 | `d3_UpdateParticleSystem` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | NEAR_MATCHING |
 | `d3_UpdateParticleTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | RELOC |
-| `d3_UpdateRain` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | SIZE_MISMATCH |
+| `d3_UpdateRain` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | NEAR_MATCHING |
 | `d3_UpdateRockDebrisParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateRockDebrisParticles` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | RELOC |
 | `d3_UpdateScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NEAR_MATCHING |
@@ -1849,7 +1849,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | NEAR_MATCHING |
 | `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | RELOC |
-| `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | SIZE_MISMATCH |
+| `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | NEAR_MATCHING |
 | `d3_UpdateSoundSourcePan` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | RELOC |
 | `d3_UpdateSoundSourceVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | RELOC |
 | `d3_UpdateSunRays` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | SIZE_MISMATCH |
@@ -1936,11 +1936,11 @@ Game functions cited as the source of a machine.
 | `EmitCrashModuleLine` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | RELOC |
 | `eval_ObjektPreis2Credits` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | RELOC |
 | `eval_ObjektPreis2Credits` | [Object base price cache](machines/game-rules/objekt-price-cache.md) | source | RELOC |
-| `evt_AllocScriptEngineBuffers` | [All systems of the game](machines/app/game-systems.md) | native | SIZE_MISMATCH |
-| `evt_AllocScriptEngineBuffers` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | SIZE_MISMATCH |
-| `evt_AllocScriptEngineBuffers` | [Event scripts overview](machines/events/events-overview.md) | native | SIZE_MISMATCH |
-| `evt_AllocScriptEngineBuffers` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | SIZE_MISMATCH |
-| `evt_AllocScriptEngineBuffers` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | SIZE_MISMATCH |
+| `evt_AllocScriptEngineBuffers` | [All systems of the game](machines/app/game-systems.md) | native | NEAR_MATCHING |
+| `evt_AllocScriptEngineBuffers` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | native | NEAR_MATCHING |
+| `evt_AllocScriptEngineBuffers` | [Event scripts overview](machines/events/events-overview.md) | native | NEAR_MATCHING |
+| `evt_AllocScriptEngineBuffers` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | NEAR_MATCHING |
+| `evt_AllocScriptEngineBuffers` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | NEAR_MATCHING |
 | `evt_BindScriptCallArguments` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | RELOC |
 | `evt_CallScriptFunction` | [Script start line](machines/events/script-run-line.md) | native | SIZE_MISMATCH |
 | `evt_ClearScriptFlowState` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
@@ -2372,7 +2372,7 @@ Game functions cited as the source of a machine.
 | `gm_UpdateBuildingSmokeEffect` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | source | RELOC |
 | `gm_UpdateBuildingSmokeEffect` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | RELOC |
 | `gm_UpdateBuildingSubsidies` | [Round change update](machines/game-rules/round-update.md) | source | RELOC |
-| `gm_UpdateCityEconomyStats` | [City population drift](machines/game-rules/city-population.md) | native | SIZE_MISMATCH |
+| `gm_UpdateCityEconomyStats` | [City population drift](machines/game-rules/city-population.md) | native | NEAR_MATCHING |
 | `gm_UpdateCityStats` | [City population drift](machines/game-rules/city-population.md) | source | RELOC |
 | `gm_UpdateDiceGameState` | [Tavern dice game state](machines/game-rules/dice-game-state.md) | source | EXACT |
 | `gm_UpdateDiceGameState` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
@@ -2489,7 +2489,7 @@ Game functions cited as the source of a machine.
 | `he_DispatchEntityInteractReturn` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | RELOC |
 | `he_DispatchFlaggedEvents` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `he_DispatchZigeunerEvent` | [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](machines/actions/action-zigeuner-event-dispatch.md) | source | RELOC |
-| `he_fn_Handlung` | [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) | native | SIZE_MISMATCH |
+| `he_fn_Handlung` | [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) | native | NEAR_MATCHING |
 | `he_FreeAction` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `he_FreeActionsByKind` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `he_HandleAction0x2e` | [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e.md) | source | RELOC |
@@ -2580,8 +2580,8 @@ Game functions cited as the source of a machine.
 | `he_RunCaptiveReleaseOffer` | [Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](machines/actions/action-captive-release-offer.md) | source | RELOC |
 | `he_RunCaptiveReleaseOffer` | [Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](machines/actions/action-captive-release-offer.md) | source | RELOC |
 | `he_RunCharacterDeath` | [Character death (kind 0x72)](machines/actions/action-character-death.md) | source | RELOC |
-| `he_RunChildBirth` | [Child birth cycle (kind 0x5d)](machines/actions/action-child-birth.md) | native | SIZE_MISMATCH |
-| `he_RunChildBirth` | [Pregnancy counter (+0xac in state 1)](machines/actions/action-child-birth-gestation.md) | native | SIZE_MISMATCH |
+| `he_RunChildBirth` | [Child birth cycle (kind 0x5d)](machines/actions/action-child-birth.md) | native | NEAR_MATCHING |
+| `he_RunChildBirth` | [Pregnancy counter (+0xac in state 1)](machines/actions/action-child-birth-gestation.md) | native | NEAR_MATCHING |
 | `he_RunCityPopulationEvent` | [Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](machines/actions/action-city-population-event.md) | native | SIZE_MISMATCH |
 | `he_RunCountdownAction` | [Countdown action, kind 0x80](machines/actions/action-countdown.md) | source | RELOC |
 | `he_RunCourtship` | [Courtship step counter](machines/actions/action-courtship-steps.md) | native | SIZE_MISMATCH |
@@ -2609,7 +2609,7 @@ Game functions cited as the source of a machine.
 | `he_RunEvent0x83TextQueue` | [Event 0x83: profession help text queue](machines/actions/action-event-0x83-text-queue.md) | source | RELOC |
 | `he_RunEvent0x84Rumors` | [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) | source | RELOC |
 | `he_RunEvent0x85` | [Event 0x85: automatic building tour](machines/actions/action-event-0x85.md) | source | RELOC |
-| `he_RunEventMessagebox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | native | SIZE_MISMATCH |
+| `he_RunEventMessagebox` | [Event message box action](machines/actions/he-run-event-messagebox.md) | native | NEAR_MATCHING |
 | `he_RunFireEvent` | [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md) | native | NEAR_MATCHING |
 | `he_RunFriedhofStealAction` | [Friedhof (graveyard) theft action](machines/actions/action-friedhof-steal.md) | source | RELOC |
 | `he_RunGambleBet` | [Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)](machines/actions/action-gamble-bet.md) | source | RELOC |
@@ -2649,7 +2649,7 @@ Game functions cited as the source of a machine.
 | `he_RunNightWatchmanAnnouncements` | [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) | source | RELOC |
 | `he_RunObjektReparatur` | [Objekt Reparatur (object repair) action](machines/actions/action-objekt-reparatur.md) | source | RELOC |
 | `he_RunOfficeAudit` | [Office audit event (action 125)](machines/actions/action-office-audit.md) | source | RELOC |
-| `he_RunPacht` | [Pacht (lease auction) announcement action](machines/actions/action-pacht.md) | native | SIZE_MISMATCH |
+| `he_RunPacht` | [Pacht (lease auction) announcement action](machines/actions/action-pacht.md) | native | NEAR_MATCHING |
 | `he_RunPeriodicApDrain` | [Pranger (pillory), kind 0x5c (HE_PRANGER): daily loss of action points](machines/actions/action-periodic-ap-drain.md) | source | RELOC |
 | `he_RunPeriodicStipend` | [Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](machines/actions/action-periodic-stipend.md) | source | RELOC |
 | `he_RunPlagueEvent` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | RELOC |
@@ -2666,7 +2666,7 @@ Game functions cited as the source of a machine.
 | `he_RunRaubzug` | [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) | native | SIZE_MISMATCH |
 | `he_RunRazzia` | [Razzia (raid on a building) action](machines/actions/action-razzia.md) | source | RELOC |
 | `he_RunResourceSuchen` | [Neue Vorkommen suchen (search for new deposits) action](machines/actions/action-resource-suchen.md) | source | RELOC |
-| `he_RunRohstoffsuchen` | [Rohstoffsuchen (raw material search) action](machines/actions/action-rohstoffsuchen.md) | native | SIZE_MISMATCH |
+| `he_RunRohstoffsuchen` | [Rohstoffsuchen (raw material search) action](machines/actions/action-rohstoffsuchen.md) | native | NEAR_MATCHING |
 | `he_RunRouteSupervisor` | [Trade cart route supervisor (action 0xa6)](machines/actions/action-route-supervisor.md) | source | RELOC |
 | `he_RunSabotage` | [Sabotage action](machines/actions/action-sabotage.md) | native | NEAR_MATCHING |
 | `he_RunSabotage` | [Sabotage explosion pass counter (+0xc2)](machines/actions/action-sabotage-effect-counter.md) | native | NEAR_MATCHING |
@@ -2677,7 +2677,7 @@ Game functions cited as the source of a machine.
 | `he_RunSchutzgeldDialog` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | RELOC |
 | `he_RunSellGebaeudeObjekt` | [Building room upgrade (Gebaeude = building), kind 0x1f](machines/actions/he-run-sell-gebaeude-objekt.md) | source | RELOC |
 | `he_RunSetGebUpgrade` | [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) | source | RELOC |
-| `he_RunSideChange` | [Side change of city entities](machines/actions/he-run-side-change.md) | native | SIZE_MISMATCH |
+| `he_RunSideChange` | [Side change of city entities](machines/actions/he-run-side-change.md) | native | NEAR_MATCHING |
 | `he_RunSkillDuelEvent` | [Anschwaerzen (denigration) verdict, kind 47](machines/actions/he-run-skill-duel-event.md) | source | RELOC |
 | `he_RunSpecialOffices` | [Special offices daily cycle (Amt = office)](machines/actions/he-run-special-offices.md) | source | RELOC |
 | `he_RunSpionage` | [Spionage (spy) job](machines/actions/he-run-spionage.md) | source | RELOC |
@@ -2694,7 +2694,7 @@ Game functions cited as the source of a machine.
 | `he_RunTransport` | [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) | native | NEAR_MATCHING |
 | `he_RunTransport` | [Transport travel tick dispatch by type](machines/actions/he-run-transport-travel-step.md) | native | NEAR_MATCHING |
 | `he_RunUeberfall` | [Ueberfall (highway ambush) action (kind 0x48)](machines/actions/he-run-ueberfall.md) | native | SIZE_MISMATCH |
-| `he_RunUmlandPatrol` | [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md) | native | SIZE_MISMATCH |
+| `he_RunUmlandPatrol` | [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md) | native | NEAR_MATCHING |
 | `he_RunUnkendunk` | [Unkendunk event action (kind 119)](machines/actions/he-run-unkendunk.md) | native | SIZE_MISMATCH |
 | `he_RunUpgradeDummy` | [Upgrade dummy action (kind 2): finish a building item upgrade](machines/actions/he-run-upgrade-dummy.md) | source | RELOC |
 | `he_RunUpgraden` | [Upgraden action: timed skill training of a character in a Gebaeude](machines/actions/he-run-upgraden.md) | source | RELOC |
@@ -2987,10 +2987,10 @@ Game functions cited as the source of a machine.
 | `ls_SaveNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | RELOC |
 | `ls_SendGame` | [ls_SendGame: host uploads the savegame](machines/loadsave/ls-send-game.md) | source | RELOC |
 | `ls_SendGame` | [Savegame upload from the host](machines/server/server-save-upload.md) | source | RELOC |
-| `ls_StartNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | SIZE_MISMATCH |
-| `ls_StartNetworkGame` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | SIZE_MISMATCH |
-| `ls_StartNetworkGame` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | native | SIZE_MISMATCH |
-| `ls_StartNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | SIZE_MISMATCH |
+| `ls_StartNetworkGame` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | source | RELOC |
+| `ls_StartNetworkGame` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | source | RELOC |
+| `ls_StartNetworkGame` | [ls_StartNetworkGame: client start of a new network game](machines/loadsave/ls-start-network-game.md) | native | RELOC |
+| `ls_StartNetworkGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | RELOC |
 | `ls_WaitAndLoadNetSave` | [Network save game load](machines/runtime/runtime-ls-net-save-load.md) | source | RELOC |
 | `ls_WaitAndLoadNetSave` | [Runtime services overview](machines/runtime/runtime-overview.md) | source | RELOC |
 | `m_alloc` | [Tracked heap block lifecycle](machines/runtime/runtime-m-alloc-block-lifecycle.md) | source | RELOC |
@@ -3036,13 +3036,13 @@ Game functions cited as the source of a machine.
 | `main_RunFrameLoop` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | source | RELOC |
 | `main_RunFrameLoop` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
 | `main_RunFrameLoop` | [World HUD button dispatch](machines/app/app-hud-button-dispatch.md) | source | RELOC |
-| `main_RunGameLoop` | [Game session lifecycle (main_RunGameLoop)](machines/app/app-game-session.md) | native | SIZE_MISMATCH |
-| `main_RunGameLoop` | [Host server DLL handle](machines/app/app-server-dll.md) | native | SIZE_MISMATCH |
-| `main_RunGameLoop` | [Round end request flag](machines/app/app-round-end-request.md) | native | SIZE_MISMATCH |
-| `main_RunGameLoop` | [Round loop of a session](machines/app/app-round-loop.md) | native | SIZE_MISMATCH |
-| `main_RunGameLoop` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | native | SIZE_MISMATCH |
-| `main_RunGameLoop` | [The game from start to exit](machines/app/game-client.md) | native | SIZE_MISMATCH |
-| `main_RunGameLoop` | [Town chronicle reader](machines/events/history-text-reader.md) | native | SIZE_MISMATCH |
+| `main_RunGameLoop` | [Game session lifecycle (main_RunGameLoop)](machines/app/app-game-session.md) | native | NEAR_MATCHING |
+| `main_RunGameLoop` | [Host server DLL handle](machines/app/app-server-dll.md) | native | NEAR_MATCHING |
+| `main_RunGameLoop` | [Round end request flag](machines/app/app-round-end-request.md) | native | NEAR_MATCHING |
+| `main_RunGameLoop` | [Round loop of a session](machines/app/app-round-loop.md) | native | NEAR_MATCHING |
+| `main_RunGameLoop` | [Scene overlay modal counter](machines/app/app-modal-overlay-counter.md) | native | NEAR_MATCHING |
+| `main_RunGameLoop` | [The game from start to exit](machines/app/game-client.md) | native | NEAR_MATCHING |
+| `main_RunGameLoop` | [Town chronicle reader](machines/events/history-text-reader.md) | native | NEAR_MATCHING |
 | `main_RunRainierProtectionCheck` | [Client program overview](machines/app/app-overview.md) | source | RELOC |
 | `main_RunRainierProtectionCheck` | [math64.dll copy protection probe](machines/app/app-rainier-protection-check.md) | source | RELOC |
 | `main_SampleFrameCounter` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | RELOC |
@@ -3132,7 +3132,7 @@ Game functions cited as the source of a machine.
 | `ob_HandleBepflanzung` | [Characters overview](machines/characters/characters-overview.md) | native | NEAR_MATCHING |
 | `OpenMovieWindow` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | SIZE_MISMATCH |
 | `OpenMovieWindow` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | SIZE_MISMATCH |
-| `OpenVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | SIZE_MISMATCH |
+| `OpenVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | NEAR_MATCHING |
 | `PauseVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | RELOC |
 | `PlayAnimation` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
 | `PlayVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | RELOC |

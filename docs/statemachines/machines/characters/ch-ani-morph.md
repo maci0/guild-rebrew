@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_CheckAniMorph` | C source | SIZE_MISMATCH | GOLDDETL `0x00403af0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
+| `ch_CheckAniMorph` | C source | RELOC | GOLDDETL `0x00403af0` | [`ch_CheckAniMorph.c`](../../../../src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c) |
 | `ch_FinishAni` | C source | RELOC | GOLDTL `0x00404410` | [`ch_character_motions.c`](../../../../src/Develop/DieGildeAddOn/game/ch_character_motions.c) |
 | `ch_AttachAni` | C source | RELOC | GOLDTL `0x00404dc0` | [`ch_AttachAni.c`](../../../../src/Develop/DieGildeAddOn/game/ch_AttachAni.c) |
 | `ch_StartWalkAnimation` | C source | RELOC | GOLDTL `0x00409ae0` | [`ch_StartWalkAnimation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartWalkAnimation.c) |
