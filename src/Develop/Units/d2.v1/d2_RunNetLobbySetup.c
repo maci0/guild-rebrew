@@ -282,7 +282,7 @@ int d2_RunNetLobbySetup(void)
 				}
 				d2_DialogCloseRequested = 1;
 				ret = -1;
-				goto last;
+				goto next;
 			}
 			if (key == *(int*) 0x6a9b90) {
 				d = lb_RequestToggleReady(*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0);
@@ -370,7 +370,6 @@ int d2_RunNetLobbySetup(void)
 				tp_d3_SceneState[1] = 0;
 			}
 		}
-	last:;
 	} while (main_RunFrameLoop((void*) d2_RunNetLobbySetup, 0x24087) != 0);
 
 	d2_DestroyForm(d2_NetLobbyForm);
