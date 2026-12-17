@@ -59,6 +59,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 		}
 		else if (year_index > 0) {
 			market_row_offset = town_index * 0x2a90;
+			previousYear = *(int*) (curve_row_offset + 0x7e3f9c + year_index * 8);
 			*(int*) (market_row_offset + 0x7d6a60) = (month + (year - previousYear) * 12) *
 														 (*(int*) (curve_row_offset + 0x7e3fa8 + year_index * 8) -
 														  *(int*) (curve_row_offset + 0x7e3fa0 + year_index * 8)) /
@@ -109,6 +110,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 				*(int*) (curve_row_offset + 0x7e3ff8 + year_index * 8);
 		}
 		else if (year_index > 0) {
+			previousYear = *(int*) (curve_row_offset + 0x7e3fec + year_index * 8);
 			*(int*) (market_row_offset + 0x7d6a68) = (month + (year - previousYear) * 12) *
 														 (*(int*) (curve_row_offset + 0x7e3ff8 + year_index * 8) -
 														  *(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8)) /
