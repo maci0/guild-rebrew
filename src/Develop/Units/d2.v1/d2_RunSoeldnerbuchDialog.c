@@ -381,16 +381,16 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 						f.pg--;
 					} while (f.pg != 0);
 				}
+				cm_RequestMoveCredits(
+					-1,
+					*(int*) ((int) &(
+								 (ENTITY_RECORD*) ((int) gm_EntitySlotTable)
+							 )[*(unsigned short*) ((int) &gm_LocalPlayerSlot)] +
+							 4),
+					gm_ActiveTownIndex,
+					gm_ConvertUnitsToAmount(n, gm_ActiveTownIndex)
+				);
 			}
-			cm_RequestMoveCredits(
-				-1,
-				*(int*) ((int) &(
-							 (ENTITY_RECORD*) ((int) gm_EntitySlotTable)
-						 )[*(unsigned short*) ((int) &gm_LocalPlayerSlot)] +
-						 4),
-				gm_ActiveTownIndex,
-				gm_ConvertUnitsToAmount(n, gm_ActiveTownIndex)
-			);
 		}
 	L7e3d:
 		n = f.cnt;
