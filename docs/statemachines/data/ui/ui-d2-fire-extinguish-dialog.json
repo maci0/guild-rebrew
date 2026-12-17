@@ -14,6 +14,14 @@
       "va": "0x005c3cc0",
       "status": "RELOC",
       "basis": "source"
+    },
+    {
+      "function": "d2_RunFireExtinguishDialog",
+      "file": "src/Develop/Units/d2.v1/GOLD.d2_RunFireExtinguishDialog.c",
+      "module": "GOLD",
+      "va": "0x005b83f0",
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [

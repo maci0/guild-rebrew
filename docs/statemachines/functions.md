@@ -1103,6 +1103,7 @@ Game functions cited as the source of a machine.
 | `d2_RunErpressungDialog` | [Erpressung (blackmail) dialog](machines/ui/ui-d2-erpressung-dialog.md) | source | RELOC |
 | `d2_RunErpressungDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
 | `d2_RunFireExtinguishDialog` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | RELOC |
+| `d2_RunFireExtinguishDialog` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | RELOC |
 | `d2_RunFortuneTellerHud` | [Fortune teller menu](machines/ui/ui-d2-fortune-teller-hud.md) | source | RELOC |
 | `d2_RunFortuneTellerHud` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_RunFriedhofActions` | [Friedhof action menu](machines/ui/ui-d2-friedhof-actions.md) | source | RELOC |
@@ -1153,7 +1154,7 @@ Game functions cited as the source of a machine.
 | `d2_RunKontorTradeHud` | [Kontor trade HUD loop](machines/ui/ui-d2-kontor-trade-hud.md) | source | RELOC |
 | `d2_RunKreditFreigabeDialog` | [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md) | source | RELOC |
 | `d2_RunKreditGeberDialog` | [Kreditgeber dialog](machines/ui/ui-d2-kredit-geber-dialog.md) | source | RELOC |
-| `d2_RunLawTargetSelectDialog` | [Law target select dialog](machines/ui/ui-d2-law-target-select-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunLawTargetSelectDialog` | [Law target select dialog](machines/ui/ui-d2-law-target-select-dialog.md) | native | RELOC |
 | `d2_RunLoadNetworkGameDialog` | [Load network game dialog](machines/ui/ui-d2-load-network-game-dialog.md) | source | RELOC |
 | `d2_RunLoesegeldDialog` | [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) | source | RELOC |
 | `d2_RunMeisterListeDialog` | [Books and lists](machines/ui/map-ui-books.md) | source | RELOC |
@@ -1363,7 +1364,7 @@ Game functions cited as the source of a machine.
 | `d2_ShowTitleAward` | [Title award popup](machines/ui/ui-d2-title-award-popup.md) | source | RELOC |
 | `d2_ShowTutorialStep` | [Tutorial cue box placement](machines/ui/ui-d2-tutorial-cue-form.md) | source | RELOC |
 | `d2_ShowWeinkellerDialog` | [Wine cellar dialog in the residence](machines/ui/ui-d2-wohnsitz-weinkeller-dialog.md) | source | RELOC |
-| `d2_ShowWirtshausDialog` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | SIZE_MISMATCH |
+| `d2_ShowWirtshausDialog` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | RELOC |
 | `d2_ShowWirtshausDiceStep` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_ShowWirtshausDiceStep` | [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) | source | RELOC |
 | `d2_StartEinbruchTargetSelect` | [Building action target pickers](machines/ui/ui-d2-target-select-launch.md) | source | RELOC |
@@ -1687,8 +1688,8 @@ Game functions cited as the source of a machine.
 | `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | SIZE_MISMATCH |
 | `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | SIZE_MISMATCH |
 | `d3_RenderScene` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | SIZE_MISMATCH |
-| `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | NEAR_MATCHING |
-| `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | native | NEAR_MATCHING |
+| `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
+| `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | native | RELOC |
 | `d3_RenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | RELOC |
 | `d3_RenderSky` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | RELOC |
 | `d3_RenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | RELOC |

@@ -326,6 +326,11 @@
   "machine": "ui-d2-fire-extinguish-dialog"
  },
  {
+  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunFireExtinguishDialog.c",
+  "verdict": "machine",
+  "machine": "ui-d2-fire-extinguish-dialog"
+ },
+ {
   "file": "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c",
   "verdict": "machine",
   "machine": "ui-d2-fortune-teller-hud"

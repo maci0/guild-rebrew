@@ -867,6 +867,12 @@
     "reason": "Sell-building offer: a price slider from half to one and a half times the building value, and button 2 sends message type 0x1b with the chosen price and shows a confirmation; closes when the building is gone or flagged 0x400."
   },
   {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_ShowSellGebaeudeDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-gebaeude-optionen-dialog",
+    "reason": "Gold edition of the sell-building offer, same flow as d2_ShowSellGebaeudeDialog.c except the confirm button is action 0, not 2."
+  },
+  {
     "file": "src/Develop/Units/d2.v1/d2_ShowSmapDiagnostics.c",
     "verdict": "part-of",
     "machine": "ui-d2-scene-checker",
