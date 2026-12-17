@@ -35,7 +35,6 @@ void d2_RunWorkshopBookHud(void*);
 void d2_RunWacheInteriorHud(void*);
 void d2_RunFriedhofSeanceMenu(void*);
 #if defined(REBREW_GOLD)
-void d2_RunCurseContactDialog(char*);
 #endif
 
 /* Saves the current render/scene state, notifies the game of the incoming
@@ -133,11 +132,7 @@ void d2_EnterObjektInterior(void* objMessage)
 		d2_RunContactMenu(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x28a:
-#if defined(REBREW_GOLD)
-		d2_RunCurseContactDialog(*(char**) &d2_InteriorBuilding);
-#else
 		d2_RunFortuneTellerHud(*(void**) &d2_InteriorBuilding);
-#endif
 		break;
 	case 0x27f:
 		d2_RunTheaterInteriorHud(*(void**) &d2_InteriorBuilding);

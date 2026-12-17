@@ -901448,36 +901448,36 @@ symbol = "_sb_LoadBuildingVoiceBanks"
 kind = "FUNCTION"
 ["GOLD.0x005a3c70"]
 size = 100
-updated_by = "rehome"
-updated_at = "2026-12-02T08:06:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c"
-name = "d2_RunFortuneTellerHud"
-symbol = "_d2_RunFortuneTellerHud"
+updated_by = "test"
+updated_at = "2026-12-17T20:33:25+00:00"
+file = "src/Develop/DieGildeAddOn/game/lc_location.c"
+name = "d2_RunKerkerplanHotspot"
+symbol = "_d2_RunKerkerplanHotspot"
 kind = "FUNCTION"
 status = "RELOC"
-similarity = 90.32258
+similarity = 100.0
 
 ["GOLD.0x005a3c70".verification]
-source_hash = "426f7cf2980bb69a7f7c8d17c4c33c0022a2071652671965477db8cadca36ea7"
+source_hash = "0a78beca05df9ef5d160214bd3c7e74b1911852290585e43509b72c4914b7380"
 reference_hash = "044f2a8b526fa655235c10253ec500f95c3e9ac086ec4d7780d8bc54c516576b"
 reference_size = "100"
-headers_hash = "5fa83cc11e13ad8ab3efb3fc166d2b382e5ef452130e90f712f6c1291203809f"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "133e8574509f894f8600646581953724ff79c4f252d8f7bb37ce921c599fb6c7"
+compiler_hash = "4e4af4fd8520e59eed191e81cf4d4432d6fc272d70e84797230fdf47b351c93a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5a3c70"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a3545750d829dc5d4b745508ee3993b575759d98216655efc1126e37a9ca2828"
-aligned_pairs = 28
+input_hash = "a5dd4cb42c18e8a2a21274e3dcc9c400322ce5eb0cd49bdde44850835c127f44"
+aligned_pairs = 31
 target_instructions = 31
 candidate_instructions = 31
-hunks = 3
-similarity = 90.32258
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-17T20:33:25+00:00"
 
 [["GOLD.0x005a3c70".status_history]]
 old_status = "NEAR_MATCHING"
@@ -901518,6 +901518,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x005a3c70".binding_history.replacement]
 
+
 [["GOLD.0x005a3c70".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x5a3c70 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold twin of GOLDTL 0x005e68e0 (same body; Gold-only addresses as VA_ defines), bound on wave-0 as src/Develop/DieGildeAddOn/game/GOLDTL.fcn_005e68e0.c; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -901548,6 +901549,49 @@ measured_at = "2026-10-22T08:36:00+00:00"
 file = "src/Develop/DieGildeAddOn/game/d2_RunFortuneTellerHud.c"
 name = "d2_RunFortuneTellerHud"
 symbol = "_d2_RunFortuneTellerHud"
+kind = "FUNCTION"
+
+[["GOLD.0x005a3c70".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005a3c70 registers ob_KERKERPLAN (0x62c018) and calls d2_RunKerkerplanDialog (GOLD 0x005a3b90), the GOLD twin of GOLDTL 0x005acf90 d2_RunKerkerplanHotspot"
+changed_at = "2026-12-17T20:28:26.133277+00:00"
+counterpart_va = 0
+
+["GOLD.0x005a3c70".binding_history.previous]
+size = 100
+file = "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c"
+name = "d2_RunFortuneTellerHud"
+symbol = "_d2_RunFortuneTellerHud"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 90.32258
+
+["GOLD.0x005a3c70".binding_history.previous.verification]
+source_hash = "426f7cf2980bb69a7f7c8d17c4c33c0022a2071652671965477db8cadca36ea7"
+reference_hash = "044f2a8b526fa655235c10253ec500f95c3e9ac086ec4d7780d8bc54c516576b"
+reference_size = "100"
+headers_hash = "5fa83cc11e13ad8ab3efb3fc166d2b382e5ef452130e90f712f6c1291203809f"
+compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5a3c70"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "a3545750d829dc5d4b745508ee3993b575759d98216655efc1126e37a9ca2828"
+aligned_pairs = 28
+target_instructions = 31
+candidate_instructions = 31
+hunks = 3
+similarity = 90.32258
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:56:32+00:00"
+
+["GOLD.0x005a3c70".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/game/lc_location.c"
+name = "d2_RunKerkerplanHotspot"
+symbol = "_d2_RunKerkerplanHotspot"
 kind = "FUNCTION"
 ["GOLD.0x005a9d10"]
 size = 110
@@ -902101,36 +902145,36 @@ measured_at = "2026-12-12T00:56:28+00:00"
 
 ["GOLD.0x005d9c70"]
 size = 100
-updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c"
-name = "d2_RunCurseContactDialog"
-symbol = "_d2_RunCurseContactDialog"
+updated_by = "test"
+updated_at = "2026-12-17T20:33:36+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c"
+name = "d2_RunFortuneTellerHud"
+symbol = "_d2_RunFortuneTellerHud"
 kind = "FUNCTION"
 status = "RELOC"
-similarity = 90.32258
+similarity = 100.0
 
 ["GOLD.0x005d9c70".verification]
-source_hash = "30dad04edb8896b9d77ee855cbcdc39fc8b30aab526e8663be110666c4c9c486"
+source_hash = "ac96113f2b0ccbe3a4139831d4d8ac69904e27cc7083e4f92d9648d0dd5e9a19"
 reference_hash = "8aab164b8e210f8e4a87cad266ed8243498a075e17856b4944b7d423260024f0"
 reference_size = "100"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "b174690f6e4643270384c64ef4d784dbb8a73ed2fd7b97224d5af8d1a84f222e"
+headers_hash = "3aff13b86d4bbdf0646c89ee5ea00ca9750824b44c2c1e12719983cca8e84014"
+compiler_hash = "4e4af4fd8520e59eed191e81cf4d4432d6fc272d70e84797230fdf47b351c93a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d9c70"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3a2d38a1eee22f51817475091a42c6f3b2e89612142588eaca67e79197ee62ff"
-aligned_pairs = 28
+input_hash = "e5f1a11c69eb912b19cfdf32525c6a4aeac70056d04194f992b3a353b95672ae"
+aligned_pairs = 31
 target_instructions = 31
 candidate_instructions = 31
-hunks = 3
-similarity = 90.32258
+hunks = 0
+similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T03:12:57+00:00"
+measured_at = "2026-12-17T20:33:36+00:00"
 
 [["GOLD.0x005d9c70".binding_history]]
 action = "retire"
@@ -902165,6 +902209,7 @@ measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005d9c70".binding_history.replacement]
 
+
 [["GOLD.0x005d9c70".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x5d9c70 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_005d9c70.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -902195,6 +902240,49 @@ measured_at = "2026-10-22T08:36:01+00:00"
 file = "src/Develop/Unassigned/GOLD.fcn_005d9c70.c"
 name = "fcn_005d9c70"
 symbol = "_fcn_005d9c70"
+kind = "FUNCTION"
+
+[["GOLD.0x005d9c70".binding_history]]
+action = "rebind"
+reason = "GOLD 0x005d9c70 registers contact_FLUCH_WIRKEN (0x62dcf4) and calls GOLD 0x005d8de0 at the same displacement as GOLDTL 0x005e68e0 d2_RunFortuneTellerHud calls d2_RunBlutracheDialog (0x005e5a50); it is the GOLD twin of d2_RunFortuneTellerHud"
+changed_at = "2026-12-17T20:30:26.614765+00:00"
+counterpart_va = 0
+
+["GOLD.0x005d9c70".binding_history.previous]
+size = 100
+file = "src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c"
+name = "d2_RunCurseContactDialog"
+symbol = "_d2_RunCurseContactDialog"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 90.32258
+
+["GOLD.0x005d9c70".binding_history.previous.verification]
+source_hash = "30dad04edb8896b9d77ee855cbcdc39fc8b30aab526e8663be110666c4c9c486"
+reference_hash = "8aab164b8e210f8e4a87cad266ed8243498a075e17856b4944b7d423260024f0"
+reference_size = "100"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "b174690f6e4643270384c64ef4d784dbb8a73ed2fd7b97224d5af8d1a84f222e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5d9c70"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "3a2d38a1eee22f51817475091a42c6f3b2e89612142588eaca67e79197ee62ff"
+aligned_pairs = 28
+target_instructions = 31
+candidate_instructions = 31
+hunks = 3
+similarity = 90.32258
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T03:12:57+00:00"
+
+["GOLD.0x005d9c70".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c"
+name = "d2_RunFortuneTellerHud"
+symbol = "_d2_RunFortuneTellerHud"
 kind = "FUNCTION"
 ["GOLD.0x0042bd60"]
 size = 48

@@ -9,9 +9,8 @@ extern char str_contact_FLUCH_WIRKEN[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
-/* ADDRESS: GOLD 0x5a3c70 */
+/* ADDRESS: GOLD 0x005d9c70 */
 /* ADDRESS: GOLDDETL 0x005c7ba0 */
-/* ADDRESS: GOLD 0x005a3c70 */
 void d2_RunFortuneTellerHud(int a)
 {
 	int x;

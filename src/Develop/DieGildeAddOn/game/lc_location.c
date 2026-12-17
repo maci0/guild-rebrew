@@ -19,9 +19,10 @@ extern char str_empty[];
 
 void d2_ShowStatusBanner(char*);
 
+/* ADDRESS: GOLD 0x005a3c70 */
 /* ADDRESS: GOLDTL 0x005acf90 */
 /* ADDRESS: GOLDDETL 0x00591aa0 */
-void d2_RunKerkerplanHotspot(int a)
+void d2_RunKerkerplanHotspot(int a, void* msg)
 {
 	int x;
 
