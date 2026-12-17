@@ -631509,34 +631509,32 @@ name = "cm_ExAllocCutscene"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExAllocCutscene"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-17T08:09:42+00:00"
-status = "STUB"
-blocker = "Codegen wall, best body 109/190 (NEAR needs 114). Native: [test][hot falls through to join][tail][epilogue+ret][cold 'mov ebx,1; jmp join' at 0x4c9ed7]. Every C shape gives [test][hot][jmp join][cold inline][join] (109) or the inverted [jne hot][cold][jmp][hot] (71). Tried: if/else both polarities, goto cold after return (the 2026-11-24 RELOC file now measures 95/190 under the current toolchain), jump-threaded double tests, for/do-while/while/switch wrappers, duplicated post-allocation tails (no cross-jump, 273-283 bytes). Remaining lever is a block-placement change or assembly evidence"
-blocker_delta = 81
-similarity = 93.103448
+updated_by = "test"
+updated_at = "2026-12-17T08:33:40+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x004c9e20".verification]
-source_hash = "6aefa441807047977df1e3ccac994b169dbb57ef7f541ec260bfd4e11163538d"
+source_hash = "63f1bb84dcf4965d83d933c165d59756e9ff2408b3f7d6ea9d7091fa1d19e2bc"
 reference_hash = "5db6f3a8c84b530710c64d866bcd069b6b60bdf8c9881ae53e14e541a045c888"
 reference_size = "190"
-headers_hash = "63dc2f580c79dcfe3c9d70c2eccd6c557639d1d92ee67befab1c59ea5020df57"
-compiler_hash = "11823b8b00ded9efb721e552d6c29d5511beddf00583b5207badab107a7c1a7d"
+headers_hash = "5a024892b913a39487e4d6a18ef5d8c98f9f42eadc553053a5402115d78f6de1"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c9e20"
 context_hash = ""
 defines = "(none)"
-input_hash = "8074d1acb89b977e0b72ac9fe25c3aac0e4f7fa126a57261df67f558c646d319"
-aligned_pairs = 54
+input_hash = "54222069977ac0c2cc50bf83b641521256482f89705f496f398b9ad1ce57c04d"
+aligned_pairs = 58
 target_instructions = 58
 candidate_instructions = 58
-hunks = 4
-similarity = 93.103448
-status = "STUB"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T03:43:05+00:00"
+measured_at = "2026-12-17T08:33:40+00:00"
 
 [["GOLDTL.0x004c9e20".status_history]]
 old_status = "STUB"
@@ -631621,6 +631619,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-10-29T11:21:26.282674+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004c9e20".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T08:33:40.230647+00:00"
+updated_by = "test"
 ["GOLDTL.0x004ca970"]
 size = 2779
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Moves a character into a building/room/universe, with explicit invalid-room diagnostics. Evidence: 0x4cb094 -> 0x68b108: cm_ExChrGotoBuilding(): Could not find universe...; 0x4cb044 -> 0x68b13c: cm_ExChrGotoBuilding(): invalid room-id (raum==NULL). Gold diagnostic candidates 0x004c9dc0; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
@@ -749559,37 +749563,36 @@ symbol = "_he_EnsureAhmAction0x98"
 kind = "FUNCTION"
 ["GOLD.0x004c9280"]
 size = 190
-updated_by = "blocker"
-updated_at = "2026-12-02T21:34:03+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T08:33:56+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocCutscene"
 symbol = "_cm_ExAllocCutscene"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 93.103448
-blocker = "Shared client cm_ExAllocCutscene body enabled for REBREW_GOLD (190/190 exact size, 54 aligned pairs, 0.931 sim; remaining byte diffs are GOLD-specific data addresses / minor scheduling)"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x004c9280".verification]
-source_hash = "6aefa441807047977df1e3ccac994b169dbb57ef7f541ec260bfd4e11163538d"
+source_hash = "63f1bb84dcf4965d83d933c165d59756e9ff2408b3f7d6ea9d7091fa1d19e2bc"
 reference_hash = "2c836bf6a7bec4f47ef7c20056e55e0787dd6e04b9e6decc7e8e50edafe4f69b"
 reference_size = "190"
-headers_hash = "63dc2f580c79dcfe3c9d70c2eccd6c557639d1d92ee67befab1c59ea5020df57"
-compiler_hash = "e4c740cb4c4673f838eb8e4e8f8ffe3e15d9905a7c07c5039f43dad0701f8e51"
+headers_hash = "5a024892b913a39487e4d6a18ef5d8c98f9f42eadc553053a5402115d78f6de1"
+compiler_hash = "0d8f832990303e1e26742bfe78b10666a031cf1fde085ccf7a03ef60873a9b77"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4c9280"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bffa344e53d3057d2b242a71a28089da0b4a33b45fea28167a6c810d41fd7ba1"
-aligned_pairs = 54
+input_hash = "216bca18c56df275d371ff576f1f4a29cd6480854df465bdfc922e41d02f32df"
+aligned_pairs = 58
 target_instructions = 58
 candidate_instructions = 58
-hunks = 4
-similarity = 93.103448
-status = "STUB"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T03:43:08+00:00"
+measured_at = "2026-12-17T08:33:56+00:00"
 
 [["GOLD.0x004c9280".binding_history]]
 action = "retire"
@@ -749656,6 +749659,12 @@ file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocCutscene"
 symbol = "_cm_ExAllocCutscene"
 kind = "FUNCTION"
+
+[["GOLD.0x004c9280".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T08:33:56.873445+00:00"
+updated_by = "test"
 ["GOLD.0x00435fb0"]
 size = 190
 updated_by = "test"
@@ -1112133,32 +1112142,31 @@ kind = "FUNCTION"
 symbol = "_cm_ExAllocCutscene"
 size = 190
 updated_by = "test"
-updated_at = "2026-12-03T12:38:34+00:00"
-status = "STUB"
-similarity = 96.551724
-blocker = "German row measures STUB with lanes frozen (x61 re-measure, rebrew verify --no-promote); its NEAR_MATCHING verdict from an earlier tree no longer holds"
+updated_at = "2026-12-17T08:33:48+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDDETL.0x004b7600".verification]
-source_hash = "6aefa441807047977df1e3ccac994b169dbb57ef7f541ec260bfd4e11163538d"
+source_hash = "63f1bb84dcf4965d83d933c165d59756e9ff2408b3f7d6ea9d7091fa1d19e2bc"
 reference_hash = "a2aa0cf6e6d0f435923a850bb7e8165100f0681130ac3ac04820b6fa90a7ba23"
 reference_size = "190"
-headers_hash = "63dc2f580c79dcfe3c9d70c2eccd6c557639d1d92ee67befab1c59ea5020df57"
-compiler_hash = "11823b8b00ded9efb721e552d6c29d5511beddf00583b5207badab107a7c1a7d"
+headers_hash = "5a024892b913a39487e4d6a18ef5d8c98f9f42eadc553053a5402115d78f6de1"
+compiler_hash = "415e444f7e102007dd7a05535e619160833199f2feb527003c7a4f08e8220899"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4b7600"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b87c7e9c3478ac02b22878ad95ed197a45acf8c7451405dc5f60a4806a3a821c"
-aligned_pairs = 56
+input_hash = "9be09e936cb3cc9f2b125114b1396279a26cd009f019a1b4cb08b000016e1040"
+aligned_pairs = 58
 target_instructions = 58
 candidate_instructions = 58
-hunks = 2
-similarity = 96.551724
-status = "STUB"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T03:43:12+00:00"
+measured_at = "2026-12-17T08:33:48+00:00"
 
 [["GOLDDETL.0x004b7600".status_history]]
 old_status = "STUB"
@@ -1112170,6 +1112178,12 @@ updated_by = "test"
 old_status = "NEAR_MATCHING"
 new_status = "STUB"
 changed_at = "2026-12-03T12:38:34.178014+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x004b7600".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T08:33:48.607631+00:00"
 updated_by = "test"
 ["GOLDDETL.0x005bb050"]
 file = "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c"

@@ -6066,14 +6066,14 @@ int cm_ExAllocCutscene(int* obj, char* result)
 			*(unsigned char*) (entry + 0x26) |= 0x80;
 		}
 		*(int*) (entry + 0x78) = *(int*) ((char*) obj + 0x14);
-		if (result != 0) {
-			result[0] = 1;
-			result[1] = 9;
-			*(char**) (result + 6) = entry;
-		}
 	}
 	else {
 		ret = 1;
+	}
+	if (entry != 0 && result != 0) {
+		result[0] = 1;
+		result[1] = 9;
+		*(char**) (result + 6) = entry;
 	}
 	if (*(unsigned char*) (entry + 8) == 5) {
 		idx = (unsigned short) gm_LocalPlayerSlot;
