@@ -104536,6 +104536,20 @@
     ]
   },
   {
+    "va": 6210576,
+    "size": 6,
+    "name": "fcn.005ec410",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
     "va": 6210674,
     "size": 37,
     "name": "fcn.005ec472",
@@ -104977,6 +104991,90 @@
     ]
   },
   {
+    "va": 6214719,
+    "size": 13,
+    "name": "fcn.005ed43f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6214732,
+    "size": 6,
+    "name": "fcn.005ed44c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6214738,
+    "size": 13,
+    "name": "fcn.005ed452",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6214751,
+    "size": 6,
+    "name": "fcn.005ed45f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6214757,
+    "size": 13,
+    "name": "fcn.005ed465",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6214770,
+    "size": 6,
+    "name": "fcn.005ed472",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
     "va": 6215847,
     "size": 198,
     "name": "fcn.005ed8a7"
@@ -105025,7 +105123,7 @@
   },
   {
     "va": 6214555,
-    "size": 220,
+    "size": 164,
     "name": "fcn.005ed39b",
     "extent_history": [
       {
@@ -105034,6 +105132,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 220,
+        "new_size": 164,
+        "reason": "Native boundaries from the d3dx8 d3dxmath.obj member layout: c_D3DXPlaneIntersectLine at 0x5ede9b ends with ret 0x10 at 0x5edf3a (162 bytes); D3DXMatrixOrthoOffCenterLH at 0x5ed39b is 164 bytes like the stock member and ends with ret 0x1c at 0x5ed43c. The bytes after each are 13-byte init_ thunks (push 1; call 0x613478; jmp [slot]) and 6-byte jmp [slot] public entries.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:05.289595+00:00"
       }
     ]
   },
@@ -105342,6 +105447,34 @@
     ]
   },
   {
+    "va": 6217533,
+    "size": 13,
+    "name": "fcn.005edf3d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6217546,
+    "size": 6,
+    "name": "fcn.005edf4a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Reviewed missing d3dx8 d3dxmath.obj thunks: each 13-byte entry is an init_ thunk (push 1; call 0x613478; jmp [slot]) and each 6-byte entry a public jmp [slot] entry. Slots follow the stock member operands at table base 0x6ad638: 0x5ec410 Translation (+0x68), 0x5edf3d/0x5edf4a PlaneFromPointNormal (+0x30), 0x5ed43f/0x5ed44c Shadow (+0x6c), 0x5ed452/0x5ed45f Reflect (+0x70), 0x5ed465/0x5ed472 QuaternionToAxisAngle (+0x5c).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:11.930462+00:00"
+      }
+    ]
+  },
+  {
     "va": 6217608,
     "size": 13,
     "name": "fcn.005edf88",
@@ -105406,7 +105539,7 @@
   },
   {
     "va": 6217371,
-    "size": 180,
+    "size": 162,
     "name": "fcn.005ede9b",
     "extent_history": [
       {
@@ -105415,6 +105548,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 180,
+        "new_size": 162,
+        "reason": "Native boundaries from the d3dx8 d3dxmath.obj member layout: c_D3DXPlaneIntersectLine at 0x5ede9b ends with ret 0x10 at 0x5edf3a (162 bytes); D3DXMatrixOrthoOffCenterLH at 0x5ed39b is 164 bytes like the stock member and ends with ret 0x1c at 0x5ed43c. The bytes after each are 13-byte init_ thunks (push 1; call 0x613478; jmp [slot]) and 6-byte jmp [slot] public entries.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:42:05.289595+00:00"
       }
     ]
   },

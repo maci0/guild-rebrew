@@ -85,7 +85,7 @@
 // D3DX8 0x005ed18c n/a _D3DXMatrixOrthoRH@20
 // D3DX8 0x005ed248 116 _D3DXMatrixOrthoLH@20
 // D3DX8 0x005ed2f9 n/a _D3DXMatrixOrthoOffCenterRH@28
-// D3DX8 0x005ed39b n/a _D3DXMatrixOrthoOffCenterRH@28
+// D3DX8 0x005ed39b 164 _D3DXMatrixOrthoOffCenterLH@28
 // D3DX8 0x005ed478 n/a ?c_D3DXQuaternionToAxisAngle@@YGXPBUD3DXQUATERNION@@PAUD3DXVECTOR3@@PAM@Z
 // D3DX8 0x005ed528 n/a ?c_D3DXQuaternionRotationMatrix@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXMATRIX@@@Z
 // D3DX8 0x005ed682 n/a ?c_D3DXQuaternionRotationAxis@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXVECTOR3@@M@Z
@@ -1034,6 +1034,7 @@
 // GOLDDE 0x005cc97e 124 ?c_D3DXMatrixRotationZ@@YGPAUD3DXMATRIX@@PAU1@M@Z
 // GOLDDE 0x005cca1a 258 ?c_D3DXMatrixRotationAxis@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXVECTOR3@@M@Z
 // GOLDDE 0x005ccb2f 226 ?c_D3DXMatrixRotationQuaternion@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXQUATERNION@@@Z
+// GOLDDE 0x005ccd63 148 _D3DXMatrixPerspectiveFovLH@20
 // GOLDDE 0x005ccece 157 ?c_D3DXQuaternionToAxisAngle@@YGXPBUD3DXQUATERNION@@PAUD3DXVECTOR3@@PAM@Z
 // GOLDDE 0x005ccf78 308 ?c_D3DXQuaternionRotationMatrix@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXMATRIX@@@Z
 // GOLDDE 0x005cd0cc 92 ?c_D3DXQuaternionRotationAxis@@YGPAUD3DXQUATERNION@@PAU1@PBUD3DXVECTOR3@@M@Z
@@ -1070,8 +1071,11 @@
 // GOLDDE 0x005cec72 49 ?RemapFaceNeighbors@@YAXIPAIPAK@Z
 // GOLDDE 0x005ced47 83 _D3DXCreateBuffer@8
 // GOLDDE 0x005cef09 95 ?GenerateWedgeList@@YAJPAKKPAH0@Z
+// GOLDDE 0x005cef68 56 ?BFloatsEqual@@YAHMMM@Z
+// GOLDDE 0x005cf084 28 ?SetIndices@DXCrackFVF@@QAEXPAXK@Z
 // GOLDDE 0x005cf0a0 36 ?CbTexCoordSize@DXCrackFVF@@QAEKK@Z
 // GOLDDE 0x005cf436 34 ??_H@YGXPAXIHP6EPAX0@Z@Z
+// GOLDDE 0x005cf499 37 ??0?$CFaceListIter@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@@Z
 // GOLDDE 0x005cf4be 41 ?FindWedge@?$GXTri3Mesh@I$0A@$0?0@@ABEIPAII@Z
 // GOLDDE 0x005cf4e7 52 ?FindWedge@?$GXTri3Mesh@G$00$0PPPP@@@ABEIPAGI@Z
 // GOLDDE 0x005cf51b 248 ?ResizeDynamicArray@@YAHPAPAV?$NeighborInfo@I@@IIPAI@Z
@@ -1096,8 +1100,11 @@
 // GOLDDE 0x005d01a7 220 ?SwapFace@?$GXTri3Mesh@G$00$0PPPP@@@AAEXII@Z
 // GOLDDE 0x005d0283 35 ??0?$CMeshStatus@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@PAV?$NeighborInfo@G@@G@Z
 // GOLDDE 0x005d02a6 23 ??1?$CMeshStatus@G$00$0PPPP@@@QAE@XZ
+// GOLDDE 0x005d02bd 31 ?IFindInitialFace@?$CMeshStatus@I$0A@$0?0@@QAEIXZ
+// GOLDDE 0x005d02dc 41 ?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ
 // GOLDDE 0x005d0305 71 ?Init@?$CIndexQueue@I$0?0@@QAEJXZ
 // GOLDDE 0x005d034c 39 ?BElementPresent@?$CIndexQueue@I$0?0@@QAE_NI@Z
+// GOLDDE 0x005d0373 36 ?InsertElement@?$CIndexQueue@I$0?0@@QAEXI@Z
 // GOLDDE 0x005d0397 72 ?Init@?$CIndexQueue@G$0PPPP@@@QAEJXZ
 // GOLDDE 0x005d03df 40 ?BElementPresent@?$CIndexQueue@G$0PPPP@@@QAE_NG@Z
 // GOLDDE 0x005d0407 38 ?InsertElement@?$CIndexQueue@G$0PPPP@@@QAEXG@Z
@@ -1138,11 +1145,13 @@
 // GOLDDE 0x005d4403 234 ?ReorderFaceData@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAI0@Z
 // GOLDDE 0x005d4541 236 ?Init@?$CMeshStatus@I$0A@$0?0@@QAEJII_N@Z
 // GOLDDE 0x005d462d 101 ?MarkAsProcessed@?$CMeshStatus@I$0A@$0?0@@QAEXI@Z
+// GOLDDE 0x005d4692 216 ?IFindNextFace@?$CMeshStatus@I$0A@$0?0@@QAEII@Z
 // GOLDDE 0x005d476a 252 ?Init@?$CMeshStatus@G$00$0PPPP@@@QAEJGG_N@Z
 // GOLDDE 0x005d4866 123 ?MarkAsProcessed@?$CMeshStatus@G$00$0PPPP@@@QAEXG@Z
 // GOLDDE 0x005d48e1 248 ?IFindNextFace@?$CMeshStatus@G$00$0PPPP@@@QAEGG@Z
 // GOLDDE 0x005d4ba9 627 ?ConvertAdjacencyToPointReps@?$GXTri3Mesh@I$0A@$0?0@@UAGJPBKPAK@Z
 // GOLDDE 0x005d4e1c 1143 ?GenerateAdjacency@?$GXTri3Mesh@I$0A@$0?0@@UAGJMPAK@Z
+// GOLDDE 0x005d5293 299 ?IndexedHeapSort@@YAXPAKPAMK@Z
 // GOLDDE 0x005d53be 195 ?VertexHashAdd@@YAHPAUD3DXVECTOR3@@KPAPAUSVertexHashEntry@@PAU2@KPAK3PAV?$GXTri3Face@I@@33@Z
 // GOLDDE 0x005d57aa 445 ?CloneHelper16@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAV1@@Z
 // GOLDDE 0x005d5967 463 ?CloneHelper32@?$GXTri3Mesh@G$00$0PPPP@@@AAEJPAV?$GXTri3Mesh@I$0A@$0?0@@@Z
@@ -1220,6 +1229,7 @@
 // GOLDDE 0x005ddab0 701 ?TF_SetupTriangle@@YAPAEIIH@Z
 // GOLDDE 0x005ddd6d 76 ??_ETF_Row@@QAEPAXI@Z
 // GOLDDE 0x005dddb9 1140 ?BltTriangle3D@CD3DXBlt@@IAEJXZ
+// GOLDDE 0x005de22d 398 ?BltSame_DXTn@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005de3bb 294 ?c_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z
 // GOLDDE 0x005de512 232 ?c_BoxFilter2D_X8R8G8B8@@YAJPAI0IIII@Z
 // GOLDDE 0x005de5fa 278 ?mmx_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z
@@ -1230,7 +1240,9 @@
 // GOLDDE 0x005decbe 319 ?BltBox2D_R3G3B2@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005dedfd 155 ?BltBox2D_A8@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005dee98 332 ?BltBox2D_A8R3G3B2@CD3DXBlt@@IAEJXZ
+// GOLDDE 0x005defe4 289 ?BltBox2D_X4R4G4B4@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005df105 332 ?BltBox2D_A8L8@CD3DXBlt@@IAEJXZ
+// GOLDDE 0x005df251 319 ?BltBox2D_A4L4@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005df390 312 ?BltSame@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005df4c8 241 ?BltCopy@CD3DXBlt@@IAEJXZ
 // GOLDDE 0x005df5b9 514 ?BltNone@CD3DXBlt@@IAEJXZ
@@ -1246,6 +1258,7 @@
 // GOLDDE 0x005e13c6 22 ?Unlock@CD3DXLockVolume@@QAEJXZ
 // GOLDDE 0x005e13e1 1043 ?Lock@CD3DXLockSurface@@QAEJPAUD3DX_BLT@@PAUIDirect3DSurface8@@PBUtagPALETTEENTRY@@PBUtagRECT@@KK@Z
 // GOLDDE 0x005e17f9 859 ?Lock@CD3DXLockVolume@@QAEJPAUD3DX_BLT@@PAUIDirect3DVolume8@@PBUtagPALETTEENTRY@@PBU_D3DBOX@@KK@Z
+// GOLDDE 0x005e1b6a 759 ?Convert@CD3DXCodec@@IAEPAUD3DXCOLOR@@PAU2@@Z
 // GOLDDE 0x005e1e61 160 ??1CD3DXCodecDXT@@UAE@XZ
 // GOLDDE 0x005e1f01 1018 ?Encode@CD3DXCodecDXT@@UAEXIIPAUD3DXCOLOR@@@Z
 // GOLDDE 0x005e22fb 35 ?F2IBegin@@YAXXZ
@@ -1342,6 +1355,7 @@
 // GOLDDE 0x005e859f 167 ?jpeg_finish_decompress@D3DX@@YAEPAUjpeg_decompress_struct@1@@Z
 // GOLDDE 0x005e8646 99 ?jpeg_read_header@D3DX@@YAHPAUjpeg_decompress_struct@1@E@Z
 // GOLDDE 0x005e86a9 169 ?output_pass_setup@D3DX@@YAEPAUjpeg_decompress_struct@1@@Z
+// GOLDDE 0x005e8752 132 ?jpeg_read_scanlines@D3DX@@YAIPAUjpeg_decompress_struct@1@PAPAEI@Z
 // GOLDDE 0x005e87d6 193 ?jpeg_start_decompress@D3DX@@YAEPAUjpeg_decompress_struct@1@@Z
 // GOLDDE 0x005e8897 142 ?get_soi@D3DX@@YAEPAUjpeg_decompress_struct@1@@Z
 // GOLDDE 0x005e8925 763 ?get_sof@D3DX@@YAEPAUjpeg_decompress_struct@1@EE@Z
@@ -1363,6 +1377,7 @@
 // GOLDDE 0x005e9fe7 151 ?format_message@D3DX@@YAXPAUjpeg_common_struct@1@PAD@Z
 // GOLDDE 0x005ea07e 17 ?reset_error_mgr@D3DX@@YAXPAUjpeg_common_struct@1@@Z
 // GOLDDE 0x005ea08f 76 ?jpeg_std_error@D3DX@@YAPAUjpeg_error_mgr@1@PAU21@@Z
+// GOLDDE 0x005ea162 26 ?png_set_error_fn@D3DX@@YAXPAUpng_struct_def@1@PAXP6AX0PBD@Z3@Z
 // GOLDDE 0x005ea17c 30 ?png_error@D3DX@@YAXPAUpng_struct_def@1@PBD@Z
 // GOLDDE 0x005ea19a 21 ?png_warning@D3DX@@YAXPAUpng_struct_def@1@PBD@Z
 // GOLDDE 0x005ea1f9 259 ?png_create_read_struct@D3DX@@YAPAUpng_struct_def@1@PBDPAXP6AXPAU21@0@Z3@Z
@@ -1617,6 +1632,7 @@
 // GOLDDE 0x005fe8e0 342 ?h2v1_merged_upsample@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAE@Z
 // GOLDDE 0x005fea36 486 ?h2v2_merged_upsample@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAE@Z
 // GOLDDE 0x005fec1c 117 ?jinit_merged_upsampler@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z
+// GOLDDE 0x005fec91 108 ?prescan_quantize@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAE1H@Z
 // GOLDDE 0x005fecfd 824 ?update_box@D3DX@@YAXPAUjpeg_decompress_struct@1@PAUbox@1@@Z
 // GOLDDE 0x005ff035 339 ?median_cut@D3DX@@YAHPAUjpeg_decompress_struct@1@PAUbox@1@HH@Z
 // GOLDDE 0x005ff188 312 ?compute_color@D3DX@@YAXPAUjpeg_decompress_struct@1@PAUbox@1@H@Z
@@ -1670,16 +1686,17 @@
 // GOLDTL 0x005eb31e 25 ??0D3DXVECTOR3@@QAE@MMM@Z
 // GOLDTL 0x005eb344 31 ??_0D3DXVECTOR3@@QAEAAU0@M@Z
 // GOLDTL 0x005eb459 35 ??GD3DXVECTOR3@@QBE?AU0@ABU0@@Z
-// GOLDTL 0x005eb970 n/a _D3DXMatrixMultiplyDispatch
+// GOLDTL 0x005eb970 6 _D3DXMatrixMultiply@12
 // GOLDTL 0x005ebb0d n/a ?LoadTGA@CD3DXImage@@AAEJPBXK@Z
 // GOLDTL 0x005ebbbf n/a ?c_D3DXMatrixTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@@Z
-// GOLDTL 0x005ebea2 n/a _D3DXMatrixInverseDispatch
+// GOLDTL 0x005ebea2 6 _D3DXMatrixInverse@12
 // GOLDTL 0x005ec28a 220 ?LoadPNG@CD3DXImage@@AAEJPBXK@Z
 // GOLDTL 0x005ec366 92 ?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z
 // GOLDTL 0x005ec3f0 32 ??0D3DXPLANE@@QAE@MMMM@Z
+// GOLDTL 0x005ec410 6 _D3DXMatrixTranslation@16
 // GOLDTL 0x005ec416 92 ?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z
 // GOLDTL 0x005ec472 37 ??GD3DXPLANE@@QBE?AU0@XZ
-// GOLDTL 0x005ec4b3 n/a _D3DXMatrixRotationXDispatch
+// GOLDTL 0x005ec4b3 6 _D3DXMatrixRotationX@8
 // GOLDTL 0x005ec7a3 n/a _D3DXMatrixRotationQuaternionDispatch
 // GOLDTL 0x005ec820 n/a ?LoadDDS@CD3DXImage@@AAEJPBXK@Z
 // GOLDTL 0x005ec8d0 6 _D3DXMatrixTransformationDispatch
@@ -1689,6 +1706,12 @@
 // GOLDTL 0x005eca8d 37 ?D3DXVec3Subtract@@YAPAUD3DXVECTOR3@@PAU1@PBU1@1@Z
 // GOLDTL 0x005ecfa7 84 ?D3DXMatrixIdentity@@YAPAUD3DXMATRIX@@PAU1@@Z
 // GOLDTL 0x005ed326 n/a ?TF_SetupTriangle@@YAPAEIIH@Z
+// GOLDTL 0x005ed43f 13 ?init_D3DXMatrixShadow@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z
+// GOLDTL 0x005ed44c 6 _D3DXMatrixShadow@12
+// GOLDTL 0x005ed452 13 ?init_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z
+// GOLDTL 0x005ed45f 6 _D3DXMatrixReflect@8
+// GOLDTL 0x005ed465 13 ?init_D3DXQuaternionToAxisAngle@@YGXPBUD3DXQUATERNION@@PAUD3DXVECTOR3@@PAM@Z
+// GOLDTL 0x005ed472 6 _D3DXQuaternionToAxisAngle@12
 // GOLDTL 0x005ed62f n/a ?BltTriangle3D@CD3DXBlt@@IAEJXZ
 // GOLDTL 0x005ed96d n/a _D3DXQuaternionInverseDispatch
 // GOLDTL 0x005eda34 n/a _D3DXQuaternionLogDispatch
@@ -1697,6 +1720,8 @@
 // GOLDTL 0x005edb8a n/a _D3DXQuaternionSlerpDispatch
 // GOLDTL 0x005eddde n/a _D3DXPlaneNormalizeDispatch
 // GOLDTL 0x005ede93 8 ?mmx_BoxFilter2D_A8R8G8B8@@YAJPAI0IIII@Z
+// GOLDTL 0x005edf3d 13 ?init_D3DXPlaneFromPointNormal@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@1@Z
+// GOLDTL 0x005edf4a 6 _D3DXPlaneFromPointNormal@12
 // GOLDTL 0x005edf50 56 ?c_D3DXPlaneFromPointNormal@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@1@Z
 // GOLDTL 0x005edf88 n/a _D3DXInitializePlaneFromPointsDispatch
 // GOLDTL 0x005edf95 n/a _D3DXPlaneFromPointsDispatch
