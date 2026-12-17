@@ -673947,38 +673947,43 @@ file = "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c"
 symbol = "_d2_UpdateRadioGroup"
 name = "d2_UpdateRadioGroup"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 65.306122
+updated_by = "test"
+updated_at = "2026-12-17T12:21:37+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x00469630".verification]
-source_hash = "c4ba5d8b7ece86dd293a86e58365ce288ad7848294396b7053c358cfbc419c9b"
+source_hash = "2237ce328447cb8e35d663eb9ff255c4a27aa5072b5557abf17066a32c47882a"
 reference_hash = "b69497741924750e2fe532132d05bc9c60989c22697099d7c21ff78182ddf56f"
 reference_size = "587"
-headers_hash = "1d5b1aec890747d9e0400004056d4e81183964512bcb1e30a7cd94e9e1fbc0a9"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "498466741ff5acd3ec22067b5c3cd632b62d9e1f1d7f98014ddb1f5df75c7f28"
+compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x469630"
 context_hash = ""
 defines = "(none)"
-input_hash = "3f2f4d790f6a4a0497021b00649f19444da32ddf1cf23a2addc96f77dd3c9711"
-aligned_pairs = 112
+input_hash = "41e8ca3f4c32edcd8446066b0406814e54e2dddc3e9e3c2b22d16d4ae8270aeb"
+aligned_pairs = 173
 target_instructions = 173
-candidate_instructions = 170
-hunks = 35
-similarity = 65.306122
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:24+00:00"
+candidate_instructions = 173
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T12:21:37+00:00"
 
 [["GOLDTL.0x00469630".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T04:45:40.916422+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00469630".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T12:21:37.565390+00:00"
 updated_by = "test"
 ["GOLDTL.0x0048d6c0"]
 size = 584
@@ -1066841,32 +1066846,39 @@ name = "d2_UpdateRadioGroup"
 kind = "FUNCTION"
 symbol = "_d2_UpdateRadioGroup"
 size = 587
-status = "SIZE_MISMATCH"
-similarity = 65.306122
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-17T12:21:44+00:00"
 
 ["GOLDDETL.0x0045cf50".verification]
-source_hash = "c4ba5d8b7ece86dd293a86e58365ce288ad7848294396b7053c358cfbc419c9b"
+source_hash = "2237ce328447cb8e35d663eb9ff255c4a27aa5072b5557abf17066a32c47882a"
 reference_hash = "590d30e5a126006fa319a234f743866df1b5c3a342d48c15d3bd0fe1ba9fe2f4"
 reference_size = "587"
-headers_hash = "1d5b1aec890747d9e0400004056d4e81183964512bcb1e30a7cd94e9e1fbc0a9"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "498466741ff5acd3ec22067b5c3cd632b62d9e1f1d7f98014ddb1f5df75c7f28"
+compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x45cf50"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "eec16b966cb6de7cc48cd701aa598bbc3930b1cc4a795566b9de154f6913136e"
-aligned_pairs = 112
+input_hash = "8196a5b4cb4e27dad4c97ec1e7731359a9a24fddcf5207c2badaf3c1c8dc570e"
+aligned_pairs = 173
 target_instructions = 173
-candidate_instructions = 170
-hunks = 35
-similarity = 65.306122
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+candidate_instructions = 173
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T12:21:44+00:00"
+
+
+[["GOLDDETL.0x0045cf50".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T12:21:44.514979+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004ad820"]
 file = "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c"
 name = "d2_UpdateRouteMapControlStates"
