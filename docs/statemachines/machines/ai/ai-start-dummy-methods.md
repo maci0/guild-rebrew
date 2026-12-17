@@ -12,6 +12,8 @@ Pick callbacks of the placeholder methods DummyBeruf (2), DummyVergnuegen (3) an
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI dummy methods 2, 3 and 8 (pick)](../../svg/ai/ai-start-dummy-methods.svg)
 
 ```mermaid

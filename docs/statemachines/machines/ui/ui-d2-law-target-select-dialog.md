@@ -12,6 +12,8 @@ Modal picker in the form Gesetze\Auswahl2 that lists up to 16 entity slots tied 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 10 | `flag (esp+0x14)` |
 
+Not yet reviewed by a second reader.
+
 ![Law target select dialog](../../svg/ui/ui-d2-law-target-select-dialog.svg)
 
 ```mermaid

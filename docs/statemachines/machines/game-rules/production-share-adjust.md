@@ -12,6 +12,8 @@ gm_AdjustProductionShare sets the percentage of a workshop's capacity given to o
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 9 | `HP_PROD_NODE.share_adjust_cursor` |
 
+Not yet reviewed by a second reader.
+
 ![Production share adjust](../../svg/game-rules/production-share-adjust.svg)
 
 ```mermaid

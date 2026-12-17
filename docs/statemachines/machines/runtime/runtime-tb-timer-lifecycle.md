@@ -12,6 +12,8 @@ The time base is a Windows multimedia timer. tb_StartTimer raises the timer reso
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 6 | `tb_TimerId` |
 
+Not yet reviewed by a second reader.
+
 ![Time base timer lifecycle](../../svg/runtime/runtime-tb-timer-lifecycle.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ What a client does between leaving the lobby and playing a new network game. It 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 14 | 23 | `position in ls_StartNetworkGame; nt_NetSyncFlags` |
 
+Not yet reviewed by a second reader.
+
 ![ls_StartNetworkGame: client start of a new network game](../../svg/loadsave/ls-start-network-game.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs once per frame while the player controls a combat turn. It shows the turn t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Combat turn frame update](../../svg/ui/ui-d2-combat-turn-frame.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ EmitCrashModuleLine decides for each stack walk candidate whether a symbol line 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 7 | `st[4]` |
 
+Not yet reviewed by a second reader.
+
 ![Crash dump frame line filter](../../svg/runtime/runtime-err-crash-frame-filter.svg)
 
 ```mermaid

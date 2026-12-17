@@ -12,6 +12,8 @@ Modal dialog Panel_Gebaeude_Raum_Erweitern that lists the rooms a production bui
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Room upgrade dialog](../../svg/ui/ui-d2-room-upgrade-dialog.svg)
 
 ```mermaid

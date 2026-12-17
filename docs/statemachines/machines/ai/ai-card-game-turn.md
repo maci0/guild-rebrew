@@ -12,6 +12,8 @@ ai_PlayCardGameTurn plays the swap step for both seats of the tavern card game (
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI card swap in the tavern card game](../../svg/ai/ai-card-game-turn.svg)
 
 ```mermaid

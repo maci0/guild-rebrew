@@ -12,6 +12,8 @@ Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 3 | `ai_ProductionGoodsPlans[i].flags & 0x666` |
 
+Not yet reviewed by a second reader.
+
 ![Goods plan class flags](../../svg/ai/ai-collect-building-goods-plan-class-flags.svg)
 
 ```mermaid

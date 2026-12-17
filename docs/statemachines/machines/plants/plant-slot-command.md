@@ -12,6 +12,8 @@ plt_ExecutePlantSlotCommand applies one plant command record to the plant map of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Plant slot command executor](../../svg/plants/plant-slot-command.svg)
 
 ```mermaid

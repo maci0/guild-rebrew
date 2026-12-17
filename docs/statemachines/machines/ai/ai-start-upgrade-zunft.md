@@ -12,6 +12,8 @@ Pick callback of computer player method 0x39: a guild master looks after the gui
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 23 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x39 Upgrade Zunft (pick)](../../svg/ai/ai-start-upgrade-zunft.svg)
 
 ```mermaid

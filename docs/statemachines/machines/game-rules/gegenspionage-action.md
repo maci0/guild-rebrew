@@ -12,6 +12,8 @@ Gegenspionage (counter espionage) costs 4 points and ends every spying action (t
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gegenspionage action](../../svg/game-rules/gegenspionage-action.svg)
 
 ```mermaid

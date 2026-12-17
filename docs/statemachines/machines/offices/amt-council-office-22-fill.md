@@ -12,6 +12,8 @@ Gives council office 0x22 to the richest owner of a building of category 7 whose
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Council office 0x22 by wealth](../../svg/offices/amt-council-office-22-fill.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Start and stop of the Error unit. The handler counts as started while the panic 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 5 | `err_PanicCallback` |
 
+Not yet reviewed by a second reader.
+
 ![Log and error handler lifecycle](../../svg/runtime/runtime-err-handler-lifecycle.svg)
 
 ```mermaid

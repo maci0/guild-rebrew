@@ -12,6 +12,8 @@ Every dialog is built from a .form file into one of the 0x30 records of d2_Forms
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 8 | `d2_Forms[slot].used` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Form slot](../../svg/ui/ui-d2-form-slot.svg)
 
 ```mermaid

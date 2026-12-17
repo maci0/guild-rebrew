@@ -12,6 +12,8 @@ Confirms placing an entry into a chosen grave slot. The graveyard owner pays not
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Friedhof grave slot dialog](../../svg/ui/ui-d2-friedhof-dialog.svg)
 
 ```mermaid

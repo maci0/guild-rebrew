@@ -12,6 +12,8 @@ Each time a married woman is aged, gm_UpdateEntityPregnancy rolls a fertility va
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 7 | `entity + 0x7c` |
 
+Not yet reviewed by a second reader.
+
 ![Pregnancy and birth](../../svg/game-rules/pregnancy-cycle.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs action kind 0x16. A character trains one talent in a building. Every 30 min
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 9 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Trainieren (skill training) job](../../svg/actions/he-run-trainieren-skill.svg)
 
 ```mermaid

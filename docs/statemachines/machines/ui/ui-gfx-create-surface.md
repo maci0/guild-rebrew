@@ -12,6 +12,8 @@ Allocates a 0x40 byte surface record from a template and gives it pixel storage.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 14 | `flags argument, surf->external (+0x38), surf->ddSurface (+0x20), surf->bpp (+0x14)` |
 
+Not yet reviewed by a second reader.
+
 ![Surface creation by storage flags and pixel format](../../svg/ui/ui-gfx-create-surface.svg)
 
 ```mermaid

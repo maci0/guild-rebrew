@@ -12,6 +12,8 @@ Modal click menu inside a Raeuber (robber) building. Each frame it registers the
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 14 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Raeuber interior HUD loop](../../svg/ui/ui-d2-raeuber-interior-hud.svg)
 
 ```mermaid

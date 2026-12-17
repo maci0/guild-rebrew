@@ -12,6 +12,8 @@ ai_RunResourceMaster is the pass for a Meister in a building of type category 2 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 14 | 28 | `ai_ProductionGoodsPlans[i].flags` |
 
+Not yet reviewed by a second reader.
+
 ![Raw material Meister production pass](../../svg/ai/ai-run-resource-master.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Action kind 0x28: a worker harvests one plant of a building's plant map. he_Star
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 14 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Ernten (harvest) action](../../svg/actions/he-update-ernten.svg)
 
 ```mermaid

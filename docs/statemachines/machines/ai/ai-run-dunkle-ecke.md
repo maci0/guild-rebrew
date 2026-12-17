@@ -12,6 +12,8 @@ Executes method 0x32. In the dark corner of the tavern the character either send
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Dunkle Ecke (shady corner dealings)](../../svg/ai/ai-run-dunkle-ecke.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ A character learns a profession in three daily sessions. Kind 0x5e, HE_BERUFSAUS
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](../../svg/actions/action-level-training.svg)
 
 ```mermaid

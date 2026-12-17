@@ -12,6 +12,8 @@ A cutscene or script can take the camera away from the player by attaching an an
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scripted camera animation](../../svg/engine3d/d3-camera-animation.svg)
 
 ```mermaid

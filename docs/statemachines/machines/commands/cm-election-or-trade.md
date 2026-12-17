@@ -12,6 +12,8 @@ Command 0x53 keeps the evidence offer of a Dunkle Ecke (dark corner, building ty
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Object 0x12c slot commands (command 0x53)](../../svg/commands/cm-election-or-trade.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Entry point of the Stammtisch (regulars' table) of a tavern. It needs the table 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stammtisch (regulars' table) entry](../../svg/ui/ui-d2-stammtisch-open.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Frame loop of the joinery. Same routing as the stonemason menu with the joinery 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 11 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Tischlerei (joinery) interior HUD](../../svg/ui/ui-d2-tischlerei-interior-hud.svg)
 
 ```mermaid

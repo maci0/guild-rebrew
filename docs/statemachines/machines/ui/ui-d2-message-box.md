@@ -12,6 +12,8 @@ Generic modal message box. The flag word picks the form, the frame mask, an opti
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Modal message box](../../svg/ui/ui-d2-message-box.svg)
 
 ```mermaid

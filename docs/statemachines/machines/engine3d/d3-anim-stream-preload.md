@@ -12,6 +12,8 @@ Helpers that make sure a .baf animation stream is in the animation cache and att
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Animation stream preload and attach](../../svg/engine3d/d3-anim-stream-preload.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Gold only. The byte at 0x00633450 says whether the scene is drawn through the Di
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `*(unsigned char*) 0x00633450` |
 
+Not yet reviewed by a second reader.
+
 ![Gold hardware rendering switch](../../svg/engine3d/d3-gold-hardware-rendering.svg)
 
 ```mermaid

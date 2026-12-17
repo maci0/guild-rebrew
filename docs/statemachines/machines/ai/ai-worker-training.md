@@ -12,6 +12,8 @@ A workshop master decides once per round whether its idle workers should train. 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 15 | `meister->f_1c8 & 4, worker->f_1b4 & 0x10` |
 
+Not yet reviewed by a second reader.
+
 ![Meister sends workers to training](../../svg/ai/ai-worker-training.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal list of network save games from gamedata/network. A left click on a used s
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Load network game dialog](../../svg/ui/ui-d2-load-network-game-dialog.svg)
 
 ```mermaid

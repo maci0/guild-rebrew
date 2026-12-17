@@ -12,6 +12,8 @@ msx_OverrideMusicTrack replaces the background music with a fixed track or ducks
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 8 | `msx_MusicOverrideActive` |
 
+Not yet reviewed by a second reader.
+
 ![Music override for cutscenes](../../svg/audio/music-override.svg)
 
 ```mermaid

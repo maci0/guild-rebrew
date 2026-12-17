@@ -12,6 +12,8 @@ Action kind 0x10. Repairs one object in steps: while the object's condition byte
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Objekt Reparatur (object repair) action](../../svg/actions/action-objekt-reparatur.svg)
 
 ```mermaid

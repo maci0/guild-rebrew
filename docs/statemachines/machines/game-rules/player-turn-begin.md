@@ -12,6 +12,8 @@ gm_BeginPlayerTurn runs once when a new round starts for the local player. It fa
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 14 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![Player turn begin sequence](../../svg/game-rules/player-turn-begin.svg)
 
 ```mermaid

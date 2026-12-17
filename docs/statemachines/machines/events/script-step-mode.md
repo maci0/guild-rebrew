@@ -12,6 +12,8 @@ Each script has a step mode at +0xc84 that sets its pace. Normal (0) runs one st
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `script +0xc84` |
 
+Not yet reviewed by a second reader.
+
 ![Script step mode](../../svg/events/script-step-mode.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Bit 0 of the character flag word at +0x1b4 (the bit he_SetEntityScriptFlag write
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 14 | `*(unsigned int*)(character + 0x1b4) & 1` |
 
+Not yet reviewed by a second reader.
+
 ![Character flag +0x1b4 bit 0: master active, assistant idling](../../svg/game-rules/character-script-flag.svg)
 
 ```mermaid

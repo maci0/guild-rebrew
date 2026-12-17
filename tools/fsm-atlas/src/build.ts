@@ -1,7 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ATLAS, ROOT, loadLedger, loadMachines } from "./cli";
-import { type CoverageReport, computeCoverage, coverageMarkdown, coverageSvg } from "./coverage";
+import { type CoverageReport, computeCoverage, coverageMarkdown, coverageSvg, isHub, loadReviewed } from "./coverage";
 import { atlasSvg, functionsMarkdown, glossaryMarkdown, indexMarkdown, machineMarkdown, questionsMarkdown, sliceMarkdown } from "./docs";
 import { scan } from "./scan";
 import type { Machine } from "./schema";
@@ -157,6 +157,7 @@ async function buildSite(machines: Machine[], svgs: Map<string, string>, report:
   mkdirSync(join(dist, "fonts"), { recursive: true });
   for (const [src, dst] of fontFiles) cpSync(join(mods, src), join(dist, "fonts", dst));
   cpSync(join(site, "banner.jpg"), join(dist, "banner.jpg"));
+  const reviewed = loadReviewed();
   const index = machines.map((m) => ({
     id: m.id,
     title: m.title,
@@ -168,6 +169,7 @@ async function buildSite(machines: Machine[], svgs: Map<string, string>, report:
     states: m.states.length,
     transitions: m.transitions.length,
     native: m.sources.some((s) => s.basis === "native"),
+    reviewed: isHub(m.id) ? null : reviewed.has(m.id),
     functions: m.sources.map((s) => s.function),
   }));
   writeFileSync(join(dist, "data/index.json"), JSON.stringify(index));

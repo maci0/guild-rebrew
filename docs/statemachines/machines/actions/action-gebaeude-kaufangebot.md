@@ -12,6 +12,8 @@ Handles an offer of the amount at +0xb0 by the bidder (+0xb4) for the building a
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](../../svg/actions/action-gebaeude-kaufangebot.svg)
 
 ```mermaid

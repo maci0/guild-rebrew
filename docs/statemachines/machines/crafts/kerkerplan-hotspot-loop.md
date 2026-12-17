@@ -12,6 +12,8 @@ d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Ke
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kerkerplan (dungeon plan) hotspot loop](../../svg/crafts/kerkerplan-hotspot-loop.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The sample bank editor functions keep one bank description in sbs_BankManager an
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 14 | `sbs_BankManager, sbs_BankCount` |
 
+Not yet reviewed by a second reader.
+
 ![Sample bank description and unsaved edit counter](../../svg/runtime/runtime-sbs-bank-edits.svg)
 
 ```mermaid

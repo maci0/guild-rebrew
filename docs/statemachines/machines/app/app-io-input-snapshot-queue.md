@@ -12,6 +12,8 @@ A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Queued mouse snapshots](../../svg/app/app-io-input-snapshot-queue.svg)
 
 ```mermaid

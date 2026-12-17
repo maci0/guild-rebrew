@@ -12,6 +12,8 @@ Every 2D surface must be locked before its pixels are read or written and unlock
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 7 | `surface->ready` |
 
+Not yet reviewed by a second reader.
+
 ![UI surface lock state](../../svg/ui/ui-d2-surface-lock.svg)
 
 ```mermaid

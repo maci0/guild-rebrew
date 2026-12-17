@@ -12,6 +12,8 @@ Card of one lover of the player with two buttons: end the affair, or send the lo
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Geliebte (lover) detail dialog](../../svg/ui/ui-d2-geliebte-detail-dialog.svg)
 
 ```mermaid

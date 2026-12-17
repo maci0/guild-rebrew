@@ -12,6 +12,8 @@ Book dialog Personalbuch (staff book) of a workshop. It shows a manager gauge an
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 57 | `window 2 action button (stack handles at esp+0x20, esp+0x38, esp+0x44) and sel` |
 
+Not yet reviewed by a second reader.
+
 ![Personalbuch dialog](../../svg/ui/ui-d2-personalbuch-dialog.svg)
 
 ```mermaid

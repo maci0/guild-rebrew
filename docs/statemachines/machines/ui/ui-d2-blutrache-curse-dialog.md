@@ -12,6 +12,8 @@ Fortune teller order (form Locations\zigeuner\blutrache): pick a target person, 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner Blutrache (curse) dialog](../../svg/ui/ui-d2-blutrache-curse-dialog.svg)
 
 ```mermaid

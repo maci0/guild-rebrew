@@ -12,6 +12,8 @@ A character can pull an attached model, referenced by the record at +0x124. The 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Attached model follow (cart)](../../svg/characters/ch-attached-model-follow.svg)
 
 ```mermaid

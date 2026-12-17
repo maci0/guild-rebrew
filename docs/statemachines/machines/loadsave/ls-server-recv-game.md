@@ -12,6 +12,8 @@ The server parses the savegame the host uploaded into srv_DownloadState. It read
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 14 | 23 | `position in srv_RecvGame` |
 
+Not yet reviewed by a second reader.
+
 ![srv_RecvGame: server loads the uploaded savegame](../../svg/loadsave/ls-server-recv-game.svg)
 
 ```mermaid

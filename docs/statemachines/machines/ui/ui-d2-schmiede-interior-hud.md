@@ -12,6 +12,8 @@ Modal click menu inside the Schmiede (smithy). With d2_SelectedEntityUiFlags bit
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Schmiede interior menu loop](../../svg/ui/ui-d2-schmiede-interior-hud.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Life of one of the 32 decorative animals in the city view (dogs, cats, cows, she
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 7 | `gm_AmbientAnimals[i].objekt, .done` |
 
+Not yet reviewed by a second reader.
+
 ![Ambient animal slot](../../svg/game-rules/ambient-animal-slot.svg)
 
 ```mermaid

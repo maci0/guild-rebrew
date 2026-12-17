@@ -12,6 +12,8 @@ Decides once per frame whether the cannon of the Kanone screen fires. A shot nee
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 7 | `cannon->f_7c` |
 
+Not yet reviewed by a second reader.
+
 ![Kanone (cannon) fire trigger](../../svg/ui/ui-d2-kanone-fire-input.svg)
 
 ```mermaid

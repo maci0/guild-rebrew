@@ -12,6 +12,8 @@ How a 3D scene object leaves the scene tree. Bit 1 of flags0 marks an object tha
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 6 | `object->flags0 bit 1` |
 
+Not yet reviewed by a second reader.
+
 ![Scene object unlink and teardown](../../svg/engine3d/d3-object-teardown.svg)
 
 ```mermaid

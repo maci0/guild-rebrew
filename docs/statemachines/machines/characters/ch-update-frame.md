@@ -12,6 +12,8 @@ One ch_Update call per game frame. It stamps the update time, refreshes the path
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 11 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character update pass (ch_Update)](../../svg/characters/ch-update-frame.svg)
 
 ```mermaid

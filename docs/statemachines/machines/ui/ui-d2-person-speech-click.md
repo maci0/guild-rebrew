@@ -12,6 +12,8 @@ When the player clicks a person in the street, that person says something: a hin
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 32 |  |
 
+Not yet reviewed by a second reader.
+
 ![What a clicked person says](../../svg/ui/ui-d2-person-speech-click.svg)
 
 ```mermaid

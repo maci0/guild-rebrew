@@ -12,6 +12,8 @@ Pick callback of computer player method 0x12: upgrade the residence (Wohnsitz). 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x12 Wohnsitz upgraden (Credits)](../../svg/ai/ai-method-wohnsitz-upgraden.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Computer player method 0x1d: use an object that gives action points (APS). The p
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x1d UseObject (APS)](../../svg/ai/ai-method-use-object-aps.svg)
 
 ```mermaid

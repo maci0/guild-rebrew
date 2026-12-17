@@ -12,6 +12,8 @@ GoldTL only variant of the history wizard. The radio list selects a mission slot
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 8 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mission start menu](../../svg/ui/ui-d2-choose-history-menu.svg)
 
 ```mermaid

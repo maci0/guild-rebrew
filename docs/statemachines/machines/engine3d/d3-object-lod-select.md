@@ -12,6 +12,8 @@ d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag b
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Object LOD page selection](../../svg/engine3d/d3-object-lod-select.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Writes a savegame file block by block in a fixed order. Any failing block closes
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 27 | 51 | `position in ls_SaveGame` |
 
+Not yet reviewed by a second reader.
+
 ![ls_SaveGame write sequence](../../svg/loadsave/ls-save-game.svg)
 
 ```mermaid

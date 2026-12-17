@@ -12,6 +12,8 @@ rd_ConnectBuildingToSupermap draws a path from a new building to the city's walk
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Connect building to the city path map](../../svg/characters/rd-connect-building-to-supermap.svg)
 
 ```mermaid

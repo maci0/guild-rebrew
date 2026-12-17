@@ -12,6 +12,8 @@ Click routing for the three action buttons of the selection info panel: the top 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 13 | `d2_CurrentElementId` |
 
+Not yet reviewed by a second reader.
+
 ![Selection info panel buttons](../../svg/ui/ui-d2-selection-panel-buttons.svg)
 
 ```mermaid

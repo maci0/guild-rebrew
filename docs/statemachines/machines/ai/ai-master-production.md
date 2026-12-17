@@ -12,6 +12,8 @@ One production planning pass of an AI Meister (workshop master), run from ai_Eva
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 17 | 33 | `ai_ProductionGoodsPlans[i].flags` |
 
+Not yet reviewed by a second reader.
+
 ![Meister production planning pass](../../svg/ai/ai-master-production.svg)
 
 ```mermaid

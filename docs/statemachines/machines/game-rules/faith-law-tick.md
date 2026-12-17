@@ -12,6 +12,8 @@ gm_ApplyFaithLaw enforces law 2, the law on religion, every fourth game year. Wi
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Faith law tick](../../svg/game-rules/faith-law-tick.svg)
 
 ```mermaid

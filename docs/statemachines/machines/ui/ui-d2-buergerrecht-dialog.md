@@ -12,6 +12,8 @@ Town hall dialog that sells the Buergerrecht (citizenship) for 0x3e80. Any butto
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Buergerrecht purchase dialog](../../svg/ui/ui-d2-buergerrecht-dialog.svg)
 
 ```mermaid

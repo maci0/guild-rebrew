@@ -12,6 +12,8 @@ Byte +0x110 of a character counts the remaining steps of a short glide to the ta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Step to target position counter](../../svg/characters/ch-step-to-target.svg)
 
 ```mermaid

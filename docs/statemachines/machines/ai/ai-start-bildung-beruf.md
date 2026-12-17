@@ -12,6 +12,8 @@ Pick callback of computer player method 5: education for the profession (Beruf).
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 5 Bildung (Beruf) (pick)](../../svg/ai/ai-start-bildung-beruf.svg)
 
 ```mermaid

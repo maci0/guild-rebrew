@@ -12,6 +12,8 @@ Playback of the keyframe path attached to a scene object at object+0x1d0 (record
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `state+0x2d, state+0x34` |
 
+Not yet reviewed by a second reader.
+
 ![Object path animation playback](../../svg/engine3d/d3-path-anim-playback.svg)
 
 ```mermaid

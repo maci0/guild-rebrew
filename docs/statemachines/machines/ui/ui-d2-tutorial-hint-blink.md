@@ -12,6 +12,8 @@ While a lesson waits for the player in state 4, a small hint box appears after t
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d2_TutorialState[10]` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial hint box blink](../../svg/ui/ui-d2-tutorial-hint-blink.svg)
 
 ```mermaid

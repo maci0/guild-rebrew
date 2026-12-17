@@ -12,6 +12,8 @@ Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![Frame loop key dispatch](../../svg/app/app-frame-hotkeys.svg)
 
 ```mermaid

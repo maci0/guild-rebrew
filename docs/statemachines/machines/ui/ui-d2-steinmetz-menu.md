@@ -12,6 +12,8 @@ Frame loop of the stonemason workshop. Opens the purchase contact panel every fr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 11 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Steinmetz (stonemason) menu](../../svg/ui/ui-d2-steinmetz-menu.svg)
 
 ```mermaid

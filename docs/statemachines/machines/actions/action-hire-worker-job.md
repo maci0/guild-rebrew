@@ -12,6 +12,8 @@ Runs action kind 6, which hires workers into the building at +0x10. Twelve count
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 20 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Hire worker (kind 6) action](../../svg/actions/action-hire-worker-job.svg)
 
 ```mermaid

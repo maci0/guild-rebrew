@@ -12,6 +12,8 @@ Up to 8 raiders walk to an ambush point named at +0xac and wait there. Each wait
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 12 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Ueberfall (highway ambush) action (kind 0x48)](../../svg/actions/he-run-ueberfall.svg)
 
 ```mermaid

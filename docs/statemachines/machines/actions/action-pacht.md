@@ -12,6 +12,8 @@ Action kind 103 (0x67). One day after creation it announces a building for Pacht
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Pacht (lease auction) announcement action](../../svg/actions/action-pacht.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Radio list with five difficulty levels. Accept stores the selected level in gm_D
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![New game: difficulty menu](../../svg/ui/ui-d2-choose-intro-menu.svg)
 
 ```mermaid

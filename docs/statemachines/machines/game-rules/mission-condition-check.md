@@ -12,6 +12,8 @@ gm_CheckMissionCondition decides whether one victory condition of a mission is f
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 55 | `request.op` |
 
+Not yet reviewed by a second reader.
+
 ![Mission condition check](../../svg/game-rules/mission-condition-check.svg)
 
 ```mermaid

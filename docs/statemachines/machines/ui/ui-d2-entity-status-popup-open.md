@@ -12,6 +12,8 @@ Shows a small floating window over a character in the 3D view with a skill bar a
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Entity status popup slot](../../svg/ui/ui-d2-entity-status-popup-open.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Executes method 0x17: the character orders a sabotage of a rival's building. Act
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Sabotieren (sabotage a building)](../../svg/ai/ai-run-sabotieren.svg)
 
 ```mermaid

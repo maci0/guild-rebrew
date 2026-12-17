@@ -12,6 +12,8 @@ One-shot action. A worker whose relation to the employer is -26 or worse leaves 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Worker quits action (kind 0x33, HE_PERSONAL_KUENDIGEN)](../../svg/actions/he-run-worker-quit-action.svg)
 
 ```mermaid

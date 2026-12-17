@@ -12,6 +12,8 @@ gm_StartFilteredEntitySearch reads arg_count tagged arguments. Each tag selects 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 9 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building filter tag dispatcher](../../svg/game-core/gm-gebaeude-filter-args.svg)
 
 ```mermaid

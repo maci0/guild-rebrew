@@ -12,6 +12,8 @@ One 0x54 byte entry of the 2D resource table d2_FileObjTable. d2_GetResourceData
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 13 | `d2_FileObjTable[i].data (+0x34), d2_ResourceCacheBytes` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![2D resource cache entry](../../svg/ui/ui-d2-resource-cache.svg)
 
 ```mermaid

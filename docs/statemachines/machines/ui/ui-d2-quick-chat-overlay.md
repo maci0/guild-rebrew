@@ -12,6 +12,8 @@ Shows the most recent chat line in a small box for 0x23a ticks after it arrived,
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_QuickChatFormId` |
 
+Not yet reviewed by a second reader.
+
 ![Quick chat line overlay](../../svg/ui/ui-d2-quick-chat-overlay.svg)
 
 ```mermaid

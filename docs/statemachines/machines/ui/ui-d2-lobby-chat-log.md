@@ -12,6 +12,8 @@ The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 r
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 11 | `lb_ChatLogCount` |
 
+Not yet reviewed by a second reader.
+
 ![Network lobby chat log ring](../../svg/ui/ui-d2-lobby-chat-log.svg)
 
 ```mermaid

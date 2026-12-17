@@ -12,6 +12,8 @@ Pick callback of computer player method 0x41: use the secret room of the residen
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x41 Secret Room (pick)](../../svg/ai/ai-start-secret-room.svg)
 
 ```mermaid

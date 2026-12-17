@@ -12,6 +12,8 @@ Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 35 | `((HE_ACTION_RECORD*) e)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Razzia (raid on a building) action](../../svg/actions/action-razzia.svg)
 
 ```mermaid

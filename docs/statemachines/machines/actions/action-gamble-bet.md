@@ -12,6 +12,8 @@ A player has put money into a venture and now learns the result. Kind 0x56 (86),
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)](../../svg/actions/action-gamble-bet.svg)
 
 ```mermaid

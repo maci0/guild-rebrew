@@ -12,6 +12,8 @@ Life of one event deal record (stride 0xa4, 256 records). Each call of he_TickEv
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 3 | `deal.countdown` |
 
+Not yet reviewed by a second reader.
+
 ![Event deal countdown](../../svg/actions/he-tick-event-deals.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal dialog (form Locations\Friedhof\Seance) with three seance levels costing 4
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Seance price dialog](../../svg/ui/ui-d2-seance-price-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ GOLD edition only. dd_EnumDevicesCallback is called once per Direct3D device. It
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 2 | 8 | `dd_DeviceCount` |
 
+Not yet reviewed by a second reader.
+
 ![GOLD Direct3D device list callback](../../svg/runtime/runtime-dd-device-enum.svg)
 
 ```mermaid

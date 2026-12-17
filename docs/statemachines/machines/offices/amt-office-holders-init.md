@@ -12,6 +12,8 @@ Creates the first generation of the town's 30 city office holders when a new gam
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Starting office holders of a new game](../../svg/offices/amt-office-holders-init.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Turns the two scroll arrow buttons of a list window and the mouse wheel into scr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 3 | 8 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Scroll arrows and mouse wheel](../../svg/ui/ui-d2-window-scroll-input.svg)
 
 ```mermaid

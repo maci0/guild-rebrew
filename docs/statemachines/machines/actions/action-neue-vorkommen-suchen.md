@@ -4,13 +4,15 @@ Generated from [`data/actions/action-neue-vorkommen-suchen.json`](../../data/act
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Action kind 0xa. Shows the popup Misc\EventMessagebox with a placeholder text ("HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!") naming the found resource (+0xac) and waits for the dismiss button.
+Action kind 0xa. Shows the popup Misc\EventMessagebox with a placeholder text ("HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!"), passing the integer (+0xac) * 2 + 0x9a8 for %s, and waits for the dismiss button.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-neue-vorkommen-suchen)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
+
+Not yet reviewed by a second reader.
 
 ![Neue Vorkommen suchen (new deposit found) message](../../svg/actions/action-neue-vorkommen-suchen.svg)
 
@@ -44,7 +46,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Open popup | tick |  | 1 Wait for dismiss | The player is shown the message that a deposit of the named resource was found. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunNeueVorkommenSuchen.c:26` |
-| 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | Falls through into the -1 / -2 case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen.c:37` |
+| 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen.c:37` |
 | 2 | 1 Wait for dismiss | tick |  | 1 Wait for dismiss | The player has not dismissed the message yet, so it stays open. |  |  | `he_RunNeueVorkommenSuchen.c:29` |
 | 3 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen.c:34` |
 | 4 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen.c:34` |

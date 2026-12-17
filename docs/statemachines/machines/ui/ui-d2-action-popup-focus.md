@@ -12,6 +12,8 @@ Up to 16 action popups (event notices, tutorial pages and similar) sit as button
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 5 | `tp_d2_ActiveHudSlot` |
 
+Not yet reviewed by a second reader.
+
 ![Action popup focus](../../svg/ui/ui-d2-action-popup-focus.svg)
 
 ```mermaid

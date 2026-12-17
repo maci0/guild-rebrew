@@ -12,6 +12,8 @@ The player is asked to put 5 percent of the house's wealth into a venture. Kind 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 13 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)](../../svg/actions/action-meisterpruefung-exam.svg)
 
 ```mermaid

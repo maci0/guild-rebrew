@@ -12,6 +12,8 @@ The hosting machine checks that all participants of a planned cutscene can atten
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 7 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Attendance check before a cutscene](../../svg/cutscenes/cut-cutscene-ready.svg)
 
 ```mermaid

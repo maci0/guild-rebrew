@@ -12,6 +12,8 @@ Runs action kind 0x12, which grows an object of a building (id at +0xac) step by
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 13 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Build storage slots in a building (kind 0x12)](../../svg/actions/action-building-expansion.svg)
 
 ```mermaid

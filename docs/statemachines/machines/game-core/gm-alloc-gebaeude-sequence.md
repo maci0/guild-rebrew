@@ -12,6 +12,8 @@ Steps gm_AllocGebaeude runs on a free building record: common defaults, on the c
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![gm_AllocGebaeude setup sequence](../../svg/game-core/gm-alloc-gebaeude-sequence.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x15 Betrieb upgraden (Credits) (pick)](../../svg/ai/ai-start-betrieb-upgraden.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Flag 0x1 of the character flag word marks a small offset (+0x54, +0x58, +0x5c) t
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Pending separation offset](../../svg/characters/ch-pending-position.svg)
 
 ```mermaid

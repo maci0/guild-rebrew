@@ -12,6 +12,8 @@ Kind 0x9f, registered by he_RegisterZigeunerHandlers. The create handler writes 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 1 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Action 0x9f Zigeuner 24 hour marker](../../svg/actions/action-0x9f-zigeuner-cooldown.svg)
 
 ```mermaid

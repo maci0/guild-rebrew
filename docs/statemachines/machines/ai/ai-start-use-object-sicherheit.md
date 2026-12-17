@@ -12,6 +12,8 @@ Pick callback of computer player method 0x22: use an object that gives safety (S
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x22 UseObject (Sicherheit) (pick)](../../svg/ai/ai-start-use-object-sicherheit.svg)
 
 ```mermaid

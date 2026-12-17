@@ -12,6 +12,8 @@ Modal dialog of a Stammtisch (regulars' table in the Wirtshaus) with up to four 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 16 | `state (stack local, recomputed each frame)` |
 
+Not yet reviewed by a second reader.
+
 ![Player Stammtisch dialog](../../svg/ui/ui-d2-player-stammtisch-dialog.svg)
 
 ```mermaid

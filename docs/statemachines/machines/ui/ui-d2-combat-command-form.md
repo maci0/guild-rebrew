@@ -12,6 +12,8 @@ The small command form (Cutscenes combat_cmd) that appears next to a combat unit
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_CombatCommandFormId` |
 
+Not yet reviewed by a second reader.
+
 ![Combat command popup form](../../svg/ui/ui-d2-combat-command-form.svg)
 
 ```mermaid

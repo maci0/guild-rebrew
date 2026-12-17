@@ -12,6 +12,8 @@ Action kind 125. Announces an audit of the city's offices to all player houses, 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 16 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Office audit event (action 125)](../../svg/actions/action-office-audit.svg)
 
 ```mermaid

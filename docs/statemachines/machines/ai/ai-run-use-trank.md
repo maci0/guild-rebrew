@@ -12,6 +12,8 @@ Run callback of computer player method 0x24. It finds the item in the inventory,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x24 Use Trank (run)](../../svg/ai/ai-run-use-trank.svg)
 
 ```mermaid

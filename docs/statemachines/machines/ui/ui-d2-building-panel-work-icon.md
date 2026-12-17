@@ -12,6 +12,8 @@ The work marker (element 0x4ff) on the building info panel shows that the select
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_InfoPanelSlotIconIds[0]` |
 
+Not yet reviewed by a second reader.
+
 ![Building panel work icon](../../svg/ui/ui-d2-building-panel-work-icon.svg)
 
 ```mermaid

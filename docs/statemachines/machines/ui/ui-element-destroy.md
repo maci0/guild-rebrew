@@ -12,6 +12,8 @@ Releases one GUI control slot. The control kind selects a kind specific teardown
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 11 | `d2_Controls[id].kind (control +0x20), d2_Controls[id].value_004 (in use)` |
 
+Not yet reviewed by a second reader.
+
 ![GUI element destroy by control kind](../../svg/ui/ui-element-destroy.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The te
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 24 | 45 |  |
 
+Not yet reviewed by a second reader.
+
 ![Text formatting directives (io_FormatTextBuffer)](../../svg/app/app-io-format-text-directives.svg)
 
 ```mermaid

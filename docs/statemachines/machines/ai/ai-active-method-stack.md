@@ -12,6 +12,8 @@ A small global stack of method ids (ai_ActiveMethodStack with ai_ActiveMethodCou
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `ai_ActiveMethodCount` |
 
+Not yet reviewed by a second reader.
+
 ![Active method stack](../../svg/ai/ai-active-method-stack.svg)
 
 ```mermaid

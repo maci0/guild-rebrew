@@ -12,6 +12,8 @@ Field +0x44 of an ai_ProductionGoodsPlans record holds how many units of that go
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 5 | `ai_ProductionGoodsPlans[i].unk_44` |
 
+Not yet reviewed by a second reader.
+
 ![Goods plan sell quantity (+0x44)](../../svg/ai/ai-meister-trade-sell-quantity.svg)
 
 ```mermaid

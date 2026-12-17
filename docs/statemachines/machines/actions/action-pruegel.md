@@ -12,6 +12,8 @@ Runs action kind 0x1a, Pruegel (pay a thug to beat up a person). The record wait
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 11 | 42 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Pruegel (hired beating) action](../../svg/actions/action-pruegel.svg)
 
 ```mermaid

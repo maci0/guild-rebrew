@@ -12,6 +12,8 @@ Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remem
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `meister+0x1b4 bit 0x100` |
 
+Not yet reviewed by a second reader.
+
 ![Meister product reset latch (bit 0x100)](../../svg/ai/ai-meister-building-update-hour-latch.svg)
 
 ```mermaid

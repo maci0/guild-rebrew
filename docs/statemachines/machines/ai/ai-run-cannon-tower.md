@@ -12,6 +12,8 @@ Executes method 0x42: the character fires its cannon tower at a building.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Kanonenturm (fire cannon tower)](../../svg/ai/ai-run-cannon-tower.svg)
 
 ```mermaid

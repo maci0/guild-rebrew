@@ -12,6 +12,8 @@ Life of an emitter made by d3_CreateParticleEmitter. The first settings word pic
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 6 | 12 | `emitter+0xd4, emitter+0xd5` |
 
+Not yet reviewed by a second reader.
+
 ![Particle emitter lifecycle](../../svg/engine3d/d3-particle-emitter-lifecycle.svg)
 
 ```mermaid

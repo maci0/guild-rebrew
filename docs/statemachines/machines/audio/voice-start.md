@@ -12,6 +12,8 @@ sb_StartVoice makes sure the sample payload is loaded, picks the variation, sele
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![sb_StartVoice start sequence](../../svg/audio/voice-start.svg)
 
 ```mermaid

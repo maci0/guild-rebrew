@@ -12,6 +12,8 @@ One full screen backdrop picture (main menu, loading screen, credits, lobby, rou
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_BackdropSurface` |
 
+Not yet reviewed by a second reader.
+
 ![Full screen backdrop picture](../../svg/ui/ui-d2-backdrop-resource.svg)
 
 ```mermaid

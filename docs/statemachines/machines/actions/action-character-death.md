@@ -12,6 +12,8 @@ Runs the death of an entity (+0xac), kind 0x72, created by he_AllocKillPlayer. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 12 | 34 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Character death (kind 0x72)](../../svg/actions/action-character-death.svg)
 
 ```mermaid

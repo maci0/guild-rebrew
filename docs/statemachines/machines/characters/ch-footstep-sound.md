@@ -12,6 +12,8 @@ ch_PlayFootstepSound plays one surface sample when the walk animation enters fra
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Footstep sound latch](../../svg/characters/ch-footstep-sound.svg)
 
 ```mermaid

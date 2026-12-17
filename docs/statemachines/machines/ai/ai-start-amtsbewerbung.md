@@ -12,6 +12,8 @@ Pick callback of computer player method 0xa: apply for an office (Amtsbewerbung)
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0xa Amtsbewerbung (pick)](../../svg/ai/ai-start-amtsbewerbung.svg)
 
 ```mermaid

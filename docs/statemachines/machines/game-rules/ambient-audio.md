@@ -12,6 +12,8 @@ gm_UpdateAmbientAudio runs every frame. In the city view it plays season depende
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 13 | `gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice` |
 
+Not yet reviewed by a second reader.
+
 ![Outdoor ambient sound](../../svg/game-rules/ambient-audio.svg)
 
 ```mermaid

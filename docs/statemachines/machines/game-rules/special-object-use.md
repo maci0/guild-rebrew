@@ -12,6 +12,8 @@ Runs one use of a special object (potions, gifts, tools of mischief). gm_UseSpec
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Special object use dispatcher](../../svg/game-rules/special-object-use.svg)
 
 ```mermaid

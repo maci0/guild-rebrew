@@ -12,6 +12,8 @@ Shows the hired alchemist of a Domizil with four skill bars, a training button a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 17 |  |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist contract (workshop) dialog](../../svg/ui/ui-d2-alchemistry-workshop-dialog.svg)
 
 ```mermaid

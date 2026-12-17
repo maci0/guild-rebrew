@@ -12,6 +12,8 @@ Reads the save header field by field. The first dword is the format version and 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 12 | `ls_FileVersion, position in ls_LoadSavegameHeader` |
 
+Not yet reviewed by a second reader.
+
 ![ls_LoadSavegameHeader](../../svg/loadsave/ls-load-savegame-header.svg)
 
 ```mermaid

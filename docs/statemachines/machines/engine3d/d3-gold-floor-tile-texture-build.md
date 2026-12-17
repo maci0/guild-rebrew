@@ -12,6 +12,8 @@ GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 5 | `description +0x40 (built), resource +0x68 bit 0x80 (cached)` |
 
+Not yet reviewed by a second reader.
+
 ![Floor tile texture build (GOLD)](../../svg/engine3d/d3-gold-floor-tile-texture-build.svg)
 
 ```mermaid

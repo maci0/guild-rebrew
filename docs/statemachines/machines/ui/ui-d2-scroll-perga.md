@@ -12,6 +12,8 @@ Modal loop around the scrolling parchment (Perga). It creates the parchment, upd
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scroll parchment loop](../../svg/ui/ui-d2-scroll-perga.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ d2_TutorialState[14] (+0x38) counts how far the player got inside one tutorial l
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 8 | `d2_TutorialState[14]` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial lesson sub-step counter](../../svg/ui/ui-d2-tutorial-substep.svg)
 
 ```mermaid

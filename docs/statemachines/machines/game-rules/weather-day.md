@@ -12,6 +12,8 @@ Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 9 | `gm_HourlyWeatherSlots.snow_mode` |
 
+Not yet reviewed by a second reader.
+
 ![Daily weather roll](../../svg/game-rules/weather-day.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ One of the 10 music track slots in msx_Tracks. A slot is started by name, may wa
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 21 | `Chan_14cc460.active, .queued, .fade_mode, .handle` |
 
+Not yet reviewed by a second reader.
+
 ![Music track channel (msx_Tracks slot)](../../svg/audio/music-track-channel.svg)
 
 ```mermaid

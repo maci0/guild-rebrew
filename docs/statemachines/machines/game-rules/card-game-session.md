@@ -12,6 +12,8 @@ Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 12 | `gm_CardGameState` |
 
+Not yet reviewed by a second reader.
+
 ![Tavern card game session](../../svg/game-rules/card-game-session.svg)
 
 ```mermaid

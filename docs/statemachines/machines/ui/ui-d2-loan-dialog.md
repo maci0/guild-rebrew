@@ -12,6 +12,8 @@ Lists the active credits the local player has with this lender, up to three as r
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Geldleihe (money lender) loan dialog](../../svg/ui/ui-d2-loan-dialog.svg)
 
 ```mermaid

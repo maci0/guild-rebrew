@@ -12,6 +12,8 @@ Executes method 0x3a: the character sends a family member into vocational traini
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Berufsausbildung (vocational training)](../../svg/ai/ai-run-berufsausbildung.svg)
 
 ```mermaid

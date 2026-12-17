@@ -12,6 +12,8 @@ For each listed person the rebuild picks the fourth status icon (row field +0x28
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 7 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office list row status icons](../../svg/ui/ui-d2-office-list-dialog-row-status.svg)
 
 ```mermaid

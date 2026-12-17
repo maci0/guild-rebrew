@@ -12,6 +12,8 @@ Speed selection dialog that also drives the rest of the single player setup: mis
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 11 | 21 | `locals v2, retry and again` |
 
+Not yet reviewed by a second reader.
+
 ![New game: history wizard](../../svg/ui/ui-d2-choose-history-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Lifetime of one of the six item amount buttons of a training row. A button appea
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `d2_TrainingRows[i].item[j].objekt_id` |
 
+Not yet reviewed by a second reader.
+
 ![Training row item button](../../svg/ui/ui-d2-training-row-item-button.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Frame around every cutscene. It decides whether the local player sees the scene 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Playing one cutscene](../../svg/cutscenes/cut-execute-cutscene.svg)
 
 ```mermaid

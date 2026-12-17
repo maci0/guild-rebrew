@@ -12,6 +12,8 @@ d3_UpdateCameraController is the per frame entry for player control of the town 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Player camera controller](../../svg/engine3d/d3-camera-controller.svg)
 
 ```mermaid

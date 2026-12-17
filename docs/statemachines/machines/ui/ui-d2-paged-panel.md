@@ -12,6 +12,8 @@ A panel that shows two pages of a book at a time. Pages outside the open pair ar
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `d2_PagedPanelParityToggle` |
 
+Not yet reviewed by a second reader.
+
 ![Book style paged panel](../../svg/ui/ui-d2-paged-panel.svg)
 
 ```mermaid

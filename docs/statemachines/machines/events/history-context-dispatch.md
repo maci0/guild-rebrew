@@ -12,6 +12,8 @@ Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseCont
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 19 | 49 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle text placeholder](../../svg/events/history-context-dispatch.svg)
 
 ```mermaid

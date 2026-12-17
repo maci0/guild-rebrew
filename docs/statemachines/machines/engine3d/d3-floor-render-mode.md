@@ -12,6 +12,8 @@ The low nibble of the floor's chunkRenderModeFlags is the render mode. d3_SetFlo
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![GOLD floor render mode switch](../../svg/engine3d/d3-floor-render-mode.svg)
 
 ```mermaid

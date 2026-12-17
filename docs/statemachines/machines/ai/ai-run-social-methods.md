@@ -12,6 +12,8 @@ Six run routines that only forward to an executor and translate its yes or no in
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: social attacks and office powers (thin wrappers)](../../svg/ai/ai-run-social-methods.svg)
 
 ```mermaid

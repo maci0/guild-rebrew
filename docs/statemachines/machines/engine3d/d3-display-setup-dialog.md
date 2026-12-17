@@ -12,6 +12,8 @@ Dialog procedure of the display setup dialog. It fills the adapter list on WM_IN
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 7 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Display setup dialog procedure](../../svg/engine3d/d3-display-setup-dialog.svg)
 
 ```mermaid

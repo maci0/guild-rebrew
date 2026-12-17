@@ -12,6 +12,8 @@ A blackmailer (+0xac) puts a victim (+0xb0) under pressure for a limited time. K
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Erpressung (blackmail), kind 0x45 (HE_ERPRESSUNG)](../../svg/actions/action-duell-challenge.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Lives as long as a kidnap victim (+0xac) is held in the hideout building (+0xb0)
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Entfuehrung hostage (held kidnap victim) action, kind 0x3d](../../svg/actions/action-entfuehrung-hostage.svg)
 
 ```mermaid

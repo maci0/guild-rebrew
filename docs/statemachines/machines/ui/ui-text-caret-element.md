@@ -12,6 +12,8 @@ The caret shown behind the text of a selected text field is one GUI element whos
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 8 | `d2_TextCaretElementId` |
 
+Not yet reviewed by a second reader.
+
 ![Text caret element](../../svg/ui/ui-text-caret-element.svg)
 
 ```mermaid

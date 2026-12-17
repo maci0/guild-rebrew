@@ -12,6 +12,8 @@ A script has 16 call frames of 0xb0 bytes at +0x128. evt_EnterFunction opens the
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 | `script +0xc28 (current frame) and the 16 frame slots at +0x128` |
 
+Not yet reviewed by a second reader.
+
 ![Script call frame stack](../../svg/events/script-call-frame-stack.svg)
 
 ```mermaid

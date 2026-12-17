@@ -12,6 +12,8 @@ Pick callback of computer player method 0x30 for the mayor (Buergermeister, offi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x30 Buergermeister upgrade (pick)](../../svg/ai/ai-start-buergermeister-upgrade.svg)
 
 ```mermaid

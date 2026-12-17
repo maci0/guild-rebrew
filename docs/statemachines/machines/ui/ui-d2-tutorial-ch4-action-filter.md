@@ -12,6 +12,8 @@ Event filter used by three chapter 4 lessons. The player must open the panel of 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 4 | `d2_TutorialState[1]` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial chapter 4 building action lesson filter](../../svg/ui/ui-d2-tutorial-ch4-action-filter.svg)
 
 ```mermaid

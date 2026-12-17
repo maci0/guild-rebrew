@@ -12,6 +12,8 @@ At each round change gm_RunRoundUpdate masks two flag words of every character. 
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 6 | `entity + 0x1c8, entity + 0x1cc` |
 
+Not yet reviewed by a second reader.
+
 ![Per round character flag reset](../../svg/game-rules/round-entity-flag-reset.svg)
 
 ```mermaid

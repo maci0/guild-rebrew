@@ -12,6 +12,8 @@ Each window has a pending scroll distance per axis. Every call moves the scroll 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 14 | `d2_Windows[win].vx (window +0x260), d2_Windows[win].vy (window +0x264)` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Window smooth scroll step](../../svg/ui/ui-window-scroll.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Smallest modal loop of the 2D UI. It runs frames with mask 0x677c7 and requests 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 4 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Right click dismiss loop](../../svg/ui/ui-d2-right-click-dismiss-loop.svg)
 
 ```mermaid

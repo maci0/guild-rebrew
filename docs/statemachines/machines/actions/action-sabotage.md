@@ -12,6 +12,8 @@ Runs action kind 0x19. A hired saboteur character is created, walks to the targe
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 12 | 47 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Sabotage action](../../svg/actions/action-sabotage.svg)
 
 ```mermaid

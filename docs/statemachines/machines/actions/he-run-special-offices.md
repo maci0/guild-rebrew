@@ -12,6 +12,8 @@ Runs action kind 0xa2, a permanent record that walks the special office routine 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Special offices daily cycle (Amt = office)](../../svg/actions/he-run-special-offices.svg)
 
 ```mermaid

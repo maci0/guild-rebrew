@@ -12,6 +12,8 @@ Pick callback of computer player method 0xe: buy a room extension (Raum) for a b
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 12 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0xe Raum kaufen (pick)](../../svg/ai/ai-start-raum-kaufen.svg)
 
 ```mermaid

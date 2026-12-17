@@ -12,6 +12,8 @@ Execution of the tier 3 guild privilege. One random roll decides success (above 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Guild office intrigue (tier 3)](../../svg/offices/amt-zunft-office-action.svg)
 
 ```mermaid

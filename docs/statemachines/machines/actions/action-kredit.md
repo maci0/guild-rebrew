@@ -12,6 +12,8 @@ Runs action kind 0x23, Kredit (a loan from a lender building to a borrower). Whi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Kredit (loan) action](../../svg/actions/action-kredit.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x26: buy an indulgence (Ablass) at a ch
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x26 Ablass Kaufen (pick)](../../svg/ai/ai-start-ablass-kaufen.svg)
 
 ```mermaid

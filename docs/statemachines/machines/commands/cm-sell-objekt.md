@@ -12,6 +12,8 @@ Command 0x11 moves a number of objects of one prototype from a source owner to a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 26 |  |
 
+Not yet reviewed by a second reader.
+
 ![Object sale and transfer (command 0x11)](../../svg/commands/cm-sell-objekt.svg)
 
 ```mermaid

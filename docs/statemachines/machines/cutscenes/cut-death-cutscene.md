@@ -12,6 +12,8 @@ Plays the death scene and decides how the family goes on. A character with a sti
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 12 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![Death of a family head (Tod)](../../svg/cutscenes/cut-death-cutscene.svg)
 
 ```mermaid

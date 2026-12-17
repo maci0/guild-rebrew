@@ -12,6 +12,8 @@ Pick callback of computer player method 0x1a: save action points (APs sparen). I
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x1a ApsSparen (pick)](../../svg/ai/ai-start-aps-sparen.svg)
 
 ```mermaid

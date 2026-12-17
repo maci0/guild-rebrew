@@ -12,6 +12,8 @@ Offers three cart types (object types 0x134 to 0x136) as radio options. The conf
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![New cart purchase dialog](../../svg/ui/ui-d2-new-cart-dialog.svg)
 
 ```mermaid

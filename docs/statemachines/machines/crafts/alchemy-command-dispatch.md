@@ -12,6 +12,8 @@ ahm_DispatchCommand executes one alchemy command on the laboratory of the named 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 13 | 17 | `*(unsigned int*)(cfg + 0x10)` |
 
+Not yet reviewed by a second reader.
+
 ![Alchemy command dispatcher](../../svg/crafts/alchemy-command-dispatch.svg)
 
 ```mermaid

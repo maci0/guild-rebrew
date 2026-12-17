@@ -12,6 +12,8 @@ Owns the single animation slot that follows the mouse. A nonzero resource id rep
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_OverlayAnimSlotId` |
 
+Not yet reviewed by a second reader.
+
 ![Mouse overlay animation slot](../../svg/ui/ui-d2-overlay-animation.svg)
 
 ```mermaid

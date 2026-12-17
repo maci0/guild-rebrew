@@ -12,6 +12,8 @@ ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turn
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Create character at scene object](../../svg/characters/ch-create-at-scene-object.svg)
 
 ```mermaid

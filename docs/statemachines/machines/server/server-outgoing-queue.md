@@ -12,6 +12,8 @@ Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `queue head at slot + 0x2641f4, free list head at slot + 0x2641fc` |
 
+Not yet reviewed by a second reader.
+
 ![Server outgoing command queue of a slot](../../svg/server/server-outgoing-queue.svg)
 
 ```mermaid

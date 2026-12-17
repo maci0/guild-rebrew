@@ -12,6 +12,8 @@ Executes methods 0x3c (Kerker, dungeon) and 0x31 (Rathaus, town hall) for the ho
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Buergermeister upgrades Kerker or Rathaus](../../svg/ai/ai-run-buergermeister-upgrade.svg)
 
 ```mermaid

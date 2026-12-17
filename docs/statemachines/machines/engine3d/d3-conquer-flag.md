@@ -12,6 +12,8 @@ In battles a flag point is a scene object named in an order record. d3_UpdateCon
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Battle flag point marker](../../svg/engine3d/d3-conquer-flag.svg)
 
 ```mermaid

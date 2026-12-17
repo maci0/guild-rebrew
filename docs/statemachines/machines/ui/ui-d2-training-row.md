@@ -12,6 +12,8 @@ Lifetime of one of the 32 unit rows in the equipment and training dialogs. A row
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 5 | `d2_TrainingRows[i].entity` |
 
+Not yet reviewed by a second reader.
+
 ![Training dialog unit row](../../svg/ui/ui-d2-training-row.svg)
 
 ```mermaid

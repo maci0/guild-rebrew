@@ -12,6 +12,8 @@ Modal loop in which the player picks a free construction site for a new building
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building placement (lc_GebaeudeAusrichten)](../../svg/ui/ui-lc-building-placement.svg)
 
 ```mermaid

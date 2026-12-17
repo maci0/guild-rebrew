@@ -12,6 +12,8 @@ Pick callback of computer player method 0x2b: insult someone (Beleidigen). It pr
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x2b Beleidigen (pick)](../../svg/ai/ai-start-beleidigen.svg)
 
 ```mermaid

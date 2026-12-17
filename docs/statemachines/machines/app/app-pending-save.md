@@ -12,6 +12,8 @@ Two save requests are parked until a frame runs without flag 0x200000 in main_Lo
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Deferred save requests in the frame loop](../../svg/app/app-pending-save.svg)
 
 ```mermaid

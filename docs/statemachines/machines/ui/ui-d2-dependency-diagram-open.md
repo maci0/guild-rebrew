@@ -12,6 +12,8 @@ Opens the diagram that shows which goods or buildings are needed for another one
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Dependency diagram open](../../svg/ui/ui-d2-dependency-diagram-open.svg)
 
 ```mermaid

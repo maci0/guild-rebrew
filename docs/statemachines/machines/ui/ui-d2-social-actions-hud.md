@@ -12,6 +12,8 @@ Modal click menu for the social actions of a person. Each frame it registers con
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Social actions HUD loop](../../svg/ui/ui-d2-social-actions-hud.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ A model loaded by d3_LoadCachedModel is linked into d3_ModelList and gets d3_Rel
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 7 | `model +0x1e0 (reference count)` |
 
+Not yet reviewed by a second reader.
+
 ![Cached AGF model reference count](../../svg/engine3d/d3-cached-model-refcount.svg)
 
 ```mermaid

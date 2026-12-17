@@ -12,6 +12,8 @@ Dialog of the Dunkle Ecke (dark corner) in the Wirtshaus (tavern). Shows up to t
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 4 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Dunkle Ecke evidence offers](../../svg/ui/ui-d2-dunkle-ecke-owner-dialog.svg)
 
 ```mermaid

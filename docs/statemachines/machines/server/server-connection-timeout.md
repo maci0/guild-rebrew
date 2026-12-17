@@ -12,6 +12,8 @@ Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 | `*(unsigned int*)(conn + 0x150)` |
 
+Not yet reviewed by a second reader.
+
 ![Server connection idle deadline](../../svg/server/server-connection-timeout.svg)
 
 ```mermaid

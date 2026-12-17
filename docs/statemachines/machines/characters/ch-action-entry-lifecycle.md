@@ -12,6 +12,8 @@ One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Action queue entry lifecycle](../../svg/characters/ch-action-entry-lifecycle.svg)
 
 ```mermaid

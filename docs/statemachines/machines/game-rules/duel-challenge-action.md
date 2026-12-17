@@ -12,6 +12,8 @@ gm_RunDuelChallengeAction insults a person, which may lead to a duel. AI persons
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Insult action (Beleidigung, may lead to a duel)](../../svg/game-rules/duel-challenge-action.svg)
 
 ```mermaid

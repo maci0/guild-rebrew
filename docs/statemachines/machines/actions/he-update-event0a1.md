@@ -12,6 +12,8 @@ A begging tour ordered at contact_BETTELN (begging) in the camp of the Zigeuner 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 14 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner Betteln (begging tour), action 0xa1: travelling circus troupe](../../svg/actions/he-update-event0a1.svg)
 
 ```mermaid

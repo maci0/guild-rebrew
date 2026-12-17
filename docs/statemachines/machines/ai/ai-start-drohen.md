@@ -12,6 +12,8 @@ Pick callback of computer player method 0x28: threaten someone (Drohen). Entitie
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x28 Drohen (pick)](../../svg/ai/ai-start-drohen.svg)
 
 ```mermaid

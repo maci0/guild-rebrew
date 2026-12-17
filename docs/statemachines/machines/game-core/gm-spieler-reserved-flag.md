@@ -12,6 +12,8 @@ Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen that has been picked
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 6 | `*(int*) (slot + 0x1c8) & 0x2000` |
 
+Not yet reviewed by a second reader.
+
 ![Citizen reserved for hiring flag](../../svg/game-core/gm-spieler-reserved-flag.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The accuser picks an instrument, the torturer may secretly go easy on the defend
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Torture during a trial (Folter)](../../svg/cutscenes/cut-prozess-torture.svg)
 
 ```mermaid

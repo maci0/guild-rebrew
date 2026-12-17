@@ -12,6 +12,8 @@ For towns other than the active one, each of the 85 goods slots of the market ta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 12 | `slot.value, slot.active` |
 
+Not yet reviewed by a second reader.
+
 ![Foreign town goods availability](../../svg/game-rules/market-foreign-slot.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ gm_ff_Objekt reads arg_count tagged arguments from its variable argument list. E
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 10 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![gm_ff_Objekt filter tag dispatcher](../../svg/game-core/gm-objekt-query-filter-args.svg)
 
 ```mermaid

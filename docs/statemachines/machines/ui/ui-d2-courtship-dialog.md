@@ -12,6 +12,8 @@ Entry point for courting a person. The running courtship Handlung (type 0x41) of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 11 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Werbung (courtship) dialog](../../svg/ui/ui-d2-courtship-dialog.svg)
 
 ```mermaid

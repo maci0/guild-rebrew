@@ -12,6 +12,8 @@ Creates a citizen for the simulation. Bit 0 of the flags asks for a child of two
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Citizen creation by flags](../../svg/game-core/sim-create-citizen.svg)
 
 ```mermaid

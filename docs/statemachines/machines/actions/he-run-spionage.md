@@ -12,6 +12,8 @@ Runs action kind 0x18. A hired spy is spawned, walks from building to building i
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 23 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Spionage (spy) job](../../svg/actions/he-run-spionage.svg)
 
 ```mermaid

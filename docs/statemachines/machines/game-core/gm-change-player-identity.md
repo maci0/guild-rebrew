@@ -12,6 +12,8 @@ Swaps two characters so that the heir continues in the slot, id and role of the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Heir takes over (gm_ChangePlayerIdentityImpl)](../../svg/game-core/gm-change-player-identity.svg)
 
 ```mermaid

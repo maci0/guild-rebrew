@@ -12,6 +12,8 @@ Zigeuner (gypsy camp) action that pays homage to a chosen person. The player pic
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Ehrerbietung (homage) dialog](../../svg/ui/ui-d2-ehrerbietung-dialog.svg)
 
 ```mermaid

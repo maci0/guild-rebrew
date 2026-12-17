@@ -12,6 +12,8 @@ Shows one blow, shot or throw on every machine after the host has rolled the res
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![One attack of a fighter](../../svg/cutscenes/cut-combat-attack.svg)
 
 ```mermaid

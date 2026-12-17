@@ -12,6 +12,8 @@ Per frame handler of the Holzfaeller (lumberjack) interior for the plant under t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Ernten (harvest) hover and order](../../svg/ui/ui-d2-ernten-hover.svg)
 
 ```mermaid

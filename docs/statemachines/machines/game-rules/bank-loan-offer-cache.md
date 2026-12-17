@@ -12,6 +12,8 @@ A money lender building keeps three loan offers (principal, term in days, intere
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 | `bank + 0x71 + slot * 0xc (principal)` |
 
+Not yet reviewed by a second reader.
+
 ![Money lender offer cache](../../svg/game-rules/bank-loan-offer-cache.svg)
 
 ```mermaid

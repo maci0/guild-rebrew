@@ -12,6 +12,8 @@ Vote prompt during a council session cutscene. Three list items and a countdown 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Council vote dialog](../../svg/ui/ui-d2-council-vote-dialog.svg)
 
 ```mermaid

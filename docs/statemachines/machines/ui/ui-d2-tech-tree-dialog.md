@@ -12,6 +12,8 @@ Dependency diagram of the upgrades of a building. Clicking a node that is not bu
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 23 |  |
 
+Not yet reviewed by a second reader.
+
 ![Tech tree (building upgrade) dialog](../../svg/ui/ui-d2-tech-tree-dialog.svg)
 
 ```mermaid

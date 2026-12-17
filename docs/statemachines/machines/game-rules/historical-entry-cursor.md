@@ -12,6 +12,8 @@ Two cursors walk the lists of historical office holders and historical rulers. E
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 | `gm_NextHistoricalOfficeId / gm_NextHistoricalRulerId` |
 
+Not yet reviewed by a second reader.
+
 ![Historical entry cursor](../../svg/game-rules/historical-entry-cursor.svg)
 
 ```mermaid

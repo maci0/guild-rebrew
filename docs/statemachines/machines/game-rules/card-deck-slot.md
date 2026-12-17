@@ -12,6 +12,8 @@ Where one of the 24 cards of the tavern card game is: in the deck, in the hand o
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `gm_CardGameSlots[i].count` |
 
+Not yet reviewed by a second reader.
+
 ![Card deck slot owner](../../svg/game-rules/card-deck-slot.svg)
 
 ```mermaid

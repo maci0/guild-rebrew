@@ -12,6 +12,8 @@ Runs action kind 0x1c, Gebaeude reparieren (repair a building). While action_sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude renovieren (renovate a building) action](../../svg/actions/action-gebaeude-reparieren.svg)
 
 ```mermaid

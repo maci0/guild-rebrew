@@ -12,6 +12,8 @@ Generated from [`data/ui/ui-d2-parent-profession-selection.json`](../../data/ui/
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 19 | `i (edi): first slot of 0x7e1fc0[4..5] that is -1, or 6` |
 
+Not yet reviewed by a second reader.
+
 ![Parent profession selection scene](../../svg/ui/ui-d2-parent-profession-selection.svg)
 
 ```mermaid

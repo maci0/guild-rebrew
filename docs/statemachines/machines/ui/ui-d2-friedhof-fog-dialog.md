@@ -12,6 +12,8 @@ Orders action 0x90 from a graveyard: rejects when one is already running, lets t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Friedhof (graveyard) fog order dialog](../../svg/ui/ui-d2-friedhof-fog-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Opens the form of the poker (card game) dialog once. The form id is kept in a gl
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `g_6ad568` |
 
+Not yet reviewed by a second reader.
+
 ![Poker dialog form slot](../../svg/ui/ui-d2-poker-dialog-open.svg)
 
 ```mermaid

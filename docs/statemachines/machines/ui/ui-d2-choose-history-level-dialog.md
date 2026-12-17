@@ -12,6 +12,8 @@ Shown by d2_FinishHistoryMissionDialog after a mission. Lists the free game, fiv
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Next mission level dialog](../../svg/ui/ui-d2-choose-history-level-dialog.svg)
 
 ```mermaid

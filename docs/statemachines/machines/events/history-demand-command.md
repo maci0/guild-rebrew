@@ -12,6 +12,8 @@ The command NACHFRAGE-PLUS_WAFFEN_20 raises or lowers the demand for one class o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 4 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle demand change](../../svg/events/history-demand-command.svg)
 
 ```mermaid

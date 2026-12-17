@@ -12,6 +12,8 @@ The eight terrain texture slots of the floor carry a season suffix in their file
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 12 | `suffix of floor->textureNames[i]` |
 
+Not yet reviewed by a second reader.
+
 ![Terrain textures by season](../../svg/engine3d/d3-terrain-season-textures.svg)
 
 ```mermaid

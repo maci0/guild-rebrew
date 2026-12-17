@@ -12,6 +12,8 @@ Reassembles one command packet per connection from a non blocking socket. The fi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 15 | `*(unsigned short*)(conn + 0x14a) (bytes received), flag 0x80` |
 
+Not yet reviewed by a second reader.
+
 ![Server packet receive framing](../../svg/server/server-recv-framing.svg)
 
 ```mermaid

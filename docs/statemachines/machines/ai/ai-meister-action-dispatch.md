@@ -12,6 +12,8 @@ A workshop master (Meister) hands out one planned job to its idle workers. The a
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 9 | `actionCtx[7], actionCtx[8]` |
 
+Not yet reviewed by a second reader.
+
 ![Meister action dispatch (ai_DispatchMeisterAction)](../../svg/ai/ai-meister-action-dispatch.svg)
 
 ```mermaid

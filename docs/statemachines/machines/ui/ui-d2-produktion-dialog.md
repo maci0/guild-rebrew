@@ -12,6 +12,8 @@ Modal workshop production dialog (form Handel\Handel_PRODUKTION) that assigns wo
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 21 | `worker table 0x7e30d0, selected field +0x10` |
 
+Not yet reviewed by a second reader.
+
 ![Produktion dialog](../../svg/ui/ui-d2-produktion-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Timed bid prompt of the lease auction cutscene (form cutscenes\pacht). The bidde
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Auction bid prompt](../../svg/ui/ui-cut-auction-bid-dialog.svg)
 
 ```mermaid

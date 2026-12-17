@@ -12,6 +12,8 @@ Icon picker for the goods of a trade route. One button per route item with a val
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Trade route: choose good](../../svg/ui/ui-d2-choose-routing-good-dialog.svg)
 
 ```mermaid

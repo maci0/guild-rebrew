@@ -12,6 +12,8 @@ What the card game dialog does in each state of the round sequencer. Display sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 12 | 19 | `gm_CardGameState->state (0x7765a0)` |
 
+Not yet reviewed by a second reader.
+
 ![Card game dialog: per round state handling](../../svg/ui/ui-d2-card-game-dialog-round.svg)
 
 ```mermaid

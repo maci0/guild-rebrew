@@ -12,6 +12,8 @@ evt_ExecuteStatements is the interpreter loop. It reads tokens from the script t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 22 | `token kind returned by evt_ReadToken` |
 
+Not yet reviewed by a second reader.
+
 ![Script statement interpreter](../../svg/events/script-statement-dispatch.svg)
 
 ```mermaid

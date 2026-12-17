@@ -12,6 +12,8 @@ Handler of action kind 7. It waits until the character has no clip or morph play
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 9 | `task +0xc (zustand) and task +0xf0 (started)` |
 
+Not yet reviewed by a second reader.
+
 ![Turn 90 action (kind 7)](../../svg/characters/ch-turn90-action.svg)
 
 ```mermaid

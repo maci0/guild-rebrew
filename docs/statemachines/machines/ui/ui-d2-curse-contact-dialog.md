@@ -12,6 +12,8 @@ Menu loop with a single contact that casts a curse on the selected character.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Fluch (curse) contact menu](../../svg/ui/ui-d2-curse-contact-dialog.svg)
 
 ```mermaid

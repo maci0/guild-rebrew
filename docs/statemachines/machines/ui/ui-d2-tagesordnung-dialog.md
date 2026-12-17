@@ -12,6 +12,8 @@ Read only agenda of an office meeting. It lists pending dismissal votes (slot st
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Tagesordnung (council agenda) dialog](../../svg/ui/ui-d2-tagesordnung-dialog.svg)
 
 ```mermaid

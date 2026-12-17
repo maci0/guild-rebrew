@@ -12,6 +12,8 @@ Top level exception filter of the client. It loads the encrypted .dbg symbol fil
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 14 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Unhandled exception crash dump](../../svg/runtime/runtime-err-crash-dump.svg)
 
 ```mermaid

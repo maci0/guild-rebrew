@@ -12,6 +12,8 @@ Life of one record in lpGebaeudeINST (0x100 records of 0xa9 bytes). Byte 0 is th
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 14 | `*(unsigned char*) geb (prototype index, 0 = free)` |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude (building) record lifecycle](../../svg/game-core/gm-gebaeude-lifecycle.svg)
 
 ```mermaid

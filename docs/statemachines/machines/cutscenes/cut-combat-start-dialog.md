@@ -12,6 +12,8 @@ The form cutscenes\combat_start shown before a fight. A human aggressor confirms
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![Combat start dialog and escape offer](../../svg/cutscenes/cut-combat-start-dialog.svg)
 
 ```mermaid

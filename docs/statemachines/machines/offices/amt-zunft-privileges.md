@@ -12,6 +12,8 @@ A guild master (council offices 0x1e to 0x21) has three privileges of rising str
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 9 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Guild master privileges (three tiers)](../../svg/offices/amt-zunft-privileges.svg)
 
 ```mermaid

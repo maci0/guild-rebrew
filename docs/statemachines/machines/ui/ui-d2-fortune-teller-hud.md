@@ -12,6 +12,8 @@ Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a cur
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Fortune teller menu](../../svg/ui/ui-d2-fortune-teller-hud.svg)
 
 ```mermaid

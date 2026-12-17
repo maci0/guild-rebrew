@@ -12,6 +12,8 @@ One of three law books in the town hall: Strafrecht (criminal law), Steuern (tax
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gesetzbuch (law book) dialog](../../svg/ui/ui-d2-gesetzbuch-dialog.svg)
 
 ```mermaid

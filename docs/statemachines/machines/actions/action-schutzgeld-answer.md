@@ -12,6 +12,8 @@ The answer to a protection money demand, kept in f_b8 of the Schutzgeld action r
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 8 | `((HE_ACTION_RECORD*) self)->f_b8` |
 
+Not yet reviewed by a second reader.
+
 ![Schutzgeld answer field (f_b8)](../../svg/actions/action-schutzgeld-answer.svg)
 
 ```mermaid

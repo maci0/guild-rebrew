@@ -12,6 +12,8 @@ Whether a scene object draws with its original textures or with per-object color
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `a[0x215] & 0x20 (GOLD: a[0x211] & 0x80)` |
 
+Not yet reviewed by a second reader.
+
 ![Object transparency mode](../../svg/engine3d/d3-object-transparency-mode.svg)
 
 ```mermaid

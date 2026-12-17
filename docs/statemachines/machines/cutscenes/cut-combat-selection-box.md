@@ -12,6 +12,8 @@ Lets the player pull a frame around his fighters, gives an order with a left cli
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Selecting fighters with the mouse](../../svg/cutscenes/cut-combat-selection-box.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Courtship (Werbung) of one character for another. Once per day at 08:00 the hand
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 24 | `((HE_ACTION_RECORD*) action_record)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Werbung (courtship) action 0x41](../../svg/actions/action-courtship.svg)
 
 ```mermaid

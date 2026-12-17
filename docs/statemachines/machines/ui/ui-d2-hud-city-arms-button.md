@@ -12,6 +12,8 @@ The town HUD shows the coat of arms of the active town as a button that opens th
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `d2_HudCityStatsButtonId` |
 
+Not yet reviewed by a second reader.
+
 ![HUD city coat of arms button](../../svg/ui/ui-d2-hud-city-arms-button.svg)
 
 ```mermaid

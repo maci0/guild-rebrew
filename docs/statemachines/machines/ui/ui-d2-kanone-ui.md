@@ -12,6 +12,8 @@ Full screen aiming mode of a town cannon. The screen fades out, the view switche
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 10 | 17 | `position in d2_RunKanoneUI and slot field +4` |
 
+Not yet reviewed by a second reader.
+
 ![Kanone (cannon) aiming screen](../../svg/ui/ui-d2-kanone-ui.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Server handler of lobby request 6 (cm_RouteCommand). A message with a target id 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Lobby chat routing](../../svg/lobby/lb-route-command.svg)
 
 ```mermaid

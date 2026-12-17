@@ -12,6 +12,8 @@ Bit 0x400 of the Meister entity field +0x1b4 lets ai_BuyStallGoods run its purch
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `actor->f_1b4 & 0x400` |
 
+Not yet reviewed by a second reader.
+
 ![Upkeep purchase hour latch (f_1b4 bit 0x400)](../../svg/ai/ai-buy-stall-goods-hour-latch.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Computer player method 0x2d: use an office privilege (Privileg). The pick callba
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 8 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x2d Use Privs](../../svg/ai/ai-method-use-privs.svg)
 
 ```mermaid

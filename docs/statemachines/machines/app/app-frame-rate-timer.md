@@ -12,6 +12,8 @@ A timer callback, main_SampleFrameCounter, copies the number of frames counted b
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Frame rate sampling timer](../../svg/app/app-frame-rate-timer.svg)
 
 ```mermaid

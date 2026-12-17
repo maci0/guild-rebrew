@@ -12,6 +12,8 @@ Per frame update of one radio group (a list of up to 32 control ids with one sel
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 18 | `d2_RadioGroupCursorInit` |
 
+Not yet reviewed by a second reader.
+
 ![Radio group selection update](../../svg/ui/ui-radio-group-update.svg)
 
 ```mermaid

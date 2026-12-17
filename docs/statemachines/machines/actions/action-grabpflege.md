@@ -12,6 +12,8 @@ Runs action kind 0x8d, Grabpflege (tend a grave on the Friedhof, the cemetery). 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Grabpflege (grave care) action](../../svg/actions/action-grabpflege.svg)
 
 ```mermaid

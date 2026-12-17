@@ -12,6 +12,8 @@ Details state 1 of the Produktion action. The stall flag at +0xc8 says whether p
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 12 | `((HE_ACTION_RECORD*) e)->f_c8.s32 (stall flag), with f_c4.s32 (command id)` |
 
+Not yet reviewed by a second reader.
+
 ![Produktion work cycle and stall flag](../../svg/actions/action-produktion-work-cycle.svg)
 
 ```mermaid

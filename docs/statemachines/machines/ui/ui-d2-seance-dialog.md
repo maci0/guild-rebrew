@@ -12,6 +12,8 @@ Result of seance kind 1. After the formula playback it either links up to 4 piec
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Seance result dialog: evidence](../../svg/ui/ui-d2-seance-dialog.svg)
 
 ```mermaid

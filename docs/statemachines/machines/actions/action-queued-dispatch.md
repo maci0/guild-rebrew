@@ -12,6 +12,8 @@ Called once per frame from main_RunFrameLoop. Walks the he_ActiveActions pointer
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Active action list dispatch (he_RunQueuedActions)](../../svg/actions/action-queued-dispatch.svg)
 
 ```mermaid

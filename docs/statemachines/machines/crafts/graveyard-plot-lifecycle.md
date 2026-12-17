@@ -12,6 +12,8 @@ A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holde
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 11 | `plot entry +4 (holder id)` |
 
+Not yet reviewed by a second reader.
+
 ![Grave plot tenancy and condition](../../svg/crafts/graveyard-plot-lifecycle.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ A building grows to its next stage when its building time is over. Runs action k
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Building upgrade (Gebaeude = building), kind 0x1e](../../svg/actions/he-run-set-geb-upgrade.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Plays the help event script loaded into he_HelpEvents (16-byte steps: when, dur,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Event 0x83: profession help text queue](../../svg/actions/action-event-0x83-text-queue.svg)
 
 ```mermaid

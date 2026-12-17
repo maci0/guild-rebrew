@@ -12,6 +12,8 @@ A text label has a mode value: 0 or less hides it, 2 marks a label that was just
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `control->mode` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Label first draw mode](../../svg/ui/ui-d2-label-redraw-mode.svg)
 
 ```mermaid

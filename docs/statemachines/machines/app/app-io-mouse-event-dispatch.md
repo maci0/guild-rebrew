@@ -12,6 +12,8 @@ io_PollMouseInput reads buffered DirectInput mouse events one at a time and swit
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![DirectInput mouse event dispatch](../../svg/app/app-io-mouse-event-dispatch.svg)
 
 ```mermaid

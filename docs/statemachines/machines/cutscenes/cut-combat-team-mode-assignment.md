@@ -12,6 +12,8 @@ Hands out battle tasks to the men of a computer-led party. It draws as many task
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Task mix of a computer-led party](../../svg/cutscenes/cut-combat-team-mode-assignment.svg)
 
 ```mermaid

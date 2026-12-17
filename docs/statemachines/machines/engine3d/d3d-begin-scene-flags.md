@@ -12,6 +12,8 @@ Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 4 | 4 | `g_633432 (fog), g_5f9448 (depth)` |
 
+Not yet reviewed by a second reader.
+
 ![Frame start render switches (Gold)](../../svg/engine3d/d3d-begin-scene-flags.svg)
 
 ```mermaid

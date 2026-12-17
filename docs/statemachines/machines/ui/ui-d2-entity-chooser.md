@@ -12,6 +12,8 @@ HUD handler for the city map button, the compass button and key scancode 0x32. I
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![City map building chooser](../../svg/ui/ui-d2-entity-chooser.svg)
 
 ```mermaid

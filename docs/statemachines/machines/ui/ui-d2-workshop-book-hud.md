@@ -12,6 +12,8 @@ Frame loop that offers only the master certificate and the staff book, both regi
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 5 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Workshop book HUD](../../svg/ui/ui-d2-workshop-book-hud.svg)
 
 ```mermaid

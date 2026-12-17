@@ -12,6 +12,8 @@ In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 3 | 15 | `obj[0x212] & 0x1c` |
 
+Not yet reviewed by a second reader.
+
 ![Scene object supermap flags (GOLD)](../../svg/engine3d/d3-object-supermap-flags.svg)
 
 ```mermaid

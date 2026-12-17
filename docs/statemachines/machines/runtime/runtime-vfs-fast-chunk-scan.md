@@ -12,6 +12,8 @@ Asset files are a list of tagged chunks. vfs_OpenFastChunk and vfs_SeekFastChunk
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Fast chunk scan in an asset file](../../svg/runtime/runtime-vfs-fast-chunk-scan.svg)
 
 ```mermaid

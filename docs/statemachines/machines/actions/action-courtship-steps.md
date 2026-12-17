@@ -12,6 +12,8 @@ Counter pair at +0xb8 (completed) and +0xb9 (required) of the courtship record. 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `action_record[0xb8] >= action_record[0xb9]` |
 
+Not yet reviewed by a second reader.
+
 ![Courtship step counter](../../svg/actions/action-courtship-steps.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Loads a savegame file into the running client. The world is cleared first, then 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 34 | 71 | `position in ls_LoadSavegame; save version from the header` |
 
+Not yet reviewed by a second reader.
+
 ![ls_LoadSavegame read sequence](../../svg/loadsave/ls-load-savegame.svg)
 
 ```mermaid

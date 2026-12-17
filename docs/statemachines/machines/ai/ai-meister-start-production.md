@@ -12,6 +12,8 @@ ai_StartMeisterProduction is the production pass of an AI Meister (workshop mast
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)](../../svg/ai/ai-meister-start-production.svg)
 
 ```mermaid

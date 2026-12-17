@@ -12,6 +12,8 @@ At start the TL builds list every graphics adapter and its display modes through
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 10 | `mode list membership, mode[2] depth format` |
 
+Not yet reviewed by a second reader.
+
 ![Display mode filter per adapter](../../svg/engine3d/d3-display-adapter-enumeration.svg)
 
 ```mermaid

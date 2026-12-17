@@ -12,6 +12,8 @@ hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file.
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle date label](../../svg/events/history-date-parse.svg)
 
 ```mermaid

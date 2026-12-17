@@ -12,6 +12,8 @@ Command 0x64 carries a four character action code at +0x10 and an entity id at +
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist action dispatch (command 0x64)](../../svg/commands/cm-sim-special-action-dispatch.svg)
 
 ```mermaid

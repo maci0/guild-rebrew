@@ -12,6 +12,8 @@ Each ingredient request carries a rank in state_30 (+0x30), and each plan row on
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `ai_ResourceRequests[i].state_30` |
 
+Not yet reviewed by a second reader.
+
 ![Ingredient priority rank](../../svg/ai/ai-plan-good-ingredients-priority-rank.svg)
 
 ```mermaid

@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { FnInfo } from "./build";
-import { ROOT } from "./cli";
+import { ATLAS, ROOT } from "./cli";
 import { nativeVerdicts, unboundFunctions } from "./native";
 import { type Candidate, sliceOf } from "./scan";
 import type { LedgerRow, Machine } from "./schema";
@@ -31,6 +31,8 @@ export type CoverageReport = {
   sourceFunctions: number;
   verifiedFunctions: number;
   nativeFunctions: number;
+  reviewable: number;
+  reviewed: number;
   slices: SliceCoverage[];
   files: FileVerdict[];
   status: Record<string, string>;
@@ -48,6 +50,14 @@ export function statusOf(fn: FnInfo | undefined): string {
   const all = Object.values(fn.status);
   if (fn.status.GOLDTL) return fn.status.GOLDTL || "NO_SOURCE";
   return all.find((s) => VERIFIED.has(s)) ?? all[0] ?? "NO_SOURCE";
+}
+
+// Hub machines only link to others; they are generated and need no review.
+export const isHub = (id: string): boolean => /^(map|game)-|-overview$/.test(id);
+
+// Machines a second reader compared with the code, transition by transition.
+export function loadReviewed(): Set<string> {
+  return new Set(JSON.parse(readFileSync(join(ATLAS, "reviewed.json"), "utf8")) as string[]);
 }
 
 export function computeCoverage(
@@ -106,6 +116,8 @@ export function computeCoverage(
       verdicts,
     };
   });
+  const reviewed = loadReviewed();
+  for (const id of reviewed) if (!ids.has(id)) errors.push(`reviewed.json: machine ${id} does not exist`);
   const status: Record<string, string> = {};
   const nativeCited = new Set<string>();
   for (const m of machines) {
@@ -130,6 +142,8 @@ export function computeCoverage(
     sourceFunctions: fnNames.length,
     verifiedFunctions: fnNames.filter((f) => VERIFIED.has(status[f]) && !nativeCited.has(f)).length,
     nativeFunctions: nativeCited.size,
+    reviewable: machines.filter((m) => !isHub(m.id)).length,
+    reviewed: machines.filter((m) => reviewed.has(m.id)).length,
     slices,
     files,
     status,
@@ -162,6 +176,7 @@ export function coverageMarkdown(r: CoverageReport): string {
     `| Functions cited as machine sources | ${r.sourceFunctions} |`,
     `| Cited from byte-verified C (EXACT or RELOC) | ${r.verifiedFunctions} (${pct(r.verifiedFunctions, r.sourceFunctions)}) |`,
     `| Cited from native disassembly | ${r.nativeFunctions} (${pct(r.nativeFunctions, r.sourceFunctions)}) |`,
+    `| Machines independently reviewed | ${r.reviewed} of ${r.reviewable} (${pct(r.reviewed, r.reviewable)}) |`,
     "",
     "Counted are all C files under `src/Develop/` and every function of a shipped",
     "program that has no source file yet (slice `native`, 16 bytes or longer,",
@@ -169,7 +184,10 @@ export function coverageMarkdown(r: CoverageReport): string {
     "[ledger](coverage/) or the [native ledger](native.json) names its machine,",
     "its counterpart in another edition, or the reason why it has none. The",
     "percentage measures the ledger. It does not prove that each machine is",
-    "complete; unverified parts are listed in each machine's notes.",
+    "complete; unverified parts are listed in each machine's notes. A reviewed",
+    "machine was compared with the code by a second reader, transition by",
+    "transition, and corrected. In the first 75 reviewed, 4 were wrong about",
+    "game behaviour.",
     "",
     "## Slices",
     "",

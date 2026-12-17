@@ -12,6 +12,8 @@ The game client's single TCP connection to the game server. nt_ConnectTcp opens 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 11 | `nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized` |
 
+Not yet reviewed by a second reader.
+
 ![Client TCP connection to the server](../../svg/network/net-client-connection.svg)
 
 ```mermaid

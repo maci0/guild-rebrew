@@ -12,6 +12,8 @@ The mouse pointer shows what a click would do with the selected fighters. It is 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 9 | `d2_CursorStateId` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Mouse pointer on the battle map](../../svg/cutscenes/cut-combat-hover-cursor.svg)
 
 ```mermaid

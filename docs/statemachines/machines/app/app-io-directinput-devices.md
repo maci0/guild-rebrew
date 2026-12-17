@@ -12,6 +12,8 @@ io_InitDirectInputMouse creates the DirectInput object and the mouse and keyboar
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 9 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![DirectInput device setup and acquisition](../../svg/app/app-io-directinput-devices.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Shows the public execution of a condemned person on the Richtplatz (place of exe
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Execution (Hinrichtung)](../../svg/cutscenes/cut-hinrichtung.svg)
 
 ```mermaid

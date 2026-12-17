@@ -12,6 +12,8 @@ Two counters hand out family numbers. gm_CurrentHumanFamilyCount numbers the dyn
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 | `gm_CurrentHumanFamilyCount, gm_NextNonHumanFamilyId` |
 
+Not yet reviewed by a second reader.
+
 ![Family number counters](../../svg/game-core/gm-family-id-counters.svg)
 
 ```mermaid

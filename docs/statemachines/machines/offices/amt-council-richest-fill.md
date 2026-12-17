@@ -12,6 +12,8 @@ Gives one of the two council offices 0x1c and 0x1d to the richest owner among tw
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Council offices 0x1c and 0x1d by wealth](../../svg/offices/amt-council-richest-fill.svg)
 
 ```mermaid

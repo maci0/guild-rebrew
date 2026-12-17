@@ -12,6 +12,8 @@ One pass that brings up the game subsystems behind the first loading form: text 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Engine open sequence (main_OpenEngine)](../../svg/app/app-engine-open.svg)
 
 ```mermaid

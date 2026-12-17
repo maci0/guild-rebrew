@@ -12,6 +12,8 @@ GOLD edition only. dd_EnumerateDisplayModes clears three flags, makes sure a Dir
 | --- | --- | ---: | ---: | --- |
 | protocol | 4 (Micro) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![GOLD DirectDraw display mode probe](../../svg/runtime/runtime-dd-display-mode-enum.svg)
 
 ```mermaid

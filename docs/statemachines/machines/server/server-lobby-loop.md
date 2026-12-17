@@ -12,6 +12,8 @@ One pass of the lobby loop in ServerMainThread. It counts connected slots, accep
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 13 | `phase_complete (local), slot flags 0x800, 0x1000, 0x400` |
 
+Not yet reviewed by a second reader.
+
 ![Server lobby loop pass](../../svg/server/server-lobby-loop.svg)
 
 ```mermaid

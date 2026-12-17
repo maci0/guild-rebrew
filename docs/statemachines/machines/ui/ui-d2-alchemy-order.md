@@ -12,6 +12,8 @@ Hires one of the alchemists offered for the player's country seat (Domizil). The
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist hiring confirmation](../../svg/ui/ui-d2-alchemy-order.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ RunBidirectionalPathSearch finds a walking route for a character on the town pat
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 14 | `ch_PathForwardFlag (4 while the start side expands, 8 while the goal side expands)` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Grid path search](../../svg/game-rules/grid-path-search.svg)
 
 ```mermaid

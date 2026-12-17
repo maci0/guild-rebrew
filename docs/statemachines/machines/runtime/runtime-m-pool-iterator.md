@@ -12,6 +12,8 @@ m_pool_first and m_pool_next walk all used items of a pool. The three word itera
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 10 | `it[0]` |
 
+Not yet reviewed by a second reader.
+
 ![Pool item iterator](../../svg/runtime/runtime-m-pool-iterator.svg)
 
 ```mermaid

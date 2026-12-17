@@ -12,6 +12,8 @@ A character receives an offer and has 8 hours to take it: whoever accepts earns 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x7f: offer of money at the cost of health](../../svg/actions/action-0x7f-offer.svg)
 
 ```mermaid

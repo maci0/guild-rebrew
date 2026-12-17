@@ -12,6 +12,8 @@ msx_StartLocationTrack starts the music of the building the player visits. It se
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Location track start](../../svg/audio/music-location-track-start.svg)
 
 ```mermaid

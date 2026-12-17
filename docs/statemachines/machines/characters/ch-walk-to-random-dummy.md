@@ -12,6 +12,8 @@ Handler of action kind 57. Its single working call picks a random dummy object o
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Walk to random dummy (kind 57)](../../svg/characters/ch-walk-to-random-dummy.svg)
 
 ```mermaid

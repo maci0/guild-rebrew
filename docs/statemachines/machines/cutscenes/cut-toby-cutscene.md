@@ -12,6 +12,8 @@ Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Toby test cutscene](../../svg/cutscenes/cut-toby-cutscene.svg)
 
 ```mermaid

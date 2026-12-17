@@ -12,6 +12,8 @@ Action kind 0x73. One record lives for one game day and steps through three anno
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Night watchman announcements (action 0x73)](../../svg/actions/action-night-watchman-announcements.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Moves one UI control to a new position and clips it to the screen. What else mus
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 6 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Control move by kind](../../svg/ui/ui-d2-position-control.svg)
 
 ```mermaid

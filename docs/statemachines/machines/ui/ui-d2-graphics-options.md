@@ -12,6 +12,8 @@ Options page for resolution, detail levels, shadows, fog distance and camera lim
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Graphics options screen](../../svg/ui/ui-d2-graphics-options.svg)
 
 ```mermaid

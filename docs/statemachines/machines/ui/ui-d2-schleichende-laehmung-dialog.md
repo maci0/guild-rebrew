@@ -12,6 +12,8 @@ Orders the cabinet action Schleichende Laehmung (creeping paralysis poison) agai
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Schleichende Laehmung dialog](../../svg/ui/ui-d2-schleichende-laehmung-dialog.svg)
 
 ```mermaid

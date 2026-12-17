@@ -12,6 +12,8 @@ Plays the yearly council sessions (Sitzungen) for the six office groups in the f
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 27 | 37 |  |
 
+Not yet reviewed by a second reader.
+
 ![Council session cutscene sequence](../../svg/ui/ui-cut-office-sessions.svg)
 
 ```mermaid

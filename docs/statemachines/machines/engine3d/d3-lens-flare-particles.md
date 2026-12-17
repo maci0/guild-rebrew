@@ -12,6 +12,8 @@ d3_UpdateLensFlareParticles (reconstruction name) updates a burst of bright part
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Spark burst particles](../../svg/engine3d/d3-lens-flare-particles.svg)
 
 ```mermaid

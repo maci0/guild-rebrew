@@ -12,6 +12,8 @@ Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgra
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Guild level 2 action start](../../svg/ui/ui-d2-zunft-level2-start.svg)
 
 ```mermaid

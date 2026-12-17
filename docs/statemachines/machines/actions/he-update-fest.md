@@ -12,6 +12,8 @@ Action kind 55. he_StartFest schedules the Fest (feast) 24 hours ahead and, when
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Fest (dinner party) action](../../svg/actions/he-update-fest.svg)
 
 ```mermaid

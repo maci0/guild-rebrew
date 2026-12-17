@@ -12,6 +12,8 @@ d3_FogEnabled says whether distance fog is on. A fog range with start below end 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d3_FogEnabled` |
 
+Not yet reviewed by a second reader.
+
 ![Scene fog and far plane cutoff](../../svg/engine3d/d3-fog-enable.svg)
 
 ```mermaid

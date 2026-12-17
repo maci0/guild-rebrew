@@ -12,6 +12,8 @@ The 3D view is prepared either for the town map or for a building. d3_ResetWorld
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![World and building view setup](../../svg/engine3d/d3-scene-view-context.svg)
 
 ```mermaid

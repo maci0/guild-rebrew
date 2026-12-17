@@ -12,6 +12,8 @@ Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) ge
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 2 | 3 | `portrait ring cursor (GOLDTL 0x773d60, GOLD 0x6f1bb0)` |
 
+Not yet reviewed by a second reader.
+
 ![Custom portrait head set ring](../../svg/characters/gm-portrait-scratch-ring.svg)
 
 ```mermaid

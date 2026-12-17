@@ -12,6 +12,8 @@ Runs every day at 17:00. While an Amt (public office) still wants applicants it 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 11 | `e->state (+0x70)` |
 
+Not yet reviewed by a second reader.
+
 ![Daily office candidate event (action 0x86)](../../svg/actions/action-daily-council-event.svg)
 
 ```mermaid

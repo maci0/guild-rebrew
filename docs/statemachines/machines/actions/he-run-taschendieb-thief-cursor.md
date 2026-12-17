@@ -12,6 +12,8 @@ Byte +0xd2 of the Taschendieb action selects which of the six actor ids acts on 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 | `((HE_ACTION_RECORD*) event)->f_d0.u8[2]` |
 
+Not yet reviewed by a second reader.
+
 ![Taschendieb thief cursor](../../svg/actions/he-run-taschendieb-thief-cursor.svg)
 
 ```mermaid

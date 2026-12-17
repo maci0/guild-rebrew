@@ -12,6 +12,8 @@ GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Texture mip chain build (GOLD)](../../svg/engine3d/d3-gold-mip-chain-build.svg)
 
 ```mermaid

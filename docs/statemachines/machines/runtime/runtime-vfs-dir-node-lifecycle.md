@@ -12,6 +12,8 @@ A directory node collects its files in a linked list of pending entries while th
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 16 | `dir->loaded` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Directory node lifecycle](../../svg/runtime/runtime-vfs-dir-node-lifecycle.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ One call of d3_UpdateScene. It takes the scene render lock, and when the force a
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 11 | `d3_SceneRenderLock` |
 
+Not yet reviewed by a second reader.
+
 ![Scene update cycle (d3_UpdateScene)](../../svg/engine3d/d3-scene-update-cycle.svg)
 
 ```mermaid

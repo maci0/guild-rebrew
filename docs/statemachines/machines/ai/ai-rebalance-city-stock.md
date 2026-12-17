@@ -12,6 +12,8 @@ ai_RebalanceCityStock is the sale led trade routine of the Lager (warehouse) mas
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Lager Meister city stock rebalance](../../svg/ai/ai-rebalance-city-stock.svg)
 
 ```mermaid

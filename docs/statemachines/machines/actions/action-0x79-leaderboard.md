@@ -12,6 +12,8 @@ World event of kind 0x79 that repeatedly ranks the players (gm_RankPlayers) and 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 | `*(int*) (o + 0x70)` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x79: periodic player ranking broadcast](../../svg/actions/action-0x79-leaderboard.svg)
 
 ```mermaid

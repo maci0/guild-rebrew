@@ -12,6 +12,8 @@ Modal person picker for an office kind (Amt). Each rebuild collects up to 8 rows
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 20 | `sel (esp+0x1c, ebx)` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Office list dialog](../../svg/ui/ui-d2-office-list-dialog.svg)
 
 ```mermaid

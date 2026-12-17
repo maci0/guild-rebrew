@@ -12,6 +12,8 @@ Four bit fields in the dword at +0x2c of a person hold the levels of four illnes
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 3 | 13 | `ENTITY_RECORD dword +0x2c: bits 4..7 mode 2 Dysentery, bits 8..11 mode 3 Pneumonia, bits 12..13 mode 4 Cough, bits 14..16 mode 5 Hair Loss` |
 
+Not yet reviewed by a second reader.
+
 ![Entity defect levels](../../svg/game-rules/entity-defect-flags.svg)
 
 ```mermaid

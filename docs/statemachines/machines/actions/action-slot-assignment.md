@@ -12,6 +12,8 @@ Tracks which action record a character (entity slot) is currently working on. he
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 14 | `gm_EntitySlotTable[index].assigned_action` |
 
+Not yet reviewed by a second reader.
+
 ![Character to action assignment (he_AssignActionSlot)](../../svg/actions/action-slot-assignment.svg)
 
 ```mermaid

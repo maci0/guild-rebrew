@@ -12,6 +12,8 @@ d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art,
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 7 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene object spawn and node kind](../../svg/engine3d/d3-object-spawn.svg)
 
 ```mermaid

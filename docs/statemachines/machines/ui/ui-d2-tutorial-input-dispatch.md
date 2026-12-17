@@ -12,6 +12,8 @@ The tutorial reports player actions (a key, an opened window, a closed window) t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 41 | `d2_TutorialState->want` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Tutorial step input dispatch](../../svg/ui/ui-d2-tutorial-input-dispatch.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs action kind 7, which hires staff for the job index at +0xac into the buildi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 15 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Hire master (kind 7) action](../../svg/actions/action-hire-master-job.svg)
 
 ```mermaid

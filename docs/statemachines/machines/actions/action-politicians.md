@@ -12,6 +12,8 @@ Action kind 122. A permanent action that runs every 5 minutes over ten politicia
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `action_state (always 0) and the due hour ((HE_ACTION_RECORD*) u)->f_56` |
 
+Not yet reviewed by a second reader.
+
 ![Politicians simulation (action 122)](../../svg/actions/action-politicians.svg)
 
 ```mermaid

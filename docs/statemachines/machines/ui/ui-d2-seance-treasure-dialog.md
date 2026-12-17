@@ -12,6 +12,8 @@ Result of seance kind 3. After the formula playback the player either receives a
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 7 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Seance result dialog: treasure](../../svg/ui/ui-d2-seance-treasure-dialog.svg)
 
 ```mermaid

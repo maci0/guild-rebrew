@@ -12,6 +12,8 @@ The sample bank functions play one sample file at a time for preview. sbs_Active
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 12 | `sbs_ActivePreviewSample, sbs_PreviewSampleData` |
 
+Not yet reviewed by a second reader.
+
 ![Sample bank preview sample](../../svg/audio/sbs-preview-sample.svg)
 
 ```mermaid

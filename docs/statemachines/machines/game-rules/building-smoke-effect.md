@@ -12,6 +12,8 @@ A building smokes while someone works in it. gm_UpdateBuildingSmokeEffect starts
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `building + 0x95` |
 
+Not yet reviewed by a second reader.
+
 ![Workshop chimney smoke](../../svg/game-rules/building-smoke-effect.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a v
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Shop greeting script start](../../svg/events/shop-intro-script-start.svg)
 
 ```mermaid

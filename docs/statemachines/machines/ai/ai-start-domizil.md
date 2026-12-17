@@ -12,6 +12,8 @@ Pick callback of computer player method 0x40: build or enlarge the country seat 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 18 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![AI method 0x40 Domizil (pick)](../../svg/ai/ai-start-domizil.svg)
 
 ```mermaid

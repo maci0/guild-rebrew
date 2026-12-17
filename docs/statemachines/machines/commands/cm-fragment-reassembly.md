@@ -12,6 +12,8 @@ Decides whether a queued command may run. A command that names a follow up tick 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Fragment chain completion and reassembly](../../svg/commands/cm-fragment-reassembly.svg)
 
 ```mermaid

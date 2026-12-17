@@ -12,6 +12,8 @@ A third character makes two office holders of the same group and level exchange 
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office swap between two holders](../../svg/offices/amt-office-swap.svg)
 
 ```mermaid

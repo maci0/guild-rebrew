@@ -12,6 +12,8 @@ Selection of the player who receives private chat lines (d2_NetLobbySelectedPlay
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `d2_NetLobbySelectedPlayerId (0x779c40)` |
 
+Not yet reviewed by a second reader.
+
 ![Lobby chat target selection](../../svg/ui/ui-d2-net-lobby-setup-chat-target.svg)
 
 ```mermaid

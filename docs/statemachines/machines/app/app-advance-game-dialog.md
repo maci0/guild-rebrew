@@ -12,6 +12,8 @@ The End key in the world HUD opens a small dialog that runs the game at speed 0x
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Fast-forward dialog (main_RunAdvanceGameDialog)](../../svg/app/app-advance-game-dialog.svg)
 
 ```mermaid

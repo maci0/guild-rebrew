@@ -12,6 +12,8 @@ The loop at the heart of main_RunGameLoop. Each pass begins a round, finds the l
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 13 | 23 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round loop of a session](../../svg/app/app-round-loop.svg)
 
 ```mermaid

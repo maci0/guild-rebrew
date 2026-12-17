@@ -12,6 +12,8 @@ One of the two candidate command slots (+0xb4, +0xb8) of the daily office candid
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `e->b4 or e->b8 (-1 = empty)` |
 
+Not yet reviewed by a second reader.
+
 ![Office candidate spawn slot](../../svg/actions/action-daily-council-candidate-slot.svg)
 
 ```mermaid

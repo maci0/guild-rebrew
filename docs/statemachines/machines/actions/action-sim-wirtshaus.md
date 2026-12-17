@@ -12,6 +12,8 @@ Standing action kind 0x68 (HE_SIM_WIRTSHAUS) lets the town's people visit the ta
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->f_ac (next entity slot)` |
 
+Not yet reviewed by a second reader.
+
 ![Tavern visit simulation (HE_SIM_WIRTSHAUS)](../../svg/actions/action-sim-wirtshaus.svg)
 
 ```mermaid

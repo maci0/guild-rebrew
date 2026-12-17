@@ -12,6 +12,8 @@ While the Friedhof action menu or the Friedhof Kapelle menu is open, every frame
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d3_FriedhofChatLastTick` |
 
+Not yet reviewed by a second reader.
+
 ![Friedhof bystander chat cooldown](../../svg/ui/ui-friedhof-chat-cooldown.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Privilege action that embezzles a random share of the office income. An AI actor
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Unterschlagung (embezzlement) dialog](../../svg/ui/ui-d2-unterschlagung-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Each object prototype caches its computed base price in price_cache (+0x38). The
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `lpObjektePROT[id].price_cache` |
 
+Not yet reviewed by a second reader.
+
 ![Object base price cache](../../svg/game-rules/objekt-price-cache.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Create handler of the Entfuehren (kidnapping) action. The record is marked cance
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Entfuehren: create decision (kind 0x3c)](../../svg/actions/he-start-entfuehren.svg)
 
 ```mermaid

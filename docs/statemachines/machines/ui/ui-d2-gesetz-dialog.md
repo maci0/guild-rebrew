@@ -12,6 +12,8 @@ Privilege action that changes one law value. An AI actor validates the requested
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gesetz (law change) dialog](../../svg/ui/ui-d2-gesetz-dialog.svg)
 
 ```mermaid

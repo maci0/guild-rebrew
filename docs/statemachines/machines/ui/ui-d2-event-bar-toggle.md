@@ -12,6 +12,8 @@ The town HUD shows the action popup icons in a bar at the bottom right. With mor
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `d2_EventBarExpanded` |
 
+Not yet reviewed by a second reader.
+
 ![Event bar expand toggle](../../svg/ui/ui-d2-event-bar-toggle.svg)
 
 ```mermaid

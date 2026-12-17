@@ -12,6 +12,8 @@ Shows the special mission briefing as four timed pages in the form special_missi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mission briefing dialog](../../svg/ui/ui-d2-mission-briefing-dialog.svg)
 
 ```mermaid

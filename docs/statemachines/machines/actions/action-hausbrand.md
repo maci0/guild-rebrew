@@ -12,6 +12,8 @@ Runs action kind 0x4f, Hausbrand (a building burns). State 0 lights one fire sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 16 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Hausbrand (house fire) action](../../svg/actions/action-hausbrand.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Debug message box for one character with four text buttons: kill, show, marry an
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character debug dialog](../../svg/ui/ui-d2-character-debug-dialog.svg)
 
 ```mermaid

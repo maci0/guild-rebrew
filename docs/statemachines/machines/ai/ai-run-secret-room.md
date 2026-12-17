@@ -12,6 +12,8 @@ Executes method 0x41, the actions of the secret room (Geheimraum) in the Domizil
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: secret room actions](../../svg/ai/ai-run-secret-room.svg)
 
 ```mermaid

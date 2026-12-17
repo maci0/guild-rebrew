@@ -12,6 +12,8 @@ A text box owned by the Kanone (cannon) screen that reports the outcome of a sho
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d2_KanoneHitTable[i].state` |
 
+Not yet reviewed by a second reader.
+
 ![Hit result log box](../../svg/ui/ui-d2-deal-summary-log.svg)
 
 ```mermaid

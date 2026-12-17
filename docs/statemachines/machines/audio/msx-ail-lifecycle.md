@@ -12,6 +12,8 @@ msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). ms
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 6 | `msx_Initialized` |
 
+Not yet reviewed by a second reader.
+
 ![Miles Sound System startup flag](../../svg/audio/msx-ail-lifecycle.svg)
 
 ```mermaid

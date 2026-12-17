@@ -12,6 +12,8 @@ Pick callback of the computer player method Ehrerbietung (pay homage). It needs 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI Ehrerbietung (pick)](../../svg/ai/ai-start-ehrerbietung.svg)
 
 ```mermaid

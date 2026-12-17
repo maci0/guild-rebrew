@@ -12,6 +12,8 @@ Frame loop of the guard house interior. With UI flag 0x200 it offers the mercena
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 5 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Wache (guard house) interior HUD](../../svg/ui/ui-d2-wache-interior-hud.svg)
 
 ```mermaid

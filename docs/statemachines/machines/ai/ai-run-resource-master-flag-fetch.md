@@ -12,6 +12,8 @@ Flag 0x10 in ai_ProductionGoodsPlans[i].flags marks a good that a worker must go
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 11 | `ai_ProductionGoodsPlans[i].flags & 0x10` |
 
+Not yet reviewed by a second reader.
+
 ![Goods plan flag 0x10: fetch job](../../svg/ai/ai-run-resource-master-flag-fetch.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ GOLD only. A context character whose equipped combat gear has kind 0x172 is draw
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gear 0x172 visibility](../../svg/characters/ch-context-stealth-visibility.svg)
 
 ```mermaid

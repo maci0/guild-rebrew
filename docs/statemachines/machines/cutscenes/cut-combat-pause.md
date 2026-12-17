@@ -12,6 +12,8 @@ The space bar freezes and releases all fighters on the battle map.
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 2 | `cut_TacticalCombatPaused` |
 
+Not yet reviewed by a second reader.
+
 ![Battle pause switch](../../svg/cutscenes/cut-combat-pause.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal prompt with a value control for the amount spent on mercenaries. Accept sh
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Soeldner (mercenary) amount prompt](../../svg/ui/ui-d2-soeldner-amount-prompt.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and append
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 28 | 53 |  |
 
+Not yet reviewed by a second reader.
+
 ![Dialog text directives (io_AppendText)](../../svg/app/app-io-append-text-directives.svg)
 
 ```mermaid

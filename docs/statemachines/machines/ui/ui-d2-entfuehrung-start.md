@@ -12,6 +12,8 @@ Entry point of the Entfuehrung (kidnapping) action of a building. It refuses whi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kidnapping action start](../../svg/ui/ui-d2-entfuehrung-start.svg)
 
 ```mermaid

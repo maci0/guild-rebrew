@@ -12,6 +12,8 @@ Modal dialog with nine check boxes for message types 0x605 to 0x60d. A right cli
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Message filter dialog](../../svg/ui/ui-d2-message-filter-dialog.svg)
 
 ```mermaid

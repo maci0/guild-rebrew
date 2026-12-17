@@ -12,6 +12,8 @@ The host client reads a savegame file into memory, announces its size rounded up
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 6 | 10 | `bytes_queued (local), cm_ClientPacketQueueHead` |
 
+Not yet reviewed by a second reader.
+
 ![ls_SendGame: host uploads the savegame](../../svg/loadsave/ls-send-game.svg)
 
 ```mermaid

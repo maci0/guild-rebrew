@@ -12,6 +12,8 @@ Draws one point into a paintbox window, a window with its own pixel surface used
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Paintbox plot brush](../../svg/ui/ui-d2-plot-brush.svg)
 
 ```mermaid

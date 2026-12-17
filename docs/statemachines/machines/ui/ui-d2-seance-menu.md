@@ -12,6 +12,8 @@ Modal loop over the rent a grave form during a seance. A button press on one of 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Seance menu loop](../../svg/ui/ui-d2-seance-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ ai_MeisterTradeFernEinkauf is the purchase led trade routine of the Lager (wareh
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Lager Meister Fern-Einkauf (long distance purchase)](../../svg/ai/ai-meister-trade-fern-einkauf.svg)
 
 ```mermaid

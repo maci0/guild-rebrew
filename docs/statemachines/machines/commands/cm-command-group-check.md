@@ -12,6 +12,8 @@ Commands between a type 5 packet and a type 6 packet form a group. The queue wal
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 8 | `held / node->cmd` |
 
+Not yet reviewed by a second reader.
+
 ![Command group hold and all-or-nothing check](../../svg/commands/cm-command-group-check.svg)
 
 ```mermaid

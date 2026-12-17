@@ -12,6 +12,8 @@ Runs kind 0x97, registered by he_RegisterAhmHandlers. The alchemist at +0xac str
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x97 alchemist essence boost](../../svg/actions/action-0x97-ahm-boost-essence.svg)
 
 ```mermaid

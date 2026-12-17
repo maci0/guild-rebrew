@@ -12,6 +12,8 @@ Builds a new character in a slot. After the common fields, the path depends on t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![gm_AllocSpieler creation sequence](../../svg/game-core/gm-alloc-spieler-sequence.svg)
 
 ```mermaid

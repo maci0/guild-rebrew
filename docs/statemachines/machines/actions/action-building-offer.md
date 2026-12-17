@@ -12,6 +12,8 @@ Runs action kind 0x1b, a building offered for sale (he_StartGebVerkaufen). The b
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 13 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude verkaufen (building for sale) offer action (kind 0x1b)](../../svg/actions/action-building-offer.svg)
 
 ```mermaid

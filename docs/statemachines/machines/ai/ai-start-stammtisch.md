@@ -12,6 +12,8 @@ Pick callback of computer player method 0x35: the regulars' table (Stammtisch) i
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 19 | `membership in the four seat ids at object 0x12d +0x1c` |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x35 Stammtisch (pick)](../../svg/ai/ai-start-stammtisch.svg)
 
 ```mermaid

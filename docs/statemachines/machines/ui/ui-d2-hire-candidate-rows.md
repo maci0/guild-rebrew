@@ -12,6 +12,8 @@ Rebuilds the two panes of the graveyard helper picker for the selected grave slo
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Graveyard helper picker: info pane refresh](../../svg/ui/ui-d2-hire-candidate-rows.svg)
 
 ```mermaid

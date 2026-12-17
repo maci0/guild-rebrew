@@ -12,6 +12,8 @@ In the city the low poly model plays its own walk clip while the high poly model
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Low poly walk clip](../../svg/characters/ch-lowpoly-walk-anim.svg)
 
 ```mermaid

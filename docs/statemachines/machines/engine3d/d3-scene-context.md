@@ -12,6 +12,8 @@ Tracks one of the 64 scene context slots in d3_Universes. A slot is created on f
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 14 | `d3_CurrentContextIndex, d3_Universes[i]` |
 
+Not yet reviewed by a second reader.
+
 ![Scene context (universe) slot lifecycle](../../svg/engine3d/d3-scene-context.svg)
 
 ```mermaid

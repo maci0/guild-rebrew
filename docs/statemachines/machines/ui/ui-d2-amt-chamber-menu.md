@@ -12,6 +12,8 @@ Modal overview with seven office building buttons (form of d2_OpenTargetPicker w
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Amt (office) chamber overview menu](../../svg/ui/ui-d2-amt-chamber-menu.svg)
 
 ```mermaid

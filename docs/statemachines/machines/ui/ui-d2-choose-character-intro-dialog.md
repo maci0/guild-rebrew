@@ -12,6 +12,8 @@ New game step that offers two radio options for how the character is created. Re
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character creation mode dialog](../../svg/ui/ui-d2-choose-character-intro-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Server start up: thread priority, log and allocator, game files, world reset, th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 16 | 22 | `position in srv_Init and srv_CreateListenSocket; result in srv_ListenSocket` |
 
+Not yet reviewed by a second reader.
+
 ![srv_Init and listen socket setup](../../svg/server/server-startup-init.svg)
 
 ```mermaid

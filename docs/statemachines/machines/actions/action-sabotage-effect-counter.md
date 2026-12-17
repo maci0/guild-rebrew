@@ -12,6 +12,8 @@ Byte at +0xc2 of the Sabotage action record. State 4 clears it, state 5 plays th
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `*(unsigned char*) (action + 0xc2)` |
 
+Not yet reviewed by a second reader.
+
 ![Sabotage explosion pass counter (+0xc2)](../../svg/actions/action-sabotage-effect-counter.svg)
 
 ```mermaid

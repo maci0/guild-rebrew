@@ -12,6 +12,8 @@ Room HUD with a single hotspot that opens the lover list of the residence.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Geliebte (lover) room HUD](../../svg/ui/ui-d2-geliebte-hud.svg)
 
 ```mermaid

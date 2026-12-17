@@ -12,6 +12,8 @@ Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneS
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 5 | `*(int*) (scene + 0xb0)` |
 
+Not yet reviewed by a second reader.
+
 ![Scene path supermap on demand](../../svg/engine3d/d3sm-scene-supermap.svg)
 
 ```mermaid

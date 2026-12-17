@@ -12,6 +12,8 @@ Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 11 | `floor->renderFlags bits 2..4, d3_FloorDetailStep` |
 
+Not yet reviewed by a second reader.
+
 ![Terrain mesh detail step](../../svg/engine3d/d3-floor-detail-level.svg)
 
 ```mermaid

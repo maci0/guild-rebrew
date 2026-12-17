@@ -12,6 +12,8 @@ gm_FindRichestEntity keeps the richest living person in a cached record pointer 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `RICHEST_CACHE (GOLDTL 0x773d5c)` |
 
+Not yet reviewed by a second reader.
+
 ![Richest person cache](../../svg/game-rules/richest-person-cache.svg)
 
 ```mermaid

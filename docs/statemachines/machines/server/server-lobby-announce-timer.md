@@ -12,6 +12,8 @@ Decides when the lobby loop broadcasts the session record. A broadcast goes out 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `last_announce_tick (local of ServerMainThread)` |
 
+Not yet reviewed by a second reader.
+
 ![Lobby announce timer](../../svg/server/server-lobby-announce-timer.svg)
 
 ```mermaid

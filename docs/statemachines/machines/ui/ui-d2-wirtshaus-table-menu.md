@@ -12,6 +12,8 @@ Frame loop of the owner view of the tavern. Before the loop it shows the languag
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 9 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Wirtshaus (tavern) table menu](../../svg/ui/ui-d2-wirtshaus-table-menu.svg)
 
 ```mermaid

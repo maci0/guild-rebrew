@@ -12,6 +12,8 @@ Shows seven goods icons, one selected, and three buttons: raise the price, lower
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Zunft Preismanipulation (guild price manipulation) dialog](../../svg/ui/ui-d2-zunft-preismanipulation-dialog.svg)
 
 ```mermaid

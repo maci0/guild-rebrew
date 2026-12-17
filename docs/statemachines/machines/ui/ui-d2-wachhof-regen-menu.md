@@ -12,6 +12,8 @@ Frame loop of the guard yard. Three hotspots (target, night, regeneration) all o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Wachhof (guard yard) regeneration menu](../../svg/ui/ui-d2-wachhof-regen-menu.svg)
 
 ```mermaid

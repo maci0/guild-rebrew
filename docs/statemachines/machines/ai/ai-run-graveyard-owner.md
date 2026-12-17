@@ -12,6 +12,8 @@ Executes method 0x3d for the owner of the graveyard. Field d of the first order 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: graveyard owner powers](../../svg/ai/ai-run-graveyard-owner.svg)
 
 ```mermaid

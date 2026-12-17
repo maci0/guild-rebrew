@@ -12,6 +12,8 @@ Modal dialog HANDEL_SUCHEN that sends workers out to search for a raw material (
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rohstoffsuchen dialog](../../svg/ui/ui-d2-rohstoffsuchen-dialog.svg)
 
 ```mermaid

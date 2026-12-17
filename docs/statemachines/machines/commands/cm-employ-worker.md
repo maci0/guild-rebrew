@@ -12,6 +12,8 @@ Command 0x3d attaches a worker to a building. An existing unemployed character i
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Employ worker (command 0x3d)](../../svg/commands/cm-employ-worker.svg)
 
 ```mermaid

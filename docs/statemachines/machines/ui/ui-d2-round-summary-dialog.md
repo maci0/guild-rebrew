@@ -12,6 +12,8 @@ End of round balance sheet for the local player. With pending cutscenes ready it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round summary scroll](../../svg/ui/ui-d2-round-summary-dialog.svg)
 
 ```mermaid

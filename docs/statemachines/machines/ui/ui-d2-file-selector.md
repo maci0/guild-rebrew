@@ -12,6 +12,8 @@ Modal file list (form menu\fileselector). In pick mode (mode bit 0) a click on a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![File selector dialog](../../svg/ui/ui-d2-file-selector.svg)
 
 ```mermaid

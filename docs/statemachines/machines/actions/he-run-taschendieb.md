@@ -12,6 +12,8 @@ Runs action kind 97. Up to six thieves of a building roam the town for 0x1e0 min
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 9 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Taschendieb (pickpocket) round](../../svg/actions/he-run-taschendieb.svg)
 
 ```mermaid

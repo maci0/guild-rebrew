@@ -12,6 +12,8 @@ One of 32 rows in the worker list of a building panel. A row binds to an employe
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 8 | `d2_PlayerBarWorkerSlots[i].entity` |
 
+Not yet reviewed by a second reader.
+
 ![Building panel worker row](../../svg/ui/ui-d2-building-worker-row.svg)
 
 ```mermaid

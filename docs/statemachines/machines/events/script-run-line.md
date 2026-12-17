@@ -12,6 +12,8 @@ evt_RunScriptLine starts a loaded script from a text line of arguments. The line
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Script start line](../../svg/events/script-run-line.svg)
 
 ```mermaid

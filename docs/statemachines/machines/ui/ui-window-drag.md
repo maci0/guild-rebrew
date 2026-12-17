@@ -12,6 +12,8 @@ Pans a window's scroll offsets while the right mouse button is held. On the pres
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `d2_WindowDragActive` |
 
+Not yet reviewed by a second reader.
+
 ![Window content drag with the right mouse button](../../svg/ui/ui-window-drag.svg)
 
 ```mermaid

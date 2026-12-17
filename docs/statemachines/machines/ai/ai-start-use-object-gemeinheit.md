@@ -12,6 +12,8 @@ Pick callback of computer player method 0x21: use an object that does someone a 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 19 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![AI method 0x21 UseObject (Gemeinheit) (pick)](../../svg/ai/ai-start-use-object-gemeinheit.svg)
 
 ```mermaid

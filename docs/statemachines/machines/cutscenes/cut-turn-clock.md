@@ -12,6 +12,8 @@ Counts the time a player may take for a decision during a cutscene. A timer call
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `cut_ClockExpired` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Turn clock of a cutscene](../../svg/cutscenes/cut-turn-clock.svg)
 
 ```mermaid

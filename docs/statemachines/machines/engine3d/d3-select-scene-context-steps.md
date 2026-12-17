@@ -12,6 +12,8 @@ Phases of one d3_SelectSceneContext call that really switches context. The call 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![d3_SelectSceneContext call phases](../../svg/engine3d/d3-select-scene-context-steps.svg)
 
 ```mermaid

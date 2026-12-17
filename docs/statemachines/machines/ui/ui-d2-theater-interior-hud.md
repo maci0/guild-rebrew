@@ -12,6 +12,8 @@ Frame loop of the theatre interior. The play hotspot needs UI flag 0x200, the ca
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 5 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Theater interior HUD](../../svg/ui/ui-d2-theater-interior-hud.svg)
 
 ```mermaid

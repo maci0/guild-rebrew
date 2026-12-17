@@ -12,6 +12,8 @@ Modal two button row on an already open graveyard form. The first button opens t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Graveyard rent menu loop](../../svg/ui/ui-d2-rent-a-grave-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Client only. gm_HeadIconEntries is a heap table of 48-byte name entries with gm_
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `gm_HeadIconEntries, gm_HeadIconCount` |
 
+Not yet reviewed by a second reader.
+
 ![Character name table lifecycle](../../svg/game-core/gm-head-icon-table.svg)
 
 ```mermaid

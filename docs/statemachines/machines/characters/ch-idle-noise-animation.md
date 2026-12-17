@@ -12,6 +12,8 @@ ch_Update plays a looping idle animation on a character that has no action and n
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Idle noise animation](../../svg/characters/ch-idle-noise-animation.svg)
 
 ```mermaid

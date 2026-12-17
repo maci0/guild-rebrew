@@ -12,6 +12,8 @@ Options page with four volume sliders (master, music, effects, voice) and a five
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sound options dialog](../../svg/ui/ui-d2-sound-options-dialog.svg)
 
 ```mermaid

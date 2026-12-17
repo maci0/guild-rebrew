@@ -12,6 +12,8 @@ Runs an Angriff (armed attack on a building), kind 0x49. Up to 8 attacker entiti
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 18 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Angriff (attack on a building) action (kind 0x49)](../../svg/actions/action-angriff.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Two small waiting loops for a battle. One runs until all movements, bombs and mi
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Waiting for battle effects](../../svg/cutscenes/cut-combat-busy-loops.svg)
 
 ```mermaid

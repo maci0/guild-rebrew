@@ -12,6 +12,8 @@ Action kind 0x3b. Runs the city market once per hour of game time between its st
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 10 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Markt supervisor (market stock and price tick)](../../svg/actions/action-markt-supervisor.svg)
 
 ```mermaid

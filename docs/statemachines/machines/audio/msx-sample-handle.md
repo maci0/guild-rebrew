@@ -12,6 +12,8 @@ A sample handle allocated on a wave driver is recorded in msx_SampleHandles[driv
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sample handle slot](../../svg/audio/msx-sample-handle.svg)
 
 ```mermaid

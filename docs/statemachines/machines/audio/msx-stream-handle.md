@@ -12,6 +12,8 @@ A stream opened on a wave driver is recorded in msx_StreamHandles[driver][slot] 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stream handle slot](../../svg/audio/msx-stream-handle.svg)
 
 ```mermaid

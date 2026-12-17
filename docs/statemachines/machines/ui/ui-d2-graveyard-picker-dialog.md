@@ -12,6 +12,8 @@ Three pane picker of the Friedhof (cemetery) form Locations\Friedhof\Graves: up 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Graveyard grave picker](../../svg/ui/ui-d2-graveyard-picker-dialog.svg)
 
 ```mermaid

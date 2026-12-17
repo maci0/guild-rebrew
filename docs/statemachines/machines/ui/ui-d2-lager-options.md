@@ -12,6 +12,8 @@ Storage dialog of a business. It shows the stock grid and offers two upgrades: m
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Lageroptionen (storage options) dialog](../../svg/ui/ui-d2-lager-options.svg)
 
 ```mermaid

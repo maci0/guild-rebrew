@@ -12,6 +12,8 @@ Asks one council member for his vote during an Aemtersitzung (office session). H
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 13 | `m[0]` |
 
+Not yet reviewed by a second reader.
+
 ![Vote of one council member](../../svg/cutscenes/cut-office-session-turn.svg)
 
 ```mermaid

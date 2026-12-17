@@ -12,6 +12,8 @@ Runs action kind 4, Produktion: one record per production order of a Betrieb (wo
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 20 | `((HE_ACTION_RECORD*) e)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Produktion (workshop production) action](../../svg/actions/action-produktion.svg)
 
 ```mermaid

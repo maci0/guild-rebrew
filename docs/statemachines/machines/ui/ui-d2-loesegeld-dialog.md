@@ -12,6 +12,8 @@ Modal ransom dialog for a kidnapped prisoner held in the building. Prechecks nee
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Loesegeld dialog](../../svg/ui/ui-d2-loesegeld-dialog.svg)
 
 ```mermaid

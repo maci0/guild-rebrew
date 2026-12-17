@@ -12,6 +12,8 @@ d3_StepParticleEmitter runs the generic emitter used for smoke, fire and dust. E
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Emitter particle slot life](../../svg/engine3d/d3-emitter-particle-slot.svg)
 
 ```mermaid

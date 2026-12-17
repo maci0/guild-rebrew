@@ -12,6 +12,8 @@ A building under construction is a scene object named he_<id> on the town map wh
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 4 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Construction site stage meshes](../../svg/engine3d/d3-build-stage-meshes.svg)
 
 ```mermaid

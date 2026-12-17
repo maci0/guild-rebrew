@@ -12,6 +12,8 @@ Yes or no question for one of four Domizil (residence) skill actions. Yes is gre
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Domizil skill confirm dialog](../../svg/ui/ui-d2-domizil-skill-confirm-dialog.svg)
 
 ```mermaid

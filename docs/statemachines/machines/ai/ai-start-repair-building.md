@@ -12,6 +12,8 @@ Pick callback of computer player method 0xf: repair a building. With an empty re
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0xf Repair Building (pick)](../../svg/ai/ai-start-repair-building.svg)
 
 ```mermaid

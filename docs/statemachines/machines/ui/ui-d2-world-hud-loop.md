@@ -12,6 +12,8 @@ Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience;
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 6 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![World HUD loop (town view)](../../svg/ui/ui-d2-world-hud-loop.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x33: take a loan (Kredit nehmen). At to
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x33 Kredit Nehmen (pick)](../../svg/ai/ai-start-kredit-nehmen.svg)
 
 ```mermaid

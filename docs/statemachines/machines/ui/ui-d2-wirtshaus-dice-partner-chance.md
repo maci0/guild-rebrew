@@ -12,6 +12,8 @@ When the player opens the dice table in the Wirtshaus (tavern), d2_ShowWirtshaus
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 11 | `*(float*)(gm_GetEntityTableEntry(player) + 0x5c)` |
 
+Not yet reviewed by a second reader.
+
 ![Wirtshaus dice partner chance](../../svg/ui/ui-d2-wirtshaus-dice-partner-chance.svg)
 
 ```mermaid

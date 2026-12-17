@@ -12,6 +12,8 @@ Plays the camera flight that opens a fight. It first replaces the music with one
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Combat intro flight and battle music](../../svg/cutscenes/cut-gfx-combat-intro.svg)
 
 ```mermaid

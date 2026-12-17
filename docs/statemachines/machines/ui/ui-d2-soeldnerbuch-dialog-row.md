@@ -12,6 +12,8 @@ State byte +0x20 of each of the twelve row records in the Soeldnerbuch dialog. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `rows[i].row_state (row record +0x20)` |
 
+Not yet reviewed by a second reader.
+
 ![Soeldnerbuch row state](../../svg/ui/ui-d2-soeldnerbuch-dialog-row.svg)
 
 ```mermaid

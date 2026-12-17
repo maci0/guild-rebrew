@@ -12,6 +12,8 @@ Frame loop of the tavern guest view. Offers dice game, regulars table and dark c
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 10 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Wirtshaus (tavern) contact menu](../../svg/ui/ui-d2-wirtshaus-contact-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ A character has three animation slots: the current clip (+0x70), the morph clip 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 23 |  |
 
+Not yet reviewed by a second reader.
+
 ![Animation slots and morph transitions](../../svg/characters/ch-ani-morph.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Radio list of the free game and the missions. Accept on a mission calls d2_Choos
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![New game: mission list](../../svg/ui/ui-d2-choose-mission-dialog.svg)
 
 ```mermaid

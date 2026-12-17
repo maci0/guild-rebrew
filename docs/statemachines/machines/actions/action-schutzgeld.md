@@ -12,6 +12,8 @@ Runs action kind 98. A collector walks to a target building and demands 6.5 perc
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 26 | `((HE_ACTION_RECORD*) self)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Schutzgeld (protection money) action](../../svg/actions/action-schutzgeld.svg)
 
 ```mermaid

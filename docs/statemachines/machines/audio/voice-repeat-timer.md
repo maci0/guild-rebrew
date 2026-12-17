@@ -12,6 +12,8 @@ A voice started with a nonzero loopLimit plays its sample once and is started ag
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `SOUND_VOICE.repeat_start_tick` |
 
+Not yet reviewed by a second reader.
+
 ![Voice timed repeat](../../svg/audio/voice-repeat-timer.svg)
 
 ```mermaid

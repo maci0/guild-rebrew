@@ -12,6 +12,8 @@ Modal message box. The flags pick one of five forms, an optional 500 tick timeou
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 17 | `d2_MessageBoxActiveLock` |
 
+Not yet reviewed by a second reader.
+
 ![Message box dialog](../../svg/ui/ui-message-box.svg)
 
 ```mermaid

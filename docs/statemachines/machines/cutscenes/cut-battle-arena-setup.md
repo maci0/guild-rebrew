@@ -12,6 +12,8 @@ Builds the battlefield for a shown fight: picks the scenario scene from the figh
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![Battle arena setup](../../svg/cutscenes/cut-battle-arena-setup.svg)
 
 ```mermaid

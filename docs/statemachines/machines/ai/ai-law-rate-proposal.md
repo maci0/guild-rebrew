@@ -12,6 +12,8 @@ ai_EvaluateLaw0x09 and ai_EvaluateLaw0x0a let an AI office holder decide whether
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI proposal for the tax rate laws 9 and 10](../../svg/ai/ai-law-rate-proposal.svg)
 
 ```mermaid

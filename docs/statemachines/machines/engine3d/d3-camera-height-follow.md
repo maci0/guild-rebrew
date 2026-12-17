@@ -12,6 +12,8 @@ d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `d3_CameraHeightStep` |
 
+Not yet reviewed by a second reader.
+
 ![Camera height following the terrain](../../svg/engine3d/d3-camera-height-follow.svg)
 
 ```mermaid

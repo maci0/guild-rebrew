@@ -12,6 +12,8 @@ d3_UpdateDaylightPhase turns the game clock into a position on a 0 to 600 timeli
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Daylight phase and scene lighting](../../svg/engine3d/d3-daylight-phase.svg)
 
 ```mermaid

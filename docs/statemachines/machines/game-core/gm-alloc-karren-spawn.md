@@ -12,6 +12,8 @@ Case 0x134, 0x135, 0x136 of gm_AllocObjekt. Fixes the owner id, finds the buildi
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 8 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Karren (cart) object setup](../../svg/game-core/gm-alloc-karren-spawn.svg)
 
 ```mermaid

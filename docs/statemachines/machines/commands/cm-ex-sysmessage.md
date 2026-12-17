@@ -12,6 +12,8 @@ Command 0x20 carries a one byte sub type at +0x10. The client handler switches o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 25 | 51 | `*(unsigned char*) (pkt + 0x10)` |
 
+Not yet reviewed by a second reader.
+
 ![System message dispatch (command 0x20)](../../svg/commands/cm-ex-sysmessage.svg)
 
 ```mermaid

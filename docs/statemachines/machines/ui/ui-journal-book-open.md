@@ -12,6 +12,8 @@ Creates the state record for a 3D book whose pages are GUI forms rendered to tex
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 12 | `journalBook (0x274 byte record), page loop index` |
 
+Not yet reviewed by a second reader.
+
 ![3D book open sequence](../../svg/ui/ui-journal-book-open.svg)
 
 ```mermaid

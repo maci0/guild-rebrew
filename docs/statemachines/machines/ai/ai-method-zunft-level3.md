@@ -12,6 +12,8 @@ Computer player method 0x38: use a high guild office (Zunft level 3). The pick c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 10 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x38 Zunft Level 3](../../svg/ai/ai-method-zunft-level3.svg)
 
 ```mermaid

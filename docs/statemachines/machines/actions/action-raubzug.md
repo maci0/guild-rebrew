@@ -12,6 +12,8 @@ Runs action kind 0x75, Raubzug: up to eight actors (ids at +0x8c) walk from thei
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 25 | `((HE_ACTION_RECORD*) actionRecord)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Raubzug (robbery raid) action](../../svg/actions/action-raubzug.svg)
 
 ```mermaid

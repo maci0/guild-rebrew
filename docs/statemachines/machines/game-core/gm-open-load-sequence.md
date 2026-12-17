@@ -12,6 +12,8 @@ The fixed steps of gm_Open. Each step either advances or returns a distinct nega
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 13 | 17 |  |
 
+Not yet reviewed by a second reader.
+
 ![gm_Open load sequence](../../svg/game-core/gm-open-load-sequence.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x29: spread pamphlets (Pamphlete) again
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x29 Pamphlete (pick)](../../svg/ai/ai-start-pamphlete.svg)
 
 ```mermaid

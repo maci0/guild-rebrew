@@ -12,6 +12,8 @@ Global iterator that action handlers use to find other action records (Handlunge
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 7 | `he_HandlungSearchCursor, he_HandlungSearchInitFlag` |
 
+Not yet reviewed by a second reader.
+
 ![Handlung search: filtered iterator over the action slots](../../svg/actions/he-start-handlung-search.svg)
 
 ```mermaid

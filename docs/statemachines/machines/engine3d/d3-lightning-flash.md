@@ -12,6 +12,8 @@ During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAn
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Lightning flash and thunder](../../svg/engine3d/d3-lightning-flash.svg)
 
 ```mermaid

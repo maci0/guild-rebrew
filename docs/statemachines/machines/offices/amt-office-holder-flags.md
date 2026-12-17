@@ -12,6 +12,8 @@ Office related fields of one character record: held city office, highest office 
 | --- | --- | ---: | ---: | --- |
 | flags | 2 (Feature) | 3 | 17 | `entity bytes +0x166, +0x167, +0x168, +0x169 and bits of the dword at +0x1cc` |
 
+Not yet reviewed by a second reader.
+
 ![Office bytes and title bits of a character](../../svg/offices/amt-office-holder-flags.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs a Betriebspruefung (business inspection), kind 0x64. The inspector entity (
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Betriebspruefung (business inspection) action (kind 0x64)](../../svg/actions/action-betriebs-pruefung.svg)
 
 ```mermaid

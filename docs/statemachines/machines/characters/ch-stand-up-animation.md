@@ -12,6 +12,8 @@ Handler of action kind 48 (0x30). It waits until the character has no clip and n
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stand up animation (kind 48)](../../svg/characters/ch-stand-up-animation.svg)
 
 ```mermaid

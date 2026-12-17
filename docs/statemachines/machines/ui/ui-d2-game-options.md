@@ -12,6 +12,8 @@ Options page for game speed, mouse, scrolling, camera, tooltips, panel layout an
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Game options screen](../../svg/ui/ui-d2-game-options.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ ch_ReplanBlockedPath checks the walkers near a walking character, records them i
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Replan around blocking walkers](../../svg/characters/ch-replan-blocked-path.svg)
 
 ```mermaid

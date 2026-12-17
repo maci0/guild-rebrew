@@ -12,6 +12,8 @@ Menu loop of the Kabinett (cabinet) room in the Domizil (residence): poison, rem
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 8 | 13 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Domizil cabinet menu](../../svg/ui/ui-d2-domizil-kabinett-menu.svg)
 
 ```mermaid

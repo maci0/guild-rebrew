@@ -12,6 +12,8 @@ Fills the 16 rows of the load and save screens. First every .SAV file is read an
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Savegame slot list fill](../../svg/ui/ui-d2-save-slot-list.svg)
 
 ```mermaid

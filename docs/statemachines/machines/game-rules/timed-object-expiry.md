@@ -12,6 +12,8 @@ Special objects with a duration (potions, scents, protective items in use) carry
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 | `object + 0x21 (active), object + 0x1c (minutes left)` |
 
+Not yet reviewed by a second reader.
+
 ![Timed special object expiry](../../svg/game-rules/timed-object-expiry.svg)
 
 ```mermaid

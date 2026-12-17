@@ -12,6 +12,8 @@ The city asks a house for a donation of 3 percent of its wealth. Kind 0x54 (84),
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Spende (donation) request, kind 0x54 (HE_EVT_SPENDE)](../../svg/actions/action-meisterpruefung-prompt.svg)
 
 ```mermaid

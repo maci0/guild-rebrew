@@ -12,6 +12,8 @@ Options sub dialog with twelve sliders: offset, scale and gamma for three color 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Advanced graphics options dialog](../../svg/ui/ui-d2-advanced-gfx-options-dialog.svg)
 
 ```mermaid

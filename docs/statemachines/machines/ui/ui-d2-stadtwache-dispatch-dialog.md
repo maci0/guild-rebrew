@@ -12,6 +12,8 @@ Modal confirm dialog that sends the selected Stadtwache (town guard) units to a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stadtwache dispatch dialog](../../svg/ui/ui-d2-stadtwache-dispatch-dialog.svg)
 
 ```mermaid

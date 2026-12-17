@@ -12,6 +12,8 @@ Once per turn a computer character checks its feud (Fehde). Without one it may d
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 17 | `entity+0x210 (enemy id, -1 none), entity+0x215 (counter) against entity+0x216 (length)` |
 
+Not yet reviewed by a second reader.
+
 ![Computer character feud (Fehde) life cycle](../../svg/ai/ai-entity-feud.svg)
 
 ```mermaid

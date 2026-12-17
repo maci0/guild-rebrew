@@ -12,6 +12,8 @@ The stock grid of the Produktion, trade and equipment panels is split into lanes
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 9 | `lane.header_id == -1 ? 0 : (lane.shown >= 2 ? 2 : 1)` |
 
+Not yet reviewed by a second reader.
+
 ![Ware lane header of the stock grid](../../svg/ui/ui-d2-produktion-ware-lane-header.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Handler of action kind 59 (0x3b). The first call stores gm_GameTicks in the entr
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Wait action (kind 59)](../../svg/characters/ch-wait-action.svg)
 
 ```mermaid

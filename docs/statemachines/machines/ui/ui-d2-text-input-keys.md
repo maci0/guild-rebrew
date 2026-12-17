@@ -12,6 +12,8 @@ Handles one key press for the input field that has the keyboard focus. Backspace
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 8 | `tp_d2_SelectedControl` |
 
+Not yet reviewed by a second reader.
+
 ![Input field key handling](../../svg/ui/ui-d2-text-input-keys.svg)
 
 ```mermaid

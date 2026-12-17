@@ -12,6 +12,8 @@ d3_SetSnowEffectOptions reads optionCount entries from its variable arguments. E
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Snow effect option list](../../svg/engine3d/d3-snow-effect-options.svg)
 
 ```mermaid

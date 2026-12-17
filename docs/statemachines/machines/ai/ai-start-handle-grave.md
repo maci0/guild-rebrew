@@ -12,6 +12,8 @@ Pick callback of computer player method 0x3e: buy or upgrade a family grave. In 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x3e Handle Grave (pick)](../../svg/ai/ai-start-handle-grave.svg)
 
 ```mermaid

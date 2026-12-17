@@ -12,6 +12,8 @@ Owner dialog of the Kirche (church) for the Predigt (sermon) object. The dialog 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 9 | 20 | `local state` |
 
+Not yet reviewed by a second reader.
+
 ![Church sermon dialog](../../svg/ui/ui-d2-church-sermon-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ evt_EvaluateExpression computes the value of one script expression: a command ar
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 23 | `locals level (last delimiter) and op (pending operator)` |
 
+Not yet reviewed by a second reader.
+
 ![Script expression evaluator](../../svg/events/script-expression-eval.svg)
 
 ```mermaid

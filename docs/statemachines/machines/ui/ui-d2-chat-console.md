@@ -12,6 +12,8 @@ Multiplayer chat input. Shows one receiver checkbox per player house, an edit fi
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chat console](../../svg/ui/ui-d2-chat-console.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Byte +0x85 of the character remembers the started byte (+0x6c) of the animation 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Action completion callback latch](../../svg/characters/ch-action-completion-latch.svg)
 
 ```mermaid

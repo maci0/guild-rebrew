@@ -12,6 +12,8 @@ Pick callback of computer player method 0x1e: use an education object (Bildung).
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x1e UseObject (Bildung) (pick)](../../svg/ai/ai-start-education-object.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Shows text 0x1b97 for the active mission entity and stays open until gm_ActiveMi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 2 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Mission dialog](../../svg/ui/ui-d2-show-mission-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the hig
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Auction of a lease (Auktion)](../../svg/cutscenes/cut-auction.svg)
 
 ```mermaid

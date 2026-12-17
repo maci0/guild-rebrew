@@ -12,6 +12,8 @@ When a cutscene is cleaned up, all gfx scripts (scripted camera moves and actor 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Ending waiting gfx scripts](../../svg/cutscenes/cut-evt-script-exit.svg)
 
 ```mermaid

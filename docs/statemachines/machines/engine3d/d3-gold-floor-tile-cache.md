@@ -12,6 +12,8 @@ GOLD only. Blended floor tile textures (*fltx1, *fltx2, *fltx4) are kept in a fi
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 10 | `entries with texture != 0 in *0x63374c against capacity 0x633744` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![GOLD floor tile texture cache](../../svg/engine3d/d3-gold-floor-tile-cache.svg)
 
 ```mermaid

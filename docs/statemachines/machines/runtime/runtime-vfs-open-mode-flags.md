@@ -12,6 +12,8 @@ vfs_Tfopen reads its mode string one letter at a time, ignoring case and unknown
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Open mode letters](../../svg/runtime/runtime-vfs-open-mode-flags.svg)
 
 ```mermaid

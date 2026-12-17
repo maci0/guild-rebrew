@@ -12,6 +12,8 @@ d3_UpdateParticleSystem drives particles that fly out, bounce off a sphere aroun
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Bouncing particle system](../../svg/engine3d/d3-bounce-particle-system.svg)
 
 ```mermaid

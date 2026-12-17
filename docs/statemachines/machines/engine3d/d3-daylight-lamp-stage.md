@@ -12,6 +12,8 @@ d3_DaylightLampStage counts two one-time actions per weather cycle. The first ph
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Daily lamp fade stage](../../svg/engine3d/d3-daylight-lamp-stage.svg)
 
 ```mermaid

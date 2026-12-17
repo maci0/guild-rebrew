@@ -12,6 +12,8 @@ Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed fil
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 12 | `rowIndex, rowOffset, rlePair` |
 
+Not yet reviewed by a second reader.
+
 ![BMP pixel loader with RLE8 decoder](../../svg/ui/ui-bmp-rle8-decode.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Each town has a history text file (historie\text_H_<town>) with dated entries. A
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 15 | `hst_HistoryTextActive` |
 
+Not yet reviewed by a second reader.
+
 ![Town chronicle reader](../../svg/events/history-text-reader.svg)
 
 ```mermaid

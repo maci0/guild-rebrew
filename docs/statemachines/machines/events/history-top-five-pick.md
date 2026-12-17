@@ -12,6 +12,8 @@ Two handlers look for a wealthy person. They go through all 768 people, keep a s
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![One of the five richest](../../svg/events/history-top-five-pick.svg)
 
 ```mermaid

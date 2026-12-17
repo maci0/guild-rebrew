@@ -12,6 +12,8 @@ One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNam
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties](../../svg/actions/action-event-053.svg)
 
 ```mermaid

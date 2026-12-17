@@ -12,6 +12,8 @@ ai_CollectBuildingGoodsPlan rebuilds the two planning tables for one building on
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 12 | `ai_ProductionGoodsCount, ai_ResourceCount` |
 
+Not yet reviewed by a second reader.
+
 ![Goods plan table build](../../svg/ai/ai-collect-building-goods-plan.svg)
 
 ```mermaid

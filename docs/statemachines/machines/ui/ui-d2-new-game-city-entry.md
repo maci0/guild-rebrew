@@ -12,6 +12,8 @@ The two main menu entries that lead into the city choice. The local session entr
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![New game: city choice entry points](../../svg/ui/ui-d2-new-game-city-entry.svg)
 
 ```mermaid

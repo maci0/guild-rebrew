@@ -12,6 +12,8 @@ While io_FormatTextBuffer expands a text, a directive u, U, b, B, e or E announc
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Pending article for the next noun](../../svg/app/app-io-format-text-article.svg)
 
 ```mermaid

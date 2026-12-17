@@ -12,6 +12,8 @@ Run handler of kind 0x51 (81), HE_EVT_RAUBRITTER (robber knight event) in he_Act
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Raubritter (robber knight) event timer, kind 0x51 (HE_EVT_RAUBRITTER)](../../svg/actions/he-step-action-timer.svg)
 
 ```mermaid

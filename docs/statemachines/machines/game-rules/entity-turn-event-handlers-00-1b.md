@@ -12,6 +12,8 @@ Outcome of each random turn event (Zufallsereignis) handler in this opcode range
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 32 | 117 | `msg->op` |
 
+Not yet reviewed by a second reader.
+
 ![Random turn event handlers 0x00 to 0x1b](../../svg/game-rules/entity-turn-event-handlers-00-1b.svg)
 
 ```mermaid

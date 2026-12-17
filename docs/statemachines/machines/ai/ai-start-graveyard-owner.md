@@ -12,6 +12,8 @@ Pick callback of computer player method 0x3d: the owner of a graveyard uses one 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x3d Graveyard Owner (pick)](../../svg/ai/ai-start-graveyard-owner.svg)
 
 ```mermaid

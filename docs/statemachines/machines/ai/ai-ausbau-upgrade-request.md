@@ -12,6 +12,8 @@ ai_RequestAusbauUpgrade lets a workshop master buy a capacity upgrade (log tag A
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `meister->f_1c8 & 8` |
 
+Not yet reviewed by a second reader.
+
 ![Meister requests a capacity upgrade (Ausbau)](../../svg/ai/ai-ausbau-upgrade-request.svg)
 
 ```mermaid

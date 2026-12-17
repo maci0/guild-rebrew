@@ -12,6 +12,8 @@ Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Side change of city entities](../../svg/actions/he-run-side-change.svg)
 
 ```mermaid

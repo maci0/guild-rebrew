@@ -12,6 +12,8 @@ Routes each member of a command group to its precondition check by command id. T
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 12 | 33 |  |
 
+Not yet reviewed by a second reader.
+
 ![Group check handler dispatch](../../svg/commands/cm-chain-check-dispatch.svg)
 
 ```mermaid

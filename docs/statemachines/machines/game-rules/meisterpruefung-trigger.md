@@ -12,6 +12,8 @@ In the hourly character update gm_UpdateEntityAgingAndTraining lets non player c
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meisterpruefung (master exam) trigger](../../svg/game-rules/meisterpruefung-trigger.svg)
 
 ```mermaid

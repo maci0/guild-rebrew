@@ -12,6 +12,8 @@ One of 0x8000 ten byte records that report the outcome of a request to the code 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 9 | `cm_CommandStatusQueue[handle].status` |
 
+Not yet reviewed by a second reader.
+
 ![Command status slot](../../svg/commands/cm-command-status-slot.svg)
 
 ```mermaid

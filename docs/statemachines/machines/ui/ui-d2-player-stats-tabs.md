@@ -12,6 +12,8 @@ Modal player statistics panel with three radio tabs: money, buildings and master
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 22 | `d2_RadioGroupItems[group].selected` |
 
+Not yet reviewed by a second reader.
+
 ![Player statistics panel tabs](../../svg/ui/ui-d2-player-stats-tabs.svg)
 
 ```mermaid

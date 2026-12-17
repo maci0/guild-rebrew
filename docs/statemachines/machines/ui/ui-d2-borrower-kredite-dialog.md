@@ -12,6 +12,8 @@ Read-only list of the active Kredite (loans) of one borrower at the Geldleihe (m
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Borrower loan list dialog](../../svg/ui/ui-d2-borrower-kredite-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Inside a building the type id of the current room object selects one of 42 room 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 8 | `*(u16*) room_object` |
 
+Not yet reviewed by a second reader.
+
 ![Room menu dispatcher](../../svg/game-rules/gebaeude-visit-room-dispatch.svg)
 
 ```mermaid

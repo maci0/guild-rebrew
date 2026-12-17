@@ -12,6 +12,8 @@ Runs kind 0x9d, registered by he_RegisterZigeunerHandlers (Zigeuner: the travell
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x9d Zigeuner service](../../svg/actions/action-0x9d-zigeuner-visit.svg)
 
 ```mermaid

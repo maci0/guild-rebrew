@@ -12,6 +12,8 @@ The event script engine runs the .esc scripts that drive cutscenes, shop greetin
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 18 | `script +0x124 (flags), +0x100 (id), +0xc60 (waiting command)` |
 
+Not yet reviewed by a second reader.
+
 ![Event script slot lifecycle](../../svg/events/script-slot-lifecycle.svg)
 
 ```mermaid

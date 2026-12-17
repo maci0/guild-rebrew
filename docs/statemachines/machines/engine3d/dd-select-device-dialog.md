@@ -12,6 +12,8 @@ Gold only: a Windows dialog in which the player picks the DirectDraw driver (com
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 8 | `dd_LastDriver, dialog lifetime` |
 
+Not yet reviewed by a second reader.
+
 ![Display device selection dialog (Gold)](../../svg/engine3d/dd-select-device-dialog.svg)
 
 ```mermaid

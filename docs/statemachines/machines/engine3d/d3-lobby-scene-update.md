@@ -12,6 +12,8 @@ Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 10 | `d3_LobbySceneDirty` |
 
+Not yet reviewed by a second reader.
+
 ![Lobby scene table updates](../../svg/engine3d/d3-lobby-scene-update.svg)
 
 ```mermaid

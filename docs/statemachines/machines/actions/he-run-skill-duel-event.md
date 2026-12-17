@@ -12,6 +12,8 @@ One character speaks ill of another in front of a third, and the third decides w
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 19 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Anschwaerzen (denigration) verdict, kind 47](../../svg/actions/he-run-skill-duel-event.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The mouse cursor is drawn from a shape bank that is fetched once and then kept i
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 5 | `d2_CursorShapeBank != 0` |
 
+Not yet reviewed by a second reader.
+
 ![Mouse cursor shape bank](../../svg/ui/ui-d2-cursor-shape-bank.svg)
 
 ```mermaid

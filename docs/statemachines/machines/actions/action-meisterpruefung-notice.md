@@ -12,6 +12,8 @@ Action kind 0x25. When the time at +0x52 is reached it opens a popup (text 0x159
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Meisterpruefung training notice (action 0x25)](../../svg/actions/action-meisterpruefung-notice.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal click menu in the Raeuberlager (robber camp, also used for the thieves gui
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Raeuberlager menu loop](../../svg/ui/ui-d2-raeuberlager-menu.svg)
 
 ```mermaid

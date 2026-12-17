@@ -12,6 +12,8 @@ Callback run for every node of a building scene. Nodes tagged with an Objekt (it
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building furniture slot visibility](../../svg/engine3d/d3-building-slot-visibility.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Tutorial helper with two actions. Action 0 triggers office action type 1. Action
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 4 | 3 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Tutorial office step](../../svg/ui/ui-d2-tutorial-office-step.svg)
 
 ```mermaid

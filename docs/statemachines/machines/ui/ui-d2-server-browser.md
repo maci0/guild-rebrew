@@ -12,6 +12,8 @@ Multiplayer screen that lists games announced on the local network. The list is 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![LAN server browser (multiplayer join)](../../svg/ui/ui-d2-server-browser.svg)
 
 ```mermaid

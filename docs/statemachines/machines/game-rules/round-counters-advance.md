@@ -12,6 +12,8 @@ gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five stat
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round counters advance](../../svg/game-rules/round-counters-advance.svg)
 
 ```mermaid

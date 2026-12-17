@@ -12,6 +12,8 @@ A bit set on the client that the server controls with commands. During a network
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 3 | 10 | `nt_NetSyncFlags` |
 
+Not yet reviewed by a second reader.
+
 ![Client network sync flags (nt_NetSyncFlags)](../../svg/loadsave/ls-net-sync-flags.svg)
 
 ```mermaid

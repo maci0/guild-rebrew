@@ -12,6 +12,8 @@ d3_SetHighlightMode visits every scene node with mask 6 and switches r named nod
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Node kind 5 and 6 switch](../../svg/engine3d/d3-object-highlight-mode.svg)
 
 ```mermaid

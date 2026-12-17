@@ -12,6 +12,8 @@ Map dialog that edits the route of a cart. It works on a clone of the route list
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 8 | 18 | `d2_SelectedRoutePointObj` |
 
+Not yet reviewed by a second reader.
+
 ![Trade route editor (cart route map)](../../svg/ui/ui-d2-trade-route-editor.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Asks a human player whether to pay the death pact demand raised by action 0x8a. 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 15 | `((HE_ACTION_RECORD*) u)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Pakt mit dem Tod (death pact) payment prompt, action 0x8b](../../svg/actions/action-death-pact-prompt.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Once per round the host runs gm_UpdateOwnerBuildings for every living character.
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 33 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round pass over the buildings of one owner](../../svg/game-rules/owner-building-round-pass.svg)
 
 ```mermaid

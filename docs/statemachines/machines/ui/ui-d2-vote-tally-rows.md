@@ -12,6 +12,8 @@ Three rows of vote markers in the council vote window. A reset writes the three 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d2_VoteRow0Count, d2_VoteRow1Count, d2_VoteRow2Count` |
 
+Not yet reviewed by a second reader.
+
 ![Council vote tally rows](../../svg/ui/ui-d2-vote-tally-rows.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Action kind 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in he_ActionNa
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) e)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Mercenary plunder action, kind 0x57](../../svg/actions/action-0x57-soeldner-pluendern.svg)
 
 ```mermaid

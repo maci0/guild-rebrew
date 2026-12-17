@@ -12,6 +12,8 @@ While the frame cursor is inside the window slot+0x14 (start) to slot+0x18 (end)
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 | `slot+0x74 bit 0x40` |
 
+Not yet reviewed by a second reader.
+
 ![Animation slot node follow window](../../svg/engine3d/d3-anim-slot-node-follow.svg)
 
 ```mermaid

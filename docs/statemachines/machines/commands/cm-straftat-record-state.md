@@ -12,6 +12,8 @@ Each of the 512 crime records is free, open, or claimed by a court trial. Comman
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 11 | `cm_CrimeRecords[i].state` |
 
+Not yet reviewed by a second reader.
+
 ![Straftat (crime) record state](../../svg/commands/cm-straftat-record-state.svg)
 
 ```mermaid

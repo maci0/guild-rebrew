@@ -12,6 +12,8 @@ Lets a caller queue several commands and wait for all of them. cm_BeginCommandSy
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 10 | `cm_CommandSyncStart, cm_CommandSyncEnd` |
 
+Not yet reviewed by a second reader.
+
 ![Batch completion window](../../svg/commands/cm-command-sync-window.svg)
 
 ```mermaid

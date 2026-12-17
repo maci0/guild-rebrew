@@ -12,6 +12,8 @@ Runs one Seance (spirit summoning at a rented grave) for the local player. It ne
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Seance action flow](../../svg/ui/ui-d2-seance-action.svg)
 
 ```mermaid

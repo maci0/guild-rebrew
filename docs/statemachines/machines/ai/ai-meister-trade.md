@@ -12,6 +12,8 @@ Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 21 | 36 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI Meister trade pass](../../svg/ai/ai-meister-trade.svg)
 
 ```mermaid

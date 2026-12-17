@@ -12,6 +12,8 @@ Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or pla
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d3_WBufferEnabled (TL), *(unsigned char*) 0x0063342d (Gold)` |
 
+Not yet reviewed by a second reader.
+
 ![W-buffer depth mode switch](../../svg/engine3d/d3-wbuffer-mode.svg)
 
 ```mermaid

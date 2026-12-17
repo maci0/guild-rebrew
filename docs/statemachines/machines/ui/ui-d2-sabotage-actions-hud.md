@@ -12,6 +12,8 @@ Modal click menu for the covert actions of a character. Each frame it registers 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sabotage actions menu loop](../../svg/ui/ui-d2-sabotage-actions-hud.svg)
 
 ```mermaid

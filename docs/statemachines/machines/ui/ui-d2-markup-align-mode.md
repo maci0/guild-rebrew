@@ -12,6 +12,8 @@ The alignment that the markup renderer applies to the following text. It starts 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 16 | `alignment flags local of d2_RenderMarkupText` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Text markup alignment mode](../../svg/ui/ui-d2-markup-align-mode.svg)
 
 ```mermaid

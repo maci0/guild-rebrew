@@ -12,6 +12,8 @@ Modal overview of nine office buildings (form special\amt1) used to pick a perso
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office overview target picker](../../svg/ui/ui-d2-target-picker.svg)
 
 ```mermaid

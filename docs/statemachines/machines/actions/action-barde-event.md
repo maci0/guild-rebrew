@@ -12,6 +12,8 @@ Runs the Barde (bard) town event, kind 0x6b. It picks a Gedicht (poem), waits so
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 19 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Barde (bard) event (kind 0x6b)](../../svg/actions/action-barde-event.svg)
 
 ```mermaid

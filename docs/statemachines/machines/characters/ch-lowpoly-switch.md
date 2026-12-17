@@ -12,6 +12,8 @@ A character can carry a second, low poly model (+0x22c). ch_Updatelowpoly decide
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Low poly model switch](../../svg/characters/ch-lowpoly-switch.svg)
 
 ```mermaid

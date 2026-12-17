@@ -12,6 +12,8 @@ Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 14 | `((HE_ACTION_RECORD*) event)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Rohstoffsuchen (raw material search) action](../../svg/actions/action-rohstoffsuchen.svg)
 
 ```mermaid

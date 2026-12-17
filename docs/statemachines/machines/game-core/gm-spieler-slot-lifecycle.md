@@ -12,6 +12,8 @@ Life of one of the 0x300 character slots of 0x21c bytes. Spieler here means ever
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 14 | `slot id word (+0) and role byte (+2)` |
 
+Not yet reviewed by a second reader.
+
 ![Spieler (character) slot lifecycle](../../svg/game-core/gm-spieler-slot-lifecycle.svg)
 
 ```mermaid

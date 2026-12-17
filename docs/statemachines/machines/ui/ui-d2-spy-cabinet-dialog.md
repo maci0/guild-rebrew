@@ -12,6 +12,8 @@ Modal dialog in the Domizil cabinet that sets a spy on a picked person (packet k
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Spy cabinet dialog](../../svg/ui/ui-d2-spy-cabinet-dialog.svg)
 
 ```mermaid

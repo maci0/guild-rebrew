@@ -12,6 +12,8 @@ d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_RenderScene
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene render lock counter](../../svg/engine3d/d3-scene-render-lock.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ How a computer controlled character picks its next deed. It lists the people it 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 8 | `entity->current_method / entity->saved_method` |
 
+Not yet reviewed by a second reader.
+
 ![AI decision: choose and run one method](../../svg/ai/ai-decision-cycle.svg)
 
 ```mermaid

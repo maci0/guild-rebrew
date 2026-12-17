@@ -12,6 +12,8 @@ Modal dialog on form Panel\Gebaeude_Verkaufen_pergament that lets the local play
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude purchase offer dialog](../../svg/ui/ui-d2-sell-gebaeude-dialog.svg)
 
 ```mermaid

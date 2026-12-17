@@ -12,6 +12,8 @@ Walks the scene quad tree once per frame. The frustum test byte of each cell sel
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene cell tree frustum walk](../../svg/engine3d/d3-frustum-cell-visibility.svg)
 
 ```mermaid

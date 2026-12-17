@@ -12,6 +12,8 @@ Seeds the random generator, picks a random mission entry for the selected missio
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mission pick with multiplayer warning](../../svg/ui/ui-d2-choose-mission-warning.svg)
 
 ```mermaid

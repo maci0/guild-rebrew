@@ -12,6 +12,8 @@ d3_SetRainEffectOptions reads optionCount entries from its variable arguments. O
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rain effect option list](../../svg/engine3d/d3-rain-effect-options.svg)
 
 ```mermaid

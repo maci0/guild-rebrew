@@ -12,6 +12,8 @@ One particle slot (0x54 bytes) of a directed or drift emitter. A dead slot is sp
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 8 | `particle+0x51 bit 0x01` |
 
+Not yet reviewed by a second reader.
+
 ![Emitter particle life phases](../../svg/engine3d/d3-emitter-particle-life.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Nine independent bits in main_MessageFilterMask, one per message type id 0x605 t
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `main_MessageFilterMask` |
 
+Not yet reviewed by a second reader.
+
 ![Message filter mask bits](../../svg/ui/ui-d2-message-filter-mask.svg)
 
 ```mermaid

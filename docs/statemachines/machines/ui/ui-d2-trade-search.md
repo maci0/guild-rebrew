@@ -12,6 +12,8 @@ GOLD only modal dialog (form HANDEL\HANDEL_SUCHEN) that sends selected workers t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Handel suchen (raw material search) dialog](../../svg/ui/ui-d2-trade-search.svg)
 
 ```mermaid

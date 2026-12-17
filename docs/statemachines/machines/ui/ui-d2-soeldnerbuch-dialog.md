@@ -12,6 +12,8 @@ Modal journal book for the Soeldner (mercenary) staff of a building. Up to twelv
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 26 | `selected row (esp+0x1c) and the three button handles` |
 
+Not yet reviewed by a second reader.
+
 ![Soeldnerbuch dialog](../../svg/ui/ui-d2-soeldnerbuch-dialog.svg)
 
 ```mermaid

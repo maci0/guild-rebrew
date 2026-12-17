@@ -12,6 +12,8 @@ d3_Init brings the 3D engine up once the device exists and sets d3_Initialized; 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 | `d3_Initialized` |
 
+Not yet reviewed by a second reader.
+
 ![3D engine initialized flag](../../svg/engine3d/d3-engine-init.svg)
 
 ```mermaid

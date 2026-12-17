@@ -12,6 +12,8 @@ Sixteen slots hold numbers that float up over a character during fights and cuts
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 11 | `d3_ActionTimers[i].ticks, d3_ActionTimers[i].handle, d3_ActionTimers[i].speed` |
 
+Not yet reviewed by a second reader.
+
 ![Floating stat text over a character](../../svg/ui/ui-floating-stat-text.svg)
 
 ```mermaid

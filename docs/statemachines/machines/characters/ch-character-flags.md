@@ -12,6 +12,8 @@ The 16 bit word at +0x8c of a character holds independent state bits. Each bit g
 | --- | --- | ---: | ---: | --- |
 | flags | 2 (Feature) | 2 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character flag word (+0x8c)](../../svg/characters/ch-character-flags.svg)
 
 ```mermaid

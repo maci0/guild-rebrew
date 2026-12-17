@@ -12,6 +12,8 @@ Pick callback of computer player method 0x42: fire the cannon tower of the resid
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 10 | 17 | `entity+0x1cc bit 0x80000000` |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x42 Cannon Tower (pick)](../../svg/ai/ai-start-cannon-tower.svg)
 
 ```mermaid

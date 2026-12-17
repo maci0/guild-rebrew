@@ -12,6 +12,8 @@ Order in which one frame reads input. At the start of the frame the oldest queue
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Per-frame input polling order](../../svg/app/app-io-input-frame-poll.svg)
 
 ```mermaid

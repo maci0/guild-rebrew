@@ -12,6 +12,8 @@ In a tactical battle (building raid, duel of bands) each side has up to 16 unit 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 10 | 48 | `task + 4 (16 records at side context + 0x94, stride 0x2c)` |
 
+Not yet reviewed by a second reader.
+
 ![Tactical combat unit task](../../svg/game-rules/combat-unit-task.svg)
 
 ```mermaid

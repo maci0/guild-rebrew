@@ -12,6 +12,8 @@ d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GO
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Right button drag latch of d3_UpdateMouseDragCamera](../../svg/engine3d/d3-camera-debug-drag.svg)
 
 ```mermaid

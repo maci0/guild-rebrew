@@ -12,6 +12,8 @@ d3_DisposeObject releases one scene object: it switches to the object's universe
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 7 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene object dispose sequence](../../svg/engine3d/d3-object-dispose.svg)
 
 ```mermaid

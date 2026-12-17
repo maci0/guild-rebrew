@@ -12,6 +12,8 @@ msx_SelectOutdoorTrack starts the outdoor music. It resumes the remembered outdo
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 11 | 27 |  |
 
+Not yet reviewed by a second reader.
+
 ![Outdoor track selection by season](../../svg/audio/music-outdoor-track-select.svg)
 
 ```mermaid

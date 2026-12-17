@@ -12,6 +12,8 @@ Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypo
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Walk on path action, variant 58](../../svg/characters/ch-walk-on-path-58.svg)
 
 ```mermaid

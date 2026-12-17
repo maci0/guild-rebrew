@@ -12,6 +12,8 @@ Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource)
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d2_FileObjTable[i] +0x40` |
 
+Not yet reviewed by a second reader.
+
 ![2D resource reference count](../../svg/ui/ui-d2-resource-refcount.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Copies a request into the outgoing ring slot for the next command tick, marks it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Queue an outgoing command packet](../../svg/commands/cm-enqueue-client-packet.svg)
 
 ```mermaid

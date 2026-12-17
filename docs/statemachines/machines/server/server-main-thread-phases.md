@@ -12,6 +12,8 @@ The phases of the dedicated server thread: read configuration, open the listen s
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 16 | 27 | `position in ServerMainThread (local phase_complete ends each loop)` |
 
+Not yet reviewed by a second reader.
+
 ![ServerMainThread phases](../../svg/server/server-main-thread-phases.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs kind 0x96, registered as erforschen (research) by he_RegisterAhmHandlers. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x96 alchemist recipe refinement](../../svg/actions/action-0x96-ahm-refine-recipe.svg)
 
 ```mermaid

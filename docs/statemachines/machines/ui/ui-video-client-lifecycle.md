@@ -12,6 +12,8 @@ Each movie the game plays (the JoWooD, 4Head and intro movies at start, the outr
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 10 | `FindVideoById(id) != 0` |
 
+Not yet reviewed by a second reader.
+
 ![Movie playback client](../../svg/ui/ui-video-client-lifecycle.svg)
 
 ```mermaid

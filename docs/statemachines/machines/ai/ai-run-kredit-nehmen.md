@@ -12,6 +12,8 @@ Executes method 0x33: the character takes a loan from a lender building. The cre
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Kredit nehmen (take a loan)](../../svg/ai/ai-run-kredit-nehmen.svg)
 
 ```mermaid

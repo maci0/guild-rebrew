@@ -12,6 +12,8 @@ Before dispatching, both passes count free workers and marked plan rows, clamp t
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 5 | `actionCtx[5], actionCtx[6]` |
 
+Not yet reviewed by a second reader.
+
 ![Task and worker count for dispatch](../../svg/ai/ai-master-production-task-count.svg)
 
 ```mermaid

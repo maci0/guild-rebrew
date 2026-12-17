@@ -12,6 +12,8 @@ A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewp
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 9 | `0x00631222` |
 
+Not yet reviewed by a second reader.
+
 ![Frame clear and present cycle (GOLD)](../../svg/engine3d/dd-gold-frame-present.svg)
 
 ```mermaid

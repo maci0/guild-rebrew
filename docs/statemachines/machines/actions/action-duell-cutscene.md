@@ -12,6 +12,8 @@ A character insults another, and the two may fight a Duell (duel). Kind 0x47, HE
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 22 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](../../svg/actions/action-duell-cutscene.svg)
 
 ```mermaid

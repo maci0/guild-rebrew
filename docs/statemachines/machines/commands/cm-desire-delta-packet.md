@@ -12,6 +12,8 @@ Second builder with its own buffer, used for CHANGE_DESIRE (0x18). Each entry is
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 4 | `cm_SecondaryPacketDelta, cm_SecondaryPacketBytes` |
 
+Not yet reviewed by a second reader.
+
 ![Desire packet builder](../../svg/commands/cm-desire-delta-packet.svg)
 
 ```mermaid

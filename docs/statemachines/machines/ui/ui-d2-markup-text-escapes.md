@@ -12,6 +12,8 @@ All longer UI texts go through one layout routine. Plain characters are written 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 16 | 28 |  |
 
+Not yet reviewed by a second reader.
+
 ![Text markup commands ($ escapes)](../../svg/ui/ui-d2-markup-text-escapes.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ An office holder has another office holder interrogated and gets a hold over him
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Verhoer (interrogation) privilege dialog](../../svg/ui/ui-d2-verhoer-dialog.svg)
 
 ```mermaid

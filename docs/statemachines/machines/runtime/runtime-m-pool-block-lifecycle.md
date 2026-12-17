@@ -12,6 +12,8 @@ A pool is a linked list of blocks that each hold max_items slots of one size. m_
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 5 | 23 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Fixed size pool lifecycle](../../svg/runtime/runtime-m-pool-block-lifecycle.svg)
 
 ```mermaid

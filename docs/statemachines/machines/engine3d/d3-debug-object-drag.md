@@ -12,6 +12,8 @@ Developer tool: with a debug node selected (d3_DebugSelectedNode), holding the l
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 10 | `d3_DebugObjLeftDragActive, d3_DebugObjRightDragActive` |
 
+Not yet reviewed by a second reader.
+
 ![Debug object mouse drag](../../svg/engine3d/d3-debug-object-drag.svg)
 
 ```mermaid

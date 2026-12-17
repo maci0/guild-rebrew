@@ -12,6 +12,8 @@ Privilege action that expels one worker of a chosen workshop from town for 5 act
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Arbeiter ausweisen (expel a worker) privilege dialog](../../svg/ui/ui-d2-expel-worker-dialog.svg)
 
 ```mermaid

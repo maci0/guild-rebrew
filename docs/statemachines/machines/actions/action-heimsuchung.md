@@ -12,6 +12,8 @@ Runs action kind 0x88, Heimsuchung (a Friedhof character haunts a building). Sta
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 25 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Heimsuchung (haunting) action](../../svg/actions/action-heimsuchung.svg)
 
 ```mermaid

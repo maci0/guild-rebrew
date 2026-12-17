@@ -12,6 +12,8 @@ Shown instead of the cabinet contacts while the cabinet record has a pending ent
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Domizil cabinet busy dialog](../../svg/ui/ui-d2-domizil-kabinett-dialog.svg)
 
 ```mermaid

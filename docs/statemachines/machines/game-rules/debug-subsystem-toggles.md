@@ -12,6 +12,8 @@ Developer hotkeys of debug mode 0 (GoldTL). Eight keys each flip one global enab
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 14 | `he_ActionsTickEnabled, gm_PopulationTickEnabled, ai_TickEnabled, 0x006a343c, ch_UpdateCharactersEnabled, 0x006a2c10, main_RenderSceneLayerFlag, main_RenderHudLayerFlag` |
 
+Not yet reviewed by a second reader.
+
 ![Debug subsystem toggles](../../svg/game-rules/debug-subsystem-toggles.svg)
 
 ```mermaid

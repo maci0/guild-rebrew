@@ -12,6 +12,8 @@ Runs once per day from the game loop. It walks the six city office groups from 6
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 15 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Daily office election round](../../svg/offices/amt-office-election-round.svg)
 
 ```mermaid

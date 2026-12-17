@@ -12,6 +12,8 @@ Spreads the computer players' decision turns over game time. Each game tick it c
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 8 | `ai_NextTurnEntityIndex` |
 
+Not yet reviewed by a second reader.
+
 ![AI entity turn scheduler](../../svg/ai/ai-entity-turn-scheduler.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Each positional sound source (a sound attached to a 3D object, such as a worksho
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 11 | `source->voice` |
 
+Not yet reviewed by a second reader.
+
 ![Positional sound source voice](../../svg/engine3d/d3snd-positional-source-voice.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal click menu in the Kirche (church). The entries depend on d2_SelectedEntity
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kirche menu loop](../../svg/ui/ui-d2-kirche-menu.svg)
 
 ```mermaid

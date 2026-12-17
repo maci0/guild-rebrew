@@ -12,6 +12,8 @@ Runs Befoerdern (promote an employee), kind 0x32. It applies the role change, wa
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 28 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Befoerdern (promote worker) action (kind 0x32)](../../svg/actions/action-befoerdern.svg)
 
 ```mermaid

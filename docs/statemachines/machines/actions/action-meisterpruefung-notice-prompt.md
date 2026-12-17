@@ -12,6 +12,8 @@ Asks a player whether to take the offer made by an action of kind 0x7f (machine 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Question for the kind 0x7f offer (action 126)](../../svg/actions/action-meisterpruefung-notice-prompt.svg)
 
 ```mermaid

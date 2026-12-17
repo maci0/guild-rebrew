@@ -12,6 +12,8 @@ One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). A voice i
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 8 | 34 | `SOUND_VOICE.playback_flags and msx_GetSampleStatus(sample_handle)` |
 
+Not yet reviewed by a second reader.
+
 ![Sample voice playback](../../svg/audio/voice-playback.svg)
 
 ```mermaid

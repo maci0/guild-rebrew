@@ -12,6 +12,8 @@ Domizil cabinet order: pick a target person, choose one of three quality levels 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Beweise faelschen (forge evidence) dialog](../../svg/ui/ui-d2-beweise-faelschen-dialog.svg)
 
 ```mermaid

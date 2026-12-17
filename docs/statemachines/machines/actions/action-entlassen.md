@@ -12,6 +12,8 @@ Runs action kind 0x31, Entlassen (dismissal of an employee). The create handler 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 7 | `((HE_ACTION_RECORD*) event)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Entlassen (dismiss worker) action](../../svg/actions/action-entlassen.svg)
 
 ```mermaid

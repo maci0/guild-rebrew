@@ -12,6 +12,8 @@ Command 0x39 moves a character into a building as its Wohnsitz (residence). Buil
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `*(unsigned char*) (building + 0x65)` |
 
+Not yet reviewed by a second reader.
+
 ![Residence occupant counter (command 0x39)](../../svg/commands/cm-residence-occupancy.svg)
 
 ```mermaid

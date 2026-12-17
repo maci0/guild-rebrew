@@ -12,6 +12,8 @@ Flag 8 in ai_ProductionGoodsPlans[i].flags marks the good a Meister will have pr
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 13 | `ai_ProductionGoodsPlans[i].flags & 8` |
 
+Not yet reviewed by a second reader.
+
 ![Goods plan flag 8: produce now](../../svg/ai/ai-master-production-flag-produce.svg)
 
 ```mermaid

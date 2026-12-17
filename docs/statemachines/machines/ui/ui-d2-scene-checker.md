@@ -12,6 +12,8 @@ Developer dialog misc\scenechecker. Seven buttons open diagnostic views. Every 1
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene checker debug dialog](../../svg/ui/ui-d2-scene-checker.svg)
 
 ```mermaid

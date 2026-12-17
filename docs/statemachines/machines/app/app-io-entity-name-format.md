@@ -12,6 +12,8 @@ Builds the display name of a character in one of nine layouts selected by the fo
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 13 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Person name layouts (io_FormatEntityNameMarkup)](../../svg/app/app-io-entity-name-format.svg)
 
 ```mermaid

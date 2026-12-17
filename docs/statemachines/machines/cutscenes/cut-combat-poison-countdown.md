@@ -12,6 +12,8 @@ A fighter hit by weapon 0x16e keeps losing health for a few intervals. The hosti
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `unit +8` |
 
+Not yet reviewed by a second reader.
+
 ![Lingering damage of a fighter](../../svg/cutscenes/cut-combat-poison-countdown.svg)
 
 ```mermaid

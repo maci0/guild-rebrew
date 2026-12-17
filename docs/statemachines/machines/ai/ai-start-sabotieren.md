@@ -12,6 +12,8 @@ Pick callback of computer player method 0x17: sabotage a rival building (Sabotie
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x17 Sabotieren (pick)](../../svg/ai/ai-start-sabotieren.svg)
 
 ```mermaid

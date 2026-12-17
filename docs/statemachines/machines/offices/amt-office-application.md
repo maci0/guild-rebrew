@@ -12,6 +12,8 @@ A character applies for a city office. The client picks the open seat or seats o
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 5 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office application (Amtsbewerbung)](../../svg/offices/amt-office-application.svg)
 
 ```mermaid

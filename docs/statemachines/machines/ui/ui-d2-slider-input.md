@@ -12,6 +12,8 @@ Per frame input for the slider control (kind 0x45) under the mouse. While the le
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Slider control input](../../svg/ui/ui-d2-slider-input.svg)
 
 ```mermaid

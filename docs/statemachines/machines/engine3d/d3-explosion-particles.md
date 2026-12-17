@@ -12,6 +12,8 @@ d3_UpdateExplosionParticles moves the fragments of an explosion outward along st
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Explosion fragment track](../../svg/engine3d/d3-explosion-particles.svg)
 
 ```mermaid

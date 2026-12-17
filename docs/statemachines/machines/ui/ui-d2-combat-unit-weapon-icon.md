@@ -12,6 +12,8 @@ Lifetime of the weapon icon element on a combat unit card. The refresh compares 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `g_9b4840[i].name` |
 
+Not yet reviewed by a second reader.
+
 ![Combat unit card weapon icon](../../svg/ui/ui-d2-combat-unit-weapon-icon.svg)
 
 ```mermaid

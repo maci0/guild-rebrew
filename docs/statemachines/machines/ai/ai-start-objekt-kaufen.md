@@ -12,6 +12,8 @@ Pick callback of computer player method 0xc: buy an object at the market. It onl
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0xc Objekt Kaufen (Markt) (pick)](../../svg/ai/ai-start-objekt-kaufen.svg)
 
 ```mermaid

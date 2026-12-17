@@ -12,6 +12,8 @@ The small picture at the top right of the HUD. In the town it shows the city's c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 7 | `d2_GroundplanCachedVisitedBldg, d2_GroundplanCachedSelectedBldg` |
 
+Not yet reviewed by a second reader.
+
 ![Building floor plan widget](../../svg/ui/ui-d2-building-groundplan.svg)
 
 ```mermaid

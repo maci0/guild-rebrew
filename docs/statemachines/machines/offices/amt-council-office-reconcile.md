@@ -12,6 +12,8 @@ Runs once per round from gm_RunRoundUpdate. It checks the seven council offices 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round update of the council offices](../../svg/offices/amt-council-office-reconcile.svg)
 
 ```mermaid

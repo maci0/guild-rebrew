@@ -12,6 +12,8 @@ Hausbau (house building) action record. Each tick of gm_HandleHausbau runs the s
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 21 | `HE_ACTION_RECORD.action_state (+0x70)` |
 
+Not yet reviewed by a second reader.
+
 ![Hausbau construction action](../../svg/game-rules/hausbau-action.svg)
 
 ```mermaid

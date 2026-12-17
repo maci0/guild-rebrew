@@ -12,6 +12,8 @@ Runs kind 0x0c, named HE_OBJEKT_BAUEN (build object) in he_ActionNames. It reque
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x0c (HE_OBJEKT_BAUEN) object creation](../../svg/actions/action-0x0c-objekt-bauen.svg)
 
 ```mermaid

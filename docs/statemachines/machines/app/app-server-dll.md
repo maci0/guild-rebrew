@@ -12,6 +12,8 @@ Lifetime of nt_ServerDllHandle (0x7e2500) inside main_RunGameLoop. A hosting cli
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 6 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Host server DLL handle](../../svg/app/app-server-dll.svg)
 
 ```mermaid

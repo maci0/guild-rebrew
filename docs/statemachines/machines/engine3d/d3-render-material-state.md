@@ -12,6 +12,8 @@ Caches the Direct3D blend, alpha test, cull and sphere map state so d3_SetRender
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 3 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Render material state cache](../../svg/engine3d/d3-render-material-state.svg)
 
 ```mermaid

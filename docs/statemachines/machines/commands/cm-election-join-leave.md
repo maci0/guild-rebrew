@@ -12,6 +12,8 @@ Command 0x54 edits the four candidate slots of an office building's election obj
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 12 | `election object slots at +0x1c .. +0x28` |
 
+Not yet reviewed by a second reader.
+
 ![Election candidate list (command 0x54)](../../svg/commands/cm-election-join-leave.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x20: use an object that serves the fami
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x20 UseObject (Dynastie) (pick)](../../svg/ai/ai-start-use-dynasty-object.svg)
 
 ```mermaid

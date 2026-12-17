@@ -12,6 +12,8 @@ The game offers three alchemist candidates at a time in ahm_DrawSlots. They are 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 9 | `ahm_PlayerPrototypeDrawIdx, ahm_DrawSlots[i].is_active` |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist candidate draw](../../svg/crafts/alchemy-candidate-deal.svg)
 
 ```mermaid

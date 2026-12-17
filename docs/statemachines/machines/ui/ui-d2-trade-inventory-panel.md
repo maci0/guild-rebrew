@@ -12,6 +12,8 @@ The trade and transport panel: the storage of a building or market on one side, 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 9 | 24 |  |
 
+Not yet reviewed by a second reader.
+
 ![Handel/Transport panel (carts, storage and trade)](../../svg/ui/ui-d2-trade-inventory-panel.svg)
 
 ```mermaid

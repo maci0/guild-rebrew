@@ -12,6 +12,8 @@ Tracks whether the game window has the focus (main_WindowMinimized, 1 while the 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Window focus and device recovery](../../svg/app/app-window-activation.svg)
 
 ```mermaid

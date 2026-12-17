@@ -12,6 +12,8 @@ The commands VERMOEGEN (here: the cash a person holds) and ANSEHEN_BEI_AMTSTRAEG
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle gain or loss of a person](../../svg/events/history-signed-person-command.svg)
 
 ```mermaid

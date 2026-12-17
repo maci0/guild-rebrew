@@ -12,6 +12,8 @@ Bit 0x80 of the Meister entity field +0x1b4 limits ai_MeisterCollectTrans to one
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `e->f_1b4 & 0x80` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Meister cart check latch (f_1b4 bit 0x80)](../../svg/ai/ai-meister-collect-trans-latch.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Travel stepper for carriers on foot. The departed flag at +0xd0 splits it into a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 2 | `e[0xd0]` |
 
+Not yet reviewed by a second reader.
+
 ![Transport stepper, carrier (type 1)](../../svg/actions/he-step-transport-carrier.svg)
 
 ```mermaid

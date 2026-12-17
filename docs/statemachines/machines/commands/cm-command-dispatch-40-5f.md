@@ -12,6 +12,8 @@ Handler routing for command ids 0x40 to 0x5f: market, office, election, cutscene
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 33 | 96 | `*(unsigned char*) node` |
 
+Not yet reviewed by a second reader.
+
 ![Command ids 0x40 to 0x5f](../../svg/commands/cm-command-dispatch-40-5f.svg)
 
 ```mermaid

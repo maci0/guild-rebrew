@@ -12,6 +12,8 @@ Server handler of lobby request 5. The sender names a player id and gets that pl
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 6 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Lobby entry query](../../svg/lobby/lb-entity-sync.svg)
 
 ```mermaid

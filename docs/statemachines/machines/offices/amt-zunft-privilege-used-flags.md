@@ -12,6 +12,8 @@ Three bits in the character dword at +0x1c8 record that a guild privilege was us
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `entity dword +0x1c8, bits 0x4000000, 0x8000000, 0x10000000` |
 
+Not yet reviewed by a second reader.
+
 ![Used marks of the guild privileges](../../svg/offices/amt-zunft-privilege-used-flags.svg)
 
 ```mermaid

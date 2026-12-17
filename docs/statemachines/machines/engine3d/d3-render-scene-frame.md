@@ -12,6 +12,8 @@ Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 23 | 34 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene frame render pass order](../../svg/engine3d/d3-render-scene-frame.svg)
 
 ```mermaid

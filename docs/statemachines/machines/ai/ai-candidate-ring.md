@@ -12,6 +12,8 @@ After the candidate table is built, ai_CandidateRingPtr gets a start entry and a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 3 | `ai_CandidateRingPtr->step` |
 
+Not yet reviewed by a second reader.
+
 ![Candidate ring start and step](../../svg/ai/ai-candidate-ring.svg)
 
 ```mermaid

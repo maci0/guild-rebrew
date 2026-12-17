@@ -12,6 +12,8 @@ Info box for one law: heading and current value (text id + 1) and explanation (t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gesetzbuch law info box](../../svg/ui/ui-d2-gesetzbuch-info-dialog.svg)
 
 ```mermaid

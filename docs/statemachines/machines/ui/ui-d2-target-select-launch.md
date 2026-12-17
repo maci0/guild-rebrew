@@ -12,6 +12,8 @@ Entry points of building actions that first need a target. Each one refuses when
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building action target pickers](../../svg/ui/ui-d2-target-select-launch.svg)
 
 ```mermaid

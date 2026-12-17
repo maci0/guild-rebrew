@@ -12,6 +12,8 @@ Volume ramp of one music track. fade_mode 1 raises current_volume from 0 to targ
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 18 | `Chan_14cc460.fade_mode` |
 
+Not yet reviewed by a second reader.
+
 ![Music track fade ramp](../../svg/audio/music-track-fade.svg)
 
 ```mermaid

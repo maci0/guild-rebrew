@@ -12,6 +12,8 @@ Turns the raw left button state into what the game reacts to. A release counts a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 17 |  |
 
+Not yet reviewed by a second reader.
+
 ![Left button click, double click and drag detector](../../svg/app/app-io-mouse-left-click.svg)
 
 ```mermaid

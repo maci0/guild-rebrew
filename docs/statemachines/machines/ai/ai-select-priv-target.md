@@ -12,6 +12,8 @@ Chooses one of three office privileges for the computer player and routes it to 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 8 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Privilege target selection](../../svg/ai/ai-select-priv-target.svg)
 
 ```mermaid

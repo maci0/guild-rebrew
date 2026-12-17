@@ -12,6 +12,8 @@ Runs the player data wizard and the profession dialog for an existing player rec
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Create player wizard](../../svg/ui/ui-d2-create-player-wizard.svg)
 
 ```mermaid

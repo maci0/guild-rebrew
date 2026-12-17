@@ -12,6 +12,8 @@ Announces that a person received a title of the realm (Reichsamt). The action re
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `HE_ACTION_RECORD.action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Title award popup](../../svg/ui/ui-d2-title-award-popup.svg)
 
 ```mermaid

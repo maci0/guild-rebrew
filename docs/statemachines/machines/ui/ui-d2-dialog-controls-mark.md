@@ -12,6 +12,8 @@ d2_MarkDialogFormControls(1) hides every control that belongs to a used form wit
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 5 | `d2_MarkedDialogControlCount` |
 
+Not yet reviewed by a second reader.
+
 ![Hide and restore the controls of open forms](../../svg/ui/ui-d2-dialog-controls-mark.svg)
 
 ```mermaid

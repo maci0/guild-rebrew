@@ -12,6 +12,8 @@ Computer player method 0x45: curse a rival (Verfluchen). The pick callback needs
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 20 | `entity+0x1cc bit 0x10` |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x45 Verfluchen](../../svg/ai/ai-method-verfluchen.svg)
 
 ```mermaid

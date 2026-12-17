@@ -12,6 +12,8 @@ The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 8 | `0x01463590 (pixel pointer)` |
 
+Not yet reviewed by a second reader.
+
 ![Drawing buffer lock (GOLD)](../../svg/engine3d/dd-gold-drawing-buffer.svg)
 
 ```mermaid

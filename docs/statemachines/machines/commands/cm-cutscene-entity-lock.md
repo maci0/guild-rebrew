@@ -12,6 +12,8 @@ Command 0x59 reserves up to 16 characters for one cutscene by writing the cutsce
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `*(int*) (entity + 0x20c)` |
 
+Not yet reviewed by a second reader.
+
 ![Cutscene participant reservation (command 0x59)](../../svg/commands/cm-cutscene-entity-lock.svg)
 
 ```mermaid

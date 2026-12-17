@@ -12,6 +12,8 @@ List in the Diebesgilde (thieves' guild) of up to eight linked objects of kind 0
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Diebesgilde info list](../../svg/ui/ui-d2-diebesgilde-info-dialog.svg)
 
 ```mermaid

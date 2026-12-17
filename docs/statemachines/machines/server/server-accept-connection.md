@@ -12,6 +12,8 @@ Accepts at most one pending TCP connection per call and prepares a connection sl
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 | `slot flag word (0 = free), srv_OverflowConnectionFlags` |
 
+Not yet reviewed by a second reader.
+
 ![srv_AcceptConnections](../../svg/server/server-accept-connection.svg)
 
 ```mermaid

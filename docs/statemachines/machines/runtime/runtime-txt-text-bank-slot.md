@@ -12,6 +12,8 @@ txt_TextBanks holds 128 slots of 0x74 bytes, one per compiled text file (.res): 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 7 | `txt_TextBanks[i].name[0], txt_TextBanks[i].buffer (+0x68)` |
 
+Not yet reviewed by a second reader.
+
 ![Text bank slot](../../svg/runtime/runtime-txt-text-bank-slot.svg)
 
 ```mermaid

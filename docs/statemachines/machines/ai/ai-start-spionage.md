@@ -12,6 +12,8 @@ Pick callback of computer player method 0x25: spy on a rival (Spionage). It pick
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x25 Spionage (pick)](../../svg/ai/ai-start-spionage.svg)
 
 ```mermaid

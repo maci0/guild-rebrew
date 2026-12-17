@@ -12,6 +12,8 @@ Executes method 0x13. Depending on the orders the character buys a business that
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Betrieb bauen (acquire a business)](../../svg/ai/ai-run-betrieb-bauen.svg)
 
 ```mermaid

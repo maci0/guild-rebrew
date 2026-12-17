@@ -12,6 +12,8 @@ The loading bar shown while a scene is built. The first call hides the HUD, clea
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 3 | `d2_ProgressOverlayGaugeId` |
 
+Not yet reviewed by a second reader.
+
 ![Loading progress overlay](../../svg/ui/ui-d2-progress-overlay.svg)
 
 ```mermaid

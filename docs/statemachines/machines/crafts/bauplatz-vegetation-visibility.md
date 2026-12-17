@@ -12,6 +12,8 @@ lc_UpdateBuildingVegetation decides whether the decorative vegetation of a build
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 2 | `visible flag of the site's vegetation objects` |
 
+Not yet reviewed by a second reader.
+
 ![Building site vegetation visibility](../../svg/crafts/bauplatz-vegetation-visibility.svg)
 
 ```mermaid

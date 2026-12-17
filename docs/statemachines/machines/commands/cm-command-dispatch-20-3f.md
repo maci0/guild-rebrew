@@ -12,6 +12,8 @@ Handler routing for command ids 0x20 to 0x3f: system, crime, cutscene, movement 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 33 | 96 | `*(unsigned char*) node` |
 
+Not yet reviewed by a second reader.
+
 ![Command ids 0x20 to 0x3f](../../svg/commands/cm-command-dispatch-20-3f.svg)
 
 ```mermaid

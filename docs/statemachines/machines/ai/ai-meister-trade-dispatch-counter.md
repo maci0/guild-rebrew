@@ -12,6 +12,8 @@ ai_DispatchedTradeCount counts the kind 0x0b trade messages the AI sent in the c
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `ai_DispatchedTradeCount` |
 
+Not yet reviewed by a second reader.
+
 ![Trade message gate and per tick counter](../../svg/ai/ai-meister-trade-dispatch-counter.svg)
 
 ```mermaid
