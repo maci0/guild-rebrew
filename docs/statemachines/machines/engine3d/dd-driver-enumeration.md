@@ -12,6 +12,8 @@ Gold only: the callback that DirectDraw calls once per display driver. It copies
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `dd_DriverCount` |
 
+Not yet reviewed by a second reader.
+
 ![DirectDraw driver enumeration limit (Gold)](../../svg/engine3d/dd-driver-enumeration.svg)
 
 ```mermaid

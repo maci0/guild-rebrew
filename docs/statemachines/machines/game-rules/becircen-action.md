@@ -12,6 +12,8 @@ Becircen (charm) raises a target's favor toward the actor for 1 to 5 points. NPC
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Becircen action](../../svg/game-rules/becircen-action.svg)
 
 ```mermaid

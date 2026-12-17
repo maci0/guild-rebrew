@@ -12,6 +12,8 @@ Pick callback of computer player method 0x31: the mayor (Buergermeister, office 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x31 Buergermeister Rathaus (pick)](../../svg/ai/ai-start-buergermeister-rathaus.svg)
 
 ```mermaid

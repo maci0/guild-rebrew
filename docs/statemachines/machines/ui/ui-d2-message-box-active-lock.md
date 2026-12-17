@@ -12,6 +12,8 @@ The global d2_RunMsgBoxActiveLock. d2_RunMessageBox sets it after loading its fo
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 3 | `d2_RunMsgBoxActiveLock` |
 
+Not yet reviewed by a second reader.
+
 ![Message box reentry lock](../../svg/ui/ui-d2-message-box-active-lock.svg)
 
 ```mermaid

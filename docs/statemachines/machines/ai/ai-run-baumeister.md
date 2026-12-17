@@ -12,6 +12,8 @@ Executes method 0x2f for the holder of office 0x0a (Baumeister, city builder). T
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Baumeister (city builder office)](../../svg/ai/ai-run-baumeister.svg)
 
 ```mermaid

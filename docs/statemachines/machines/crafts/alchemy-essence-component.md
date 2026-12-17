@@ -12,6 +12,8 @@ ahm_ApplyColorComponent stores one of the four essence values of a laboratory. T
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Alchemy essence setter](../../svg/crafts/alchemy-essence-component.svg)
 
 ```mermaid

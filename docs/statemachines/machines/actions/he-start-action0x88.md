@@ -12,6 +12,8 @@ Create handler of the Heimsuchung (haunting) action. A house may haunt a given t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Heimsuchung: create decision (kind 0x88)](../../svg/actions/he-start-action0x88.svg)
 
 ```mermaid

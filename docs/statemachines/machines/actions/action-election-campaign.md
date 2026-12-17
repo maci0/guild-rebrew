@@ -12,6 +12,8 @@ Keeps a Stammtisch (regulars' table, the campaign meeting) session alive for the
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 14 | `*(int*) (action + 0xc0)` |
 
+Not yet reviewed by a second reader.
+
 ![Stammtisch (regulars' table) campaign meeting, kind 42](../../svg/actions/action-election-campaign.svg)
 
 ```mermaid

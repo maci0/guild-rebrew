@@ -12,6 +12,8 @@ Sub phases of the carry loot task (state 6) in a tactical battle: walk to the go
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 9 | `task + 0x22` |
 
+Not yet reviewed by a second reader.
+
 ![Loot carry phases](../../svg/game-rules/loot-carry-phase.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textur
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![3D book open and close (GOLD)](../../svg/ui/ui-d2-book-lifecycle.svg)
 
 ```mermaid

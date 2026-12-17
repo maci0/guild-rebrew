@@ -12,6 +12,8 @@ Counts the dispatches of the pregnant state of action kind 0x5d in the float at 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 4 | `*(float*) (action + 0xac)` |
 
+Not yet reviewed by a second reader.
+
 ![Pregnancy counter (+0xac in state 1)](../../svg/actions/action-child-birth-gestation.svg)
 
 ```mermaid

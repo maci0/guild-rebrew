@@ -12,6 +12,8 @@ Runs action kind 105 on the client of the receiving house only. Announces a new 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 15 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Title grant announcement (Titel = title)](../../svg/actions/he-run-title-grant-event.svg)
 
 ```mermaid

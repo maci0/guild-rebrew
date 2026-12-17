@@ -12,6 +12,8 @@ Create handler of the assassin action. A house may run one assassin at a time; t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Assassin: create decision (kind 0x99)](../../svg/actions/he-start-assassin-action.svg)
 
 ```mermaid

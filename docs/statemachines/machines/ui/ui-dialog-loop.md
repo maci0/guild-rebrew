@@ -12,6 +12,8 @@ Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dial
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 6 | 12 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Modal dialog run loop](../../svg/ui/ui-dialog-loop.svg)
 
 ```mermaid

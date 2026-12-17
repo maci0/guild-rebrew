@@ -12,6 +12,8 @@ ai_RunWorkshopMaster is the production pass of an AI Meister (workshop master) f
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meister production pass, category 0x1f (ai_RunWorkshopMaster)](../../svg/ai/ai-run-workshop-master.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Screen transition between the 3D world HUD and the 2D town overview in the GOLD 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Town overview fade transition](../../svg/ui/ui-d2-town-view-fade.svg)
 
 ```mermaid

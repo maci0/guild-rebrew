@@ -12,6 +12,8 @@ Picks a mother and a father for a new citizen by trying random slots, up to 16 t
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Random parent pair search](../../svg/game-core/sim-find-and-match-parents.svg)
 
 ```mermaid

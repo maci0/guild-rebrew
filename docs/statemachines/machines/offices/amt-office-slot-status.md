@@ -12,6 +12,8 @@ Status byte of one office slot (Amt). It tells whether the office is held, under
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 22 | `amt_OfficeSlots[i].status (OFFICE_SLOT +0x10)` |
 
+Not yet reviewed by a second reader.
+
 ![Office slot status](../../svg/offices/amt-office-slot-status.svg)
 
 ```mermaid

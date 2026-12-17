@@ -12,6 +12,8 @@ The work he_RunMarktSupervisor does in one call while action_state is 0. The pha
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Markt supervisor: phases of one market pass](../../svg/actions/action-markt-supervisor-pass.svg)
 
 ```mermaid

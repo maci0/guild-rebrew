@@ -12,6 +12,8 @@ Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its fir
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![InitBetrieb (staff a business) action](../../svg/actions/action-init-betrieb.svg)
 
 ```mermaid

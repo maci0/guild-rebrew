@@ -12,6 +12,8 @@ Room HUD of the Holzfaeller (woodcutter) hut: store, wood production, Gelage (fe
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 10 | 16 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Holzfaeller interior HUD](../../svg/ui/ui-d2-holzfaeller-interior-hud.svg)
 
 ```mermaid

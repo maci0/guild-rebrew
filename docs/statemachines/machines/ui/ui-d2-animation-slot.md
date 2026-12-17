@@ -12,6 +12,8 @@ Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlay
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 | `d2_AnimationSlots[i].frame` |
 
+Not yet reviewed by a second reader.
+
 ![2D animation slot playback](../../svg/ui/ui-d2-animation-slot.svg)
 
 ```mermaid

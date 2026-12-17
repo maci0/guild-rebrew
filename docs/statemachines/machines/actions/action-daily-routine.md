@@ -12,6 +12,8 @@ Moves employed characters between home and workplace once per day. The record is
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Daily staff routine (HE_SIM_PERSONAL), action 0x3a](../../svg/actions/action-daily-routine.svg)
 
 ```mermaid

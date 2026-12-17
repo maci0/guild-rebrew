@@ -12,6 +12,8 @@ cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Wedding cutscene (KIRCHE_HOCHZEIT)](../../svg/cutscenes/cut-hochzeit-cutscene.svg)
 
 ```mermaid

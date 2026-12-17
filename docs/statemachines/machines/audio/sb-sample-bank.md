@@ -12,6 +12,8 @@ One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank re
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 12 | `bank->reference_count` |
 
+Not yet reviewed by a second reader.
+
 ![Sound effect sample bank](../../svg/audio/sb-sample-bank.svg)
 
 ```mermaid

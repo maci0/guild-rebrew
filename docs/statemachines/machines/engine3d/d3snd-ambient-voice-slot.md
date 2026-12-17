@@ -12,6 +12,8 @@ d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 18 | `*cacheSlot` |
 
+Not yet reviewed by a second reader.
+
 ![Ambient voice slot choice](../../svg/engine3d/d3snd-ambient-voice-slot.svg)
 
 ```mermaid

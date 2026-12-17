@@ -12,6 +12,8 @@ Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Tavern dice game display step](../../svg/ui/ui-d2-wirtshaus-dice-step.svg)
 
 ```mermaid

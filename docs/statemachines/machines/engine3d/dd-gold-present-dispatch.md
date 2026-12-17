@@ -12,6 +12,8 @@ dd_PresentDrawingBuffer shows the frame in the way the display mode needs: GDI B
 | --- | --- | ---: | ---: | --- |
 | protocol | 4 (Micro) | 6 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![Present by display mode (GOLD)](../../svg/engine3d/dd-gold-present-dispatch.svg)
 
 ```mermaid

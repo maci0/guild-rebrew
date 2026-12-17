@@ -12,6 +12,8 @@ gm_CannonTowers holds eight slots, one per firing cannon position, each with up 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Cannon tower volley slots](../../svg/engine3d/d3-cannon-projectile-slots.svg)
 
 ```mermaid

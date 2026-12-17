@@ -12,6 +12,8 @@ Advances one round of the tavern card game. Each call runs the step for the curr
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 11 | `gm_CardGameState->state` |
 
+Not yet reviewed by a second reader.
+
 ![Card game round sequencer](../../svg/game-rules/card-game-round.svg)
 
 ```mermaid

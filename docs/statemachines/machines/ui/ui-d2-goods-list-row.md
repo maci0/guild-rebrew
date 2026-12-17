@@ -12,6 +12,8 @@ One of the 16 rows of the goods list that the money exchange, Geldleihe exchange
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 7 | `row.key == 0 ? 0 : (row.ent != 0 ? 2 : 1)` |
 
+Not yet reviewed by a second reader.
+
 ![Goods list row](../../svg/ui/ui-d2-goods-list-row.svg)
 
 ```mermaid

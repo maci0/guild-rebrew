@@ -12,6 +12,8 @@ The client side of the command system. Game code builds a 0x99 byte packet and q
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Client command pipeline](../../svg/commands/cm-client-command-pipeline.svg)
 
 ```mermaid

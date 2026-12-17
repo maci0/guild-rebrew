@@ -12,6 +12,8 @@ Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kerker cell menu loop](../../svg/ui/ui-d2-kerker-zelle-menu.svg)
 
 ```mermaid

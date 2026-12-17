@@ -12,6 +12,8 @@ ahm_GetCommandPayloadSize returns the length in bytes of a command packet from i
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 98 | `*cmd_payload` |
 
+Not yet reviewed by a second reader.
+
 ![Command packet length by command id](../../svg/crafts/command-payload-size.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal message box. A reentrancy lock makes a nested call return 0 at once. Butto
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 | `d2_GreenMsgBoxActiveLock` |
 
+Not yet reviewed by a second reader.
+
 ![Green message box](../../svg/ui/ui-d2-green-message-box.svg)
 
 ```mermaid

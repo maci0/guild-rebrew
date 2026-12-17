@@ -12,6 +12,8 @@ gm_CreateCharacterEntity (Gold) claims one of the 768 entity slots and fills a n
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character entity creation](../../svg/game-rules/character-entity-create.svg)
 
 ```mermaid

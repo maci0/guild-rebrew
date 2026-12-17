@@ -12,6 +12,8 @@ Draws one shape of a bank with its mode byte temporarily forced to 2. The origin
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 2 | 4 | `shape->mode (shape +0x0d)` |
 
+Not yet reviewed by a second reader.
+
 ![Shape draw with forced mode 2](../../svg/ui/ui-shp-mode2-override.svg)
 
 ```mermaid

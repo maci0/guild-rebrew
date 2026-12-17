@@ -12,6 +12,8 @@ Runs action kind 99, the message box that asks a human building owner to pay or 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 11 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Schutzgeld (protection money) answer dialog](../../svg/actions/he-run-schutzgeld-dialog.svg)
 
 ```mermaid

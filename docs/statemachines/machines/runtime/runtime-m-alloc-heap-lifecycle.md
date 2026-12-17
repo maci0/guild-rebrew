@@ -12,6 +12,8 @@ m_init allocates the table of block slots and resets the statistics and the root
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 | `m_TrackedSlotArray` |
 
+Not yet reviewed by a second reader.
+
 ![Tracked allocator lifecycle](../../svg/runtime/runtime-m-alloc-heap-lifecycle.svg)
 
 ```mermaid

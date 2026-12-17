@@ -12,6 +12,8 @@ GOLD only. ch_UpdateContextCharacters runs once per frame over the 32 entries of
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Context character update (Gold combat scene)](../../svg/characters/ch-context-characters-update.svg)
 
 ```mermaid

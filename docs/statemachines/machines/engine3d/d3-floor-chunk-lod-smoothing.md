@@ -12,6 +12,8 @@ GOLD d3_UpdateFloorChunkLods runs two passes over the 8 by 8 chunks. Pass one te
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![GOLD floor chunk visibility and LOD pass](../../svg/engine3d/d3-floor-chunk-lod-smoothing.svg)
 
 ```mermaid

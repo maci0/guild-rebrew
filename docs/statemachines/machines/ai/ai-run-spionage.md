@@ -12,6 +12,8 @@ Executes method 0x25: the character has a person spied on. Action message 0x18 c
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Spionage (spy on a person)](../../svg/ai/ai-run-spionage.svg)
 
 ```mermaid

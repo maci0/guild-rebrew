@@ -12,6 +12,8 @@ sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 6 | `sb_VoicesFadingOut` |
 
+Not yet reviewed by a second reader.
+
 ![Stop all voices with fade](../../svg/audio/voice-stop-all-fade.svg)
 
 ```mermaid

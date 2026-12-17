@@ -12,6 +12,8 @@ Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (s
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 22 | `((HE_ACTION_RECORD*) p)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Einwanderung (immigration), kind 0x6d (HE_SIM_EINWANDERUNG): town population](../../svg/actions/action-city-population-event.svg)
 
 ```mermaid

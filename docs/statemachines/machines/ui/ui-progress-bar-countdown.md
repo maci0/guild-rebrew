@@ -12,6 +12,8 @@ One shared countdown used by timed prompts (court choices, council vote, duel tu
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 | `d2_ProgressBarStartTick, d2_ProgressBarTotalDuration` |
 
+Not yet reviewed by a second reader.
+
 ![Countdown progress bar](../../svg/ui/ui-progress-bar-countdown.svg)
 
 ```mermaid

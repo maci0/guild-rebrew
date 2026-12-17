@@ -12,6 +12,8 @@ Executes methods 0x0c (buy goods on the market for the character) and 0x0e (buy 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Objekt kaufen (market) and Raum kaufen](../../svg/ai/ai-run-market-purchase.svg)
 
 ```mermaid

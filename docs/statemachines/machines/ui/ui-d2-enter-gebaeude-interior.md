@@ -12,6 +12,8 @@ Takes the player from the town view into a building (Gebaeude) and back. It chec
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 17 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building interior visit](../../svg/ui/ui-d2-enter-gebaeude-interior.svg)
 
 ```mermaid

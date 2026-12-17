@@ -12,6 +12,8 @@ Modal message box with a slider that asks the local player for a bonus amount. O
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Bonus amount dialog](../../svg/ui/ui-d2-bonus-amount-dialog.svg)
 
 ```mermaid

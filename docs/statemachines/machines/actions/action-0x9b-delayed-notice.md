@@ -12,6 +12,8 @@ A character stabbed with a paralysing poison by a hired assassin (texts _MN_SCHL
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x9b: skills halved for 48 hours](../../svg/actions/action-0x9b-delayed-notice.svg)
 
 ```mermaid

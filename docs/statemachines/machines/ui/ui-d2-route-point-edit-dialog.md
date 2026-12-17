@@ -12,6 +12,8 @@ Modal form misc/routing_edit_point for one stop of a trade route. It shows up to
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 6 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Trade route stop editor](../../svg/ui/ui-d2-route-point-edit-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ A character studies at the university for five days. Kind 0x5f, HE_UNI (universi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 14 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Studium (university study), kind 0x5f (HE_UNI)](../../svg/actions/action-ap-trait.svg)
 
 ```mermaid

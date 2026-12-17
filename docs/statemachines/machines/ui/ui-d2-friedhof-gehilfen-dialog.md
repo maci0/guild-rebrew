@@ -12,6 +12,8 @@ Asks whether to hire a graveyard helper. Yes sends the allocation command, pumps
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Friedhof Gehilfe (graveyard helper) hire dialog](../../svg/ui/ui-d2-friedhof-gehilfen-dialog.svg)
 
 ```mermaid

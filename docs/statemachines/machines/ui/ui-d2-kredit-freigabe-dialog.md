@@ -12,6 +12,8 @@ Modal credit release dialog of the Geldleihe (money lender). Two controls set th
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kreditfreigabe dialog](../../svg/ui/ui-d2-kredit-freigabe-dialog.svg)
 
 ```mermaid

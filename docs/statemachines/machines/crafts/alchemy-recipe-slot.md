@@ -12,6 +12,8 @@ One of the six recipe slots of a laboratory record (8 bytes at +0xc + i*8: recip
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 11 | `record + 0xc + i*8 (recipe id), + 0x10 + i*8 (progress float)` |
 
+Not yet reviewed by a second reader.
+
 ![Alchemy recipe slot](../../svg/crafts/alchemy-recipe-slot.svg)
 
 ```mermaid

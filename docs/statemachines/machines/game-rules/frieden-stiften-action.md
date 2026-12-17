@@ -12,6 +12,8 @@ Frieden stiften (make peace) costs 3 points and raises the favor between two cho
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 14 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Frieden stiften action](../../svg/game-rules/frieden-stiften-action.svg)
 
 ```mermaid

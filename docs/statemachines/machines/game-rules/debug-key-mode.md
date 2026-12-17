@@ -12,6 +12,8 @@ gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of devel
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 6 | `gm_CachedDebugMode` |
 
+Not yet reviewed by a second reader.
+
 ![Debug key mode](../../svg/game-rules/debug-key-mode.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs HE_ABBAU (kind 3, mining a resource in a Betrieb, a workshop). While worker
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Abbau (mining) action](../../svg/actions/action-abbau.svg)
 
 ```mermaid

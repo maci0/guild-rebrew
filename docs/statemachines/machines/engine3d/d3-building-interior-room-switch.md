@@ -12,6 +12,8 @@ While the player is inside a building, d3_UpdateBuildingInteriorState checks thr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building interior room switch](../../svg/engine3d/d3-building-interior-room-switch.svg)
 
 ```mermaid

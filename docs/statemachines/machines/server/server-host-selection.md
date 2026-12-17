@@ -12,6 +12,8 @@ Which connection is the host. Flag 0x400 is given to the connection accepted int
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 7 | `slot flag 0x400, then 0x8` |
 
+Not yet reviewed by a second reader.
+
 ![Host selection](../../svg/server/server-host-selection.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildin
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Graveyard (Friedhof) plot upkeep pass](../../svg/crafts/graveyard-round-update.svg)
 
 ```mermaid

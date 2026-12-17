@@ -12,6 +12,8 @@ Older looking party AI. It compares the number of living fighters. An outnumbere
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Give up, attack or flee (turn-based party AI)](../../svg/cutscenes/cut-combat-team-ai.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Run handler of action kind 0xa3. Four calls, three to five hours apart, each tak
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner event 0xa3: recurring loss of action points](../../svg/actions/he-update-event0a3.svg)
 
 ```mermaid

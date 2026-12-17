@@ -12,6 +12,8 @@ Lets the local player accuse another person of a known crime. Five entry checks 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Straftat (crime) accusation dialog](../../svg/ui/ui-d2-straftat-accuse-dialog.svg)
 
 ```mermaid

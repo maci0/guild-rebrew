@@ -12,6 +12,8 @@ Create handler of the Geliebte (lover) action. It rejects a missing or already t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Geliebte: create decision (kind 0x6f)](../../svg/actions/he-start-alloc-geliebte.svg)
 
 ```mermaid

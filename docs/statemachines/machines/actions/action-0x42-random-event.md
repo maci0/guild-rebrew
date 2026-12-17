@@ -12,6 +12,8 @@ Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for tod
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x42 (HE_RANDOM_EVENT) delayed entity message](../../svg/actions/action-0x42-random-event.svg)
 
 ```mermaid

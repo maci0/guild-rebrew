@@ -12,6 +12,8 @@ While the player drags a selection rectangle in the 3D view, each of up to 32 ch
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 2 | `character[0x188]` |
 
+Not yet reviewed by a second reader.
+
 ![Selection box character flag](../../svg/engine3d/d3-selection-box-character-flag.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs a hired assassin, kind 0x99. An assassin character is spawned at the home b
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 11 | 48 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Assassin action (kind 0x99)](../../svg/actions/action-assassin.svg)
 
 ```mermaid

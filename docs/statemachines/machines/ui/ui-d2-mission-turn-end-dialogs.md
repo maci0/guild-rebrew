@@ -12,6 +12,8 @@ Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mission turn end dialog routing](../../svg/ui/ui-d2-mission-turn-end-dialogs.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xa
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 12 | `HE_ACTION_RECORD.action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Loesegeld ransom action](../../svg/game-rules/loesegeld-action.svg)
 
 ```mermaid

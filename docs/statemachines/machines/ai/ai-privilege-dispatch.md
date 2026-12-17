@@ -12,6 +12,8 @@ Turns a privilege order (kind 0x10) into a gm_CheckPrivilege call. The privilege
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI privilege dispatch (ai_DispatchPrivilege)](../../svg/ai/ai-privilege-dispatch.svg)
 
 ```mermaid

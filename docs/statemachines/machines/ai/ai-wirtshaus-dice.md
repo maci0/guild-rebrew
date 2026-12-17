@@ -12,6 +12,8 @@ ai_RollWirtshausDice produces the dice of a computer player in the tavern dice g
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 7 | `dice count byte of the seat (game +0x10 / +0x34)` |
 
+Not yet reviewed by a second reader.
+
 ![AI dice roll in the Wirtshaus dice game](../../svg/ai/ai-wirtshaus-dice.svg)
 
 ```mermaid

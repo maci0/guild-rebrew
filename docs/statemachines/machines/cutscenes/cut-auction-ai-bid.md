@@ -12,6 +12,8 @@ Decides whether a computer character bids in an auction round and how much. He s
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Bid of a computer character](../../svg/cutscenes/cut-auction-ai-bid.svg)
 
 ```mermaid

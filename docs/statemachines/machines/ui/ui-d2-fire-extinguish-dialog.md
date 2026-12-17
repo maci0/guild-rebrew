@@ -12,6 +12,8 @@ Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action po
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Fire extinguish dialog](../../svg/ui/ui-d2-fire-extinguish-dialog.svg)
 
 ```mermaid

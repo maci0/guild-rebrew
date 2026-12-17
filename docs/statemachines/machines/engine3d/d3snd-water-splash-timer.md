@@ -12,6 +12,8 @@ Water ids of 4 and above are not looped. When such a water is found at a shore, 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `d3snd_AmbientLastUpdateTick` |
 
+Not yet reviewed by a second reader.
+
 ![Water splash one-shot timer](../../svg/engine3d/d3snd-water-splash-timer.svg)
 
 ```mermaid

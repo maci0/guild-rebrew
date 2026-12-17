@@ -12,6 +12,8 @@ Ownership of one of the 16 stock tiles of the Produktion (production) grids. A s
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_StockUiSlots[i].x0` |
 
+Not yet reviewed by a second reader.
+
 ![Produktion stock grid slot](../../svg/ui/ui-d2-produktion-stock-slot.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x2e: the mayor (Buergermeister, office 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x2e Buergermeister (pick)](../../svg/ai/ai-start-buergermeister.svg)
 
 ```mermaid

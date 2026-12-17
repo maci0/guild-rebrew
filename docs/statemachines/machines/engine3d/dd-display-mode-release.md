@@ -12,6 +12,8 @@ Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplay
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 10 | `int at 0x14635ac (Gold)` |
 
+Not yet reviewed by a second reader.
+
 ![Display mode teardown (Gold)](../../svg/engine3d/dd-display-mode-release.svg)
 
 ```mermaid

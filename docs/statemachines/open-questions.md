@@ -117,7 +117,7 @@ instruction, and edition differences.
 
 ### [Action 0x98 alchemist daily lab roll](machines/actions/action-0x98-ahm-daily-lab.md)
 
-- he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it writes 0 when the building is not of category 0x1e or no incident was possible. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll.
+- he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll.
 
 ### [Action 0x9a: create decision](machines/actions/he-start-action0x9a.md)
 

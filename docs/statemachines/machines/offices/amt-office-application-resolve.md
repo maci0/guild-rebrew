@@ -12,6 +12,8 @@ Resolves all open decisions of one office group without a council session. Pass 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI resolution of one office group](../../svg/offices/amt-office-application-resolve.svg)
 
 ```mermaid

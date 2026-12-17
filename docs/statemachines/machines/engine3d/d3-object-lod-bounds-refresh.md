@@ -12,6 +12,8 @@ Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object i
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 7 | `object+0x214 bits 0x04, 0x08` |
 
+Not yet reviewed by a second reader.
+
 ![Object LOD and bounds refresh](../../svg/engine3d/d3-object-lod-bounds-refresh.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ ahm_ExAllocAlchemist executes the hire command for an alchemist. It checks the t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Hire alchemist command (ahm_ExAllocAlchemist)](../../svg/crafts/alchemy-alloc-alchemist.svg)
 
 ```mermaid

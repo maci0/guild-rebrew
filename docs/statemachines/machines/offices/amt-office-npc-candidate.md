@@ -12,6 +12,8 @@ Office side of the daily council event: when a low or middle city office is vaca
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 8 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Outside candidates for unwanted offices](../../svg/offices/amt-office-npc-candidate.svg)
 
 ```mermaid

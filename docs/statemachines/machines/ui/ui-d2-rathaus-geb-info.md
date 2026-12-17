@@ -12,6 +12,8 @@ Modal list of buildings that are flagged for sale (state flag bit 2) and have a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rathaus (town hall) building sale list](../../svg/ui/ui-d2-rathaus-geb-info.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ State byte of one worker row in the Personalbuch (offset +0x20 of the 0x5c byte 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 9 | `rows[i].row_state` |
 
+Not yet reviewed by a second reader.
+
 ![Personalbuch worker row state](../../svg/ui/ui-d2-personalbuch-dialog-row-state.svg)
 
 ```mermaid

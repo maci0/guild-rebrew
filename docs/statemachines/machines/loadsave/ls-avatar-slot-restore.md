@@ -12,6 +12,8 @@ While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset cha
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 5 | `gm_PresetCharacterSlots[n].state` |
 
+Not yet reviewed by a second reader.
+
 ![Preset character slot state on load](../../svg/loadsave/ls-avatar-slot-restore.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Draws one already laid out text line. Most markup commands were consumed by the 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Text line drawing tokens](../../svg/ui/ui-d2-markup-line-tokens.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs the Lager erweitern (extend warehouse) action. After one setup call it adds
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 9 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Lager erweitern (warehouse extension) action](../../svg/actions/action-lager-erweitern.svg)
 
 ```mermaid

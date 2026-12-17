@@ -12,6 +12,8 @@ Five placeholder handlers pick a random person with a certain office or professi
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Random office holder or cleric](../../svg/events/history-random-person.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal click menu inside a mine. With d2_SelectedEntityUiFlags bit 0x200 it regis
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mine interior HUD loop](../../svg/ui/ui-d2-mine-interior-hud.svg)
 
 ```mermaid

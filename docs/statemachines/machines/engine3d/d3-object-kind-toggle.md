@@ -12,6 +12,8 @@ A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HID
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 7 | `*(int*) (o + 0x218)` |
 
+Not yet reviewed by a second reader.
+
 ![Scene object hide and light kind toggle](../../svg/engine3d/d3-object-kind-toggle.svg)
 
 ```mermaid

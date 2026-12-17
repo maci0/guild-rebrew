@@ -12,6 +12,8 @@ gm_RunGebaeudeVisit takes the player inside a building: it checks entry, plays t
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 10 | `d2_VisitedBuilding` |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude (building) visit](../../svg/game-rules/gebaeude-visit.svg)
 
 ```mermaid

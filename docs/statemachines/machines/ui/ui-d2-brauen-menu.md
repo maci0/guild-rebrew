@@ -12,6 +12,8 @@ Menu loop inside the Brauerei (brewery). Registers the contact texts allowed by 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 8 | 12 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Brauerei contact menu](../../svg/ui/ui-d2-brauen-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Waits for the due time, then sells the placeholder item of a Gebaeude upgrade th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Upgrade dummy action (kind 2): finish a building item upgrade](../../svg/actions/he-run-upgrade-dummy.svg)
 
 ```mermaid

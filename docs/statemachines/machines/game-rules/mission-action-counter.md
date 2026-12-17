@@ -12,6 +12,8 @@ Campaign missions of five kinds count deeds of the player: gm_IncrementMissionAc
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 | `mission + 0x1c` |
 
+Not yet reviewed by a second reader.
+
 ![Mission deed counter](../../svg/game-rules/mission-action-counter.svg)
 
 ```mermaid

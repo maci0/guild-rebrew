@@ -12,6 +12,8 @@ The interior supermap (shadow height map used when the selected context has no f
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d3_InteriorSupermap` |
 
+Not yet reviewed by a second reader.
+
 ![Interior supermap presence](../../svg/engine3d/d3-interior-supermap.svg)
 
 ```mermaid

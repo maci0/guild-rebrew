@@ -12,6 +12,8 @@ Slot field +0x170 points at the building a character lives in. For citizens it i
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 10 | `*(char**) (slot + 0x170)` |
 
+Not yet reviewed by a second reader.
+
 ![Character home building link](../../svg/game-core/gm-spieler-residence-link.svg)
 
 ```mermaid

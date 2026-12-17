@@ -12,6 +12,8 @@ d2_SceneOverlayModalCount (0x774670) blocks 3D rendering and the 2D present whil
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene overlay modal counter](../../svg/app/app-modal-overlay-counter.svg)
 
 ```mermaid

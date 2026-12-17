@@ -101,3 +101,7 @@ file, keyed by `module` and `va`. It also accepts `twin` (the same function in
 another edition, with its address) and `library`. When one inventory entry holds
 several functions, each extra one has its own row with `within` set to the
 address of the entry.
+
+`reviewed.json` lists the machines a second reader has compared with the code,
+transition by transition, after correcting what was wrong. Remove an id when
+its machine changes in substance.

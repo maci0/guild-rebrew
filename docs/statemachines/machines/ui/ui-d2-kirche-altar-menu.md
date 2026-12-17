@@ -12,6 +12,8 @@ Modal click menu at the Kirche (church) altar. Each frame it registers contact_T
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kirche altar menu loop](../../svg/ui/ui-d2-kirche-altar-menu.svg)
 
 ```mermaid

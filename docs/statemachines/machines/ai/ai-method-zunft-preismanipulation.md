@@ -12,6 +12,8 @@ Computer player method 0x36: a guild master manipulates prices (Preismanipulatio
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 11 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x36 Zunft Preismanipulation](../../svg/ai/ai-method-zunft-preismanipulation.svg)
 
 ```mermaid

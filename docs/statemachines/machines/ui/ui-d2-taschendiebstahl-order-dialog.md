@@ -12,6 +12,8 @@ Two button dialog that sends the selected characters of the visited building to 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Angriff (attack) order dialog from the city map](../../svg/ui/ui-d2-taschendiebstahl-order-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Opens the non blocking TCP socket to the server: reset state, start winsock, cre
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 14 | `position in nt_ConnectTcp; select_poll_count (local)` |
 
+Not yet reviewed by a second reader.
+
 ![nt_ConnectTcp connect sequence](../../svg/network/net-connect-tcp.svg)
 
 ```mermaid

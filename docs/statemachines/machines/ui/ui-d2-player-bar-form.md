@@ -12,6 +12,8 @@ Dialogs that let the player pick one of their own people (training, healing, att
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 5 | `d2_PlayerBarFormId` |
 
+Not yet reviewed by a second reader.
+
 ![Player bar form for person pick dialogs](../../svg/ui/ui-d2-player-bar-form.svg)
 
 ```mermaid

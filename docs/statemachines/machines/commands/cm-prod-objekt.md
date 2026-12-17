@@ -12,6 +12,8 @@ Command 0x12 produces goods in a storage (Lager). The requested count is cut dow
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Production step (command 0x12)](../../svg/commands/cm-prod-objekt.svg)
 
 ```mermaid

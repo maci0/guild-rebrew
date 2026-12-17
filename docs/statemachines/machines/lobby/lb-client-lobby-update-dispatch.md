@@ -12,6 +12,8 @@ Client handler of command 0x5f. Every answer or broadcast of the server's lobby 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 10 | 18 | `*(int*) (rec + 0x10)` |
 
+Not yet reviewed by a second reader.
+
 ![Client lobby update dispatch (command 0x5f)](../../svg/lobby/lb-client-lobby-update-dispatch.svg)
 
 ```mermaid

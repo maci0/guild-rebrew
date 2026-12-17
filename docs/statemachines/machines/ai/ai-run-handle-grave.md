@@ -12,6 +12,8 @@ Executes method 0x3e: the character rents a grave for a dead relative or moves t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: handle a family grave](../../svg/ai/ai-run-handle-grave.svg)
 
 ```mermaid

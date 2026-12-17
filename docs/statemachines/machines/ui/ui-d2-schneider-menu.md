@@ -12,6 +12,8 @@ Modal click menu in the Schneider (tailor) workshop. Bit 0x200 of d2_SelectedEnt
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Schneider menu loop](../../svg/ui/ui-d2-schneider-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The frame renderer of the 2D UI draws every control with the routine for its kin
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 11 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![UI control drawing by kind](../../svg/ui/ui-d2-render-element-kinds.svg)
 
 ```mermaid

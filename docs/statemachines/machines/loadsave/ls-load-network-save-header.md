@@ -12,6 +12,8 @@ Runs the load network game dialog and, for the chosen save, reads its header to 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 7 | `result of d2_RunLoadNetworkGameDialog; nt_PublishedSessionSlot` |
 
+Not yet reviewed by a second reader.
+
 ![ls_LoadNetworkSaveHeader: host picks a saved network game](../../svg/loadsave/ls-load-network-save-header.svg)
 
 ```mermaid

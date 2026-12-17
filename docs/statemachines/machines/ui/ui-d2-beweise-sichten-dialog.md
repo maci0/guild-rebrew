@@ -12,6 +12,8 @@ Privilege handler that lists every person the actor holds evidence against as a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Beweise sichten (review evidence) dialog](../../svg/ui/ui-d2-beweise-sichten-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Menu loop for the own character's action contacts. The tutorial state decides wh
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 10 | 16 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Character actions HUD](../../svg/ui/ui-d2-character-actions-hud.svg)
 
 ```mermaid

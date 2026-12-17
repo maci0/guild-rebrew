@@ -12,6 +12,8 @@ Modal click menu at the Kerkermeister (jailer). While the local player's slot fi
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kerkermeister menu loop](../../svg/ui/ui-d2-kerkermeister-menu.svg)
 
 ```mermaid

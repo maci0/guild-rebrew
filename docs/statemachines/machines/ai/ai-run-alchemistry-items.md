@@ -12,6 +12,8 @@ Executes method 0x48. Order kind 2 buys an alchemy item, either directly (mode 1
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: alchemy items (buy or use)](../../svg/ai/ai-run-alchemistry-items.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ vfs_fwrite checks the stream and the request and then writes through the back en
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stream write dispatch](../../svg/runtime/runtime-vfs-write-dispatch.svg)
 
 ```mermaid

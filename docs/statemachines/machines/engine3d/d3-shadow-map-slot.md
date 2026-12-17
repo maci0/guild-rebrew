@@ -12,6 +12,8 @@ Each shadow casting node owns four shadow slots in its model data. d3_UpdateNode
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Shadow map slot per object and light](../../svg/engine3d/d3-shadow-map-slot.svg)
 
 ```mermaid

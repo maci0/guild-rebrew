@@ -12,6 +12,8 @@ Modal save game dialog. A left click on one of the save slots 2 to 15 opens an i
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Save game dialog](../../svg/ui/ui-d2-save-game-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal dialog (form berufe\_meisterbrief_2) with two pages selected by the global
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 17 | `d2_ProdSettingsFocusMode` |
 
+Not yet reviewed by a second reader.
+
 ![Production settings dialog](../../svg/ui/ui-d2-prod-settings-dialog.svg)
 
 ```mermaid

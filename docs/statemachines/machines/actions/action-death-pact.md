@@ -12,6 +12,8 @@ Runs the Pakt mit dem Tod (pact with death) action of a graveyard character. The
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 35 | `((HE_ACTION_RECORD*) event)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Pakt mit dem Tod (death pact) collector walk, action 0x8a](../../svg/actions/action-death-pact.svg)
 
 ```mermaid

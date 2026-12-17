@@ -12,6 +12,8 @@ One character (+0xb0) threatens another (+0xac). Kind 0x2e, HE_DROHEN (to threat
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) u)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Drohen (threaten), kind 0x2e (HE_DROHEN)](../../svg/actions/action-0x2e.svg)
 
 ```mermaid

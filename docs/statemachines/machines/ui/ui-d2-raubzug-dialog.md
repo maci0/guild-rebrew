@@ -12,6 +12,8 @@ Modal two button dialog that sends the selected characters on a raid against a b
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Raubzug (raid) order dialog](../../svg/ui/ui-d2-raubzug-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Saving in a network game. The saving client syncs all clients, writes a header o
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 9 | 9 | `ls_NetSavePeerChecksums[8].id, position in ls_SaveNetworkGame` |
 
+Not yet reviewed by a second reader.
+
 ![ls_SaveNetworkGame: saving a network game](../../svg/loadsave/ls-save-network-game.svg)
 
 ```mermaid

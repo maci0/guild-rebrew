@@ -12,6 +12,8 @@ ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepfla
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![Bepflanzung (planting) placement loop](../../svg/characters/ob-bepflanzung-dialog.svg)
 
 ```mermaid

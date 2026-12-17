@@ -12,6 +12,8 @@ Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bi
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `*(unsigned char*) 0x00633433` |
 
+Not yet reviewed by a second reader.
+
 ![Gold render option cache](../../svg/engine3d/d3d-gold-render-options.svg)
 
 ```mermaid

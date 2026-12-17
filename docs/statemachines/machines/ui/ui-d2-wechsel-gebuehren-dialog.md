@@ -12,6 +12,8 @@ Edits the two fee values of a building (fields +0x69 and +0x6d). Accept sends bo
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Wechselgebuehren (exchange fee) dialog](../../svg/ui/ui-d2-wechsel-gebuehren-dialog.svg)
 
 ```mermaid

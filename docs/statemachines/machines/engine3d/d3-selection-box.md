@@ -12,6 +12,8 @@ The rubber band rectangle the player drags in the 3D view to select characters. 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `d3_SelectionBoxActive` |
 
+Not yet reviewed by a second reader.
+
 ![Drag selection box](../../svg/engine3d/d3-selection-box.svg)
 
 ```mermaid

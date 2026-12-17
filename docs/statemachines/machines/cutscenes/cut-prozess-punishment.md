@@ -12,6 +12,8 @@ Turns the sentence of the judge into consequences for the convicted person. The 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Carrying out a sentence](../../svg/cutscenes/cut-prozess-punishment.svg)
 
 ```mermaid

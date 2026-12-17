@@ -12,6 +12,8 @@ Appends a text to the current window and expands its directives first. A directi
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 13 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![Text placeholder expansion](../../svg/ui/ui-d2-placeholder-markup-dispatch.svg)
 
 ```mermaid

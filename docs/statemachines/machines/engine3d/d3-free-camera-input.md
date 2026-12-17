@@ -12,6 +12,8 @@ d3_UpdateFreeCameraInput lets the built-in scene editor move the selected debug 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene editor free camera input](../../svg/engine3d/d3-free-camera-input.svg)
 
 ```mermaid

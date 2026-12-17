@@ -12,6 +12,8 @@ Computer player method 0x10: buy a house that is offered for sale. The pick call
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x10 Wohnsitz kaufen](../../svg/ai/ai-method-wohnsitz-kaufen.svg)
 
 ```mermaid
@@ -103,7 +105,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzKaufen` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00497990` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
+| `ai_StartWohnsitzKaufen` | native disassembly | NEAR_MATCHING | GOLDTL `0x00497990` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
 | `ai_RunWohnsitzKaufen` | C source | RELOC | GOLDTL `0x00497e60` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
 
 ## Notes

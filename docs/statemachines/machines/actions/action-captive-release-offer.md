@@ -12,6 +12,8 @@ A prisoner A (+0xac) offers the jailer B (+0xb0) the amount at +0xb4 to be let g
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 18 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](../../svg/actions/action-captive-release-offer.svg)
 
 ```mermaid

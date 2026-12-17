@@ -12,6 +12,8 @@ d3_BindEntitySceneObject names a scene object after its game entity and sets its
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 5 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Scene object binding to a game entity](../../svg/engine3d/d3-bind-entity-scene-object.svg)
 
 ```mermaid

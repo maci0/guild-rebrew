@@ -12,6 +12,8 @@ Interior menu of the cell that holds an abducted person (Entfuehrung, abduction)
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Abduction cell menu](../../svg/ui/ui-d2-abduction-dialog.svg)
 
 ```mermaid

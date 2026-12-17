@@ -12,6 +12,8 @@ Blackmail action. A computer character rolls against the evidence it holds and e
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Erpressung (blackmail) dialog](../../svg/ui/ui-d2-erpressung-dialog.svg)
 
 ```mermaid

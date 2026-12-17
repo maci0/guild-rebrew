@@ -12,6 +12,8 @@ Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](../../svg/ai/ai-blackjack-action.svg)
 
 ```mermaid

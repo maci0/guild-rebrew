@@ -12,6 +12,8 @@ Coat of arms marker that follows one character of the town on the Landkarte (cit
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 5 | `map->marker[i] (state + 0x637)` |
 
+Not yet reviewed by a second reader.
+
 ![Person marker on the city map](../../svg/ui/ui-d2-city-map-person-marker.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Interior scenes are loaded on demand into scene contexts (universes). A table en
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Interior scene loading per building and Objekt type](../../svg/app/app-init-scene-context.svg)
 
 ```mermaid

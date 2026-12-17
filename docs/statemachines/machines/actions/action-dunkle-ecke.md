@@ -12,6 +12,8 @@ Evidence hunt bought at a Dunkle Ecke (dark corner of a tavern). An informant ch
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 21 | `((HE_ACTION_RECORD*) dlg)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Dunkle Ecke (dark corner informant) action 0x74](../../svg/actions/action-dunkle-ecke.svg)
 
 ```mermaid

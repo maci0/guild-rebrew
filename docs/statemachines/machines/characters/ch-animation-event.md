@@ -12,6 +12,8 @@ Handler of action kind 47. The first call attaches the named clip and marks the 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sit down animation event (kind 47)](../../svg/characters/ch-animation-event.svg)
 
 ```mermaid

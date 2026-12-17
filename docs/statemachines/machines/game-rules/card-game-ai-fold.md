@@ -12,6 +12,8 @@ ai_EvaluateCardGameFold decides for each AI player (index 1 and 2) whether it le
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 7 | `gm_CardGameState + 4 + i * 0x34 + 0x28, i = 1, 2` |
 
+Not yet reviewed by a second reader.
+
 ![Card game AI fold decision](../../svg/game-rules/card-game-ai-fold.svg)
 
 ```mermaid

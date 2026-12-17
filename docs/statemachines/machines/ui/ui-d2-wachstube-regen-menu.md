@@ -12,6 +12,8 @@ Frame loop with two hotspots (strings at 0x6aa3b0 and 0x6ab2a0) that both open t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Wachstube (guard room) regeneration menu](../../svg/ui/ui-d2-wachstube-regen-menu.svg)
 
 ```mermaid

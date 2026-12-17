@@ -12,6 +12,8 @@ Advances the waypoint index (+0xf8) of a walk entry when the animation reached t
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Waypoint advance (ch_UpdateWalkOnPath)](../../svg/characters/ch-walk-waypoint-advance.svg)
 
 ```mermaid

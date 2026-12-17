@@ -12,6 +12,8 @@ The player books a Theaterstueck (stage play) in the circus tent of the Zigeuner
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `he_HasActiveAction0xa0(building), field +0x70` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Theaterstueck (theatre performance) booking dialog, action 0xa0](../../svg/ui/ui-d2-show-blutrache-dialog.svg)
 
 ```mermaid

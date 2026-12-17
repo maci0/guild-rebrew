@@ -12,6 +12,8 @@ A model with vertex animation (flag 2 in its flags, original mesh present) gets 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 10 | `((D3_MESH*) model)->blendedMesh (+0x268)` |
 
+Not yet reviewed by a second reader.
+
 ![Blended mesh of an animated model](../../svg/engine3d/d3-blended-mesh-lifecycle.svg)
 
 ```mermaid

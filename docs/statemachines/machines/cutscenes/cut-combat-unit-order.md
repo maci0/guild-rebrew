@@ -12,6 +12,8 @@ Turns the battle task of one computer-led fighter into a concrete order with a t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 13 | `e[0x1c4]` |
 
+Not yet reviewed by a second reader.
+
 ![Order of one fighter](../../svg/cutscenes/cut-combat-unit-order.svg)
 
 ```mermaid

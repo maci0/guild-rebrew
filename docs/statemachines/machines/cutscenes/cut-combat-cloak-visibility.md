@@ -12,6 +12,8 @@ A fighter who wears item 0x172 is hidden. His own side sees him half transparent
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Hidden fighter](../../svg/cutscenes/cut-combat-cloak-visibility.svg)
 
 ```mermaid

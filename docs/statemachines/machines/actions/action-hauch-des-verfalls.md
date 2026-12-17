@@ -12,6 +12,8 @@ Runs action kind 0x89, Hauch des Verfalls (a Friedhof character curses a victim)
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 29 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Hauch des Verfalls (breath of decay) action](../../svg/actions/action-hauch-des-verfalls.svg)
 
 ```mermaid

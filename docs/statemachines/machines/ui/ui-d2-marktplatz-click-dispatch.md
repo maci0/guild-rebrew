@@ -12,6 +12,8 @@ Per frame handler of the Marktplatz (market square) scene. It registers hover te
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Market square object clicks](../../svg/ui/ui-d2-marktplatz-click-dispatch.svg)
 
 ```mermaid

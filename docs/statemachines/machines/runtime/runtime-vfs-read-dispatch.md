@@ -12,6 +12,8 @@ vfs_ReadData checks the stream and the request and then reads through the back e
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stream read dispatch](../../svg/runtime/runtime-vfs-read-dispatch.svg)
 
 ```mermaid

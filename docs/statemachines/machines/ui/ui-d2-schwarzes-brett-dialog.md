@@ -12,6 +12,8 @@ The player reads the Schwarzes Brett (public notice board) and can take down pam
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Schwarzes Brett (notice board) dialog: take down a pamphlet](../../svg/ui/ui-d2-schwarzes-brett-dialog.svg)
 
 ```mermaid

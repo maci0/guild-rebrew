@@ -12,6 +12,8 @@ Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x90 building aura pulses](../../svg/actions/action-0x90-building-aura.svg)
 
 ```mermaid

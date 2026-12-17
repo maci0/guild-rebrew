@@ -12,6 +12,8 @@ Routes a report call to its outputs. Each of the five entry points first checks 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 17 | `err_LogOutputFlags` |
 
+Not yet reviewed by a second reader.
+
 ![Error report dispatch](../../svg/runtime/runtime-err-report-dispatch.svg)
 
 ```mermaid

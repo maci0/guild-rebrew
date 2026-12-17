@@ -12,6 +12,8 @@ Raises one skill byte of a character (offset +0xb0 + 0x80 in the entity record) 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Upgraden action: timed skill training of a character in a Gebaeude](../../svg/actions/he-run-upgraden.svg)
 
 ```mermaid

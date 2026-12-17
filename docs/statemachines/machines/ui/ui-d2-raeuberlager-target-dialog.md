@@ -12,6 +12,8 @@ The player sends a man from the robber camp to demand Schutzgeld (protection mon
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Raeuberlager (robber camp) Schutzgeld order dialog](../../svg/ui/ui-d2-raeuberlager-target-dialog.svg)
 
 ```mermaid

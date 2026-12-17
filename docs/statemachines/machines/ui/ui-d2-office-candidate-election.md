@@ -12,6 +12,8 @@ Timed prompt in a council session (form cutscenes\sitzungen). It lists up to fou
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Office candidate vote prompt](../../svg/ui/ui-d2-office-candidate-election.svg)
 
 ```mermaid

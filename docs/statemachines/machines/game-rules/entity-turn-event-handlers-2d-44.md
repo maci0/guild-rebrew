@@ -12,6 +12,8 @@ Outcome of each random turn event handler in this range. Every handler looks up 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 25 | 89 | `msg->op` |
 
+Not yet reviewed by a second reader.
+
 ![Random turn event handlers 0x1c and 0x2d to 0x44](../../svg/game-rules/entity-turn-event-handlers-2d-44.svg)
 
 ```mermaid

@@ -155,7 +155,7 @@
         "ahm_SendSetFloatValue",
         "cm_SendSetHE"
       ],
-      "doc": "The day after a lab incident the lab starts over with a fresh random value instead of the daily drift. Sets the value to (rand + 1) * 0.25.",
+      "doc": "The day after a lab incident the lab recovers instead of drifting: (rand + 1) * 0.25, so 0.25 to 0.5, is added to the lab value (ahm_SendSetFloatValue sends ahm_ACCUMULATE_CLAMPED_VALUE, which adds and clamps to 0..1).",
       "src": "he_RunAhmAction0x98.c:53"
     },
     {
@@ -165,7 +165,8 @@
       "guard": "event_roll",
       "actions": [
         "lab_events++",
-        "days++"
+        "days++",
+        "reset_pending = 1"
       ],
       "calls": [
         "he_GetActionProgress",
@@ -220,6 +221,6 @@
     }
   ],
   "notes": [
-    "he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it writes 0 when the building is not of category 0x1e or no incident was possible. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll."
+    "he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll."
   ]
 }

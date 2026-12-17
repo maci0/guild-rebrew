@@ -12,6 +12,8 @@ Frame loop that registers the contact_WEINSCHRANK hotspot every frame and opens 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Weinschrank (wine cabinet) menu](../../svg/ui/ui-d2-weinschrank-menu.svg)
 
 ```mermaid

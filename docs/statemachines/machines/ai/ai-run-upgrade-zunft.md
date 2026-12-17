@@ -12,6 +12,8 @@ Executes method 0x39. Either the character donates money to the guild fund, or, 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: upgrade the Zunft (guild house)](../../svg/ai/ai-run-upgrade-zunft.svg)
 
 ```mermaid

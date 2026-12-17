@@ -12,6 +12,8 @@ Abbitte (apology) clears recorded Straftaten (crimes) against the actor for a ch
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Abbitte action](../../svg/game-rules/abbitte-action.svg)
 
 ```mermaid

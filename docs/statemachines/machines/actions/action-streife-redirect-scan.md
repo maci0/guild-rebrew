@@ -12,6 +12,8 @@ One pass over the 768 entity rows that redirects the selected patrol members to 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 13 | `local scan state in he_RedirectStreifeSelection` |
 
+Not yet reviewed by a second reader.
+
 ![Streife (patrol) selection redirect scan](../../svg/actions/action-streife-redirect-scan.svg)
 
 ```mermaid

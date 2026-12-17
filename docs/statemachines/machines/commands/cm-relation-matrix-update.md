@@ -12,6 +12,8 @@ Command 0x1b changes sympathy values between characters. The kind field at +0x1c
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 17 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Relation matrix update (command 0x1b)](../../svg/commands/cm-relation-matrix-update.svg)
 
 ```mermaid

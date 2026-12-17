@@ -12,6 +12,8 @@ Modal dialog for the Meisterpruefung (master examination) at the residence. On e
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meisterpruefung dialog](../../svg/ui/ui-d2-meisterpruefung-dialog.svg)
 
 ```mermaid

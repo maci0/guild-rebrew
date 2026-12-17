@@ -12,6 +12,8 @@ Slider dialog "Pay bonus" of the alchemist's contract: the player pays the alche
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist bonus payment dialog](../../svg/ui/ui-d2-domizil-skill-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Lists the evidence against one person, one line per crime with severity icons, a
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Beweise details and accuse dialog](../../svg/ui/ui-d2-beweise-details-trial-dialog.svg)
 
 ```mermaid

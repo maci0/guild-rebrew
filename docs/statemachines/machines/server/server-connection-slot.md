@@ -12,6 +12,8 @@ Life of one client connection slot on the server, expressed by the flag dword at
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 11 | 22 | `*(unsigned int*)(srv_ConnectionSlots + n * 0x264264)` |
 
+Not yet reviewed by a second reader.
+
 ![Server connection slot flag word](../../svg/server/server-connection-slot.svg)
 
 ```mermaid

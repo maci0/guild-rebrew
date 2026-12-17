@@ -12,6 +12,8 @@ List of the privileges the local player may use. Mode 2 lists the player's own p
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 14 | `mode (local): 2 or 10` |
 
+Not yet reviewed by a second reader.
+
 ![Privilegien (office privileges) list](../../svg/ui/ui-d2-privilegien-dialog.svg)
 
 ```mermaid

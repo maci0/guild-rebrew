@@ -12,6 +12,8 @@ Menu loop of the Kanone (cannon) room in the Domizil. One contact opens the cann
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 7 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Domizil cannon menu](../../svg/ui/ui-d2-domizil-kanone-menu.svg)
 
 ```mermaid

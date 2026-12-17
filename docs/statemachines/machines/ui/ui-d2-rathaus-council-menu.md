@@ -12,6 +12,8 @@ Modal click menu in the Rathaus (town hall) council room. Each frame the tutoria
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rathaus council room menu loop](../../svg/ui/ui-d2-rathaus-council-menu.svg)
 
 ```mermaid

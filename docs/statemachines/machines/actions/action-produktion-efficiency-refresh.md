@@ -12,6 +12,8 @@ A byte counter at +0xd0 of the Produktion record adds up worked minutes. When it
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `e[0xd0] (unsigned byte)` |
 
+Not yet reviewed by a second reader.
+
 ![Produktion hourly efficiency refresh counter](../../svg/actions/action-produktion-efficiency-refresh.svg)
 
 ```mermaid

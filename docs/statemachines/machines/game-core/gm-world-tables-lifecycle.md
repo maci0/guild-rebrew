@@ -12,6 +12,8 @@ Tracks the four heap tables every spiel.c function depends on: building prototyp
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 4 | 7 | `g_entity_type_table, g_entity_ptr, g_item_def_table, g_query_base` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Game world tables lifecycle](../../svg/game-core/gm-world-tables-lifecycle.svg)
 
 ```mermaid

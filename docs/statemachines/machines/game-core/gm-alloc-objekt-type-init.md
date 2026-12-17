@@ -12,6 +12,8 @@ After the common fields are written and the 0x1f data bytes at +0x1c are zeroed,
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 11 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![gm_AllocObjekt type specific init](../../svg/game-core/gm-alloc-objekt-type-init.svg)
 
 ```mermaid

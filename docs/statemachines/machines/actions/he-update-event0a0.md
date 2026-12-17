@@ -12,6 +12,8 @@ Run handler of action kind 0xa0. State 0 announces the performance at the Zirkus
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner event 0xa0: circus theatre performance](../../svg/actions/he-update-event0a0.svg)
 
 ```mermaid

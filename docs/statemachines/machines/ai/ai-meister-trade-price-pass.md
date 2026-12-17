@@ -12,6 +12,8 @@ Three loops over ai_ProductionGoodsPlans that decide how much of each produced g
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meister trade pricing pass](../../svg/ai/ai-meister-trade-price-pass.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Developer cheat keys of the client. While the cached debug mode is 2, gm_Dispatc
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 26 |  |
 
+Not yet reviewed by a second reader.
+
 ![Debug hotkey dispatch](../../svg/runtime/runtime-d2-debug-hotkey-dispatch.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ For each slot with flag 4 the server sends the uploaded savegame: one command 8 
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 4 | 8 | `srv_DownloadState.slots[n], slot flag 0x4` |
 
+Not yet reviewed by a second reader.
+
 ![Savegame relay to one client](../../svg/server/server-save-relay.svg)
 
 ```mermaid

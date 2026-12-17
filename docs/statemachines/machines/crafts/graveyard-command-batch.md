@@ -12,6 +12,8 @@ The upkeep pass counts the commands it sends. Before handling a plot with 0x40 o
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `locals n and handle of gv_UpdateGraveyardPlots` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Graveyard upkeep command throttle](../../svg/crafts/graveyard-command-batch.svg)
 
 ```mermaid

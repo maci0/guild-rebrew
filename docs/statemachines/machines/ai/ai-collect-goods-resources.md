@@ -12,6 +12,8 @@ ai_CollectGoodsResources adds one ai_ResourceRequests row for every weapon and a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 3 | `ai_ResourceCount` |
 
+Not yet reviewed by a second reader.
+
 ![Weapon and armor request list](../../svg/ai/ai-collect-goods-resources.svg)
 
 ```mermaid

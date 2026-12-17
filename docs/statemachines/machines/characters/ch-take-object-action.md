@@ -12,6 +12,8 @@ Handlers of the take object (kind 49) and drop object (kind 50) actions. Each pl
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 13 | `entry +0xc (zustand) and entry +0x30 (trigger frame, 99999999 = done)` |
 
+Not yet reviewed by a second reader.
+
 ![Take and drop object actions (kinds 49 and 50)](../../svg/characters/ch-take-object-action.svg)
 
 ```mermaid

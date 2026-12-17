@@ -12,6 +12,8 @@ Form Locations\Friedhof\RentAGrave with four grave options and one action button
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 7 | `sel` |
 
+Not yet reviewed by a second reader.
+
 ![Grave choice dialog](../../svg/ui/ui-d2-rent-grave-dialog.svg)
 
 ```mermaid

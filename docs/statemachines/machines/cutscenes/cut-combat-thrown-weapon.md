@@ -12,6 +12,8 @@ Last step of a throw. A bomb or a pot appears in the world and the host takes on
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Thrown weapon leaves the hand](../../svg/cutscenes/cut-combat-thrown-weapon.svg)
 
 ```mermaid

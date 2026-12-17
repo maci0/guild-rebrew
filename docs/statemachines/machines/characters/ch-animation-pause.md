@@ -12,6 +12,8 @@ ch_SetAnimationPaused deactivates or reactivates the current clip of a character
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Animation pause toggle](../../svg/characters/ch-animation-pause.svg)
 
 ```mermaid

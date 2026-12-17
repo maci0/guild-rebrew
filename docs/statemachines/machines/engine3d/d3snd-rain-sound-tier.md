@@ -12,6 +12,8 @@ Picks the rain loop sounds from the number of drops in the rain effect. There ar
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 6 | 7 | `d3snd_Rain*Voice handles` |
 
+Not yet reviewed by a second reader.
+
 ![Rain sound intensity tiers](../../svg/engine3d/d3snd-rain-sound-tier.svg)
 
 ```mermaid

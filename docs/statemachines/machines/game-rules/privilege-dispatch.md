@@ -12,6 +12,8 @@ Routes a Privileg (privilege of rank, office or title) request to one of 58 hand
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 63 |  |
 
+Not yet reviewed by a second reader.
+
 ![Privileg handler dispatch](../../svg/game-rules/privilege-dispatch.svg)
 
 ```mermaid

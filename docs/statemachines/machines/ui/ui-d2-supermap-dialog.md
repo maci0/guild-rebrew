@@ -12,6 +12,8 @@ Developer view that plots the terrain grid of a map as a grey image with coloure
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Supermap debug view](../../svg/ui/ui-d2-supermap-dialog.svg)
 
 ```mermaid

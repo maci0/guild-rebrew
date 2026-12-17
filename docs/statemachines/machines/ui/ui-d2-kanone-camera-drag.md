@@ -12,6 +12,8 @@ Mouse drag latch of the Kanone (cannon) aiming camera. Holding the left button i
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 | `state->f_88` |
 
+Not yet reviewed by a second reader.
+
 ![Kanone camera mouse drag latch](../../svg/ui/ui-d2-kanone-camera-drag.svg)
 
 ```mermaid

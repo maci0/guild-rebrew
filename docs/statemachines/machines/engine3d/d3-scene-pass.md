@@ -12,6 +12,8 @@ d3_BeginScenePass opens a Direct3D scene and sets the fog and depth render state
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Direct3D scene pass bracket](../../svg/engine3d/d3-scene-pass.svg)
 
 ```mermaid

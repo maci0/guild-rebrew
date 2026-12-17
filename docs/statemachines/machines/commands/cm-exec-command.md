@@ -12,6 +12,8 @@ Walks the execute queue once. A closed connection fails everything. Otherwise ea
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Execute ready commands (client)](../../svg/commands/cm-exec-command.svg)
 
 ```mermaid

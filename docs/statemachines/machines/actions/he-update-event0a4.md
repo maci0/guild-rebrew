@@ -12,6 +12,8 @@ Run handler of action kind 0xa4. The single call rolls gm_RandomFloat01 and rout
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner event 0xa4: random reward](../../svg/actions/he-update-event0a4.svg)
 
 ```mermaid

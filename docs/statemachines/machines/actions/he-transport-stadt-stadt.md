@@ -12,6 +12,8 @@ Travel stepper for transports between towns. +0xc4 holds the id of the Gebaeude 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 3 | `((HE_ACTION_RECORD*) transportEvent)->f_c4.s32` |
 
+Not yet reviewed by a second reader.
+
 ![Transport stepper, Stadt to Stadt (type 3)](../../svg/actions/he-transport-stadt-stadt.svg)
 
 ```mermaid

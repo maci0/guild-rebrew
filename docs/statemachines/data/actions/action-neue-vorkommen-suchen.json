@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0xa. Shows the popup Misc\\EventMessagebox with a placeholder text (\"HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!\") naming the found resource (+0xac) and waits for the dismiss button.",
+  "summary": "Action kind 0xa. Shows the popup Misc\\EventMessagebox with a placeholder text (\"HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!\"), passing the integer (+0xac) * 2 + 0x9a8 for %s, and waits for the dismiss button.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -108,7 +108,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "Falls through into the -1 / -2 case.",
+      "doc": "The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case.",
       "src": "he_RunNeueVorkommenSuchen.c:37"
     },
     {

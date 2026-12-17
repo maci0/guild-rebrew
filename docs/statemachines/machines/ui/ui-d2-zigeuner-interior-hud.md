@@ -12,6 +12,8 @@ Frame loop of the gypsy camp. Flag 0x200 registers ingredient search, transport,
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 15 | `sv_ClickedObjekt` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Zigeuner (gypsy camp) interior HUD](../../svg/ui/ui-d2-zigeuner-interior-hud.svg)
 
 ```mermaid

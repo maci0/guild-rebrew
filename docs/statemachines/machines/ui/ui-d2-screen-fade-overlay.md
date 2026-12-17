@@ -12,6 +12,8 @@ A textured rectangle that fades in or out over the picture, normally a black scr
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 11 | `overlay->fade_flags` |
 
+Not yet reviewed by a second reader.
+
 ![Full screen fade overlay](../../svg/ui/ui-d2-screen-fade-overlay.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kerkerplan dialog](../../svg/ui/ui-d2-kerkerplan-dialog.svg)
 
 ```mermaid

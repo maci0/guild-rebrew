@@ -12,6 +12,8 @@ Modal text dialog for a special mission. It shows text 0x1b99 'Continue without 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Special mission dialog](../../svg/ui/ui-d2-special-mission-dialog.svg)
 
 ```mermaid

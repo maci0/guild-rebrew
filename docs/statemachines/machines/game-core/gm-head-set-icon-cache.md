@@ -12,6 +12,8 @@ Each head set (a character model name such as handwerker_MANN) caches the indexe
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `HEAD_SET.head[0] (255 = not resolved)` |
 
+Not yet reviewed by a second reader.
+
 ![Head set portrait icon cache](../../svg/game-core/gm-head-set-icon-cache.svg)
 
 ```mermaid

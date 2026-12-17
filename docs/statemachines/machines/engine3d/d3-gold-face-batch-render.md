@@ -12,6 +12,8 @@ GOLD draws the sorted faces of a frame in batches. Faces with the same texture a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 | `local texture pointer [ebp-0x18] and vertex count [ebp-0x10]` |
 
+Not yet reviewed by a second reader.
+
 ![Textured face batches (GOLD)](../../svg/engine3d/d3-gold-face-batch-render.svg)
 
 ```mermaid

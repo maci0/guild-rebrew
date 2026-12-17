@@ -12,6 +12,8 @@ A person slot on a book page (for example in the worker roster) shows who fills 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 9 | `g->state` |
 
+Not yet reviewed by a second reader.
+
 ![Book page person slot state](../../svg/ui/ui-d2-book-action-gauge.svg)
 
 ```mermaid

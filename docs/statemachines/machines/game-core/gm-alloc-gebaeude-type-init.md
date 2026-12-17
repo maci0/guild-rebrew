@@ -12,6 +12,8 @@ Switch on the building prototype index inside gm_AllocGebaeude. It presets the t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 14 | 24 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![gm_AllocGebaeude per type init](../../svg/game-core/gm-alloc-gebaeude-type-init.svg)
 
 ```mermaid

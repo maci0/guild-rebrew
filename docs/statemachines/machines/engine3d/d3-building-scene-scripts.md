@@ -12,6 +12,8 @@ Inside a building every visible character can run one location script that anima
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character work animation scripts in buildings](../../svg/engine3d/d3-building-scene-scripts.svg)
 
 ```mermaid

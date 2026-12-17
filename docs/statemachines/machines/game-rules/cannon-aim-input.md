@@ -12,6 +12,8 @@ Polled once per frame. While Right Shift is held the cursor becomes an aiming cu
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 10 | `io_RightShiftKeyDown` |
 
+Not yet reviewed by a second reader.
+
 ![Cannon aim input](../../svg/game-rules/cannon-aim-input.svg)
 
 ```mermaid

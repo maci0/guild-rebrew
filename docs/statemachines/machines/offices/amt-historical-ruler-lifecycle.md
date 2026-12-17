@@ -12,6 +12,8 @@ The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical p
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 4 | 6 | `holder of the slots with role 0x26 and 0x27, RULER_ENTITY.state` |
 
+Not yet reviewed by a second reader.
+
 ![Historical rulers of slots 0x26 and 0x27](../../svg/offices/amt-historical-ruler-lifecycle.svg)
 
 ```mermaid

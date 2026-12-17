@@ -12,6 +12,8 @@ Torches and fires flicker: every light of this kind fades between two random bri
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 7 | `light data +0x194 (start tick)` |
 
+Not yet reviewed by a second reader.
+
 ![Flickering lights](../../svg/engine3d/d3-light-flicker.svg)
 
 ```mermaid

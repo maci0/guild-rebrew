@@ -12,6 +12,8 @@ A linked list of voices that are played one after another (d3snd_TrackedVoiceLis
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 12 | `d3snd_TrackedVoiceListHead->started` |
 
+Not yet reviewed by a second reader.
+
 ![Queued voice playback](../../svg/engine3d/d3snd-voice-queue.svg)
 
 ```mermaid

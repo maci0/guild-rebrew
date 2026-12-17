@@ -12,6 +12,8 @@ Display state of one node of the upgrade and item dependency diagram (tech tree)
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 9 | `d2_DependencyDiagramNodes[i].state` |
 
+Not yet reviewed by a second reader.
+
 ![Dependency diagram node state](../../svg/ui/ui-d2-dependency-node-state.svg)
 
 ```mermaid

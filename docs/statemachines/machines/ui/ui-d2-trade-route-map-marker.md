@@ -12,6 +12,8 @@ Highlight of one building marker on the route map. A building is lit while it is
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `d2_Controls[marker].value_03c` |
 
+Not yet reviewed by a second reader.
+
 ![Building marker in the trade route editor](../../svg/ui/ui-d2-trade-route-map-marker.svg)
 
 ```mermaid

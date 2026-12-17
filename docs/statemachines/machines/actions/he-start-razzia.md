@@ -12,6 +12,8 @@ Create handler of the Razzia (raid) action. A record with flags & 2 requests sta
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Razzia: create decision (kind 0x44)](../../svg/actions/he-start-razzia.svg)
 
 ```mermaid

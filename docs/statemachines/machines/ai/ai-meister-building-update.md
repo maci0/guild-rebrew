@@ -12,6 +12,8 @@ ai_UpdateMeisterBuilding is the production pass of an AI Meister (workshop maste
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](../../svg/ai/ai-meister-building-update.svg)
 
 ```mermaid

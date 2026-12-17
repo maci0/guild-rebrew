@@ -12,6 +12,8 @@ Modal confirmation for winning the favour of an office group (Amt). The function
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office feud dialog](../../svg/ui/ui-d2-office-feud-dialog.svg)
 
 ```mermaid

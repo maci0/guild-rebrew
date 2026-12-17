@@ -12,6 +12,8 @@ Pick callback of computer player method 0xb: buy an object for a room, a buildin
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 19 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0xb Objekt kaufen (pick)](../../svg/ai/ai-start-buy-objekt.svg)
 
 ```mermaid

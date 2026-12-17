@@ -12,6 +12,8 @@ Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x37 Zunft Aufruhr](../../svg/ai/ai-method-zunft-aufruhr.svg)
 
 ```mermaid

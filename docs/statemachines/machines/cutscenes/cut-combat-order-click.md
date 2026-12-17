@@ -12,6 +12,8 @@ Gives an order to one selected fighter after a left click on the battle map. Wha
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Order by mouse click](../../svg/cutscenes/cut-combat-order-click.svg)
 
 ```mermaid

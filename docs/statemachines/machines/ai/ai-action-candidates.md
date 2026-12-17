@@ -12,6 +12,8 @@ ai_BuildActionCandidates clears the 32 entry table ai_ActionCandidates and fills
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 | `gm_EntityCandidateCount` |
 
+Not yet reviewed by a second reader.
+
 ![Candidate persons for AI actions](../../svg/ai/ai-action-candidates.svg)
 
 ```mermaid

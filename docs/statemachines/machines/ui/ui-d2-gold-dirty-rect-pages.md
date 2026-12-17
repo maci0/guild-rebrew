@@ -12,6 +12,8 @@ GOLD draws sliders, gauges and similar parts over the finished interface. Each s
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 9 | `int at 0x0063120c (page) and int[2] at 0x006ed9a4 (counts)` |
 
+Not yet reviewed by a second reader.
+
 ![Interface repair list per screen page (GOLD)](../../svg/ui/ui-d2-gold-dirty-rect-pages.svg)
 
 ```mermaid

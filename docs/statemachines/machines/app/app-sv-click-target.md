@@ -12,6 +12,8 @@ Runs once per frame when the loop allows clicks (flag 0x10). A left click inside
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene click handling (sv_HandleObjects)](../../svg/app/app-sv-click-target.svg)
 
 ```mermaid

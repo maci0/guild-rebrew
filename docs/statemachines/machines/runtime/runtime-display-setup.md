@@ -12,6 +12,8 @@ main_CreateGameWindowAndDevice brings the game window to its final size, creates
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Game window and display device setup](../../svg/runtime/runtime-display-setup.svg)
 
 ```mermaid

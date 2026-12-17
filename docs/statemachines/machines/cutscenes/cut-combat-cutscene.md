@@ -12,6 +12,8 @@ Runs one fight between two parties (cart raid, building attack or ambush), regis
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 13 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Combat cutscene (Kampf) main sequence](../../svg/cutscenes/cut-combat-cutscene.svg)
 
 ```mermaid

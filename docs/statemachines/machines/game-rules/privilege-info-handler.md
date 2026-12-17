@@ -12,6 +12,8 @@ Shared behavior of 19 Privileg (privilege) handlers that grant a passive right a
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Information only privilege handler](../../svg/game-rules/privilege-info-handler.svg)
 
 ```mermaid

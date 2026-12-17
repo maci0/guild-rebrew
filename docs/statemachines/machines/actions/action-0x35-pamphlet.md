@@ -12,6 +12,8 @@ Runs kind 0x35 (decimal 53), HE_PAMPHLET: a pamphlet against the target at +0xbc
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 13 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x35 (HE_PAMPHLET) smear campaign](../../svg/actions/action-0x35-pamphlet.svg)
 
 ```mermaid

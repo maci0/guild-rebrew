@@ -12,6 +12,8 @@ Keeps body attachment slot 2 of an entity's character in line with its equipped 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Held object attachment](../../svg/characters/ch-held-object-attachment.svg)
 
 ```mermaid

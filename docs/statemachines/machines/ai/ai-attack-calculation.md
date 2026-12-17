@@ -12,6 +12,8 @@ ai_CalcAngriff prepares and launches a raid on a rival building over several cal
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 13 | `meister->ai_target_entity_id` |
 
+Not yet reviewed by a second reader.
+
 ![Attack calculation of a guard master (ai_CalcAngriff)](../../svg/ai/ai-attack-calculation.svg)
 
 ```mermaid

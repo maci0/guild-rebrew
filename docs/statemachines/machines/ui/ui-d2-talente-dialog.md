@@ -12,6 +12,8 @@ Shows one of the five talents of the local player and offers to train it for act
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Talente (talent training) dialog](../../svg/ui/ui-d2-talente-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ GOLD: opens the player bar, the side panel that lists the player's workers so th
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 2 | `d2_PlayerBarFormId` |
 
+Not yet reviewed by a second reader.
+
 ![Player bar open (GOLD)](../../svg/ui/ui-d2-player-bar-open.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Follows one entry of the queue of 96 planned cutscenes (Prozess, Duell, Hinricht
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 6 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Cutscene queue scheduler](../../svg/cutscenes/cut-cutscene-scheduler.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Two people settle a quarrel with pistols. Each may cheat by turning early. Then 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 13 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Duel (Duell)](../../svg/cutscenes/cut-duel.svg)
 
 ```mermaid

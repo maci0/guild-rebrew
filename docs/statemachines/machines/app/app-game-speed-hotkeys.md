@@ -12,6 +12,8 @@ Numpad plus (0x4e) and minus (0x4a) change the game speed. In a local game the l
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Game speed level keys (main_HandleHotkeyAction)](../../svg/app/app-game-speed-hotkeys.svg)
 
 ```mermaid

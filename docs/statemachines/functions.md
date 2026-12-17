@@ -242,7 +242,7 @@ Game functions cited as the source of a machine.
 | `ai_StartBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | RELOC |
 | `ai_StartBetriebBauen` | [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md) | native | SIZE_MISMATCH |
 | `ai_StartBetriebUpgraden` | [AI method 0x15 Betrieb upgraden (Credits) (pick)](machines/ai/ai-start-betrieb-upgraden.md) | source | RELOC |
-| `ai_StartBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | native | SIZE_MISMATCH |
+| `ai_StartBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | native | NEAR_MATCHING |
 | `ai_StartBildungBeruf` | [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md) | native | SIZE_MISMATCH |
 | `ai_StartBlutrache` | [AI method 0x44 Blutrache (pick)](machines/ai/ai-start-blutrache.md) | source | RELOC |
 | `ai_StartBuergermeister` | [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md) | native | SIZE_MISMATCH |
@@ -292,7 +292,7 @@ Game functions cited as the source of a machine.
 | `ai_StartUsePrivs` | [AI method 0x2d Use Privs](machines/ai/ai-method-use-privs.md) | source | RELOC |
 | `ai_StartVerfluchen` | [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) | source | RELOC |
 | `ai_StartWohnsitzBauen` | [AI method 0x11 Wohnsitz bauen](machines/ai/ai-method-wohnsitz-bauen.md) | native | SIZE_MISMATCH |
-| `ai_StartWohnsitzKaufen` | [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md) | native | SIZE_MISMATCH |
+| `ai_StartWohnsitzKaufen` | [AI method 0x10 Wohnsitz kaufen](machines/ai/ai-method-wohnsitz-kaufen.md) | native | NEAR_MATCHING |
 | `ai_StartWohnsitzUpgraden` | [AI method 0x12 Wohnsitz upgraden (Credits)](machines/ai/ai-method-wohnsitz-upgraden.md) | source | RELOC |
 | `ai_StartZunftAufruhr` | [AI method 0x37 Zunft Aufruhr](machines/ai/ai-method-zunft-aufruhr.md) | source | RELOC |
 | `ai_StartZunftLevel3` | [AI method 0x38 Zunft Level 3](machines/ai/ai-method-zunft-level3.md) | source | RELOC |

@@ -12,6 +12,8 @@ One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 3 | `keyframe+0x51 bit 0x01` |
 
+Not yet reviewed by a second reader.
+
 ![Smoke puff activity window](../../svg/engine3d/d3-smoke-particle-window.svg)
 
 ```mermaid

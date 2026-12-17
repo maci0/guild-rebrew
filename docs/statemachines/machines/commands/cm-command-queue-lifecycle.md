@@ -12,6 +12,8 @@ Builds the command node pool, clears the status slots, sends the type 3 init pac
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 6 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Command queue setup and handshake](../../svg/commands/cm-command-queue-lifecycle.svg)
 
 ```mermaid

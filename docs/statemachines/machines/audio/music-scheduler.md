@@ -12,6 +12,8 @@ Chooses the background music while the world HUD is shown. main_RunFrameLoop cal
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 14 | `tp_msx_CurrentTrack, msx_PauseStartTime` |
 
+Not yet reviewed by a second reader.
+
 ![Background music scheduler](../../svg/audio/music-scheduler.svg)
 
 ```mermaid

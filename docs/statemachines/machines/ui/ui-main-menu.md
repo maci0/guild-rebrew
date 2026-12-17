@@ -12,6 +12,8 @@ main_Menue fades the screen to black, loads the two menu 3D scenes and the MENU_
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 27 | `d2_DialogCloseRequested, gm_ClientModeFlags` |
 
+Not yet reviewed by a second reader.
+
 ![Main menu screen](../../svg/ui/ui-main-menu.svg)
 
 ```mermaid

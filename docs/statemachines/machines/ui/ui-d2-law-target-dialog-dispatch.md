@@ -12,6 +12,8 @@ Entry point for choosing the target of a law related action on a building. Build
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Law target dialog dispatch](../../svg/ui/ui-d2-law-target-dialog-dispatch.svg)
 
 ```mermaid

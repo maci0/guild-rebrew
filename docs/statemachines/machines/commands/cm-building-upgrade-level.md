@@ -12,6 +12,8 @@ Command 0x3a raises a building by one level. The building's type id is increment
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `*(unsigned char*) building (type id)` |
 
+Not yet reviewed by a second reader.
+
 ![Building upgrade step (command 0x3a)](../../svg/commands/cm-building-upgrade-level.svg)
 
 ```mermaid

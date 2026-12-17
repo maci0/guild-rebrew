@@ -12,6 +12,8 @@ Gold only: d3_InitShadowSystem allocates the shadow working buffers and the text
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 2 | `0xfb9218 buffer pointer (Gold)` |
 
+Not yet reviewed by a second reader.
+
 ![Shadow system start and stop (Gold)](../../svg/engine3d/d3-shadow-system-lifecycle.svg)
 
 ```mermaid

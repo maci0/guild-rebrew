@@ -12,6 +12,8 @@ Life of one loaded .baf animation in the global animation list. Attaching it to 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 5 | 10 | `((D3_ANIM*) anim)->reference_count (+0x14c)` |
 
+Not yet reviewed by a second reader.
+
 ![Animation cache](../../svg/engine3d/d3-anim-cache.svg)
 
 ```mermaid

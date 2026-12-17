@@ -12,6 +12,8 @@ gm_NotifyGeburt checks a birth event: without a living spouse the child is kille
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Birth event and cutscene (Geburt)](../../svg/cutscenes/cut-birth-cutscene.svg)
 
 ```mermaid

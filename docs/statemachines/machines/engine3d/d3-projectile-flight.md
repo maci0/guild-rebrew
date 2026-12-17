@@ -12,6 +12,8 @@ Each cannonball entry has a state word at +0x5c: 0 idle, 1 flying, 2 hit the ter
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Cannonball flight state](../../svg/engine3d/d3-projectile-flight.svg)
 
 ```mermaid

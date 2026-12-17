@@ -12,6 +12,8 @@ Sends the command that nt_SendBuffer points to. A partial send keeps the buffer 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `nt_SendBuffer, nt_SendOffset` |
 
+Not yet reviewed by a second reader.
+
 ![Client command send (nt_FlushSend)](../../svg/network/net-client-send.svg)
 
 ```mermaid

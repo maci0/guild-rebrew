@@ -12,6 +12,8 @@ Per frame sky work: rebuild the dome mesh when it was invalidated, advance the a
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sky dome update and draw](../../svg/engine3d/d3-sky-dome-update.svg)
 
 ```mermaid

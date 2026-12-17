@@ -12,6 +12,8 @@ Action kind 0x91. Keeps the fog gfx script of a Nekromantenturm (necromancer tow
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) rec)->f_b0` |
 
+Not yet reviewed by a second reader.
+
 ![Necromancer fog effect keeper](../../svg/actions/he-update-necromancer-fog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Lifetime of the GUI elements of one stock tile in the Produktion (production) an
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `r->item_type_id, r->icon, r->title` |
 
+Not yet reviewed by a second reader.
+
 ![Produktion slot tile elements](../../svg/ui/ui-d2-produktion-slot-tile.svg)
 
 ```mermaid

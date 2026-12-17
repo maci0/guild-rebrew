@@ -12,6 +12,8 @@ Runs a kidnapping by up to 8 henchmen (entity ids at +0x8c). State 0 sends them 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 17 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Entfuehren (kidnapping) action, kind 0x3c](../../svg/actions/action-entfuehren.svg)
 
 ```mermaid

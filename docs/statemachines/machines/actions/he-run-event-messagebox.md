@@ -12,6 +12,8 @@ Action kind 0x11: one message box shown to the local player. State 0 opens the p
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 27 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Event message box action](../../svg/actions/he-run-event-messagebox.svg)
 
 ```mermaid

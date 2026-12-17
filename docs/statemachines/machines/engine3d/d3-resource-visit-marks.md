@@ -12,6 +12,8 @@ Models, animations and texture slots carry a one-bit visit mark so that a walk o
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `model[0x2a1] & 1, anim[0x16a], texture flags & 0x40 (GOLD & 0x80)` |
 
+Not yet reviewed by a second reader.
+
 ![Resource visit marks for memory count and precache](../../svg/engine3d/d3-resource-visit-marks.svg)
 
 ```mermaid

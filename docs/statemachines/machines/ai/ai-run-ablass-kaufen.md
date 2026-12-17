@@ -12,6 +12,8 @@ Executes method 0x26 at a church. With a money order the character buys an indul
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Ablass kaufen (buy indulgence, confess)](../../svg/ai/ai-run-ablass-kaufen.svg)
 
 ```mermaid

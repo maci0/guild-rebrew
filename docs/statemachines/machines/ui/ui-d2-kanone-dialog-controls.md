@@ -12,6 +12,8 @@ Enable and check flags of the Kanone (cannon) dialog controls, recomputed on eve
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kanone dialog control gates](../../svg/ui/ui-d2-kanone-dialog-controls.svg)
 
 ```mermaid

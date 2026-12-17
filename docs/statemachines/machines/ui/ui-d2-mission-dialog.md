@@ -12,6 +12,8 @@ Modal dialog shown when the local player's mission job is found in gm_MissionJob
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mission end dialog](../../svg/ui/ui-d2-mission-dialog.svg)
 
 ```mermaid

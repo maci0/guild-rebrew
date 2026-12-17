@@ -12,6 +12,8 @@ Shadow textures are kept in a fixed pool (d3s_ShadowCacheEntries). A shadow that
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 | `slot->key` |
 
+Not yet reviewed by a second reader.
+
 ![Shadow texture cache slot](../../svg/engine3d/d3-shadow-texture-cache-slot.svg)
 
 ```mermaid

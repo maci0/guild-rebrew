@@ -12,6 +12,8 @@ d3_UpdateParticleEmitter keeps a continuous effect alive: each particle rises an
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Continuous spark particle respawn](../../svg/engine3d/d3-spark-particle-respawn.svg)
 
 ```mermaid

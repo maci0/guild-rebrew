@@ -12,6 +12,8 @@ Options panel of a Gebaeude (building). The owner or user gets the management op
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 14 | 32 | `d2_CurrentElementId against the option handles` |
 
+Not yet reviewed by a second reader.
+
 ![Gebaeude options panel](../../svg/ui/ui-d2-gebaeude-optionen-dialog.svg)
 
 ```mermaid

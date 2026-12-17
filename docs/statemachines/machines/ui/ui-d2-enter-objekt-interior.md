@@ -12,6 +12,8 @@ Takes the player from a building's main room into one of its rooms (Objekt) and 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 17 | 30 |  |
 
+Not yet reviewed by a second reader.
+
 ![Room visit inside a building](../../svg/ui/ui-d2-enter-objekt-interior.svg)
 
 ```mermaid

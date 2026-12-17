@@ -12,6 +12,8 @@ Runs the real-time part of a fight on the battle map. Every frame it updates the
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Battle screen loop](../../svg/cutscenes/cut-combat-tactical-loop.svg)
 
 ```mermaid

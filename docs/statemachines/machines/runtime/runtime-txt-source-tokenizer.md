@@ -12,6 +12,8 @@ Inside txt_OpenText each line of a text source file is scanned character by char
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Text source line scanner](../../svg/runtime/runtime-txt-source-tokenizer.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Fifteen scroll speeds drive four offset tables. On each update with a new tick, 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 2 | `d3_TextureScrollLastTick` |
 
+Not yet reviewed by a second reader.
+
 ![Texture scroll offsets](../../svg/engine3d/d3-texture-scroll-offsets.svg)
 
 ```mermaid

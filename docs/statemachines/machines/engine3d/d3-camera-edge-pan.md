@@ -12,6 +12,8 @@ d3_PanCameraFromInput runs every world frame. The mouse at a screen edge or corn
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 10 | `d2_CursorStateId` |
 
+Not yet reviewed by a second reader.
+
 ![Camera edge scrolling and scroll cursor](../../svg/engine3d/d3-camera-edge-pan.svg)
 
 ```mermaid

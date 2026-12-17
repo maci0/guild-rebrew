@@ -12,6 +12,8 @@ ai_MeisterTradeAllgemein (general Meister trade) is the variant of the trade pas
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 14 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI Meister general trade (request type 0x116)](../../svg/ai/ai-meister-trade-allgemein.svg)
 
 ```mermaid

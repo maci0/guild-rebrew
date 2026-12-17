@@ -12,6 +12,8 @@ Runs the recurring pregnancy cycle of a married entity, kind 0x5d. In state 0 ea
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Child birth cycle (kind 0x5d)](../../svg/actions/action-child-birth.svg)
 
 ```mermaid

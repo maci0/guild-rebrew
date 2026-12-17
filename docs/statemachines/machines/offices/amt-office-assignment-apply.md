@@ -12,6 +12,8 @@ Executes one office command. It first strips the office from the previous holder
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Apply office assignment](../../svg/offices/amt-office-assignment-apply.svg)
 
 ```mermaid

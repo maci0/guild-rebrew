@@ -12,6 +12,8 @@ d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shado
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Apply graphics options to the engine](../../svg/engine3d/d3-graphics-options-apply.svg)
 
 ```mermaid

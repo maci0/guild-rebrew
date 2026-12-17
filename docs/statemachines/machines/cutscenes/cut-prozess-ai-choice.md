@@ -12,6 +12,8 @@ Answers the questions of the trial for a computer character. The phase of the tr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 10 | `ev[0]` |
 
+Not yet reviewed by a second reader.
+
 ![Computer decisions in court](../../svg/cutscenes/cut-prozess-ai-choice.svg)
 
 ```mermaid

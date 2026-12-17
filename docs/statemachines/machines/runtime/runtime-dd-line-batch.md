@@ -12,6 +12,8 @@ dd_BeginLines, dd_Line and dd_EndLines draw screen space lines in one batch. Beg
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 12 | `dd_LineVertexCount` |
 
+Not yet reviewed by a second reader.
+
 ![2D line batch](../../svg/runtime/runtime-dd-line-batch.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Executes methods 0x40 (Domizil, the dynasty residence) and 0x43 (sculpture). Bot
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: build or upgrade Domizil and Sculpture](../../svg/ai/ai-run-domizil-sculpture.svg)
 
 ```mermaid

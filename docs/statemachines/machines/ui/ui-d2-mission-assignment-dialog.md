@@ -12,6 +12,8 @@ Shows one mission order (Auftrag, form special\mission) with its text and plays 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 4 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Mission assignment dialog](../../svg/ui/ui-d2-mission-assignment-dialog.svg)
 
 ```mermaid

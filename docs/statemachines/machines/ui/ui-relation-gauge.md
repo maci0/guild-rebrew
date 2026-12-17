@@ -12,6 +12,8 @@ A small widget record (0x5c bytes) that shows one person: portrait frame, name l
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 9 | `g->state (gauge +0x20)` |
 
+Not yet reviewed by a second reader.
+
 ![Person relation gauge widget](../../svg/ui/ui-relation-gauge.svg)
 
 ```mermaid

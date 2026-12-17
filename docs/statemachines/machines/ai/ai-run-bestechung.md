@@ -12,6 +12,8 @@ Executes method 9: the character pays a bribe to a person. The money moves at on
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Bestechung (bribe)](../../svg/ai/ai-run-bestechung.svg)
 
 ```mermaid

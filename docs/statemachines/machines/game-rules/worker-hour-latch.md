@@ -12,6 +12,8 @@ gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `entity + 0x1b4 & 0x1000` |
 
+Not yet reviewed by a second reader.
+
 ![Shift hour latch](../../svg/game-rules/worker-hour-latch.svg)
 
 ```mermaid

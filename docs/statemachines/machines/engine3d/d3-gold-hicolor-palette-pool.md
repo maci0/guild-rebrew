@@ -12,6 +12,8 @@ GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entr
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 12 | `d3_HiColorTextureCount (0xfb91b0) against d3_HiColorTextureCapacity (0xfb9078)` |
 
+Not yet reviewed by a second reader.
+
 ![GOLD hicolor palette pool](../../svg/engine3d/d3-gold-hicolor-palette-pool.svg)
 
 ```mermaid

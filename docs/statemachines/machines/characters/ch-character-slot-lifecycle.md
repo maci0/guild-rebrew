@@ -12,6 +12,8 @@ ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 14 | `ch_CharacterSlots[i] (0 = free)` |
 
+Not yet reviewed by a second reader.
+
 ![Character slot table (ch_CharacterSlots)](../../svg/characters/ch-character-slot-lifecycle.svg)
 
 ```mermaid

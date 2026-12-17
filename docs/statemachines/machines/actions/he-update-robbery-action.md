@@ -12,6 +12,8 @@ A Streife (patrol) guards a building and its surroundings. Kind 0x43 (67), HE_ST
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 46 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Streife (patrol) action, kind 0x43 (HE_STREIFE)](../../svg/actions/he-update-robbery-action.svg)
 
 ```mermaid

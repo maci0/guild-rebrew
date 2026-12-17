@@ -12,6 +12,8 @@ Runs action kind 96. One shot: when due in state 0 it raises one talent byte of 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Talent gain of a player character](../../svg/actions/he-run-talent-boost.svg)
 
 ```mermaid

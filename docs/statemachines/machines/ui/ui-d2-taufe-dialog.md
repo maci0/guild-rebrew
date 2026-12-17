@@ -12,6 +12,8 @@ Church dialog that changes the confession byte (+0xc) of the local player. In th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Taufe (baptism, change of confession) dialog](../../svg/ui/ui-d2-taufe-dialog.svg)
 
 ```mermaid

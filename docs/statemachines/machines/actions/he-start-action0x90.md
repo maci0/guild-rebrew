@@ -12,6 +12,8 @@ Create handler of action kind 0x90. Only one such action may exist per target bu
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x90: create decision](../../svg/actions/he-start-action0x90.svg)
 
 ```mermaid

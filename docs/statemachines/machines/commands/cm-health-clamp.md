@@ -12,6 +12,8 @@ Command 0x5a adds a signed amount to a character's action points at +0x194 and c
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 | `*(int*) (entity + 0x194)` |
 
+Not yet reviewed by a second reader.
+
 ![Action point change with clamp (command 0x5a)](../../svg/commands/cm-health-clamp.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs the multiplayer lobby. It checks the scene state, loads the player profile 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![Network lobby setup screen](../../svg/ui/ui-d2-net-lobby-setup.svg)
 
 ```mermaid

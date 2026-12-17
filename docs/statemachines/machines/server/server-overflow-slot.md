@@ -12,6 +12,8 @@ The ninth slot takes a connection when all 8 player slots are used. Its first co
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 | `srv_OverflowConnectionFlags` |
 
+Not yet reviewed by a second reader.
+
 ![Server overflow connection slot](../../svg/server/server-overflow-slot.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal Stammbaum (family tree) view around one person: two records on the top row
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stammbaum dialog](../../svg/ui/ui-d2-stammbaum-dialog.svg)
 
 ```mermaid

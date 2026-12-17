@@ -12,6 +12,8 @@ Check chain for upgrading a Gebaeude (building) to its next level. Each failed c
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 12 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building upgrade request](../../svg/ui/ui-d2-building-upgrade-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Handler loop of commands 0x16 and 0x17. Resolves the target record, then walks t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Apply attribute descriptors](../../svg/commands/cm-apply-field-delta.svg)
 
 ```mermaid

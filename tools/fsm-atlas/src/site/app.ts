@@ -14,6 +14,7 @@ type Entry = {
   states: number;
   transitions: number;
   native: boolean;
+  reviewed: boolean | null;
   functions: string[];
 };
 type Child = Node | string | null | undefined | false;
@@ -373,6 +374,7 @@ async function viewCoverage(): Promise<void> {
         h("dt", {}, "Source files"), h("dd", {}, String(cov.sourceFiles)),
         h("dt", {}, "Machines, states, transitions"), h("dd", {}, `${cov.machines}, ${cov.states}, ${cov.transitions}`),
         h("dt", {}, "Transitions with a source reference"), h("dd", {}, `${cov.transitionsWithSrc} (${p(cov.transitionsWithSrc, cov.transitions)})`),
+        h("dt", {}, "Machines independently reviewed"), h("dd", {}, `${cov.reviewed} of ${cov.reviewable} (${p(cov.reviewed, cov.reviewable)})`),
         h("dt", {}, "Functions cited from byte-verified C"), h("dd", {}, `${cov.verifiedFunctions} of ${cov.sourceFunctions} (${p(cov.verifiedFunctions, cov.sourceFunctions)})`),
         h("dt", {}, "Functions cited from native disassembly"), h("dd", {}, `${cov.nativeFunctions} (${p(cov.nativeFunctions, cov.sourceFunctions)})`),
       ),
@@ -1003,6 +1005,7 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
       h("span", { class: "tag" }, `Level ${m.level} · ${LEVELS[m.level]}`),
       h("span", { class: "tag" }, `${m.states.length} states`),
       h("span", { class: "tag" }, `${m.transitions.length} transitions`),
+      byId.get(m.id)?.reviewed ? h("span", { class: "tag teal", title: "A second reader compared every transition with the code" }, "reviewed") : byId.get(m.id)?.reviewed === false ? h("span", { class: "tag", title: "No second reader has compared this machine with the code yet" }, "not yet reviewed") : null,
       m.sources.some((s) => s.basis === "native") ? h("span", { class: "tag teal", title: "Parts were read from native disassembly" }, "native evidence") : null,
     ),
     h("p", {}, m.summary),

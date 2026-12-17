@@ -12,6 +12,8 @@ Controls live in the d2_Controls table. Creation resolves a resource id to its d
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 18 | `d2_Controls[i].used` |
 
+Not yet reviewed by a second reader.
+
 ![GUI control slot lifecycle by kind](../../svg/ui/ui-element-lifecycle.svg)
 
 ```mermaid

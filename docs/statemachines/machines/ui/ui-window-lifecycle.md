@@ -12,6 +12,8 @@ A window is one of 96 records in d2_Windows plus one control of kind 0x40 that r
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 8 | `d2_Windows[i].used (+0x290)` |
 
+Not yet reviewed by a second reader.
+
 ![GUI window slot lifecycle](../../svg/ui/ui-window-lifecycle.svg)
 
 ```mermaid

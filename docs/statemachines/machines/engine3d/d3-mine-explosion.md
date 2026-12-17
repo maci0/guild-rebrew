@@ -12,6 +12,8 @@ d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Mine slot fuse and explosion](../../svg/engine3d/d3-mine-explosion.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Per frame input handler shared by the world HUD and building interiors. It decid
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 27 |  |
 
+Not yet reviewed by a second reader.
+
 ![Right click and Enter handling in the world and building views](../../svg/ui/ui-d2-building-view-right-click.svg)
 
 ```mermaid

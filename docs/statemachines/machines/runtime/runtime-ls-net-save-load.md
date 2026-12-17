@@ -12,6 +12,8 @@ ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 15 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![Network save game load](../../svg/runtime/runtime-ls-net-save-load.svg)
 
 ```mermaid

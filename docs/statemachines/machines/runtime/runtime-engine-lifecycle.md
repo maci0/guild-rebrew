@@ -12,6 +12,8 @@ Order in which the client starts and stops its base services: error handler, tra
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 12 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Engine runtime bring-up and teardown](../../svg/runtime/runtime-engine-lifecycle.svg)
 
 ```mermaid

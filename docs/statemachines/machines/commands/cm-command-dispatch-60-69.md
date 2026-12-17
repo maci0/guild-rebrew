@@ -12,6 +12,8 @@ Handler routing for command ids 0x60 to 0x69: graveyard, alchemist, slot and rou
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 11 | 30 | `*(unsigned char*) node` |
 
+Not yet reviewed by a second reader.
+
 ![Command ids 0x60 to 0x69](../../svg/commands/cm-command-dispatch-60-69.svg)
 
 ```mermaid

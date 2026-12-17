@@ -12,6 +12,8 @@ One character (+0xac) instills fear in another (+0xb0). Kind 0x4b, HE_FURCHT_EIN
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) u)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Furcht einfloessen (instill fear), kind 0x4b (HE_FURCHT_EINFLOESSEN)](../../svg/actions/action-0x4b.svg)
 
 ```mermaid

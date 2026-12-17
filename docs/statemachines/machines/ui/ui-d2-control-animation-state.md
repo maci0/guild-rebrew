@@ -12,6 +12,8 @@ Per animation slot run flag of a control of kind 4. Mode 0 rewinds and stops the
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 2 | `d2_AnimationSlots[control.value_088].running` |
 
+Not yet reviewed by a second reader.
+
 ![Control animation run flag](../../svg/ui/ui-d2-control-animation-state.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Plays the action one duellist chose for the round. A taunt that works spoils the
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 15 | `d[0x94]` |
 
+Not yet reviewed by a second reader.
+
 ![Action of one duellist](../../svg/cutscenes/cut-duel-move.svg)
 
 ```mermaid

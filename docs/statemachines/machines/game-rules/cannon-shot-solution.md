@@ -12,6 +12,8 @@ gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a targ
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 13 | `gm_CachedCannonActorId, gm_CachedCannonBuildingId` |
 
+Not yet reviewed by a second reader.
+
 ![Cannon shot solution cache](../../svg/game-rules/cannon-shot-solution.svg)
 
 ```mermaid

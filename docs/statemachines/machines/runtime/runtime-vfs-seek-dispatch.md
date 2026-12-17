@@ -12,6 +12,8 @@ vfs_fseek moves the read position. Plain and gzip files use their library seek. 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stream seek dispatch](../../svg/runtime/runtime-vfs-seek-dispatch.svg)
 
 ```mermaid

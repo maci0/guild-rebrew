@@ -12,6 +12,8 @@ Computer player method 0x1f: use a health object (Unversehrtheit, physical integ
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 26 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x1f UseObject (Unversehrtheit)](../../svg/ai/ai-method-use-object-unversehrtheit.svg)
 
 ```mermaid

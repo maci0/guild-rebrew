@@ -12,6 +12,8 @@ The game clock is a 14-byte block: round counter, hour, minute, second. Adding t
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 5 | `gm_CurrentYear % 4` |
 
+Not yet reviewed by a second reader.
+
 ![Game clock and season](../../svg/game-core/gm-game-clock.svg)
 
 ```mermaid

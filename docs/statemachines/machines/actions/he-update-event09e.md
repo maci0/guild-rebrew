@@ -12,6 +12,8 @@ Run handler of action kind 0x9e. Each call increments action_state, moves the va
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner event 0x9e: two-step transfer of action points](../../svg/actions/he-update-event09e.svg)
 
 ```mermaid

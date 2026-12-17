@@ -12,6 +12,8 @@ d3_RenderSceneCameras draws either one full viewport or the four editor viewport
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Viewport and debug camera dispatch](../../svg/engine3d/d3-render-scene-cameras.svg)
 
 ```mermaid

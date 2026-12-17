@@ -12,6 +12,8 @@ Fills one guild master office (Zunftmeister, roles 0x1e to 0x21). It needs at le
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Guild master selection (amt_calc_zuenfte)](../../svg/offices/amt-zunft-master-selection.svg)
 
 ```mermaid

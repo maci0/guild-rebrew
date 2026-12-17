@@ -12,6 +12,8 @@ gm_HandleVerhoer lets an office holder summon another office holder for a Verhoe
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 18 | `entity + 0x1cc & 0x40000` |
 
+Not yet reviewed by a second reader.
+
 ![Verhoer (interrogation) action](../../svg/game-rules/verhoer-action.svg)
 
 ```mermaid

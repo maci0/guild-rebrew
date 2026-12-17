@@ -12,6 +12,8 @@ Runs kind 0x27, named HE_GELDBOTE (money messenger). The create handler schedule
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x27 (HE_GELDBOTE) money messenger](../../svg/actions/action-0x27-geldbote.svg)
 
 ```mermaid

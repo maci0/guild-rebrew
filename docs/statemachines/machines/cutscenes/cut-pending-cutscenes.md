@@ -12,6 +12,8 @@ At the end of a round the game plays all cutscenes marked with flag 1 for the lo
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Cutscenes played at the round change](../../svg/cutscenes/cut-pending-cutscenes.svg)
 
 ```mermaid

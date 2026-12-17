@@ -12,6 +12,8 @@ Frame loop that waits for a click on the object named UPGRADE and opens the tech
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Upgrade tech tree HUD](../../svg/ui/ui-d2-upgrade-tech-tree-hud.svg)
 
 ```mermaid

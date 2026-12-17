@@ -12,6 +12,8 @@ Runs kind 0x93, registered by he_RegisterFriedhofHandlers and kept alive by gm_B
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x93 cemetery worker script cycle](../../svg/actions/action-0x93-friedhof-worker-cycle.svg)
 
 ```mermaid

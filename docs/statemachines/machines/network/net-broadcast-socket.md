@@ -12,6 +12,8 @@ A UDP socket the client opens once when it hosts a network session. The game use
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 7 | `nt_BroadcastSocket` |
 
+Not yet reviewed by a second reader.
+
 ![Client UDP broadcast socket](../../svg/network/net-broadcast-socket.svg)
 
 ```mermaid

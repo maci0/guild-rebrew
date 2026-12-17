@@ -12,6 +12,8 @@ Two flag bits remember that an object's world matrix and its camera relative mat
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Object world and camera matrix cache](../../svg/engine3d/d3-object-view-matrix-cache.svg)
 
 ```mermaid

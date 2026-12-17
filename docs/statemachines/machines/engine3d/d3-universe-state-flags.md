@@ -12,6 +12,8 @@ d3_UniverseStateFlags records which runtime buffers of the current context are r
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 5 | 7 | `d3_UniverseStateFlags` |
 
+Not yet reviewed by a second reader.
+
 ![Universe state flags (released scene buffers)](../../svg/engine3d/d3-universe-state-flags.svg)
 
 ```mermaid

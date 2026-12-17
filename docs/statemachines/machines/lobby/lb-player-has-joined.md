@@ -12,6 +12,8 @@ Server handler of lobby request 2. A connection that is in lobby mode but not ye
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Join request handling](../../svg/lobby/lb-player-has-joined.svg)
 
 ```mermaid

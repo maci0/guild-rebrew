@@ -12,6 +12,8 @@ Lets the player move around the city map by dragging, at the window edge or with
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![City map scrolling and person lookup](../../svg/ui/ui-d2-city-map-scroll-input.svg)
 
 ```mermaid

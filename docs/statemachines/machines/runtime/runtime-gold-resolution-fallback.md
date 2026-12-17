@@ -12,6 +12,8 @@ GOLD edition only. main_InitGraphicsAndUi asks DirectDraw which of the three sup
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![GOLD resolution fallback](../../svg/runtime/runtime-gold-resolution-fallback.svg)
 
 ```mermaid

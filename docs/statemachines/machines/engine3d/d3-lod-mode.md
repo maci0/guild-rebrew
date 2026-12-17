@@ -12,6 +12,8 @@ d3_LODMode selects which model variants the loaders use. It is set from the regi
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `d3_LODMode` |
 
+Not yet reviewed by a second reader.
+
 ![Model LOD mode](../../svg/engine3d/d3-lod-mode.svg)
 
 ```mermaid

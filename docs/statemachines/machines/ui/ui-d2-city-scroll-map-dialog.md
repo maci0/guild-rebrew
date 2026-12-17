@@ -12,6 +12,8 @@ Scrollable Landkarte (city map) used as a target picker. The flags argument sele
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![City scroll map dialog](../../svg/ui/ui-d2-city-scroll-map-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ GOLD d3_SpawnModelObject creates a kind 4 node, loads the model of the same name
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![GOLD model object creation](../../svg/engine3d/d3-spawn-model-object.svg)
 
 ```mermaid

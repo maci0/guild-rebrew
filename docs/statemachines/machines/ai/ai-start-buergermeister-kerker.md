@@ -12,6 +12,8 @@ Pick callback of computer player method 0x3c: the mayor (Buergermeister, office 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x3c Buergermeister Kerker (pick)](../../svg/ai/ai-start-buergermeister-kerker.svg)
 
 ```mermaid

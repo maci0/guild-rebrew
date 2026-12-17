@@ -12,6 +12,8 @@ The A debug key keeps a marker byte in the local player's entity slot and flips 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 6 | `gm_EntitySlotTable[local].+0x166` |
 
+Not yet reviewed by a second reader.
+
 ![Debug sit toggle (A key)](../../svg/runtime/runtime-debug-sit-toggle.svg)
 
 ```mermaid

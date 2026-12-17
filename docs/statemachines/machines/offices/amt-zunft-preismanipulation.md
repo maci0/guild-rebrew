@@ -12,6 +12,8 @@ Execution of the tier 1 guild privilege (Preismanipulation). The best building o
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Guild price manipulation](../../svg/offices/amt-zunft-preismanipulation.svg)
 
 ```mermaid

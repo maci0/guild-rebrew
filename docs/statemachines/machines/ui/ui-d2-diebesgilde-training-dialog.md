@@ -12,6 +12,8 @@ Training rows of the Diebesgilde. A right click first clears pending row selecti
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 6 | 9 | `CountDisplayCounters() != 0` |
 
+Not yet reviewed by a second reader.
+
 ![Diebesgilde training dialog](../../svg/ui/ui-d2-diebesgilde-training-dialog.svg)
 
 ```mermaid

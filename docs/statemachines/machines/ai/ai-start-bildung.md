@@ -12,6 +12,8 @@ Pick callback of computer player method 4: education (Bildung), training one of 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 4 Bildung (pick)](../../svg/ai/ai-start-bildung.svg)
 
 ```mermaid
@@ -112,7 +114,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBildung` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00495a80` | [`ai_StartBildung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBildung.c) |
+| `ai_StartBildung` | native disassembly | NEAR_MATCHING | GOLDTL `0x00495a80` | [`ai_StartBildung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBildung.c) |
 
 ## Notes
 

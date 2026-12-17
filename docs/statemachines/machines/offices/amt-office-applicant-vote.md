@@ -12,6 +12,8 @@ Fills one vacant seat that has applicants. A single applicant is appointed direc
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI vote among applicants for a vacant seat](../../svg/offices/amt-office-applicant-vote.svg)
 
 ```mermaid

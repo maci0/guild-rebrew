@@ -12,6 +12,8 @@ Three building orders start the same way: if the owner is not blocked, the HUD s
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 4 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](../../svg/ui/ui-d2-city-map-order-launcher.svg)
 
 ```mermaid

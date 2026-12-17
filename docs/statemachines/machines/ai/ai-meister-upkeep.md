@@ -12,6 +12,8 @@ The fixed order of housekeeping a workshop master (Meister) of the guard house, 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 9 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Upkeep pass of a service master (Wache, Diebe, Raeuber)](../../svg/ai/ai-meister-upkeep.svg)
 
 ```mermaid

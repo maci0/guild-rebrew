@@ -12,6 +12,8 @@ Menu loop with the single contact SEANCE, which starts the seance action.
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 4 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Friedhof seance menu](../../svg/ui/ui-d2-friedhof-seance-menu.svg)
 
 ```mermaid

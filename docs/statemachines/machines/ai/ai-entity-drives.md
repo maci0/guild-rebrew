@@ -12,6 +12,8 @@ Each entity has 13 drives (desires) with a score that grows by its increment and
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 4 | `entity.current_drive_id (+0x130)` |
 
+Not yet reviewed by a second reader.
+
 ![AI entity drive selection](../../svg/ai/ai-entity-drives.svg)
 
 ```mermaid

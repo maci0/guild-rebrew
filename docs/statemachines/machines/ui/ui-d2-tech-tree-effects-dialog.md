@@ -12,6 +12,8 @@ Dialog techtree\auswirkungen (effects). It lists every effect class a building h
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building upgrade effects dialog](../../svg/ui/ui-d2-tech-tree-effects-dialog.svg)
 
 ```mermaid

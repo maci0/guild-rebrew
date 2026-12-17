@@ -12,6 +12,8 @@ Runs kind 0x6f, HE_GELIEBTE (lover). One record exists per relationship between 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 28 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)](../../svg/actions/action-0x6f-geliebte.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Asks every participant of a cutscene for a decision, once each. It serves trials
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 12 | 21 | `cut_DuelTurnPhase` |
 
+Not yet reviewed by a second reader.
+
 ![Turn round of a cutscene](../../svg/cutscenes/cut-combat-turn-round.svg)
 
 ```mermaid

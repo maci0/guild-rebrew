@@ -12,6 +12,8 @@ Action kind 89 (0x59), the Pest (plague). At the start time it picks a random bu
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 25 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Plague event (action 89)](../../svg/actions/action-plague-event.svg)
 
 ```mermaid

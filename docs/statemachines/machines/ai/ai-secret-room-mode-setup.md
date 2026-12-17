@@ -12,6 +12,8 @@ Three setup routines for secret room actions. Each picks a tier 0..2 from thresh
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 8 | 23 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Secret room mode setup (modes 1 to 3)](../../svg/ai/ai-secret-room-mode-setup.svg)
 
 ```mermaid

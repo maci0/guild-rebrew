@@ -12,6 +12,8 @@ After its housekeeping the master of a guard house decides, at most once in ever
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 9 | `meister->f_1b4 & 0x20` |
 
+Not yet reviewed by a second reader.
+
 ![Duty choice of the guard master (Wache)](../../svg/ai/ai-wache-duty.svg)
 
 ```mermaid

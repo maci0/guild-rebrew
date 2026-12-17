@@ -12,6 +12,8 @@ GOLD: the book in which the player manages the workers of a building, hires and 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 22 |  |
 
+Not yet reviewed by a second reader.
+
 ![Worker roster book (GOLD)](../../svg/ui/ui-d2-worker-roster-book.svg)
 
 ```mermaid

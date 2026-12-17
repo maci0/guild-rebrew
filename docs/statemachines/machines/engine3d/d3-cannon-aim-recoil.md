@@ -12,6 +12,8 @@ In the cannon minigame (d2_RunKanoneUI) the camera looks along the barrel. d3_Up
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Cannon aiming view recoil](../../svg/engine3d/d3-cannon-aim-recoil.svg)
 
 ```mermaid

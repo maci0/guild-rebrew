@@ -12,6 +12,8 @@ While the player drags a selection box, d3_UpdateCharacterBoxSelection follows t
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rubber band character selection mark](../../svg/engine3d/d3-character-box-selection.svg)
 
 ```mermaid

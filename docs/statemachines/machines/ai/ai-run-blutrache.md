@@ -12,6 +12,8 @@ Executes method 0x44: the character calls a blood feud against a family. It pays
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Blutrache (blood feud)](../../svg/ai/ai-run-blutrache.svg)
 
 ```mermaid

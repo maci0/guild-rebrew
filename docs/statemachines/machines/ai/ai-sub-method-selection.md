@@ -12,6 +12,8 @@ A start routine that lacks something (an item, a building, money) describes the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Prerequisite method selection (ai_SelectBestMethod)](../../svg/ai/ai-sub-method-selection.svg)
 
 ```mermaid

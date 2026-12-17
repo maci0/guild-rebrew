@@ -12,6 +12,8 @@ Modal confirmation for sowing discord against an office (Amt). Accept sends offi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office discord dialog](../../svg/ui/ui-d2-office-discord-dialog.svg)
 
 ```mermaid

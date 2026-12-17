@@ -12,6 +12,8 @@ Scroll dialog (misc\perga_rolle) that orders a beating of a person, action type 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Beat up order dialog](../../svg/ui/ui-d2-beatup-dialog.svg)
 
 ```mermaid

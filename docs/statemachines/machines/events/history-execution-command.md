@@ -12,6 +12,8 @@ The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The ha
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle execution](../../svg/events/history-execution-command.svg)
 
 ```mermaid

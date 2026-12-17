@@ -12,6 +12,8 @@ Modal dialog that bribes the Kerkermeister (jailer, office type 0x11). Two prech
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 9 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Kerkermeister bribe dialog](../../svg/ui/ui-d2-kerkermeister-bribe-dialog.svg)
 
 ```mermaid

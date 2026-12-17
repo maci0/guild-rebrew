@@ -12,6 +12,8 @@ Modal lender dialog of the Geldleihe (money lender). A dirty flag makes the loop
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 | `first` |
 
+Not yet reviewed by a second reader.
+
 ![Kreditgeber dialog](../../svg/ui/ui-d2-kredit-geber-dialog.svg)
 
 ```mermaid

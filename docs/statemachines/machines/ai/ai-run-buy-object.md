@@ -12,6 +12,8 @@ Executes method 0x0b, the generic prerequisite 'get me this item'. The second or
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Objekt kaufen (buy an item for someone)](../../svg/ai/ai-run-buy-object.svg)
 
 ```mermaid

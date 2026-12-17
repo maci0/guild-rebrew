@@ -12,6 +12,8 @@ Recomputes which of the 85 market slots of the active town are available. A slot
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Market availability refresh (gm_ObjectsAvailble)](../../svg/game-core/gm-market-availability-refresh.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The world camera is either under player control or flying along a scripted trans
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 10 | `d3_ActiveCameraAnimation, d3_CameraAnimating` |
 
+Not yet reviewed by a second reader.
+
 ![Camera animation ownership](../../svg/engine3d/d3-camera-control.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ cut_StartSceneCutscene loads a cutscene scene into a free context, sets floor de
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene cutscene start sequence](../../svg/engine3d/cut-start-scene-cutscene.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). Th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Crime report attempt](../../svg/game-rules/crime-report-attempt.svg)
 
 ```mermaid

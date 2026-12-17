@@ -12,6 +12,8 @@ Per command type counters of received and sent packets and bytes. They are clear
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount` |
 
+Not yet reviewed by a second reader.
+
 ![Client packet statistics counters](../../svg/network/net-packet-stats.svg)
 
 ```mermaid

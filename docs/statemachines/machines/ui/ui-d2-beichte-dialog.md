@@ -12,6 +12,8 @@ Modal confession dialog in the church. With open Straftaten (crimes) the player 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Beichte (confession) dialog](../../svg/ui/ui-d2-beichte-dialog.svg)
 
 ```mermaid

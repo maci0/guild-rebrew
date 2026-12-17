@@ -12,6 +12,8 @@ One call of main_RunFrameLoop(handler, flags) is one frame of the client. Every 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 14 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Frame loop body (main_RunFrameLoop)](../../svg/app/app-frame-loop.svg)
 
 ```mermaid

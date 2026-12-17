@@ -12,6 +12,8 @@ The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Snow effect lifecycle](../../svg/engine3d/d3-snow-effect.svg)
 
 ```mermaid

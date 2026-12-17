@@ -12,6 +12,8 @@ Lets the player name a victim (card 0) and up to four people to set against the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner Blutrache (gypsy blood feud) dialog](../../svg/ui/ui-d2-zigeuner-blutrache-dialog.svg)
 
 ```mermaid

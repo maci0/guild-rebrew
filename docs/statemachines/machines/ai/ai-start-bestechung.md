@@ -12,6 +12,8 @@ Pick callback of computer player method 0x9: bribe someone (Bestechung). Without
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x9 Bestechung (pick)](../../svg/ai/ai-start-bestechung.svg)
 
 ```mermaid

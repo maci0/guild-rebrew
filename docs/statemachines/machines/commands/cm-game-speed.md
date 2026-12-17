@@ -12,6 +12,8 @@ The game speed is an index from 0 to 4 that selects the simulation tick interval
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 13 | `cm_GameSpeedIndex` |
 
+Not yet reviewed by a second reader.
+
 ![Game speed index](../../svg/commands/cm-game-speed.svg)
 
 ```mermaid

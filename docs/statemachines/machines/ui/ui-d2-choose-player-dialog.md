@@ -12,6 +12,8 @@ Six step wizard for first name, family name, gender, faith and coat of arms. A l
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 10 | 17 | `local wizard_step` |
 
+Not yet reviewed by a second reader.
+
 ![New game: player data wizard](../../svg/ui/ui-d2-choose-player-dialog.svg)
 
 ```mermaid

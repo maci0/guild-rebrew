@@ -12,6 +12,8 @@ One pass of the server game loop. It forwards held sync commands once every conn
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 8 | 19 | `srv_AllPlayersSynced, srv_NextSimulationTickTime` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Server game loop pass (sync and clock)](../../svg/server/server-game-loop-tick.svg)
 
 ```mermaid

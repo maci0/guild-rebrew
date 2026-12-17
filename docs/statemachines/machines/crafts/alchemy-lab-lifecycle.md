@@ -12,6 +12,8 @@ An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at buil
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 8 | `building+0x65 (ALCHEMY info record), first dword = alchemist entity id` |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist laboratory lifecycle](../../svg/crafts/alchemy-lab-lifecycle.svg)
 
 ```mermaid

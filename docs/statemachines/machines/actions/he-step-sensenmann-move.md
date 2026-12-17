@@ -12,6 +12,8 @@ Movement step of the Sensenmann plague event (kind 120). EvtSensenmann calls it 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sensenmann (grim reaper) flight step](../../svg/actions/he-step-sensenmann-move.svg)
 
 ```mermaid

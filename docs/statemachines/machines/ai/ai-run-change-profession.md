@@ -12,6 +12,8 @@ Executes method 0x34: the character builds a business of a new trade and switche
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: change profession](../../svg/ai/ai-run-change-profession.svg)
 
 ```mermaid

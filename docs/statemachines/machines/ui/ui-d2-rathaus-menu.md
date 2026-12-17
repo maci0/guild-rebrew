@@ -12,6 +12,8 @@ Modal click menu in the Rathaus (town hall) main room. Tutorial permission bits 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rathaus menu loop](../../svg/ui/ui-d2-rathaus-menu.svg)
 
 ```mermaid

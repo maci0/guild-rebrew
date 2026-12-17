@@ -12,6 +12,8 @@ Binds a building to an owner and a character slot. It updates the slot's residen
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![gm_AssignBuildingOwner steps](../../svg/game-core/gm-assign-building-owner.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGood
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `actor->f_1c8 & 8` |
 
+Not yet reviewed by a second reader.
+
 ![Upkeep purchase done bit (f_1c8 bit 8)](../../svg/ai/ai-buy-stall-goods-done-flag.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Once per round the host adds a random amount to a disaster meter. When the meter
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 16 | `gm_DisasterState[7]` |
 
+Not yet reviewed by a second reader.
+
 ![Random disaster scheduler](../../svg/game-rules/disaster-scheduler.svg)
 
 ```mermaid

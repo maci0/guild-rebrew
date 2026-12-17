@@ -12,6 +12,8 @@ Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dar
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 13 | 28 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Friedhof action menu](../../svg/ui/ui-d2-friedhof-actions.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ One decision turn of a computer-run entity. It hires a Meister (workshop manager
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 13 | `entity+0x132 (current_method)` |
 
+Not yet reviewed by a second reader.
+
 ![AI entity decision turn](../../svg/ai/ai-entity-turn.svg)
 
 ```mermaid

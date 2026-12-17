@@ -12,6 +12,8 @@ List form misc\theatre with ten entries that each trigger one cutscene or city e
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Theatre cutscene picker (test menu)](../../svg/ui/ui-d2-theatre-cutscene-picker.svg)
 
 ```mermaid

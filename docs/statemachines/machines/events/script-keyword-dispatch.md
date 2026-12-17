@@ -12,6 +12,8 @@ The keyword switch of evt_ExecuteStatements. A keyword token carries the index o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 10 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Script keyword dispatch](../../svg/events/script-keyword-dispatch.svg)
 
 ```mermaid

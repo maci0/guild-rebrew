@@ -12,6 +12,8 @@ d2_DialogButtonAction holds the action code of the control clicked in the curren
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 4 | `d2_DialogButtonAction` |
 
+Not yet reviewed by a second reader.
+
 ![Dialog button action latch](../../svg/ui/ui-dialog-button-action.svg)
 
 ```mermaid

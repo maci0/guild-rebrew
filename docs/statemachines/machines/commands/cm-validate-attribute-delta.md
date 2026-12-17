@@ -12,6 +12,8 @@ Precondition check for command 0x16 inside a group. Walks the same descriptor li
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 9 | 14 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Group check for CHANGE_ATTRIBUTE](../../svg/commands/cm-validate-attribute-delta.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Interior loop of the bank. Registers the exchange and loan hotspots, plus Meiste
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Bank hotspot menu](../../svg/ui/ui-d2-bank-contact-menu.svg)
 
 ```mermaid

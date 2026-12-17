@@ -12,6 +12,8 @@ Build menu of the town view. The left window holds category buttons, the right w
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 | `d2_BuildMenuSelectedCategory` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Building menu (construct a new building)](../../svg/ui/ui-d2-building-menu.svg)
 
 ```mermaid

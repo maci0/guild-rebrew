@@ -12,6 +12,8 @@ ai_BuyStallGoods lets the AI Meister spend on the home building at game hours 7,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI Meister building upkeep purchases](../../svg/ai/ai-buy-stall-goods.svg)
 
 ```mermaid

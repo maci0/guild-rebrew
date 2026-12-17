@@ -12,6 +12,8 @@ Divorce of a married character. Computer controlled characters decide by two thr
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Divorce action](../../svg/ui/ui-d2-divorce-action.svg)
 
 ```mermaid

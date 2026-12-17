@@ -12,6 +12,8 @@ Two standing actions, kind 0x66 HE_SIM_UNFALL (accidents) and kind 0x70 HE_SIM_K
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) s)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Accident and illness sweep, kinds 0x66 and 0x70](../../svg/actions/action-sim-unfall-krankheiten.svg)
 
 ```mermaid

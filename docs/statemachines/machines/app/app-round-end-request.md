@@ -12,6 +12,8 @@ main_RoundEndRequested (0x774960) latches the end of the playable part of a roun
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round end request flag](../../svg/app/app-round-end-request.svg)
 
 ```mermaid

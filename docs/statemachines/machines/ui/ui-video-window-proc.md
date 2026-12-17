@@ -12,6 +12,8 @@ Window procedure of the movie playback window. It closes the video when the wind
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Video window message dispatch](../../svg/ui/ui-video-window-proc.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Menu loop that offers the Blutrache (blood feud) and Ehrerbietung (homage) conta
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 6 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Zigeuner contact menu](../../svg/ui/ui-d2-contact-menu.svg)
 
 ```mermaid

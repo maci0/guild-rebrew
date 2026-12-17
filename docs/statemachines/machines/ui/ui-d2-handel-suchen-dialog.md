@@ -12,6 +12,8 @@ Dialog HANDEL\HANDEL_SUCHEN of a trading building with three buttons, one per go
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Handel suchen (search for trade) dialog](../../svg/ui/ui-d2-handel-suchen-dialog.svg)
 
 ```mermaid

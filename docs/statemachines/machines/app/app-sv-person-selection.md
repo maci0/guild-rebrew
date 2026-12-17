@@ -12,6 +12,8 @@ Keeps the set of selected characters inside a building (selected flag per entity
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Selected people, selection box and move orders](../../svg/app/app-sv-person-selection.svg)
 
 ```mermaid

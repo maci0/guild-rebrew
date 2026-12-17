@@ -12,6 +12,8 @@ Create handler of the court trial (Prozess) action. It gives the trial a date on
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Court trial: create decision (kind 0x2c)](../../svg/actions/he-start-court-trial.svg)
 
 ```mermaid

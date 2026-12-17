@@ -12,6 +12,8 @@ Builds the Meisterliste (list of masters) panel: one row with a wage slider per 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 4 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meisterliste form builder](../../svg/ui/ui-d2-meister-liste-dialog.svg)
 
 ```mermaid

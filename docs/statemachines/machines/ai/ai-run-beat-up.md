@@ -12,6 +12,8 @@ Executes method 0x18: the character has a victim beaten up. An action message of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Verpruegeln (beat up)](../../svg/ai/ai-run-beat-up.svg)
 
 ```mermaid

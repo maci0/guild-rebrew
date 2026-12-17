@@ -12,6 +12,8 @@ Modal dialog (form Handel\Handel_PRODUKTION) that assigns workers of a building 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 19 | `worker table 0x7e30d0, selected field +0x10` |
 
+Not yet reviewed by a second reader.
+
 ![Production trade dialog](../../svg/ui/ui-d2-production-trade-dialog.svg)
 
 ```mermaid

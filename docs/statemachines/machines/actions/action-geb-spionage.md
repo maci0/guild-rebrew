@@ -12,6 +12,8 @@ Sends up to 8 spies (entity ids at +0x8c) from their own building (+0xb0) to the
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![GebSpionage (building espionage) action, kind 0x40](../../svg/actions/action-geb-spionage.svg)
 
 ```mermaid

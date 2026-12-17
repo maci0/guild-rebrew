@@ -12,6 +12,8 @@ A scene (+0x3c8) or a 3D object (+0x1d4) can carry a table of 7 script event slo
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 6 | `scene +0x3c8 / object +0x1d4 (table pointer)` |
 
+Not yet reviewed by a second reader.
+
 ![Scene and object script event table](../../svg/engine3d/d3-scene-event-table.svg)
 
 ```mermaid

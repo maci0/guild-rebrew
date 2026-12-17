@@ -12,6 +12,8 @@ When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_Reso
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `ENTITY_TABLE_ENTRY.f_58` |
 
+Not yet reviewed by a second reader.
+
 ![Tavern deal direction bias](../../svg/game-rules/wirtshaus-offer-direction.svg)
 
 ```mermaid

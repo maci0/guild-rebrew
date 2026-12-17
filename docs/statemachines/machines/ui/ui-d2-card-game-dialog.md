@@ -12,6 +12,8 @@ Entry point of the tavern card game. A random roll, the time of day and the play
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 10 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Tavern card game dialog](../../svg/ui/ui-d2-card-game-dialog.svg)
 
 ```mermaid

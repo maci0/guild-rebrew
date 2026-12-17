@@ -1,4 +1,4 @@
-import type { CoverageReport } from "./coverage";
+import { type CoverageReport, isHub, loadReviewed } from "./coverage";
 import { mermaidOf } from "./mermaid";
 import type { Machine } from "./schema";
 import { THEME, esc } from "./svg";
@@ -24,6 +24,7 @@ export function machineMarkdown(m: Machine, all: Machine[], report: CoverageRepo
   L.push(`[Open in the simulator](${SITE_URL}#/m/${m.id})`, "");
   L.push("| Kind | Level | States | Transitions | State variable |", "| --- | --- | ---: | ---: | --- |");
   L.push(`| ${m.kind} | ${m.level} (${LEVELS[m.level]}) | ${m.states.length} | ${m.transitions.length} | ${code(m.stateVar)} |`, "");
+  if (!isHub(m.id)) L.push(loadReviewed().has(m.id) ? "Reviewed: a second reader compared every transition with the code." : "Not yet reviewed by a second reader.", "");
   L.push(`![${m.title}](../../svg/${m.subsystem}/${m.id}.svg)`, "");
   L.push("```mermaid", mermaidOf(m), "```", "");
   L.push("## States", "", "| State | Value | Kind | Meaning | Sub-machine |", "| --- | --- | --- | --- | --- |");

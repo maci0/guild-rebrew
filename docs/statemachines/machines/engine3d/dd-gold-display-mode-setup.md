@@ -12,6 +12,8 @@ GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 22 | `int at 0x014635ac (display mode)` |
 
+Not yet reviewed by a second reader.
+
 ![Display mode setup (GOLD)](../../svg/engine3d/dd-gold-display-mode-setup.svg)
 
 ```mermaid

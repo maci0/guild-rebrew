@@ -12,6 +12,8 @@ Sends a loaded cart from one building to another. Running actions for the cart a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Cart dispatch](../../svg/commands/cm-cart-transfer.svg)
 
 ```mermaid

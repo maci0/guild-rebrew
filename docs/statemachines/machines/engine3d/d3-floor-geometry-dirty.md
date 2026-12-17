@@ -12,6 +12,8 @@ Bit 0 of the floor's renderFlags says that the floor's chunk geometry must be re
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `floor->renderFlags & 1 (GOLD floor+0x1c70)` |
 
+Not yet reviewed by a second reader.
+
 ![Floor geometry dirty bit](../../svg/engine3d/d3-floor-geometry-dirty.svg)
 
 ```mermaid

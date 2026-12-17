@@ -12,6 +12,8 @@ Builds the payload of a CHANGE_ATTRIBUTE (0x16) or SET_ATTRIBUTE (0x17) command 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 5 | `cm_AttributePacketData, cm_AttributePacketBytes` |
 
+Not yet reviewed by a second reader.
+
 ![Attribute packet builder](../../svg/commands/cm-attribute-delta-packet.svg)
 
 ```mermaid

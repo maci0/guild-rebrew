@@ -12,6 +12,8 @@ Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate c
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 5 | 4 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Hauch des Verfalls: create decision (kind 0x89)](../../svg/actions/he-start-hauch-des-verfalls.svg)
 
 ```mermaid

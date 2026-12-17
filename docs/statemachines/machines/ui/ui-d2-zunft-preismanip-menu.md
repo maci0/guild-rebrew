@@ -12,6 +12,8 @@ Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Zunft (guild) price manipulation menu](../../svg/ui/ui-d2-zunft-preismanip-menu.svg)
 
 ```mermaid

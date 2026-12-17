@@ -12,6 +12,8 @@ Shows or hides the whole world HUD at once: info panel, event bar, the row of HU
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 4 | `d2_HudVisibleFlag` |
 
+Not yet reviewed by a second reader.
+
 ![HUD visibility switch](../../svg/ui/ui-d2-hud-visible-flag.svg)
 
 ```mermaid

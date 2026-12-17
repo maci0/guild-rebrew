@@ -12,6 +12,8 @@ What one click in the trade panel does with the amounts the player has picked up
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 8 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Trade panel: moving goods by click](../../svg/ui/ui-d2-trade-inventory-transfer.svg)
 
 ```mermaid

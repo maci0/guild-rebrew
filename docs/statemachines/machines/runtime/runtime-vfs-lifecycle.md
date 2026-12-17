@@ -12,6 +12,8 @@ vfs_init scans the game data folder and the archives inside it into a directory 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 6 | `vfs_RootDir` |
 
+Not yet reviewed by a second reader.
+
 ![Virtual file system lifecycle](../../svg/runtime/runtime-vfs-lifecycle.svg)
 
 ```mermaid

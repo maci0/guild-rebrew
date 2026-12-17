@@ -12,6 +12,8 @@ Shown after a history mission briefing. Three list entries: take a random follow
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![History mission end dialog](../../svg/ui/ui-d2-active-history-mission-dialog.svg)
 
 ```mermaid

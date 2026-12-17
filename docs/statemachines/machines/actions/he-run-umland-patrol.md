@@ -12,6 +12,8 @@ Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 2
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 9 | 17 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Umland (countryside) patrol action (kind 101)](../../svg/actions/he-run-umland-patrol.svg)
 
 ```mermaid

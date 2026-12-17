@@ -12,6 +12,8 @@ The player has picked a victim and is asked whether to go through with the Erpre
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Erpressung (blackmail) confirmation dialog](../../svg/ui/ui-d2-erpressung-victim-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ While active, every tick sends about half of the characters that live in the Geb
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Unkendunk event action (kind 119)](../../svg/actions/he-run-unkendunk.svg)
 
 ```mermaid

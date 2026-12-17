@@ -12,6 +12,8 @@ d3_CreateGraphicsDevice picks a display adapter and mode (saved settings, or the
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 12 | 24 | `d3_Direct3DDevice8` |
 
+Not yet reviewed by a second reader.
+
 ![Direct3D device creation with fallbacks](../../svg/engine3d/d3-graphics-device-create.svg)
 
 ```mermaid

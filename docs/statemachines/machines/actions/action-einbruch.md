@@ -12,6 +12,8 @@ Action kind 0x3f, Einbruch (burglary). Up to eight thieves (actor ids at +0x8c) 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 21 | `((HE_ACTION_RECORD*) action_record)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)](../../svg/actions/action-einbruch.svg)
 
 ```mermaid

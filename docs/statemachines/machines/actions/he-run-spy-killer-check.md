@@ -12,6 +12,8 @@ Helper of the assassin action state 7 (he_RunAssassinAction.c:272). Each call co
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `((HE_ACTION_RECORD*) action)->f_c4.u32` |
 
+Not yet reviewed by a second reader.
+
 ![Assassin spy hunt check](../../svg/actions/he-run-spy-killer-check.svg)
 
 ```mermaid

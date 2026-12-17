@@ -12,6 +12,8 @@ The texture bank is an array of texture slots. Scene loading and graphics option
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Texture bank reload and shutdown](../../svg/engine3d/d3-texture-bank-reload.svg)
 
 ```mermaid

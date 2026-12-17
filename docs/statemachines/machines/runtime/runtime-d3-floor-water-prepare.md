@@ -12,6 +12,8 @@ PrepareFloorWater builds the water layer of one terrain tile. It finds the tile'
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 9 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Floor tile water build](../../svg/runtime/runtime-d3-floor-water-prepare.svg)
 
 ```mermaid

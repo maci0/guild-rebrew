@@ -12,6 +12,8 @@ One of the 64 plant slots (0x18 bytes each) in a garden building's Pflanzen map 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 16 | `PLANT_SLOT.state (+0xd)` |
 
+Not yet reviewed by a second reader.
+
 ![Plant slot lifecycle (Pflanzen map)](../../svg/plants/plant-slot-lifecycle.svg)
 
 ```mermaid

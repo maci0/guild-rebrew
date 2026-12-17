@@ -12,6 +12,8 @@ gm_EvaluateCardGameBoard rates the hand of each of the two AI players (index 1 a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 5 | `gm_CardGameState + 0x30 + i * 0x34 (player record +0x2c), i = 1, 2` |
 
+Not yet reviewed by a second reader.
+
 ![Card game AI hand rating](../../svg/game-rules/card-game-ai-hand-rating.svg)
 
 ```mermaid

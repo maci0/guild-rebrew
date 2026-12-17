@@ -12,6 +12,8 @@ The tutorial explains each step in a popup with spoken text and a continue butto
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial main dialog: open and wait for continue](../../svg/ui/ui-d2-tutorial-main-dialog.svg)
 
 ```mermaid

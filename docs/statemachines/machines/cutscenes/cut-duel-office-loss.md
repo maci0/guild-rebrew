@@ -12,6 +12,8 @@ Works out a duel without showing it. The one who is better with the pistol wins,
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Duel nobody watches](../../svg/cutscenes/cut-duel-office-loss.svg)
 
 ```mermaid

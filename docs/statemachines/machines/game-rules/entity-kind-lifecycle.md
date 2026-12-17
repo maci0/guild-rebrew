@@ -12,6 +12,8 @@ The kind byte at character +2 says what a person is: human player, computer dyna
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 9 | 19 | `entity + 2` |
 
+Not yet reviewed by a second reader.
+
 ![Character kind changes](../../svg/game-rules/entity-kind-lifecycle.svg)
 
 ```mermaid

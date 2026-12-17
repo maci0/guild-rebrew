@@ -12,6 +12,8 @@ Routes the per frame content refresh of the open info panel by what is selected:
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 36 |  |
 
+Not yet reviewed by a second reader.
+
 ![Selection info panel content refresh](../../svg/ui/ui-d2-selection-panel-refresh.svg)
 
 ```mermaid

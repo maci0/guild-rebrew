@@ -12,6 +12,8 @@ Church dialog that sells an indulgence. The price follows the sum of crime sever
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Ablass (indulgence) dialog](../../svg/ui/ui-d2-ablass-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ gm_HandleWunder lets a church office holder work a Wunder (miracle): it costs 4 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Wunder (miracle) action](../../svg/game-rules/wunder-action.svg)
 
 ```mermaid

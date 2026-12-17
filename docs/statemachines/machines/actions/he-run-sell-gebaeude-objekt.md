@@ -12,6 +12,8 @@ A building gets a new fitting or room upgrade five hours after the player orders
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Building room upgrade (Gebaeude = building), kind 0x1f](../../svg/actions/he-run-sell-gebaeude-objekt.svg)
 
 ```mermaid

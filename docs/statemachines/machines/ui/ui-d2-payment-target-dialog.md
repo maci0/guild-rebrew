@@ -12,6 +12,8 @@ Modal dialog on the parchment form misc\perga_rolle that lets the local player p
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Payment to a person dialog](../../svg/ui/ui-d2-payment-target-dialog.svg)
 
 ```mermaid

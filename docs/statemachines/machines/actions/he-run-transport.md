@@ -12,6 +12,8 @@ Moves one transporter (cart or carrier) from an origin Gebaeude (building) to a 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 21 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Transport action (kind 0x0f)](../../svg/actions/he-run-transport.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The player orders a pamphlet that lowers the town's opinion of another person. S
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Pamphlet (smear campaign) order dialog, action 0x35](../../svg/ui/ui-d2-action-0x35-dialog.svg)
 
 ```mermaid

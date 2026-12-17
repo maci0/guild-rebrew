@@ -12,6 +12,8 @@ Walks the linked list of tutorial lessons. Each lesson shows a page with a voice
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 15 | 51 | `d2_TutorialState[0]` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial lesson sequencer](../../svg/ui/ui-d2-tutorial-lesson.svg)
 
 ```mermaid

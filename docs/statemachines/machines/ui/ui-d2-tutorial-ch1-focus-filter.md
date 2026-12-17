@@ -12,6 +12,8 @@ Event filter of one chapter 1 lesson. It follows the player opening something (e
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 4 | `d2_TutorialState[1]` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial chapter 1 focus lesson filter](../../svg/ui/ui-d2-tutorial-ch1-focus-filter.svg)
 
 ```mermaid

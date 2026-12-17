@@ -12,6 +12,8 @@ Graveyard order: pick a target person, then confirm in a two button dialog. Conf
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Altern lassen (age a person) dialog](../../svg/ui/ui-d2-altern-lassen-dialog.svg)
 
 ```mermaid

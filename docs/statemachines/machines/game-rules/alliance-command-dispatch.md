@@ -12,6 +12,8 @@ gm_HandleAllianceCommand reacts to five commands about a Stammtisch (regulars' t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 7 | 14 | `cmd` |
 
+Not yet reviewed by a second reader.
+
 ![Alliance command dispatch](../../svg/game-rules/alliance-command-dispatch.svg)
 
 ```mermaid

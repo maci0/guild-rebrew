@@ -12,6 +12,8 @@ Create handler of action kind 0x9a. When he_HasNoActiveAction0x9a allows it the 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 3 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x9a: create decision](../../svg/actions/he-start-action0x9a.svg)
 
 ```mermaid

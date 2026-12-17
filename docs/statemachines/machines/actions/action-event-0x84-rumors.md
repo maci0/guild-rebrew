@@ -12,6 +12,8 @@ Posts the 27 hint texts (indices 0 to 0x1a of the shuffled order in he_RumorMess
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Event 0x84: rumor hint messages](../../svg/actions/action-event-0x84-rumors.svg)
 
 ```mermaid

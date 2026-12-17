@@ -12,6 +12,8 @@ Lets the graveyard owner raise one of three skills of a selected helper. Only po
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Friedhof improve helper dialog](../../svg/ui/ui-d2-friedhof-upgrade-worker-dialog.svg)
 
 ```mermaid

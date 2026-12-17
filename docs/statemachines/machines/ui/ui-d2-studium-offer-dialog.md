@@ -12,6 +12,8 @@ Shows three study offers from gm_CalcStudiumOffers, one per town entry 1 to 3, a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Studium (university study) offer dialog](../../svg/ui/ui-d2-studium-offer-dialog.svg)
 
 ```mermaid

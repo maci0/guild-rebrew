@@ -12,6 +12,8 @@ Action kind 43, one per church building (+0x10). Each morning at 7 it checks whe
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 23 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Gottesdienst (church service) with Predigt (sermon)](../../svg/actions/action-predigt.svg)
 
 ```mermaid

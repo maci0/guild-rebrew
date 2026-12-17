@@ -12,6 +12,8 @@ The commands GESETZ and GESETZ_REL change one of two town laws: RECHTSPRECHUNG_H
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle law change](../../svg/events/history-law-command.svg)
 
 ```mermaid

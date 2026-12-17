@@ -12,6 +12,8 @@ ai_ManageMeisterWorkers runs once at 07:00, 12:00 and 18:00 for each workshop ma
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 2 | 7 | `meister->f_1b4 & 0x40` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Meister promotes and hires workers](../../svg/ai/ai-meister-worker-hiring.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ List dialog panel\geb_liste with eight tabs. Each tab has a function that builds
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 6 | 12 | `state (local)` |
 
+Not yet reviewed by a second reader.
+
 ![Tabbed building or person list dialog](../../svg/ui/ui-d2-tabbed-selection-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Each sky layer blends its alpha from a start value to a target value. d3_SetSkyL
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sky layer alpha fade](../../svg/engine3d/d3-sky-layer-alpha-fade.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ The loading screen shown while a game session is set up: a random backdrop, the 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 10 | `d2_LoadingScreenFormId` |
 
+Not yet reviewed by a second reader.
+
 ![Loading screen form](../../svg/ui/ui-d2-loading-screen.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Hands weapons from a building's store to its workers and takes them back. The le
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 6 | 12 | `CountDisplayCounters() != 0` |
 
+Not yet reviewed by a second reader.
+
 ![Worker equipment dialog](../../svg/ui/ui-d2-equipment-dialog.svg)
 
 ```mermaid

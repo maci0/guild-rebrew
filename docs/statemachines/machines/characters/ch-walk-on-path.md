@@ -12,6 +12,8 @@ Handler of action kind 0x2d. The first call builds a grid path to the target cel
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 25 |  |
 
+Not yet reviewed by a second reader.
+
 ![Walk on path action (kind 45)](../../svg/characters/ch-walk-on-path.svg)
 
 ```mermaid

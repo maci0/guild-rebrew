@@ -12,6 +12,8 @@ gm_AdvanceTitle checks one person's wealth against the threshold of the next Tit
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 7 | `ENTITY_RECORD title byte (+0x0d)` |
 
+Not yet reviewed by a second reader.
+
 ![Title rank advance](../../svg/game-rules/title-rank-advance.svg)
 
 ```mermaid

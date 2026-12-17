@@ -12,6 +12,8 @@ In hardware drawing mode the 2D interface queues clipped textured quads in d2_Qu
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 | `d2_QueuedQuadCount` |
 
+Not yet reviewed by a second reader.
+
 ![2D textured quad queue](../../svg/ui/ui-d2-quad-queue.svg)
 
 ```mermaid

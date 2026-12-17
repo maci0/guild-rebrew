@@ -12,6 +12,8 @@ Runs action kind 9 (registered with the name string str_Suchen). The start handl
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 10 | `((HE_ACTION_RECORD*) obj)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Neue Vorkommen suchen (search for new deposits) action](../../svg/actions/action-resource-suchen.svg)
 
 ```mermaid

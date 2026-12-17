@@ -12,6 +12,8 @@ Shows the applicants for one office as up to four person cards and polls them ev
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Amtsbewerbung (office application) dialog](../../svg/ui/ui-d2-amtsbewerbung-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 6 | `d3_LightingUpdatePending` |
 
+Not yet reviewed by a second reader.
+
 ![Scene relight request (GOLD)](../../svg/engine3d/d3-gold-scene-lighting-update.svg)
 
 ```mermaid

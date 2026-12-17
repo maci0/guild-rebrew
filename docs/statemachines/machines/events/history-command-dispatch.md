@@ -12,6 +12,8 @@ The third label of a chronicle entry is a command line with space separated word
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 30 | 59 |  |
 
+Not yet reviewed by a second reader.
+
 ![Chronicle command line](../../svg/events/history-command-dispatch.svg)
 
 ```mermaid

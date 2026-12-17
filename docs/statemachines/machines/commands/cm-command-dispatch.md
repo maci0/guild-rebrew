@@ -12,6 +12,8 @@ Routes one queued command packet to its handler by packet byte 0. The client ind
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 10 | `*(unsigned char*) node` |
 
+Not yet reviewed by a second reader.
+
 ![Command id dispatch (client and server tables)](../../svg/commands/cm-command-dispatch.svg)
 
 ```mermaid

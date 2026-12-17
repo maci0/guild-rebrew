@@ -12,6 +12,8 @@ One line of announcement text near the bottom of the screen. Any code can set it
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `d2_StatusBannerText[0]` |
 
+Not yet reviewed by a second reader.
+
 ![Status banner text](../../svg/ui/ui-d2-status-banner.svg)
 
 ```mermaid

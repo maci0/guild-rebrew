@@ -12,6 +12,8 @@ Pick callback of computer player method 0x13: build, enlarge or buy a business (
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 11 | 28 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x13 Betrieb bauen (pick)](../../svg/ai/ai-start-betrieb-bauen.svg)
 
 ```mermaid

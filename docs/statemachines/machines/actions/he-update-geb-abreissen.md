@@ -12,6 +12,8 @@ Action kind 0x20. The start handler marks the building, state 0 sends everyone w
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![GebAbreissen (demolish building) action](../../svg/actions/he-update-geb-abreissen.svg)
 
 ```mermaid

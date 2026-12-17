@@ -12,6 +12,8 @@ Runs action kind 74. he_AllocRndGeselle requests a new worker for the building a
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Random journeyman (Geselle) hire action](../../svg/actions/action-hire-journeyman.svg)
 
 ```mermaid

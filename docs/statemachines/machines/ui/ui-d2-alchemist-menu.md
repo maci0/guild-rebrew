@@ -12,6 +12,8 @@ Interior loop of the alchemist building. Registers 3D hotspots depending on the 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist building hotspot menu](../../svg/ui/ui-d2-alchemist-menu.svg)
 
 ```mermaid

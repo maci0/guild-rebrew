@@ -12,6 +12,8 @@ Routes each complete packet of a slot by the slot's flag bits. The bits are test
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 12 | `slot flag word, packet type byte at conn + 0x18` |
 
+Not yet reviewed by a second reader.
+
 ![srv_LoadBuf packet routing](../../svg/server/server-packet-dispatch.svg)
 
 ```mermaid

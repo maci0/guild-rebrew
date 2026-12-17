@@ -12,6 +12,8 @@ The right and the middle button share one pattern in io_UpdateMouseClickState. A
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Right and middle button click or drag detector](../../svg/app/app-io-mouse-secondary-button.svg)
 
 ```mermaid

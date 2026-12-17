@@ -12,6 +12,8 @@ The server's buffer for the savegame that travels from the host through the serv
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 11 | `srv_DownloadState (total_size, received, slots[8], buffer)` |
 
+Not yet reviewed by a second reader.
+
 ![Server download state (DOWNLOAD_STATE)](../../svg/network/net-download-state.svg)
 
 ```mermaid

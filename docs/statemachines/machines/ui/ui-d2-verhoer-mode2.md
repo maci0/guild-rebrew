@@ -12,6 +12,8 @@ The second version of the Verhoer (interrogation) privilege. It sends action 0x4
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Interrogation privilege, mode 2](../../svg/ui/ui-d2-verhoer-mode2.svg)
 
 ```mermaid

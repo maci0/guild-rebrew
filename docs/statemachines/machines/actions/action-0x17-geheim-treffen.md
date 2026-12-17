@@ -12,6 +12,8 @@ Dispatch handler of kind 0x17, named HE_GEHEIM_TREFFEN (secret meeting) in he_Ac
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x17 (HE_GEHEIM_TREFFEN) dispatch step](../../svg/actions/action-0x17-geheim-treffen.svg)
 
 ```mermaid

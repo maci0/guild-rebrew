@@ -12,6 +12,8 @@ gm_QueryEntities starts a search through an object list (inventory, room content
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 11 | `gm_QueryActive, gm_QueryCursor` |
 
+Not yet reviewed by a second reader.
+
 ![Object query filter setup](../../svg/game-rules/object-query-setup.svg)
 
 ```mermaid

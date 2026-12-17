@@ -12,6 +12,8 @@ Bekehren (convert) costs 6 points and 6 percent of the actor's wealth and switch
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Bekehren action](../../svg/game-rules/bekehren-action.svg)
 
 ```mermaid

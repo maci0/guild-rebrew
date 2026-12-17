@@ -12,6 +12,8 @@ Runs action kind 118. Spawns a particle effect on a building (0x177 Rauch = smok
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Timed smoke or sparkle effect on a building](../../svg/actions/he-run-timed-effect-action.svg)
 
 ```mermaid

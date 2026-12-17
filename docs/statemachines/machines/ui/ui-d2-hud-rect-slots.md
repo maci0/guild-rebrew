@@ -12,6 +12,8 @@ Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMo
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 9 | `d2_HudRectSlotCount` |
 
+Not yet reviewed by a second reader.
+
 ![HUD click rectangle slots](../../svg/ui/ui-d2-hud-rect-slots.svg)
 
 ```mermaid

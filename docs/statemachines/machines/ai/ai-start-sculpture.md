@@ -12,6 +12,8 @@ Pick callback of computer player method 0x43: build or enlarge a monument (build
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 18 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x43 Sculpture (pick)](../../svg/ai/ai-start-sculpture.svg)
 
 ```mermaid

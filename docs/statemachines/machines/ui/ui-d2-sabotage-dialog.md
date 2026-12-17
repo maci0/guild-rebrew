@@ -12,6 +12,8 @@ Modal confirmation for sabotaging a building. It computes the price, runs seven 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sabotage order dialog](../../svg/ui/ui-d2-sabotage-dialog.svg)
 
 ```mermaid

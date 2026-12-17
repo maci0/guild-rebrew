@@ -12,6 +12,8 @@ Local phase counter of the town view loop that switches building smoke scripts o
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 3 | `state (local of d2_RunWorldHudLoop)` |
 
+Not yet reviewed by a second reader.
+
 ![World HUD chimney smoke phase](../../svg/ui/ui-d2-world-hud-smoke-phase.svg)
 
 ```mermaid

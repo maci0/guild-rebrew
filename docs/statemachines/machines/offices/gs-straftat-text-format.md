@@ -12,6 +12,8 @@ Builds the sentence that names a crime in the trial. The crime kind selects one 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Charge text by crime kind](../../svg/offices/gs-straftat-text-format.svg)
 
 ```mermaid

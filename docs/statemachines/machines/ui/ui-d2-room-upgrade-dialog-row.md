@@ -12,6 +12,8 @@ State of one room row in the room upgrade dialog. It is recomputed every frame: 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 4 | `d2_Controls[row button].value_05c and the row label` |
 
+Not yet reviewed by a second reader.
+
 ![Room upgrade row state](../../svg/ui/ui-d2-room-upgrade-dialog-row.svg)
 
 ```mermaid

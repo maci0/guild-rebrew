@@ -12,6 +12,8 @@ Modal read only person sheet (form ToolTip\ToolTip_Personen). It is skipped for 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Person tooltip dialog](../../svg/ui/ui-d2-person-dialog.svg)
 
 ```mermaid

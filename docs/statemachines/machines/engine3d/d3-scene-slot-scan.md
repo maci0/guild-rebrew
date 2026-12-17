@@ -12,6 +12,8 @@ d3_HasAnySceneObjectSlot(n) answers whether any object of kind 5 to 7 in the act
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 | `d3_ObjectHasActiveSlotFound` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Scene scan for an active light slot](../../svg/engine3d/d3-scene-slot-scan.svg)
 
 ```mermaid

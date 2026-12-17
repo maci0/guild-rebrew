@@ -12,6 +12,8 @@ One call of plt_SetPlantMapSlot. It looks for a used slot at the map cell, falls
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![plt_SetPlantMapSlot slot search and write](../../svg/plants/plant-slot-set.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Frame loop of the smithy used by the tutorial. Every hotspot is registered only 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 11 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial Schmiede (smithy) HUD](../../svg/ui/ui-d2-tutorial-schmiede-hud.svg)
 
 ```mermaid

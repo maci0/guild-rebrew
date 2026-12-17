@@ -12,6 +12,8 @@ Shape banks for hardware drawing pack their frames into texture surfaces that se
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 4 | `surface->refs (+0x48)` |
 
+Not yet reviewed by a second reader.
+
 ![Shared texture surface reference count](../../svg/ui/ui-d2-texture-surface-refcount.svg)
 
 ```mermaid

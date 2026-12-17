@@ -12,6 +12,8 @@ Requests that the view moves into a building or into one of its rooms (Objekt, a
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 13 | `d2_InsideBuildingActive` |
 
+Not yet reviewed by a second reader.
+
 ![Building entry request](../../svg/ui/ui-d2-enter-building-objekt.svg)
 
 ```mermaid

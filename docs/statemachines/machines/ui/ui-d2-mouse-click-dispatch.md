@@ -12,6 +12,8 @@ Once per frame the UI turns the mouse state into the values every dialog loop re
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 9 | `d2_DialogButtonAction` |
 
+Not yet reviewed by a second reader.
+
 ![Per frame mouse click dispatch](../../svg/ui/ui-d2-mouse-click-dispatch.svg)
 
 ```mermaid

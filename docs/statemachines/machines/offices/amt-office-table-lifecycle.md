@@ -12,6 +12,8 @@ Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, fil
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 7 | 10 | `amt_OfficeSlots[42] (client), g_office_slots (server)` |
 
+Not yet reviewed by a second reader.
+
 ![Office table lifecycle (reset, populate, save, load)](../../svg/offices/amt-office-table-lifecycle.svg)
 
 ```mermaid

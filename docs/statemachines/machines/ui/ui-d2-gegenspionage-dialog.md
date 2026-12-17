@@ -12,6 +12,8 @@ Office privilege that sets the two subordinate office holders on a spy hunt. The
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gegenspionage (counter espionage) order](../../svg/ui/ui-d2-gegenspionage-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x1b: use military object 0x161 on one o
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x1b UseObject (Military) (pick)](../../svg/ai/ai-start-use-object-military.svg)
 
 ```mermaid

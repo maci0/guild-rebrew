@@ -12,6 +12,8 @@ Lifetime of the location link next to one of up to three entries in the Personal
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `d2_WorkerOverlayCartCount block: overlays[i]` |
 
+Not yet reviewed by a second reader.
+
 ![Personalbuch worker location link](../../svg/ui/ui-d2-worker-overlay-slot.svg)
 
 ```mermaid

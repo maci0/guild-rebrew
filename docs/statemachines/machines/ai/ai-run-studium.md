@@ -12,6 +12,8 @@ Executes method 0x3b: a person is sent to study. Message kind 0x5f carries the p
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Studium (university study)](../../svg/ai/ai-run-studium.svg)
 
 ```mermaid

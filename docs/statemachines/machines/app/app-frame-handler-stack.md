@@ -12,6 +12,8 @@ Every modal loop passes its own function address to main_RunFrameLoop. The addre
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 17 |  |
 
+Not yet reviewed by a second reader.
+
 ![Frame handler stack and loop unwinding](../../svg/app/app-frame-handler-stack.svg)
 
 ```mermaid

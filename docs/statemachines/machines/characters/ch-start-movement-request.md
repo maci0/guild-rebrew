@@ -12,6 +12,8 @@ ch_StartMovement builds the client packet 0x35 that asks the server to move an e
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 4 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Start movement request (packet 0x35)](../../svg/characters/ch-start-movement-request.svg)
 
 ```mermaid

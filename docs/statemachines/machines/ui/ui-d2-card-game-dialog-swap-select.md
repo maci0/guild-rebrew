@@ -12,6 +12,8 @@ The two card toggle buttons of the exchange step. Clicking one inverts it and cl
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 9 | `control field +0x38 of toggles +0x20 and +0x24` |
 
+Not yet reviewed by a second reader.
+
 ![Card game dialog: exchange toggles](../../svg/ui/ui-d2-card-game-dialog-swap-select.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ When the same file name is offered more than once, vfs_AddFile decides which cop
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 17 | `entry.source` |
 
+Not yet reviewed by a second reader.
+
 ![File entry source override](../../svg/runtime/runtime-vfs-file-entry-override.svg)
 
 ```mermaid

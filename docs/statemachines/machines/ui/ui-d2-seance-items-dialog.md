@@ -12,6 +12,8 @@ Result of seance kind 2. After the formula playback it grants one of 15 objects 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Seance result dialog: item](../../svg/ui/ui-d2-seance-items-dialog.svg)
 
 ```mermaid

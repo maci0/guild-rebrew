@@ -12,6 +12,8 @@ ai_PlanMasterProduction is the pass for a Meister in a building of category 0x1d
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 14 | 25 | `meister->f_1bc, meister->f_1b4 & 0x100` |
 
+Not yet reviewed by a second reader.
+
 ![Graveyard Meister production pass](../../svg/ai/ai-plan-master-production.svg)
 
 ```mermaid

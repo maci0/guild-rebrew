@@ -12,6 +12,8 @@ Modal dialog that hires a spy on one person (action type 0x18). Prechecks walk t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Spionage dialog](../../svg/ui/ui-d2-spionage-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Diebesgilde action that kidnaps a person. After several checks a confirm dialog 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Entfuehrung (kidnapping) dialog](../../svg/ui/ui-d2-entfuehrung-dialog.svg)
 
 ```mermaid

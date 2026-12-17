@@ -12,6 +12,8 @@ Runs kind 0x98, registered by he_RegisterAhmHandlers (Ahm: the alchemist profess
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x98 alchemist daily lab roll](../../svg/actions/action-0x98-ahm-daily-lab.svg)
 
 ```mermaid
@@ -48,8 +50,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Daily roll | tick | `replica` | 0 Daily roll | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAhmAction0x98.c:36` |
 | 1 | 0 Daily roll | tick | `!owner_ok` | -1 Finished or cancelled | The owner is gone or is no longer an alchemist. The daily lab roll stops for good. |  | `cm_SendSetHE` | `he_RunAhmAction0x98.c:41` |
-| 2 | 0 Daily roll | tick | `reset_pending` | 0 Daily roll | The day after a lab incident the lab starts over with a fresh random value instead of the daily drift. Sets the value to (rand + 1) * 0.25. | `reset_pending = 0`<br>`days++` | `ahm_SendSetFloatValue` `cm_SendSetHE` | `he_RunAhmAction0x98.c:53` |
-| 3 | 0 Daily roll | tick | `event_roll` | 0 Daily roll | Today the lab has an incident instead of a quiet drift. he_TriggerAhmLabEvent picks one of four at random among those possible: 1 an ingredient object (0x24b, 0x256 or 0x266) in the building is discovered, 2 an accident hits the building (its condition byte +0x5c is sent a value from -4 to -10 by building level), 3 a stat of the owner rises, 4 a recipe slot value above 0.2 falls by 0.05 to 0.15. Each posts a Domizil message, and the incident number goes to +0xac so the next roll is a reset. | `lab_events++`<br>`days++` | `he_GetActionProgress` `he_TriggerAhmLabEvent` `cm_SendSetHE` | `he_RunAhmAction0x98.c:59` |
+| 2 | 0 Daily roll | tick | `reset_pending` | 0 Daily roll | The day after a lab incident the lab recovers instead of drifting: (rand + 1) * 0.25, so 0.25 to 0.5, is added to the lab value (ahm_SendSetFloatValue sends ahm_ACCUMULATE_CLAMPED_VALUE, which adds and clamps to 0..1). | `reset_pending = 0`<br>`days++` | `ahm_SendSetFloatValue` `cm_SendSetHE` | `he_RunAhmAction0x98.c:53` |
+| 3 | 0 Daily roll | tick | `event_roll` | 0 Daily roll | Today the lab has an incident instead of a quiet drift. he_TriggerAhmLabEvent picks one of four at random among those possible: 1 an ingredient object (0x24b, 0x256 or 0x266) in the building is discovered, 2 an accident hits the building (its condition byte +0x5c is sent a value from -4 to -10 by building level), 3 a stat of the owner rises, 4 a recipe slot value above 0.2 falls by 0.05 to 0.15. Each posts a Domizil message, and the incident number goes to +0xac so the next roll is a reset. | `lab_events++`<br>`days++`<br>`reset_pending = 1` | `he_GetActionProgress` `he_TriggerAhmLabEvent` `cm_SendSetHE` | `he_RunAhmAction0x98.c:59` |
 | 4 | 0 Daily roll | tick |  | 0 Daily roll | Delta: progress 1: -(rand + 1) * 0.1. 2: -(rand * 0.15 + 0.1). 3 or 4: -(rand * 0.2 + 0.1). Other: rand * 0.15 + 0.05. | `drift_sign = (progress >= 1 && progress <= 4) ? -1 : 1`<br>`days++` | `he_GetActionProgress` `ahm_SendSetFloatValue` `cm_SendSetHE` | `he_RunAhmAction0x98.c:78` |
 | 5 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x98 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 | 6 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAhmAction0x98.c:33` |
@@ -84,4 +86,4 @@ stateDiagram-v2
 
 ## Notes
 
-- he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it writes 0 when the building is not of category 0x1e or no incident was possible. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll.
+- he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll.

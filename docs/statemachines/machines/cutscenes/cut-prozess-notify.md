@@ -12,6 +12,8 @@ One hour before a trial the host checks whether all parties can come. If so, the
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Summons to court](../../svg/cutscenes/cut-prozess-notify.svg)
 
 ```mermaid

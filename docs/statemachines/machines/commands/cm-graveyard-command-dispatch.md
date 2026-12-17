@@ -12,6 +12,8 @@ Command 0x60 carries a sub command number at +0x10 that selects one of seven gra
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 24 |  |
 
+Not yet reviewed by a second reader.
+
 ![Graveyard sub command dispatch (command 0x60)](../../svg/commands/cm-graveyard-command-dispatch.svg)
 
 ```mermaid

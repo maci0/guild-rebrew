@@ -12,6 +12,8 @@ Picks a building for a character to visit. A character with a home building gets
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `gm_HeadIconAllocCursor` |
 
+Not yet reviewed by a second reader.
+
 ![Fallback public building cursor](../../svg/game-core/sim-service-building-cursor.svg)
 
 ```mermaid

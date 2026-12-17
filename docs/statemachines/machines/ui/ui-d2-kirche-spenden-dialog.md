@@ -12,6 +12,8 @@ Modal Spenden (donation) dialog in a church owned by another player. Four preche
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kirche donation dialog](../../svg/ui/ui-d2-kirche-spenden-dialog.svg)
 
 ```mermaid

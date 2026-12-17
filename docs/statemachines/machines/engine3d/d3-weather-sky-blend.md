@@ -12,6 +12,8 @@ d3_UpdateWeatherAndSkyBlend applies the weather slot of the current game hour. I
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Hourly weather and sky blend](../../svg/engine3d/d3-weather-sky-blend.svg)
 
 ```mermaid

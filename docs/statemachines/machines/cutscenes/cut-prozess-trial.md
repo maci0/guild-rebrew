@@ -12,6 +12,8 @@ Runs a whole trial in court, reversed from the native code. The accuser reads th
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 16 | 21 | `msg.state` |
 
+Not yet reviewed by a second reader.
+
 ![Court trial (Prozess)](../../svg/cutscenes/cut-prozess-trial.svg)
 
 ```mermaid

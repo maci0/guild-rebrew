@@ -12,6 +12,8 @@ Six run routines share one body: find the object named in the first order in the
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 30 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: use a special object (six methods)](../../svg/ai/ai-run-use-special-object.svg)
 
 ```mermaid

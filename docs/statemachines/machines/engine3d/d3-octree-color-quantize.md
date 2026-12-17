@@ -12,6 +12,8 @@ Reduces a true color image to a palette when the file loader (vfs_low.c:543, 256
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 10 | `d3_OctreeTablesInitialized (one-time latch); the steps run within one call` |
 
+Not yet reviewed by a second reader.
+
 ![Octree color quantization](../../svg/engine3d/d3-octree-color-quantize.svg)
 
 ```mermaid

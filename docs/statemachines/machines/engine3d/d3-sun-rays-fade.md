@@ -12,6 +12,8 @@ The sun ray effect (Sonnenstrahlen) is one transparent model that follows the ca
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 8 | `SonnenstrahlenAktiv` |
 
+Not yet reviewed by a second reader.
+
 ![Sun rays fade in and out](../../svg/engine3d/d3-sun-rays-fade.svg)
 
 ```mermaid

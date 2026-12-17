@@ -12,6 +12,8 @@ How a client resumes a saved network game. The host uploads the server part of t
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 | `position in ls_LoadNetworkGame; nt_NetSyncFlags` |
 
+Not yet reviewed by a second reader.
+
 ![ls_LoadNetworkGame: client continues a saved network game](../../svg/loadsave/ls-load-network-game.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs action kind 0xb, a Handelsroute (trade route) for one cart. action_state st
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 27 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Handelsroute (trade route) stop handler, kind 0x0b](../../svg/actions/action-handelsroute-trade.svg)
 
 ```mermaid

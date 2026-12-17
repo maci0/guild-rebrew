@@ -12,6 +12,8 @@ Five talent bars with minus and plus buttons and a pool of 126 points in steps o
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 8 | `local v_len` |
 
+Not yet reviewed by a second reader.
+
 ![New game: distribute talent points](../../svg/ui/ui-d2-choose-talent-dialog.svg)
 
 ```mermaid

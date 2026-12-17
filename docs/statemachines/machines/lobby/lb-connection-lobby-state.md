@@ -12,6 +12,8 @@ Each of the server's 8 connection slots carries a flag word that records how far
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 8 | 17 | `srv_ConnectionSlots[i] (flag word at offset 0, stride 0x264264)` |
 
+Not yet reviewed by a second reader.
+
 ![Connection slot: from connect to game start](../../svg/lobby/lb-connection-lobby-state.svg)
 
 ```mermaid

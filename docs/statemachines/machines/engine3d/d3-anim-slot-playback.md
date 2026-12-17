@@ -12,6 +12,8 @@ Playback state of one animation slot (0x7c bytes, three per draw part) of a scen
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 29 | `slot+0x6d, slot+0x74` |
 
+Not yet reviewed by a second reader.
+
 ![Model animation slot playback](../../svg/engine3d/d3-anim-slot-playback.svg)
 
 ```mermaid

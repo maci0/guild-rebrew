@@ -12,6 +12,8 @@ Pick callback of computer player method 0x32: do business in the dark corner (Du
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 10 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![AI method 0x32 Dunkle Ecke (pick)](../../svg/ai/ai-start-dunkle-ecke.svg)
 
 ```mermaid

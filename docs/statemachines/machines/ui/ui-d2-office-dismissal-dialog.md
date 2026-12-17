@@ -12,6 +12,8 @@ Modal confirmation for dismissing an office holder. Accept sends office action 1
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office dismissal dialog](../../svg/ui/ui-d2-office-dismissal-dialog.svg)
 
 ```mermaid

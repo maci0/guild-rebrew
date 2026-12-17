@@ -12,6 +12,8 @@ ai_CollectEligibleEntities gathers up to 'count' persons that an action of the g
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Search for eligible target persons](../../svg/ai/ai-target-search.svg)
 
 ```mermaid

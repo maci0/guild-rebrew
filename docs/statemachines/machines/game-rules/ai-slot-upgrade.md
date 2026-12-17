@@ -12,6 +12,8 @@ gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI building slot upgrade](../../svg/game-rules/ai-slot-upgrade.svg)
 
 ```mermaid

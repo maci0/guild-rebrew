@@ -12,6 +12,8 @@ Pick callback of computer player method 0x44: declare a blood feud (Blutrache). 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x44 Blutrache (pick)](../../svg/ai/ai-start-blutrache.svg)
 
 ```mermaid

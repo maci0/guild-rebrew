@@ -12,6 +12,8 @@ State of one of the 512 crime records. A record is created when a crime is commi
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 13 | `cm_CrimeRecords[i].state (STRAFTAT_RECORD +0x25)` |
 
+Not yet reviewed by a second reader.
+
 ![Crime record state (Straftat)](../../svg/offices/gs-straftat-record-state.svg)
 
 ```mermaid

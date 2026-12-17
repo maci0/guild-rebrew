@@ -12,6 +12,8 @@ Callback of the blood spray effect shown when a character is hit. Bit 0 of the e
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Blood spray burst](../../svg/engine3d/d3-blood-spray-particles.svg)
 
 ```mermaid

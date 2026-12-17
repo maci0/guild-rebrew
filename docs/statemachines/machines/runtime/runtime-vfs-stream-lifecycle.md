@@ -12,6 +12,8 @@ A stream is a 0x140 byte record from the stream pool that stands for one open ga
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 10 | 28 | `stream[0x13c]` |
 
+Not yet reviewed by a second reader.
+
 ![Stream handle lifecycle](../../svg/runtime/runtime-vfs-stream-lifecycle.svg)
 
 ```mermaid

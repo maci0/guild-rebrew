@@ -12,6 +12,8 @@ Travel stepper for carts. The departed flag at +0xd0 splits it into a departure 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 2 | `action[0xd0]` |
 
+Not yet reviewed by a second reader.
+
 ![Transport stepper, cart (type 2)](../../svg/actions/he-step-transport-cart.svg)
 
 ```mermaid

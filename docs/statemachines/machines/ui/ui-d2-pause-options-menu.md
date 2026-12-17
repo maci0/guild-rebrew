@@ -12,6 +12,8 @@ In game pause menu (form menu_options). It builds seven option buttons, pauses t
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Pause options menu](../../svg/ui/ui-d2-pause-options-menu.svg)
 
 ```mermaid

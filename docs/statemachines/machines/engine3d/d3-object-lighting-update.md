@@ -12,6 +12,8 @@ GOLD d3_UpdateObjectLighting recomputes the vertex colours of one object: select
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![GOLD per object vertex relighting](../../svg/engine3d/d3-object-lighting-update.svg)
 
 ```mermaid

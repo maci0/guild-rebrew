@@ -12,6 +12,8 @@ Decides what happens to one goods position of a returned trade cart. Goods the b
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 13 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Meister trade: unload one cart position](../../svg/ai/ai-meister-trade-cart-unload.svg)
 
 ```mermaid

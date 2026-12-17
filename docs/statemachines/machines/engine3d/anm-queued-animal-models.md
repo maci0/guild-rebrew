@@ -12,6 +12,8 @@ Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue and h
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 5 | `gm_QueuedAnimalModelCount` |
 
+Not yet reviewed by a second reader.
+
 ![Queued animal models](../../svg/engine3d/anm-queued-animal-models.svg)
 
 ```mermaid

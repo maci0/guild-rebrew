@@ -12,6 +12,8 @@ Four script commands write the mode bits of an emitter object: a 5 bit texture m
 | --- | --- | ---: | ---: | --- |
 | flags | 2 (Feature) | 2 | 20 | `emitter[0xd4] bit 7` |
 
+Not yet reviewed by a second reader.
+
 ![Particle emitter mode bits (script commands)](../../svg/runtime/runtime-emitter-mode-flags.svg)
 
 ```mermaid

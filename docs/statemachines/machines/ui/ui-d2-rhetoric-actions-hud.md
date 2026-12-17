@@ -12,6 +12,8 @@ Modal click menu for the rhetoric actions of a character. Each frame it register
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 7 |  |
 
+Not yet reviewed by a second reader.
+
 ![Rhetoric actions menu loop](../../svg/ui/ui-d2-rhetoric-actions-hud.svg)
 
 ```mermaid

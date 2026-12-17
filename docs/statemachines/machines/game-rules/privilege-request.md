@@ -12,6 +12,8 @@ Shared flow of a Privileg handler. The request mode selects a query or an execut
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 8 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Privileg request protocol](../../svg/game-rules/privilege-request.svg)
 
 ```mermaid

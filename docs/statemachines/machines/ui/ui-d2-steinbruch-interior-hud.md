@@ -12,6 +12,8 @@ Frame loop of the quarry and mine interior. Registers contact hotspots while UI 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 15 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Steinbruch (quarry) interior HUD](../../svg/ui/ui-d2-steinbruch-interior-hud.svg)
 
 ```mermaid

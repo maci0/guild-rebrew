@@ -12,6 +12,8 @@ txt_OpenText reads the text definition file of the selected language and follows
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 9 | 18 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Game text compile at start](../../svg/runtime/runtime-txt-compile.svg)
 
 ```mermaid

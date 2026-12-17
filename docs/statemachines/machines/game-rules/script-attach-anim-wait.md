@@ -12,6 +12,8 @@ The scene script commands AttachAnim and AttachAnimLooped start an animation on 
 | --- | --- | ---: | ---: | --- |
 | protocol | 4 (Micro) | 2 | 4 | `evt_CurrentScript + 0xc60 (wait function pointer)` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Script command AttachAnim wait](../../svg/game-rules/script-attach-anim-wait.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Turns an accusation into a trial request. It needs a court building, picks the j
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Start of a court trial (Prozess)](../../svg/offices/gs-court-trial-start.svg)
 
 ```mermaid

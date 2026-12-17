@@ -12,6 +12,8 @@ Opens the trade panel of a market stall. The stall is looked up in the market by
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Marktstand (market stall) trade panel loop](../../svg/ui/ui-d2-marktstand-panel.svg)
 
 ```mermaid

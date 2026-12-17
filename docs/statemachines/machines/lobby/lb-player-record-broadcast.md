@@ -12,6 +12,8 @@ Server handler of lobby request 4. A joined player sends a new version of its ow
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Player record change handling](../../svg/lobby/lb-player-record-broadcast.svg)
 
 ```mermaid

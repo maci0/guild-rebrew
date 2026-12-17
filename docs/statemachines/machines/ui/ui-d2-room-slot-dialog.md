@@ -12,6 +12,8 @@ Modal dialog Handel_Lager_Neuer_Slot that offers up to two purchase buttons for 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![New storage slot dialog](../../svg/ui/ui-d2-room-slot-dialog.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ evt_ExecuteCommand calls a registered engine command from a script. It evaluates
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 | `script +0xc60 (waiting function) and +0xc5c (waiting command descriptor)` |
 
+Not yet reviewed by a second reader.
+
 ![Script engine command call](../../svg/events/script-command-call.svg)
 
 ```mermaid

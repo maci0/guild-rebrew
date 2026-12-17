@@ -12,6 +12,8 @@ One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: functio
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 12 | `tb_TimerCallbacks[i]` |
 
+Not yet reviewed by a second reader.
+
 ![Time base callback slot](../../svg/runtime/runtime-tb-callback-slots.svg)
 
 ```mermaid

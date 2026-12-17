@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_BindTutorialAction returns nonzero in the start handler."
+      "doc": "d2_BindTutorialAction returns nonzero (-4) in the start handler, which happens when tutorial mode is not active (d2_TutorialActive is 0)."
     },
     {
       "name": "in_hud",
@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_OpenTutorialMainDialog returns nonzero."
+      "doc": "d2_OpenTutorialMainDialog returns nonzero: -4 when no tutorial action is bound or its popup is already open, -1 when creating the tutorial_main popup failed."
     },
     {
       "name": "tutorial_done",
@@ -88,7 +88,7 @@
       "id": "s2",
       "label": "2 Clean up and exit",
       "value": "2",
-      "doc": "The tutorial is finished or was declined. The game tears the tutorial down and leaves the running game."
+      "doc": "The tutorial is finished or its main dialog could not be opened. The game tears the tutorial down and leaves the running game."
     },
     {
       "id": "freed",
@@ -108,7 +108,7 @@
         "he_FreeAction"
       ],
       "src": "he_StartTutorialEvent.c:12",
-      "doc": "The tutorial UI is already bound to another action, so this second tutorial record is discarded."
+      "doc": "Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded."
     },
     {
       "from": "created",
@@ -118,7 +118,7 @@
         "d2_BindTutorialAction"
       ],
       "src": "he_StartTutorialEvent.c:15",
-      "doc": "The tutorial UI is bound to this record and the tutorial can start."
+      "doc": "Tutorial mode is active: the tutorial UI stores this record and the tutorial can start."
     },
     {
       "from": "s0",
@@ -136,7 +136,7 @@
       "calls": [
         "d2_OpenTutorialMainDialog"
       ],
-      "doc": "The tutorial dialog ended with a nonzero result, so no lessons are run and the tutorial is closed. action_state = (ret != 0) + 1, here 2. What the result stands for is not visible here.",
+      "doc": "The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so no lessons are run and the tutorial is closed. action_state = (ret != 0) + 1, here 2.",
       "src": "he_UpdateTutorialEvent.c:30"
     },
     {
@@ -147,18 +147,26 @@
         "d2_OpenTutorialMainDialog"
       ],
       "src": "he_UpdateTutorialEvent.c:30",
-      "doc": "The main dialog reported 0, which the code treats as go on: the guided tutorial steps begin. The exact meaning of the dialog result is not visible here."
+      "doc": "The tutorial main dialog is open and centred, and the guided tutorial steps begin."
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "step",
-      "guard": "!in_hud || !tutorial_done",
+      "guard": "!in_hud",
+      "src": "he_UpdateTutorialEvent.c:15",
+      "doc": "The player is not in the world view, so no tutorial step runs."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!tutorial_done",
       "calls": [
         "d2_StepTutorialStateMachine"
       ],
       "src": "he_UpdateTutorialEvent.c:25",
-      "doc": "The tutorial lesson is still in progress (or the world view is not active)."
+      "doc": "The tutorial lesson is still in progress."
     },
     {
       "from": "s1",

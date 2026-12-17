@@ -12,6 +12,8 @@ Finds the side that has lost a battle. A side loses when none of its fighters ca
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![Deciding a battle](../../svg/cutscenes/cut-combat-winner.svg)
 
 ```mermaid

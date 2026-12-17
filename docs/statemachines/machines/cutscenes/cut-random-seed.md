@@ -12,6 +12,8 @@ Cutscenes draw their random numbers from a private linear congruential generator
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `cut_RandomSeed` |
 
+Not yet reviewed by a second reader.
+
 ![Cutscene random seed](../../svg/cutscenes/cut-random-seed.svg)
 
 ```mermaid

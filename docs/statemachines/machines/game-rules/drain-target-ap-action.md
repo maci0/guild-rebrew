@@ -12,6 +12,8 @@ An office privilege that costs the actor 2 points and takes 3 points from a chos
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![Interrogate someone privilege (drain target points)](../../svg/game-rules/drain-target-ap-action.svg)
 
 ```mermaid

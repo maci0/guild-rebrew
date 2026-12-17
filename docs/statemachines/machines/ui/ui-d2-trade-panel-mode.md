@@ -12,6 +12,8 @@ Decides at panel start, and again every frame, what kind of counterpart the stor
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 7 | 10 | `v3c, v40, v4c` |
 
+Not yet reviewed by a second reader.
+
 ![Trade panel: who may move goods in which direction](../../svg/ui/ui-d2-trade-panel-mode.svg)
 
 ```mermaid

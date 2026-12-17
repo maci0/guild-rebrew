@@ -12,6 +12,8 @@ ai_MatchesBuildingFilter decides whether a building suits an AI search. The filt
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Building filter for AI searches](../../svg/ai/ai-building-filter.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Frame loop of the guard room. Flag 0x200 gives equipment and regeneration, flag 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 9 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Wachstube (guard room) menu](../../svg/ui/ui-d2-wachstube-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ d2_QuadVertexBufferBound remembers whether the 2D quad vertex buffer and its ver
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d2_QuadVertexBufferBound` |
 
+Not yet reviewed by a second reader.
+
 ![2D quad vertex buffer binding](../../svg/ui/ui-d2-quad-vb-bound.svg)
 
 ```mermaid

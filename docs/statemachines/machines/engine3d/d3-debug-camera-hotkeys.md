@@ -12,6 +12,8 @@ d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is reme
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 7 | `d3_DebugHotkeyLastScancode` |
 
+Not yet reviewed by a second reader.
+
 ![Debug render hotkeys](../../svg/engine3d/d3-debug-camera-hotkeys.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Asks the player to request the master craftsman certificate for a workshop. Mode
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Meisterbrief request dialog](../../svg/ui/ui-d2-confirm-meisterbrief-dialog.svg)
 
 ```mermaid

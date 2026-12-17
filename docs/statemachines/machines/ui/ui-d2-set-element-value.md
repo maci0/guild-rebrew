@@ -12,6 +12,8 @@ Routes a variadic value write by control kind and edit flags: text edit, numeric
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 7 | 7 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Set element value dispatcher](../../svg/ui/ui-d2-set-element-value.svg)
 
 ```mermaid

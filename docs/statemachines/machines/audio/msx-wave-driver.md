@@ -12,6 +12,8 @@ One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Wave driver slot](../../svg/audio/msx-wave-driver.svg)
 
 ```mermaid

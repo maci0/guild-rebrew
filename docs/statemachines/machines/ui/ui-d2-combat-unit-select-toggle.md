@@ -12,6 +12,8 @@ One bit per combat unit card: whether the unit is part of the selected group. A 
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 6 | `*(char*) (g_9b4840[i].unit + 0x188)` |
 
+Not yet reviewed by a second reader.
+
 ![Combat unit card selection toggle](../../svg/ui/ui-d2-combat-unit-select-toggle.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ A repeat counter at +0xac that the driving peer decrements once per dispatch, mo
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Countdown action, kind 0x80](../../svg/actions/action-countdown.svg)
 
 ```mermaid

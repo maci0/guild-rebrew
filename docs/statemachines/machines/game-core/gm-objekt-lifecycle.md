@@ -12,6 +12,8 @@ Life of one record in lpObjekteINST (0x5008 records of 0x43 bytes). Objekte are 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 4 | 16 | `*(unsigned short*) record (type id, 0 = free)` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Objekt (object) record lifecycle](../../svg/game-core/gm-objekt-lifecycle.svg)
 
 ```mermaid

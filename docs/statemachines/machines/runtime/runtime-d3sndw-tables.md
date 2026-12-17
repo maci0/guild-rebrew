@@ -12,6 +12,8 @@ d3sndw_Init allocates three tables with one entry per sound slot: a sine table o
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 9 | `d3snd_ProbeSinTable` |
 
+Not yet reviewed by a second reader.
+
 ![Water sound slot tables](../../svg/runtime/runtime-d3sndw-tables.svg)
 
 ```mermaid

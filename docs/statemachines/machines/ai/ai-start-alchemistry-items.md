@@ -12,6 +12,8 @@ Pick callback of computer player method 0x48: obtain or use one of 15 alchemy ob
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x48 Alchemistry Items (pick)](../../svg/ai/ai-start-alchemistry-items.svg)
 
 ```mermaid

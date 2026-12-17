@@ -12,6 +12,8 @@ gm_ResolveDuelHit runs when an attack animation reaches its hit frame. It decide
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 15 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Combat hit resolution](../../svg/game-rules/duel-hit-resolution.svg)
 
 ```mermaid

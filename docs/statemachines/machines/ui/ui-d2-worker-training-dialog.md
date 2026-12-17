@@ -12,6 +12,8 @@ Guard building dialog with three rows: two training kinds (action 0x16 with kind
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Worker training and regeneration dialog](../../svg/ui/ui-d2-worker-training-dialog.svg)
 
 ```mermaid

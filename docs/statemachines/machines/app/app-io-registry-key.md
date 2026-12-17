@@ -12,6 +12,8 @@ io_OpenRegistryKey(sub, mode) opens Software\Ahead Entertainment\<sub> under HKE
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Registry key handle for display settings](../../svg/app/app-io-registry-key.svg)
 
 ```mermaid

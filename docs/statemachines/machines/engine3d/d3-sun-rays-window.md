@@ -12,6 +12,8 @@ On the town map, between 11 and 17 o'clock, when the hourly precipitation table 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sun rays after rain](../../svg/engine3d/d3-sun-rays-window.svg)
 
 ```mermaid

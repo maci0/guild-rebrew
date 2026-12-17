@@ -12,6 +12,8 @@ Runs action kind 8. Workers of a building search for a good. he_StartSuchen sets
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 7 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Vorkommen suchen (search for deposits) job](../../svg/actions/he-run-suchen.svg)
 
 ```mermaid

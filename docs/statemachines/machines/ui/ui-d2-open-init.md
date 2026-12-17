@@ -12,6 +12,8 @@ One time start of the 2D UI layer: allocates the control tables, reads the resou
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 8 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![2D UI layer start-up (d2_Open)](../../svg/ui/ui-d2-open-init.svg)
 
 ```mermaid

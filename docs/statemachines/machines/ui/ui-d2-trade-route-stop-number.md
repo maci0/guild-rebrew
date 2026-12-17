@@ -12,6 +12,8 @@ Number badge of one of up to eight route stops. The picture is swapped when the 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d2_Controls[slot->id].image` |
 
+Not yet reviewed by a second reader.
+
 ![Stop number on the trade route map](../../svg/ui/ui-d2-trade-route-stop-number.svg)
 
 ```mermaid

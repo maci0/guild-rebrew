@@ -12,6 +12,8 @@ GOLD only. A GUI element of kind 0x44 blends a picture over a saved background i
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 5 | `FadeOverlay.step` |
 
+Not yet reviewed by a second reader.
+
 ![Image cross fade element (GOLD)](../../svg/ui/ui-d2-image-crossfade-gold.svg)
 
 ```mermaid

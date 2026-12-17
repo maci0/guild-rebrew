@@ -12,6 +12,8 @@ Three remembered ids let a later command refer to a record that an earlier comma
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `srv_ConnectionSlots[slot] + 0x264200 / +0x264204 / +0x264208` |
 
+Not yet reviewed by a second reader.
+
 ![Placeholder ids for records created in the same batch](../../svg/commands/cm-last-created-id-slots.svg)
 
 ```mermaid

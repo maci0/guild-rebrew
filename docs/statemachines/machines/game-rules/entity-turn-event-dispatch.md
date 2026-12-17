@@ -12,6 +12,8 @@ Routes one random turn event (Zufallsereignis) for an entity to one of 69 handle
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 14 | `msg->op` |
 
+Not yet reviewed by a second reader.
+
 ![Random turn event dispatcher](../../svg/game-rules/entity-turn-event-dispatch.svg)
 
 ```mermaid

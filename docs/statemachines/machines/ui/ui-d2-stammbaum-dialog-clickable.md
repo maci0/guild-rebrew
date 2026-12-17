@@ -12,6 +12,8 @@ Decides during each Stammbaum rebuild which portrait frames accept clicks. The v
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stammbaum portrait click enable](../../svg/ui/ui-d2-stammbaum-dialog-clickable.svg)
 
 ```mermaid

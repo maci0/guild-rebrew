@@ -12,6 +12,8 @@ Trade post dialog with an import page and an export page. The local sel holds th
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 12 | `sel (local), compared with shown` |
 
+Not yet reviewed by a second reader.
+
 ![Trade transport dialog (import/export pages)](../../svg/ui/ui-d2-transport-dialog.svg)
 
 ```mermaid

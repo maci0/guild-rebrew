@@ -12,6 +12,8 @@ Screen shown when a fight is over. It names the winner, lists both parties, and 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 14 | 23 |  |
 
+Not yet reviewed by a second reader.
+
 ![Combat end cutscene (result pages and spoils)](../../svg/ui/ui-d2-combat-end-cutscene.svg)
 
 ```mermaid

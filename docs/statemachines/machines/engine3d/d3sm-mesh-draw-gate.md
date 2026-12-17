@@ -12,6 +12,8 @@ d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3s
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 | `none (control flow)` |
 
+Not yet reviewed by a second reader.
+
 ![Software height viewport: mesh and triangle gates](../../svg/engine3d/d3sm-mesh-draw-gate.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Called from he_RunAhmAction0x98 for a building of category 0x1e (alchemist domic
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Alchemist laboratory event picker](../../svg/actions/he-trigger-ahm-lab-event.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the pe
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 17 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![Round change update](../../svg/game-rules/round-update.svg)
 
 ```mermaid

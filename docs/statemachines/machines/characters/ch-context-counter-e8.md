@@ -12,6 +12,8 @@ GOLD only. Byte +8 of a context character counts down from 4 once per 350 game t
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 6 | 12 |  |
 
+Not yet reviewed by a second reader.
+
 ![Context character counter (+8)](../../svg/characters/ch-context-counter-e8.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Modal click menu at the Stadtkasse (town treasury). It registers ob_STADTKASSE o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Stadtkasse menu loop](../../svg/ui/ui-d2-stadtkasse-menu.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Travel stepper that walks the transporter to the destination door, moves it into
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 3 | `ev[0xd0]` |
 
+Not yet reviewed by a second reader.
+
 ![Transport stepper, entry into a Gebaeude (type 4)](../../svg/actions/he-step-transport-entry.svg)
 
 ```mermaid

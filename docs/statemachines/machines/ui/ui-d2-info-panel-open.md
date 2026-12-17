@@ -12,6 +12,8 @@ The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 5 | 22 | `d2_InfoPanelFormId` |
 
+Not yet reviewed by a second reader.
+
 ![Info panel slot (right side panel)](../../svg/ui/ui-d2-info-panel-open.svg)
 
 ```mermaid

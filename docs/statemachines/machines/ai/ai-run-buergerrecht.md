@@ -12,6 +12,8 @@ Executes method 0x19: the character buys citizenship. It pays 16000 (0x3e80) to 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Buergerrecht (buy citizenship)](../../svg/ai/ai-run-buergerrecht.svg)
 
 ```mermaid

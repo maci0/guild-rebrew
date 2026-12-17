@@ -12,6 +12,8 @@ One global iterator over object records. gm_ff_Objekt (client twin gm_QueryEntit
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 12 | `gm_QueryCursor, gm_QueryActive` |
 
+Not yet reviewed by a second reader.
+
 ![gm_ff_Objekt object query iterator](../../svg/game-core/gm-objekt-query-iterator.svg)
 
 ```mermaid

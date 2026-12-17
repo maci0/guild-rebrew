@@ -12,6 +12,8 @@ After each travel tick he_RunTransport increments the counter at +0xd4. On tick 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 9 | `action[0xf1]` |
 
+Not yet reviewed by a second reader.
+
 ![Transport tick counter, loss roll and wear roll](../../svg/actions/he-run-transport-wear-check.svg)
 
 ```mermaid

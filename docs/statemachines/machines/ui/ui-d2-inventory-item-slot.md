@@ -12,6 +12,8 @@ One of six item buttons of the inventory panel. A slot binds to an item instance
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 8 | `d2_InventoryItemButtons[i]` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Inventory panel item slot](../../svg/ui/ui-d2-inventory-item-slot.svg)
 
 ```mermaid

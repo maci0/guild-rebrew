@@ -12,6 +12,8 @@ Two bits in the flag word +0x1c8 of each character record that keep the daily ro
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 4 | 11 | `*(unsigned int*) (entity + 0x1c8) & 0x1800` |
 
+Not yet reviewed by a second reader.
+
 ![Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](../../svg/actions/action-daily-routine-worker-flags.svg)
 
 ```mermaid

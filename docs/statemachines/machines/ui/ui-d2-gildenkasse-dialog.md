@@ -12,6 +12,8 @@ Shows the money in the treasury of a Zunfthaus (guild house). The guild master o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 5 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Gildenkasse (guild treasury) dialog](../../svg/ui/ui-d2-gildenkasse-dialog.svg)
 
 ```mermaid

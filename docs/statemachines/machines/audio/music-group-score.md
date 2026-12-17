@@ -12,6 +12,8 @@ Each entry of msx_LocationTrackGroups has an active byte (+0x112) and a score. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `msx_LocationTrackGroups[i].active` |
 
+Not yet reviewed by a second reader.
+
 ![Track group active flag and score](../../svg/audio/music-group-score.svg)
 
 ```mermaid

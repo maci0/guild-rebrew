@@ -12,6 +12,8 @@ Handler of action kind 56. It fades a character and its attached and low poly mo
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Fade action (kind 56)](../../svg/characters/ch-fade-action.svg)
 
 ```mermaid

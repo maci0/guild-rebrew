@@ -12,6 +12,8 @@ Run routines that do not inspect their orders: they send their request and retur
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run routines without branches](../../svg/ai/ai-run-unconditional-methods.svg)
 
 ```mermaid

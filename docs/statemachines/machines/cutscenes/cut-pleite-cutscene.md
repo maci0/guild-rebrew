@@ -12,6 +12,8 @@ Shows the ruin of a family that has run out of money. In single player games the
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![Bankruptcy scene (Pleite)](../../svg/cutscenes/cut-pleite-cutscene.svg)
 
 ```mermaid

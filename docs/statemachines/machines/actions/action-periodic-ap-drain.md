@@ -12,6 +12,8 @@ A convicted character stands in the pillory and has fewer action points every da
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Pranger (pillory), kind 0x5c (HE_PRANGER): daily loss of action points](../../svg/actions/action-periodic-ap-drain.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Inside buildings and in battles the camera is fixed to preset views stored on th
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 40 |  |
 
+Not yet reviewed by a second reader.
+
 ![Screen edge preset camera views](../../svg/engine3d/d3-camera-edge-preset-view.svg)
 
 ```mermaid

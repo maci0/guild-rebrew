@@ -12,6 +12,8 @@ GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mir
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 2 | 6 | `0x0063344c` |
 
+Not yet reviewed by a second reader.
+
 ![Per-frame clip plane object (GOLD)](../../svg/engine3d/d3-gold-material-clip-plane.svg)
 
 ```mermaid

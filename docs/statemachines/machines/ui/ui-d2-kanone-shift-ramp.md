@@ -12,6 +12,8 @@ Ramp value at +0x20 of the Kanone (cannon) state. It rises while the O key (scan
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 | `state->f_20` |
 
+Not yet reviewed by a second reader.
+
 ![Kanone view pull-back key ramp](../../svg/ui/ui-d2-kanone-shift-ramp.svg)
 
 ```mermaid

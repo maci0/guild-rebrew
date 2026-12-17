@@ -12,6 +12,8 @@ Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbie
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 5 | `d3snd_ActiveAmbientVoiceCount` |
 
+Not yet reviewed by a second reader.
+
 ![Interior ambient voice list](../../svg/engine3d/d3snd-interior-ambient-voices.svg)
 
 ```mermaid

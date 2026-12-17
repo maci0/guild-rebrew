@@ -12,6 +12,8 @@ Cycle that awards one of the three title offices per year. In years not divisibl
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 10 | `amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0)` |
 
+Not yet reviewed by a second reader.
+
 ![Title offices 0x23 to 0x25: nominate, vacate, assign](../../svg/offices/amt-title-office-cycle.svg)
 
 ```mermaid

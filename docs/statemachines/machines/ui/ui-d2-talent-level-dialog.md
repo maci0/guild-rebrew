@@ -12,6 +12,8 @@ Action handler that tells the local player about a new talent level (form SPECIA
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 11 | `action->state (+0x70)` |
 
+Not yet reviewed by a second reader.
+
 ![Talent level popup](../../svg/ui/ui-d2-talent-level-dialog.svg)
 
 ```mermaid

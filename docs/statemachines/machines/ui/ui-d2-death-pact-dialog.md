@@ -12,6 +12,8 @@ Graveyard offer with an accept and a decline item. Accept looks for a flagged en
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 5 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Friedhof death pact dialog](../../svg/ui/ui-d2-death-pact-dialog.svg)
 
 ```mermaid

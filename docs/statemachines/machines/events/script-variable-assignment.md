@@ -12,6 +12,8 @@ evt_ParseVariableAssignment handles a statement that starts with a variable name
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Script variable statement](../../svg/events/script-variable-assignment.svg)
 
 ```mermaid

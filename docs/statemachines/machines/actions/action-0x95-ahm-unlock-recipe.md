@@ -12,6 +12,8 @@ Runs kind 0x95, registered as erforschen (research) by he_RegisterAhmHandlers. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Action 0x95 alchemist recipe research](../../svg/actions/action-0x95-ahm-unlock-recipe.svg)
 
 ```mermaid

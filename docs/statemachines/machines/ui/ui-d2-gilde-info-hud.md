@@ -12,6 +12,8 @@ Room HUD of the Diebesgilde (thieves guild) office with three hotspots: informat
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 8 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Gilde info room HUD](../../svg/ui/ui-d2-gilde-info-hud.svg)
 
 ```mermaid

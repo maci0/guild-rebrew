@@ -12,6 +12,8 @@ sbs_Compile turns the loaded sample bank description into one memory block that 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 5 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Sound sample bank compile](../../svg/runtime/runtime-sbs-compile.svg)
 
 ```mermaid

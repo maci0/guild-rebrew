@@ -12,6 +12,8 @@ Frame loop of the customs office. All hotspots and the click test need UI flag 0
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 11 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Zollamt (customs office) menu](../../svg/ui/ui-d2-zollamt-menu.svg)
 
 ```mermaid

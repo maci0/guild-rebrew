@@ -12,6 +12,8 @@ Tracks which field control (control kind 0x41) owns the input. A left button pre
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 11 | `tp_d2_SelectedControl` |
 
+Not yet reviewed by a second reader.
+
 ![Selected field control (text input, spin value, cycle field)](../../svg/ui/ui-selected-control.svg)
 
 ```mermaid

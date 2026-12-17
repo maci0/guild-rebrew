@@ -12,6 +12,8 @@ Plans a feast at the player's residence in three steps: pick the menu, pick a mu
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![Fest (feast at the residence) invitation](../../svg/ui/ui-d2-fest-invitation.svg)
 
 ```mermaid

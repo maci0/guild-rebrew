@@ -12,6 +12,8 @@ A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `entity + 0x1c8 & 0x20000000` |
 
+Not yet reviewed by a second reader.
+
 ![Combat gear wear](../../svg/cutscenes/combat-gear-wear.svg)
 
 ```mermaid

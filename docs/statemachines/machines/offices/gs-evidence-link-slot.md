@@ -12,6 +12,8 @@ One of 2048 pairs that say a character holds evidence for a crime. A pair is tak
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 4 | `cm_CrimeEvidenceLinks[i] {owner, key}` |
 
+Not yet reviewed by a second reader.
+
 ![Evidence link slot (Beweis)](../../svg/offices/gs-evidence-link-slot.svg)
 
 ```mermaid

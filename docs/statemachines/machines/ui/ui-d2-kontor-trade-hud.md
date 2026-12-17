@@ -12,6 +12,8 @@ Modal click menu inside a Kontor (trading office). Each frame it registers FERNE
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 4 |  |
 
+Not yet reviewed by a second reader.
+
 ![Kontor trade HUD loop](../../svg/ui/ui-d2-kontor-trade-hud.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Spreads a town fire over the building ids stored at +0xac (16 slots). State 0 pl
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Fire event (Brand) spread controller, kind 0x4e](../../svg/actions/action-fire-event.svg)
 
 ```mermaid

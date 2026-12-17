@@ -12,6 +12,8 @@ A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick).
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 | `d3_ActiveBombs[i].object` |
 
+Not yet reviewed by a second reader.
+
 ![Thrown bomb slot](../../svg/engine3d/cut-active-bombs.svg)
 
 ```mermaid

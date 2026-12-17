@@ -12,6 +12,8 @@ Pick callback of computer player method 0x3a: give a child a vocational training
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x3a Berufsausbildung (pick)](../../svg/ai/ai-start-berufsausbildung.svg)
 
 ```mermaid

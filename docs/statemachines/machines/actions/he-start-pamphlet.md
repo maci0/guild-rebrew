@@ -12,6 +12,8 @@ Create handler of the pamphlet (smear) action. It rejects a missing target, a fi
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 4 | 5 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Pamphlet: create decision (kind 0x35)](../../svg/actions/he-start-pamphlet.svg)
 
 ```mermaid

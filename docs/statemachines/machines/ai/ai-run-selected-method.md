@@ -12,6 +12,8 @@ ai_RunSelectedMethod calls the run routine of the stored method. On success it l
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 3 |  |
 
+Not yet reviewed by a second reader.
+
 ![Execute the stored method and book its effects](../../svg/ai/ai-run-selected-method.svg)
 
 ```mermaid

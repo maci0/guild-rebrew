@@ -12,6 +12,8 @@ Owns the cue box that explains one screen area at a time. Each cue names a side 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 6 | 11 | `d2_TutorialState[0x11]` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial cue box placement](../../svg/ui/ui-d2-tutorial-cue-form.svg)
 
 ```mermaid

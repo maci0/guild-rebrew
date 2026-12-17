@@ -12,6 +12,8 @@ Asks whether the selected robbers should attack the target building. Confirming 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 8 |  |
 
+Not yet reviewed by a second reader.
+
 ![Angriff (attack) order dialog of the robber camp](../../svg/ui/ui-d2-taschendiebstahl-dialog.svg)
 
 ```mermaid

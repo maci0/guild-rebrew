@@ -12,6 +12,8 @@ The server walks the incoming queue of each of its 8 connection slots. A packet 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 10 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Server command queue processing](../../svg/commands/cm-server-process-command-queue.svg)
 
 ```mermaid

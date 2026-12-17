@@ -12,6 +12,8 @@ The shown city population moves toward a target. gm_UpdateCityStats (and its Gol
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 5 | `gm_CityPopulation, gm_TargetCityPopulation` |
 
+Not yet reviewed by a second reader.
+
 ![City population drift](../../svg/game-rules/city-population.svg)
 
 ```mermaid

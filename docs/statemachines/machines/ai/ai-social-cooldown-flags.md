@@ -12,6 +12,8 @@ Three bits of the word at entity +0x1e8 remember that the character recently pri
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 6 | `entity +0x1e8` |
 
+Not yet reviewed by a second reader.
+
 ![Social deed cooldown bits (+0x1e8)](../../svg/ai/ai-social-cooldown-flags.svg)
 
 ```mermaid

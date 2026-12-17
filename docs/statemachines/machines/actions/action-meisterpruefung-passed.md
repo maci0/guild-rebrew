@@ -12,6 +12,8 @@ Action kind 0x26. Runs only on the client of the owning house while the world HU
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 18 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Meisterpruefung passed diploma (action 0x26)](../../svg/actions/action-meisterpruefung-passed.svg)
 
 ```mermaid

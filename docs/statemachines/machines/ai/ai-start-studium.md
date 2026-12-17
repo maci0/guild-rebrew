@@ -12,6 +12,8 @@ Pick callback of computer player method 0x3b: send a child to university (Studiu
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 13 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x3b Studium (pick)](../../svg/ai/ai-start-studium.svg)
 
 ```mermaid

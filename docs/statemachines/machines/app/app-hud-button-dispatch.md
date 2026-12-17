@@ -12,6 +12,8 @@ When a HUD control was activated (d2_DialogButtonAction != -1) the frame loop co
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 9 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![World HUD button dispatch](../../svg/app/app-hud-button-dispatch.svg)
 
 ```mermaid

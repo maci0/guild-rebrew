@@ -12,6 +12,8 @@ Runs when the local player's history mission job ends. It shows the mission debr
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 6 |  |
 
+Not yet reviewed by a second reader.
+
 ![History mission wrap up](../../svg/ui/ui-d2-finish-history-mission-dialog.svg)
 
 ```mermaid

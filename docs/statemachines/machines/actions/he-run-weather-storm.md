@@ -12,6 +12,8 @@ Forces storm weather for the next three hours, then two hours later damages the 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 6 | `((HE_ACTION_RECORD*) rec)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Wirbelsturm (whirlwind) event, kind 0x50](../../svg/actions/he-run-weather-storm.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Controls the small animated icon shown in the town view over the object an actio
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 7 | `((HE_ACTION_RECORD*) action)->event_gfx_slot` |
 
+Not yet reviewed by a second reader.
+
 ![Action info marker over a building (event_gfx_slot)](../../svg/actions/action-event-gfx-marker.svg)
 
 ```mermaid

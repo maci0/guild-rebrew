@@ -12,6 +12,8 @@ A particle effect (smoke, blood, sparks, debris) is a mesh object with an update
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 4 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Particle effect object lifecycle](../../svg/engine3d/d3-particle-effect-lifecycle.svg)
 
 ```mermaid

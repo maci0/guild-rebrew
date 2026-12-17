@@ -12,6 +12,8 @@ Modal dialog Menu\CHOOSE_PLAYERCOUNT with a spin control for the number of playe
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 7 | `d2_DialogCloseRequested` |
 
+Not yet reviewed by a second reader.
+
 ![Player count dialog](../../svg/ui/ui-d2-choose-player-count.svg)
 
 ```mermaid

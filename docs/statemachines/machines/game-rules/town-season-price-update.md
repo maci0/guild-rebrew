@@ -12,6 +12,8 @@ gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the si
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 16 |  |
 
+Not yet reviewed by a second reader.
+
 ![Yearly town price update](../../svg/game-rules/town-season-price-update.svg)
 
 ```mermaid

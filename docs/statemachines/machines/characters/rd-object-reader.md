@@ -12,6 +12,8 @@ rd_object reads one object record from a scene stream and recurses into its chil
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 11 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene object record reader (rd_object)](../../svg/characters/rd-object-reader.svg)
 
 ```mermaid

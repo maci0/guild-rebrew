@@ -12,6 +12,8 @@ Menu loop of the Friedhofskapelle (graveyard chapel) workshop: production, trans
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 8 | 12 | `sv_ClickedObjekt` |
 
+Not yet reviewed by a second reader.
+
 ![Friedhofskapelle menu](../../svg/ui/ui-d2-friedhof-kapelle-menu.svg)
 
 ```mermaid

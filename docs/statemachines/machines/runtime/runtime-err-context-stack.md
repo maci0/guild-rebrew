@@ -12,6 +12,8 @@ A fixed array of 0x84 byte frames that records what the game is doing (message, 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 16 | `err_TraceStackTop` |
 
+Not yet reviewed by a second reader.
+
 ![Error context stack](../../svg/runtime/runtime-err-context-stack.svg)
 
 ```mermaid

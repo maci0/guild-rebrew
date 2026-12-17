@@ -12,6 +12,8 @@ Mercenaries maraud and damage a building of a house. One-shot event, kind 0x58, 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 5 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Marauding mercenaries, kind 0x58 (HE_EVT_SOELDNER_MARODIEREN)](../../svg/actions/action-building-damage-event.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Pick callback of computer player method 0x1c: use an object that raises reputati
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 21 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x1c UseObject (Ansehen) (pick)](../../svg/ai/ai-start-use-object-ansehen.svg)
 
 ```mermaid

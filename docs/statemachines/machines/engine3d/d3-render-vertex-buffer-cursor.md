@@ -12,6 +12,8 @@ Ring-style write position in the shared dynamic vertex buffer tp_d3_RenderVertex
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `d3_RenderVertexBufferCursor` |
 
+Not yet reviewed by a second reader.
+
 ![Particle vertex buffer write cursor](../../svg/engine3d/d3-render-vertex-buffer-cursor.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Flow of eight Privileg (privilege) handlers that start an office action: the two
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 7 | 20 |  |
 
+Not yet reviewed by a second reader.
+
 ![Office privilege handler with per round use flag](../../svg/game-rules/privilege-action-handler.svg)
 
 ```mermaid

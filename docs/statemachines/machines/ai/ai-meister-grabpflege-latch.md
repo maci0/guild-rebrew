@@ -12,6 +12,8 @@ Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a grave
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 8 | `entity+0x1b4 bit 0x800` |
 
+Not yet reviewed by a second reader.
+
 ![Meister grave care trigger (Grabpflege)](../../svg/ai/ai-meister-grabpflege-latch.svg)
 
 ```mermaid

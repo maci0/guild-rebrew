@@ -12,6 +12,8 @@ Developer hotkeys of debug mode 1 (GoldTL). Each key opens one game dialog or tr
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 11 | `io_LastKeyScancode` |
 
+Not yet reviewed by a second reader.
+
 ![Debug action test keys](../../svg/game-rules/debug-action-keys.svg)
 
 ```mermaid

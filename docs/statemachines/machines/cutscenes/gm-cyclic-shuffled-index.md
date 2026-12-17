@@ -12,6 +12,8 @@ A table of shuffled indices with a draw cursor. The duel cutscene fills the pool
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 2 | 3 | `cut_ShufflePoolPos (GOLDTL 0x772f60, GOLD 0x6f0db0)` |
 
+Not yet reviewed by a second reader.
+
 ![Duel shuffled index pool](../../svg/cutscenes/gm-cyclic-shuffled-index.svg)
 
 ```mermaid

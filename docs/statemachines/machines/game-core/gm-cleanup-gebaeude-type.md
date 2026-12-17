@@ -12,6 +12,8 @@ Releases the type specific heap data of a building, then removes every reference
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 8 | 11 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![gm_CleanupBuildingEntity type dispatcher](../../svg/game-core/gm-cleanup-gebaeude-type.svg)
 
 ```mermaid

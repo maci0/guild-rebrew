@@ -12,6 +12,8 @@ The host slot (flag 8) sends the savegame to the server. Command 8 announces the
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 5 | 11 | `srv_DownloadState.total_size, srv_DownloadState.received, slot flag 0x8` |
 
+Not yet reviewed by a second reader.
+
 ![Savegame upload from the host](../../svg/server/server-save-upload.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ d3_UpdateCameraFromMouse turns mouse input into camera motion on the town map. H
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 10 |  |
 
+Not yet reviewed by a second reader.
+
 ![Right button camera drag](../../svg/engine3d/d3-camera-mouse-drag.svg)
 
 ```mermaid

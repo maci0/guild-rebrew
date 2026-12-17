@@ -12,6 +12,8 @@ Moves the arrow image that shows the player where to click during an interactive
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `*(int*)(d2_TutorialState + 0x58)` |
 
+Not yet reviewed by a second reader.
+
 ![Tutorial pointer arrow animation](../../svg/ui/ui-d2-tutorial-arrow.svg)
 
 ```mermaid

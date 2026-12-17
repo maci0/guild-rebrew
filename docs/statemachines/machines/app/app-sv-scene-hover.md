@@ -12,6 +12,8 @@ Each frame the object under the mouse in the 3D view is found and classified by 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 14 |  |
 
+Not yet reviewed by a second reader.
+
 ![Scene hover target and cursor (sv_UpdateSceneHover)](../../svg/app/app-sv-scene-hover.svg)
 
 ```mermaid

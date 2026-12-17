@@ -12,6 +12,8 @@ Entry for the special privilege of the four guild master titles (grade 0x1e to 0
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 7 | 11 |  |
 
+Not yet reviewed by a second reader.
+
 ![High office privilege entry](../../svg/ui/ui-d2-high-office-privilege-dialog.svg)
 
 ```mermaid

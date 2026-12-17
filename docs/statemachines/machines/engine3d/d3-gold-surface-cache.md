@@ -12,6 +12,8 @@ GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * ren
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 13 | `g_fb907c (slots in use) against g_fb9080 (capacity)` |
 
+Not yet reviewed by a second reader.
+
 ![GOLD render surface cache](../../svg/engine3d/d3-gold-surface-cache.svg)
 
 ```mermaid

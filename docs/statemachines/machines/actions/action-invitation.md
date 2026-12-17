@@ -12,6 +12,8 @@ Runs event kind 54, the invitation one house receives to another house's Fest (f
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 23 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Invitation (Fest guest invitation) event](../../svg/actions/action-invitation.svg)
 
 ```mermaid

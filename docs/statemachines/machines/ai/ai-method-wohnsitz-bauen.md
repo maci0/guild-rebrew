@@ -12,6 +12,8 @@ Computer player method 0x11: build or enlarge the residence (Wohnsitz). The pick
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 17 | 42 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x11 Wohnsitz bauen](../../svg/ai/ai-method-wohnsitz-bauen.svg)
 
 ```mermaid

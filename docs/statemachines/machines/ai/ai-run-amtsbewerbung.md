@@ -12,6 +12,8 @@ Executes method 0x0a: the character files an application for the office named in
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 2 |  |
 
+Not yet reviewed by a second reader.
+
 ![Run: Amtsbewerbung (apply for office)](../../svg/ai/ai-run-amtsbewerbung.svg)
 
 ```mermaid

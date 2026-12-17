@@ -12,6 +12,8 @@ Modal settings dialog of a trade route. A five step gauge edits byte p+0x31, one
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
+Not yet reviewed by a second reader.
+
 ![Route settings dialog](../../svg/ui/ui-d2-routing-settings-dialog.svg)
 
 ```mermaid

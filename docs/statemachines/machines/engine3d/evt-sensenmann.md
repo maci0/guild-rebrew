@@ -12,6 +12,8 @@ The Sensenmann (grim reaper) event sends a reaper figure through the town while 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 11 | `HE_ACTION_RECORD.action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Sensenmann (grim reaper) event](../../svg/engine3d/evt-sensenmann.svg)
 
 ```mermaid

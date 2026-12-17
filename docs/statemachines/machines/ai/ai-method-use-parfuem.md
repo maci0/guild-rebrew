@@ -12,6 +12,8 @@ Computer player method 0x23: use a perfume (Parfuem). The pick callback only acc
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 8 | 15 |  |
 
+Not yet reviewed by a second reader.
+
 ![AI method 0x23 Use Parfuem](../../svg/ai/ai-method-use-parfuem.svg)
 
 ```mermaid

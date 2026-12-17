@@ -12,6 +12,8 @@ Confirms the start of a courtship with the target. Accept sends command 0x41 and
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Werbung (courtship) dialog](../../svg/ui/ui-d2-werbung-dialog.svg)
 
 ```mermaid

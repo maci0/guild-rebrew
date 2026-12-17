@@ -12,6 +12,8 @@ The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_Wea
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 4 | `d3_WeatherSkyLayer[0x2a]` |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Weather sky layer crossfade](../../svg/engine3d/d3-weather-sky-layer-crossfade.svg)
 
 ```mermaid

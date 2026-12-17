@@ -12,6 +12,8 @@ The sign of the yaw field (+0x108) of a walk entry selects the turn direction to
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 14 |  |
 
+Reviewed: a second reader compared every transition with the code.
+
 ![Walk rotation (ch_WalkOnPathRotation)](../../svg/characters/ch-walk-rotation.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Each character owns a linked queue of action entries. ch_ExecuteAction runs the 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 19 | 37 |  |
 
+Not yet reviewed by a second reader.
+
 ![Character action dispatch](../../svg/characters/ch-action-queue.svg)
 
 ```mermaid

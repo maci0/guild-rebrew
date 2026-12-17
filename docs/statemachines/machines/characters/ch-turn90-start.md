@@ -12,6 +12,8 @@ ch_StartTurn90Animation picks the turn clip from the sign of the requested angle
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 5 |  |
 
+Not yet reviewed by a second reader.
+
 ![Turn 90 start (direction choice)](../../svg/characters/ch-turn90-start.svg)
 
 ```mermaid

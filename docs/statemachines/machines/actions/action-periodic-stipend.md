@@ -12,6 +12,8 @@ A convicted house pays a fine in daily instalments. Kind 0x5b (91), HE_GELDSTRAF
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 4 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments](../../svg/actions/action-periodic-stipend.svg)
 
 ```mermaid

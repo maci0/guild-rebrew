@@ -12,6 +12,8 @@ Half of the room type switch in gm_RunGebaeudeVisit: which interior menu opens f
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 20 | 36 | `*(u16*) room_object` |
 
+Not yet reviewed by a second reader.
+
 ![Room menus, room types 0x100 and above](../../svg/game-rules/gebaeude-room-menus-high.svg)
 
 ```mermaid

@@ -12,6 +12,8 @@ Runs action kind 0x15, Getier. State 0 sends every listed worker to its home bui
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 8 | `((HE_ACTION_RECORD*) action)->action_state` |
 
+Not yet reviewed by a second reader.
+
 ![Getier fangen (catch small animals) action](../../svg/actions/action-getier.svg)
 
 ```mermaid

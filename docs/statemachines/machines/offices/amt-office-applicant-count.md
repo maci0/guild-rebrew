@@ -12,6 +12,8 @@ Counter of applicants on one vacant office seat. It is raised by each accepted a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 | `amt_OfficeSlots[i].pcount (OFFICE_SLOT +0x0c)` |
 
+Not yet reviewed by a second reader.
+
 ![Applicant counter of an office seat](../../svg/offices/amt-office-applicant-count.svg)
 
 ```mermaid

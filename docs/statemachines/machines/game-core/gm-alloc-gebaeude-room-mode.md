@@ -12,6 +12,8 @@ While gm_AllocGebaeude walks the up to 0x40 component words of the building prot
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 3 | 7 | `s.flag (server), room_mode (client)` |
 
+Not yet reviewed by a second reader.
+
 ![Component walk room flag](../../svg/game-core/gm-alloc-gebaeude-room-mode.svg)
 
 ```mermaid
