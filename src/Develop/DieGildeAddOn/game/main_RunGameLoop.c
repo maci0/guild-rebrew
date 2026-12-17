@@ -718,7 +718,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				amt_SyncAllOfficeSlots();
 			}
 		}
-		if (!(gm_ClientModeFlags & 4)) {
+		if (gm_ClientModeFlags & 4) {
 			sv_WaitForNetworkSync(0x24087);
 		}
 		gm_RunRoundUpdate();
