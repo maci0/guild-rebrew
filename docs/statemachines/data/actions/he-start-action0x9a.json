@@ -123,6 +123,6 @@
     "he_StartAction0x9a is the only caller of he_HasNoActiveAction0x9a. gm_LookupEntityRecordById(f_b0) is not checked for null before he_HasNoActiveAction0x9a reads entity_id."
   ],
   "findings": [
-    "he_fn_Handlung.c (SIZE_MISMATCH): the C body never sets matched when only the kind filter is given, so a kind-only search would find nothing; native GOLDTL 0x00546342 sets bl = 1 on a kind match, so he_HasNoActiveAction0x9a does find kind 0x9a records, including the new one."
+    "he_fn_Handlung.c (SIZE_MISMATCH): the C body never sets matched when only the kind filter is given, so a kind-only search would find nothing; native GOLDTL 0x00546342 sets bl = 1 on a kind match, so he_HasNoActiveAction0x9a does find kind 0x9a records, including the new one. A matched fix was tried on 2026-12-18: setting matched costs 2 bytes because the C keeps the kind filter in cl and e->kind in al, the reverse of native; about 40 orderings, qualifier and climb searches and a GA found no correct 252-byte shape."
   ]
 }

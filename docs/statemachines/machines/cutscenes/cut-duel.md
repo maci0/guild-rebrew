@@ -132,7 +132,7 @@ stateDiagram-v2
 
 Native code differs from the recovered C source here.
 
-- cut_MainDuell.c:382 finds the local player with slot * 15, native 0x004e1169 to 0x004e1172 uses slot * 135 words, the size of an entity record. In the C only player 0 can trigger the loss of office.
+- cut_MainDuell.c:382 finds the local player with slot * 15, native 0x004e1169 to 0x004e1172 uses slot * 135 words, the size of an entity record. In the C only player 0 can trigger the loss of office. A matched fix was tried on 2026-12-18: `* 135` compiles like native, but the function then has 3 extra bytes, because two other spots are already too long (a volatile reload at +0x868, 2 bytes; `0x10c8 + (p[9] != 0)` in ecx instead of eax at +0xb89, 1 byte). GA and flag sweeps were not tried.
 
 ## Notes
 

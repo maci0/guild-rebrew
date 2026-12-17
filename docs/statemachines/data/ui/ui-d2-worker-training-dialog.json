@@ -355,6 +355,6 @@
   "GOLDDETL address is 0x005a9840; GOLD has no entry in functions.tsv."
  ],
  "findings": [
-  "d2_RunWorkerTrainingDialog.c:221-226 counts each running action 0x6c twice per loop pass (two increments and two he_fn_Handlung calls); native GoldTL 0x005c7c60-0x005c7c68 increments once per record, so the regeneration row shows the true count."
+  "d2_RunWorkerTrainingDialog.c:221-226 counts each running action 0x6c twice per loop pass (two increments and two he_fn_Handlung calls); native GoldTL 0x005c7c60-0x005c7c68 increments once per record, so the regeneration row shows the true count. A matched fix was tried on 2026-12-18: with the single count, an int sum, the button test before CountDisplayCounters and sum passed to d2_ShowModalMessageBox the object is 1764 bytes (99.42%); the rest is the kind dispatch (native tests i against 0 then 1), and every C form producing it spills out[i*3] to the stack. Flag and qualifier sweeps were not tried."
  ]
 }
