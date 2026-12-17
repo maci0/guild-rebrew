@@ -403,7 +403,6 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned char*) EVT_KEYWORD_SLOT_ELSE_NUL = *(unsigned char*) EVT_LITERAL_ELSE_KEYWORD_NUL;
 	ba = *(unsigned char*) EVT_LITERAL_INCLUDE_DIRECTIVE_NUL;
 	*(unsigned long*) EVT_KEYWORD_SLOT_INCLUDE_DIRECTIVE = *(unsigned long*) EVT_LITERAL_INCLUDE_DIRECTIVE;
-	la = 0;
 	single_head = *(unsigned long*) EVT_LITERAL_SINGLESTEP_DIRECTIVE;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE_BYTES_4_TO_7 = la;
 	la = *(unsigned long*) EVT_LITERAL_MULTISTEP_DIRECTIVE_BYTES_4_TO_7;
