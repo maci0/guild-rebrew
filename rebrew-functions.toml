@@ -633191,32 +633191,38 @@ kind = "FUNCTION"
 ["GOLDTL.0x004da690"]
 size = 7057
 note = "Goal63 native mapping. Council election/removal session cutscene controller. Coordinates Sitzung scene creation, AMTSWAHL/ABSETZUNG script resources, chamber votes and result scenes. The six location-specific Sitzung scenes and create/exit cutscenes provide a specific role. Evidence: 0x4dac50 -> cutscenes\\sitzung_main. retain fcn_004da690; role mapping only. Gold counterpart GOLD.0x004d8e20, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.906471 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:09:37+00:00"
 file = "src/Develop/Units/d2.v1/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
 kind = "FUNCTION"
-status = "STUB"
-blocker = "Body ported from the Kuna decompilation of the native 0x900 frame: party record snapshot and 0x114 copy-back, the six-scene Sitzung loop with per-scene entity collection, ABSETZUNG/AMTSWAHL resource loading, the create path (entity placement, chamber dialogue 12c4-12d7, Sitzung.esc assembly) and the removal path (vote counts 12d8-12e5, majority/tie selection, chamber vote scene). It compiles to 6360 bytes and keeps the statement order and all 43 callees, but it is not byte-accurate: 1176/7057 bytes equal, 697 bytes short. Cause: Kuna's element-typed pointer arithmetic is kept as printed, so the native byte strides (0x18 result rows, 0x10e scene entries, 0x35c slots, 0xd7/0x2f4 vote tables) and the rep-movs script-name copies do not fold to the reference encodings, and the a0 write-back blocks differ. Byte recovery needs source-level scene/vote types and a hand rewrite of the stride arithmetic."
-blocker_delta = 697
+status = "SIZE_MISMATCH"
+blocker = "Body ported from the Kuna decompilation compiles at 7030 of 7057 bytes, 67.0% aligned, with the statement order and all callees of the native 0x900 frame. Remaining differences are mostly allocation: MSVC assigns the loop counters, s20, s28 and s0C to different registers and stack slots than the native (from the first loop on, the native keeps the found count in ebp and the index in esi), and the 0x18 result rows, 0x10e scene entries, 0x35c slots and 0xd7/0x2f4 vote tables are addressed through printed pointer arithmetic, not source-level types, so their strides do not fold to the native encodings. Byte recovery needs scene/vote types and a rewrite of the stride arithmetic."
+blocker_delta = 27
+similarity = 67.005076
 
 ["GOLDTL.0x004da690".verification]
-source_hash = "7d32f6337d8c73fa94a332ae67526b7074b5c63409d75f9ef6bf3710c289ec00"
+source_hash = "f99dfb24f8bae1ef41d45935dc3687ce5d9850b59413f4eb3c4895bb2c12507b"
 reference_hash = "217cf950d461ae3aff7e23c906f4b9cd6e9e683cac0694b5f715363c23fefb02"
 reference_size = "7057"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "92446fa5a7edfb0046a864dba70193f19c7917f7c4c64e30feb1c14855cc447b"
+headers_hash = "2369a7dcae97fe98507a64099494e87e4a98d02cc089d2bd0ceedb86e05dcb6c"
+compiler_hash = "52a65e8df01e0eaf9a682fbc5473b43f416480563a3534dbf00b078c99bda12b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4da690"
 context_hash = ""
-defines = "[]"
-input_hash = "a0a6e806d4507b541042e351fd4be29d3cf1d109bb1c35a3f15fdfcb12d9f6a9"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:19:59+00:00"
+defines = "(none)"
+input_hash = "d96f7dfaa901f683ce5ea7cc32f078833648622ca6c56ac7ce104c8f8945edf2"
+aligned_pairs = 1320
+target_instructions = 1975
+candidate_instructions = 1965
+hunks = 403
+similarity = 67.005076
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:09:15+00:00"
 
 [["GOLDTL.0x004da690".binding_history]]
 action = "rebind"
@@ -633261,6 +633267,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-02T14:24:39.194893+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x004da690".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:09:15.093280+00:00"
+updated_by = "test"
 ["GOLD.0x004d8e20"]
 size = 7089
 note = "Goal63 native role counterpart of GOLDTL.0x004da690. Council election/removal session cutscene controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.906471 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
@@ -633271,29 +633283,29 @@ name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 56.355825
+similarity = 64.810126
 
 ["GOLD.0x004d8e20".verification]
-source_hash = "dc0915232d9fd70c9cd70306a3db021706e8b9900b9e6d6f8ab2821a9f0dc129"
+source_hash = "f99dfb24f8bae1ef41d45935dc3687ce5d9850b59413f4eb3c4895bb2c12507b"
 reference_hash = "5bc55412e76a3be27a4fb1b422d5b8d150ab954a8f226452c97bf163970a0fac"
 reference_size = "7089"
-headers_hash = "7dc8e14fa16ea5742dcd18ff855486ca245eceb1552bc6cd0fdfa728887c01cf"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "2369a7dcae97fe98507a64099494e87e4a98d02cc089d2bd0ceedb86e05dcb6c"
+compiler_hash = "e795baeeac04fc06384dae25a42586f661e0caae405a937b183723ae4d7af80e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4d8e20"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "493de46451583ce540b308429f7a5847a548f9c9e7dc508d54394ebb6b82728b"
-aligned_pairs = 1115
+input_hash = "c7b8a7087b284f8d99aea547d933e1dec3336e4fe8a8ff6a6a9d0b6230c1ef23"
+aligned_pairs = 1280
 target_instructions = 1985
-candidate_instructions = 1972
-hunks = 482
-similarity = 56.355825
-writer = "verify"
+candidate_instructions = 1965
+hunks = 417
+similarity = 64.810126
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:30+00:00"
+writer = "test"
+measured_at = "2026-12-17T08:09:32+00:00"
 
 [["GOLD.0x004d8e20".binding_history]]
 action = "retire"
@@ -1112451,29 +1112463,29 @@ size = 7057
 updated_by = "test"
 updated_at = "2026-12-01T10:10:43+00:00"
 status = "SIZE_MISMATCH"
-similarity = 58.677476
+similarity = 67.005076
 
 ["GOLDDETL.0x004c7160".verification]
-source_hash = "dc0915232d9fd70c9cd70306a3db021706e8b9900b9e6d6f8ab2821a9f0dc129"
+source_hash = "f99dfb24f8bae1ef41d45935dc3687ce5d9850b59413f4eb3c4895bb2c12507b"
 reference_hash = "07e35a9075e63cb2648b49b270e0b944e6ffa61bbfba6ac6e3c90c6c275b1365"
 reference_size = "7057"
-headers_hash = "7dc8e14fa16ea5742dcd18ff855486ca245eceb1552bc6cd0fdfa728887c01cf"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "2369a7dcae97fe98507a64099494e87e4a98d02cc089d2bd0ceedb86e05dcb6c"
+compiler_hash = "52a65e8df01e0eaf9a682fbc5473b43f416480563a3534dbf00b078c99bda12b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4c7160"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "947056352faa88562eb27df31a2f9b164fd8f7a44a2d44ff4da0af9020d95cb2"
-aligned_pairs = 1158
+input_hash = "65f74d236e023d9f6453676be75a726bff865f3ab70b3cf5a25a1643a4d96d71"
+aligned_pairs = 1320
 target_instructions = 1975
-candidate_instructions = 1972
-hunks = 469
-similarity = 58.677476
-writer = "verify"
+candidate_instructions = 1965
+hunks = 403
+similarity = 67.005076
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:38+00:00"
+writer = "test"
+measured_at = "2026-12-17T08:09:23+00:00"
 
 ["SERVERDE.0x100086d0"]
 size = 296
