@@ -369,8 +369,26 @@ that compiles affected files and require zero new LNK2001, LNK2019 and LNK2005.
 
 Commit and push each finished batch, merge, move or fix immediately. Gate
 `main` on both English clients linking, server raw-link byte identity, zero lint
-errors and warnings on all targets, and no stored status falls. Push ungated
-work to `wip/`.
+errors and warnings on all targets, and no stored status falls (except as
+allowed under [Behaviour fixes](#behaviour-fixes)). Push ungated work to `wip/`.
+
+## Behaviour fixes
+
+A behaviour fix makes C that differs from the native code behave like it. The
+state machine atlas records such differences as `findings`.
+
+1. Confirm the difference in the native code of every edition that compiles
+   the file; editions can differ.
+2. Measure each edition with `rebrew test 0xVA --no-promote --json`, apply the
+   smallest C change and measure again.
+3. A fix may lower EXACT to RELOC. Any other fall blocks it. When the size moves
+   because the fix exposes a mismatch elsewhere in the function, find that
+   mismatch with structural diff and the `rebrew-matching` skill, within a
+   bounded effort. If the status still falls, revert and record what was tried
+   and where the difference remains.
+4. Work in a separate clone, pass the `main` gates, land on `main`, then remove
+   the fixed findings from the atlas and run `bun run refs` (see
+   [`docs/statemachines/AUTHORING.md`](docs/statemachines/AUTHORING.md)).
 
 Check each checkpoint with
 `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt`.

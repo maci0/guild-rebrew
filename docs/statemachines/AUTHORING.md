@@ -49,7 +49,7 @@ says what. Do not restate the expression in words.
 | `states[]` | `id`, `label`, optional `value` (native constant), `doc`, `kind` (`normal`, `final`, `choice`), `machine` (id of a child machine that details this state), `entry` (actions) |
 | `transitions[]` | `from` (`*` = any non-final state), `to` (`*` only together with `from` `*`: the event is handled and the state stays), optional `event`, `guard`, `actions`, `calls`, `returns`, `doc`, `src` |
 | `notes[]` | edition differences, open questions, unverified parts |
-| `findings[]` | places where native code behaves differently from the recovered C body, with file, line and address |
+| `findings[]` | places where native code behaves differently from the recovered C body, with file, line and address; remove one once the C is fixed (see "Behaviour fixes" in `AGENTS.md`) |
 
 `basis` is `source` when the function's C body is the evidence, `native` when
 the transition was read from disassembly because the C body is absent or
