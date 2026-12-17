@@ -124,9 +124,9 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 	pos[1] = entry[1];
 	pos[2] = entry[2];
 	pos[3] = entry[3];
-	*(int*) PRESENT_BACK_BUFFER_FORMAT_VA = pos[3];
-	*(int*) &d3d_PresentParams = pos[0];
 	*(int*) PRESENT_BACK_BUFFER_HEIGHT_VA = pos[1];
+	*(int*) &d3d_PresentParams = pos[0];
+	*(int*) PRESENT_BACK_BUFFER_FORMAT_VA = pos[3];
 	*(int*) PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA = pos[2];
 	*(int*) PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA = pos[2] != 0;
 	*(int*) PRESENT_BACK_BUFFER_COUNT_VA = triple_buffer + 1;

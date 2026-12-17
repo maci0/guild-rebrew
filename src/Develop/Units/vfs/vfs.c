@@ -1828,9 +1828,7 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b1 = binary;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
 		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
-		return stream;
-	}
-	else {
+	} else {
 		for (p = path; *p && (*p == '\\' || *p == '/'); p++) {
 		}
 		strcpy(name, p);
@@ -1876,8 +1874,8 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 		}
 		sprintf(entry, "vfs_Tfopen: Could write to \"%s\"!!", path);
 		ReportClientMessage(entry);
-		return stream;
 	}
+	return stream;
 }
 #endif
 

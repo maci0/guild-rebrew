@@ -377,8 +377,8 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned short*) EVT_DELIMITER_SLOT_ASTERISK = wd;
 	*(unsigned long*) EVT_KEYWORD_SLOT_WHILE = la;
 	ba = *(unsigned char*) EVT_LITERAL_DO_KEYWORD_NUL;
-	*(unsigned char*) EVT_KEYWORD_SLOT_DO_NUL = ba;
 	wd = *(unsigned short*) EVT_LITERAL_DO_KEYWORD;
+	*(unsigned char*) EVT_KEYWORD_SLOT_DO_NUL = ba;
 	la = *(unsigned long*) EVT_LITERAL_RETURN_KEYWORD;
 	*(unsigned long*) EVT_KEYWORD_SLOT_RETURN = la;
 	*(unsigned short*) EVT_KEYWORD_SLOT_WHILE_BYTES_4_TO_5 = wc;
@@ -391,13 +391,13 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned short*) EVT_KEYWORD_SLOT_IF = wc;
 	wc = *(unsigned short*) EVT_LITERAL_RETURN_KEYWORD_BYTES_4_TO_5;
 	*(unsigned char*) EVT_KEYWORD_SLOT_IF_NUL = bd;
-	*(unsigned long*) EVT_KEYWORD_SLOT_INCLUDE_DIRECTIVE_BYTES_4_TO_7 = la;
 	bd = *(unsigned char*) EVT_LITERAL_RETURN_KEYWORD_NUL;
+	*(unsigned long*) EVT_KEYWORD_SLOT_INCLUDE_DIRECTIVE_BYTES_4_TO_7 = la;
 	la = *(unsigned long*) EVT_LITERAL_SINGLESTEP_DIRECTIVE_BYTES_4_TO_7;
 	*(unsigned short*) EVT_KEYWORD_SLOT_RETURN_BYTES_4_TO_5 = wc;
-	wc = *(unsigned char*) EVT_LITERAL_ELSE_KEYWORD_NUL;
-	*(unsigned char*) EVT_KEYWORD_SLOT_RETURN_NUL = bd;
 	la = *(unsigned long*) EVT_LITERAL_SINGLESTEP_DIRECTIVE_BYTES_4_TO_7;
+	*(unsigned char*) EVT_KEYWORD_SLOT_RETURN_NUL = bd;
+	wc = *(unsigned char*) EVT_LITERAL_ELSE_KEYWORD_NUL;
 	*(unsigned long*) EVT_KEYWORD_SLOT_SINGLESTEP_DIRECTIVE_BYTES_4_TO_7 = la;
 	la = *(unsigned long*) EVT_LITERAL_NORMALSTEP_DIRECTIVE_BYTES_4_TO_7;
 	*(unsigned char*) EVT_KEYWORD_SLOT_ELSE_NUL = *(unsigned char*) EVT_LITERAL_ELSE_KEYWORD_NUL;
@@ -409,8 +409,8 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned char*) EVT_KEYWORD_SLOT_INCLUDE_DIRECTIVE_NUL = ba;
 	single_tail = *(unsigned long*) EVT_LITERAL_SINGLESTEP_DIRECTIVE_BYTES_8_TO_11;
 	*(unsigned long*) EVT_KEYWORD_SLOT_SINGLESTEP_DIRECTIVE = single_head;
-	*(unsigned long*) EVT_KEYWORD_SLOT_MULTISTEP_DIRECTIVE_BYTES_4_TO_7 = la;
 	single_head = *(unsigned long*) EVT_LITERAL_NORMALSTEP_DIRECTIVE;
+	*(unsigned long*) EVT_KEYWORD_SLOT_MULTISTEP_DIRECTIVE_BYTES_4_TO_7 = la;
 	*(unsigned long*) EVT_KEYWORD_SLOT_SINGLESTEP_DIRECTIVE_BYTES_8_TO_11 = single_tail;
 	single_tail = *(unsigned long*) EVT_LITERAL_NORMALSTEP_DIRECTIVE_BYTES_8_TO_11;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE = single_head;
