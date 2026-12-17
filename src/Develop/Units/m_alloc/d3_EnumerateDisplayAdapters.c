@@ -118,7 +118,7 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 						MODEAT(i2)[2] = 0x4d;
 					}
 					else if (
-						((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x50) < 0 ||
+						((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x50) < 0 &&
 						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x50) >= 0
 					) {
 						--MODECOUNT;
