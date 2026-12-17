@@ -69,7 +69,7 @@ a local workaround or backlog entry does not close them. See
 Before using `data layout fill`, check installed help and preview the selected
 target's writes. Review proposed source paths and storage ownership before applying.
 
-All six files under `src/crt_region/` are historical experiments excluded
+All five files under `src/crt_region/` are historical experiments excluded
 from current builds; their managed support purposes say so, and CMake filters
 the directory out of every target.
 

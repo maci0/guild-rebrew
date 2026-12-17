@@ -65,8 +65,7 @@ if(REBREW_BUILD_SERVER)
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/crt/")
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/zlib/")
   # Pure CRT bodies and data live in LIBCMT, so nothing under crt_region is
-  # compiled. amsg_exit.c in particular: /INCLUDE:__CRT_INIT@12 pulls
-  # dllcrt0.obj for /ENTRY, which defines _amsg_exit itself (LNK2005 otherwise).
+  # compiled.
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/crt_region/")
 
   if(NOT MSVC_FOR_DECOMP)
