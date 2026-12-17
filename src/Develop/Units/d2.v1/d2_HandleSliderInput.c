@@ -157,7 +157,7 @@ void d2_HandleSliderInput(void)
 				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
 			}
 			else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
-				pos = ((s->y + s->height - bar->h - g->h - my) * ((double) range / page) + min + 0.5);
+				pos = ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
 			}
 			else {
 				goto keyboard;
