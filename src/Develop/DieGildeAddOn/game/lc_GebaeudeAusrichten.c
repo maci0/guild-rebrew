@@ -415,7 +415,6 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		if (main_RunFrameLoop((int) lc_GebaeudeAusrichten, 0x657c7) == 0) {
 			goto ende_5988b0;
 		}
-		f.iRot = 2;
 		pNaechster = 0;
 	}
 
