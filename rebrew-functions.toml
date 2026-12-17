@@ -765698,29 +765698,29 @@ name = "d3_VisitSceneNodes"
 symbol = "_d3_VisitSceneNodes"
 kind = "FUNCTION"
 status = "RELOC"
-similarity = 98.837209
+similarity = 100.0
 
 ["GOLD.0x00438e60".verification]
-source_hash = "3fece93bd254fd3cb8c3adeca5094cfe030c3041718c16d7e24141b3f904f6ff"
+source_hash = "c3d5d2cc60a9bd730064a9d3772e9de57c9cf473f06cbf6dd111846ffb403483"
 reference_hash = "92c920640a513f288799179b8ca2ab8eef8d8f91e9339e6406423f86f513b5d0"
 reference_size = "244"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "5935f7686406c69b50b3567cba3f2f83a9d5120bd704c7ea9338780b5fe5a4a6"
+compiler_hash = "c82e8ed9241f530b1c21ef2fc1ad52956a66ffa8e513948e503f31751a7053f0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x438e60"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "78c41007fb1fb9751bf835c44b873b99c7e8edfb518ca69edec18c0a57034db8"
-aligned_pairs = 85
+input_hash = "735c6840faec94c49f70c1e79c5b23576c46381deb558efe05c06be75f6a7bd8"
+aligned_pairs = 86
 target_instructions = 86
 candidate_instructions = 86
-hunks = 1
-similarity = 98.837209
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-17T16:12:36+00:00"
 
 [["GOLD.0x00438e60".binding_history]]
 action = "retire"
@@ -816257,37 +816257,37 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x005a2a40".binding_history.replacement]
 ["GOLD.0x00438f60"]
 size = 620
-updated_by = "blocker"
-updated_at = "2026-12-02T01:05:43+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T16:12:04+00:00"
 file = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
 name = "d3_ProjectObjectVertices"
 symbol = "_d3_ProjectObjectVertices"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 80.5
+status = "NEAR_MATCHING"
+similarity = 96.72544
 blocker = "Native projection/fog/color/cull body:620B/620B,35 positional matches,155 aligned pairs. Winding compares second product>first at4391ab-4391b4. x87 register and control layout still differ."
 
 ["GOLD.0x00438f60".verification]
-source_hash = "3c5ec2f6284ca6c48eb996ad1ac776c9610cf29cd77bd8a1f8d34ff19e83fb83"
+source_hash = "c3d5d2cc60a9bd730064a9d3772e9de57c9cf473f06cbf6dd111846ffb403483"
 reference_hash = "76788389b5789dcb8fff322f3cc70e64a12f73a27ab22f37f44400ecfaf67c04"
 reference_size = "620"
-headers_hash = "2e3d0ecfd9154e71e3c433082bfe586e3c7111989145111a42b88f2df5a45361"
-compiler_hash = "7b0637c760241787032a7b1c649bd90537b9d99010930402ee88cdef44b7750d"
+headers_hash = "5935f7686406c69b50b3567cba3f2f83a9d5120bd704c7ea9338780b5fe5a4a6"
+compiler_hash = "c82e8ed9241f530b1c21ef2fc1ad52956a66ffa8e513948e503f31751a7053f0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x438f60"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "130deecc3df561a7db7fb5b83360ae7352eda4c4763e8015007967e7c05e7fa0"
-aligned_pairs = 161
+input_hash = "76b6d57aef9b9e9446b5b42e41af89264bacd08a08922193b95df87cca52a2f1"
+aligned_pairs = 192
 target_instructions = 199
-candidate_instructions = 201
-hunks = 26
-similarity = 80.5
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-08T17:53:19+00:00"
+candidate_instructions = 198
+hunks = 4
+similarity = 96.72544
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T16:12:36+00:00"
 
 [["GOLD.0x00438f60".binding_history]]
 action = "retire"
@@ -816354,6 +816354,12 @@ file = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
 name = "d3_ProjectObjectVertices"
 symbol = "_d3_ProjectObjectVertices"
 kind = "FUNCTION"
+
+[["GOLD.0x00438f60".status_history]]
+old_status = "STUB"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T16:12:04.098939+00:00"
+updated_by = "test"
 ["GOLD.0x004d3120"]
 size = 624
 updated_by = "verify"
