@@ -11,8 +11,8 @@ typedef struct Cell {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 
-float* __stdcall D3DXMatrixTranslationDispatch(float*, float, float, float);
-float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
+float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
+float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
 void d3_UpdateAnimatedFloorMaterials(int, int, int);
 void d3_RenderFloorCellWater(char*, Cell*);
 
@@ -24,13 +24,13 @@ void d3_RenderWaterFloorCells(char* floor, char update_animated_materials)
 	int cell_row;
 	int cell_column;
 
-	D3DXMatrixTranslationDispatch(
+	D3DXMatrixTranslation(
 		floor_transform,
 		*(float*) (floor + 0x50) - *(float*) ((d3_ActiveCamera) + 0x4c),
 		*(float*) (floor + 0x54) - *(float*) ((d3_ActiveCamera) + 0x50),
 		*(float*) (floor + 0x58) - *(float*) ((d3_ActiveCamera) + 0x54)
 	);
-	D3DXMatrixMultiplyDispatch(floor_transform, floor_transform, (float*) ((d3_ActiveCamera) + 0x18c));
+	D3DXMatrixMultiply(floor_transform, floor_transform, (float*) ((d3_ActiveCamera) + 0x18c));
 	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, floor_transform);
 	if (update_animated_materials != 0) {
 		d3_UpdateAnimatedFloorMaterials(

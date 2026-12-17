@@ -148,7 +148,7 @@ if(REBREW_BUILD_GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c matrix_reflect.c ../hourly_weather.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
@@ -320,7 +320,7 @@ if(REBREW_BUILD_GOLDDETL)
   rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDETL)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDETL_SOURCES goldde symbol_stubs.c ../goldtl/matrix_reflect.c)
+  rebrew_add_client_scaffolds(GOLDDETL_SOURCES goldde symbol_stubs.c)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   target_link_libraries(gildegold_tl PRIVATE ${GOLDDETL_EXTERNAL_LIBS} DXGUID.lib)
 endif()

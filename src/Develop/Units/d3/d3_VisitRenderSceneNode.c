@@ -46,8 +46,8 @@ D3MeshObject* d3_GetObjectMesh(char* o, float* r);
 void d3_UpdateObjectCameraTransform(char* e, char* cam, int force);
 unsigned char d3_TestObjectFrustum(char* e, char* o, char* world);
 void* m_PoolAlloc(int* pool, int size, int grow);
-void __stdcall D3DXMatrixMultiplyDispatch(void* out, void* a, void* b);
-void __stdcall D3DXMatrixTranslationDispatch(SceneMatrix* out, float x, float y, float z);
+void __stdcall D3DXMatrixMultiply(void* out, void* a, void* b);
+void __stdcall D3DXMatrixTranslation(SceneMatrix* out, float x, float y, float z);
 void d3_SelectActiveObjectLights(float a, float b, char* c, SceneMatrix* d, SceneMatrix* e);
 
 /* ADDRESS: GOLDDE 0x00447830 */
@@ -74,19 +74,15 @@ char d3_VisitRenderSceneNode(char* e, void* parent)
 		if (!(e[0x216] & 0x20)) {
 			d3_UpdateObjectCameraTransform(e, d3_ActiveCamera, 0);
 		}
-		D3DXMatrixMultiplyDispatch(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 8, parent);
-		D3DXMatrixTranslationDispatch(
+		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 8, parent);
+		D3DXMatrixTranslation(
 			&t,
 			-*(float*) (d3_ActiveCamera + 0x4c),
 			-*(float*) (d3_ActiveCamera + 0x50),
 			-*(float*) (d3_ActiveCamera + 0x54)
 		);
-		D3DXMatrixMultiplyDispatch(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, &t);
-		D3DXMatrixMultiplyDispatch(
-			*(char**) (e + 0x1ec) + 0x15fc,
-			*(char**) (e + 0x1ec) + 0x15fc,
-			d3_ActiveCamera + 0x18c
-		);
+		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, &t);
+		D3DXMatrixMultiply(*(char**) (e + 0x1ec) + 0x15fc, *(char**) (e + 0x1ec) + 0x15fc, d3_ActiveCamera + 0x18c);
 		if (!(d3_TestObjectFrustum(e, o, *(char**) (e + 0x1ec) + 0x15fc) & 0x40)) {
 			detail = *(char**) (o + 0x318);
 			f += *(float*) (detail + 0x1dc);

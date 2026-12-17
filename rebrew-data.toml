@@ -136435,3 +136435,14 @@ definition_hash = "6e9a032c9002d639595b825ada9652aa3e42786144daa48c67c0e58759427
 built_va = "0x11760c6c"
 placement_method = "link-symbol"
 measured_at = "2026-12-15T12:04:34+00:00"
+
+["GOLDTL.0x006ad638"]
+storage_kind = "object"
+link_symbol = "?g_D3DXFastTable@@3UD3DXFASTTABLE@@A"
+type = "void*[58]"
+name = "g_D3DXFastTable"
+size = 232
+section = ".data"
+note = "Owned by the stock d3dx8.lib member d3dxmath.obj (?g_D3DXFastTable@@3UD3DXFASTTABLE@@A, .data+0, 0xe8 bytes); g_D3DXFastTableC follows at +0xe8 (native 0x6ad720). The public D3DX math entries jump through its slots: slot = 0x6ad638 + the stock thunk operand for eight entries (D3DXMatrixMultiply +0xc, D3DXPlaneFromPointNormal +0x30, D3DXMatrixInverse +0x48, D3DXMatrixTranslation +0x68, D3DXMatrixShadow +0x6c, D3DXMatrixReflect +0x70, D3DXMatrixRotationX +0x78, D3DXMatrixTranspose +0x94), and each slot+0xe8 holds the matching c_ variant."
+updated_by = "data"
+updated_at = "2026-12-17T02:50:30+00:00"

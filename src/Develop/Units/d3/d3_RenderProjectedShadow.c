@@ -20,12 +20,12 @@ extern unsigned long d3_LastReleaseRefCount;
 void d3_TransformPoint(char* object, float* in, float* out);
 void* d3_GetObjectMesh(char* o, float* r);
 void d3_FilterTextureMipMaps(int a);
-void __stdcall D3DXPlaneFromPointNormalDispatch(float* plane, float* point, float* normal);
-void __stdcall D3DXMatrixReflectDispatch(float* out, float* light, float* plane);
-void __stdcall D3DXMatrixMultiplyDispatch(float* out, float* a, float* b);
-void __stdcall D3DXMatrixTranslationDispatch(float* out, float x, float y, float z);
-void __stdcall D3DXMatrixRotationXDispatch(float* out, float angle);
-void __stdcall D3DXMatrixOrthoOffCenterRHDispatch(float* out, float l, float r, float b, float t, float zn, float zf);
+void __stdcall D3DXPlaneFromPointNormal(float* plane, float* point, float* normal);
+void __stdcall D3DXMatrixShadow(float* out, float* light, float* plane);
+void __stdcall D3DXMatrixMultiply(float* out, float* a, float* b);
+void __stdcall D3DXMatrixTranslation(float* out, float x, float y, float z);
+void __stdcall D3DXMatrixRotationX(float* out, float angle);
+void __stdcall D3DXMatrixOrthoOffCenterLH(float* out, float l, float r, float b, float t, float zn, float zf);
 
 /* ADDRESS: GOLDTL 0x004582d0 */
 /* ADDRESS: GOLDDE 0x0044da90 */
@@ -213,7 +213,7 @@ void d3_RenderProjectedShadow(
 	normal[0] = 0.0f;
 	normal[1] = 1.0f;
 	normal[2] = 0.0f;
-	D3DXPlaneFromPointNormalDispatch(plane, point, normal);
+	D3DXPlaneFromPointNormal(plane, point, normal);
 	if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
 		light[0] = -va[0];
 		light[1] = -va[1];
@@ -226,12 +226,12 @@ void d3_RenderProjectedShadow(
 		light[1] = vb[1];
 		light[2] = vb[2];
 	}
-	D3DXMatrixReflectDispatch(m, light, plane);
-	D3DXMatrixMultiplyDispatch(m, (float*) (((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8), m);
-	D3DXMatrixTranslationDispatch(t, 0.0f, -height - 1.0f, 0.0f);
-	D3DXMatrixMultiplyDispatch(m, m, t);
-	D3DXMatrixRotationXDispatch(t, -1.5707964f);
-	D3DXMatrixMultiplyDispatch(m, m, t);
+	D3DXMatrixShadow(m, light, plane);
+	D3DXMatrixMultiply(m, (float*) (((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8), m);
+	D3DXMatrixTranslation(t, 0.0f, -height - 1.0f, 0.0f);
+	D3DXMatrixMultiply(m, m, t);
+	D3DXMatrixRotationX(t, -1.5707964f);
+	D3DXMatrixMultiply(m, m, t);
 	vp[2] = size;
 	vp[3] = vp[2];
 	*(float*) &vp[4] = 0.0f;
@@ -259,7 +259,7 @@ void d3_RenderProjectedShadow(
 			0x100,
 			m
 		);
-		D3DXMatrixOrthoOffCenterRHDispatch(t, minx, maxx, minz, maxz, 0.5f, 1.5f);
+		D3DXMatrixOrthoOffCenterLH(t, minx, maxx, minz, maxz, 0.5f, 1.5f);
 		(*(int(__stdcall**)(void*, int, float*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x94))(
 			d3_Direct3DDevice8,
 			3,

@@ -54,8 +54,8 @@ typedef struct Terrain {
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-float* __stdcall D3DXMatrixTranslationDispatch(float*, float, float, float);
-float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
+float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
+float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
 void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
 /* ADDRESS: GOLDDE 0x00439dc0 */
@@ -74,13 +74,13 @@ void d3_RenderFloorTerrain(Terrain* terrain)
 		return;
 	}
 
-	D3DXMatrixTranslationDispatch(
+	D3DXMatrixTranslation(
 		matrix,
 		terrain->pos[0] - ((Camera*) d3_ActiveCamera)->pos[0],
 		terrain->pos[1] - ((Camera*) d3_ActiveCamera)->pos[1],
 		terrain->pos[2] - ((Camera*) d3_ActiveCamera)->pos[2]
 	);
-	D3DXMatrixMultiplyDispatch(matrix, matrix, ((Camera*) d3_ActiveCamera)->matrix);
+	D3DXMatrixMultiply(matrix, matrix, ((Camera*) d3_ActiveCamera)->matrix);
 	((Device*) d3_Direct3DDevice8)->v->SetTransform(((Device*) d3_Direct3DDevice8), 0x100, matrix);
 	d3_SetRenderMaterialState(0xff, 0, 0, 0, 0);
 

@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 void d3_BuildViewMatrix(char* object, int a, int b, float* output);
 void d3_ComposeObserverMatrix(char* obj, char* a, int b, char* m);
-float* __stdcall D3DXMatrixMultiplyDispatch(float* out, const float* a, const float* b);
+float* __stdcall D3DXMatrixMultiply(float* out, const float* a, const float* b);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00439870 */
@@ -16,8 +16,7 @@ void d3_UpdateObjectCameraTransform(char* object, char* parent, int force)
 		d3_BuildViewMatrix(object, 0, 0, (float*) (*(char**) (object + 0x1ec) + 8));
 		object[0x212] |= 0x80;
 	}
-	if ((object[0x213] & 1) && (char) force == 0
-		&& *(char**) (*(char**) (object + 0x1ec) + 4) == parent) {
+	if ((object[0x213] & 1) && (char) force == 0 && *(char**) (*(char**) (object + 0x1ec) + 4) == parent) {
 		return;
 	}
 	if (parent != 0 && !(object[0x210] & 0x80)) {
@@ -47,9 +46,9 @@ void d3_UpdateObjectCameraTransform(char* object, char* parent, int force)
 		matrix[12] = matrix[12] - *(float*) (parent + 0x78);
 		matrix[13] = matrix[13] - *(float*) (parent + 0x7c);
 		matrix[14] = matrix[14] - *(float*) (parent + 0x80);
-		d3_MultiplyAffineMatrices(matrix, (float*) (parent + 0x18c),
-			(float*) (*(char**) (object + 0x1ec) + 0x48));
-	} else {
+		d3_MultiplyAffineMatrices(matrix, (float*) (parent + 0x18c), (float*) (*(char**) (object + 0x1ec) + 0x48));
+	}
+	else {
 		force = 0x40;
 		source2 = *(char**) (object + 0x1ec) + 8;
 		destination2 = *(char**) (object + 0x1ec) + 0x48;
@@ -121,8 +120,9 @@ void d3_UpdateObjectCameraTransform(char* obj, char* cam, char force)
 		m[12] -= *(float*) (cam + 0x78);
 		m[13] -= *(float*) (cam + 0x7c);
 		m[14] -= *(float*) (cam + 0x80);
-		D3DXMatrixMultiplyDispatch((float*) (*(char**) (obj + 0x1ec) + 0x48), m, (float*) (cam + 0x18c));
-	} else {
+		D3DXMatrixMultiply((float*) (*(char**) (obj + 0x1ec) + 0x48), m, (float*) (cam + 0x18c));
+	}
+	else {
 		n2 = 0x40;
 		s2 = *(char**) (obj + 0x1ec) + 8;
 		d2 = *(char**) (obj + 0x1ec) + 0x48;

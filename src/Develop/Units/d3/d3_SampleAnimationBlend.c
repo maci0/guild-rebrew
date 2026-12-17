@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-float* __stdcall D3DXMatrixMultiplyDispatch(float*, const float*, const float*);
-
+float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
 
 /* Samples a model's current animation blend: interpolated position and the
  * combined rotation angles. */
@@ -28,15 +27,13 @@ int d3_SampleAnimationBlend(char* obj, float* pos, float* rot)
 	blend = (int*) (*(char**) (obj + 0x1ec) + 0x41c);
 	d3_ReadAnimFramePose(obj, blend, blend[0], pos0, rot0);
 	d3_ReadAnimFramePose(obj, blend, blend[1], pos1, rot1);
-	d3_LerpVec3(pos0, pos1,
-	    (float) blend[2] / *(int*) (*(char**) (blend[0x1a] + 0x15c) + blend[0] * 0xc0 + 4), pos);
+	d3_LerpVec3(pos0, pos1, (float) blend[2] / *(int*) (*(char**) (blend[0x1a] + 0x15c) + blend[0] * 0xc0 + 4), pos);
 	d3_BuildEulerRotationMatrix(rot0, m0);
 	d3_BuildEulerRotationMatrix(rot1, m1);
-	D3DXMatrixMultiplyDispatch(m, m0, m1);
+	D3DXMatrixMultiply(m, m0, m1);
 	d3_MatrixToEulerAngles(m, rot);
 	return 1;
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-
