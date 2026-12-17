@@ -1116069,11 +1116069,11 @@ file = "src/Develop/Units/d2.v1/d2_RunLawTargetSelectDialog.c"
 name = "d2_RunLawTargetSelectDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunLawTargetSelectDialog"
-status = "NEAR_MATCHING"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:46+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-17T23:40:39+00:00"
 size = 1340
-similarity = 90.4474
+similarity = 100.0
 
 [["GOLDDETL.0x005b1930".status_history]]
 old_status = "MISSING_SIZE"
@@ -1116086,27 +1116086,33 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:46.266155+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x005b1930".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-17T23:40:39.005438+00:00"
+updated_by = "test"
 ["GOLDDETL.0x005b1930".verification]
-source_hash = "60fcd5feab21f88498c0138a03880dbc519547883cfb3caf16892024b9248fe6"
+source_hash = "72180604123c488351a003c04996e5f90cc9b1defd9c47ba9875bb3dc0fdad37"
 reference_hash = "6ad353bccbffa18eb77d615f491160c4fcb43ab95494a0d0425277d19cec26f8"
 reference_size = "1340"
-headers_hash = "fe23c9e2419a3dac56bbc02e0c98861d4f9b82f5405d81abd4b7675cfeb6c1ae"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "1a9bde74b0530f09e03b97f093d213455fa7718e2a1cd0bf10818bb36149c556"
+compiler_hash = "a454f62a3218a43e51052eba1768bee34dbfb5ee52de0de800a94890b334aa99"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5b1930"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "8e7984c2a8cf6234b64fbffdfa56cd3aa13fd04869ddfca3b6262535ad28f5f2"
-aligned_pairs = 374
+input_hash = "2558dd31ef0ae9972c8a752b2bb11eed2f1cb4ebbebff5676f3fa784f7b37515"
+aligned_pairs = 413
 target_instructions = 413
-candidate_instructions = 414
-hunks = 38
-similarity = 90.4474
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:46+00:00"
+candidate_instructions = 413
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T23:40:39+00:00"
 
 ["SERVERDE.0x10001130"]
 size = 154
