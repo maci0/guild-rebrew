@@ -1449,7 +1449,8 @@ l_5bc632:
 
 l_5bc700:
 	/* 0x5bc700: bind the current row to its slot and lay its rows out */
-	if (f.v3c == -1 || f.has_active_item_slots == 0 || *(int*) ((int) &io_LeftButtonPressed) == 0) {
+	if (*(int*) ((int) &d2_DialogButtonAction) == -1 || f.has_active_item_slots == 0 ||
+		*(int*) ((int) &io_LeftButtonPressed) == 0) {
 		goto l_5bc1d3;
 	}
 	f.v20 = 0;
