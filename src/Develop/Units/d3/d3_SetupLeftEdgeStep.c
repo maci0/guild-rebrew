@@ -18,26 +18,22 @@ extern int d3_RasterLeftXStep;
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
 	int dy;
-	int sx;
-	int sz;
+	int y0;
 	int x0;
 	int z0;
-	int y0;
+	int sx;
+	int sz;
 	int slope;
-	int span;
 
 	dy = d3_RasterVertexY[botIdx] - d3_RasterVertexY[topIdx];
 	y0 = d3_RasterVertexY[topIdx];
 	x0 = d3_RasterVertexX[topIdx];
-
 	if (dy < 0x10000) {
-		z0 = d3_RasterVertexZ[topIdx];
 		slope = 0x40000000 / dy;
-		sx = d3_RasterVertexX[botIdx] - x0 * slope;
-		sz = d3_RasterVertexZ[botIdx] - z0 * slope;
-		sx >>= 14;
+		z0 = d3_RasterVertexZ[topIdx];
+		sx = (d3_RasterVertexX[botIdx] - x0 * slope) >> 14;
 		STEP_X = sx;
-		sz >>= 14;
+		sz = (d3_RasterVertexZ[botIdx] - z0 * slope) >> 14;
 	}
 	else {
 		sx = (int) (((__int64) d3_RasterVertexX[botIdx] - x0) * 0x10000 / dy);
@@ -45,11 +41,7 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 		STEP_X = sx;
 		sz = (int) (((__int64) d3_RasterVertexZ[botIdx] - z0) * 0x10000 / dy);
 	}
-
 	STEP_Z = sz;
-	span = ((y0 + 0xffff) & 0xffff0000) - y0;
-	sx = x0 + ((sx * span) >> 16);
-	d3_RasterLeftX = sx;
-	sz = z0 + ((sz * span) >> 16);
-	d3_RasterLeftZ = sz;
+	d3_RasterLeftX = ((((y0 + 0xffff) & ~0xffff) - y0) * sx >> 16) + x0;
+	d3_RasterLeftZ = ((((y0 + 0xffff) & ~0xffff) - y0) * sz >> 16) + z0;
 }

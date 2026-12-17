@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
 #elif defined(REBREW_GOLDDETL)
@@ -91,6 +90,7 @@ void he_RunHausbrand(char* action)
 	int n;
 	int d;
 	float f;
+	char slot_state;
 
 	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) action)->pending_command_id) != -1) {
 		if (!cm_GetCommandStatus(n)) {
@@ -204,7 +204,7 @@ void he_RunHausbrand(char* action)
 				q = (int*) (action + 0xb8);
 				do {
 					if (*(h - 0x17c) != 0 && *(int*) h != 0 && *(int*) (*(int*) h + 0x2c) == e->entity_id.s32 &&
-						(*(h - 4) == 0 || *(h - 4) == 4) && i < 0x10) {
+						((slot_state = *(h - 4)) == 0 || slot_state == 4) && i < 0x10) {
 						m = (char*) *(int*) (h - 0x180);
 						*q = (int) m;
 						cm_RequestChangePlayerHe((int) m, 0, 0);
@@ -215,7 +215,7 @@ void he_RunHausbrand(char* action)
 						q++;
 					}
 					h += 0x21c;
-				} while ((int) (h - 4) < ((int) g_entity_base + 0x65580));
+				} while ((int) h < (int) (gm_EntityIdField + 0x65580));
 			}
 		}
 		if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3) {
@@ -245,7 +245,7 @@ void he_RunHausbrand(char* action)
 				((HE_ACTION_RECORD*) action)->f_b0 = ((float) ((HE_ACTION_RECORD*) action)->f_b0 - i * f);
 				gm_AdjustGebaeudeCondition((char*) e, -i);
 				if (e->slot_index.u16 == gm_LocalPlayerSlot &&
-					((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d < (unsigned int) tb_TimerTicks) {
+					(unsigned int) tb_TimerTicks > ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d) {
 					d = e->condition_percent.c - i;
 					if (d <= 0) {
 						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 2, 100);
@@ -308,7 +308,7 @@ void he_RunHausbrand(char* action)
 		return;
 	case 0xfffffffe:
 	case 0xffffffff: {
-		char buf[0x40];
+		char buf[0x100];
 
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && e != 0) {
