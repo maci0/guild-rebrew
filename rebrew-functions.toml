@@ -875963,39 +875963,37 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x005b3780".binding_history.replacement]
 ["GOLD.0x00564c50"]
-size = 2304
-updated_by = "diff"
-updated_at = "2026-12-01T10:06:07+00:00"
+size = 2300
+updated_by = "test"
+updated_at = "2026-12-17T15:43:35+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunHausbrand.c"
 name = "he_RunHausbrand"
 symbol = "_he_RunHausbrand"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 90.430971
-blocker = "comparison direction swap, instruction folding (lea vs mov), invalid relocation binding, jump condition swap, zero-extend pattern (xor vs mov)"
-blocker_delta = 1919
+status = "RELOC"
+similarity = 98.976608
 
 ["GOLD.0x00564c50".verification]
-source_hash = "22fb38733e50865d95c4a10ca01e4bc304a133e9de0ff2919ccc726485ff5522"
-reference_hash = "3af6e41b884d9b40edea95f3c550382aa98b0447cd2cf083c8d0f68cff8f6d25"
-reference_size = "2304"
-headers_hash = "45e4f6d0da9054ddece2d1655dfa8fdb17b3b0e6d379309c133f5f5157bd2482"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+source_hash = "580bfc78d18b70989541c6060f5b12d75d48b5432f6a14291c97952ae30c07ab"
+reference_hash = "6b898d6dbcd29363f639bf55c96fb47e2f7da6861d0d4d2a4d300828563b4682"
+reference_size = "2300"
+headers_hash = "ab0d72e3f43666a50296a2c623420efd5bdf831c5114ee6f9f58e312d1398c2d"
+compiler_hash = "50531900746665e59bec9f27e2669628b2c093bfb8321e7ae93149d344a74535"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x564c50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a3ac1efa2f6d82f133c95240049e6b63f316d7df3ce37d484d8f7658fc3b71da"
-aligned_pairs = 619
+input_hash = "aa344f7a20d1aeaf9e9b8de1a2a9b058ecdf759212dc3c692f17e35a221184c5"
+aligned_pairs = 677
 target_instructions = 683
-candidate_instructions = 686
-hunks = 51
-similarity = 90.430971
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:56:32+00:00"
+candidate_instructions = 685
+hunks = 1
+similarity = 98.976608
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T15:43:35+00:00"
 
 [["GOLD.0x00564c50".binding_history]]
 action = "retire"
@@ -876062,6 +876060,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunHausbrand.c"
 name = "he_RunHausbrand"
 symbol = "_he_RunHausbrand"
 kind = "FUNCTION"
+
+[["GOLD.0x00564c50".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-17T15:43:35.333492+00:00"
+updated_by = "test"
 ["GOLD.0x004183d0"]
 size = 2319
 updated_by = "verify"
