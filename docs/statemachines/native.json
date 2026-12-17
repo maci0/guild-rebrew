@@ -1365,6 +1365,26 @@
  },
  {
   "module": "GOLD",
+  "va": "0x004d3300",
+  "size": 139,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004d4700",
+  "function": "ch_RunDeathFallAction",
+  "file": "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c",
+  "reason": "Same instruction sequence: plays Koerperfaellt and spawns ub_Blutlache with a random yaw."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x004e01e0",
+  "size": 899,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004e1b00",
+  "function": "cut_PlayHinrichtung",
+  "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",
+  "reason": "Same 267 instructions; the GoldTL extent is 21 bytes longer only because it runs into the following fill."
+ },
+ {
+  "module": "GOLD",
   "va": "0x004e2e60",
   "size": 499,
   "verdict": "twin",

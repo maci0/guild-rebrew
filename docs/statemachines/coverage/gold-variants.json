@@ -34,5 +34,11 @@
     "verdict": "part-of",
     "machine": "ui-d2-training-row",
     "reason": "GOLD edition body of d2_UpdateTrainingRows, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
+  },
+  {
+    "file": "src/Develop/Units/d3/GOLD.d3_Init.c",
+    "verdict": "part-of",
+    "machine": "d3-engine-init",
+    "reason": "GOLD edition body of d3_Init, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
   }
 ]

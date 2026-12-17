@@ -364,12 +364,6 @@
     "reason": "Handler of action kind 54: on the first call attaches the clip, sets character flag 2 and the clip's started byte; later removes the entry once the clip reports done bit 0x20."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ch_ExecuteTurn90.c",
-    "verdict": "part-of",
-    "machine": "ch-turn90-action",
-    "reason": "Gold edition of the turn handler; the C body is a stub, and native 0x406e60 has the same waiting, start, transform-done and clip-done branches as GoldTL."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_ExecuteTurn90.c",
     "verdict": "machine",
     "machine": "ch-turn90-action"
@@ -443,12 +437,6 @@
     "verdict": "part-of",
     "machine": "ch-replan-blocked-path",
     "reason": "Converts a world position to a cell of the scene's path grid and marks a diamond there with ch_MarkGridDiamond, returning -1 when the scene has no grid or the point is outside."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ch_Move2Universe.c",
-    "verdict": "part-of",
-    "machine": "ch-action-queue",
-    "reason": "Gold edition of the action kind 51 handler; the C body is a stub, and native 0x4067f0 makes the same message, move, texture, sitting, entrance and visibility calls as GoldTL."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_Move2Universe.c",
