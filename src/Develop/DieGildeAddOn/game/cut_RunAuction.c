@@ -17,6 +17,14 @@ typedef struct {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
 } Building4e33a0;
+/* Bid block cut_RunTurnRound hands to cut_RunAuctionBidDialog as one int array. */
+typedef struct {
+	int states[8];  /* +0x00: bid per bidder, -1 when out */
+	int price;      /* +0x20: minimum bid */
+	int ids[8];     /* +0x24: bidder entity ids */
+	int auctioneer; /* +0x44: event +0x7c */
+	int count;      /* +0x48: bidder count */
+} AUCTION_BIDS;
 extern char str_fmt_s[];
 extern float flt_0_1;
 
@@ -71,9 +79,7 @@ void cut_RunAuction(int* arg)
 	int bestFrom;
 	int n;
 
-	int ids[8];
-	int price;
-	int states[8];
+	AUCTION_BIDS bids;
 	int escBehavior;
 	int bid[4];
 	int auctioneer;
@@ -126,17 +132,18 @@ void cut_RunAuction(int* arg)
 	else {
 		return;
 	}
-	n = *(unsigned char*) (((char*) arg) + 0x30);
-	price = arg[0x80 / 4];
+	bids.price = arg[0x80 / 4];
+	bids.auctioneer = arg[0x7c / 4];
+	bids.count = *(unsigned char*) (((char*) arg) + 0x30);
 	for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
-		states[i] = 0;
+		bids.states[i] = 0;
 		bidders[i] = gm_LookupEntityRecordById(arg[0x34 / 4 + i]);
-		ids[i] = arg[0x34 / 4 + i];
-		states[i] = bidders[i] != 0 ? 0 : -1;
+		bids.ids[i] = arg[0x34 / 4 + i];
+		bids.states[i] = bidders[i] != 0 ? 0 : -1;
 	}
 	for (j = i; j < 8; j++) {
-		states[j] = 0;
-		ids[j] = -1;
+		bids.states[j] = 0;
+		bids.ids[j] = -1;
 		bidders[j] = 0;
 	}
 	bank_intro = (int) sb_LoadLocalizedSampleBankIfAllowed("VERSTEIGERUNG_INTRO.sbf", 0);
@@ -227,7 +234,7 @@ void cut_RunAuction(int* arg)
 	}
 	d2_CenterForm(dlg, 3);
 	d2_SetForm(dlg, 0);
-	io_AppendText((void*) 0x1aa2, (void*) building, (void*) price);
+	io_AppendText((void*) 0x1aa2, (void*) building, (void*) bids.price);
 	cut_WaitForScript(cand);
 	round = 0;
 	done = 0;
@@ -238,7 +245,7 @@ void cut_RunAuction(int* arg)
 		}
 		best = 0;
 		bestFrom = start;
-		cut_RunTurnRound((int) arg, states);
+		cut_RunTurnRound((int) arg, bids.states);
 		if (start > 6 && cut_RandMod(3) != 0) {
 			d3snd_QueueSoundIfAllowed(
 				cut_RandMod(4) != 0 ? -4 : -2,
@@ -254,16 +261,16 @@ void cut_RunAuction(int* arg)
 		for (i = 0; i < n; i++) {
 			if (table[1] != 0 && bidders[i] != 0) {
 				cand = table[0];
-				states[i] = cand;
+				bids.states[i] = cand;
 				if (cand > best) {
 					best = cand;
 					besti = i;
-					price = cand;
+					bids.price = cand;
 				}
 				bidCount++;
 			}
 			else {
-				states[i] = -1;
+				bids.states[i] = -1;
 			}
 			table = (int*) ((char*) table + 0x35c);
 		}
@@ -278,7 +285,7 @@ void cut_RunAuction(int* arg)
 			else {
 				d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", cut_RandMod(2), 250);
 			}
-			price += 0x20;
+			bids.price += 0x20;
 			d2_SetForm(dlg, 0);
 			io_AppendText(
 				(void*) 0x1aa3,
@@ -286,7 +293,7 @@ void cut_RunAuction(int* arg)
 				(void*) (round + 2),
 				(void*) 5,
 				(void*) bidCount,
-				(void*) states[besti]
+				(void*) bids.states[besti]
 			);
 		}
 		cut_WaitTicks(5);
@@ -294,12 +301,12 @@ void cut_RunAuction(int* arg)
 		start--;
 	} while (start > 5);
 	if (besti > -1) {
-		table = &states[besti];
+		table = &bids.states[besti];
 		done = *table;
 		cur = gm_GameTime.a;
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6, 200);
 		d2_SetForm(dlg, 0);
-		io_AppendText((void*) 0x1aa4, (void*) (*(unsigned short*) (char*) bidders[besti]), (void*) price);
+		io_AppendText((void*) 0x1aa4, (void*) (*(unsigned short*) (char*) bidders[besti]), (void*) bids.price);
 		if (arg[3] == ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) {
 			found = 0;
 			for (j = 0; j < 0x300; j++) {
