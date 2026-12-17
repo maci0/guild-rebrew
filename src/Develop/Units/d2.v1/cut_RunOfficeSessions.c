@@ -491,7 +491,7 @@ void cut_RunOfficeSessions(char* event)
 							i = 0;
 							do {
 								s80 = CUT_OFFICE_VA_9B0EB4 + i * 0x35c;
-								if (*(int*) s80 < 3) {
+								if (*(unsigned int*) s80 < 3) {
 									s58 = gm_LookupEntityRecordById(*(int*) (s80 - 0x84));
 									v1[*(int*) s80] += 1;
 									d2_SetForm(s14, 0);
@@ -511,12 +511,10 @@ void cut_RunOfficeSessions(char* event)
 										);
 										io_AppendText((char*) 0x12c8);
 										if (*(int*) (s80 + 4) == 1) {
-											io_AppendText((char*) ((int) cut_RandMod(2, *(unsigned short*) s18) +
-																   0x12cb));
+											io_AppendText((char*) ((int) cut_RandMod(2) + 0x12cb), *(unsigned short*) s18);
 										}
 										else if (*(int*) (s80 + 4) == 2) {
-											io_AppendText((char*) ((int) cut_RandMod(2, *(unsigned short*) s18) +
-																   0x12cf));
+											io_AppendText((char*) ((int) cut_RandMod(2) + 0x12cf), *(unsigned short*) s18);
 										}
 										d2_SetForm(s60, 2);
 										d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 0);
@@ -531,16 +529,14 @@ void cut_RunOfficeSessions(char* event)
 										);
 										io_AppendText((char*) 0x12ca);
 										if (*(int*) (s80 + 4) == 1) {
-											io_AppendText((char*) ((int) cut_RandMod(
-																	   2,
-																	   *(unsigned short*) s18,
-																	   *(unsigned short*) s10
-																   ) +
-																   0x12cd));
+											io_AppendText(
+												(char*) ((int) cut_RandMod(2) + 0x12cd),
+												*(unsigned short*) s18,
+												*(unsigned short*) s10
+											);
 										}
 										else if (*(int*) (s80 + 4) == 2) {
-											io_AppendText((char*) ((int) cut_RandMod(2, *(unsigned short*) s10) +
-																   0x12d1));
+											io_AppendText((char*) ((int) cut_RandMod(2) + 0x12d1), *(unsigned short*) s10);
 										}
 										d2_SetForm(s60, 2);
 										d2_UpdateVoteTallyIcons(d2_CurrentWindowId, 0, 1);
@@ -822,6 +818,9 @@ void cut_RunOfficeSessions(char* event)
 							}
 							cut_WaitSeconds(0x9c4);
 						}
+						else {
+							goto next_slot;
+						}
 						if (numSel == 1) {
 							d3snd_QueueSoundIfAllowed(-8, s38, CUT_OFFICE_VA_68C038, 0, 0x64);
 							*(int*) (*(int*) CUT_OFFICE_VA_1015EA0 + *(int*) ((char*) &mid + 0xcc) * 0x2f4 + 0x3c) =
@@ -1024,6 +1023,7 @@ void cut_RunOfficeSessions(char* event)
 							cm_WaitNetworkSyncBanner((int) str_empty);
 						}
 					}
+				next_slot:
 					s40 += 1;
 					s00 += 0x18;
 				}
