@@ -55,6 +55,7 @@ extern float d3_ViewportHalfHeight;
 extern float d3_ViewportHalfFovY;
 extern char d3_Universes[];
 
+#if !defined(REBREW_GOLD)
 void d3_SetFogEnabled(char on);
 void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 
@@ -167,6 +168,7 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	d3_InitRenderVertexBuffer();
 	return 1;
 }
+#endif
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_1042a08[2204];
 #else

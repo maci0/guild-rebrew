@@ -1,0 +1,275 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+double atan2(double, double);
+#pragma intrinsic(atan2)
+
+extern char d3_EditorModeEnabled;
+extern char d3_Initialized;
+extern float d3_ViewportHalfWidth;
+extern float d3_ViewportHalfHeight;
+
+/* Gold renderer configuration block (0x60 bytes at 0xfe73e0). */
+typedef struct {
+	unsigned int w;
+	unsigned int h;
+	int driver;
+	int mode;
+	int useD3D;
+	unsigned char b14;
+	char pad15[3];
+	int polyCount;
+	int texA;
+	int f20;
+	int texB;
+	int f28;
+	int f2c;
+	unsigned char b30;
+	char pad31[3];
+	int tileShift;
+	unsigned char b38;
+	char pad39[3];
+	unsigned char b3c;
+	char pad3d[3];
+	int shadowBpp;
+	float x;
+	float y;
+	float cw;
+	float ch;
+	int f54;
+	int f58;
+	int f5c;
+} D3_GOLD_INIT_CONFIG;
+/* SIZE 0x60 */
+
+#define GOLD_CONFIG (*(D3_GOLD_INIT_CONFIG*) 0xfe73e0)
+#define GOLD_HARDWARE (*(unsigned char*) 0x63345c)
+#define GOLD_SHADOW_OBJECT (*(char**) 0x633448)
+#define GOLD_NOISE ((unsigned char*) 0xfc7b80)
+
+extern int d3_DefaultEffectMaterial;
+void d2_NoOp(void);
+int rand(void);
+char dd_SelectDirectDrawDriver(int mode, int driver, int a2, int a3);
+char d3d_SelectRenderDevice(int driver, int a2, int a3);
+char dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
+void dd_SetSoftwareClipRect(int x0, int y0, int x1, int y1);
+void* m_alloc(int size, char* tag);
+void d3_InitSceneObject(char* object);
+void d3_InitSineTable(int count, int lights);
+void d3_InitTextureStorage(int textures, int hicol, int flags, int mode);
+char d3d_CreateRenderDevice(int bits, int a, int b, int c);
+void d3d_ApplyRenderOptions(void* options);
+void d3_SetZEnable(int on);
+void d3_InitFloorTileRenderer(int a, int b, unsigned char c, unsigned char d);
+void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
+void InitColorTable(void);
+char* d3_SpawnObject(int kind, char* name);
+void d3_AddObjectDrawData(char* object);
+void d3_AllocObjectGeometry(char* geometry);
+void d3_SetHardwareRendering(int on);
+void d3_SetViewportProjectionParams(float, float, float, float, int, int, int, unsigned int, unsigned int);
+void d3_ResetRenderGeometryScratch(void);
+
+/* Copies the renderer configuration, selects the display driver and device,
+ * sets up the scene lists, textures, floor and shadow systems, the shared
+ * shadow object and the viewport, then fills the byte noise table. Returns 0
+ * when the display driver or mode cannot be set. */
+/* ADDRESS: GOLD 0x0043bc20 */
+char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
+{
+	unsigned char* p;
+	unsigned char* q;
+	int i;
+	int pass;
+	unsigned char a;
+	unsigned char b;
+	unsigned char t;
+
+	GOLD_HARDWARE = 0;
+	d3_EditorModeEnabled = 0;
+	{
+		int len;
+
+		len = 0x60;
+		/* clang-format off */
+		__asm {
+			mov edi, 0xfe73e0
+			mov esi, cfg
+			mov ebx, len
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short L1
+			rep movsb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep movsd
+		L1:
+			add ecx, ebx
+			rep movsb
+		}
+		/* clang-format on */
+	}
+	if (GOLD_CONFIG.w < GOLD_CONFIG.x + GOLD_CONFIG.cw) {
+		GOLD_CONFIG.x = GOLD_CONFIG.w - GOLD_CONFIG.cw;
+	}
+	if (GOLD_CONFIG.h < GOLD_CONFIG.y + GOLD_CONFIG.ch) {
+		GOLD_CONFIG.y = GOLD_CONFIG.h - GOLD_CONFIG.ch;
+	}
+	if ((GOLD_CONFIG.mode == 0 || GOLD_CONFIG.mode == 2 || GOLD_CONFIG.mode == 4) && GOLD_CONFIG.useD3D != 0) {
+		GOLD_CONFIG.useD3D = 0;
+	}
+	if (GOLD_CONFIG.mode != 0) {
+		if (!dd_SelectDirectDrawDriver(GOLD_CONFIG.mode, GOLD_CONFIG.driver, a2, a3)) {
+			return 0;
+		}
+		if (GOLD_CONFIG.useD3D) {
+			GOLD_HARDWARE = d3d_SelectRenderDevice(GOLD_CONFIG.driver, a2, a3);
+		}
+		else {
+			GOLD_HARDWARE = 0;
+		}
+	}
+	if (!dd_InitDisplayMode(
+			GOLD_CONFIG.w,
+			GOLD_CONFIG.h,
+			GOLD_CONFIG.driver,
+			GOLD_CONFIG.mode,
+			a2,
+			a3,
+			GOLD_CONFIG.b14
+		)) {
+		return 0;
+	}
+	for (p = (unsigned char*) 0xfc53ac; (int) p < 0xfc7bac; p += 0x50) {
+		*p &= 0x7f;
+	}
+	d3_DefaultEffectMaterial = 6;
+	*(char*) 0xfc5064 = 0;
+	*(char*) 0xfc5065 = 0;
+	dd_SetSoftwareClipRect(
+		(int) GOLD_CONFIG.cw,
+		(int) GOLD_CONFIG.ch,
+		(int) (GOLD_CONFIG.cw + GOLD_CONFIG.x - 1.0f),
+		(int) (GOLD_CONFIG.ch + GOLD_CONFIG.y - 1.0f)
+	);
+	*(void**) 0xfe75e0 = (void*) d2_NoOp;
+	*(void**) 0xfe75e4 = (void*) d2_NoOp;
+	*(void**) 0xfe75ec = (void*) d2_NoOp;
+	*(void**) 0xfe75e8 = (void*) d2_NoOp;
+	*(void**) 0xfe75f0 = (void*) d2_NoOp;
+	*(void**) 0xfe75f4 = (void*) d2_NoOp;
+	*(void**) 0xfc2de0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList1");
+	*(void**) 0xfe75c0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList2");
+	*(void**) 0xfc2dc8 = *(void**) 0xfc2de0;
+	*(int*) 0xfc2dcc = 0;
+	*(unsigned char*) 0xfc2913 |= 8;
+	*(unsigned char*) 0xfc5313 |= 8;
+	d3_InitSceneObject((char*) 0xfc5100);
+	d3_InitSceneObject((char*) 0xfc2700);
+	*(int*) 0xfc52f0 = 0xfc2700;
+	*(int*) 0xfc28f4 = 0xfc5100;
+	*(int*) 0xfc2dec = 0;
+	*(int*) 0xfc2ffc = 0xfc4a40;
+	*(int*) 0xfc4c3c = 0;
+	*(int*) 0xfc3000 = 0;
+	*(int*) 0xfc4c40 = 0xfc2e00;
+	*(int*) 0xfe75a0 = 0;
+	*(int*) 0xfc26e4 = 0;
+	*(int*) 0xfc26e0 = 0xfe7440;
+	*(int*) 0xfe75a4 = 0xfc2580;
+	*(int*) 0xfba940 = 0;
+	d3_InitSineTable(0x200, 1);
+	*(int*) 0x63343c = 0;
+	GOLD_CONFIG.f20 = 0;
+	d3_InitTextureStorage(GOLD_CONFIG.texA, 0, GOLD_CONFIG.texB, 0x40);
+	if (GOLD_HARDWARE) {
+		GOLD_HARDWARE = d3d_CreateRenderDevice(
+			8,
+			GOLD_CONFIG.f2c,
+			*(unsigned char*) 0x1464fbd + *(unsigned char*) 0x1463580 + *(unsigned char*) 0x1463570,
+			GOLD_CONFIG.f28
+		);
+		if (GOLD_HARDWARE) {
+			d3d_ApplyRenderOptions((void*) 0x5fb5b4);
+			d3_SetZEnable(1);
+			*(int*) 0x6334a0 = 0;
+			*(unsigned char*) 0x63342c = GOLD_CONFIG.b3c;
+		}
+	}
+	d3_InitFloorTileRenderer(0x400, 0x40 >> GOLD_CONFIG.tileShift, GOLD_CONFIG.b38, GOLD_CONFIG.b30);
+	d3_InitShadowSystem(GOLD_CONFIG.shadowBpp, 0x80, 0x40, 0x20, 0, 0x40, 0x20);
+	InitColorTable();
+	GOLD_SHADOW_OBJECT = d3_SpawnObject(4, "shadow_fake");
+	*(int*) (GOLD_SHADOW_OBJECT + 0x214) = 3;
+	*(unsigned char*) (GOLD_SHADOW_OBJECT + 0x211) |= 0x20;
+	d3_AddObjectDrawData(GOLD_SHADOW_OBJECT);
+	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
+	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (*(unsigned int*) 0x633dc4 >> 4) * 25;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = *(int*) 0x633dc4 * 2;
+	d3_AllocObjectGeometry(*(char**) (GOLD_SHADOW_OBJECT + 0x1cc));
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = 0;
+	d3_SetHardwareRendering(GOLD_HARDWARE);
+	d3_Initialized = 1;
+	d3_SetViewportProjectionParams(
+		GOLD_CONFIG.x,
+		GOLD_CONFIG.y,
+		GOLD_CONFIG.cw,
+		GOLD_CONFIG.ch,
+		GOLD_CONFIG.f54,
+		GOLD_CONFIG.f58,
+		GOLD_CONFIG.f5c,
+		GOLD_CONFIG.w,
+		GOLD_CONFIG.h
+	);
+	d3_CurrentContextIndex = 0;
+	*(float*) 0xfe7600 = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
+	*(float*) 0xfe75bc = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);
+	{
+		int len;
+
+		len = 0xf800;
+		/* clang-format off */
+		__asm {
+			mov edi, 0xfd7ba0
+			mov ebx, len
+			xor eax, eax
+			lea ecx, [edi+edi*2]
+			and ecx, 3
+			sub ebx, ecx
+			jle short L2
+			rep stosb
+			mov ecx, ebx
+			and ebx, 3
+			shr ecx, 2
+			rep stosd
+		L2:
+			add ecx, ebx
+			rep stosb
+		}
+		/* clang-format on */
+	}
+	for (p = GOLD_NOISE; (int) p < 0xfd7b80; p += 0x100) {
+		for (i = 0; i < 0x100; i++) {
+			p[i] = (rand() << 8) / 0x7fff;
+		}
+	}
+	for (pass = 15; pass != 0; pass--) {
+		for (p = GOLD_NOISE; (int) p < 0xfd7b80; p += 0x100) {
+			for (i = 0; i < 0x100; i++) {
+				a = (rand() << 8) / 0x7fff;
+				b = (rand() << 8) / 0x7fff;
+				q = &GOLD_NOISE[a * 0x100 + b];
+				t = *q;
+				*q = p[i];
+				p[i] = t;
+			}
+		}
+	}
+	d3_ResetRenderGeometryScratch();
+	return 1;
+}

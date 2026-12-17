@@ -1,7 +1,3 @@
-/* clang-format off */
-#include <string.h>
-/* clang-format on */
-
 void d3_ScaleSurface8(unsigned int* destination, unsigned int* source);
 void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source);
 void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source);
@@ -11,92 +7,96 @@ void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source);
 void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source);
 void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
 
+/* Copies or rescales source into destination when both surfaces have the same
+ * pixel format: smaller destinations are downsampled, larger ones upsampled
+ * and equal sizes copied row by row. Only 8-bit indexed, 16, 24 and 32 bit
+ * formats are handled. */
 /* ADDRESS: GOLD 0x00420140 */
-void d3_ScaleSurface(void* destination, void* source)
+void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 {
-	unsigned int* dst;
-	unsigned int* src;
 	unsigned int bpp;
-	unsigned int pal;
-	unsigned int dst_dim;
-	unsigned int src_dim;
-	unsigned int row_bytes;
+	unsigned int indexed;
+	unsigned int dstWidth;
+	unsigned int srcWidth;
 	unsigned int y;
-	char* src_ptr;
-	char* dst_ptr;
+	char* d;
+	char* s;
+	int n;
 
-	src = (unsigned int*) source;
-	dst = (unsigned int*) destination;
-	bpp = src[0x15];
-	if (bpp != dst[0x15]) {
+	bpp = source[0x15];
+	if (bpp != destination[0x15]) {
 		return;
 	}
-	pal = src[0x13] & 0x20;
-	if (pal == 0 && bpp != 16 && bpp != 24 && bpp != 32) {
+	indexed = source[0x13] & 0x20;
+	if (!indexed && bpp != 16 && bpp != 24 && bpp != 32) {
 		return;
 	}
-	dst_dim = dst[3];
-	src_dim = src[3];
-	if (dst_dim < src_dim) {
-		if (pal != 0) {
-			d3_ScaleSurface8(dst, src);
-			return;
-		}
-		if (bpp == 16) {
-			d3_DownsampleSurface16(dst, src);
-			return;
-		}
-		if (bpp == 24) {
-			d3_DownsampleSurface24(dst, src);
-			return;
-		}
-		if (bpp == 32) {
-			d3_DownsampleSurface32(dst, src);
-			return;
-		}
-		return;
-	}
-	if (dst_dim == src_dim) {
-		if (pal != 0) {
-			row_bytes = src_dim;
+	dstWidth = destination[3];
+	srcWidth = source[3];
+	if (dstWidth < srcWidth) {
+		if (indexed) {
+			d3_ScaleSurface8(destination, source);
 		}
 		else if (bpp == 16) {
-			row_bytes = src_dim + src_dim;
+			d3_DownsampleSurface16(destination, source);
 		}
 		else if (bpp == 24) {
-			row_bytes = src_dim + src_dim + src_dim;
+			d3_DownsampleSurface24(destination, source);
 		}
 		else if (bpp == 32) {
-			row_bytes = src_dim * 4;
+			d3_DownsampleSurface32(destination, source);
 		}
-		y = 0;
-		if (y < dst[3]) {
-			do {
-				src_ptr = (char*) src[9] + src[4] * y;
-				dst_ptr = (char*) dst[9] + dst[4] * y;
-				memcpy(dst_ptr, src_ptr, row_bytes);
-				y++;
-			} while (y < dst[3]);
-			if ((unsigned int) &dst_ptr == 4294967295U) {
-				*dst_ptr = *src_ptr;
+		return;
+	}
+	if (dstWidth == srcWidth) {
+		if (indexed) {
+			n = srcWidth;
+		}
+		else if (bpp == 16) {
+			n = srcWidth * 2;
+		}
+		else if (bpp == 24) {
+			n = srcWidth * 3;
+		}
+		else if (bpp == 32) {
+			n = srcWidth * 4;
+		}
+		for (y = 0; y < destination[3]; y++) {
+			s = (char*) source[9] + source[4] * y;
+			d = (char*) destination[9] + destination[4] * y;
+			/* clang-format off */
+			__asm {
+				mov edi, d
+				mov esi, s
+				mov ebx, n
+				lea ecx, [edi+edi*2]
+				and ecx, 3
+				sub ebx, ecx
+				jle short tail
+				rep movsb
+				mov ecx, ebx
+				and ebx, 3
+				shr ecx, 2
+				rep movsd
+			tail:
+				add ecx, ebx
+				rep movsb
 			}
+			/* clang-format on */
 		}
 		return;
 	}
-	if (pal != 0) {
-		d3_ScatterSurface8(dst, src);
-		return;
+	if (indexed) {
+		d3_ScatterSurface8(destination, source);
 	}
-	if (bpp == 16) {
-		d3_UpsampleSurface16(dst, src);
-		return;
+	else if (bpp == 16) {
+		d3_UpsampleSurface16(destination, source);
 	}
-	if (bpp == 24) {
-		d3_UpsampleSurface24(dst, src);
-		return;
+	else if (bpp == 24) {
+		d3_UpsampleSurface24(destination, source);
 	}
-	if (bpp == 32) {
-		d3_UpsampleSurface32(dst, src);
+	else if (bpp == 32) {
+		d3_UpsampleSurface32(destination, source);
 	}
 }
 
