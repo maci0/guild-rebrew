@@ -6,8 +6,13 @@ extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
 
 int d2_SetSlotVisibility(int, int);
+#if defined(REBREW_GOLD)
+int d2_CreateElement(short, short, int);
+void d2_PositionControl(short, short, int);
+#else
 int d2_CreateElement(int, int, int);
 void d2_PositionControl(int, int, int);
+#endif
 int d2_DestroyElement(int);
 
 /* ADDRESS: GOLDTL 0x00584160 */
@@ -146,4 +151,6 @@ void d2_UpdateTutorialArrow(int a0)
 		*(int*) (o + 0x60) = -1;
 		*(int*) (d2_TutorialState + 0x58) = 1;
 	}
+	/* Gold's block layout (shared PositionControl tail at 0x57be96) needs this return. */
+	return;
 }
