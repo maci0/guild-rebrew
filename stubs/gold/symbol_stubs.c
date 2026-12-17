@@ -423,7 +423,10 @@ int d2_ProgressBarTotalDuration = 0;
 int d2_ProgressOverlayGaugeId = 0;
 int d2_ProgressOverlayStepCounter = 0;
 int d2_QuickChatLastTick = 0;
+int d2_RadioGroupCursorInit = 0;
 int d2_RadioGroupItems[1] = {0};
+int d2_RadioGroupLastMouseX = 0;
+int d2_RadioGroupLastMouseY = 0;
 char d2_RadioGroups[1] = {0};
 char * d2_RedrawInfo2 = 0;
 int d2_RenderSurfaceWidth = 0;
@@ -5097,18 +5100,9 @@ int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
 	return 0;
 }
 
-void* __cdecl d3_LoadOrReuseTexture(char* name, int style, unsigned int flags, unsigned int control)
-{
-	return (void*) 0;
-}
-
 char __cdecl d3_LoadScene(const char* filename, void* stream, int progress)
 {
 	return 0;
-}
-
-void __cdecl d3_LoadTextureSurfaceTl(void* resource)
-{
 }
 
 int __cdecl d3_ObjectNoopStub(int a)
@@ -5150,11 +5144,6 @@ char __cdecl d3_RemoveObjectFromCellTree(char* a, char* b)
 
 void __cdecl d3_RemoveSkyLayer(int a, int b)
 {
-}
-
-int __cdecl d3_RenderProjectedShadow(void)
-{
-	return 0;
 }
 
 void __cdecl d3_RenderRainLines(void* a)
@@ -5211,11 +5200,6 @@ char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
 }
 
 int __cdecl d3_StartCameraFlight(int duration, int count, ...)
-{
-	return 0;
-}
-
-int __cdecl d3_SubmitShadowPatch(void* rec, unsigned int map)
 {
 	return 0;
 }

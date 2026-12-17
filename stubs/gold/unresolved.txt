@@ -12939,13 +12939,9 @@ d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _d3_RenderSnowLines
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _d3_RenderRainLines
 d3_UpdateMineExplosions.c.obj : error LNK2001: unresolved external symbol _d3_UpdateFloorLighting
-d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_SubmitShadowPatch
-d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_RenderProjectedShadow
 d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_ShadowFormatFlag
 d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_ShadowSizeThresholds
 d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_ShadowMapEnabled
-d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_LoadTextureSurfaceTl
-d3_UpdateNodeShadowMap.c.obj : error LNK2001: unresolved external symbol _d3_LoadOrReuseTexture
 d3_UpdateSceneDetailLevel.c.obj : error LNK2001: unresolved external symbol _d3_FloorDetailStep
 d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_1040504
 d3_UpdateTextureScrollOffsets.c.obj : error LNK2001: unresolved external symbol _g_1040584
@@ -13441,3 +13437,6 @@ evt_EvaluateScriptExpression.c.obj : error LNK2001: unresolved external symbol _
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_7f4ca0
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_85a0a0
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_aed32c
+d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupLastMouseY
+d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupLastMouseX
+d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupCursorInit

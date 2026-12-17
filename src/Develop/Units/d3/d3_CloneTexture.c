@@ -22,6 +22,7 @@ typedef struct {
 extern TexSlot* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern unsigned int d3_TextureCount;
+extern int d3_NextTextureId;
 #else
 /* SIZE 0x70 */
 typedef struct {
@@ -95,8 +96,8 @@ Tex* d3_CloneTexture(Tex* source, int style_key, char clone_animation_frames)
 #if defined(REBREW_GOLD)
 		clone->style_key = style_key;
 		clone->reference_count = 1;
-		clone->flags |= 2;
 		clone->source_texture_address = (int) source;
+		clone->flags |= 2;
 		if (source->flags & 2) {
 			clone->alias_texture_index = source->alias_texture_index;
 		}
@@ -105,14 +106,14 @@ Tex* d3_CloneTexture(Tex* source, int style_key, char clone_animation_frames)
 		}
 		d3_TextureCount++;
 		if (clone->animation_group_id != -1 && clone->animation_frame_count > 0 && clone_animation_frames) {
-			clone->animation_group_id = *(int*) 0xfb91a0;
+			clone->animation_group_id = d3_NextTextureId;
 			for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++) {
 				if (((Tex*) d3_TextureBank)[texture_index].reference_count > 0 &&
 					((Tex*) d3_TextureBank)[texture_index].animation_group_id == source->animation_group_id) {
 					d3_CloneTexture(&((Tex*) d3_TextureBank)[texture_index], style_key, 0);
 				}
 			}
-			++(*(int*) 0xfb91a0);
+			d3_NextTextureId++;
 		}
 #else
 		clone->style_key = style_key;

@@ -108,13 +108,14 @@ void d2_HandleSliderInput(void)
 	Glyph* bar;
 	int mx;
 	int max;
-
 #if defined(REBREW_GOLD)
-	if (SLIDER_DRAG && *(int*) 0x5febcc != -1) {
+	int held;
+
+	held = SLIDER_DRAG;
+	if (held && *(int*) 0x5febcc != -1) {
 		SLIDER_SELECTED = *(int*) 0x5febcc;
 	}
 	else {
-		SLIDER_SELECTED = SLIDER_SELECTED;
 		*(int*) 0x5febcc = -1;
 	}
 #endif
@@ -134,8 +135,10 @@ void d2_HandleSliderInput(void)
 		my = SLIDER_MOUSE_Y;
 	}
 #if defined(REBREW_GOLD)
-#endif
+	if (held != 0) {
+#else
 	if (SLIDER_DRAG != 0) {
+#endif
 		font = (*(char**) &s->data);
 		g = SLIDER_ENTRY(font, 0);
 		SLIDER_ENTRY(font, 1);
