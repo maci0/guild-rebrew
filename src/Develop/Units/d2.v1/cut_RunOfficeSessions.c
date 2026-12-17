@@ -380,7 +380,7 @@ void cut_RunOfficeSessions(char* event)
 				if (s2C == 0) {
 					s2C = msx_StartAmbientTrack((char*) CUT_OFFICE_VA_68C1D0, 0x40);
 				}
-				for (i = 0; i < s44; i++) {
+				for (i = 0; i < s0C; i++) {
 					s04 = gm_SelectEntityHeadSet(*(unsigned short*) blkA.s84[i]);
 					if (s04 != 0) {
 						sprintf(&mid[0x2a8], (char*) CUT_OFFICE_VA_68C1C8, blkB.sD0[i], (char*) (s04 + 4));
@@ -390,7 +390,7 @@ void cut_RunOfficeSessions(char* event)
 					}
 					evt_StartGfxScript((char*) CUT_OFFICE_VA_68C184, &mid[0x2a8]);
 				}
-				for (i = 0; i < s44; i++) {
+				for (i = 0; i < s0C; i++) {
 					sprintf(&mid[0x2a8], "%i", blkB.sD0[i]);
 					evt_StartGfxScript((char*) CUT_OFFICE_VA_68C158, &mid[0x2a8]);
 				}
@@ -414,7 +414,7 @@ void cut_RunOfficeSessions(char* event)
 					if (amt_IsCandidateInOffice(s20, (char*) (s00 - 4)) != 0) {
 						i = 0;
 						k = 0;
-						while (i < s44) {
+						while (i < s0C) {
 							if (((char*) blkA.s84[i])[0x166] != 0) {
 								k += 1;
 							}
@@ -681,7 +681,7 @@ void cut_RunOfficeSessions(char* event)
 				if (s2C == 0) {
 					s2C = msx_StartAmbientTrack((char*) CUT_OFFICE_VA_68C1D0, 0x40);
 				}
-				for (i = 0; i < s44; i++) {
+				for (i = 0; i < s0C; i++) {
 					s04 = gm_SelectEntityHeadSet(*(unsigned short*) blkA.s84[i]);
 					if (s04 != 0) {
 						sprintf(&mid[0x1a8], (char*) CUT_OFFICE_VA_68C1C8, blkB.sD0[i], (char*) (s04 + 4));
@@ -691,7 +691,7 @@ void cut_RunOfficeSessions(char* event)
 					}
 					evt_StartGfxScript((char*) CUT_OFFICE_VA_68C184, &mid[0x1a8]);
 				}
-				for (i = 0; i < s44; i++) {
+				for (i = 0; i < s0C; i++) {
 					sprintf(&mid[0x1a8], "%i", blkB.sD0[i]);
 					evt_StartGfxScript((char*) CUT_OFFICE_VA_68C158, &mid[0x1a8]);
 				}
@@ -715,7 +715,7 @@ void cut_RunOfficeSessions(char* event)
 						blkA.blkD.sA4 = *(unsigned char*) s00;
 						i = 0;
 						rs20 = 0;
-						while (i < s44) {
+						while (i < s0C) {
 							if (amt_IsNextOfficeStep((void*) blkA.s84[i], blkA.blkD.sA4) != 0 &&
 								((char*) blkA.s84[i])[0x1b1] == 0) {
 								rs20 += 1;
