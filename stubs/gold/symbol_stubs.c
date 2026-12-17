@@ -2414,6 +2414,7 @@ char main_IniLanguage[64] = {0};
 int main_IniTextureDivider = 0;
 int main_Instance = 0;
 int main_IntroMovieHandle = 0;
+int main_IsWindowsNT = 0;
 int main_LanguageId = 0;
 int main_LoopFlags = 0;
 int main_MessageFilterMask = 0;
@@ -2425,6 +2426,8 @@ int main_QuitAppFlag = 0;
 unsigned char main_ResolutionIndex = 0;
 int main_ScreenHeight = 0;
 int main_ScreenWidth = 0;
+int main_ScreensaverWasActive = 0;
+int main_ShowIntroFlag = 0;
 int main_SoundEnabledInitFlag = 0;
 unsigned char main_WindowActivated = 0;
 int msx_AmbientDriver = 0;
@@ -2556,6 +2559,7 @@ char str_AttachAnimLooped[17] = {0};
 char str_AttachAnimLoopedToAll[22] = {0};
 char str_Avatar_not_found_in_savegame[1] = {0};
 char str_B[2] = {0};
+char str_BERUF[8] = {0};
 char str_BLACK[6] = {0};
 char str_Berufe_Messagebox_Meisterpruefung[1] = {0};
 char str_Brand_Beginn[13] = {0};
@@ -6078,6 +6082,10 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 	return 0;
 }
 
+void __cdecl hst_SetHistoryScrollModeFlag(unsigned char v)
+{
+}
+
 void __cdecl hst_ShowDueTextScroll(void)
 {
 }
@@ -6130,6 +6138,11 @@ int __cdecl ls_SaveMissionJobs(void* stream)
 
 void __cdecl main_ClearStartupBuffer(void)
 {
+}
+
+int __cdecl main_CreateGameWindowAndDevice(int topmost)
+{
+	return 0;
 }
 
 void __cdecl main_ExitToGameLoop(void* fn)
