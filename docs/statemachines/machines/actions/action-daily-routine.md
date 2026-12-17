@@ -102,13 +102,6 @@ stateDiagram-v2
 
 - [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](action-daily-routine-worker-flags.md): Two bits in the flag word +0x1c8 of each character record that keep the daily routine from moving a worker twice. 0x1000 is set when the morning pass has sent the worker to work, 0x800 when the evening pass has sent it home. Both are cleared at the start of the next turn. gm_SimulatePoliticians sets and clears bit 0x1000 for office holders through the same word. Kind 0x3a is HE_SIM_PERSONAL (simulation of the staff) in he_ActionNames.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- he_RunDailyRoutine.c:98 stores the workplace pointer (+0x16c) in the walk counter, so the C loop would stop at the first worker away from work and reschedule; native (0x00567631 to 0x005677db) never writes that pointer to the counter and increments it only after a walk (0x00567788).
-- he_RunDailyRoutine.c:273 runs the final sweep when hour >= close + 2; native at 0x00567dc2 (fcompp, test ah,5, jp) runs it only when close + 2 < hour.
-
 ## Notes
 
 - he_RunDailyRoutine is SIZE_MISMATCH in GoldTL, GOLD and GoldDETL. Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeAction sites, the hour comparisons against the open and close tables (the final sweep test differs, see findings), the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. Apart from the findings these agree with the C body.

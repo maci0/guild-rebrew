@@ -130,12 +130,6 @@ stateDiagram-v2
 
 - [Meister product reset latch (bit 0x100)](ai-meister-building-update-hour-latch.md): Bit 0x100 of the Meister flags at +0x1b4 makes a workshop Meister drop his remembered product (+0x1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared. ai_StartMeisterProduction and ai_RunWorkshopMaster contain the same code.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_UpdateMeisterBuilding.c:336 starts the worker scan at gm_EntitySlotTable - 2 (GOLDTL 0x007f4c9e), so its offsets +6, +0, +0x16a, +0x163 and +0x182 read entity +4, +2 - 4, +0x168, +0x161 and +0x180; native GOLDTL 0x0047e9bf starts at 0x007f4ca2 and reads entity +8, +2, +0x16c, +0x165 and +0x184.
-
 ## Notes
 
 - Status is SIZE_MISMATCH in GOLD, GOLDTL and GOLDDETL. Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047e270 and agree with ai_UpdateMeisterBuilding.c.

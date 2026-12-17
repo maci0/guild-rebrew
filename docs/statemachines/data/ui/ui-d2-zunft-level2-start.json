@@ -67,7 +67,7 @@
         "amt_CanUpgradeBuildingTier2"
       ],
       "doc": "The action button was pressed.",
-      "src": "d2_StartZunftLevel2Action.c:31"
+      "src": "d2_StartZunftLevel2Action.c:30"
     },
     {
       "from": "check",
@@ -78,7 +78,7 @@
         "d2_RunZunftLevel2Dialog"
       ],
       "doc": "The player may use the action, so the map picker opens.",
-      "src": "d2_StartZunftLevel2Action.c:67"
+      "src": "d2_StartZunftLevel2Action.c:66"
     },
     {
       "from": "check",
@@ -88,7 +88,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The check failed outright: the generic 'action failed' message is shown.",
-      "src": "d2_StartZunftLevel2Action.c:34"
+      "src": "d2_StartZunftLevel2Action.c:33"
     },
     {
       "from": "check",
@@ -97,21 +97,18 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message.",
-      "src": "d2_StartZunftLevel2Action.c:37"
+      "src": "d2_StartZunftLevel2Action.c:36"
     },
     {
       "from": "city-map",
       "to": "idle",
       "event": "picker-closed",
       "doc": "Control returns to the caller. This entry point does not restore the HUD itself.",
-      "src": "d2_StartZunftLevel2Action.c:67"
+      "src": "d2_StartZunftLevel2Action.c:66"
     }
   ],
   "notes": [
     "The follow up dialog is documented in ui-d2-zunft-level2-dialog.",
     "The request word +8 is the immediate 0x007d4190 in GOLDTL (0x005aa456), GOLDDETL (0x0058ef66) and GOLD (0x005a1126), a building category mask, not the address of a filter table. Read with the rule in ui-d2-target-select-launch (bit n = category n, +0xc = 1 adds category 0x20) it selects categories 4, 7, 8, 0xe, 0x10, 0x12, 0x13, 0x14, 0x15, 0x16 and 0x20."
-  ],
-  "findings": [
-    "d2_StartZunftLevel2Action.c:64 stores the address of g_7d4190 at request +8; native code in all three editions (GOLDTL 0x005aa456) stores the immediate 0x7d4190, which gm_IsActionAllowedForEntity reads as a category mask. The C only matches while the symbol is placed at that address."
   ]
 }

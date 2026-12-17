@@ -1081,8 +1081,6 @@ Game functions cited as the source of a machine.
 | `d2_RunCreatePlayerWizard` | [Create player wizard](machines/ui/ui-d2-create-player-wizard.md) | source | RELOC |
 | `d2_RunCreatePlayerWizard` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | RELOC |
 | `d2_RunCreatePlayerWizard` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
-| `d2_RunCurseContactDialog` | [Fluch (curse) contact menu](machines/ui/ui-d2-curse-contact-dialog.md) | source | RELOC |
-| `d2_RunCurseContactDialog` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_RunDeathPactDialog` | [Friedhof death pact dialog](machines/ui/ui-d2-death-pact-dialog.md) | source | RELOC |
 | `d2_RunDiebesgildeInfoDialog` | [Diebesgilde info list](machines/ui/ui-d2-diebesgilde-info-dialog.md) | source | RELOC |
 | `d2_RunDiebesgildeTrainierenDialog` | [Diebesgilde training dialog](machines/ui/ui-d2-diebesgilde-training-dialog.md) | source | RELOC |
@@ -1104,6 +1102,7 @@ Game functions cited as the source of a machine.
 | `d2_RunErpressungDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
 | `d2_RunFireExtinguishDialog` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | RELOC |
 | `d2_RunFireExtinguishDialog` | [Fire extinguish dialog](machines/ui/ui-d2-fire-extinguish-dialog.md) | source | RELOC |
+| `d2_RunFortuneTellerHud` | [Fortune teller menu](machines/ui/ui-d2-fortune-teller-hud.md) | source | RELOC |
 | `d2_RunFortuneTellerHud` | [Fortune teller menu](machines/ui/ui-d2-fortune-teller-hud.md) | source | RELOC |
 | `d2_RunFortuneTellerHud` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_RunFriedhofActions` | [Friedhof action menu](machines/ui/ui-d2-friedhof-actions.md) | source | RELOC |

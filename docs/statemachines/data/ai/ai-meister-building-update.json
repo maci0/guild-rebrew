@@ -467,8 +467,5 @@
     "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
     "This variant has no prune step: flag 8 is not removed when ingredients are short in the store.",
     "The hour latch is documented as ai-meister-building-update-hour-latch."
-  ],
-  "findings": [
-    "ai_UpdateMeisterBuilding.c:336 starts the worker scan at gm_EntitySlotTable - 2 (GOLDTL 0x007f4c9e), so its offsets +6, +0, +0x16a, +0x163 and +0x182 read entity +4, +2 - 4, +0x168, +0x161 and +0x180; native GOLDTL 0x0047e9bf starts at 0x007f4ca2 and reads entity +8, +2, +0x16c, +0x165 and +0x184."
   ]
 }

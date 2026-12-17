@@ -113,12 +113,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunUmlandPatrol` | native disassembly | NEAR_MATCHING | GOLDTL `0x00554170` | [`he_RunUmlandPatrol.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- he_RunUmlandPatrol.c:166 calls gm_AddTime(packet time, 0x1e, 0, 0), 30 hours, but GOLDTL native at 0x0055453e..0x0055457f pushes (0, 0x1e, 0), so the fight cutscene packet start time is now + 30 minutes.
-
 ## Notes
 
 - SIZE_MISMATCH in GOLDTL 0x00554170 and GOLDDETL 0x0053a520; no GOLD address is recorded. All transitions were read from GOLDTL native code (jump table 0x0055474c).

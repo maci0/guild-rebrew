@@ -4,13 +4,13 @@ Generated from [`data/ui/map-ui-places.json`](../../data/ui/map-ui-places.json).
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md)
 
-Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.
+Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-ui-places)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 2 (Feature) | 17 | 32 |  |
+| dispatcher | 2 (Feature) | 16 | 30 |  |
 
 ![Public places and guild houses](../../svg/ui/map-ui-places.svg)
 
@@ -19,54 +19,51 @@ stateDiagram-v2
     direction LR
     state "View shown" as s0
     state "Einkauf hotspot of foreign buildings" as s1
-    state "Fluch contact menu" as s2
-    state "Fortune teller menu" as s3
-    state "Gilde info room HUD" as s4
-    state "Guild level 2 action start" as s5
-    state "Mouse cursor shape bank" as s6
-    state "Tavern dice game display step" as s7
-    state "Theater interior HUD" as s8
-    state "Wirtshaus contact menu" as s9
-    state "Wirtshaus table menu" as s10
-    state "Zigeuner interior HUD" as s11
-    state "Zigeuner contact menu" as s12
-    state "Zollamt menu" as s13
-    state "Zunft level 2 menu" as s14
-    state "Zunft menu" as s15
-    state "Zunft price manipulation menu" as s16
+    state "Fortune teller menu" as s2
+    state "Gilde info room HUD" as s3
+    state "Guild level 2 action start" as s4
+    state "Mouse cursor shape bank" as s5
+    state "Tavern dice game display step" as s6
+    state "Theater interior HUD" as s7
+    state "Wirtshaus contact menu" as s8
+    state "Wirtshaus table menu" as s9
+    state "Zigeuner interior HUD" as s10
+    state "Zigeuner contact menu" as s11
+    state "Zollamt menu" as s12
+    state "Zunft level 2 menu" as s13
+    state "Zunft menu" as s14
+    state "Zunft price manipulation menu" as s15
     [*] --> s0
     s0 --> s1: to-ui-d2-contact-einkauf-hotspot
     s1 --> s0: done
-    s0 --> s2: to-ui-d2-curse-contact-dialog
+    s0 --> s2: to-ui-d2-fortune-teller-hud
     s2 --> s0: done
-    s0 --> s3: to-ui-d2-fortune-teller-hud
+    s0 --> s3: to-ui-d2-gilde-info-hud
     s3 --> s0: done
-    s0 --> s4: to-ui-d2-gilde-info-hud
+    s0 --> s4: to-ui-d2-zunft-level2-start
     s4 --> s0: done
-    s0 --> s5: to-ui-d2-zunft-level2-start
+    s0 --> s5: to-ui-d2-cursor-shape-bank
     s5 --> s0: done
-    s0 --> s6: to-ui-d2-cursor-shape-bank
+    s0 --> s6: to-ui-d2-wirtshaus-dice-step
     s6 --> s0: done
-    s0 --> s7: to-ui-d2-wirtshaus-dice-step
+    s0 --> s7: to-ui-d2-theater-interior-hud
     s7 --> s0: done
-    s0 --> s8: to-ui-d2-theater-interior-hud
+    s0 --> s8: to-ui-d2-wirtshaus-contact-menu
     s8 --> s0: done
-    s0 --> s9: to-ui-d2-wirtshaus-contact-menu
+    s0 --> s9: to-ui-d2-wirtshaus-table-menu
     s9 --> s0: done
-    s0 --> s10: to-ui-d2-wirtshaus-table-menu
+    s0 --> s10: to-ui-d2-zigeuner-interior-hud
     s10 --> s0: done
-    s0 --> s11: to-ui-d2-zigeuner-interior-hud
+    s0 --> s11: to-ui-d2-contact-menu
     s11 --> s0: done
-    s0 --> s12: to-ui-d2-contact-menu
+    s0 --> s12: to-ui-d2-zollamt-menu
     s12 --> s0: done
-    s0 --> s13: to-ui-d2-zollamt-menu
+    s0 --> s13: to-ui-d2-zunft-level2-menu
     s13 --> s0: done
-    s0 --> s14: to-ui-d2-zunft-level2-menu
+    s0 --> s14: to-ui-d2-zunft-menu
     s14 --> s0: done
-    s0 --> s15: to-ui-d2-zunft-menu
+    s0 --> s15: to-ui-d2-zunft-preismanip-menu
     s15 --> s0: done
-    s0 --> s16: to-ui-d2-zunft-preismanip-menu
-    s16 --> s0: done
 ```
 
 ## States
@@ -75,7 +72,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | View shown |  | initial | The current view is on screen and the player does nothing. |  |
 | Einkauf hotspot of foreign buildings |  | normal | Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing. | [Einkauf (purchase) hotspot of foreign buildings](ui-d2-contact-einkauf-hotspot.md) |
-| Fluch contact menu |  | normal | Menu loop with a single contact that casts a curse on the selected character. | [Fluch (curse) contact menu](ui-d2-curse-contact-dialog.md) |
 | Fortune teller menu |  | normal | Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse). | [Fortune teller menu](ui-d2-fortune-teller-hud.md) |
 | Gilde info room HUD |  | normal | Room HUD of the Diebesgilde (thieves guild) office with three hotspots: information, Meisterbrief (master craftsman certificate) and Personalbuch (staff book). | [Gilde info room HUD](ui-d2-gilde-info-hud.md) |
 | Guild level 2 action start |  | normal | Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog. | [Guild level 2 action start](ui-d2-zunft-level2-start.md) |
@@ -97,43 +93,40 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | View shown | to-ui-d2-contact-einkauf-hotspot |  | Einkauf hotspot of foreign buildings | The player enters a public building. |  |  |  |
 | 1 | Einkauf hotspot of foreign buildings | done |  | View shown | Einkauf hotspot of foreign buildings has finished its step and control returns to the caller. |  |  |  |
-| 2 | View shown | to-ui-d2-curse-contact-dialog |  | Fluch contact menu | The player enters a public building. |  |  |  |
-| 3 | Fluch contact menu | done |  | View shown | Fluch contact menu has finished its step and control returns to the caller. |  |  |  |
-| 4 | View shown | to-ui-d2-fortune-teller-hud |  | Fortune teller menu | The player enters a public building. |  |  |  |
-| 5 | Fortune teller menu | done |  | View shown | Fortune teller menu has finished its step and control returns to the caller. |  |  |  |
-| 6 | View shown | to-ui-d2-gilde-info-hud |  | Gilde info room HUD | The player enters a public building. |  |  |  |
-| 7 | Gilde info room HUD | done |  | View shown | Gilde info room HUD has finished its step and control returns to the caller. |  |  |  |
-| 8 | View shown | to-ui-d2-zunft-level2-start |  | Guild level 2 action start | The player enters a public building. |  |  |  |
-| 9 | Guild level 2 action start | done |  | View shown | Guild level 2 action start has finished its step and control returns to the caller. |  |  |  |
-| 10 | View shown | to-ui-d2-cursor-shape-bank |  | Mouse cursor shape bank | The player enters a public building. |  |  |  |
-| 11 | Mouse cursor shape bank | done |  | View shown | Mouse cursor shape bank has finished its step and control returns to the caller. |  |  |  |
-| 12 | View shown | to-ui-d2-wirtshaus-dice-step |  | Tavern dice game display step | The player enters a public building. |  |  |  |
-| 13 | Tavern dice game display step | done |  | View shown | Tavern dice game display step has finished its step and control returns to the caller. |  |  |  |
-| 14 | View shown | to-ui-d2-theater-interior-hud |  | Theater interior HUD | The player enters a public building. |  |  |  |
-| 15 | Theater interior HUD | done |  | View shown | Theater interior HUD has finished its step and control returns to the caller. |  |  |  |
-| 16 | View shown | to-ui-d2-wirtshaus-contact-menu |  | Wirtshaus contact menu | The player enters a public building. |  |  |  |
-| 17 | Wirtshaus contact menu | done |  | View shown | Wirtshaus contact menu has finished its step and control returns to the caller. |  |  |  |
-| 18 | View shown | to-ui-d2-wirtshaus-table-menu |  | Wirtshaus table menu | The player enters a public building. |  |  |  |
-| 19 | Wirtshaus table menu | done |  | View shown | Wirtshaus table menu has finished its step and control returns to the caller. |  |  |  |
-| 20 | View shown | to-ui-d2-zigeuner-interior-hud |  | Zigeuner interior HUD | The player enters a public building. |  |  |  |
-| 21 | Zigeuner interior HUD | done |  | View shown | Zigeuner interior HUD has finished its step and control returns to the caller. |  |  |  |
-| 22 | View shown | to-ui-d2-contact-menu |  | Zigeuner contact menu | The player enters a public building. |  |  |  |
-| 23 | Zigeuner contact menu | done |  | View shown | Zigeuner contact menu has finished its step and control returns to the caller. |  |  |  |
-| 24 | View shown | to-ui-d2-zollamt-menu |  | Zollamt menu | The player enters a public building. |  |  |  |
-| 25 | Zollamt menu | done |  | View shown | Zollamt menu has finished its step and control returns to the caller. |  |  |  |
-| 26 | View shown | to-ui-d2-zunft-level2-menu |  | Zunft level 2 menu | The player enters a public building. |  |  |  |
-| 27 | Zunft level 2 menu | done |  | View shown | Zunft level 2 menu has finished its step and control returns to the caller. |  |  |  |
-| 28 | View shown | to-ui-d2-zunft-menu |  | Zunft menu | The player enters a public building. |  |  |  |
-| 29 | Zunft menu | done |  | View shown | Zunft menu has finished its step and control returns to the caller. |  |  |  |
-| 30 | View shown | to-ui-d2-zunft-preismanip-menu |  | Zunft price manipulation menu | The player enters a public building. |  |  |  |
-| 31 | Zunft price manipulation menu | done |  | View shown | Zunft price manipulation menu has finished its step and control returns to the caller. |  |  |  |
+| 2 | View shown | to-ui-d2-fortune-teller-hud |  | Fortune teller menu | The player enters a public building. |  |  |  |
+| 3 | Fortune teller menu | done |  | View shown | Fortune teller menu has finished its step and control returns to the caller. |  |  |  |
+| 4 | View shown | to-ui-d2-gilde-info-hud |  | Gilde info room HUD | The player enters a public building. |  |  |  |
+| 5 | Gilde info room HUD | done |  | View shown | Gilde info room HUD has finished its step and control returns to the caller. |  |  |  |
+| 6 | View shown | to-ui-d2-zunft-level2-start |  | Guild level 2 action start | The player enters a public building. |  |  |  |
+| 7 | Guild level 2 action start | done |  | View shown | Guild level 2 action start has finished its step and control returns to the caller. |  |  |  |
+| 8 | View shown | to-ui-d2-cursor-shape-bank |  | Mouse cursor shape bank | The player enters a public building. |  |  |  |
+| 9 | Mouse cursor shape bank | done |  | View shown | Mouse cursor shape bank has finished its step and control returns to the caller. |  |  |  |
+| 10 | View shown | to-ui-d2-wirtshaus-dice-step |  | Tavern dice game display step | The player enters a public building. |  |  |  |
+| 11 | Tavern dice game display step | done |  | View shown | Tavern dice game display step has finished its step and control returns to the caller. |  |  |  |
+| 12 | View shown | to-ui-d2-theater-interior-hud |  | Theater interior HUD | The player enters a public building. |  |  |  |
+| 13 | Theater interior HUD | done |  | View shown | Theater interior HUD has finished its step and control returns to the caller. |  |  |  |
+| 14 | View shown | to-ui-d2-wirtshaus-contact-menu |  | Wirtshaus contact menu | The player enters a public building. |  |  |  |
+| 15 | Wirtshaus contact menu | done |  | View shown | Wirtshaus contact menu has finished its step and control returns to the caller. |  |  |  |
+| 16 | View shown | to-ui-d2-wirtshaus-table-menu |  | Wirtshaus table menu | The player enters a public building. |  |  |  |
+| 17 | Wirtshaus table menu | done |  | View shown | Wirtshaus table menu has finished its step and control returns to the caller. |  |  |  |
+| 18 | View shown | to-ui-d2-zigeuner-interior-hud |  | Zigeuner interior HUD | The player enters a public building. |  |  |  |
+| 19 | Zigeuner interior HUD | done |  | View shown | Zigeuner interior HUD has finished its step and control returns to the caller. |  |  |  |
+| 20 | View shown | to-ui-d2-contact-menu |  | Zigeuner contact menu | The player enters a public building. |  |  |  |
+| 21 | Zigeuner contact menu | done |  | View shown | Zigeuner contact menu has finished its step and control returns to the caller. |  |  |  |
+| 22 | View shown | to-ui-d2-zollamt-menu |  | Zollamt menu | The player enters a public building. |  |  |  |
+| 23 | Zollamt menu | done |  | View shown | Zollamt menu has finished its step and control returns to the caller. |  |  |  |
+| 24 | View shown | to-ui-d2-zunft-level2-menu |  | Zunft level 2 menu | The player enters a public building. |  |  |  |
+| 25 | Zunft level 2 menu | done |  | View shown | Zunft level 2 menu has finished its step and control returns to the caller. |  |  |  |
+| 26 | View shown | to-ui-d2-zunft-menu |  | Zunft menu | The player enters a public building. |  |  |  |
+| 27 | Zunft menu | done |  | View shown | Zunft menu has finished its step and control returns to the caller. |  |  |  |
+| 28 | View shown | to-ui-d2-zunft-preismanip-menu |  | Zunft price manipulation menu | The player enters a public building. |  |  |  |
+| 29 | Zunft price manipulation menu | done |  | View shown | Zunft price manipulation menu has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `to-ui-d2-contact-einkauf-hotspot` | Einkauf hotspot of foreign buildings | The player enters a public building: Einkauf (purchase) hotspot of foreign buildings. |
-| `to-ui-d2-curse-contact-dialog` | Fluch contact menu | The player enters a public building: Fluch (curse) contact menu. |
 | `to-ui-d2-fortune-teller-hud` | Fortune teller menu | The player enters a public building: Fortune teller menu. |
 | `to-ui-d2-gilde-info-hud` | Gilde info room HUD | The player enters a public building: Gilde info room HUD. |
 | `to-ui-d2-zunft-level2-start` | Guild level 2 action start | The player enters a public building: Guild level 2 action start. |
@@ -155,7 +148,6 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_OpenContactEinkaufPanel` | C source | RELOC | GOLDTL `0x00597ec0` | [`d2_OpenContactEinkaufPanel.c`](../../../../src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c) |
-| `d2_RunCurseContactDialog` | C source | RELOC | GOLD `0x005d9c70` | [`d2_RunCurseContactDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c) |
 | `d2_RunFortuneTellerHud` | C source | RELOC | GOLDTL `0x005e68e0` | [`d2_RunFortuneTellerHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c) |
 | `d2_RunGildeInfoHud` | C source | RELOC | GOLDTL `0x0059cd20` | [`d2_RunGildeInfoHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunGildeInfoHud.c) |
 | `d2_StartZunftLevel2Action` | C source | RELOC | GOLDTL `0x005aa390` | [`d2_StartZunftLevel2Action.c`](../../../../src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c) |
@@ -174,7 +166,6 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Einkauf (purchase) hotspot of foreign buildings](ui-d2-contact-einkauf-hotspot.md): Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.
-- [Fluch (curse) contact menu](ui-d2-curse-contact-dialog.md): Menu loop with a single contact that casts a curse on the selected character.
 - [Fortune teller menu](ui-d2-fortune-teller-hud.md): Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse).
 - [Gilde info room HUD](ui-d2-gilde-info-hud.md): Room HUD of the Diebesgilde (thieves guild) office with three hotspots: information, Meisterbrief (master craftsman certificate) and Personalbuch (staff book).
 - [Guild level 2 action start](ui-d2-zunft-level2-start.md): Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.

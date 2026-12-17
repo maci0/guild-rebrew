@@ -136,12 +136,6 @@ stateDiagram-v2
 - [New game: mission list](ui-d2-choose-mission-dialog.md): Radio list of the free game and the missions. Accept on a mission calls d2_ChooseMission; the dialog closes once a result other than 0xff exists.
 - [New game: player data wizard](ui-d2-choose-player-dialog.md): Six step wizard for first name, family name, gender, faith and coat of arms. A local step counter reveals one more form section per step; back input steps down or closes at step 0.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d2_RunChooseHistoryDialog.c:153-243 runs apply_mission_selection for v2 only when accept, Enter or retry is set, and closes on the cancel button only while v2 is 0; native GOLDTL 0x0053ddbc-0x0053ddc2 jumps to apply_mission_selection (0x0053de5c) whenever v2 is set, also in a frame without accept, so the player wizard reopens at once. The function is SIZE_MISMATCH.
-
 ## Notes
 
 - The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x0053dc20 and agree with the C body unless a note says otherwise.

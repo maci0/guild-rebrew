@@ -118,12 +118,6 @@ stateDiagram-v2
 - [Full screen backdrop picture](ui-d2-backdrop-resource.md): One full screen backdrop picture (main menu, loading screen, credits, lobby, round summary) drawn behind all GUI elements. Setting a backdrop releases the previous one and takes a reference on the new resource; clearing the screen drops it.
 - [Label first draw mode](ui-d2-label-redraw-mode.md): A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d2_RenderAllElements.c:710-717 (kinds 5 and 8) sets +0x3c to 0 when the control is not under the mouse and +0x38 is set, otherwise 1; native GOLDTL 0x0046a583..0x0046a5a9 sets it to 1 when the control is under the mouse or +0x38 is set and to 0 only when neither holds (both only with flag mask 1 in +0x1d0).
-
 ## Notes
 
 - Read from GOLDTL native code (status SIZE_MISMATCH). The switch at 0x0046a37x subtracts 1 from the kind, compares with 0x46 and uses the byte table at 0x0046abe4 and the jump table at 0x0046abbc. All ten case targets were decoded from those tables and match the C switch.

@@ -424,8 +424,5 @@
     "The retry paths read d2_CurrentElementId again before the mission dialog opens, so the speed flag is set from whatever control was clicked last.",
     "GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global (C lines 36 to 77).",
     "Loop flags 0xc6."
-  ],
-  "findings": [
-    "d2_RunChooseHistoryDialog.c:153-243 runs apply_mission_selection for v2 only when accept, Enter or retry is set, and closes on the cancel button only while v2 is 0; native GOLDTL 0x0053ddbc-0x0053ddc2 jumps to apply_mission_selection (0x0053de5c) whenever v2 is set, also in a frame without accept, so the player wizard reopens at once. The function is SIZE_MISMATCH."
   ]
 }

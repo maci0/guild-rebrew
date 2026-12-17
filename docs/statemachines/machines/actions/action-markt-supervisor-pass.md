@@ -81,12 +81,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunMarktSupervisor` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00568060` | [`he_RunMarktSupervisor.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunMarktSupervisor.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- he_RunMarktSupervisor.c:268 picks 0.8 times the base when the stock t is below half the base; native GOLDTL 0x0056876c-0x00568785 picks it when t is at most half the base, so the two differ when t equals exactly half the base.
-
 ## Notes
 
 - Verified in the GOLDTL disassembly: the phase order, loop bounds (0x2a80 bytes = 0x55 slots, town table 0x868354 to 0x868c30), the object ids 0x1db and 0x1dc and the call sequence.

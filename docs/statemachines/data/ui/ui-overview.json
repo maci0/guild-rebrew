@@ -190,7 +190,7 @@
     {
       "id": "map-ui-places",
       "label": "Public places and guild houses",
-      "doc": "Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
+      "doc": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
       "machine": "map-ui-places"
     },
     {

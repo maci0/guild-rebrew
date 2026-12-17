@@ -124,12 +124,6 @@ stateDiagram-v2
 
 - [Candidate ring start and step](ai-candidate-ring.md): After the candidate table is built, ai_CandidateRingPtr gets a start entry and a step so that later pickers visit the candidates in a pseudo random order. With more than 3 candidates the start is random and the step is 1 or a small prime below the count; a step that divides the count is moved up or down by one, which does not guarantee that every entry is visited (count 6 with step 3 becomes 2 or 4).
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_BuildActionCandidates.c:123 sets the neighbour groups 4 and 5 when cls == grp, where grp is 2 for office group 3; native GOLDTL 0x004a37c1 compares cls with the constant 3, so a level 3 office of group 3 collects groups 4 and 5 in native and group 0 in the C.
-
 ## Notes
 
 - Status SIZE_MISMATCH in all editions (GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60). The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.

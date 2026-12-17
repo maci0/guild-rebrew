@@ -61,12 +61,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3snd_UpdateAmbientSources` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00419990` | [`d3snd_UpdateAmbientSources.c`](../../../../src/Develop/Units/d3/d3snd_UpdateAmbientSources.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d3snd_UpdateAmbientSources.c:291 divides the sine sum by the just computed volume when it builds the one-shot pan; native GoldTL 0x0041a052 divides by the merged direction count (stack slot written at 0x00419f02, the same divisor the looped path uses at 0x00419f81).
-
 ## Notes
 
 - 0xea60 is 60000 and 0x1d4c0 is 120000. An elapsed value of exactly 120000 does nothing.

@@ -95,36 +95,36 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | In the building's main room | enter |  | Save view, find the room scene | A room object was chosen inside a building. The base frame depth is raised for the room's dialogs. |  | `sv_ResetSelectionState` `sv_ClearObjectSelection` | `d2_EnterObjektInterior.c:56` |
-| 1 | Save view, find the room scene | automatic | `scene_index == 0xfe` | Pick the room screen | Scene index 0xfe marks a room without a scene of its own. Its screen runs over the current scene. |  |  | `d2_EnterObjektInterior.c:71` |
-| 2 | Save view, find the room scene | automatic | `scene_index == 0xff \|\| slot_dirty` | Switch to the room scene | The room scene is not in memory (0xff) or must be reloaded, so it is loaded first with overlays suppressed. |  | `init_LoadObjektScene` | `d2_EnterObjektInterior.c:72` |
-| 3 | Save view, find the room scene | automatic |  | Switch to the room scene | The room scene is already loaded. |  |  | `d2_EnterObjektInterior.c:77` |
-| 4 | Switch to the room scene | ready |  | Pick the room screen | The player now sees the room. The building remembers the room id in its field +0x29. |  | `d3_SelectSceneContext` `d3_InitUniverse` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d3_SetNodePosition` `d3_SetObjectRotation` | `d2_EnterObjektInterior.c:78` |
-| 5 | Pick the room screen | automatic | `room_id == 0x2d` | 0x2d Workshop book | Room id 0x2d opens this screen. |  | `d2_RunWorkshopBookHud` | `d2_EnterObjektInterior.c:105` |
-| 6 | 0x2d Workshop book | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 7 | Pick the room screen | automatic | `room_id == 0x33` | 0x33 Wache (guard room) | Room id 0x33 opens this screen. |  | `d2_RunWacheInteriorHud` | `d2_EnterObjektInterior.c:108` |
-| 8 | 0x33 Wache (guard room) | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 9 | Pick the room screen | automatic | `room_id == 0x2c \|\| room_id == 0x109` | 0x2c Upgrade tree | Room id 0x2c or 0x109 opens this screen. |  | `d2_RunUpgradeTechTreeHud` | `d2_EnterObjektInterior.c:111` |
-| 10 | 0x2c Upgrade tree | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 11 | Pick the room screen | automatic | `room_id == 0x37` | 0x37 Mine | Room id 0x37 opens this screen. |  | `d2_RunMineInteriorHud` | `d2_EnterObjektInterior.c:114` |
-| 12 | 0x37 Mine | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 13 | Pick the room screen | automatic | `room_id == 0x107` | 0x107 Gilde (guild) information | Room id 0x107 opens this screen. |  | `d2_RunGildeInfoHud` | `d2_EnterObjektInterior.c:117` |
-| 14 | 0x107 Gilde (guild) information | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 15 | Pick the room screen | automatic | `room_id == 0x205` | 0x205 Friedhof Kapelle (graveyard chapel) menu | Room id 0x205 opens this screen. |  | `d2_RunFriedhofKapelleMenu` | `d2_EnterObjektInterior.c:123` |
-| 16 | 0x205 Friedhof Kapelle (graveyard chapel) menu | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 17 | Pick the room screen | automatic | `room_id == 0x211` | 0x211 Friedhof (graveyard) interior | Room id 0x211 opens this screen. |  | `d2_RunFriedhofInteriorHud` | `d2_EnterObjektInterior.c:126` |
-| 18 | 0x211 Friedhof (graveyard) interior | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 19 | Pick the room screen | automatic | `room_id == 0x21b` | 0x21b Seance menu | Room id 0x21b opens this screen. |  | `d2_RunFriedhofSeanceMenu` | `d2_EnterObjektInterior.c:129` |
-| 20 | 0x21b Seance menu | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 21 | Pick the room screen | automatic | `room_id == 0x276` | 0x276 Contact menu | Room id 0x276 opens this screen. |  | `d2_RunContactMenu` | `d2_EnterObjektInterior.c:132` |
-| 22 | 0x276 Contact menu | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 23 | Pick the room screen | automatic | `room_id == 0x28a` | 0x28a Fortune teller | Room id 0x28a opens this screen. |  | `d2_RunFortuneTellerHud` | `d2_EnterObjektInterior.c:135` |
-| 24 | 0x28a Fortune teller | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 25 | Pick the room screen | automatic | `room_id == 0x27f` | 0x27f Theater | Room id 0x27f opens this screen. |  | `d2_RunTheaterInteriorHud` | `d2_EnterObjektInterior.c:142` |
-| 26 | 0x27f Theater | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
-| 27 | Pick the room screen | automatic |  | Standard interior loop | The room has no screen of its own, so the common interior loop runs for it. |  | `d2_RunDefaultBuildingInterior` | `d2_EnterObjektInterior.c:146` |
-| 28 | Standard interior loop | leave |  | Return to the main room | The player left the room and goes back to the main room of the building. |  |  | `d2_EnterObjektInterior.c:149` |
-| 29 | Return to the main room | ready |  | In the building's main room | The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior.c:92 and 99), so they get whatever the stack held. |  | `d2_ClearStatusTextSlots` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DeinitUniverse` `d3_SelectSceneContext` `gm_QueryEntities` | `d2_EnterObjektInterior.c:171` |
+| 0 | In the building's main room | enter |  | Save view, find the room scene | A room object was chosen inside a building. The base frame depth is raised for the room's dialogs. |  | `sv_ResetSelectionState` `sv_ClearObjectSelection` | `d2_EnterObjektInterior.c:55` |
+| 1 | Save view, find the room scene | automatic | `scene_index == 0xfe` | Pick the room screen | Scene index 0xfe marks a room without a scene of its own. Its screen runs over the current scene. |  |  | `d2_EnterObjektInterior.c:70` |
+| 2 | Save view, find the room scene | automatic | `scene_index == 0xff \|\| slot_dirty` | Switch to the room scene | The room scene is not in memory (0xff) or must be reloaded, so it is loaded first with overlays suppressed. |  | `init_LoadObjektScene` | `d2_EnterObjektInterior.c:71` |
+| 3 | Save view, find the room scene | automatic |  | Switch to the room scene | The room scene is already loaded. |  |  | `d2_EnterObjektInterior.c:76` |
+| 4 | Switch to the room scene | ready |  | Pick the room screen | The player now sees the room. The building remembers the room id in its field +0x29. |  | `d3_SelectSceneContext` `d3_InitUniverse` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d3_SetNodePosition` `d3_SetObjectRotation` | `d2_EnterObjektInterior.c:77` |
+| 5 | Pick the room screen | automatic | `room_id == 0x2d` | 0x2d Workshop book | Room id 0x2d opens this screen. |  | `d2_RunWorkshopBookHud` | `d2_EnterObjektInterior.c:104` |
+| 6 | 0x2d Workshop book | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 7 | Pick the room screen | automatic | `room_id == 0x33` | 0x33 Wache (guard room) | Room id 0x33 opens this screen. |  | `d2_RunWacheInteriorHud` | `d2_EnterObjektInterior.c:107` |
+| 8 | 0x33 Wache (guard room) | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 9 | Pick the room screen | automatic | `room_id == 0x2c \|\| room_id == 0x109` | 0x2c Upgrade tree | Room id 0x2c or 0x109 opens this screen. |  | `d2_RunUpgradeTechTreeHud` | `d2_EnterObjektInterior.c:110` |
+| 10 | 0x2c Upgrade tree | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 11 | Pick the room screen | automatic | `room_id == 0x37` | 0x37 Mine | Room id 0x37 opens this screen. |  | `d2_RunMineInteriorHud` | `d2_EnterObjektInterior.c:113` |
+| 12 | 0x37 Mine | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 13 | Pick the room screen | automatic | `room_id == 0x107` | 0x107 Gilde (guild) information | Room id 0x107 opens this screen. |  | `d2_RunGildeInfoHud` | `d2_EnterObjektInterior.c:116` |
+| 14 | 0x107 Gilde (guild) information | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 15 | Pick the room screen | automatic | `room_id == 0x205` | 0x205 Friedhof Kapelle (graveyard chapel) menu | Room id 0x205 opens this screen. |  | `d2_RunFriedhofKapelleMenu` | `d2_EnterObjektInterior.c:122` |
+| 16 | 0x205 Friedhof Kapelle (graveyard chapel) menu | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 17 | Pick the room screen | automatic | `room_id == 0x211` | 0x211 Friedhof (graveyard) interior | Room id 0x211 opens this screen. |  | `d2_RunFriedhofInteriorHud` | `d2_EnterObjektInterior.c:125` |
+| 18 | 0x211 Friedhof (graveyard) interior | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 19 | Pick the room screen | automatic | `room_id == 0x21b` | 0x21b Seance menu | Room id 0x21b opens this screen. |  | `d2_RunFriedhofSeanceMenu` | `d2_EnterObjektInterior.c:128` |
+| 20 | 0x21b Seance menu | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 21 | Pick the room screen | automatic | `room_id == 0x276` | 0x276 Contact menu | Room id 0x276 opens this screen. |  | `d2_RunContactMenu` | `d2_EnterObjektInterior.c:131` |
+| 22 | 0x276 Contact menu | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 23 | Pick the room screen | automatic | `room_id == 0x28a` | 0x28a Fortune teller | Room id 0x28a opens this screen. |  | `d2_RunFortuneTellerHud` | `d2_EnterObjektInterior.c:134` |
+| 24 | 0x28a Fortune teller | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 25 | Pick the room screen | automatic | `room_id == 0x27f` | 0x27f Theater | Room id 0x27f opens this screen. |  | `d2_RunTheaterInteriorHud` | `d2_EnterObjektInterior.c:137` |
+| 26 | 0x27f Theater | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:144` |
+| 27 | Pick the room screen | automatic |  | Standard interior loop | The room has no screen of its own, so the common interior loop runs for it. |  | `d2_RunDefaultBuildingInterior` | `d2_EnterObjektInterior.c:141` |
+| 28 | Standard interior loop | leave |  | Return to the main room | The player left the room and goes back to the main room of the building. |  |  | `d2_EnterObjektInterior.c:144` |
+| 29 | Return to the main room | ready |  | In the building's main room | The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior.c:91 and 98), so they get whatever the stack held. |  | `d2_ClearStatusTextSlots` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DeinitUniverse` `d3_SelectSceneContext` `gm_QueryEntities` | `d2_EnterObjektInterior.c:166` |
 
 ## Events
 
@@ -151,5 +151,5 @@ stateDiagram-v2
 ## Notes
 
 - RELOC in GOLD (0x0059f560), GOLDDETL (0x0058d3a0) and GOLDTL (1418 bytes each).
-- GOLD opens d2_RunCurseContactDialog for room id 0x28a instead of the fortune teller screen.
+- GOLD opens the fortune teller screen (d2_RunFortuneTellerHud, GOLD 0x005d9c70) for room id 0x28a.
 - The English glosses of the room ids come from the called function names. Room ids 0x2c and 0x109 share the upgrade tree screen.

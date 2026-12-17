@@ -97,8 +97,5 @@
     "0xea60 is 60000 and 0x1d4c0 is 120000. An elapsed value of exactly 120000 does nothing.",
     "Which waters have ids of 4 and above (for example wells or fountains) is not known from this code.",
     "Pan of the one-shot = (sum of the merged directions' sines / number of merged directions + 1) * 63, as for looped sources; sb_PlayVoice gets (0, name, 1, pan, volume, 0, 0) (pushes at 0x0041a037 to 0x0041a078)."
-  ],
-  "findings": [
-    "d3snd_UpdateAmbientSources.c:291 divides the sine sum by the just computed volume when it builds the one-shot pan; native GoldTL 0x0041a052 divides by the merged direction count (stack slot written at 0x00419f02, the same divisor the looped path uses at 0x00419f81)."
   ]
 }

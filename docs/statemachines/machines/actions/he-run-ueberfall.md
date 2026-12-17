@@ -100,12 +100,6 @@ stateDiagram-v2
 | `he_RunUeberfall` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0056b700` | [`he_RunUeberfall.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUeberfall.c) |
 | `he_StartUeberfall` | C source | RELOC | GOLDTL `0x0056b680` | [`he_StartUeberfall.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartUeberfall.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- he_RunUeberfall.c:350 calls gm_AddTime(packet time, 0xf, 0, 0), 15 hours, but GOLDTL native at 0x0056bca8..0x0056bcd3 pushes (0, 0xf, 0), so the cutscene packet start time is now + 15 minutes.
-
 ## Notes
 
 - SIZE_MISMATCH in GOLD 0x005633d0, GOLDTL 0x0056b700 and GOLDDETL 0x00551700. The state dispatch (jump table 0x0056bf74, index action_state + 2), all state writes and all exits were read from GOLDTL native code and agree with the C body.

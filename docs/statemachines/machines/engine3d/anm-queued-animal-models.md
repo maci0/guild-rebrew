@@ -70,12 +70,6 @@ stateDiagram-v2
 | `anm_SpawnQueuedAnimals` | C source | RELOC | GOLDTL `0x004bcae0` | [`anm_animal_queue.c`](../../../../src/Develop/Units/d3/anm_animal_queue.c) |
 | `anm_QueueDefaultAnimalModels` | C source | RELOC | GOLDTL `0x004bcb20` | [`anm_animal_queue.c`](../../../../src/Develop/Units/d3/anm_animal_queue.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- gv_SpawnIfPending.c:12 calls gv_SpawnEntities (a SERVER function), but GOLDTL native 0x0044c456 jumps to d3_ReleaseAGFMesh (0x0044a120); the RELOC status hides the wrong call target.
-
 ## Notes
 
 - The only store to gm_QueuedAnimalModelCount (0x007728f4) in GOLDTL is the increment at 0x004bcad3, so nothing resets the count and each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. gm_QueuedAnimalModels (0x01006920) is char *[32] (128 bytes), so a fifth call of anm_QueueDefaultAnimalModels would write past its end. No call or stored pointer to anm_QueueDefaultAnimalModels (0x004bcb20) exists in the GOLDTL image, and the other two functions are called only from it, so the queue is unreached code in GOLDTL.

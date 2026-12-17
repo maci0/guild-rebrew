@@ -216,13 +216,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `io_AppendText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00519190` | [`io_AppendText.c`](../../../../src/Develop/DieGildeAddOn/game/io_AppendText.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- io_AppendText.c:974 handles %% with memcpy(text + i + 4, text + i + 1, ...); native GOLDTL 0x0051acbb..0x0051acc4 moves text + i + 1 to text + i, so the second percent sign is removed.
-- io_AppendText.c:707 and 722 move the text after b and B to the marker position + 2 and continue at the marker position; native GOLDTL 0x0051a444..0x0051a45c and 0x0051a4a4..0x0051a4bc move it to the marker position itself and continue at the marker position - 1.
-
 ## Notes
 
 - The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source, which is SIZE_MISMATCH. For every jump target the named calls of the native handler were compared in order with the C case and agree: C d2_ClearWindowChildren; S and s io_SelectDelimitedString, io_CopyTrailingDigits and main_GetLanguage; T d2_FormatCurrencyString; w io_SelectDelimitedString; i itoa, sprintf and ReportClientMessage; I and a two sprintf each; f itoa and sprintf; W strncat and d2_SetForm; N gm_FormatEntityTitleAndName; r ReportClientMessage and gm_RandomMod; D gm_PackGameTime, gm_GetSeasonFromDate and sprintf; G io_SelectDelimitedString, sprintf and main_GetLanguage. Constants and branches inside a handler were not compared.

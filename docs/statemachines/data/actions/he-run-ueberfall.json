@@ -316,8 +316,5 @@
     "A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall.c:296). No reset of this flag was found in the files read.",
     "Without authority, state 1 skips the attack logic and only runs the deadline test."
   ],
-  "findings": [
-    "he_RunUeberfall.c:350 calls gm_AddTime(packet time, 0xf, 0, 0), 15 hours, but GOLDTL native at 0x0056bca8..0x0056bcd3 pushes (0, 0xf, 0), so the cutscene packet start time is now + 15 minutes."
-  ],
   "subsystem": "actions"
 }

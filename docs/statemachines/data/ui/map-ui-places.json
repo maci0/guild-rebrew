@@ -5,21 +5,13 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
+  "summary": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
   "sources": [
     {
       "function": "d2_OpenContactEinkaufPanel",
       "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
       "module": "GOLDTL",
       "va": "0x00597ec0",
-      "status": "RELOC",
-      "basis": "source"
-    },
-    {
-      "function": "d2_RunCurseContactDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c",
-      "module": "GOLD",
-      "va": "0x005d9c70",
       "status": "RELOC",
       "basis": "source"
     },
@@ -133,11 +125,6 @@
       "doc": "The player enters a public building: Einkauf (purchase) hotspot of foreign buildings."
     },
     {
-      "id": "to-ui-d2-curse-contact-dialog",
-      "label": "Fluch contact menu",
-      "doc": "The player enters a public building: Fluch (curse) contact menu."
-    },
-    {
       "id": "to-ui-d2-fortune-teller-hud",
       "label": "Fortune teller menu",
       "doc": "The player enters a public building: Fortune teller menu."
@@ -225,12 +212,6 @@
       "label": "Einkauf hotspot of foreign buildings",
       "doc": "Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.",
       "machine": "ui-d2-contact-einkauf-hotspot"
-    },
-    {
-      "id": "ui-d2-curse-contact-dialog",
-      "label": "Fluch contact menu",
-      "doc": "Menu loop with a single contact that casts a curse on the selected character.",
-      "machine": "ui-d2-curse-contact-dialog"
     },
     {
       "id": "ui-d2-fortune-teller-hud",
@@ -329,18 +310,6 @@
       "to": "idle",
       "event": "done",
       "doc": "Einkauf hotspot of foreign buildings has finished its step and control returns to the caller."
-    },
-    {
-      "from": "idle",
-      "to": "ui-d2-curse-contact-dialog",
-      "event": "to-ui-d2-curse-contact-dialog",
-      "doc": "The player enters a public building."
-    },
-    {
-      "from": "ui-d2-curse-contact-dialog",
-      "to": "idle",
-      "event": "done",
-      "doc": "Fluch contact menu has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1430 machines, 7845 states, 16687 transitions. 5551 of 5551 source files and native functions ruled on (100.0%).
+1429 machines, 7840 states, 16681 transitions. 5550 of 5550 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -111,7 +111,7 @@ flowchart LR
 | [plants](machines/plants/README.md) | 5 | 24 | 45 | [Plants overview](machines/plants/plants-overview.md) |
 | [runtime](machines/runtime/README.md) | 43 | 198 | 580 | [Runtime services overview](machines/runtime/runtime-overview.md) |
 | [server](machines/server/README.md) | 21 | 126 | 234 | [Game server overview](machines/server/server-overview.md) |
-| [ui](machines/ui/README.md) | 442 | 2240 | 4531 | [User interface overview](machines/ui/ui-overview.md) |
+| [ui](machines/ui/README.md) | 441 | 2235 | 4525 | [User interface overview](machines/ui/ui-overview.md) |
 | [unassigned](machines/unassigned/README.md) | 0 | 0 | 0 |  |
 
 ## Regenerate

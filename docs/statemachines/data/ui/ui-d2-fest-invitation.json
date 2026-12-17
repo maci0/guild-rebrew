@@ -354,8 +354,5 @@
   "In the guest list loop the right button test sits inside the branch that runs only when a dialog button action is pending (0x005c1f2c to 0x005c1f49), so a right click alone may not close that form; this reading follows the C body and the jump at 0x005c1f2e and was not confirmed by running the game.",
   "All frame loops use flags 0x677c7.",
   "GOLD (0x005b5fd0), GOLDDETL (0x005a3d20) and GOLDTL have the same size, 2753 bytes. Their listings were compared instruction by instruction with absolute addresses (0x400000 and above) masked: all 739 instructions are equal, so the machine holds for all three editions."
- ],
- "findings": [
-  "d2_ShowFestInvitation.c:303-305 disables element action_record_or_list_value (the loop counter, 0x10 at that point) when four guests are chosen; native GoldTL 0x005c1e8a-0x005c1e96 disables the party summary line (esi, the d2_GetWindowListItem result), so no fifth guest can be added."
  ]
 }

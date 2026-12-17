@@ -108,12 +108,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_ShowFestInvitation` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005c18e0` | [`d2_ShowFestInvitation.c`](../../../../src/Develop/Units/d2.v1/d2_ShowFestInvitation.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d2_ShowFestInvitation.c:303-305 disables element action_record_or_list_value (the loop counter, 0x10 at that point) when four guests are chosen; native GoldTL 0x005c1e8a-0x005c1e96 disables the party summary line (esi, the d2_GetWindowListItem result), so no fifth guest can be added.
-
 ## Notes
 
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.

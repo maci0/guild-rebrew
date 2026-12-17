@@ -41,11 +41,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_CanUpgradeBuildingTier2` | `d2_StartZunftLevel2Action.c:31` |
-| 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action.c:67` |
-| 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_StartZunftLevel2Action.c:34` |
-| 3 | Permission check | automatic |  | Not started | Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message. |  | `d2_CheckActionBlocker` | `d2_StartZunftLevel2Action.c:37` |
-| 4 | City map picker | picker-closed |  | Not started | Control returns to the caller. This entry point does not restore the HUD itself. |  |  | `d2_StartZunftLevel2Action.c:67` |
+| 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_CanUpgradeBuildingTier2` | `d2_StartZunftLevel2Action.c:30` |
+| 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action.c:66` |
+| 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_StartZunftLevel2Action.c:33` |
+| 3 | Permission check | automatic |  | Not started | Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message. |  | `d2_CheckActionBlocker` | `d2_StartZunftLevel2Action.c:36` |
+| 4 | City map picker | picker-closed |  | Not started | Control returns to the caller. This entry point does not restore the HUD itself. |  |  | `d2_StartZunftLevel2Action.c:66` |
 
 ## Events
 
@@ -65,12 +65,6 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_StartZunftLevel2Action` | C source | RELOC | GOLDTL `0x005aa390` | [`d2_StartZunftLevel2Action.c`](../../../../src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c) |
-
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d2_StartZunftLevel2Action.c:64 stores the address of g_7d4190 at request +8; native code in all three editions (GOLDTL 0x005aa456) stores the immediate 0x7d4190, which gm_IsActionAllowedForEntity reads as a category mask. The C only matches while the symbol is placed at that address.
 
 ## Notes
 

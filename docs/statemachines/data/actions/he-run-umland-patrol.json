@@ -381,8 +381,5 @@
     "Every state body first copies gm_GameTime to +0x52, so each gm_AddTime delay is relative to the current time.",
     "The record is allocated by he_AllocMultiActorAction, which belongs to another part of the slice."
   ],
-  "findings": [
-    "he_RunUmlandPatrol.c:166 calls gm_AddTime(packet time, 0x1e, 0, 0), 30 hours, but GOLDTL native at 0x0055453e..0x0055457f pushes (0, 0x1e, 0), so the fight cutscene packet start time is now + 30 minutes."
-  ],
   "subsystem": "actions"
 }

@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-442 machines, 2240 states, 4531 transitions. 1245 of 1245 source files ruled on.
+441 machines, 2235 states, 4525 transitions. 1244 of 1244 source files ruled on.
 
 ## Hierarchy
 
@@ -67,8 +67,7 @@ Generated. Do not edit.
     - [Pamphlet (smear campaign) order dialog, action 0x35](ui-d2-action-0x35-dialog.md) (sequence, level 3, 4 states)
     - [Verhoer (interrogation) privilege dialog](ui-d2-verhoer-dialog.md) (sequence, level 3, 7 states)
     - [Zigeuner Blutrache (curse) dialog](ui-d2-blutrache-curse-dialog.md) (sequence, level 3, 5 states)
-  - [Public places and guild houses](map-ui-places.md) (dispatcher, level 2, 17 states)
-    - [Fluch (curse) contact menu](ui-d2-curse-contact-dialog.md) (dispatcher, level 2, 4 states)
+  - [Public places and guild houses](map-ui-places.md) (dispatcher, level 2, 16 states)
     - [Fortune teller menu](ui-d2-fortune-teller-hud.md) (dispatcher, level 2, 4 states)
     - [Gilde info room HUD](ui-d2-gilde-info-hud.md) (dispatcher, level 2, 6 states)
     - [Zigeuner contact menu](ui-d2-contact-menu.md) (dispatcher, level 2, 5 states)
@@ -560,7 +559,6 @@ Generated. Do not edit.
 | [File selector dialog](ui-d2-file-selector.md) | sequence | 3 | 4 | 9 | source | Modal file list (form menu\fileselector). In pick mode (mode bit 0) a click on a file row returns that path at once. Otherwise a click copies the name into an edit field and the OK button returns the typed name. |
 | [Fire extinguish dialog](ui-d2-fire-extinguish-dialog.md) | sequence | 2 | 3 | 7 | source | Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action points and put the fire out with a chance of 20, 50 or 80 percent. The dialog closes by itself when the fire ends or the building is gone. |
 | [Floating stat text over a character](ui-floating-stat-text.md) | lifecycle | 3 | 3 | 11 | source | Sixteen slots hold numbers that float up over a character during fights and cutscenes. A slot is filled by d3_ScheduleActionTimer, gets a text element on the first update while the character is on screen, rises by half a pixel per update, and is released after 128 updates. |
-| [Fluch (curse) contact menu](ui-d2-curse-contact-dialog.md) | dispatcher | 2 | 4 | 4 | source | Menu loop with a single contact that casts a curse on the selected character. |
 | [Form slot](ui-d2-form-slot.md) | lifecycle | 4 | 2 | 8 | native | Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_FreeWindowSlot) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory. |
 | [Fortune teller menu](ui-d2-fortune-teller-hud.md) | dispatcher | 2 | 4 | 4 | source | Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse). |
 | [Friedhof (graveyard) fog order dialog](ui-d2-friedhof-fog-dialog.md) | sequence | 3 | 5 | 9 | source | Orders action 0x90, the cemetery's "fog of horror", from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges, radius and intensity, whose product sets the cost. The order button sends the packet. |
@@ -731,7 +729,7 @@ Generated. Do not edit.
 | [Produktion stock grid slot](ui-d2-produktion-stock-slot.md) | lifecycle | 4 | 2 | 6 | source | Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile. |
 | [Produktion stock row status icon](ui-d2-produktion-stock-row-icon.md) | fsm | 4 | 4 | 16 | native | Each goods row of the Produktion (production) stock list can carry a small status icon. On every refresh the game looks for an action of type 4, then type 3, tied to the row's good, and shows the icon that matches: working, waiting, or the type 3 icon. The row's progress bar is fed from the same action. |
 | [Profession select dialog](ui-d2-profession-select-dialog.md) | sequence | 3 | 7 | 13 | source | Modal dialog that lets a character of type 6 pick one of 15 profession buttons (ids 0x5a2 to 0x5b0). A left click on a button is refused while a type 0x26 action of the local player runs. Otherwise the choice is checked against the action point cost (4 for an available profession, 8 for a locked slot), confirmed in a message box and sent as a level change plus an action point charge. It returns 0x10 after a confirmed change, else 0. |
-| [Public places and guild houses](map-ui-places.md) | dispatcher | 2 | 17 | 32 | source | Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over. |
+| [Public places and guild houses](map-ui-places.md) | dispatcher | 2 | 16 | 30 | source | Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over. |
 | [Quick chat line overlay](ui-d2-quick-chat-overlay.md) | lifecycle | 4 | 2 | 4 | source | Shows the most recent chat line in a small box for 0x23a ticks after it arrived, unless the full chat console is open. |
 | [Radio group selection update](ui-radio-group-update.md) | fsm | 3 | 7 | 18 | native | Per frame update of one radio group (a list of up to 32 control ids with one selected index). The selection follows the hovered control while the mouse moves, steps with the arrow keys or the mouse wheel, and Enter presses the selected control. A static flag remembers whether the mouse or the keyboard moved the selection last. |
 | [Raeuber interior HUD loop](ui-d2-raeuber-interior-hud.md) | dispatcher | 3 | 3 | 14 | source | Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when main_RunFrameLoop returns 0. |

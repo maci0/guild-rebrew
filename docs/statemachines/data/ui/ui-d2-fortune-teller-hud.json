@@ -15,6 +15,14 @@
       "va": "0x005e68e0",
       "status": "RELOC",
       "basis": "source"
+    },
+    {
+      "function": "d2_RunFortuneTellerHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c",
+      "module": "GOLD",
+      "va": "0x005d9c70",
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [],
@@ -73,7 +81,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunFortuneTellerHud.c:20"
+      "src": "d2_RunFortuneTellerHud.c:19"
     },
     {
       "from": "menu",
@@ -83,26 +91,26 @@
         "d2_RunBlutracheDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFortuneTellerHud.c:23"
+      "src": "d2_RunFortuneTellerHud.c:22"
     },
     {
       "from": "in-fluch",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFortuneTellerHud.c:20"
+      "src": "d2_RunFortuneTellerHud.c:19"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunFortuneTellerHud.c:20"
+      "src": "d2_RunFortuneTellerHud.c:19"
     }
   ],
   "notes": [
     "The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.",
     "Loop flags 0x67fff.",
-    "GOLD edition: the body is GOLD 0x005d9c70 (source d2_RunCurseContactDialog.c, machine ui-d2-curse-contact-dialog). The GOLD address 0x5a3c70 in this file's ADDRESS comment is the GOLD Kerkerplan hotspot, not this function."
+    "GOLD edition: the body is GOLD 0x005d9c70, the same 100 bytes with the same contact and loop flags. Its callee is GOLD 0x005d8de0, the GOLD twin of d2_RunBlutracheDialog."
   ]
 }

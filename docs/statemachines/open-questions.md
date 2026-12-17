@@ -9,30 +9,11 @@ instruction, and edition differences.
 ## Findings
 
 - [Action 0x9a: create decision](machines/actions/he-start-action0x9a.md): he_fn_Handlung.c (SIZE_MISMATCH): the C body never sets matched when only the kind filter is given, so a kind-only search would find nothing; native GOLDTL 0x00546342 sets bl = 1 on a kind match, so he_HasNoActiveAction0x9a does find kind 0x9a records, including the new one.
-- [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md): he_RunDailyRoutine.c:98 stores the workplace pointer (+0x16c) in the walk counter, so the C loop would stop at the first worker away from work and reschedule; native (0x00567631 to 0x005677db) never writes that pointer to the counter and increments it only after a walk (0x00567788).
-- [Daily staff routine (HE_SIM_PERSONAL), action 0x3a](machines/actions/action-daily-routine.md): he_RunDailyRoutine.c:273 runs the final sweep when hour >= close + 2; native at 0x00567dc2 (fcompp, test ah,5, jp) runs it only when close + 2 < hour.
 - [Event message box action](machines/actions/he-run-event-messagebox.md): he_event_messagebox.c:295-301 (button 2 path) stops the voice when +0xec != 0x10 and writes 0x10 to +0xec and to tb_TimerPaused; native 0x0055fc09-0x0055fc42 stops it when +0xec != 0 and writes 0 to both, as the other exit paths do.
-- [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md): he_RunMarktSupervisor.c:268 picks 0.8 times the base when the stock t is below half the base; native GOLDTL 0x0056876c-0x00568785 picks it when t is at most half the base, so the two differ when t equals exactly half the base.
-- [Sabotage action](machines/actions/action-sabotage.md): he_RunSabotage.c:305 skips only the success texts and the crime record when the owner holds special object 0x2c0 after a won duel and still sends text 0x1737 to the other players and advances with +10 minutes; native GOLDTL 0x005618d1 jumps to the failure block (0x00561a7a) instead, so the saboteur's house loses 1 action point, texts 0x1013 and 0x1011 are posted and the state advances without a new due time.
-- [Ueberfall (highway ambush) action (kind 0x48)](machines/actions/he-run-ueberfall.md): he_RunUeberfall.c:350 calls gm_AddTime(packet time, 0xf, 0, 0), 15 hours, but GOLDTL native at 0x0056bca8..0x0056bcd3 pushes (0, 0xf, 0), so the cutscene packet start time is now + 15 minutes.
-- [Umland (countryside) patrol action (kind 101)](machines/actions/he-run-umland-patrol.md): he_RunUmlandPatrol.c:166 calls gm_AddTime(packet time, 0x1e, 0, 0), 30 hours, but GOLDTL native at 0x0055453e..0x0055457f pushes (0, 0x1e, 0), so the fight cutscene packet start time is now + 30 minutes.
-- [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md): ai_StartBetriebBauen.c:102 requires diff >= 0 before the home ratio test; native GOLDTL 0x00498784-0x004987cf only skips a home of type 7 and compares (home level - type 4 level + 1) / sum with 0.33 without a sign test, so a home whose level is below the type 4 level minus one still takes the home-first branch.
-- [Candidate persons for AI actions](machines/ai/ai-action-candidates.md): ai_BuildActionCandidates.c:123 sets the neighbour groups 4 and 5 when cls == grp, where grp is 2 for office group 3; native GOLDTL 0x004a37c1 compares cls with the constant 3, so a level 3 office of group 3 collects groups 4 and 5 in native and group 0 in the C.
 - [Lager Meister city stock rebalance](machines/ai/ai-rebalance-city-stock.md): ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
-- [Meister production pass, ordinary workshop (ai_UpdateMeisterBuilding)](machines/ai/ai-meister-building-update.md): ai_UpdateMeisterBuilding.c:336 starts the worker scan at gm_EntitySlotTable - 2 (GOLDTL 0x007f4c9e), so its offsets +6, +0, +0x16a, +0x163 and +0x182 read entity +4, +2 - 4, +0x168, +0x161 and +0x180; native GOLDTL 0x0047e9bf starts at 0x007f4ca2 and reads entity +8, +2, +0x16c, +0x165 and +0x184.
-- [Dialog text directives (io_AppendText)](machines/app/app-io-append-text-directives.md): io_AppendText.c:974 handles %% with memcpy(text + i + 4, text + i + 1, ...); native GOLDTL 0x0051acbb..0x0051acc4 moves text + i + 1 to text + i, so the second percent sign is removed.
-- [Dialog text directives (io_AppendText)](machines/app/app-io-append-text-directives.md): io_AppendText.c:707 and 722 move the text after b and B to the marker position + 2 and continue at the marker position; native GOLDTL 0x0051a444..0x0051a45c and 0x0051a4a4..0x0051a4bc move it to the marker position itself and continue at the marker position - 1.
 - [Round loop of a session](machines/app/app-round-loop.md): main_RunGameLoop.c:704-709 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
 - [Duel (Duell)](machines/cutscenes/cut-duel.md): cut_MainDuell.c:382 finds the local player with slot * 15, native 0x004e1169 to 0x004e1172 uses slot * 135 words, the size of an entity record. In the C only player 0 can trigger the loss of office.
-- [Queued animal models](machines/engine3d/anm-queued-animal-models.md): gv_SpawnIfPending.c:12 calls gv_SpawnEntities (a SERVER function), but GOLDTL native 0x0044c456 jumps to d3_ReleaseAGFMesh (0x0044a120); the RELOC status hides the wrong call target.
-- [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md): d3snd_UpdateAmbientSources.c:291 divides the sine sum by the just computed volume when it builds the one-shot pan; native GoldTL 0x0041a052 divides by the merged direction count (stack slot written at 0x00419f02, the same divisor the looped path uses at 0x00419f81).
-- [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md): d2_BuildDependencyDiagram.c:42-54 starts the search for the item in the building's production list at index *a0 (the building type); native GoldTL starts at 0 (xor ecx,ecx at 0x0050e851). The function is SIZE_MISMATCH.
-- [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md): d2_ShowFestInvitation.c:303-305 disables element action_record_or_list_value (the loop counter, 0x10 at that point) when four guests are chosen; native GoldTL 0x005c1e8a-0x005c1e96 disables the party summary line (esi, the d2_GetWindowListItem result), so no fifth guest can be added.
-- [Guild level 2 action start](machines/ui/ui-d2-zunft-level2-start.md): d2_StartZunftLevel2Action.c:64 stores the address of g_7d4190 at request +8; native code in all three editions (GOLDTL 0x005aa456) stores the immediate 0x7d4190, which gm_IsActionAllowedForEntity reads as a category mask. The C only matches while the symbol is placed at that address.
 - [Law target select dialog](machines/ui/ui-d2-law-target-select-dialog.md): d2_RunLawTargetSelectDialog.c:282 passes the picked slot pointer (gm_EntitySlotTable + id * 0x21c) as the first callback argument, the same value it stores as the result, matching native GOLDTL 0x005d03dd..0x005d03f3.
-- [New game: history wizard](machines/ui/ui-d2-choose-history-dialog.md): d2_RunChooseHistoryDialog.c:153-243 runs apply_mission_selection for v2 only when accept, Enter or retry is set, and closes on the cancel button only while v2 is 0; native GOLDTL 0x0053ddbc-0x0053ddc2 jumps to apply_mission_selection (0x0053de5c) whenever v2 is set, also in a frame without accept, so the player wizard reopens at once. The function is SIZE_MISMATCH.
-- [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md): d2_RunTradeInventoryPanel.c:1452 skips the inventory to cart transfer when f.v3c (the deliver flag, only ever 0 or 1) is -1; native GOLDTL 0x005bc700 compares esi, which holds d2_DialogButtonAction loaded at 0x005bc182, with -1, so the transfer needs a dialog button action on the cart. The function is SIZE_MISMATCH.
-- [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md): d2_RenderAllElements.c:710-717 (kinds 5 and 8) sets +0x3c to 0 when the control is not under the mouse and +0x38 is set, otherwise 1; native GOLDTL 0x0046a583..0x0046a5a9 sets it to 1 when the control is under the mouse or +0x38 is set and to 0 only when neither holds (both only with flag mask 1 in +0x1d0).
 - [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md): d2_RunWorkerTrainingDialog.c:221-226 counts each running action 0x6c twice per loop pass (two increments and two he_fn_Handlung calls); native GoldTL 0x005c7c60-0x005c7c68 increments once per record, so the regeneration row shows the true count.
 
 ## Notes and unverified parts
@@ -6793,11 +6774,6 @@ instruction, and edition differences.
 - d2_UpdateFloatingDamagePopups (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
 - d3_ScheduleActionTimer does not write the handle; it relies on the -1 left by expiry or d3_ClearActionTimers. When duration / (owner +0x1c * 0.01) truncates to 0 the slot keeps ticks 0 and stays free although owner, speed and arg were written.
 
-### [Fluch (curse) contact menu](machines/ui/ui-d2-curse-contact-dialog.md)
-
-- GOLD 0x005d9c70 is the GOLD edition of d2_RunFortuneTellerHud (GoldTL 0x005e68e0, machine ui-d2-fortune-teller-hud): same 100 bytes, same contact and loop flags. Its callee, named he_ApplyFluchEffect here, is GOLD 0x005d8de0 (1103 bytes, no source), the GOLD twin of d2_RunBlutracheDialog: it loads the form Locations\zigeuner\blutrache, so it is a dialog. The loop continues after it returns.
-- Loop flags 0x67fff.
-
 ### [Form slot](machines/ui/ui-d2-form-slot.md)
 
 - Native check of GOLDTL 0x470820 (SIZE_MISMATCH): the scan reads [0x1038580] (slot 1 +0x184) and steps by 0x2bc while the next slot's dword is not 0, giving up at 0x1040604 or when the index reaches 0x30; afterwards +0x190, +0x19c and +0x1a0 of the slot are set to 1 (0x471071), d2_CurrentFormIndex 0x772534 gets the slot (0x471092) and 0x772560 is cleared (0x471098).
@@ -6810,7 +6786,7 @@ instruction, and edition differences.
 
 - The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.
 - Loop flags 0x67fff.
-- GOLD edition: the body is GOLD 0x005d9c70 (source d2_RunCurseContactDialog.c, machine ui-d2-curse-contact-dialog). The GOLD address 0x5a3c70 in this file's ADDRESS comment is the GOLD Kerkerplan hotspot, not this function.
+- GOLD edition: the body is GOLD 0x005d9c70, the same 100 bytes with the same contact and loop flags. Its callee is GOLD 0x005d8de0, the GOLD twin of d2_RunBlutracheDialog.
 
 ### [Friedhof (graveyard) fog order dialog](machines/ui/ui-d2-friedhof-fog-dialog.md)
 
@@ -7906,7 +7882,7 @@ instruction, and edition differences.
 ### [Room visit inside a building](machines/ui/ui-d2-enter-objekt-interior.md)
 
 - RELOC in GOLD (0x0059f560), GOLDDETL (0x0058d3a0) and GOLDTL (1418 bytes each).
-- GOLD opens d2_RunCurseContactDialog for room id 0x28a instead of the fortune teller screen.
+- GOLD opens the fortune teller screen (d2_RunFortuneTellerHud, GOLD 0x005d9c70) for room id 0x28a.
 - The English glosses of the room ids come from the called function names. Room ids 0x2c and 0x109 share the upgrade tree screen.
 
 ### [Round summary scroll](machines/ui/ui-d2-round-summary-dialog.md)

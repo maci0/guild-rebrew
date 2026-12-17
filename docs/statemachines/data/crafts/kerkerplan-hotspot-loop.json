@@ -75,7 +75,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The visit starts. Old status texts are cleared.",
-      "src": "lc_location.c:28"
+      "src": "lc_location.c:29"
     },
     {
       "from": "waiting",
@@ -87,14 +87,14 @@
         "RegisterStatusText"
       ],
       "doc": "Another frame passes with the hotspot on screen.",
-      "src": "lc_location.c:30"
+      "src": "lc_location.c:31"
     },
     {
       "from": "waiting",
       "to": "outside",
       "event": "frame",
       "doc": "The frame loop ended, so the player left the building view.",
-      "src": "lc_location.c:29"
+      "src": "lc_location.c:30"
     },
     {
       "from": "waiting",
@@ -108,7 +108,7 @@
         "d2_RunKerkerplanDialog"
       ],
       "doc": "The player clicked the dungeon plan. Its dialog opens.",
-      "src": "lc_location.c:32"
+      "src": "lc_location.c:33"
     },
     {
       "from": "dialog",
@@ -116,14 +116,14 @@
       "event": "frame",
       "guard": "loop_alive",
       "doc": "The dialog returned and the hotspot is offered again.",
-      "src": "lc_location.c:29"
+      "src": "lc_location.c:30"
     },
     {
       "from": "dialog",
       "to": "outside",
       "event": "frame",
       "doc": "The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again.",
-      "src": "lc_location.c:29"
+      "src": "lc_location.c:30"
     }
   ],
   "notes": [

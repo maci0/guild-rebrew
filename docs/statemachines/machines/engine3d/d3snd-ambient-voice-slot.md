@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-update |  | No request yet | The caller starts over with both slots available. | `hint = -1`<br>`sel = 0` |  | `d3snd_UpdateAmbientSources.c:331` |
+| 0 | any state | new-update |  | No request yet | The caller starts over with both slots available. | `hint = -1`<br>`sel = 0` |  | `d3snd_UpdateAmbientSources.c:333` |
 | 1 | any state | acquire |  | Hint | A water source asks for a voice. |  |  | `d3snd_AcquireAmbientVoice.c:33` |
 | 2 | Hint | automatic | `hint == 1` | Try slot A only | B is in use by the other source. |  |  | `d3snd_AcquireAmbientVoice.c:34` |
 | 3 | Hint | automatic | `hint == -1` | Try slot A | First source of the update: A is preferred. |  |  | `d3snd_AcquireAmbientVoice.c:56` |

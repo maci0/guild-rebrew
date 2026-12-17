@@ -118,12 +118,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunTradeInventoryPanel` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005ba910` | [`d2_RunTradeInventoryPanel.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- d2_RunTradeInventoryPanel.c:1452 skips the inventory to cart transfer when f.v3c (the deliver flag, only ever 0 or 1) is -1; native GOLDTL 0x005bc700 compares esi, which holds d2_DialogButtonAction loaded at 0x005bc182, with -1, so the transfer needs a dialog button action on the cart. The function is SIZE_MISMATCH.
-
 ## Notes
 
 - Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.

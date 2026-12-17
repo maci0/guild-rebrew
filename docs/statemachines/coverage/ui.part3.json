@@ -236,11 +236,6 @@
   "machine": "ui-d2-create-player-wizard"
  },
  {
-  "file": "src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-curse-contact-dialog"
- },
- {
   "file": "src/Develop/Units/d2.v1/d2_RunDeathPactDialog.c",
   "verdict": "machine",
   "machine": "ui-d2-death-pact-dialog"

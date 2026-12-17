@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFortuneTellerHud.c:20` |
-| 1 | Menu loop | click-fluch |  | d2_RunBlutracheDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunBlutracheDialog` | `d2_RunFortuneTellerHud.c:23` |
-| 2 | d2_RunBlutracheDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFortuneTellerHud.c:20` |
-| 3 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFortuneTellerHud.c:20` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFortuneTellerHud.c:19` |
+| 1 | Menu loop | click-fluch |  | d2_RunBlutracheDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunBlutracheDialog` | `d2_RunFortuneTellerHud.c:22` |
+| 2 | d2_RunBlutracheDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFortuneTellerHud.c:19` |
+| 3 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFortuneTellerHud.c:19` |
 
 ## Events
 
@@ -63,9 +63,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunFortuneTellerHud` | C source | RELOC | GOLDTL `0x005e68e0` | [`d2_RunFortuneTellerHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c) |
+| `d2_RunFortuneTellerHud` | C source | RELOC | GOLD `0x005d9c70` | [`d2_RunFortuneTellerHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c) |
 
 ## Notes
 
 - The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.
 - Loop flags 0x67fff.
-- GOLD edition: the body is GOLD 0x005d9c70 (source d2_RunCurseContactDialog.c, machine ui-d2-curse-contact-dialog). The GOLD address 0x5a3c70 in this file's ADDRESS comment is the GOLD Kerkerplan hotspot, not this function.
+- GOLD edition: the body is GOLD 0x005d9c70, the same 100 bytes with the same contact and loop flags. Its callee is GOLD 0x005d8de0, the GOLD twin of d2_RunBlutracheDialog.

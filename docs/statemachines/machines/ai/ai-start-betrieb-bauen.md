@@ -153,12 +153,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_StartBetriebBauen` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00498670` | [`ai_StartBetriebBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_StartBetriebBauen.c:102 requires diff >= 0 before the home ratio test; native GOLDTL 0x00498784-0x004987cf only skips a home of type 7 and compares (home level - type 4 level + 1) / sum with 0.33 without a sign test, so a home whose level is below the type 4 level minus one still takes the home-first branch.
-
 ## Notes
 
 - Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen.c agrees with it except for the home test listed under findings.

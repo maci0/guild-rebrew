@@ -181,14 +181,14 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "A room object was chosen inside a building. The base frame depth is raised for the room's dialogs.",
-      "src": "d2_EnterObjektInterior.c:56"
+      "src": "d2_EnterObjektInterior.c:55"
     },
     {
       "from": "prepare",
       "to": "dispatch",
       "guard": "scene_index == 0xfe",
       "doc": "Scene index 0xfe marks a room without a scene of its own. Its screen runs over the current scene.",
-      "src": "d2_EnterObjektInterior.c:71"
+      "src": "d2_EnterObjektInterior.c:70"
     },
     {
       "from": "prepare",
@@ -198,13 +198,13 @@
         "init_LoadObjektScene"
       ],
       "doc": "The room scene is not in memory (0xff) or must be reloaded, so it is loaded first with overlays suppressed.",
-      "src": "d2_EnterObjektInterior.c:72"
+      "src": "d2_EnterObjektInterior.c:71"
     },
     {
       "from": "prepare",
       "to": "scene-setup",
       "doc": "The room scene is already loaded.",
-      "src": "d2_EnterObjektInterior.c:77"
+      "src": "d2_EnterObjektInterior.c:76"
     },
     {
       "from": "scene-setup",
@@ -219,7 +219,7 @@
         "d3_SetObjectRotation"
       ],
       "doc": "The player now sees the room. The building remembers the room id in its field +0x29.",
-      "src": "d2_EnterObjektInterior.c:78"
+      "src": "d2_EnterObjektInterior.c:77"
     },
     {
       "from": "dispatch",
@@ -229,14 +229,14 @@
         "d2_RunWorkshopBookHud"
       ],
       "doc": "Room id 0x2d opens this screen.",
-      "src": "d2_EnterObjektInterior.c:105"
+      "src": "d2_EnterObjektInterior.c:104"
     },
     {
       "from": "book",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -246,14 +246,14 @@
         "d2_RunWacheInteriorHud"
       ],
       "doc": "Room id 0x33 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:108"
+      "src": "d2_EnterObjektInterior.c:107"
     },
     {
       "from": "wache",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -263,14 +263,14 @@
         "d2_RunUpgradeTechTreeHud"
       ],
       "doc": "Room id 0x2c or 0x109 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:111"
+      "src": "d2_EnterObjektInterior.c:110"
     },
     {
       "from": "techtree",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -280,14 +280,14 @@
         "d2_RunMineInteriorHud"
       ],
       "doc": "Room id 0x37 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:114"
+      "src": "d2_EnterObjektInterior.c:113"
     },
     {
       "from": "mine",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -297,14 +297,14 @@
         "d2_RunGildeInfoHud"
       ],
       "doc": "Room id 0x107 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:117"
+      "src": "d2_EnterObjektInterior.c:116"
     },
     {
       "from": "gilde",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -314,14 +314,14 @@
         "d2_RunFriedhofKapelleMenu"
       ],
       "doc": "Room id 0x205 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:123"
+      "src": "d2_EnterObjektInterior.c:122"
     },
     {
       "from": "kapelle",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -331,14 +331,14 @@
         "d2_RunFriedhofInteriorHud"
       ],
       "doc": "Room id 0x211 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:126"
+      "src": "d2_EnterObjektInterior.c:125"
     },
     {
       "from": "friedhof",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -348,14 +348,14 @@
         "d2_RunFriedhofSeanceMenu"
       ],
       "doc": "Room id 0x21b opens this screen.",
-      "src": "d2_EnterObjektInterior.c:129"
+      "src": "d2_EnterObjektInterior.c:128"
     },
     {
       "from": "seance",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -365,14 +365,14 @@
         "d2_RunContactMenu"
       ],
       "doc": "Room id 0x276 opens this screen.",
-      "src": "d2_EnterObjektInterior.c:132"
+      "src": "d2_EnterObjektInterior.c:131"
     },
     {
       "from": "contact",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -382,14 +382,14 @@
         "d2_RunFortuneTellerHud"
       ],
       "doc": "Room id 0x28a opens this screen.",
-      "src": "d2_EnterObjektInterior.c:135"
+      "src": "d2_EnterObjektInterior.c:134"
     },
     {
       "from": "fortune",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -399,14 +399,14 @@
         "d2_RunTheaterInteriorHud"
       ],
       "doc": "Room id 0x27f opens this screen.",
-      "src": "d2_EnterObjektInterior.c:142"
+      "src": "d2_EnterObjektInterior.c:137"
     },
     {
       "from": "theater",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room screen.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "dispatch",
@@ -415,14 +415,14 @@
         "d2_RunDefaultBuildingInterior"
       ],
       "doc": "The room has no screen of its own, so the common interior loop runs for it.",
-      "src": "d2_EnterObjektInterior.c:146"
+      "src": "d2_EnterObjektInterior.c:141"
     },
     {
       "from": "default",
       "to": "teardown",
       "event": "leave",
       "doc": "The player left the room and goes back to the main room of the building.",
-      "src": "d2_EnterObjektInterior.c:149"
+      "src": "d2_EnterObjektInterior.c:144"
     },
     {
       "from": "teardown",
@@ -436,13 +436,13 @@
         "d3_SelectSceneContext",
         "gm_QueryEntities"
       ],
-      "doc": "The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior.c:92 and 99), so they get whatever the stack held.",
-      "src": "d2_EnterObjektInterior.c:171"
+      "doc": "The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior.c:91 and 98), so they get whatever the stack held.",
+      "src": "d2_EnterObjektInterior.c:166"
     }
   ],
   "notes": [
     "RELOC in GOLD (0x0059f560), GOLDDETL (0x0058d3a0) and GOLDTL (1418 bytes each).",
-    "GOLD opens d2_RunCurseContactDialog for room id 0x28a instead of the fortune teller screen.",
+    "GOLD opens the fortune teller screen (d2_RunFortuneTellerHud, GOLD 0x005d9c70) for room id 0x28a.",
     "The English glosses of the room ids come from the called function names. Room ids 0x2c and 0x109 share the upgrade tree screen."
   ]
 }
