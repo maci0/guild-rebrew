@@ -890960,7 +890960,7 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x005af140".verification]
-source_hash = "8f9d94fa8e4e8a07aecfa4a7d92860d819dae3e93c956d02d3038c7653418518"
+source_hash = "8b3317e319eaaf57e102b954918b165c9dc98a23920ac49e2edbc2ad15f6f982"
 reference_hash = "37226a9301cc6e4b20757461d1f2702666b6cd5cfb47220ea14ac142749474e9"
 reference_size = "418"
 headers_hash = "23864fbe2f5c3332cc62b43394a42927e90d7a96115bc8303bd152eaef3fbbc1"
@@ -890971,7 +890971,7 @@ module = "GOLDTL"
 va = "0x5af140"
 context_hash = ""
 defines = "(none)"
-input_hash = "d2a67a7258242aeae3304b46f830fd08177bfd0033411678fec7d07423405400"
+input_hash = "650afc896b45bc6f2506834c2e03f020680813b4e61ec0567c937b2494da564d"
 aligned_pairs = 141
 target_instructions = 141
 candidate_instructions = 141
@@ -890979,7 +890979,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T07:55:14+00:00"
+measured_at = "2026-12-17T08:22:22+00:00"
 
 [["GOLDTL.0x005af140".status_history]]
 old_status = "SIZE_MISMATCH"

@@ -1,7 +1,9 @@
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+/* clang-format on */
 int gm_LookupEntityRecordById(int id);
 int ch_SpawnEntityCharacter(ENTITY_SLOT* slot, int context, int a, int b, int c, char* dummy_name);
 int main_RunFrameLoop(void* handler_fn, int flags);
@@ -38,8 +40,7 @@ void d2_RunKerkerZelleMenu(char* building, char* visitMessage)
 		if (prisoner != 0) {
 			if (prisoner->character_instance.vp == 0 && prisoner->entity_state.u8 != 6 &&
 				prisoner->entity_state.u8 != 7) {
-				character =
-					ch_SpawnEntityCharacter(prisoner, d3_CurrentContextIndex, 0, 0, 0, str_dummy_EINGANG_ZELLE);
+				character = ch_SpawnEntityCharacter(prisoner, d3_CurrentContextIndex, 0, 0, 0, str_dummy_EINGANG_ZELLE);
 			}
 			if (prisoner->character_instance.vp != 0 &&
 				*(int*) (prisoner->character_instance.p + 0x30) != *(int*) (visitMessage + 2)) {
