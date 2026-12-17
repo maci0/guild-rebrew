@@ -49,7 +49,7 @@ extern double dbl_2_5;
 #define STATS_VALUE_05C (*(int*) (d2_Controls + n * 0x2ec + 0x4c))
 #define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))
 #define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
-#define STATS_POSITIVE_VALUE gfx.f[1]
+#define STATS_POSITIVE_VALUE gfx.f[3]
 #define dbl_1_0 dbl_1_0_alt
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5b5b40: addresses read from its body (D18) */
 #else
