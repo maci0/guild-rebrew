@@ -357,7 +357,7 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		hi = -1e10f;
 		q = p + 2;
 		for (i = 0; i < 8; i++) {
-			if (q[0] <= lo) {
+			if (!(q[0] > lo)) {
 				lo = q[0];
 			}
 			if (!(q[0] < hi)) {

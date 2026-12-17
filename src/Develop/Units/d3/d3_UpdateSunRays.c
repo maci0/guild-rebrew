@@ -125,7 +125,6 @@ void d3_UpdateSunRays(char* obj)
 	float result;
 	float a;
 
-	result = 0.0f;
 	if (obj == 0 || *(int*) (obj + 0x1cc) == 0 || d3_ActiveCamera == 0) {
 		return;
 	}
@@ -146,8 +145,9 @@ void d3_UpdateSunRays(char* obj)
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (obj + 0x88);
 			if (fabs(a) >= 0.01) {
+				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
 				pos[0] = 0.0f;
-				pos[1] = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
+				pos[1] = a;
 				pos[2] = 0.0f;
 				d3_SetObjectRotation(obj, pos);
 			}
@@ -190,7 +190,7 @@ void d3_UpdateSunRays(char* obj)
 
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (((a * result) * x) * flt_128_0);
+		color.a = (a * result * x * flt_128_0);
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
 	}
 }

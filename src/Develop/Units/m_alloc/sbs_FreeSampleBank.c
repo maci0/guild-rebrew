@@ -33,15 +33,16 @@ int sbs_FreeSampleBank(char* set_name)
 				previous_set = sample_set;
 			}
 		}
-		return result;
 	}
-	for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
-		 sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p) {
-		if (sbs_FreeSampleBank(sample_set) != 0) {
-			result = -1;
-			break;
+	else {
+		for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
+			 sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p) {
+			if (sbs_FreeSampleBank(sample_set) != 0) {
+				result = -1;
+				break;
+			}
+			sbs_BankCount++;
 		}
-		sbs_BankCount++;
 	}
 	return result;
 }
