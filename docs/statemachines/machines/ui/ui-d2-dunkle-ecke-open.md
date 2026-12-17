@@ -12,7 +12,7 @@ Entry point of the Dunkle Ecke (dark corner) of a tavern, where shady services a
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Dunkle Ecke (dark corner) entry](../../svg/ui/ui-d2-dunkle-ecke-open.svg)
 

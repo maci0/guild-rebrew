@@ -10,9 +10,9 @@ Life of one client connection slot on the server, expressed by the flag dword at
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 11 | 22 | `*(unsigned int*)(srv_ConnectionSlots + n * 0x264264)` |
+| lifecycle | 2 (Feature) | 11 | 23 | `*(unsigned int*)(srv_ConnectionSlots + n * 0x264264)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server connection slot flag word](../../svg/server/server-connection-slot.svg)
 
@@ -33,6 +33,7 @@ stateDiagram-v2
     [*] --> s0
     s0 --> s1: accept
     s1 --> s2: first-packet
+    s2 --> s0: lobby-join [(flags & 0x6000) == 0x2000 && game_full]
     s2 --> s2: lobby-join [(flags & 0x6000) == 0x2000]
     s2 --> s2: lobby-ready [(flags & 0x6000) == 0 && ready_value]
     s2 --> s2: lobby-ready [(flags & 0x6000) == 0]
@@ -78,26 +79,27 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free | accept |  | Hello expected | A new client takes the seat. The first seat makes its client the host. | `flags = slot_index == 0 ? 0x2503 : 0x2103` |  | `server.c:1067` |
 | 1 | Hello expected | first-packet |  | Lobby | A packet of type 3 is answered with type 3, the connection id and the host marker. Other types get no answer. Flags 0x80 and 0x2 are cleared in both cases. | `flags = (flags & 0xffffff7d) \| 0x200` | `srv_PutConnSCommand` | `server.c:1349` |
-| 2 | Lobby | lobby-join | `(flags & 0x6000) == 0x2000` | Lobby | The client reports that it entered the lobby and sent its player record. | `flags &= ~0x2000` |  | `lobbycommands.c:240` |
-| 3 | Lobby | lobby-ready | `(flags & 0x6000) == 0 && ready_value` | Lobby | The player ticks ready in the lobby. | `flags \|= 0x800` |  | `lobbycommands.c:80` |
-| 4 | Lobby | lobby-ready | `(flags & 0x6000) == 0` | Lobby | The player takes back the ready mark. | `flags &= ~0x800` |  | `lobbycommands.c:83` |
-| 5 | Lobby | lobby-leave | `(flags & 0x6000) == 0` | Leave requested | The player leaves the lobby and all others are told. | `flags \|= 0x3000` |  | `lobbycommands.c:275` |
-| 6 | Leave requested | reap | `flags & 0x400` | Server terminates | The leaving player is the host, so the whole session ends. |  |  | `server.c:370` |
-| 7 | Leave requested | reap |  | Free | The leaving player's seat is released for another client. | `flags = 0` | `cm_ClosePlayerConnection` | `server.c:379` |
-| 8 | Lobby | lobby-end |  | In game, needs savegame | The lobby is over and the client now waits for the world data. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `server.c:390` |
-| 9 | Hello expected | lobby-end |  | In game, needs savegame | The loop at server.c:387 tests bit 1 only. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `server.c:390` |
-| 10 | In game, needs savegame | host-selected | `flags & 0x400` | Uploads savegame | The host is told to upload its savegame to the server. | `flags \|= 8` |  | `server.c:455` |
-| 11 | Uploads savegame | upload-done |  | In game, needs savegame | The host has sent the whole savegame. | `flags &= ~8` |  | `server.c:1396` |
-| 12 | In game, needs savegame | data-done |  | Savegame present | The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at server.c:573 without a transfer when g_host_flags & 4 is set. | `flags &= ~4` |  | `server.c:535` |
-| 13 | Savegame present | alloc-phase | `!save_flag4` | Awaits player allocation | A new game needs every client to create its player character. | `flags \|= 0x10` |  | `server.c:596` |
-| 14 | Savegame present | go | `save_flag4` | Playing | A saved network game already contains the players, so the client can start at once. |  | `srv_PutConnSCommand` | `server.c:646` |
-| 15 | Awaits player allocation | alloc-command |  | Player allocated | The client's player creation command arrived and was queued for execution. | `flags &= 0xffffff6f` | `srv_QueueCommandForProcessing` | `server.c:1420` |
-| 16 | Player allocated | go |  | Playing | The server tells the client that the game begins. |  | `srv_PutConnSCommand` | `server.c:646` |
-| 17 | Playing | sysmsg-ready |  | Playing | The client reports that it finished its round start work and is ready for the clock. | `flags \|= 0x20` |  | `command.c:5587` |
-| 18 | Playing | sysmsg-sync |  | Playing | The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1695). | `flags \|= 0x40` |  | `command.c:5591` |
-| 19 | Playing | sync-forwarded | `flags & 0x40` | Playing | The server returns the held sync command once every client has sent one, so all clients continue together. | `flags &= ~0x40` | `srv_PutConnSCommand` | `server.c:694` |
-| 20 | Playing | tick-start | `flags & 0x20` | Playing | All clients are ready, so the ready marks are used up and the clock starts. | `flags &= ~0x20` |  | `server.c:724` |
-| 21 | any state | drop |  | Free | Flag word 0, socket -1, id 0, 0x57 bytes at +0x26420c cleared. Log "Connection dropped.". | `flags = 0` | `shutdown` `closesocket` | `server.c:1130` |
+| 2 | Lobby | lobby-join | `(flags & 0x6000) == 0x2000 && game_full` | Free | The game is full: the client gets a type 2 reply, "Game is full" is logged and its connection is closed, which frees the seat. The server thread keeps running. | `flags = 0` | `srv_PutConnSCommand` `cm_ClosePlayerConnection` | `lobbycommands.c:145` |
+| 3 | Lobby | lobby-join | `(flags & 0x6000) == 0x2000` | Lobby | The client reports that it entered the lobby and sent its player record. | `flags &= ~0x2000` |  | `lobbycommands.c:240` |
+| 4 | Lobby | lobby-ready | `(flags & 0x6000) == 0 && ready_value` | Lobby | The player ticks ready in the lobby. | `flags \|= 0x800` |  | `lobbycommands.c:80` |
+| 5 | Lobby | lobby-ready | `(flags & 0x6000) == 0` | Lobby | The player takes back the ready mark. | `flags &= ~0x800` |  | `lobbycommands.c:83` |
+| 6 | Lobby | lobby-leave | `(flags & 0x6000) == 0` | Leave requested | The player leaves the lobby and all others are told. | `flags \|= 0x3000` |  | `lobbycommands.c:275` |
+| 7 | Leave requested | reap | `flags & 0x400` | Server terminates | The leaving player is the host, so the whole session ends. |  |  | `server.c:370` |
+| 8 | Leave requested | reap |  | Free | The leaving player's seat is released for another client. | `flags = 0` | `cm_ClosePlayerConnection` | `server.c:379` |
+| 9 | Lobby | lobby-end |  | In game, needs savegame | The lobby is over and the client now waits for the world data. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `server.c:390` |
+| 10 | Hello expected | lobby-end |  | In game, needs savegame | The loop at server.c:387 tests only mask 1 (used), so a client that never sent its hello is moved on as well. | `flags = (flags & 0xfffffdff) \| 0x4004` |  | `server.c:390` |
+| 11 | In game, needs savegame | host-selected | `flags & 0x400` | Uploads savegame | The host is told to upload its savegame to the server. | `flags \|= 8` |  | `server.c:455` |
+| 12 | Uploads savegame | upload-done |  | In game, needs savegame | The host has sent the whole savegame. | `flags &= ~8` |  | `server.c:1396` |
+| 13 | In game, needs savegame | data-done |  | Savegame present | The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at server.c:573 without a transfer when g_host_flags & 4 is set. | `flags &= ~4` |  | `server.c:535` |
+| 14 | Savegame present | alloc-phase | `!save_flag4` | Awaits player allocation | A new game needs every client to create its player character. | `flags \|= 0x10` |  | `server.c:596` |
+| 15 | Savegame present | go | `save_flag4` | Playing | A saved network game already contains the players, so the client can start at once. |  | `srv_PutConnSCommand` | `server.c:646` |
+| 16 | Awaits player allocation | alloc-command |  | Player allocated | The client's player creation command arrived and was queued for execution. | `flags &= 0xffffff6f` | `srv_QueueCommandForProcessing` | `server.c:1420` |
+| 17 | Player allocated | go |  | Playing | The server tells the client that the game begins. |  | `srv_PutConnSCommand` | `server.c:646` |
+| 18 | Playing | sysmsg-ready |  | Playing | The client reports that it finished its round start work and is ready for the clock. | `flags \|= 0x20` |  | `command.c:5587` |
+| 19 | Playing | sysmsg-sync |  | Playing | The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1695). | `flags \|= 0x40` |  | `command.c:5591` |
+| 20 | Playing | sync-forwarded | `flags & 0x40` | Playing | The server returns the held sync command once every client has sent one, so all clients continue together. | `flags &= ~0x40` | `srv_PutConnSCommand` | `server.c:694` |
+| 21 | Playing | tick-start | `flags & 0x20` | Playing | All clients are ready, so the ready marks are used up and the clock starts. | `flags &= ~0x20` |  | `server.c:724` |
+| 22 | any state | drop |  | Free | Flag word 0, socket -1, id 0, 0x57 bytes at +0x26420c cleared. Log "Connection dropped.". | `flags = 0` | `shutdown` `closesocket` | `server.c:1130` |
 
 ## Events
 
@@ -129,6 +131,7 @@ stateDiagram-v2
 | `slot_index` | input | int | 0 | 0..7 | Index of the slot. |
 | `ready_value` | input | bool | 1 |  | Dword at +0x18 of the ready command. |
 | `save_flag4` | input | bool | 0 |  | g_host_flags & 4 (saved network game). |
+| `game_full` | input | bool | 0 |  | The count of used lobby slots that already joined (mask 1 and 0x200 set, 0x2000 clear) has reached srv_MaxPlayers. |
 | `flags` | output | int | 0 | 0 = free | The flag word. Bits 0x80 (packet complete) and 0x100 (send idle) toggle in server-recv-framing and server-send-framing and are not tracked here. |
 
 ## Sources
@@ -146,7 +149,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Server connection idle deadline](server-connection-timeout.md): Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed.
+- [Server connection idle deadline](server-connection-timeout.md): Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed. The sockets are non blocking, so a client that is merely idle gets WSAEWOULDBLOCK and is never closed here; recv returns 0 only after the client closed its side.
 - [Server incoming command queue of a slot](server-incoming-queue.md): Each slot owns 0x2000 incoming command nodes. srv_QueueCommandForProcessing appends a received command. cm_ProcessCommandQueue unlinks a node before it calls the handler and puts it back on the free list.
 - [Server outgoing command queue of a slot](server-outgoing-queue.md): Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand takes a node from the free list and appends it to the queue. ProcessSendData copies the head into the send buffer when the buffer is idle and returns the node to the free list.
 - [Server overflow connection slot](server-overflow-slot.md): The ninth slot takes a connection when all 8 player slots are used. Its first complete packet is answered with a type 2 command and the connection is closed.
@@ -159,4 +162,5 @@ stateDiagram-v2
 - Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.
 - Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:59, lobbycommands.c:122, lobbycommands.c:269). The lobby handlers belong to the lobby slice and were read only for their flag writes.
 - During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log "Unexpected Request from connection nr %i" (server.c:1401).
-- After a drop in any phase the calling loop receives -1 and the server thread ends (see server-main-thread-phases).
+- A drop caused by a timeout or a socket error inside srv_LoadBuf or ProcessSendData makes them return -1 and the server thread ends ("Datatransfer failed => terminating", see server-main-thread-phases). A drop of a leaving lobby player (server.c:379) or of a client refused because the game is full (lobbycommands.c:151) does not end the thread.
+- The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lobbycommands.c:66, lobbycommands.c:71); the flag word stays unchanged.

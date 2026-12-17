@@ -29,21 +29,21 @@
       "role": "output",
       "type": "bool",
       "init": 1,
-      "doc": "Binary access. Stored in bit 1 of the stream mode byte."
+      "doc": "Binary access. Stored as mask 2 of the stream mode byte (+0x13c)."
     },
     {
       "name": "packed",
       "role": "output",
       "type": "bool",
       "init": 1,
-      "doc": "gzip layer in use. Stored in bit 3 of the stream mode byte."
+      "doc": "gzip layer in use. Stored as mask 8 of the stream mode byte (+0x13c)."
     },
     {
       "name": "read",
       "role": "output",
       "type": "bool",
       "init": 1,
-      "doc": "Direction. Stored in bit 0 of the stream mode byte."
+      "doc": "Direction. Stored as mask 1 of the stream mode byte (+0x13c)."
     }
   ],
   "events": [

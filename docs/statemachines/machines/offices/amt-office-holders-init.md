@@ -12,7 +12,7 @@ Creates the first generation of the town's 30 city office holders when a new gam
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Starting office holders of a new game](../../svg/offices/amt-office-holders-init.svg)
 
@@ -56,10 +56,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | Prepare ages and seat order | The age table is built and the existing non player characters are collected for reuse. | `slot = 0`<br>`extra = 0` | `gm_RandomizeIntArray` `gm_RandomMod` `gm_IsNpcEntityState` | `0x00511c60` |
-| 1 | Prepare ages and seat order | step |  | Spawn missing holders | Rank values for the characters still to be spawned are derived from the level of the seat each will get. | `slot = reused` | `amt_CalcOfficeHolderAges` | `0x00511e76` |
-| 2 | Spawn missing holders | step | `slot < 30` | Spawn missing holders | One holder is spawned. Normally a character of type 3. Up to three times, for seat index above 12 and with a 1 in 4 chance, a character of type 0x10 is spawned instead. | `slot++` | `cm_BeginCommandSync` `cm_RequestAllocSpieler` `cm_EndCommandSync` `cm_AreQueuedCommandsDone` `cm_GetCommandResult` | `0x00511eb3` |
+| 1 | Prepare ages and seat order | step |  | Spawn missing holders | amt_CalcOfficeHolderAges picks the profession (occupation code, byte +0x164) for each character still to be spawned: it walks a table of 15 trade values cyclically from a random start and subtracts half the role level of the seat the character will get. Despite its name it computes no ages. | `slot = reused` | `amt_CalcOfficeHolderAges` | `0x00511e76` |
+| 2 | Spawn missing holders | step | `slot < 30` | Spawn missing holders | One holder is spawned at age 16 (0x10). Normally a character of type 3 with the profession picked above and a random gender. Up to three times, for seat index above 12 and with a 1 in 4 chance, a character of type 0x10 with occupation 0 and gender 0 is spawned instead. | `slot++` | `cm_BeginCommandSync` `cm_RequestAllocSpieler` `cm_EndCommandSync` `cm_AreQueuedCommandsDone` `cm_GetCommandResult` | `0x00511eb3` |
 | 3 | Spawn missing holders | step |  | Equip and appoint holders | All 30 holders exist. The table of rank and starting money per office level is set up: money 1000, 10000, 10000, 20000, 20000, 40000, 50000, 60000, 80000, 100000 for levels 0 to 9. | `slot = 0` |  | `0x00511f1f` |
-| 4 | Equip and appoint holders | step | `slot < 30` | Equip and appoint holders | The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag bit 0x80 and roles 0x16, 0x17, 0x19 get 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23. | `slot++` | `amt_FindOfficeSlotByKey` `amt_GetRoleTemplate` `cm_RequestMoveCredits` `cm_RequestChangeAttribute` `gm_SetEntityAge` `amt_AssignOfficeHolder` `cm_RequestChangeBits` `amt_FindOfficeSlotByType` | `0x005121a2` |
+| 4 | Equip and appoint holders | step | `slot < 30` | Equip and appoint holders | The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag mask 0x80 and roles 0x16, 0x17, 0x19 get mask 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23. | `slot++` | `amt_FindOfficeSlotByKey` `amt_GetRoleTemplate` `cm_RequestMoveCredits` `cm_RequestChangeAttribute` `gm_SetEntityAge` `amt_AssignOfficeHolder` `cm_RequestChangeBits` `amt_FindOfficeSlotByType` | `0x005121a2` |
 | 5 | Equip and appoint holders | step |  | Marry holders | All seats are held. The marriage loop starts. |  |  | `0x005122aa` |
 | 6 | Marry holders | step | `pair_available` | Marry holders | The first unmarried man and the first unmarried woman aged 23 or more become spouses. If the woman's age minus 18 is above 5 they get a child of that age (character type 8). Their mutual relation is set to 0x60 to 0x7f. |  | `cm_RequestChangeAttribute` `cm_RequestAllocSpieler` `cm_RequestMoveCredits` `cm_RequestCopyEntityData` | `0x00512323` |
 | 7 | Marry holders | step |  | Add extra citizens | No further couple can be formed. |  |  | `0x00512498` |

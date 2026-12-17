@@ -12,7 +12,7 @@ Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 9 | `gm_HourlyWeatherSlots.snow_mode` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Daily weather roll](../../svg/game-rules/weather-day.svg)
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `new-day` | gm_UpdateWeatherAndSky(now, 1) | The day change command: a new weather day is rolled. |
-| `reapply` | gm_UpdateWeatherAndSky(now, 0) | The game loop starts (new game or load): effects are rebuilt from the stored roll. |
+| `new-day` | gm_UpdateWeatherAndSky(now, 1) | The day change system message (cm_ExSysMessage case 0) after seeding the random generator from the message: a new weather day is rolled. |
+| `reapply` | gm_UpdateWeatherAndSky(now, 0) | main_RunGameLoop when gm_ClientModeFlags has mask 2 (game loop start after a new game or load): effects are rebuilt from the stored roll. |
 
 ## Variables
 
@@ -87,4 +87,4 @@ stateDiagram-v2
 - Hourly strength: each hour has the weather chance (in percent) to get rand(chance * 10); values above 700 become 999 or 1000, above 500 become 499 or 500, above 250 become 149 or 150, the rest 0. The effect objects are created with the maximum of the 24 values.
 - Every call also rebuilds the sky: layers Sky_Schoen_01, Sky_Schoen_02 and sky_dunkel_01, lightning timers cleared, daylight phase recomputed.
 - gm_InitWeatherWave fills a 24 hour table of wind like parameters (amplitude, frequency, shift) with ranges per season, and gm_UpdateWeatherWave reads the row of the current hour each frame into three particle globals. Both are table fills and reads without a state variable, so they are covered here.
-- The rolled day is sent by the day change command (command.c), so all machines of a network game share it.
+- The day change system message (cm_ExSysMessage case 0, command.c:5668-5674) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent.

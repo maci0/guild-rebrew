@@ -12,7 +12,7 @@ The host slot (flag 8) sends the savegame to the server. Command 8 announces the
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 5 | 11 | `srv_DownloadState.total_size, srv_DownloadState.received, slot flag 0x8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Savegame upload from the host](../../svg/server/server-save-upload.svg)
 
@@ -24,7 +24,7 @@ stateDiagram-v2
     state "Datatransfer failed" as s3
     state "Loop left by shutdown" as s4
     [*] --> s0
-    s0 --> s2: packet [cmd == 8 && size ≤ 0]
+    s0 --> s2: packet [cmd == 8 && size == 0]
     s0 --> s1: packet [cmd == 8]
     s0 --> s2: packet
     s1 --> s2: packet [cmd == 9 && received + 0x80 ≥ total]
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for command 8 | packet | `cmd == 8 && size <= 0` | Upload complete | The host announced an empty savegame, so the upload is complete at once. | `total = size`<br>`received = 0`<br>`flag8 = 0` | `m_alloc` | `server.c:1395` |
+| 0 | Waiting for command 8 | packet | `cmd == 8 && size == 0` | Upload complete | The host announced an empty savegame, so the upload is complete at once. | `total = size`<br>`received = 0`<br>`flag8 = 0` | `m_alloc` | `server.c:1395` |
 | 1 | Waiting for command 8 | packet | `cmd == 8` | Receiving chunks | The 8 per slot relay offsets are set to 0xffffffff and a buffer of total bytes is allocated with the tag "srv_LoadBuf". | `total = size`<br>`received = 0` | `m_alloc` | `server.c:1367` |
 | 2 | Waiting for command 8 | packet |  | Upload complete | The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (server.c:1392). | `received = cmd == 9 ? 0x80 : 0`<br>`flag8 = 0` |  | `server.c:1395` |
 | 3 | Receiving chunks | packet | `cmd == 9 && received + 0x80 >= total` | Upload complete | The last chunk arrived and the savegame is complete. | `received += 0x80`<br>`flag8 = 0` |  | `server.c:1395` |

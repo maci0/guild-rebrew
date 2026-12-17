@@ -245,7 +245,7 @@
       "label": "0x1c Toilet water",
       "value": "0x1c",
       "kind": "choice",
-      "doc": "Random event that needs: gm_FindEntityCandidatesInRange finds a person within range 0 to 100. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4."
+      "doc": "Random event that needs: gm_FindEntityCandidatesInRange finds one person matching query flags 0x600c00 (the feud target ai_FeudTargetEntity first when it matches); the favor bounds 0 and 100 switch the favor filter off. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4."
     },
     {
       "id": "op-2e",
@@ -259,56 +259,56 @@
       "label": "0x2f Master's talent improves",
       "value": "0x2f",
       "kind": "choice",
-      "doc": "Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc. Effect: Raises skill 1 of that worker by rand(10) + 5, limited to 0xfc, and posts message 0x603."
+      "doc": "Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc. Effect: Raises skill 1 of that worker by rand(10) + 5 and posts message 0x603. The cap 0xfc - skill is compared with one roll but a second roll is applied, so the skill can pass 0xfc."
     },
     {
       "id": "op-30",
       "label": "0x30 Master's talent drops",
       "value": "0x30",
       "kind": "choice",
-      "doc": "Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. Effect: Lowers skill 1 of that worker by min(value, rand(10) + 5) and posts message 0x603."
+      "doc": "Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. Effect: Lowers skill 1 of that worker by rand(10) + 5 and posts message 0x603. When the skill is below a first roll the whole skill is taken; otherwise a second roll is applied, which can exceed the skill."
     },
     {
       "id": "op-32",
       "label": "0x32 Imperial patrol confiscates goods",
       "value": "0x32",
       "kind": "choice",
-      "doc": "Random event that needs: gm_DeductRandomBuildingGood removes (rand(13) + 13) percent of a good and the building is found. Effect: Posts message 0x603 naming the building and the percentage."
+      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: from the chosen category 1 or 2 building's object of kind 0x2a every ware stack (up to 12) with more than 1 unit loses (rand(13) + 13) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Posts message 0x603 naming the building and the percentage. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
     },
     {
       "id": "op-33",
       "label": "0x33 Goods spoiled",
       "value": "0x33",
       "kind": "choice",
-      "doc": "Random event that needs: gm_DeductRandomBuildingGood removes (rand(15) + 5) percent of a good and the building is found. Effect: Shows a quick jump message box (0x603) that points at the building."
+      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: from the chosen category 1 or 2 building's object of kind 0x2a every ware stack (up to 12) with more than 1 unit loses (rand(15) + 5) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Shows a quick jump message box (0x603) that points at the building. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
     },
     {
       "id": "op-34",
       "label": "0x34 Goods stolen",
       "value": "0x34",
       "kind": "choice",
-      "doc": "Random event that needs: gm_DeductRandomBuildingGood removes (rand(0x14) + dbl_5_0) percent of a good and the building is found. Effect: Shows a quick jump message box (0x603) that points at the building."
+      "doc": "Random event that needs: the entity owns a workshop or raw material site (category 1 or 2) whose object of kind 0x2a holds at least one ware. Effect: from the chosen category 1 or 2 building's object of kind 0x2a every ware stack (up to 12) with more than 1 unit loses (rand(0x14) + dbl_5_0) percent of its units, at least 1 (cm_SendSellObjekt with buyer -1). Shows a quick jump message box (0x603) that points at the building. If the building search after the deduction fails, the goods are already gone and 0x400 is still returned."
     },
     {
       "id": "op-39",
       "label": "0x39 Pickpocket caught",
       "value": "0x39",
       "kind": "choice",
-      "doc": "Random event that needs: rand(0x100) is not above entity byte +0x82. Effect: Debits (rand(3) + dbl_1_0_alt) percent of gm_CalcPersonWealth from the entity."
+      "doc": "Random event that needs: rand(0x100) is not above entity byte +0x82. Effect: The entity receives (rand(3) + dbl_1_0_alt) percent of gm_CalcPersonWealth, source -1."
     },
     {
       "id": "op-3a",
       "label": "0x3a Talent improves",
       "value": "0x3a",
       "kind": "choice",
-      "doc": "Random event that needs: Skill byte +0x80 + rand(5) is below 0xfc. Effect: Raises that skill by min(0xfc - skill, rand(17) + 8)."
+      "doc": "Random event that needs: Skill byte +0x80 + rand(5) is below 0xfc. Effect: Raises that skill by rand(17) + 8. MIN(room, roll) evaluates gm_RandomMod twice, so the cap 0xfc - skill is compared with one roll and a second roll is applied; the skill can pass 0xfc."
     },
     {
       "id": "op-3b",
       "label": "0x3b Talent drops",
       "value": "0x3b",
       "kind": "choice",
-      "doc": "Random event that needs: Skill byte +0x80 + rand(5) is above 0. Effect: Lowers that skill by min(skill, rand(12) + 6)."
+      "doc": "Random event that needs: Skill byte +0x80 + rand(5) is above 0. Effect: Lowers that skill by rand(12) + 6. When the skill is below a first roll the whole skill is taken; otherwise a second roll is applied, which can exceed the skill."
     },
     {
       "id": "op-3c",
@@ -451,8 +451,8 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: gm_FindEntityCandidatesInRange finds a person within range 0 to 100.",
-      "src": "gm_HandleStenchFavorLoss.c:11"
+      "doc": "The event does not fit the situation and is declined. Required: gm_FindEntityCandidatesInRange finds a person matching query flags 0x600c00; with bounds 0 and 100 no favor test is made.",
+      "src": "gm_HandleStenchFavorLoss.c:37"
     },
     {
       "from": "op-1c",
@@ -467,7 +467,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Favor of the found person toward the entity drops by 2 * rand(8) + 4.",
-      "src": "gm_HandleStenchFavorLoss.c:13"
+      "src": "gm_HandleStenchFavorLoss.c:42"
     },
     {
       "from": "route",
@@ -555,7 +555,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Raises skill 1 of that worker by rand(10) + 5, limited to 0xfc, and posts message 0x603.",
+      "doc": "The event takes effect and the player is told. Raises skill 1 of that worker by a second rand(10) + 5 roll unless 0xfc - skill is below the first roll, in which case by 0xfc - skill.",
       "src": "gm_BoostRandomBuildingLevel.c:75"
     },
     {
@@ -610,7 +610,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Lowers skill 1 of that worker by min(value, rand(10) + 5) and posts message 0x603.",
+      "doc": "The event takes effect and the player is told. Lowers skill 1 of that worker by the whole skill when it is below a first rand(10) + 5 roll, else by a second roll.",
       "src": "gm_HandleMsg30DamageWorker.c:73"
     },
     {
@@ -650,8 +650,8 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood removes (rand(13) + 13) percent of a good and the building is found.",
-      "src": "gm_HandleMsg32DeductGood.c:9"
+      "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood finds a category 1 or 2 building with a kind 0x2a object holding wares, and gm_StartFilteredEntitySearch then finds that building.",
+      "src": "gm_HandleMsg32DeductGood.c:33"
     },
     {
       "from": "op-32",
@@ -661,12 +661,13 @@
       ],
       "calls": [
         "gm_DeductRandomBuildingGood",
+        "cm_SendSellObjekt",
         "gm_StartFilteredEntitySearch",
         "he_PostEntityMessage"
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603 naming the building and the percentage.",
-      "src": "gm_HandleMsg32DeductGood.c:12"
+      "src": "gm_HandleMsg32DeductGood.c:39"
     },
     {
       "from": "route",
@@ -705,7 +706,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood removes (rand(15) + 5) percent of a good and the building is found.",
+      "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood finds a category 1 or 2 building with a kind 0x2a object holding wares, and gm_StartFilteredEntitySearch then finds that building.",
       "src": "gm_HandleMsg33DeductBuildingGood.c:49"
     },
     {
@@ -716,12 +717,13 @@
       ],
       "calls": [
         "gm_DeductRandomBuildingGood",
+        "cm_SendSellObjekt",
         "gm_StartFilteredEntitySearch",
         "he_MessageBoxQuickjump"
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Shows a quick jump message box (0x603) that points at the building.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:16"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:54"
     },
     {
       "from": "route",
@@ -760,7 +762,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood removes (rand(0x14) + dbl_5_0) percent of a good and the building is found.",
+      "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood finds a category 1 or 2 building with a kind 0x2a object holding wares, and gm_StartFilteredEntitySearch then finds that building.",
       "src": "gm_NotifyEntityEventTarget.c:43"
     },
     {
@@ -771,12 +773,13 @@
       ],
       "calls": [
         "gm_DeductRandomBuildingGood",
+        "cm_SendSellObjekt",
         "gm_StartFilteredEntitySearch",
         "he_MessageBoxQuickjump"
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Shows a quick jump message box (0x603) that points at the building.",
-      "src": "gm_NotifyEntityEventTarget.c:20"
+      "src": "gm_NotifyEntityEventTarget.c:52"
     },
     {
       "from": "route",
@@ -862,7 +865,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Raises that skill by min(0xfc - skill, rand(17) + 8).",
+      "doc": "The event takes effect and the player is told. Raises that skill by 0xfc - skill when that is below a first rand(17) + 8 roll, else by a second roll.",
       "src": "gm_HandleMsg3aBoostSkill.c:33"
     },
     {
@@ -916,7 +919,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Lowers that skill by min(skill, rand(12) + 6).",
+      "doc": "The event takes effect and the player is told. Lowers that skill by the whole skill when it is below a first rand(12) + 6 roll, else by a second roll.",
       "src": "gm_HandleMsg3bReduceSkill.c:42"
     },
     {
@@ -961,7 +964,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. The entity pays (rand(4) + 1) percent of gm_CalcPersonWealth for the potion: -1 is the destination and the entity the source of cm_RequestTransferCurrencyNoKill.",
-      "src": "gm_HandleMsgGrantPercentWealth.c:10"
+      "src": "gm_HandleMsgGrantPercentWealth.c:39"
     },
     {
       "from": "route",
@@ -1005,7 +1008,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c.",
-      "src": "gm_HandlePostSpouseSeasonMsg.c:14"
+      "src": "gm_HandlePostSpouseSeasonMsg.c:43"
     },
     {
       "from": "route",
@@ -1045,7 +1048,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_ApplyRandomEntityDefect succeeds.",
-      "src": "gm_HandleMsg3eGrantBonus.c:10"
+      "src": "gm_HandleMsg3eGrantBonus.c:33"
     },
     {
       "from": "op-3e",
@@ -1060,7 +1063,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. The entity pays gm_ConvertUnitsToAmount(rand(5) + 1) to the sick girl: -1 is the destination and the entity the source of cm_RequestTransferCurrencyNoKill.",
-      "src": "gm_HandleMsg3eGrantBonus.c:14"
+      "src": "gm_HandleMsg3eGrantBonus.c:38"
     },
     {
       "from": "route",
@@ -1114,7 +1117,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603.",
-      "src": "gm_HandleMsg3fCheckState.c:12"
+      "src": "gm_HandleMsg3fCheckState.c:33"
     },
     {
       "from": "route",
@@ -1143,7 +1146,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_ConsumeRandomEntitySlotBit succeeds.",
-      "src": "gm_HandleMsg40ConsumeSlotBit.c:7"
+      "src": "gm_HandleMsg40ConsumeSlotBit.c:24"
     },
     {
       "from": "op-40",
@@ -1157,7 +1160,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603.",
-      "src": "gm_HandleMsg40ConsumeSlotBit.c:9"
+      "src": "gm_HandleMsg40ConsumeSlotBit.c:29"
     },
     {
       "from": "route",
@@ -1186,7 +1189,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_ClearRandomSicknessBit succeeds.",
-      "src": "gm_HandleMsg41ClearSickness.c:7"
+      "src": "gm_HandleMsg41ClearSickness.c:23"
     },
     {
       "from": "op-41",
@@ -1200,7 +1203,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603.",
-      "src": "gm_HandleMsg41ClearSickness.c:9"
+      "src": "gm_HandleMsg41ClearSickness.c:27"
     },
     {
       "from": "route",
@@ -1231,7 +1234,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603 with text id request.f4 + 0x12e7.",
-      "src": "gm_HandleMsg42PostNews.c:8"
+      "src": "gm_HandleMsg42PostNews.c:26"
     },
     {
       "from": "route",
@@ -1262,7 +1265,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603 with text id request.f4 + 0x12e7.",
-      "src": "gm_HandleMsg43PostNews.c:6"
+      "src": "gm_HandleMsg43PostNews.c:20"
     },
     {
       "from": "route",
@@ -1293,7 +1296,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603 with text id request.f4 + 0x12e7.",
-      "src": "gm_HandleMsg44PostNews.c:6"
+      "src": "gm_HandleMsg44PostNews.c:20"
     },
     {
       "from": "route",

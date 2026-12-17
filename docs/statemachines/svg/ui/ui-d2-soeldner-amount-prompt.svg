@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 618" width="708" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-soeldner-amount-prompt" data-body="0 74 708 544">
-<title id="t">Soeldner (mercenary) amount prompt</title><desc id="d">Modal prompt with a value control for the amount spent on mercenaries. Accept shows a message box and returns the control value, cancel, key code 1 or right click return 0.</desc>
+<title id="t">Soeldner (mercenary) amount prompt</title><desc id="d">Modal prompt with a value control used when hiring Soeldner (mercenaries). The player's store must hold at least 320 units of one goods type, otherwise a message box appears and 0 is returned. Accept shows a message box and returns the control value; cancel, key code 1 or right click return 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

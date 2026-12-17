@@ -247,6 +247,9 @@
       "calls": [
         "Unlock",
         "BeginScene",
+        "SetVertexShader",
+        "SetStreamSource",
+        "SetRenderState",
         "DrawPrimitive",
         "EndScene"
       ],

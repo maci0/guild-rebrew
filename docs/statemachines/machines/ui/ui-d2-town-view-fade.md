@@ -1,10 +1,10 @@
-# Town overview fade transition
+# Options menu fade transition (GOLD)
 
 Generated from [`data/ui/ui-d2-town-view-fade.json`](../../data/ui/ui-d2-town-view-fade.json). Do not edit.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition. Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
+Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-town-view-fade)
 
@@ -12,15 +12,15 @@ Screen transition between the 3D world HUD and the 2D town overview in the GOLD 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
-![Town overview fade transition](../../svg/ui/ui-d2-town-view-fade.svg)
+![Options menu fade transition (GOLD)](../../svg/ui/ui-d2-town-view-fade.svg)
 
 ```mermaid
 stateDiagram-v2
     state "World HUD shown" as s0
     state "Fading to black (to town view)" as s1
-    state "Town overview shown" as s2
+    state "Options menu backdrop shown" as s2
     state "Fading to black (to world HUD)" as s3
     state "Game is exiting" as s4
     [*] --> s0
@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | World HUD shown |  | initial | The player is in the 3D town with the normal HUD. |  |
 | Fading to black (to town view) |  | normal | Overlay (BLACK, 0x1e, 1). Frames run with (main_LoopFlags & ~0x2000) \| 0x100000 and handler 0. |  |
-| Town overview shown |  | normal | Backdrop sprite 0x794, HUD hidden, dialog form controls marked. A second overlay (BLACK, 0x32, 10) fades the picture in. |  |
+| Options menu backdrop shown |  | normal | Backdrop sprite 0x794, HUD hidden, dialog form controls marked; the options menu runs over it. A second overlay (BLACK, 0x32, 10) fades the picture in. |  |
 | Fading to black (to world HUD) |  | normal | Overlay (BLACK, 0x1e, 1). Frames run with mask 0x24087 and handler 0. |  |
 | Game is exiting |  | final | Display surface reset, overlay freed, d2_SceneOverlayModalCount = 6. |  |
 
@@ -47,8 +47,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewFadeIn.c:20` |
-| 1 | Fading to black (to town view) | fade-done |  | Town overview shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ResetDisplaySurface` `d2_DrawSpritesWithSurfaceRestore` `d2_FreeOverlaySprite` `d2_SetHudVisibility` `d2_CreateOverlaySprite` | `d2_RunTownViewFadeIn.c:24` |
-| 2 | Town overview shown | to-hud |  | Fading to black (to world HUD) | The player leaves the town overview. The screen fades to black again. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewReturn.c:19` |
+| 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ResetDisplaySurface` `d2_DrawSpritesWithSurfaceRestore` `d2_FreeOverlaySprite` `d2_SetHudVisibility` `d2_CreateOverlaySprite` | `d2_RunTownViewFadeIn.c:24` |
+| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewReturn.c:19` |
 | 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames. | `modal_count = 6` | `d2_ResetDisplaySurface` `d2_FreeOverlaySprite` | `d2_RunTownViewReturn.c:24` |
 | 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ResetDisplaySurface` `d2_SetHudVisibility` `d2_ShowTownOverviewOverlay` `d2_MarkDialogFormControls` `d2_FreeOverlaySprite` `d2_CreateOverlaySprite` | `d2_RunTownViewReturn.c:31` |
 

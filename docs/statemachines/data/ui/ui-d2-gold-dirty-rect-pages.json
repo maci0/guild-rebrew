@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The display mode shows frames by a page flip that toggles 0x0063120c (mode 3)."
+      "doc": "The frame was shown by a successful page flip, which toggles 0x0063120c. That is display mode 3 (0x0041e529), and also mode 2 when locking the primary surface fails (0x0041e470 jumps to the same flip). A flip that fails, or a lost surface that cannot be restored, returns without the toggle. Mode 4 also flips (0x0041e436) but never toggles."
     },
     {
       "name": "count_a",
@@ -201,6 +201,7 @@
   ],
   "notes": [
     "GOLDTL keeps the two page lists but never uses them. d2_Open allocates d2_RedrawInfo0 and d2_RedrawInfo1 (0x4000 bytes each, pointers 0x0077257c and 0x00772580, stores at 0x00470107 and 0x0047011b) and vfs_ShutdownResources frees them. d2_AddClippedDirtyRect (GOLDTL 0x004660f0, RELOC) appends one rectangle to both lists (counts 0x0077258c and 0x00772590, no capacity test, left edge made even and the rectangle cut to d2_ClipTop and d2_ClipBottom), but no instruction in GOLDTL calls or references that function, and no other code reads the lists or the counts. The list GOLDTL does use is the single owner list of d2_AddDirtyRect (pointer 0x00772588, d2:RedrawInfoVirtual), which matches GOLD d2_QueueDirtyRect (0x00468fa0) with the list at 0x006ed9a0.",
+    "GOLD has 32 direct calls to 0x00468ea0, among them d2_DestroyGuiElement (0x0046e899) for controls whose window is not active. src/Develop/Unassigned/GOLD.d2_AddDirtyRect.c is a second C body for the same address; it agrees with d2_AddSlotDirtyRect.c and the native code.",
     "d2_Open allocates 0x3000 bytes for each page list (text d2:d2_RedrawInfo2 for the second). That is 768 entries of 16 bytes.",
     "The meaning of the skipped area is inferred from its use. Only d2_Open, cut_ExecuteCutscene, d2_InitScreenControls and d2_ShowAmountDialog were seen to touch it."
   ]

@@ -10,9 +10,9 @@ A building smokes while someone works in it. gm_UpdateBuildingSmokeEffect starts
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 2 | 4 | `building + 0x95` |
+| fsm | 3 (Component) | 2 | 5 | `building + 0x95` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Workshop chimney smoke](../../svg/game-rules/building-smoke-effect.svg)
 
@@ -25,6 +25,7 @@ stateDiagram-v2
     s0 --> s0: update
     s1 --> s0: update [!worker_busy || worker_hidden]
     s1 --> s1: update
+    s1 --> s0: destroy
 ```
 
 ## States
@@ -42,21 +43,23 @@ stateDiagram-v2
 | 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect.c:72` |
 | 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `gm_UpdateBuildingSmokeEffect.c:59` |
 | 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect.c:68` |
+| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `command.c:6616` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop and after the world scene is rebuilt. |
+| `update` | gm_UpdateBuildingSmokeEffect(building) | Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateBuildingSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade). |
+| `destroy` | cm_ExDestroyBuilding | The building is torn down; its scene object is destroyed. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `worker_busy` | input | bool | 0 |  | Some living character (kind not 10) has this building as workplace (+0x16c) and work state byte +0x180 equal to 4. |
-| `worker_hidden` | input | bool | 0 |  | The character object of that worker has field +0xc8 set. Its meaning is not established; when set the smoke is stopped. |
+| `worker_hidden` | input | bool | 0 |  | The character object of the first busy worker found has field +0xc8 set. Its meaning is not established; when set the smoke is stopped even if another worker of the building is busy. |
 | `open` | input | bool | 1 |  | The hour is inside gm_BuildingOpenHours and gm_BuildingCloseHours of the season. |
-| `has_chimney` | input | bool | 1 |  | The building model has a marker dummy_RAUCH_0 and the script loads. |
+| `has_chimney` | input | bool | 1 |  | The building model has a marker dummy_RAUCH_0, the script loads and evt_CallScriptFunction returns nonzero; otherwise +0x95 stays -1 and the start is retried on the next update. |
 | `smoking` | output | bool | 0 |  | Building +0x95 holds a script id. |
 
 ## Sources
@@ -64,9 +67,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_UpdateBuildingSmokeEffect` | C source | RELOC | GOLDTL `0x0052db70` | [`gm_UpdateBuildingSmokeEffect.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c) |
+| `cm_ExDestroyBuilding` | C source | RELOC | GOLDTL `0x004cbc90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.
 - The same field +0x95 gates the workshop ambience track in interior-ambient-track.
 - The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.
+- +0x95 is also set to -1 when a building record is initialised (spiel.c:3122) and after loading a save (loadsave.c:1803), so smoke always restarts from off.

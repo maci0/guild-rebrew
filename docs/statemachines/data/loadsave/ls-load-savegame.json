@@ -114,7 +114,7 @@
     {
       "id": "counters",
       "label": "Counters and clock",
-      "doc": "The id counters and the game clock are read. The clock is copied to the sync clock."
+      "doc": "The id counters and the game clock are read, from version 0x10022 one more dword, then 0x18 bytes of session state. The clock is copied to the sync clock. For a file without header flag 2 the header dword +0x98 is copied to g_6f23fc."
     },
     {
       "id": "objects",
@@ -631,7 +631,7 @@
         "ls_LoadCrimeRecords",
         "CloseVfsStream"
       ],
-      "doc": "The known crimes cannot be read, so the game does not load. ls_LoadCrimeRecords failed and the file is closed.",
+      "doc": "The known crimes cannot be read, or the block's own version dword is not 0x1d, so the game does not load. ls_LoadCrimeRecords failed and the file is closed.",
       "src": "ls_LoadSavegame.c:170"
     },
     {
@@ -820,7 +820,8 @@
       ],
       "calls": [
         "ls_LoadCommandQueue",
-        "CloseVfsStream"
+        "CloseVfsStream",
+        "gm_RebuildLoadedReferences"
       ],
       "doc": "The command queue could not be read. The file is closed and gm_RebuildLoadedReferences still runs before the load fails.",
       "src": "ls_LoadSavegame.c:198"
@@ -1093,6 +1094,13 @@
       "src": "ls_LoadSavegame.c:251",
       "actions": [
         "ret = 1"
+      ],
+      "calls": [
+        "CloseVfsStream",
+        "d3_RefreshBuildingPennants",
+        "d3_RebuildWorldScene",
+        "d3_ResetWorldSceneState",
+        "d3_UpdateSceneDetailLevel"
       ]
     },
     {
@@ -1116,7 +1124,12 @@
       "to": "loaded",
       "event": "step",
       "calls": [
-        "ls_LoadRoutePoints"
+        "ls_LoadRoutePoints",
+        "CloseVfsStream",
+        "d3_RefreshBuildingPennants",
+        "d3_RebuildWorldScene",
+        "d3_ResetWorldSceneState",
+        "d3_UpdateSceneDetailLevel"
       ],
       "doc": "The last block was read. The file is closed and the world is shown.",
       "src": "ls_LoadSavegame.c:251",

@@ -12,7 +12,7 @@ Once per round the host runs gm_UpdateOwnerBuildings for every living character.
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 33 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round pass over the buildings of one owner](../../svg/game-rules/owner-building-round-pass.svg)
 
@@ -141,9 +141,9 @@ stateDiagram-v2
 | `npc_poor` | input | bool | 0 |  | The owner is not a player (kind byte is neither 6 nor 7) and gm_AccumulateTyped2 values him below 160000. |
 | `city_owned` | input | bool | 0 |  | The owner of the building is the city. |
 | `keeper` | input | int | 2 | 0 = none assigned, 1 = assigned, bit 0 of +0x1b4 clear (master stays out of the business), 2 = assigned and bit 0 set (master runs the business, see character-script-flag) | Manager of a city service building. |
-| `city_slot` | input | bool | 0 |  | Building field +0x25 names the city, status bits 1 and 2 are clear and the category is one that can be sold. |
+| `city_slot` | input | bool | 0 |  | Building field +0x25 names the city, mask 3 of the status word +0x5a is clear and the category is not 1, 3, 6, 0xa to 0xd, 0xf or 0x17 to 0x1c. |
 | `owner_gone` | input | bool | 0 |  | The owner record has kind 0xd or 0, or its id is -1. |
-| `can_wear` | input | bool | 1 |  | The category can decay (not 0xa, 0xb, 0xc, 0xd or 0x10) and status bit 1 at +0x5a is clear. |
+| `can_wear` | input | bool | 1 |  | The category can decay (not 0xa, 0xb, 0xc, 0xd or 0x10) and mask 1 of the status word +0x5a is clear. |
 | `wear_roll` | input | int | 50 | 0..99 | gm_RandomMod(100). Above 30 the building decays. |
 | `wage` | input | int | 100 | 0..300 | Wage setting of the building in percent (+0x3d). |
 | `intensity` | input | int | 100 | 0..300 | Work intensity setting of the building in percent (+0x41). |
@@ -170,4 +170,4 @@ stateDiagram-v2
 - Quirk in native and C: the quit test is -rand(74) < relation, so the chance to quit or steal falls as the relation gets worse and is zero at -73 or below.
 - An ownerless building of the city can get both steps of the ownership test; the machine shows the stronger one.
 - Workers of kind 0x14 in the first two slot groups are not paid, but their wage is still stored at +0x19c and their mood still changes.
-- gm_CollectBuildingObjectSlots (GoldTL 0x00505d00, RELOC) sorts the persons whose workplace +0x16c is the building by role byte +0x165: the first slot group holds the role named at prototype byte +0x22f, the second the role at +0x230, a person whose profession +0x164 matches prototype byte +0x223 or +0x224 is the master (special slot), and everyone else lands in the third group (gm_CollectBuildingObjectSlots.c:57-75). The role values are jobs (name text 0x20d + job, read from the game's text data); the skilled roles are 1 Journeyman Thief, 2 Apprentice Thief, 0xf Companion, 0x10 Apprentice Robber, 0x13 Mercenary and 0x14 Town Bailiff, the workers of the thieves, Robber Baron's Fortress and town watch buildings. Building class names are from A_Geb.dat (first byte, name text type * 14 + 0x48e). The command queue is stepped with a 20 ms pause whenever more than 32 commands have piled up.
+- gm_CollectBuildingObjectSlots (GoldTL 0x00505d00, RELOC) sorts the persons whose workplace +0x16c is the building by role byte +0x165: the first slot group holds the role named at prototype byte +0x22f, the second the role at +0x230, a person whose profession +0x164 matches prototype byte +0x223 or +0x224 is the master (special slot), and everyone else lands in the third group (gm_CollectBuildingObjectSlots.c:57-75). The role values are jobs (name text 0x20d + job, read from the game's text data); the skilled roles are 1 Journeyman Thief, 2 Apprentice Thief, 0xf Companion, 0x10 Apprentice Robber, 0x13 Mercenary and 0x14 Town Bailiff, the workers of the thieves, Robber Baron's Fortress and town watch buildings. Building class names are from A_Geb.dat (first byte, name text type * 14 + 0x48e). The command queue is stepped with a 20 ms pause when more than 32 commands have piled up, checked once after the business scan and after each building of the cash scan; the building and business scans never step it.

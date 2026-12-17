@@ -12,7 +12,7 @@ GOLD main menu path for hosting a network game. The player first picks the numbe
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Host a network game (GOLD)](../../svg/ui/ui-d2-host-network-game.svg)
 

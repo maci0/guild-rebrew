@@ -12,7 +12,7 @@ HUD handler for the city map button, the compass button and key scancode 0x32. I
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 6 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![City map building chooser](../../svg/ui/ui-d2-entity-chooser.svg)
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 | `inside` | input | bool | 0 |  | d2_InteriorBuilding is not 0. |
 | `visiting` | input | bool | 0 |  | d2_VisitedBuilding is not 0. |
 | `is_kontor` | input | bool | 0 |  | gm_CheckEntityType is nonzero and the building type is 0x47. |
-| `may_use` | input | bool | 1 |  | gm_GetEntityUiFlags(local player, building) has bit 1. |
+| `may_use` | input | bool | 1 |  | gm_GetEntityUiFlags(local player, building) has mask 1 set. |
 
 ## Sources
 

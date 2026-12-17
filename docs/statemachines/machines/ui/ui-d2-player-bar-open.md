@@ -10,9 +10,9 @@ GOLD: opens the player bar, the side panel that lists the player's workers so th
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 2 | 2 | `d2_PlayerBarFormId` |
+| lifecycle | 4 (Micro) | 2 | 3 | `d2_PlayerBarFormId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player bar open (GOLD)](../../svg/ui/ui-d2-player-bar-open.svg)
 
@@ -21,7 +21,8 @@ stateDiagram-v2
     state "No player bar" as s0
     state "Player bar shown" as s1
     [*] --> s0
-    s0 --> s1: open
+    s0 --> s1: open [load_ok]
+    s0 --> s0: open
     s1 --> s1: open
 ```
 
@@ -36,8 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No player bar | open |  | Player bar shown | The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared. | `info_panel_hidden = info_panel_open` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_OpenPlayerBar.c:66` |
-| 1 | Player bar shown | open |  | Player bar shown | The bar is already on screen, so the call does nothing. The filter is not changed. |  |  | `d2_OpenPlayerBar.c:63` |
+| 0 | No player bar | open | `load_ok` | Player bar shown | The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared. | `info_panel_hidden = info_panel_open` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_OpenPlayerBar.c:66` |
+| 1 | No player bar | open |  | No player bar | The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched. |  |  | `d2_OpenPlayerBar.c:83` |
+| 2 | Player bar shown | open |  | Player bar shown | The bar is already on screen, so the call does nothing. The filter is not changed. |  |  | `d2_OpenPlayerBar.c:63` |
 
 ## Events
 
@@ -51,6 +53,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `low_res` | input | bool | 0 |  | main_ResolutionIndex is 0 (800x600). Picks the smaller form. |
 | `info_panel_open` | input | bool | 0 |  | d2_InfoPanelFormId is not -1: the info panel occupies the place of the bar. |
+| `load_ok` | input | bool | 1 |  | d2_LoadForm returned an id other than -1. |
 | `info_panel_hidden` | output | bool | 0 |  | The info panel was hidden to make room. |
 
 ## Sources

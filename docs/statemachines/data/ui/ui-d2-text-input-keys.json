@@ -166,7 +166,7 @@
         "d2_MeasureTextWidth",
         "d2_CreateElement"
       ],
-      "doc": "The focus jumps to the next field, or the previous one with shift, wrapping around at the ends. The caret is rebuilt at the new field if it is a text field. length restarts for the new field in this model.",
+      "doc": "The focus jumps to the next visible input field after the stored tab index, or the previous one with shift. The search wraps only when the stored index is already at the last (or, with shift, the first) field; it does not continue past the end. The caret is rebuilt at the new field if it is a text field (flag 1). length restarts for the new field in this model.",
       "src": "0x00474426"
     },
     {
@@ -175,9 +175,10 @@
       "event": "key-tab",
       "calls": [
         "d2_DestroyElement",
+        "d2_MeasureTextWidth",
         "d2_CreateElement"
       ],
-      "doc": "No other field was found. The caret is rebuilt at the same field.",
+      "doc": "No other field was found in the search direction. The caret is destroyed and rebuilt at the same field only if it is a text field (flag 1); a field without flag 1 is left without a caret. The key is consumed.",
       "src": "0x00474581"
     },
     {

@@ -105,7 +105,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [File entry source override](runtime-vfs-file-entry-override.md): When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written always wins.
+- [File entry source override](runtime-vfs-file-entry-override.md): When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive that ranks before its kept archive number can take it back.
 
 ## Notes
 

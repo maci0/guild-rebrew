@@ -12,7 +12,7 @@ Executes one office command. It first strips the office from the previous holder
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Apply office assignment](../../svg/offices/amt-office-assignment-apply.svg)
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | 7 | Class of the office | automatic | `role <= 0x1b` | City office (roles 1 to 0x1b) | The office is one of the 30 elected city offices. |  |  | `aemter.c:1062` |
 | 8 | Class of the office | automatic | `role <= 0x22` | Council office (roles 0x1c to 0x22) | The office is one of the 7 council seats given by wealth or guild rank. |  |  | `aemter.c:1119` |
 | 9 | Class of the office | automatic |  | Title or ruler slot (roles 0x23 to 0x27) | The office is a title granted by a ruler or a ruler slot. |  |  | `aemter.c:1134` |
-| 10 | City office (roles 1 to 0x1b) | automatic |  | Write slot | If the character already holds a city office, his old slot is emptied (holder -1, setter -1, status 4, count 0). The highest office byte +0x167 takes the role when its rank is not lower than the old one. +0x166 takes the role. +0x168 is cleared when it equals the role. Roles 0xf, 0x15 and 0x1b set bits 0x40, 0x80 and 0x100. For a role with two seats the other seat loses one applicant and closes (status 4) when its count reaches 0. | `set_bits = role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))` |  | `aemter.c:1084` |
+| 10 | City office (roles 1 to 0x1b) | automatic |  | Write slot | If the character already holds a city office, his old slot is emptied (holder -1, setter -1, status 4, count 0). The highest office byte +0x167 takes the role when its rank is not lower than the old one. +0x166 takes the role. +0x168 is cleared when it equals the role. Roles 0xf, 0x15 and 0x1b set bits 0x40, 0x80 and 0x100. For a role with two seats the other seat, if it has status 3 and a nonzero count, loses one applicant and closes (status 4) when its count reaches 0. | `set_bits = role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))` |  | `aemter.c:1084` |
 | 11 | Council office (roles 0x1c to 0x22) | automatic |  | Write slot | If the character holds a council office, every council slot with that role and his id loses its holder. +0x169 takes the new role. |  |  | `aemter.c:1132` |
 | 12 | Title or ruler slot (roles 0x23 to 0x27) | automatic |  | Write slot | Bits 0xe00 are cleared, then the bit of the new title is set. The matching nomination bit is cleared on every character. Roles 0x26 and 0x27 set no bit here. | `set_bits = role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0))`<br>`nomination_cleared = role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : (role == 0x25 ? 0x10000 : 0))` |  | `aemter.c:1135` |
 | 13 | Write slot | automatic | `has_setter && has_entity && local_player` | Done | Slot holder, setter and status are written. Status 3 also zeroes the applicant count. The local player is told when the request named a second character. | `ret = 1`<br>returns `1` | `he_NotifyOfficeAction` | `aemter.c:1166` |

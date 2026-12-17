@@ -12,7 +12,7 @@ Modal file list (form menu\fileselector). In pick mode (mode bit 0) a click on a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![File selector dialog](../../svg/ui/ui-d2-file-selector.svg)
 
@@ -40,8 +40,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Open, pick mode |  | normal | The player sees a list of files and picks one with a single click. Used where an existing file is loaded. |  |
-| Open, name field and OK |  | normal | The player sees the file list plus a name field and an OK button. Used where a file name may be typed, such as saving. |  |
+| Open, pick mode |  | normal | The player sees a list of files and picks one with a single click. Every caller uses this mode to pick a city INI file for a new game. |  |
+| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue.c:298 and 321, d2_AddStatusTextButton.c:238 and 254) pass mode 1 to pick a city INI file. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions

@@ -12,7 +12,7 @@ vfs_fseek moves the read position. Plain and gzip files use their library seek. 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stream seek dispatch](../../svg/runtime/runtime-vfs-seek-dispatch.svg)
 
@@ -58,8 +58,8 @@ stateDiagram-v2
 | 5 | Idle | seek | `!lib_ok` | Idle | gzseek returned -1 or fseek returned nonzero: the call reports -1. | `method = (mode & 8) ? 4 : 5`<br>`ret = -1` |  | `vfs.c:2581` |
 | 6 | Seek inside a zip member | automatic | `whence == 0 && pos == off` | Idle | The member is already at the wanted position. | `method = 1`<br>`ret = 0` |  | `vfs.c:2535` |
 | 7 | Seek inside a zip member | automatic | `whence == 0 && pos < off && skip_ok` | Idle | Target lies ahead: bytes are read into a scratch block and thrown away. | `method = 2`<br>`ret = 0` | `unztell` `m_alloc` `unzReadCurrentFile` `m_FreeTracked` | `vfs.c:2540` |
-| 8 | Seek inside a zip member | automatic | `whence == 0 && pos > off && reopen_ok && skip_ok` | Idle | Target lies behind: the member is closed and opened again, which rewinds it, then bytes up to the target are read and thrown away. | `method = 3`<br>`ret = 0` | `unzCloseCurrentFile` `unzOpenCurrentFile` `m_alloc` `unzReadCurrentFile` | `vfs.c:2548` |
-| 9 | Seek inside a zip member | automatic | `whence == 0` | Idle | The reopen or the discard read failed. | `method = 0`<br>`ret = -1` |  | `vfs.c:2551` |
+| 8 | Seek inside a zip member | automatic | `whence == 0 && pos > off && reopen_ok && skip_ok` | Idle | Target lies behind: the member is closed and opened again, which rewinds it, then bytes up to the target are read and thrown away. | `method = 3`<br>`ret = 0` | `unztell` `unzCloseCurrentFile` `unzOpenCurrentFile` `m_alloc` `unzReadCurrentFile` `m_FreeTracked` | `vfs.c:2548` |
+| 9 | Seek inside a zip member | automatic | `whence == 0` | Idle | The reopen or the discard read failed. When the reopen fails the member stays closed, so later reads of the stream fail too; a short discard read leaves the position where the read stopped. | `method = 0`<br>`ret = -1` |  | `vfs.c:2551` |
 | 10 | Seek inside a zip member | automatic | `whence == 1 && off == 0` | Idle | A relative seek by 0 bytes succeeds at once. | `method = 1`<br>`ret = 0` |  | `vfs.c:2560` |
 | 11 | Seek inside a zip member | automatic | `whence == 1 && off > 0 && skip_ok` | Idle | Relative seek forward: bytes are read and thrown away. The fast chunk scan skips chunks this way. | `method = 2`<br>`ret = 0` | `m_alloc` `unzReadCurrentFile` `m_FreeTracked` | `vfs.c:2564` |
 | 12 | Seek inside a zip member | automatic | `whence == 1 && off > 0` | Idle | The discard read ended early, for example at the end of the member. | `method = 0`<br>`ret = -1` |  | `vfs.c:2565` |
@@ -85,7 +85,7 @@ stateDiagram-v2
 | `skip_ok` | input | bool | 1 |  | The discard read delivered all requested bytes. |
 | `lib_ok` | input | bool | 1 |  | gzseek returns something other than -1, or fseek returns 0. |
 | `method` | output | int | 0 | 0 = nothing, 1 = already there, 2 = read and discard forward, 3 = reopen member, then read and discard, 4 = gzseek, 5 = fseek, 6 = unsupported, message reported | How the seek was done. |
-| `ret` | output | int | -1 |  | 0 on success, -1 on failure. Library seeks pass their own result through. |
+| `ret` | output | int | -1 |  | 0 on success, -1 on failure. Library seek results are mapped to 0 or -1. |
 
 ## Sources
 

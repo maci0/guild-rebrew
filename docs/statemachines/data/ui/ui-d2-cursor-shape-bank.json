@@ -93,7 +93,7 @@
         "d2_DrawCursorAndCounters"
       ],
       "src": "d2_DrawMouseCursor.c:44",
-      "doc": "First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn with frames 6/6."
+      "doc": "First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn: frames 6/6, or 7/5 shifted one pixel when the left button is already held. If the lookup yields 0 the pointer stays 0 and the next draw tries again."
     },
     {
       "from": "loaded",

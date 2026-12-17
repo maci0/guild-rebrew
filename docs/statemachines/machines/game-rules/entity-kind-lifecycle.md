@@ -129,7 +129,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Pregnancy and birth](pregnancy-cycle.md): Each time a married woman is aged, gm_UpdateEntityPregnancy rolls a fertility value into the float at character +0x7c. A value above 1.0 means a child is born on the next update; the value then drops below zero.
+- [Pregnancy and birth](pregnancy-cycle.md): Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum is above 1.0 a child is born on the next update and the value drops to between -0.5 and 0.
 
 ## Notes
 

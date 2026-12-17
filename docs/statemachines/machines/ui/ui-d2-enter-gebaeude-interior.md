@@ -12,7 +12,7 @@ Takes the player from the town view into a building (Gebaeude) and back. It chec
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 17 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building interior visit](../../svg/ui/ui-d2-enter-gebaeude-interior.svg)
 
@@ -95,13 +95,13 @@ stateDiagram-v2
 | 0 | Outside | enter |  | May the building be entered? | The HUD loop asks to go inside a building. |  | `gm_CanEnterGebaeude` | `0x005a80e1` |
 | 1 | May the building be entered? | automatic | `!can_enter` | Entry refused | Entry is not allowed for this player right now. |  |  | `0x005a80e1` |
 | 2 | May the building be entered? | automatic |  | Save view and claim a scene slot | Entry is allowed. The base frame depth is raised so that dialogs opened inside count from here. |  | `sv_ResetSelectionState` `sv_ClearObjectSelection` `init_AllocateGebaeudeSceneSlot` | `0x005a8118` |
-| 3 | Save view and claim a scene slot | automatic | `context == 0` | Pick the interior loop | Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene. |  |  | `0x005a819e` |
+| 3 | Save view and claim a scene slot | automatic | `context == 0` | Pick the interior loop | Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene. This path skips the store of d2_InteriorBuilding (0x005a81f7), so the interior loop and the teardown get whatever d2_InteriorBuilding held before. |  |  | `0x005a819e` |
 | 4 | Save view and claim a scene slot | automatic | `context == -1 \|\| slot_dirty` | Load the interior scene | The building's voices are loaded and the scene must be read from disk first. |  | `sb_LoadBuildingVoiceBanks` `main_RunFrameLoop` | `0x005a81b5` |
 | 5 | Save view and claim a scene slot | automatic |  | Switch to the interior | The scene is still in memory from an earlier visit. |  | `sb_LoadBuildingVoiceBanks` | `0x005a81ad` |
 | 6 | Load the interior scene | loaded |  | Switch to the interior | The interior scene has been loaded. |  | `init_LoadGebaeudeScene` | `0x005a81e9` |
 | 7 | Switch to the interior | ready |  | Pick the interior loop | The camera goes to the owner's saved position in own buildings and to the visitor position otherwise (class 0x1c buildings always use the default). |  | `gm_QueryEntities` `d3_SelectSceneContext` `d3_InitUniverse` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d3_SetNodePosition` `d3_SetObjectRotation` | `0x005a824d` |
-| 8 | Pick the interior loop | automatic | `building_type == 0x1e` | Holzfaeller (lumberjack) HUD | Building type 0x1e has a dedicated interior screen. |  | `d2_RunHolzfaellerInteriorHud` | `0x005a84b8` |
-| 9 | Holzfaeller (lumberjack) HUD | leave |  | Leave the interior | The player left the interior screen. |  |  | `0x005a852f` |
+| 8 | Pick the interior loop | automatic | `building_type == 0x1e` | Holzfaeller (lumberjack) HUD | Building type 0x1e has a dedicated interior screen. |  | `d2_RunHolzfaellerInteriorHud` `d3_HideSubtreeEntries` | `0x005a84b8` |
+| 9 | Holzfaeller (lumberjack) HUD | leave |  | Leave the interior | The player left the interior screen. Only for this type the scene subtree of building field +0x71 is hidden again afterwards (d3_HideSubtreeEntries at 0x005a84c7). |  |  | `0x005a852f` |
 | 10 | Pick the interior loop | automatic | `building_type == 0x1f` | Steinbruch (quarry) HUD | Building type 0x1f has a dedicated interior screen. |  | `d2_RunSteinbruchInteriorHud` | `0x005a84d1` |
 | 11 | Steinbruch (quarry) HUD | leave |  | Leave the interior | The player left the interior screen. |  |  | `0x005a852f` |
 | 12 | Pick the interior loop | automatic | `building_type == 0x20` | Schmiede (smithy) HUD | Building type 0x20 has a dedicated interior screen. |  | `d2_RunSchmiedeInteriorHud` | `0x005a84aa` |
@@ -148,6 +148,8 @@ stateDiagram-v2
 
 ## Notes
 
+- d2_EnterGebaeudeInterior clears d2_InsideBuildingActive only when entry is refused (0x005a80ed is its only write of 0x7e2700). After a successful visit the flag is left for d3_UpdateBuildingInteriorState, which the dedicated interior loops call.
+- The teardown runs for every path, also for scene slot 0: d3_CleanupBuildingScene(d2_InteriorBuilding), d3_DeinitUniverse(3), d3_SelectSceneContext(saved context), then d2_InteriorBuilding is set to 0 (0x005a85e0). When the slot is not -1 its scene record field +0x1043378 and 0x6b89c0 are cleared first (0x005a8523).
 - The C body is SIZE_MISMATCH in GOLDTL (1488 bytes) and GOLD, NEAR_MATCHING in GOLDDETL. Call order and the type switch were read from the GOLDTL listing. The switch covers types 0x1e to 0x50 through the jump table at 0x005a8640: 0x1e Holzfaeller, 0x1f Steinbruch, 0x20 Schmiede, 0x27 Raeuber, 0x47 Kontor, 0x48 to 0x4a Friedhof, 0x4e to 0x50 Zigeuner, everything else default.
 - Camera placement, read from 0x005a82f8 to 0x005a843e and equal to the C body: in an own building the camera takes the default position +0x5c and rotation +0x90. In someone else's building of category 2 it takes the visitor position +0x114 and rotation +0x120 unless either vector is within 0.1 of zero, in which case it stays where the scene put it. Other categories do the same, except prototype class 0x1c, which always uses +0x5c and +0x90. The result is then stored as d3_SavedCameraPos and d3_CameraTargetRotation.
 - Rooms inside a building are entered by d2_EnterObjektInterior (machine ui-d2-enter-objekt-interior) from within the interior loops.

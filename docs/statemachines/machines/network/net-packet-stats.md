@@ -4,7 +4,7 @@ Generated from [`data/network/net-packet-stats.json`](../../data/network/net-pac
 
 [Atlas](../../README.md) / [network](README.md) / [All systems of the game](../app/game-systems.md) / [Network overview](network-overview.md) / [Client TCP connection to the server](net-client-connection.md)
 
-Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and updated for each complete command. nt_FormatPacketStats turns them into text.
+Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and again at every round start, and updated for each complete command. main_RundenBeginn formats them with nt_FormatPacketStats just before clearing them, so each set covers one round.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/net-packet-stats)
 
@@ -12,7 +12,7 @@ Per command type counters of received and sent packets and bytes. They are clear
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client packet statistics counters](../../svg/network/net-packet-stats.svg)
 
@@ -44,14 +44,14 @@ stateDiagram-v2
 | 1 | Cleared | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `nt_packet_stats.c:22` |
 | 2 | Counting | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `nt_packet_stats.c:22` |
 | 3 | Counting | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `nt_packet_stats.c:22` |
-| 4 | Counting | reset |  | Cleared | A new connection attempt wipes the table and the four totals. | `recv_packets = 0`<br>`recv_bytes = 0`<br>`sent_packets = 0`<br>`sent_bytes = 0` |  | `nt_packet_stats.c:10` |
+| 4 | Counting | reset |  | Cleared | A new connection attempt or the start of a new round wipes the table and the four totals. | `recv_packets = 0`<br>`recv_bytes = 0`<br>`sent_packets = 0`<br>`sent_bytes = 0` |  | `nt_packet_stats.c:10` |
 | 5 | Cleared | reset |  | Cleared | The statistics are already empty, so nothing changes. |  |  | `nt_packet_stats.c:10` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | nt_ResetPacketStats() | First call in nt_ConnectTcp. |
+| `reset` | nt_ResetPacketStats() | First call in nt_ConnectTcp (nt_ConnectToHost in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:51-52). |
 | `record-recv` | nt_RecordPacketStats(cmd, len, 1) | nt_Recv completed a command. |
 | `record-send` | nt_RecordPacketStats(cmd, len, 0) | nt_FlushSend completed a command. |
 

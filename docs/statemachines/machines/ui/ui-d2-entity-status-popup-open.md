@@ -12,7 +12,7 @@ Shows a small floating window over a character in the 3D view with a skill bar a
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Entity status popup slot](../../svg/ui/ui-d2-entity-status-popup-open.svg)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_OpenEntityStatusPopup(owner, target) | The game wants to show the status of a character, for example during a fight. |
+| `enter` | d2_OpenEntityStatusPopup(owner, target) | Only caller: d2_UpdateEntityOverlays closes all popups and then calls this once for each of the first 32 entity slots whose selected byte (+0x188) is set. The function itself does not check for an existing popup of the same character. |
 
 ## Variables
 

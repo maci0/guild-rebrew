@@ -12,7 +12,7 @@ Routes one random turn event (Zufallsereignis) for an entity to one of 69 handle
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 14 | `msg->op` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Random turn event dispatcher](../../svg/game-rules/entity-turn-event-dispatch.svg)
 
@@ -47,7 +47,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No random event is being processed for this entity. |  |
-| Check time, message and entity |  | choice | Decides whether the event may happen at all: the game must be past its opening days and the person must exist and be eligible. |  |
+| Check time, message and entity |  | choice | Decides whether the event may happen at all: the game must be past its first 8 rounds and the person must exist and be present. |  |
 | Run handler 0x00 to 0x1b |  | normal | Events about money and favor: the person gains or loses cash, is fined, or rises or falls in the esteem of others. | [Random turn event handlers 0x00 to 0x1b](entity-turn-event-handlers-00-1b.md) |
 | Run handler 0x1d to 0x2c, 0x31, 0x36 to 0x38 |  | normal | Events about workers, transports and buildings: injuries, theft on the road, damage, fire or stock changes. | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](entity-turn-event-handlers-1d-38.md) |
 | Run handler 0x1c or 0x2d to 0x44 |  | normal | Events about staff, stored goods, skills and family: workers hurt or trained, goods lost, skills changed, sickness cured or plain news. | [Random turn event handlers 0x1c and 0x2d to 0x44](entity-turn-event-handlers-2d-44.md) |
@@ -61,7 +61,7 @@ stateDiagram-v2
 | 1 | Returned | send-random |  | Returned | Same roll on a later turn: a new batch of random events is queued for the person. | `sent = min(roll, max_extra)` | `gm_NextRandMod` `cm_SendCopyEntityData` | `gm_entity_turn_events.c:60` |
 | 2 | Idle | dispatch |  | Check time, message and entity | A queued random event comes due and is examined. |  |  | `gm_entity_turn_events.c:31` |
 | 3 | Returned | dispatch |  | Check time, message and entity | The next queued random event comes due and is examined. |  |  | `gm_entity_turn_events.c:31` |
-| 4 | Check time, message and entity | automatic | `game_day < 8` | Returned | Grace period: no random events strike while the game clock value is below 8, so the event is silently dropped. | `ret = 0`<br>returns `0` |  | `gm_entity_turn_events.c:35` |
+| 4 | Check time, message and entity | automatic | `game_day < 8` | Returned | Grace period: no random events strike during the first 8 rounds (two years), so the event is silently dropped. | `ret = 0`<br>returns `0` |  | `gm_entity_turn_events.c:35` |
 | 5 | Check time, message and entity | automatic | `msg_null` | Returned | Defensive check: a missing event record is reported as error -1. | `ret = -1`<br>returns `-1` |  | `gm_entity_turn_events.c:38` |
 | 6 | Check time, message and entity | automatic | `!entity_found \|\| x1b1 > 0` | Returned | The person no longer exists or is exempt (still away for some rounds, byte +0x1b1 above 0), so the event is declined with code 0x400. | `ret = 0x400`<br>returns `0x400` |  | `gm_entity_turn_events.c:42` |
 | 7 | Check time, message and entity | automatic | `op < 0x1c` | Run handler 0x00 to 0x1b | Event numbers 0x00 to 0x1b select a money or favor handler from the table. |  |  | `gm_entity_turn_events.c:45` |
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `game_day` | input | int | 8 | 0..64 | First dword of gm_GameTime. Events are ignored while it is below 8. |
+| `game_day` | input | int | 8 | 0..64 | First dword of gm_GameTime, the round counter (gm_GetSeason takes it modulo 4, so one round is one season). Events are ignored while it is below 8, the first two years. |
 | `msg_null` | input | bool | 0 |  | The message pointer is null. |
 | `entity_found` | input | bool | 1 |  | gm_LookupEntityRecordById(msg->who) returned a record. |
 | `x1b1` | input | int | 0 | 0..255 | Entity byte +0x1b1: rounds the person is still away (in jail, kidnapped or held for ransom), 0 while present. Command 0x5B (cm_ExModifyStamina, command.c:7462) adds to it, clamped to 0..255, and each round start takes one off. Any value above 0 blocks the event. |

@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(local player, cost, town) is nonzero."
+      "doc": "gm_CheckEntityStock(local player, cost, town) is nonzero. When it is zero, gm_CheckEntityStock itself has already shown message box text 0x75 (not enough money)."
     },
     {
       "name": "workshop_busy",
@@ -92,7 +92,7 @@
       "id": "check",
       "label": "Money and workshop check",
       "kind": "choice",
-      "doc": "Without enough money nothing happens. A player who already employs an alchemist gets a notice instead of the question."
+      "doc": "Without enough money the player only gets the money notice from gm_CheckEntityStock. A player who already employs an alchemist gets a notice instead of the question."
     },
     {
       "id": "busy-notice",
@@ -141,7 +141,7 @@
       "from": "check",
       "to": "not-placed",
       "guard": "!can_pay",
-      "doc": "The player cannot pay the price. The function returns without any message.",
+      "doc": "The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking.",
       "src": "d2_DispatchAlchemyOrder.c:42"
     },
     {

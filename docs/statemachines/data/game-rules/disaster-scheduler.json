@@ -212,7 +212,7 @@
       "calls": [
         "cm_SendRandomEventState"
       ],
-      "doc": "The state is created: base step 1.0, random part 0.5, and a threshold that is lower on easier settings of gm_DifficultyLevel.",
+      "doc": "The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often.",
       "src": "gm_RunRoundUpdate.c:237"
     },
     {
@@ -249,7 +249,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendRandomEventState"
       ],
       "doc": "The first disaster of a game is always a storm. It starts within 0 to 3 hours and 0 or 30 minutes (7 more hours if it is 23:00 or later).",
       "src": "0x004fb86a"
@@ -263,9 +264,10 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendRandomEventState"
       ],
-      "doc": "Plague is drawn: 2 of 16 after a plague, 7 of 16 otherwise. It starts within hours, delayed to the morning if it is night, with a random strength parameter of 0, 3 or 6.",
+      "doc": "Plague is drawn: 2 of 16 after a plague, 7 of 16 otherwise. It starts 0 to 3 hours and 0 or 30 minutes later, or 7 to 10 hours later when it is before 7:00 or from 23:00, with a random strength parameter of 0, 3 or 6.",
       "src": "0x004fb91d"
     },
     {
@@ -277,9 +279,10 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendRandomEventState"
       ],
-      "doc": "Fire is drawn: 7 of 16 after a plague, 2 of 16 after a fire, 7 of 16 after a storm. Its field +0x9c is 1000.",
+      "doc": "Fire is drawn: 7 of 16 after a plague, 2 of 16 after a fire, 7 of 16 after a storm. It starts 0 to 3 hours and 0 or 30 minutes later (7 more hours from 23:00); its field +0x9c is 1000.",
       "src": "0x004fba39"
     },
     {
@@ -290,7 +293,8 @@
       ],
       "calls": [
         "gm_AddTime",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendRandomEventState"
       ],
       "doc": "Storm is drawn: 7 of 16 after a plague or a fire, 2 of 16 after a storm. Its field +0x9c is 1000.",
       "src": "0x004fbb3c"

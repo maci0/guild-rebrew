@@ -144,6 +144,11 @@
       "doc": "d2_PromptSoeldnerAmountDialog returned an amount or 0."
     },
     {
+      "id": "master-click",
+      "label": "Master gauge clicked",
+      "doc": "d2_DialogButtonAction is set and the current element is the master gauge element [esp+0x160] (0x005ab39e)."
+    },
+    {
       "id": "page-action",
       "label": "Other button on a page",
       "doc": "Any other button action of the book pages (hire, fire, assign)."
@@ -291,13 +296,25 @@
     {
       "from": "open",
       "to": "open",
+      "event": "master-click",
+      "calls": [
+        "gm_GetHireWage",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the master place on page 1. The option texts of pages 2 to 4 are cleared. Without a master, and unless the gauge state byte is 2 (search already ordered), the option 0x1a22 offers a master search with the hire wage and the profession 0x130 plus building type +0x223 (button [esp+0x48]); with a master in state 1 the option 0x1a21 offers to dismiss him (button [esp+0x34]).",
+      "src": "0x005ab3a5"
+    },
+    {
+      "from": "open",
+      "to": "open",
       "event": "page-action",
       "calls": [
         "cm_RequestCopyEntityData",
         "cm_SendCopyEntityData",
         "d2_PopulateBookActionGauge"
       ],
-      "doc": "The player uses a button on a page. Verified handlers: a changed value of control [esp+0x50] is sent as entity field +0x3d (cm_RequestChangeAttribute, 0x005ab2d4); button [esp+0x48] sends a copy entity request of kind 7 when no kind 7 action of the building runs, else shows text 0x1939 (0x005ab6f5 to 0x005ab818); button [esp+0x34] asks for confirmation and sends kind 0x31 (HE_ENTLASSEN, dismiss) for the master (0x005ab876 to 0x005ab937). The person slots are then rebuilt and refreshed.",
+      "doc": "The player uses a button on a page. Verified handlers: a changed value of control [esp+0x50] is sent as entity field +0x3d (cm_RequestChangeAttribute, 0x005ab2d4); button [esp+0x48] (the master search option, see master-click) does nothing while the building has a master; when a kind 7 action of the building with byte +0xac at 0 already runs it only clears the options; otherwise it sends a kind 7 request (master search, actor -1 or the player character as for kind 6) and then shows text 0x1939 with the master profession (0x130 plus building type +0x223) through fcn.00521180, and sets the master gauge state byte to 2 (0x005ab6da to 0x005ab857); button [esp+0x34] asks for confirmation and sends kind 0x31 (HE_ENTLASSEN, dismiss) for the master (0x005ab876 to 0x005ab937). The person slots are then rebuilt and refreshed.",
       "src": "0x005ab275"
     },
     {
@@ -484,6 +501,8 @@
     "GOLD only (Europa1400Gold.exe, 5520 bytes). The C body is truncated and has status SIZE_MISMATCH, so this machine is read from native code.",
     "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d2_CloseBook at 0x005ac247.",
     "Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.",
+    "While byte +0x270 of the book record is nonzero (a page turn is running), the frame skips every button handler from 0x005ab275 to 0x005ab97e, including the master and pay buttons; the person slot handlers after 0x005ab97e still run.",
+    "On exit the five step setting (field +0x41) and the wage gauge (field +0x3d) are read with d2_GetControlValue and appended with cm_AppendPacketFieldDelta before cm_RequestChangeAttribute (0x005ac1d0 to 0x005ac230).",
     "The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218.",
     "fcn.00521180 (GOLD, no C) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question."
   ]

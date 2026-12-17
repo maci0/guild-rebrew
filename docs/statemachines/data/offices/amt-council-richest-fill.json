@@ -24,7 +24,7 @@
       "init": 3,
       "min": 0,
       "max": 64,
-      "doc": "Buildings of category 4 or 0x10 with an owner other than the city and bit 1 of +0x5a clear."
+      "doc": "Buildings of category 4 or 0x10 with an owner other than the city and mask 1 of +0x5a clear. Each scan stops once 16 candidates are collected."
     },
     {
       "name": "candidates",
@@ -47,7 +47,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "A candidate other than the holder is richer than the holder."
+      "doc": "A candidate other than the holder is richer than the holder, or has wealth above 0 when both seats are empty."
     },
     {
       "name": "same_class",
@@ -196,7 +196,7 @@
     }
   ],
   "notes": [
-    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3742).",
+    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3743). When the chosen id has no record the seats count as empty.",
     "The commands are status 1 system commands and are not waited for.",
     "In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte."
   ]

@@ -12,7 +12,7 @@ Outcome of each random turn event (Zufallsereignis) handler in this opcode range
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 32 | 117 | `msg->op` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Random turn event handlers 0x00 to 0x1b](../../svg/game-rules/entity-turn-event-handlers-00-1b.svg)
 
@@ -241,7 +241,7 @@ stateDiagram-v2
 | 26 | 0x0a Smuggling profit | automatic |  | Returned | The event happens. The entity receives (rand(2) + 1) * 1.25 percent of its wealth (source -1). The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg0aGrantBonus.c:32` |
 | 27 | Route by opcode | automatic | `op == 0x0b` | 0x0b Antique shards sold | Event 0x0b is handled by gm_HandleMsg0bGrantBonus. A small bonus of a few 120ths of the entity's wealth. |  |  | `0x006811e4` |
 | 28 | 0x0b Antique shards sold | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg0bGrantBonus.c:26` |
-| 29 | 0x0b Antique shards sold | automatic |  | Returned | The event happens. The entity receives wealth * d / 120 (source -1), d from rand(3). The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg0bGrantBonus.c:33` |
+| 29 | 0x0b Antique shards sold | automatic |  | Returned | The event happens. The entity receives wealth * (rand(3) + 2) / 120, 2 to 4 120ths of its wealth (source -1). The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg0bGrantBonus.c:33` |
 | 30 | Route by opcode | automatic | `op == 0x0c` | 0x0c Back-tax demand | Event 0x0c is handled by gm_HandleEntityMsg0c. A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer. |  |  | `0x006811e8` |
 | 31 | 0x0c Back-tax demand | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleEntityMsg0c.c:27` |
 | 32 | 0x0c Back-tax demand | automatic | `!cond` | Returned | The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleEntityMsg0c.c:30` |
@@ -254,7 +254,7 @@ stateDiagram-v2
 | 39 | Route by opcode | automatic | `op == 0x0e` | 0x0e Pickpocket steals money | Event 0x0e is handled by gm_HandleMsg0eGrantBonus. A loss of 1 or 2 percent of wealth. |  |  | `0x006811f0` |
 | 40 | 0x0e Pickpocket steals money | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg0eGrantBonus.c:28` |
 | 41 | 0x0e Pickpocket steals money | automatic | `shielded` | Returned | The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg0eGrantBonus.c:31` |
-| 42 | 0x0e Pickpocket steals money | automatic |  | Returned | The event happens. The entity loses (rand(2) + 1) percent of its wealth. If the amount exceeds the wealth it returns 0 without a transfer (line 35). The entity is told by a message. | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg0eGrantBonus.c:39` |
+| 42 | 0x0e Pickpocket steals money | automatic |  | Returned | The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without a transfer and without a message (line 35). | `ret = 0`<br>returns `0` | `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` | `gm_HandleMsg0eGrantBonus.c:39` |
 | 43 | Route by opcode | automatic | `op == 0x11` | 0x11 Fine for smutty songs | Event 0x11 is handled by gm_HandleMsg11GrantBonus. A loss of 1 to 3 percent of wealth in a story that involves another person. |  |  | `0x006811fc` |
 | 44 | 0x11 Fine for smutty songs | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleMsg11GrantBonus.c:50` |
 | 45 | 0x11 Fine for smutty songs | automatic | `shielded` | Returned | The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleMsg11GrantBonus.c:53` |

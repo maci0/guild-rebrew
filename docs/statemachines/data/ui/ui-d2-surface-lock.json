@@ -139,6 +139,17 @@
       "from": "locked",
       "to": "locked",
       "event": "lock",
+      "guard": "!open",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call.",
+      "src": "d2_LockSurface.c:119"
+    },
+    {
+      "from": "locked",
+      "to": "locked",
+      "event": "lock",
       "actions": [
         "ret = 1"
       ],
@@ -167,6 +178,6 @@
     }
   ],
   "notes": [
-    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report."
+    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (d2_LockSurface.c:77-110, GOLD RELOC)."
   ]
 }

@@ -100,6 +100,20 @@
       "doc": "The character record exists and its index word is not 0xffff."
     },
     {
+      "name": "alt_named",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sent command names an alternate seat (byte 5 not 0xff): both seats of a two seat role were open when the client picked them."
+    },
+    {
+      "name": "primary_b",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The primary seat of the sent command is the second seat of a two seat role, because only that seat was open when the client picked it."
+    },
+    {
       "name": "ret",
       "role": "output",
       "type": "int",
@@ -209,6 +223,8 @@
       "to": "sent",
       "guard": "twin_role && (seat_a_open || seat_b_open)",
       "actions": [
+        "alt_named = seat_a_open && seat_b_open",
+        "primary_b = !seat_a_open",
         "ret = 1"
       ],
       "calls": [
@@ -233,6 +249,8 @@
       "to": "sent",
       "guard": "seat_a_open",
       "actions": [
+        "alt_named = 0",
+        "primary_b = 0",
         "ret = 1"
       ],
       "calls": [
@@ -275,7 +293,7 @@
     {
       "from": "check",
       "to": "registered",
-      "guard": "twin_role && seat_a_open && seat_b_open",
+      "guard": "alt_named && seat_a_open && seat_b_open",
       "actions": [
         "applied = 1",
         "seats_counted = 2",
@@ -286,8 +304,19 @@
     },
     {
       "from": "check",
+      "to": "idle",
+      "guard": "alt_named",
+      "actions": [
+        "reply = 2",
+        "seats_counted = 0"
+      ],
+      "doc": "An alternate seat was named but one of the two seats no longer passes its test, so the whole application is refused. There is no fallback to the seat that is still open.",
+      "src": "0x004e8038"
+    },
+    {
+      "from": "check",
       "to": "registered",
-      "guard": "seat_a_open || (twin_role && seat_b_open)",
+      "guard": "primary_b ? seat_b_open : seat_a_open",
       "actions": [
         "applied = 1",
         "seats_counted = 1",

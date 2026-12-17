@@ -12,7 +12,7 @@ GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textur
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![3D book open and close (GOLD)](../../svg/ui/ui-d2-book-lifecycle.svg)
 
@@ -46,8 +46,8 @@ stateDiagram-v2
 | 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `d2_OpenBook.c:32` |
 | 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:38` |
 | 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:63` |
-| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the page turning sound Aufklappen plays. | `result = 1` | `d3_SpawnModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `sb_PlayVoice` | `d2_OpenBook.c:84` |
-| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_FreeWindowSlot` `d2_DestroyGuiElement` `m_FreeTracked` `sb_PlayVoice` | `d2_OpenBook.c:120` |
+| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_SpawnModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetFormVisible` `d3_SetZEnable` `sb_PlayVoice` | `d2_OpenBook.c:84` |
+| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_FreeWindowSlot` `d2_DestroyGuiElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `d2_OpenBook.c:120` |
 
 ## Events
 
@@ -77,4 +77,4 @@ stateDiagram-v2
 
 - GOLD only. No GOLDTL row exists for these functions in functions.tsv.
 - When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d2_CloseBook (lines 77-81 and 117-119).
-- A failed page leaves the page forms created so far allocated (line 62 frees only the record).
+- A failed page leaves the page forms created so far allocated (line 62 frees only the record). With a parent the room's own book was already hidden and a copy spawned (lines 40-45); a failed page leaves the room book hidden and the copy in the scene.

@@ -12,7 +12,7 @@ One call of plt_SetPlantMapSlot. It looks for a used slot at the map cell, falls
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![plt_SetPlantMapSlot slot search and write](../../svg/plants/plant-slot-set.svg)
 

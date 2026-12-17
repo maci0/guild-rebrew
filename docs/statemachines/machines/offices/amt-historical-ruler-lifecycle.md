@@ -4,15 +4,15 @@ Generated from [`data/offices/amt-historical-ruler-lifecycle.json`](../../data/o
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached.
+The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached. A ruler who dies earlier frees the slot at once.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-historical-ruler-lifecycle)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 4 | 6 | `holder of the slots with role 0x26 and 0x27, RULER_ENTITY.state` |
+| lifecycle | 2 (Feature) | 4 | 8 | `holder of the slots with role 0x26 and 0x27, RULER_ENTITY.state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Historical rulers of slots 0x26 and 0x27](../../svg/offices/amt-historical-ruler-lifecycle.svg)
 
@@ -28,6 +28,8 @@ stateDiagram-v2
     s1 --> s2: character-created
     s2 --> s3: retire-check [end_reached]
     s2 --> s2: retire-check
+    s2 --> s0: ruler-killed
+    s3 --> s0: ruler-killed
     s3 --> s0: command-applied
 ```
 
@@ -46,10 +48,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Slot empty | spawn-check | `next_entry_known && start_reached` | Ruler character requested | The time of the next historical ruler has come, so his character is created. |  | `gm_LookupHistoricalEntry` `cm_RequestAllocSpieler` | `amt_SpawnHistoricalOfficeHolders.c:33` |
 | 1 | Slot empty | spawn-check |  | Slot empty | The slot is held, the list is exhausted or the next ruler's start year is still ahead. |  |  | `amt_SpawnHistoricalOfficeHolders.c:30` |
-| 2 | Ruler character requested | character-created |  | Ruler in office | The historical ruler takes office under his real name and title, and the players are told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent when the year counter is above 0. The historical entry pointer is advanced. | `bit = kind == 0x26 ? 0x1000 : 0x2000`<br>`entity_state = 3` | `amt_SetType26OfficeHolder` `amt_SetOfficeType0x27Handle` `gm_AddObjekt` `gm_LookupHistoricalEntry` `he_PostEntityMessage` `gm_AdvanceRulerHistoricalEntry` `gm_AdvanceHistoricalEntry` | `amt_InitRulerEntity.c:148` |
+| 2 | Ruler character requested | character-created |  | Ruler in office | The historical ruler takes office under his real name and title, and the first character of type 6 (the local player) is told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent to that one character only, when the year counter is above 0. The historical entry pointer is advanced. | `bit = kind == 0x26 ? 0x1000 : 0x2000`<br>`entity_state = 3` | `amt_SetType26OfficeHolder` `amt_SetOfficeType0x27Handle` `gm_AddObjekt` `gm_LookupHistoricalEntry` `he_PostEntityMessage` `gm_AdvanceRulerHistoricalEntry` `gm_AdvanceHistoricalEntry` | `amt_InitRulerEntity.c:148` |
 | 3 | Ruler in office | retire-check | `end_reached` | Removal sent | Status 1 system command without a character, then the ruler is killed. Players get message 0x42b2 (slot 0x26) or 0x42b4 (slot 0x27). |  | `amt_SendOfficeCommand` `cm_RequestKillSpieler` `he_PostEntityMessage` | `amt_RetireExpiredRulers.c:53` |
 | 4 | Ruler in office | retire-check |  | Ruler in office | The current ruler's end year is still ahead, so he stays in office. |  |  | `amt_RetireExpiredRulers.c:50` |
-| 5 | Removal sent | command-applied |  | Slot empty | The ruler slot is empty again and the next historical ruler can be spawned. |  |  | `aemter.c:1160` |
+| 5 | Ruler in office | ruler-killed |  | Slot empty | A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached. |  | `amt_ClearEntityOffices` | `spiel.c:4054` |
+| 6 | Removal sent | ruler-killed |  | Slot empty | The requested kill of the retired ruler clears his slot as well. |  | `amt_ClearEntityOffices` | `spiel.c:4054` |
+| 7 | Removal sent | command-applied |  | Slot empty | The ruler slot is empty again and the next historical ruler can be spawned. |  |  | `aemter.c:1160` |
 
 ## Events
 
@@ -58,6 +62,7 @@ stateDiagram-v2
 | `spawn-check` | amt_SpawnHistoricalOfficeHolders() | Step 1 of he_RunSpecialOffices and the end of amt_InitOfficeHolders. |
 | `character-created` | amt_InitRulerEntity() | Called while the new character record is filled (gm_AllocClientSpieler, gm_CreateCharacterEntity). |
 | `retire-check` | amt_RetireExpiredRulers() | Step 0 of he_RunSpecialOffices. |
+| `ruler-killed` | gm_KillSpieler(ruler) | The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_ClearEntityOffices. |
 | `command-applied` | Slot emptied by the office command | The office command sent by the retire step has emptied the ruler slot. |
 
 ## Variables

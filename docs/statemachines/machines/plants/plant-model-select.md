@@ -12,7 +12,7 @@ init_SetPflanzenMap loads the 3D object for one plant slot. The file name is bui
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Plant model load (init_SetPflanzenMap)](../../svg/plants/plant-model-select.svg)
 

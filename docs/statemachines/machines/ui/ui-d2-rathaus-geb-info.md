@@ -4,15 +4,15 @@ Generated from [`data/ui/ui-d2-rathaus-geb-info.json`](../../data/ui/ui-d2-ratha
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal list of buildings that are flagged for sale (state flag bit 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.
+Modal list of buildings that are flagged for sale (state flag mask 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-rathaus-geb-info)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 4 | 6 |  |
+| sequence | 3 (Component) | 4 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Rathaus (town hall) building sale list](../../svg/ui/ui-d2-rathaus-geb-info.svg)
 
@@ -27,6 +27,8 @@ stateDiagram-v2
     s1 --> s2
     s2 --> s1: flags-changed
     s2 --> s2: row-click [!own_building && stock_ok]
+    s2 --> s2: row-click [!own_building]
+    s2 --> s2: row-click
     s2 --> s2: right-click
     s2 --> s3: [close_requested]
     s3 --> [*]
@@ -49,8 +51,10 @@ stateDiagram-v2
 | 1 | Rebuild rows | automatic |  | List shown | The rows are filled with every building that is flagged for sale, so the list matches the current market. | `refresh = 0` | `d2_ClearWindowChildren` `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` `d2_GetWindowListItem` | `d2_OpenRathausGebInfo.c:75` |
 | 2 | List shown | flags-changed |  | Rebuild rows | A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows. | `refresh = 1` |  | `d2_OpenRathausGebInfo.c:109` |
 | 3 | List shown | row-click | `!own_building && stock_ok` | List shown | The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building. | `entered = 1` | `gm_CheckEntityStock` `d2_EnterBuildingObjekt` | `d2_OpenRathausGebInfo.c:120` |
-| 4 | List shown | right-click |  | List shown | The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo.c:114` |
-| 5 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo.c:131` |
+| 4 | List shown | row-click | `!own_building` | List shown | The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays. |  | `gm_CheckEntityStock` | `d2_OpenRathausGebInfo.c:122` |
+| 5 | List shown | row-click |  | List shown | The player clicks one of their own buildings. Nothing happens. |  |  | `d2_OpenRathausGebInfo.c:121` |
+| 6 | List shown | right-click |  | List shown | The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo.c:114` |
+| 7 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo.c:131` |
 
 ## Events
 
@@ -80,3 +84,4 @@ stateDiagram-v2
 ## Notes
 
 - The row click does not set d2_DialogCloseRequested here. Whether d2_EnterBuildingObjekt closes the dialog is decided in that function.
+- rows holds 128 entries and the rebuild loop has no bound check.

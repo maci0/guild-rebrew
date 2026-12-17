@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Dword e+0x1c8 has bit 0x100 set: the character already blackmails or interrogates somebody."
+      "doc": "Dword e+0x1c8 has mask 0x100 set: the character already blackmails or interrogates somebody."
     },
     {
       "name": "action_points",
@@ -274,6 +274,16 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it.",
+      "src": "d2_OpenVerhoerDialog.c:92"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open.",
       "src": "d2_OpenVerhoerDialog.c:92"
     },
     {

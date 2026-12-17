@@ -12,7 +12,7 @@ How a client finds servers on the local network. A server in its lobby broadcast
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 6 | 14 | `hostCount (local), timeGetTime() - startTick` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![LAN server discovery](../../svg/network/net-server-discovery.svg)
 

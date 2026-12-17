@@ -12,7 +12,7 @@ Cycle that awards one of the three title offices per year. In years not divisibl
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 3 | 10 | `amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Title offices 0x23 to 0x25: nominate, vacate, assign](../../svg/offices/amt-title-office-cycle.svg)
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `year` | input | int | 5 | 0..400 | First dword of gm_GameTime (year counter). |
 | `ruler_present` | input | bool | 1 |  | amt_GetOfficeOverlord found a holder: slot 0x27 for title 0x24, slot 0x26 for titles 0x23 and 0x25. |
-| `eligible` | input | int | 2 | 0..768 | Characters with the required bit, none of the bits 0x3e00, byte +0xd at least 7 and type 2 to 7. |
+| `eligible` | input | int | 2 | 0..768 | Characters with the required bit, none of the bits 0x3e00, byte +0xd at least 7 and type 2 to 7, whose nomination score is above 0. The top-four insertion starts from empty entries of score 0, so a candidate scoring 0 or less is never nominated (amt_NominateSpecialOfficeCandidates.c:86-90). |
 | `title_holder_alive` | input | bool | 1 |  | The title slot has a holder record. |
 | `sel` | internal | int | -1 | -1..2 | amt_SelectedSpecialOfficeIdx. 0, 1, 2 select titles 0x23, 0x24, 0x25. |
 | `nominees` | internal | int | 0 | 0..4 | Characters carrying the nomination bit. |

@@ -115,6 +115,13 @@
       "basis": "source"
     },
     {
+      "function": "d2_RunTownViewFadeIn",
+      "file": "src/Develop/Unassigned/d2_RunTownViewFadeIn.c",
+      "module": "GOLD",
+      "va": "0x005d70f0",
+      "basis": "source"
+    },
+    {
       "function": "d2_InitPlayerBar",
       "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
       "module": "GOLDTL",
@@ -162,13 +169,6 @@
       "function": "d2_ShowStatusBanner",
       "module": "GOLDTL",
       "va": "0x00533a40",
-      "basis": "source"
-    },
-    {
-      "function": "d2_RunTownViewFadeIn",
-      "file": "src/Develop/Unassigned/d2_RunTownViewFadeIn.c",
-      "module": "GOLD",
-      "va": "0x005d70f0",
       "basis": "source"
     },
     {
@@ -264,6 +264,11 @@
       "doc": "The player is in the town view or uses the HUD: Market square object clicks."
     },
     {
+      "id": "to-ui-d2-town-view-fade",
+      "label": "Options menu fade transition",
+      "doc": "The player is in the town view or uses the HUD: Options menu fade transition (GOLD)."
+    },
+    {
       "id": "to-ui-d2-player-bar-form",
       "label": "Player bar form for person pick dialogs",
       "doc": "The player is in the town view or uses the HUD: Player bar form for person pick dialogs."
@@ -297,11 +302,6 @@
       "id": "to-ui-d2-status-banner",
       "label": "Status banner text",
       "doc": "The player is in the town view or uses the HUD: Status banner text."
-    },
-    {
-      "id": "to-ui-d2-town-view-fade",
-      "label": "Town overview fade transition",
-      "doc": "The player is in the town view or uses the HUD: Town overview fade transition."
     },
     {
       "id": "to-ui-d2-person-speech-click",
@@ -389,7 +389,7 @@
     {
       "id": "ui-d2-info-panel-open",
       "label": "Info panel slot",
-      "doc": "The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions fill the slot only while it is empty, and d2_DestroySelectionPanel empties it.",
+      "doc": "The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1.",
       "machine": "ui-d2-info-panel-open"
     },
     {
@@ -415,6 +415,12 @@
       "label": "Market square object clicks",
       "doc": "Per frame handler of the market square (Marktplatz) scene.",
       "machine": "ui-d2-market-square-objects"
+    },
+    {
+      "id": "ui-d2-town-view-fade",
+      "label": "Options menu fade transition",
+      "doc": "Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions).",
+      "machine": "ui-d2-town-view-fade"
     },
     {
       "id": "ui-d2-player-bar-form",
@@ -457,12 +463,6 @@
       "label": "Status banner text",
       "doc": "One line of announcement text near the bottom of the screen. Any code can set it; it is drawn every frame and erases itself after 0x15e game ticks. The tutorial uses it for lesson completion messages.",
       "machine": "ui-d2-status-banner"
-    },
-    {
-      "id": "ui-d2-town-view-fade",
-      "label": "Town overview fade transition",
-      "doc": "Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition.",
-      "machine": "ui-d2-town-view-fade"
     },
     {
       "id": "ui-d2-person-speech-click",
@@ -660,6 +660,18 @@
     },
     {
       "from": "idle",
+      "to": "ui-d2-town-view-fade",
+      "event": "to-ui-d2-town-view-fade",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "ui-d2-town-view-fade",
+      "to": "idle",
+      "event": "done",
+      "doc": "Options menu fade transition has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "ui-d2-player-bar-form",
       "event": "to-ui-d2-player-bar-form",
       "doc": "The player is in the town view or uses the HUD."
@@ -741,18 +753,6 @@
       "to": "idle",
       "event": "done",
       "doc": "Status banner text has finished its step and control returns to the caller."
-    },
-    {
-      "from": "idle",
-      "to": "ui-d2-town-view-fade",
-      "event": "to-ui-d2-town-view-fade",
-      "doc": "The player is in the town view or uses the HUD."
-    },
-    {
-      "from": "ui-d2-town-view-fade",
-      "to": "idle",
-      "event": "done",
-      "doc": "Town overview fade transition has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

@@ -12,7 +12,7 @@ Creation and shutdown of the server thread in server.dll. Init starts ServerMain
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 6 | 8 | `srv_ThreadHandle, srv_ShutdownRequested` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server thread lifecycle (Init, Exit)](../../svg/server/server-thread-lifecycle.svg)
 

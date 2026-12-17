@@ -12,7 +12,7 @@ Runs the load network game dialog and, for the chosen save, reads its header to 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 7 | `result of d2_RunLoadNetworkGameDialog; nt_PublishedSessionSlot` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![ls_LoadNetworkSaveHeader: host picks a saved network game](../../svg/loadsave/ls-load-network-save-header.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 3 | Open save | automatic | `!open_ok` | Nothing chosen | The chosen file cannot be opened. | `ret = 0` |  | `ls_LoadNetworkSaveHeader.c:108` |
 | 4 | Open save | automatic |  | Old or new header | The header is read and the session record is filled from it. | `slot_state = 0x7f` | `ls_LoadSavegameHeader` | `ls_LoadNetworkSaveHeader.c:61` |
 | 5 | Old or new header | automatic | `version >= 0x10054` | Session prepared | A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64). | `ret = 1` | `CloseVfsStream` | `ls_LoadNetworkSaveHeader.c:94` |
-| 6 | Old or new header | automatic |  | Session prepared | An older save restores the first name only. | `ret = 1` | `CloseVfsStream` | `ls_LoadNetworkSaveHeader.c:104` |
+| 6 | Old or new header | automatic |  | Session prepared | An older save restores the first name, profession (+0x60) and gender (+0x6c) only. The family name, faith and coat of arms stay 0: the memset of 0x30 bytes at lb_SavedPlayerFirstName (GOLDTL 0x9bada0) also clears lb_SavedPlayerLastName and the four lb_NetSession* dwords at 0x9badb0 to 0x9badcf. | `ret = 1` | `CloseVfsStream` | `ls_LoadNetworkSaveHeader.c:104` |
 
 ## Events
 

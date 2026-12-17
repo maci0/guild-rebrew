@@ -12,7 +12,7 @@ Vote on one slot with status 2. Every office holder of the group votes through a
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI vote on a dismissal motion](../../svg/offices/amt-office-dismissal-vote.svg)
 

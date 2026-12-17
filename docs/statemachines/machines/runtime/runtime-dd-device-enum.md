@@ -12,7 +12,7 @@ GOLD edition only. dd_EnumDevicesCallback is called once per Direct3D device. It
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 2 | 8 | `dd_DeviceCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GOLD Direct3D device list callback](../../svg/runtime/runtime-dd-device-enum.svg)
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `mono` | input | bool | 0 |  | The colour model at +8 of the chosen description is 1. |
 | `tricaps` | input | bool | 1 |  | Flag 0x40 at +4 of the chosen description is set. |
 | `count` | internal | int | 0 | 0..8 | dd_DeviceCount. |
-| `kept_software` | output | bool | 0 |  | The last kept device was marked as software (bit 4 of byte 0x30d in its entry). |
+| `kept_software` | output | bool | 0 |  | The last kept device was marked as software (mask 4 of byte +0x30d in its entry). |
 | `ret` | output | int | 1 |  | Callback result: 1 continues the enumeration, 0 ends it. |
 
 ## Sources

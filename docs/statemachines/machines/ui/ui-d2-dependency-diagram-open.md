@@ -12,7 +12,7 @@ Opens the diagram that shows which goods or buildings are needed for another one
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Dependency diagram open](../../svg/ui/ui-d2-dependency-diagram-open.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `is_building` | input | bool | 0 |  | Byte *b is 0xfd. The title is then the building name, otherwise the name of the good. |
+| `is_building` | input | bool | 0 |  | The 16 bit word *b is 0xfd. The title is then the building name, otherwise the name of the good. |
 | `build_failed` | input | bool | 0 |  | d2_BuildDependencyDiagram returned nonzero. |
 | `ret` | output | int | 0 |  | Return value: the form id, or -1 on failure. |
 

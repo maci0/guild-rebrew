@@ -181,7 +181,7 @@
       "calls": [
         "CloseVfsStream"
       ],
-      "doc": "An older save restores the first name only.",
+      "doc": "An older save restores the first name, profession (+0x60) and gender (+0x6c) only. The family name, faith and coat of arms stay 0: the memset of 0x30 bytes at lb_SavedPlayerFirstName (GOLDTL 0x9bada0) also clears lb_SavedPlayerLastName and the four lb_NetSession* dwords at 0x9badb0 to 0x9badcf.",
       "src": "ls_LoadNetworkSaveHeader.c:104"
     }
   ],

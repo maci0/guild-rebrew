@@ -128,7 +128,7 @@
     {
       "id": "ls-save-game",
       "label": "ls_SaveGame write sequence",
-      "doc": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With flag 2 the sequence stops after the scene snapshot, which gives the short file used for the server and for joining clients.",
+      "doc": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0.",
       "machine": "ls-save-game"
     },
     {

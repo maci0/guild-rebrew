@@ -5,7 +5,7 @@
   "parent": "server-connection-slot",
   "subsystem": "server",
   "kind": "fsm",
-  "summary": "Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed.",
+  "summary": "Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed. The sockets are non blocking, so a client that is merely idle gets WSAEWOULDBLOCK and is never closed here; recv returns 0 only after the client closed its side.",
   "stateVar": "*(unsigned int*)(conn + 0x150)",
   "sources": [
     {
@@ -72,7 +72,7 @@
     {
       "id": "recv-zero",
       "label": "recv returned 0",
-      "doc": "A read on the client's socket returned nothing."
+      "doc": "recv on the client's socket returned 0, which on a TCP socket means the client closed its side of the connection."
     },
     {
       "id": "send-zero",
@@ -118,7 +118,7 @@
         "deadline = now + 0x493e0"
       ],
       "src": "server.c:1216",
-      "doc": "Data from the client proves it is alive and restarts the allowance."
+      "doc": "A complete or partial packet body from the client restarts the allowance. Header bytes alone do not."
     },
     {
       "from": "armed",
@@ -142,14 +142,14 @@
         "cm_ClosePlayerConnection"
       ],
       "src": "server.c:1165",
-      "doc": "The client was silent for more than five minutes and is dropped."
+      "doc": "The client has closed its connection and the deadline has passed, so its slot is dropped."
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "recv-zero",
       "src": "server.c:1165",
-      "doc": "Nothing arrived, but the allowance has not run out."
+      "doc": "The client closed its connection, but the slot is kept until the deadline passes."
     },
     {
       "from": "armed",
@@ -175,6 +175,6 @@
   ],
   "notes": [
     "The comparisons are unsigned in the code. The simulator compares signed 32 bit values.",
-    "A recv or send that fails with WSAEWOULDBLOCK does not test the deadline, so an idle but open connection is only closed through a 0 result."
+    "A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, server.c:924), so an idle but open connection never reaches the timeout path."
   ]
 }

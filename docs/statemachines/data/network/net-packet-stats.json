@@ -5,7 +5,7 @@
   "parent": "net-client-connection",
   "subsystem": "network",
   "kind": "fsm",
-  "summary": "Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and updated for each complete command. nt_FormatPacketStats turns them into text.",
+  "summary": "Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and again at every round start, and updated for each complete command. main_RundenBeginn formats them with nt_FormatPacketStats just before clearing them, so each set covers one round.",
   "stateVar": "nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount",
   "sources": [
     {
@@ -82,7 +82,7 @@
     {
       "id": "reset",
       "label": "nt_ResetPacketStats()",
-      "doc": "First call in nt_ConnectTcp."
+      "doc": "First call in nt_ConnectTcp (nt_ConnectToHost in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:51-52)."
     },
     {
       "id": "record-recv",
@@ -167,7 +167,7 @@
         "sent_packets = 0",
         "sent_bytes = 0"
       ],
-      "doc": "A new connection attempt wipes the table and the four totals.",
+      "doc": "A new connection attempt or the start of a new round wipes the table and the four totals.",
       "src": "nt_packet_stats.c:10"
     },
     {

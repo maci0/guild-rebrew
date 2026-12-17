@@ -112,7 +112,7 @@
     {
       "id": "create",
       "label": "Set slot",
-      "doc": "The plant is written into the map cell named by the command, replacing what grew there.",
+      "doc": "The plant is written into the map cell named by the command. A known plant type without a claim gets here only when plt_CheckZoneAvailability found the cell and its footprint unused, so planting never replaces a used cell; an unknown type (id 0, clearing) or a claim skips that check.",
       "kind": "choice"
     },
     {

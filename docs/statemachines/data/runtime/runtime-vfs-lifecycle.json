@@ -184,6 +184,7 @@
         "vfs_FreeDirs",
         "m_pool_first",
         "CloseVfsStream",
+        "m_pool_next",
         "m_pool_free_all"
       ],
       "doc": "Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released.",
@@ -194,10 +195,18 @@
       "to": "unmounted",
       "event": "exit",
       "actions": [
-        "warned = 0"
+        "warned = open_streams != 0 && verbose",
+        "closed_leftovers = open_streams"
       ],
-      "doc": "Unmounting without a tree only resets the stream counter and the compare mode.",
-      "src": "vfs.c:3059"
+      "doc": "Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset.",
+      "src": "vfs.c:3059",
+      "calls": [
+        "ReportClientMessage",
+        "m_pool_first",
+        "CloseVfsStream",
+        "m_pool_next",
+        "m_pool_free_all"
+      ]
     }
   ],
   "notes": [

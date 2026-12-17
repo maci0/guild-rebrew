@@ -12,7 +12,7 @@ Runs once per round from gm_RunRoundUpdate. It checks the seven council offices 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round update of the council offices](../../svg/offices/amt-council-office-reconcile.svg)
 
@@ -107,5 +107,5 @@ stateDiagram-v2
 
 - amt_ReconcileOfficeHolders (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.
 - The switch on the role (aemter.c:4122) is a pure range table. Roles outside 0x1c to 0x22 are skipped by its default case.
-- amt_CheckZunftTaxLaw (aemter.c:4200, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and bit 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
+- amt_CheckZunftTaxLaw (aemter.c:4200, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
 - amt_NotifyOfficeLost is called even when the holder record is missing. It returns at once for a null pointer.

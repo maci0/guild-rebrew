@@ -5,7 +5,7 @@
   "parent": "offices-overview",
   "subsystem": "offices",
   "kind": "lifecycle",
-  "summary": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached.",
+  "summary": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created. He is removed and killed when the end year of the current entry is reached. A ruler who dies earlier frees the slot at once.",
   "stateVar": "holder of the slots with role 0x26 and 0x27, RULER_ENTITY.state",
   "sources": [
     {
@@ -112,6 +112,11 @@
       "doc": "Step 0 of he_RunSpecialOffices."
     },
     {
+      "id": "ruler-killed",
+      "label": "gm_KillSpieler(ruler)",
+      "doc": "The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_ClearEntityOffices."
+    },
+    {
       "id": "command-applied",
       "label": "Slot emptied by the office command",
       "doc": "The office command sent by the retire step has emptied the ruler slot."
@@ -178,7 +183,7 @@
         "gm_AdvanceRulerHistoricalEntry",
         "gm_AdvanceHistoricalEntry"
       ],
-      "doc": "The historical ruler takes office under his real name and title, and the players are told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent when the year counter is above 0. The historical entry pointer is advanced.",
+      "doc": "The historical ruler takes office under his real name and title, and the first character of type 6 (the local player) is told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent to that one character only, when the year counter is above 0. The historical entry pointer is advanced.",
       "src": "amt_InitRulerEntity.c:148"
     },
     {
@@ -200,6 +205,26 @@
       "event": "retire-check",
       "doc": "The current ruler's end year is still ahead, so he stays in office.",
       "src": "amt_RetireExpiredRulers.c:50"
+    },
+    {
+      "from": "reigning",
+      "to": "vacant",
+      "event": "ruler-killed",
+      "calls": [
+        "amt_ClearEntityOffices"
+      ],
+      "doc": "A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached.",
+      "src": "spiel.c:4054"
+    },
+    {
+      "from": "retiring",
+      "to": "vacant",
+      "event": "ruler-killed",
+      "calls": [
+        "amt_ClearEntityOffices"
+      ],
+      "doc": "The requested kill of the retired ruler clears his slot as well.",
+      "src": "spiel.c:4054"
     },
     {
       "from": "retiring",

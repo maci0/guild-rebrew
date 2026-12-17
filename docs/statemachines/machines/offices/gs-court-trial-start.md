@@ -12,7 +12,7 @@ Turns an accusation into a trial request. It needs a court building, picks the j
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 8 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Start of a court trial (Prozess)](../../svg/offices/gs-court-trial-start.svg)
 
@@ -102,5 +102,5 @@ stateDiagram-v2
 
 - Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.
 - Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog.c:70-100), and gm_HandleKerkermeisterPrivilege requires office 0x11 (line 18). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).
-- The second participant search runs with the exclusion list updated by the first result only when the holder of office 0x11 was absent: the first result goes to list entry 2 if that is empty, otherwise to entry 3.
+- The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial.c:118-123).
 - The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice.

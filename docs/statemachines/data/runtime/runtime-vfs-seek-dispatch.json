@@ -104,7 +104,7 @@
       "role": "output",
       "type": "int",
       "init": -1,
-      "doc": "0 on success, -1 on failure. Library seeks pass their own result through."
+      "doc": "0 on success, -1 on failure. Library seek results are mapped to 0 or -1."
     }
   ],
   "events": [
@@ -243,10 +243,12 @@
         "ret = 0"
       ],
       "calls": [
+        "unztell",
         "unzCloseCurrentFile",
         "unzOpenCurrentFile",
         "m_alloc",
-        "unzReadCurrentFile"
+        "unzReadCurrentFile",
+        "m_FreeTracked"
       ],
       "doc": "Target lies behind: the member is closed and opened again, which rewinds it, then bytes up to the target are read and thrown away.",
       "src": "vfs.c:2548"
@@ -259,7 +261,7 @@
         "method = 0",
         "ret = -1"
       ],
-      "doc": "The reopen or the discard read failed.",
+      "doc": "The reopen or the discard read failed. When the reopen fails the member stays closed, so later reads of the stream fail too; a short discard read leaves the position where the read stopped.",
       "src": "vfs.c:2551"
     },
     {

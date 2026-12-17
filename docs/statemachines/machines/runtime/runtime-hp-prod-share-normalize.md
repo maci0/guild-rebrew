@@ -12,7 +12,7 @@ hp_UpdateProdSetting keeps the production plan of a building valid. A plan holds
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Workshop production share update](../../svg/runtime/runtime-hp-prod-share-normalize.svg)
 

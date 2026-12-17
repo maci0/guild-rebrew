@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal prompt with a value control for the amount spent on mercenaries. Accept shows a message box and returns the control value, cancel, key code 1 or right click return 0.",
+  "summary": "Modal prompt with a value control used when hiring Soeldner (mercenaries). The player's store must hold at least 320 units of one goods type, otherwise a message box appears and 0 is returned. Accept shows a message box and returns the control value; cancel, key code 1 or right click return 0.",
   "sources": [
     {
       "function": "d2_PromptSoeldnerAmountDialog",
@@ -22,16 +22,16 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckEntityStock(player, 0x140, town) returned nonzero."
+      "doc": "gm_CheckEntityStock(player, 0x140, gm_ActiveTownIndex) returned nonzero: the player's store list (player +0x178) holds at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex (gm_QueryEntitySum)."
     },
     {
       "name": "amount",
       "role": "input",
       "type": "int",
       "init": 0,
-      "min": 0,
+      "min": 10,
       "max": 150,
-      "doc": "d2_GetControlValue of the amount control. d2_SetElementValue(ctl, 0xa, v / 32, 0xa) sets it up with v = min(gm_AccumulateTyped2(player), 0x12c0)."
+      "doc": "d2_GetControlValue of the amount control. d2_SetElementValue(ctl, 0xa, v / 32, 0xa) gives it the range 10 to v / 32 and the start value 10, with v = min(gm_AccumulateTyped2(player), 0x12c0); gm_AccumulateTyped2 sums the quantity of the active town's goods type in the player's store list."
     },
     {
       "name": "close_requested",
@@ -45,7 +45,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value: the amount the player agreed to spend on mercenaries, or 0."
+      "doc": "Return value: the control value the player accepted, or 0."
     }
   ],
   "events": [
@@ -81,7 +81,7 @@
       "id": "check",
       "label": "Stock check",
       "kind": "choice",
-      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) money. The game checks the player's funds before asking for an amount."
+      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. d2_RunAblassDialog passes the same id with its price to gm_CheckEntityStock and to cm_RequestMoveCredits, so it is the stock the game pays prices from."
     },
     {
       "id": "open",
@@ -100,7 +100,7 @@
       "from": "idle",
       "to": "check",
       "event": "enter",
-      "doc": "The player asks to hire mercenaries from the worker roster book.",
+      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog.c:342) or the Personalbuch (d2_ShowPersonalbuch.c:495).",
       "src": "d2_PromptSoeldnerAmountDialog.c:61"
     },
     {
@@ -110,18 +110,29 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "The player cannot afford even the smallest mercenary payment, so no prompt appears and 0 is returned.",
+      "calls": [
+        "gm_CheckEntityStock",
+        "gm_QueryEntitySum",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned.",
       "src": "d2_PromptSoeldnerAmountDialog.c:61"
     },
     {
       "from": "check",
       "to": "open",
       "calls": [
+        "gm_CheckEntityStock",
         "d2_LoadForm",
+        "io_AppendText",
         "d2_GetWindowListItem",
-        "gm_AccumulateTyped2"
+        "gm_AccumulateTyped2",
+        "d2_SetElementValue",
+        "d2_CenterDialogWindows",
+        "main_RunFrameLoop"
       ],
-      "doc": "The player can pay. The prompt appears with the control limited by the player's funds, capped at 0x12c0 (4800).",
+      "doc": "The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32.",
       "src": "d2_PromptSoeldnerAmountDialog.c:64"
     },
     {

@@ -12,7 +12,7 @@ main_CreateGameWindowAndDevice brings the game window to its final size, creates
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Game window and display device setup](../../svg/runtime/runtime-display-setup.svg)
 

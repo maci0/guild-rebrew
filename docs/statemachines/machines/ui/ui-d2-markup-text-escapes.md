@@ -12,7 +12,7 @@ All longer UI texts go through one layout routine. Plain characters are written 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 16 | 28 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Text markup commands ($ escapes)](../../svg/ui/ui-d2-markup-text-escapes.svg)
 
@@ -74,18 +74,18 @@ stateDiagram-v2
 | No text being laid out |  | initial | No markup string is being processed. |  |
 | Plain text |  | normal | Characters are added to the current line in the current font, color and alignment. Lines wrap at the window width. |  |
 | Which command? |  | choice | A $ or % was read (0x0046c700). An optional digit after it is the numeric argument; the next character selects the command through a jump table. |  |
-| Line break ($A, $N, $Y) |  | normal | The pen moves to the start of a new line. $A advances a whole number of font heights, $N one and a half lines (0x0046c80f), $Y half a line (0x0046c88d). |  |
+| Line break ($A, $N, $Y) |  | normal | The pending words are drawn and the pen moves to the start of a new line. $A advances n font heights for a digit n of 1 to 8, otherwise one; $N one and a half lines (0x0046c80f), $Y half a line (0x0046c88d). The height of a preceding inline button plus 7 replaces the step once. $A and $N also switch text coloring off, $Y does not. $N and $Y act only directly after a $; after a digit or a % the letter is laid out as text. |  |
 | Inline picture or button ($i) |  | normal | A picture or button is placed in the text flow. The second letter picks the variant (ia, in, ic, ii, ib, it). What each variant looks like was not decoded. |  |
 | Clear and restart ($C) |  | normal | The text collected so far in the window is thrown away and layout starts again at the top. |  |
-| Edit control ($m, $l, $t) |  | normal | An edit control is placed in the text: $m an input field (variant $mt), $l an edit line (0x0046cf4c), $t a text input field (0x0046d066). |  |
-| $M command |  | normal | Handler at 0x0046cff3. Its effect on the layout was not decoded. |  |
+| Edit control ($m, $l, $t) |  | normal | An edit control is placed in the text from the window's control slot table: $m an input field (variant $mt), $l an edit line (0x0046cf4c), $t a text input field (0x0046d066). $t is placed only when introduced by % (with or without digit); after $ its slot is skipped. |  |
+| $M command |  | normal | Handler at 0x0046cff3: the $M is cut out of the window's source text and a zero width $M word is added to the line, which d2_RenderMarkupLine skips. What the marker is used for was not decoded. |  |
 | Tab stop ($T) |  | normal | The pen jumps to a column position, so values line up in tables. |  |
 | Indent ($> and $<) |  | normal | The left margin ($>) or the right margin ($<, 0x0046d2a2) of the following lines is set. |  |
 | Bracket glyph ($[ and $]) |  | normal | A special bracket symbol is inserted: the opening one for $[ and the closing one for $] (0x0046d379). |  |
 | Alignment ($L, $R, $Z, $B) |  | normal | The alignment of the following text changes: left, right, centered or justified. | [Text markup alignment mode](ui-d2-markup-align-mode.md) |
-| Font or color ($F) |  | normal | A following digit selects a font. $FF with a digit selects a text color from the palette, and color 9 switches coloring off again. |  |
-| Percent ($%) |  | normal | A percent sign in the next word is printed as plain text. Normally a % that is not doubled ends the word there; $% sets skip_percent_delimiter, which turns that off for one word. |  |
-| Unknown command |  | normal | The letter is not a known command. An 'unknown command' message is reported and the text continues. |  |
+| Font or color ($F) |  | normal | $nF selects the font default font + n (the digit stands between $ and F). $nFF selects text color n from a nine entry palette, and color 9 switches coloring off again. |  |
+| Percent ($%) |  | normal | Normally a % inside a word that is not doubled ends the word there; $% sets skip_percent_delimiter, which turns that off for the next word. The handler does not consume the %, so that % then starts another command with the character after it (0x0046d50a jumps back to the command test). |  |
+| Unknown command |  | normal | The letter is not a known command. "Unknown textparameter: %%%c" is formatted into a local buffer that is never shown or reported, and the letter is not consumed, so it is laid out as plain text. |  |
 | Text laid out |  | final | The whole string was processed. The window holds the resulting lines and controls. |  |
 
 ## Transitions
@@ -95,19 +95,19 @@ stateDiagram-v2
 | 0 | No text being laid out | begin |  | Plain text | A form or dialog writes a text into the current window. |  |  | `0x0046c5a0` |
 | 1 | Plain text | char |  | Plain text | An ordinary word is measured and added to the line; it wraps at the window width. |  |  | `0x0046d53e` |
 | 2 | Plain text | dollar |  | Which command? | A $ starts a layout command. The following letter is looked up. |  |  | `0x0046c785` |
-| 3 | Which command? | automatic | `cmd == 65 \|\| cmd == 78 \|\| cmd == 89` | Line break ($A, $N, $Y) | The command letter selects this handler. Line break ($A, $N, $Y). |  |  | `0x0046c785` |
+| 3 | Which command? | automatic | `cmd == 65 \|\| cmd == 78 \|\| cmd == 89` | Line break ($A, $N, $Y) | The command letter selects this handler. Line break ($A, $N, $Y). |  | `d2_RenderMarkupLine` | `0x0046c785` |
 | 4 | Line break ($A, $N, $Y) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046c785` |
-| 5 | Which command? | automatic | `cmd == 105` | Inline picture or button ($i) | The command letter selects this handler. Inline picture or button ($i). |  | `d2_AddElementToWindow` | `0x0046c8e5` |
+| 5 | Which command? | automatic | `cmd == 105` | Inline picture or button ($i) | The command letter selects this handler. Inline picture or button ($i). |  | `d2_FindResourceByName` `d2_AddWindowTextButton` `d2_SetControlText` `d2_AddElementToWindow` | `0x0046c8e5` |
 | 6 | Inline picture or button ($i) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046c8e5` |
 | 7 | Which command? | automatic | `cmd == 67` | Clear and restart ($C) | The command letter selects this handler. Clear and restart ($C). |  |  | `0x0046cd56` |
 | 8 | Clear and restart ($C) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046cd56` |
-| 9 | Which command? | automatic | `cmd == 109 \|\| cmd == 108 \|\| cmd == 116` | Edit control ($m, $l, $t) | The command letter selects this handler. Edit control ($m, $l, $t). |  | `d2_OpenInputIcon` | `0x0046cd99` |
+| 9 | Which command? | automatic | `cmd == 109 \|\| cmd == 108 \|\| cmd == 116` | Edit control ($m, $l, $t) | The command letter selects this handler. Edit control ($m, $l, $t). |  | `d2_AddWindowInputIcon` `d2_SetFieldTextId` `d2_PositionControl` `d2_AddWindowText` `d2_SetEditControlText` `d2_MeasureTextWidth` | `0x0046cd99` |
 | 10 | Edit control ($m, $l, $t) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046cd99` |
 | 11 | Which command? | automatic | `cmd == 77` | $M command | The command letter selects this handler. $M command. |  |  | `0x0046cff3` |
 | 12 | $M command | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046cff3` |
-| 13 | Which command? | automatic | `cmd == 84` | Tab stop ($T) | The command letter selects this handler. Tab stop ($T). |  |  | `0x0046d17b` |
+| 13 | Which command? | automatic | `cmd == 84` | Tab stop ($T) | The command letter selects this handler. Tab stop ($T). |  | `d2_MeasureTextWidth` `d2_RenderMarkupLine` | `0x0046d17b` |
 | 14 | Tab stop ($T) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d17b` |
-| 15 | Which command? | automatic | `cmd == 62 \|\| cmd == 60` | Indent ($> and $<) | The command letter selects this handler. Indent ($> and $<). |  |  | `0x0046d240` |
+| 15 | Which command? | automatic | `cmd == 62 \|\| cmd == 60` | Indent ($> and $<) | The command letter selects this handler. Indent ($> and $<). |  | `d2_RenderMarkupLine` `d2_MeasureTextWidth` | `0x0046d240` |
 | 16 | Indent ($> and $<) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d240` |
 | 17 | Which command? | automatic | `cmd == 91 \|\| cmd == 93` | Bracket glyph ($[ and $]) | The command letter selects this handler. Bracket glyph ($[ and $]). |  |  | `0x0046d308` |
 | 18 | Bracket glyph ($[ and $]) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d308` |
@@ -117,7 +117,7 @@ stateDiagram-v2
 | 22 | Font or color ($F) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d429` |
 | 23 | Which command? | automatic | `cmd == 37` | Percent ($%) | The command letter selects this handler. Percent ($%). |  |  | `0x0046d50a` |
 | 24 | Percent ($%) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d50a` |
-| 25 | Which command? | automatic |  | Unknown command | No other command matches. Unknown command. |  | `ReportClientMessage` | `0x0046d516` |
+| 25 | Which command? | automatic |  | Unknown command | No other command matches. Unknown command. |  | `sprintf` | `0x0046d516` |
 | 26 | Unknown command | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d516` |
 | 27 | Plain text | end |  | Text laid out | The end of the string is reached. |  |  | `0x0046c6d8` |
 
@@ -127,7 +127,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `begin` | d2_RenderMarkupText(text) | Text is appended to the current window, usually through io_AppendText. |
 | `char` | Ordinary character | Any character other than $. |
-| `dollar` | $ character | Start of a command. |
+| `dollar` | $ or % character | Start of a command: a $ or a % (0x0046c700). |
 | `end` | End of string | The terminating zero byte. |
 
 ## Variables
@@ -144,11 +144,11 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Text line drawing tokens](ui-d2-markup-line-tokens.md): Draws one already laid out text line. Most markup commands were consumed by the layout pass. A few remain in the line as $ tokens and are handled while drawing: tab positions, highlight, and the two bracket symbols.
+- [Text line drawing tokens](ui-d2-markup-line-tokens.md): Draws one already laid out text line, stored by the layout pass as a list of word records (0x10119e0, 0x10c bytes each, count at 0x772530). Most markup commands were consumed by the layout pass. A few remain as words starting with $ and are handled while drawing: tab positions, highlight, a hidden marker and the two bracket symbols. Any other word, including other $ words, is drawn as text.
 - [Text markup alignment mode](ui-d2-markup-align-mode.md): The alignment that the markup renderer applies to the following text. It starts left aligned and is switched by the commands $L, $R, $B and $Z. The value is kept as flag bits 0, 0x40, 0x80 and 0x100.
 
 ## Notes
 
-- Read from GOLDTL native code (status SIZE_MISMATCH). The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25. All case targets were decoded from the tables. The handler bodies were only skimmed, so the descriptions of $i variants, $M and $% are incomplete as marked.
+- Read from GOLDTL native code (status SIZE_MISMATCH). The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25. All case targets were decoded from the tables. The handlers of A, N, Y, M, %, the default and the command test were read and agree with the C body; the $i variants are described only as far as marked.
 - Handler addresses: A 0x0046c785, N 0x0046c80f, Y 0x0046c88d, i 0x0046c8e5, C 0x0046cd56, m 0x0046cd99, l 0x0046cf4c, M 0x0046cff3, t 0x0046d066, T 0x0046d17b, > 0x0046d240, < 0x0046d2a2, [ 0x0046d308, ] 0x0046d379, Z 0x0046d3a8, R 0x0046d3bb, B 0x0046d3fa, L 0x0046d40d, F 0x0046d429, % 0x0046d50a, default 0x0046d516.
 - The plain text path was read natively and matches d2_RenderMarkupText.c:977-1090: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).

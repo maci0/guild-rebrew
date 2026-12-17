@@ -12,7 +12,7 @@ Handles one key press for the input field that has the keyboard focus. Backspace
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 8 | `tp_d2_SelectedControl` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Input field key handling](../../svg/ui/ui-d2-text-input-keys.svg)
 
@@ -46,8 +46,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Field has the focus | key-backspace |  | Field has the focus | The last character is removed and the caret moves left. The key is consumed. | `length = max(length - 1, 0)` | `d2_MeasureTextWidth` `d2_PositionControl` | `0x0047433a` |
 | 1 | Field has the focus | key-enter |  | Focus released | The player confirms the input. The field is unmarked, the selection pointer and button latch are cleared and the caret disappears. The key is not consumed, so the dialog can react to Enter. | `caret = 0` | `d2_DestroyElement` | `0x00474364` |
-| 2 | Field has the focus | key-tab | `other_field` | Field has the focus | The focus jumps to the next field, or the previous one with shift, wrapping around at the ends. The caret is rebuilt at the new field if it is a text field. length restarts for the new field in this model. | `focus_moves++`<br>`length = 0` | `d2_DestroyElement` `d2_MeasureTextWidth` `d2_CreateElement` | `0x00474426` |
-| 3 | Field has the focus | key-tab |  | Field has the focus | No other field was found. The caret is rebuilt at the same field. |  | `d2_DestroyElement` `d2_CreateElement` | `0x00474581` |
+| 2 | Field has the focus | key-tab | `other_field` | Field has the focus | The focus jumps to the next visible input field after the stored tab index, or the previous one with shift. The search wraps only when the stored index is already at the last (or, with shift, the first) field; it does not continue past the end. The caret is rebuilt at the new field if it is a text field (flag 1). length restarts for the new field in this model. | `focus_moves++`<br>`length = 0` | `d2_DestroyElement` `d2_MeasureTextWidth` `d2_CreateElement` | `0x00474426` |
+| 3 | Field has the focus | key-tab |  | Field has the focus | No other field was found in the search direction. The caret is destroyed and rebuilt at the same field only if it is a text field (flag 1); a field without flag 1 is left without a caret. The key is consumed. |  | `d2_DestroyElement` `d2_MeasureTextWidth` `d2_CreateElement` | `0x00474581` |
 | 4 | Field has the focus | key-reserved |  | Field has the focus | Escape and function keys are not text. Only the caret position is refreshed and the key stays for other handlers. |  | `d2_MeasureTextWidth` `d2_PositionControl` | `0x004743b1` |
 | 5 | Field has the focus | key-other | `numeric && (!digit_key \|\| shift)` | Field has the focus | A numeric field accepts only unshifted digit keys. Everything else is ignored. |  |  | `0x0047462d` |
 | 6 | Field has the focus | key-other | `length < max_len && fits_width` | Field has the focus | The key is translated to a character (upper case table with shift) and appended. Numeric fields re-read their value from the text afterwards. | `length++` | `io_TranslateKeyCode` `d2_MeasureTextWidth` `d2_PositionControl` | `0x004746cc` |

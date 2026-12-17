@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-soeldner-amount-prompt.json`](../../data/ui/ui-d2
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Modal prompt with a value control for the amount spent on mercenaries. Accept shows a message box and returns the control value, cancel, key code 1 or right click return 0.
+Modal prompt with a value control used when hiring Soeldner (mercenaries). The player's store must hold at least 320 units of one goods type, otherwise a message box appears and 0 is returned. Accept shows a message box and returns the control value; cancel, key code 1 or right click return 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-soeldner-amount-prompt)
 
@@ -12,7 +12,7 @@ Modal prompt with a value control for the amount spent on mercenaries. Accept sh
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Soeldner (mercenary) amount prompt](../../svg/ui/ui-d2-soeldner-amount-prompt.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
-| Stock check |  | choice | Hiring Soeldner (mercenaries) needs at least 0x140 (320) money. The game checks the player's funds before asking for an amount. |  |
+| Stock check |  | choice | Hiring Soeldner (mercenaries) needs at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex in the player's store list. d2_RunAblassDialog passes the same id with its price to gm_CheckEntityStock and to cm_RequestMoveCredits, so it is the stock the game pays prices from. |  |
 | Prompt open |  | normal | The player sees a value control to choose how much to spend on mercenaries, with accept and cancel buttons. |  |
 | Returned |  | final | The dialog is gone and control is back with the caller. |  |
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the worker roster book. |  |  | `d2_PromptSoeldnerAmountDialog.c:61` |
-| 1 | Stock check | automatic | `!stock_ok` | Returned | The player cannot afford even the smallest mercenary payment, so no prompt appears and 0 is returned. | `ret = 0` |  | `d2_PromptSoeldnerAmountDialog.c:61` |
-| 2 | Stock check | automatic |  | Prompt open | The player can pay. The prompt appears with the control limited by the player's funds, capped at 0x12c0 (4800). |  | `d2_LoadForm` `d2_GetWindowListItem` `gm_AccumulateTyped2` | `d2_PromptSoeldnerAmountDialog.c:64` |
+| 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog.c:342) or the Personalbuch (d2_ShowPersonalbuch.c:495). |  |  | `d2_PromptSoeldnerAmountDialog.c:61` |
+| 1 | Stock check | automatic | `!stock_ok` | Returned | The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned. | `ret = 0` | `gm_CheckEntityStock` `gm_QueryEntitySum` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_PromptSoeldnerAmountDialog.c:61` |
+| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `gm_CheckEntityStock` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog.c:64` |
 | 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog.c:81` |
 | 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog.c:75` |
 | 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog.c:85` |
@@ -67,10 +67,10 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `stock_ok` | input | bool | 1 |  | gm_CheckEntityStock(player, 0x140, town) returned nonzero. |
-| `amount` | input | int | 0 | 0..150 | d2_GetControlValue of the amount control. d2_SetElementValue(ctl, 0xa, v / 32, 0xa) sets it up with v = min(gm_AccumulateTyped2(player), 0x12c0). |
+| `stock_ok` | input | bool | 1 |  | gm_CheckEntityStock(player, 0x140, gm_ActiveTownIndex) returned nonzero: the player's store list (player +0x178) holds at least 0x140 (320) units of the goods id passed as gm_ActiveTownIndex (gm_QueryEntitySum). |
+| `amount` | input | int | 0 | 10..150 | d2_GetControlValue of the amount control. d2_SetElementValue(ctl, 0xa, v / 32, 0xa) gives it the range 10 to v / 32 and the start value 10, with v = min(gm_AccumulateTyped2(player), 0x12c0); gm_AccumulateTyped2 sums the quantity of the active town's goods type in the player's store list. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
-| `ret` | output | int | 0 |  | Return value: the amount the player agreed to spend on mercenaries, or 0. |
+| `ret` | output | int | 0 |  | Return value: the control value the player accepted, or 0. |
 
 ## Sources
 

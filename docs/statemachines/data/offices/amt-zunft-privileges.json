@@ -68,6 +68,13 @@
       "doc": "Level of the guild house prototype of the guild. 0 when no usable guild house exists."
     },
     {
+      "name": "executed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The execution function accepted the request and set the used mark. 0 when it returned on a validation failure (bad request, missing building or market slot, invalid target), which leaves the mark clear and costs no points."
+    },
+    {
       "name": "check",
       "role": "output",
       "type": "int",
@@ -229,7 +236,7 @@
         "check = 0"
       ],
       "returns": "0",
-      "doc": "The guild house is missing, flagged or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a.",
+      "doc": "The guild house is missing, still under construction (mask 1 of +0x5a) or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a.",
       "src": "aemter.c:4399"
     },
     {
@@ -290,7 +297,7 @@
         "check = 0"
       ],
       "returns": "0",
-      "doc": "The guild house is missing, flagged or below level 3.",
+      "doc": "The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3.",
       "src": "aemter.c:4481"
     },
     {
@@ -331,6 +338,30 @@
       "event": "finished",
       "doc": "The menu returns without running the privilege.",
       "src": "aemter.c:4313"
+    },
+    {
+      "from": "tier1",
+      "to": "idle",
+      "event": "finished",
+      "guard": "!executed",
+      "doc": "The dialog was closed or gm_ExecZunftPreismanipulation refused the request (no building, recipe or market slot), so nothing is marked.",
+      "src": "aemter.c:4520"
+    },
+    {
+      "from": "tier2",
+      "to": "idle",
+      "event": "finished",
+      "guard": "!executed",
+      "doc": "The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked.",
+      "src": "aemter.c:4641"
+    },
+    {
+      "from": "tier3",
+      "to": "idle",
+      "event": "finished",
+      "guard": "!executed",
+      "doc": "The dialog was closed or amt_HandleOfficeAction refused the target, so nothing is marked.",
+      "src": "aemter.c:4743"
     },
     {
       "from": "tier1",

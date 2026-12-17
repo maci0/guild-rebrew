@@ -76,6 +76,11 @@
       "doc": "An interface image is drawn in hardware mode."
     },
     {
+      "id": "queue-auto",
+      "label": "d2_QueueTexturedQuad() / d2_QueueScaledQuad()",
+      "doc": "An interface image is queued by one of the two queuers that empty a full queue themselves before they add the image."
+    },
+    {
       "id": "flush",
       "label": "d2_FlushQueuedQuads(idx, target, surface)",
       "doc": "The queued images are drawn, to the screen or to a render target surface."
@@ -103,7 +108,7 @@
       "id": "full",
       "label": "0x400 full",
       "value": "1024",
-      "doc": "The queue is full; further images of this frame are dropped until a flush."
+      "doc": "The queue is full. d2_QueueClippedTexturedQuad drops further images until a flush; d2_QueueTexturedQuad and d2_QueueScaledQuad call d2_FlushQueuedQuads(0, 0, 0) first and then queue."
     }
   ],
   "transitions": [
@@ -161,6 +166,87 @@
       "event": "queue",
       "src": "d2_BuildQuadVertices.c:94",
       "doc": "The image is dropped because the queue is full."
+    },
+    {
+      "from": "full",
+      "to": "queued",
+      "event": "queue-auto",
+      "guard": "lock_ok && visible",
+      "actions": [
+        "count = 1",
+        "depth++"
+      ],
+      "calls": [
+        "d2_FlushQueuedQuads",
+        "d2_BuildQuadVertices"
+      ],
+      "src": "d2_QueueTexturedQuad.c:52",
+      "doc": "The full queue is drawn and emptied, then the new image becomes its first quad."
+    },
+    {
+      "from": "full",
+      "to": "empty",
+      "event": "queue-auto",
+      "guard": "lock_ok && !visible",
+      "actions": [
+        "count = 0"
+      ],
+      "calls": [
+        "d2_FlushQueuedQuads"
+      ],
+      "src": "d2_QueueTexturedQuad.c:58",
+      "doc": "The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "queue-auto",
+      "src": "d2_QueueTexturedQuad.c:54",
+      "doc": "The flush could not lock the vertex buffer, so the queue stays full and the image is dropped."
+    },
+    {
+      "from": "empty",
+      "to": "queued",
+      "event": "queue-auto",
+      "guard": "visible",
+      "actions": [
+        "count++",
+        "depth++"
+      ],
+      "src": "d2_QueueTexturedQuad.c:103",
+      "doc": "The image becomes the first queued quad."
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "queue-auto",
+      "guard": "visible && count < 1023",
+      "actions": [
+        "count++",
+        "depth++"
+      ],
+      "src": "d2_QueueTexturedQuad.c:103",
+      "doc": "Another image is queued in front of the earlier ones."
+    },
+    {
+      "from": "queued",
+      "to": "full",
+      "event": "queue-auto",
+      "guard": "visible && count == 1023",
+      "actions": [
+        "count++",
+        "depth++"
+      ],
+      "src": "d2_QueueTexturedQuad.c:103",
+      "doc": "The 1024th image fills the queue."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "queue-auto",
+      "guard": "!visible",
+      "src": "d2_QueueTexturedQuad.c:58",
+      "doc": "An image outside the clip rectangle is not queued. d2_QueueScaledQuad also skips an image without data or with no size left after clipping."
     },
     {
       "from": "queued",
@@ -223,6 +309,7 @@
     }
   ],
   "notes": [
+    "d2_QueueTexturedQuad (RELOC) and d2_QueueScaledQuad (SIZE_MISMATCH; the flush-and-retry on a full queue was checked natively at 0x0047ba4f..0x0047ba6f) are further writers of d2_QueuedQuadCount and d2_DrawDepthIndex. d2_DrawTexturedQuad and d2_DrawSurfaceQuad draw at once without queuing but also raise d2_DrawDepthIndex. d2_BuildQuadVertices always returns 1, so its failure test never skips a quad.",
     "d2_FlushQueuedQuads is NEAR_MATCHING. Native code was checked for the count read at 0x0047c579, the early return without reset when Lock fails (0x0047c5a1), the store of idx into d2_QueuedQuadCount (0x00772604) at 0x0047c76c and the d2_ResetQuadDeviceState call at 0x0047c794."
   ]
 }

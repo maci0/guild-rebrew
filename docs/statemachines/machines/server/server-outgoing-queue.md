@@ -12,7 +12,7 @@ Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `queue head at slot + 0x2641f4, free list head at slot + 0x2641fc` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server outgoing command queue of a slot](../../svg/server/server-outgoing-queue.svg)
 
@@ -74,4 +74,4 @@ stateDiagram-v2
 ## Notes
 
 - Node links: previous at +0x91, next at +0x95.
-- A -1 result ends the server thread in every caller except the savegame relay, which logs "Error is not critical!" and retries the chunk (server.c:521).
+- A -1 result ends the server thread in every caller except two: the savegame relay logs "Error is not critical!" and retries the chunk (server.c:521), and the refusal to the overflow slot ignores the result (server.c:1451).

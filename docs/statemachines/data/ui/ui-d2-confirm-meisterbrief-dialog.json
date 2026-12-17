@@ -171,8 +171,9 @@
       "from": "open",
       "to": "open",
       "event": "confirm",
+      "guard": "!action_queued",
       "actions": [
-        "request_sent = !action_queued",
+        "request_sent = 1",
         "close_requested = 1"
       ],
       "calls": [
@@ -183,8 +184,22 @@
         "d2_ResetSelectionAndInput",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Notice text 0x1939.",
-      "src": "d2_ConfirmMeisterbrief.c:110"
+      "doc": "No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown.",
+      "src": "d2_ConfirmMeisterbrief.c:116"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "action_queued",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "A request for this building is already pending, so the dialog closes without a second packet and without the notice.",
+      "src": "d2_ConfirmMeisterbrief.c:140"
     },
     {
       "from": "open",

@@ -12,7 +12,7 @@ Plays the yearly council sessions (Sitzungen) for the six office groups in the f
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 27 | 37 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Council session cutscene sequence](../../svg/ui/ui-cut-office-sessions.svg)
 
@@ -134,7 +134,7 @@ stateDiagram-v2
 | 8 | More dismissal motions? | automatic | `motions_left > 0` | Present the motion | The next slot is opened if amt_IsCandidateInOffice accepts it: slot status 2, the accused holder alive, and the accuser alive, not jailed and still holding an office of this group. Other slots are skipped; that skip is not modelled as its own branch. |  | `amt_IsCandidateInOffice` `d2_LoadForm` `d2_DrawPersonCard` `d2_UpdateVoteTallyIcons` | `0x004dae26` |
 | 9 | More dismissal motions? | automatic |  | More vacant offices? | No dismissal motion of this office group is left to vote on. The session moves on to the vacant offices. |  |  | `0x004db5c5` |
 | 10 | Present the motion | step |  | Voting round | After the introduction texts the vote is called. |  | `cut_WaitSeconds` `d2_SetFormVisibility` `cut_RunTurnRound` | `0x004db0a8` |
-| 11 | Voting round | step |  | Count the votes | Each holder's vote is shown in turn: text 0x12c7 with the voter's name for 1 s, then for yes the voice _ABSETZEN_JA and text 0x12c8, plus text 0x12cb or 0x12cc (voter record field +4 equal to 1) or 0x12cf or 0x12d0 (field +4 equal to 2) with the accuser's name; for no _ABSETZEN_NEIN and text 0x12ca, plus 0x12cd or 0x12ce (field +4 equal to 1, both names) or 0x12d1 or 0x12d2 (field +4 equal to 2, the holder's name); otherwise _ABSETZEN_ENTHALTUNG and text 0x12c9. Each vote then waits 4 s and 1 s. |  | `cut_WaitSeconds` `cut_RandMod` `d2_UpdateVoteTallyIcons` | `0x004db0e0` |
+| 11 | Voting round | step |  | Count the votes | Each holder's vote is shown in turn: text 0x12c7 with the voter's name for 1 s, then for yes the voice _ABSETZEN_JA and text 0x12c8, plus text 0x12cb or 0x12cc (voter record field +4 equal to 1) or 0x12cf or 0x12d0 (field +4 equal to 2) with the accuser's name; for no _ABSETZEN_NEIN and text 0x12ca, plus 0x12cd or 0x12ce (field +4 equal to 1, both names) or 0x12d1 or 0x12d2 (field +4 equal to 2, the holder's name); for 2 _ABSETZEN_ENTHALTUNG and text 0x12c9. Each shown vote then waits 4 s and 1 s. A voter whose choice is 3 or more (unsigned, so -1 included) is skipped entirely. |  | `cut_WaitSeconds` `cut_RandMod` `d2_UpdateVoteTallyIcons` | `0x004db0e0` |
 | 12 | Count the votes | automatic | `votes_a > votes_b` | Office holder dismissed | The yes votes are more than the no votes. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and -20 for an abstention. | `commands += is_host` | `cut_RandMod` `cut_WaitSeconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db33a` |
 | 13 | Count the votes | automatic |  | Office holder stays | The dismissal fails. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and +5 for an abstention. | `commands += is_host` | `cut_RandMod` `cut_WaitSeconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db44e` |
 | 14 | Office holder dismissed | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitSeconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
@@ -177,7 +177,7 @@ stateDiagram-v2
 | `motions` | input | int | 1 | 0..6 | Office slots of the group with kind 2. |
 | `vacancies` | input | int | 1 | 0..6 | Office slots of the group with kind 3 and a nonzero field +0x4. |
 | `votes_a` | input | int | 2 | 0.. | v1[0], voters who chose 0, yes to the dismissal (voice line _ABSETZEN_JA, text 0x12c8). |
-| `votes_b` | input | int | 1 | 0.. | v1[1], voters who chose 1, no to the dismissal (voice line _ABSETZEN_NEIN, text 0x12ca). A choice of 2 or more is an abstention (_ABSETZEN_ENTHALTUNG, text 0x12c9) and counts in v1[2]. |
+| `votes_b` | input | int | 1 | 0.. | v1[1], voters who chose 1, no to the dismissal (voice line _ABSETZEN_NEIN, text 0x12ca). A choice of 2 is an abstention (_ABSETZEN_ENTHALTUNG, text 0x12c9) and counts in v1[2]. A choice of 3 or more, compared unsigned so -1 included, is skipped without a line, text or count (0x004db0e0). |
 | `candidates` | input | int | 2 | 0..4 | numSel, entities in the slot table (0x7f4ca0 to 0x85a0a0, stride 0x21c) whose byte +0x168, the office they applied for, equals the office byte of the slot. At most 4, and at most the element count of the candidate form. |
 | `voters` | input | int | 2 | 0.. | rs20, office holders of the group who are not jailed (byte +0x1b1 is 0) and for whom this office is the next career step (amt_IsNextOfficeStep). |
 | `tie` | input | bool | 0 |  | Two candidates share the highest vote count. |

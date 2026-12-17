@@ -12,7 +12,7 @@ Server handler of lobby request 4. A joined player sends a new version of its ow
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Player record change handling](../../svg/lobby/lb-player-record-broadcast.svg)
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `in_game_or_leaving` | input | bool | 0 |  | The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts. |
 | `own_id` | input | bool | 1 |  | The id in the record equals the sender's connection id. |
-| `slot_taken` | input | bool | 0 |  | Another player currently has the requested slot index. |
+| `slot_taken` | input | bool | 0 |  | Another lobby connection (flags 1 and 0x200, joined or not) currently has the requested slot index. |
 | `slot_kept` | output | bool | 0 |  | The requested slot change was dropped. |
 | `reply` | output | int | 0 | 0 = nothing sent, 1 = update sent to the lobby, 2 = refusal sent to the sender | What the server sent in answer. |
 

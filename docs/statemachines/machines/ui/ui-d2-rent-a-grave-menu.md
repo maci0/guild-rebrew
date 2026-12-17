@@ -77,7 +77,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Grave choice dialog](ui-d2-rent-grave-dialog.md): Form Locations\Friedhof\RentAGrave with four grave options and one action button. Option 0 is always offered; options 1 to 3 are enabled by the graveyard's flags at +0x19, +0x1a and +0x1b. Clicking another option rebuilds the row with that option selected; an option that is not enabled falls back to option 0. d2_OpenRentAGraveDialog (no grave rented yet) confirms the choice through d2_ConfirmRentAGrave. d2_RunRentGraveDialog (from the rent a grave menu) also disables the options up to the current one and those the server reports inactive, and passes the choice to d2_RunFriedhofDialog. A right click closes either variant.
+- [Grave choice dialog](ui-d2-rent-grave-dialog.md): Form Locations\Friedhof\RentAGrave with four grave options and one action button. Option 0 is always offered; options 1 to 3 are enabled by the graveyard's flags at +0x19, +0x1a and +0x1b. Clicking another option rebuilds the row with that option selected; an option that is not enabled falls back to option 0. d2_OpenRentAGraveDialog (no grave rented yet) confirms the choice through d2_ConfirmRentAGrave. d2_RunRentGraveDialog (from the rent a grave menu) also disables the options 0 to the current one and enables each higher option only when gv_CheckSlotActive finds both its flag (+0x18 + option) and its dword (+8 + 4 * option) set in the graveyard record, and passes the choice to d2_RunFriedhofDialog. A right click closes either variant.
 
 ## Notes
 

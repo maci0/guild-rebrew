@@ -64,6 +64,13 @@
       "doc": "0 when a read from the file fails."
     },
     {
+      "name": "write_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "0 when the save file pointer is null or a vfs_fwrite call fails."
+    },
+    {
       "name": "ret",
       "role": "output",
       "type": "int",
@@ -134,6 +141,20 @@
     }
   ],
   "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "save",
+      "guard": "!write_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "vfs_fwrite"
+      ],
+      "doc": "No file or a failed write: the save of the office section stops at that field and returns 0. The table itself is unchanged.",
+      "src": "aemter.c:5003"
+    },
     {
       "from": "unset",
       "to": "reset",

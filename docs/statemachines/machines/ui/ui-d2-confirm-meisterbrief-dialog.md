@@ -10,9 +10,9 @@ Asks the player to request the master craftsman certificate for a workshop. Mode
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 4 (Micro) | 5 | 8 |  |
+| sequence | 4 (Micro) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterbrief request dialog](../../svg/ui/ui-d2-confirm-meisterbrief-dialog.svg)
 
@@ -29,7 +29,8 @@ stateDiagram-v2
     s1 --> s2: [mode == 0x10]
     s1 --> s4
     s2 --> s2: right-click
-    s2 --> s2: confirm
+    s2 --> s2: confirm [!action_queued]
+    s2 --> s2: confirm [action_queued]
     s2 --> s2: decline [mode == 0x20]
     s2 --> s3: frame [close_requested]
     s3 --> [*]
@@ -55,9 +56,10 @@ stateDiagram-v2
 | 2 | Build entries by mode | automatic | `mode == 0x10` | Dialog loop | The player meets the level: two text lines and a single confirm entry are shown. |  | `io_AppendText` `d2_GetWindowListItem` | `d2_ConfirmMeisterbrief.c:96` |
 | 3 | Build entries by mode | automatic |  | Unknown mode | Any other mode has no layout here, so the window is removed again without a loop. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief.c:101` |
 | 4 | Dialog loop | right-click |  | Dialog loop | A right click leaves the dialog without a request. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief.c:106` |
-| 5 | Dialog loop | confirm |  | Dialog loop | Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Notice text 0x1939. | `request_sent = !action_queued`<br>`close_requested = 1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `io_FormatTextBuffer` `d2_ResetSelectionAndInput` `d2_ShowModalMessageBox` | `d2_ConfirmMeisterbrief.c:110` |
-| 6 | Dialog loop | decline | `mode == 0x20` | Dialog loop | The player chooses the decline entry, which exists only in the two entry layout. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief.c:142` |
-| 7 | Dialog loop | frame | `close_requested` | Closed | The request window is removed. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief.c:147` |
+| 5 | Dialog loop | confirm | `!action_queued` | Dialog loop | No request for this building is pending, so the request is sent. Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Then notice text 0x1939 is shown. | `request_sent = 1`<br>`close_requested = 1` | `he_StartHandlungSearch` `gm_CheckEntityType` `cm_SendCopyEntityData` `io_FormatTextBuffer` `d2_ResetSelectionAndInput` `d2_ShowModalMessageBox` | `d2_ConfirmMeisterbrief.c:116` |
+| 6 | Dialog loop | confirm | `action_queued` | Dialog loop | A request for this building is already pending, so the dialog closes without a second packet and without the notice. | `close_requested = 1` | `he_StartHandlungSearch` | `d2_ConfirmMeisterbrief.c:140` |
+| 7 | Dialog loop | decline | `mode == 0x20` | Dialog loop | The player chooses the decline entry, which exists only in the two entry layout. | `close_requested = 1` |  | `d2_ConfirmMeisterbrief.c:142` |
+| 8 | Dialog loop | frame | `close_requested` | Closed | The request window is removed. |  | `d2_DestroyForm` | `d2_ConfirmMeisterbrief.c:147` |
 
 ## Events
 

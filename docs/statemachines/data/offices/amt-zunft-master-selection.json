@@ -40,7 +40,7 @@
       "init": 3,
       "min": 0,
       "max": 64,
-      "doc": "Trade buildings with an owner and bit 1 of +0x5a clear."
+      "doc": "Trade buildings with an owner and mask 1 of +0x5a clear (not under construction)."
     },
     {
       "name": "candidates",
@@ -61,9 +61,9 @@
       "values": {
         "0": "none",
         "1": "exists",
-        "2": "exists, bit 1 of +0x5a set"
+        "2": "exists, mask 1 of +0x5a set (under construction)"
       },
-      "doc": "Whether the guild house (Zunfthaus) of this guild stands in town, and whether its bit 1 of byte +0x5a is set."
+      "doc": "Whether the guild house (Zunfthaus) of this guild stands in town, and whether mask 1 of its byte +0x5a (under construction) is set."
     },
     {
       "name": "plot_found",
@@ -239,7 +239,7 @@
       "from": "house",
       "to": "done",
       "guard": "guild_house == 2",
-      "doc": "The guild house exists but is flagged (meaning of the flag unknown, likely unfinished), so no master is named.",
+      "doc": "The guild house exists but is still under construction, so no master is named.",
       "src": "aemter.c:4050"
     },
     {

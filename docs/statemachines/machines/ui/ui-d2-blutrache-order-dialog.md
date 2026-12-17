@@ -12,7 +12,7 @@ Two button dialog that sends up to four selected characters of the Zigeuner (tra
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Betteln (begging tour) order dialog, action 0xa1](../../svg/ui/ui-d2-blutrache-order-dialog.svg)
 

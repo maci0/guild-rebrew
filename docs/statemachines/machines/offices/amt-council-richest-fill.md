@@ -12,7 +12,7 @@ Gives one of the two council offices 0x1c and 0x1d to the richest owner among tw
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Council offices 0x1c and 0x1d by wealth](../../svg/offices/amt-council-richest-fill.svg)
 
@@ -64,10 +64,10 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `found` | input | int | 3 | 0..64 | Buildings of category 4 or 0x10 with an owner other than the city and bit 1 of +0x5a clear. |
+| `found` | input | int | 3 | 0..64 | Buildings of category 4 or 0x10 with an owner other than the city and mask 1 of +0x5a clear. Each scan stops once 16 candidates are collected. |
 | `candidates` | input | int | 1 | 0..16 | Distinct owners with profession 1 to 6 (category 4) or 0x28 to 0x2d (category 0x10). |
 | `has_holder` | input | bool | 0 |  | Office 0x1c has a holder, or else office 0x1d has one. |
-| `richer` | input | bool | 1 |  | A candidate other than the holder is richer than the holder. |
+| `richer` | input | bool | 1 |  | A candidate other than the holder is richer than the holder, or has wealth above 0 when both seats are empty. |
 | `same_class` | input | bool | 0 |  | Profession bytes of holder and candidate differ by less than 6. |
 | `best_low_class` | input | bool | 1 |  | The candidate has profession 1 to 6. |
 | `office` | output | int | 0 |  | Office given to the candidate. |
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3742).
+- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3743). When the chosen id has no record the seats count as empty.
 - The commands are status 1 system commands and are not waited for.
 - In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte.

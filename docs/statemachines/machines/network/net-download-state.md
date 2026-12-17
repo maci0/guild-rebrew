@@ -12,7 +12,7 @@ The server's buffer for the savegame that travels from the host through the serv
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 11 | `srv_DownloadState (total_size, received, slots[8], buffer)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server download state (DOWNLOAD_STATE)](../../svg/network/net-download-state.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | Empty | `0` | initial | No savegame is held. All fields are 0. |  |
 | Filling |  | normal | The host's savegame arrives piece by piece. |  |
 | Complete |  | normal | The whole savegame is in memory and the host's upload mark is cleared. |  |
-| Parsed |  | normal | The server has built its world from the savegame. The raw bytes are kept for the clients. |  |
+| Parsed |  | normal | srv_RecvGame has run. On success the server has built its world from the savegame; it fails when the stream cannot be opened, the header lacks mask 2 (short save) or the save version is outside 0x10013 to 0x1005a. ServerMainThread ignores the result, so the raw bytes are relayed to the clients either way. |  |
 | Relaying |  | normal | Clients are being sent the raw savegame, each at its own offset in slots[n]. |  |
 
 ## Transitions
@@ -55,7 +55,7 @@ stateDiagram-v2
 | 1 | Filling | cmd-9 | `received + 0x80 >= total` | Complete | The last piece of the host's savegame arrived, so the server has the whole world. | `received += 0x80` |  | `server.c:1395` |
 | 2 | Filling | cmd-9 |  | Filling | One more piece of the host's savegame arrived and is appended. | `received += 0x80` |  | `server.c:1392` |
 | 3 | Filling | cmd-8 |  | Filling | A second size announcement restarts the upload with a new buffer. The old buffer is not freed. | `total = size`<br>`received = 0` | `m_alloc` | `server.c:1375` |
-| 4 | Complete | parse |  | Parsed | The server reads the savegame as a gzip stream and loads the world from it. |  | `vfs_OpenStream` `srv_RecvGame` | `loadsave.c:2803` |
+| 4 | Complete | parse |  | Parsed | The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (server.c:485). |  | `vfs_OpenStream` `srv_RecvGame` | `loadsave.c:2803` |
 | 5 | Filling | parse |  | Parsed | A shutdown request ended the receive loop early and the server parses the partial data anyway (server.c:440). |  | `srv_RecvGame` | `loadsave.c:2803` |
 | 6 | Empty | parse |  | Parsed | Nothing was uploaded, for example because no host exists. srv_RecvGame is still called and fails to open the stream. |  | `srv_RecvGame` | `loadsave.c:2803` |
 | 7 | Parsed | relay-pass | `clients_pending > 0` | Relaying | The first pass sends each waiting client the total size. |  |  | `server.c:496` |

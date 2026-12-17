@@ -12,7 +12,7 @@ Privilege handler that lists every person the actor holds evidence against as a 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Beweise sichten (review evidence) dialog](../../svg/ui/ui-d2-beweise-sichten-dialog.svg)
 
@@ -56,13 +56,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Player or AI | A character uses the privilege to review evidence it holds against others. |  |  | `d2_RunBeweiseSichtenDialog.c:63` |
 | 1 | Player or AI | automatic | `!is_player` | AI path | The character is computer controlled, so no dialog is shown. |  |  | `d2_RunBeweiseSichtenDialog.c:64` |
-| 2 | Player or AI | automatic |  | Card list open | The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunBeweiseSichtenDialog.c:78` |
+| 2 | Player or AI | automatic |  | Card list open | The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. With no such person text 0x1741 is shown instead. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `gm_LookupEntityRecordById` `d2_BuildPersonStatusDesc` `io_FormatTextBuffer` `d2_DrawPersonCard` `d2_CreateRightAlignedText` `io_AppendText` | `d2_RunBeweiseSichtenDialog.c:78` |
 | 3 | AI path | automatic | `!actor_ok` | Returned | The computer character is in state 0xd (probably dead or absent, not named in the code) and cannot accuse anyone. | `result = 0x60` |  | `d2_RunBeweiseSichtenDialog.c:65` |
 | 4 | AI path | automatic | `!target_ok` | Returned | The requested target does not exist or is in state 0xd. There is no case. | `result = 0x60` | `gm_LookupEntityRecordById` | `d2_RunBeweiseSichtenDialog.c:68` |
 | 5 | AI path | automatic | `evidence_count == 0` | Returned | The computer character holds no evidence against the target. There is no case. | `result = 0x60` | `gs_CollectEvidenceIndicesForTarget` | `d2_RunBeweiseSichtenDialog.c:72` |
 | 6 | AI path | automatic |  | Returned | The computer character has evidence. The court trial against the target starts at once. | `result = trial_result` | `gs_StartCourtTrial` | `d2_RunBeweiseSichtenDialog.c:76` |
 | 7 | Card list open | card-click |  | Evidence details | The player clicks a person's card. The list of evidence against that person opens. |  | `d2_RunBeweiseDetailsTrialDialog` | `d2_RunBeweiseSichtenDialog.c:131` |
-| 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. If a trial was started there, its result becomes the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog.c:132` |
+| 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog.c:132` |
 | 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog.c:120` |
 | 10 | Card list open | automatic | `close_requested` | Returned | The card list is removed from the screen and the handler returns its result. |  | `d2_DestroyForm` | `d2_RunBeweiseSichtenDialog.c:135` |
 
@@ -83,9 +83,9 @@ stateDiagram-v2
 | `actor_ok` | input | bool | 1 |  | State byte e+0x166 of the acting character is not 0xd (the state that bars it from accusing, not named in the code). |
 | `target_ok` | input | bool | 1 |  | The requested target record exists and its byte +0x166 is not 0xd. |
 | `evidence_count` | input | int | 1 | 0.. | gs_CollectEvidenceIndicesForTarget result. |
-| `trial_result` | input | int | 32 |  | Value returned by gs_StartCourtTrial or by the details dialog. |
+| `trial_result` | input | int | 32 |  | Value returned by gs_StartCourtTrial on the AI path, or by d2_RunBeweiseDetailsTrialDialog on the player path. The details dialog returns 0 when it was shown or the slot is invalid and 0x60 without evidence; it drops the gs_StartCourtTrial result. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
-| `result` | output | int | 32 |  | Return code, 0x20 by default and 0x60 when the AI path has no case. |
+| `result` | output | int | 32 |  | Return code: 0x20 by default, 0x60 when the AI path has no case, the gs_StartCourtTrial result on the AI path, and after a card click the details dialog result (0 or 0x60). |
 
 ## Sources
 

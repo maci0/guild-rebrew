@@ -12,7 +12,7 @@ plt_ExecutePlantSlotCommand applies one plant command record to the plant map of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Plant slot command executor](../../svg/plants/plant-slot-command.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No plant command is being executed. |  |
 | Route by mode and owner |  | choice | The garden building exists. The mode byte and the owner field decide whether a worker claims a plant, releases one, or a plant is set or removed. |  |
-| Set slot |  | choice | The plant is written into the map cell named by the command, replacing what grew there. |  |
+| Set slot |  | choice | The plant is written into the map cell named by the command. A known plant type without a claim gets here only when plt_CheckZoneAvailability found the cell and its footprint unused, so planting never replaces a used cell; an unknown type (id 0, clearing) or a claim skips that check. |  |
 | Slot already owned |  | normal | Another worker already holds the plant, so the command is turned away. Returns 1 and leaves the result record untouched. |  |
 | Owner released or no match |  | normal | Status 1 is reported whether or not a slot matched the owner. |  |
 | Status 1 |  | normal | The command took effect. The reply tells the sender it is done and carries the slot. |  |

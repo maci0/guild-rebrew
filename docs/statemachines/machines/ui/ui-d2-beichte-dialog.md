@@ -10,9 +10,9 @@ Modal confession dialog in the church. With open Straftaten (crimes) the player 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 4 (Micro) | 5 | 10 |  |
+| sequence | 4 (Micro) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Beichte (confession) dialog](../../svg/ui/ui-d2-beichte-dialog.svg)
 
@@ -29,6 +29,7 @@ stateDiagram-v2
     s1 --> s2: [straftaten != 0]
     s1 --> s3
     s2 --> s2: confess [blocker_ok]
+    s2 --> s2: confess
     s2 --> s2: cancel
     s2 --> s2: right-click
     s3 --> s3: right-click
@@ -55,12 +56,13 @@ stateDiagram-v2
 | 1 | Check owner and crimes | automatic | `!has_owner` | Closed | The church has no owner, so nobody can hear the confession and no dialog appears. |  |  | `d2_OpenBeichteDialog.c:50` |
 | 2 | Check owner and crimes | automatic | `straftaten != 0` | Open with penance slider | The player has open crimes. The dialog appears with a penance slider plus confess and cancel buttons. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenBeichteDialog.c:61` |
 | 3 | Check owner and crimes | automatic |  | Open, nothing to confess | The player has no crimes. The dialog only shows a text saying there is nothing to confess. |  |  | `d2_OpenBeichteDialog.c:69` |
-| 4 | Open with penance slider | confess | `blocker_ok` | Open with penance slider | The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified. | `confessed = 1`<br>`close_requested = 1` | `gm_ModifyHealth` `he_NotifyConfession` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `d2_OpenBeichteDialog.c:77` |
-| 5 | Open with penance slider | cancel |  | Open with penance slider | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog.c:100` |
-| 6 | Open with penance slider | right-click |  | Open with penance slider | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog.c:73` |
-| 7 | Open, nothing to confess | right-click |  | Open, nothing to confess | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog.c:73` |
-| 8 | Open with penance slider | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog.c:104` |
-| 9 | Open, nothing to confess | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog.c:104` |
+| 4 | Open with penance slider | confess | `blocker_ok` | Open with penance slider | The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified. | `confessed = 1`<br>`close_requested = 1` | `d2_GetControlValue` `d2_CheckActionBlocker` `gm_ModifyHealth` `he_NotifyConfession` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `d2_OpenBeichteDialog.c:77` |
+| 5 | Open with penance slider | confess |  | Open with penance slider | The player has fewer action points (+0x194) than the chosen penance. d2_CheckActionBlocker shows message 0x74 and the dialog stays open; nothing is spent or cleared. |  | `d2_GetControlValue` `d2_CheckActionBlocker` | `d2_OpenBeichteDialog.c:80` |
+| 6 | Open with penance slider | cancel |  | Open with penance slider | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog.c:100` |
+| 7 | Open with penance slider | right-click |  | Open with penance slider | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog.c:73` |
+| 8 | Open, nothing to confess | right-click |  | Open, nothing to confess | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenBeichteDialog.c:73` |
+| 9 | Open with penance slider | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog.c:104` |
+| 10 | Open, nothing to confess | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_OpenBeichteDialog.c:104` |
 
 ## Events
 

@@ -12,7 +12,7 @@ d2_DisplayCounters holds 6 slots of (resource key, amount) that d2_DrawCursorAnd
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 9 | `d2_DisplayCounters[i].key` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cursor display counter slots](../../svg/ui/ui-d2-display-counter-slots.svg)
 

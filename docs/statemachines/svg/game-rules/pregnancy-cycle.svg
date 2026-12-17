@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 360" width="952" height="360" role="img" aria-labelledby="t d" data-machine="pregnancy-cycle" data-body="0 74 952 286">
-<title id="t">Pregnancy and birth</title><desc id="d">Each time a married woman is aged, gm_UpdateEntityPregnancy rolls a fertility value into the float at character +0x7c. A value above 1.0 means a child is born on the next update; the value then drops below zero.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1595 402" width="1595" height="402" role="img" aria-labelledby="t d" data-machine="pregnancy-cycle" data-body="0 74 1595 328">
+<title id="t">Pregnancy and birth</title><desc id="d">Each time a married woman is aged, gm_UpdateEntityPregnancy adds a fertility step to the float at character +0x7c (cm_RequestChangeFloat adds its value). Once the sum is above 1.0 a child is born on the next update and the value drops to between -0.5 and 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,62 +25,83 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="952" height="360" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 2 states · 7 transitions</text>
+<rect class="fa-bg" width="1595" height="402" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 2 states · 10 transitions</text>
 <text class="fa-title" x="24" y="53">Pregnancy and birth</text>
-<line class="fa-rule" x1="24" y1="66" x2="460" y2="66"/><line class="fa-rule" x1="492" y1="66" x2="928" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="476.0" cy="66.0" r="7"/><circle cx="476.0" cy="66.0" r="2.4"/><line x1="483.0" y1="66.0" x2="486.0" y2="66.0"/><line x1="480.9" y1="70.9" x2="483.1" y2="73.1"/><line x1="476.0" y1="73.0" x2="476.0" y2="76.0"/><line x1="471.1" y1="70.9" x2="468.9" y2="73.1"/><line x1="469.0" y1="66.0" x2="466.0" y2="66.0"/><line x1="471.1" y1="61.1" x2="468.9" y2="58.9"/><line x1="476.0" y1="59.0" x2="476.0" y2="56.0"/><line x1="480.9" y1="61.1" x2="483.1" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="781.5" y2="66"/><line class="fa-rule" x1="813.5" y1="66" x2="1571" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="797.5" cy="66.0" r="7"/><circle cx="797.5" cy="66.0" r="2.4"/><line x1="804.5" y1="66.0" x2="807.5" y2="66.0"/><line x1="802.4" y1="70.9" x2="804.6" y2="73.1"/><line x1="797.5" y1="73.0" x2="797.5" y2="76.0"/><line x1="792.6" y1="70.9" x2="790.4" y2="73.1"/><line x1="790.5" y1="66.0" x2="787.5" y2="66.0"/><line x1="792.6" y1="61.1" x2="790.4" y2="58.9"/><line x1="797.5" y1="59.0" x2="797.5" y2="56.0"/><line x1="802.4" y1="61.1" x2="804.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M578.0,160.0 C578.0,160.0 585.3,189.0 651.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,160.0 C578.0,160.0 585.3,189.0 651.0,218.0"/>
+<path class="fa-line" d="M329.0,188.0 C329.0,188.0 359.6,224.0 635.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M329.0,188.0 C329.0,188.0 359.6,224.0 635.0,260.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M591.0,236.9 C581.0,236.9 578.0,238.4 578.0,240.0 C578.0,241.6 581.0,243.1 591.0,243.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M591.0,236.9 C581.0,236.9 578.0,238.4 578.0,240.0 C578.0,241.6 581.0,243.1 591.0,243.1"/>
-<rect class="fa-lbg" x="394.0" y="223.0" width="181" height="34" rx="4"/>
-<text class="fa-ev" x="484.5" y="237.0" text-anchor="middle">age-tick</text>
-<text class="fa-gd" x="484.5" y="251.0" text-anchor="middle">[!eligible || !husband_ok]</text>
+<path class="fa-line" d="M597.0,278.9 C587.0,278.9 584.0,280.4 584.0,282.0 C584.0,283.6 587.0,285.1 597.0,285.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,278.9 C587.0,278.9 584.0,280.4 584.0,282.0 C584.0,283.6 587.0,285.1 597.0,285.1"/>
+<rect class="fa-lbg" x="400.0" y="265.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="490.5" y="279.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="490.5" y="293.0" text-anchor="middle">[!eligible || !husband_ok]</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M591.0,230.6 C380.0,230.6 377.0,235.3 377.0,240.0 C377.0,244.7 380.0,249.4 591.0,249.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M591.0,230.6 C380.0,230.6 377.0,235.3 377.0,240.0 C377.0,244.7 380.0,249.4 591.0,249.4"/>
-<rect class="fa-lbg" x="174.0" y="223.0" width="200" height="34" rx="4"/>
-<text class="fa-ev" x="274.0" y="237.0" text-anchor="middle">age-tick</text>
-<text class="fa-gd" x="274.0" y="251.0" text-anchor="middle">[heir_grown || children &gt;= 4]</text>
+<path class="fa-line" d="M597.0,272.6 C386.0,272.6 383.0,277.3 383.0,282.0 C383.0,286.7 386.0,291.4 597.0,291.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,272.6 C386.0,272.6 383.0,277.3 383.0,282.0 C383.0,286.7 386.0,291.4 597.0,291.4"/>
+<rect class="fa-lbg" x="180.0" y="265.0" width="200" height="34" rx="4"/>
+<text class="fa-ev" x="280.0" y="279.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="280.0" y="293.0" text-anchor="middle">[heir_grown || children == 4]</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M681.0,218.0 C681.0,189.0 681.0,164.3 681.0,139.5 C681.0,114.8 681.0,90.0 681.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M681.0,218.0 C681.0,189.0 681.0,164.3 681.0,139.5 C681.0,114.8 681.0,90.0 681.0,68.0"/>
-<rect class="fa-lbg" x="616.0" y="112.0" width="130" height="48" rx="4"/>
-<text class="fa-ev" x="681.0" y="126.0" text-anchor="middle">age-tick</text>
-<text class="fa-gd" x="681.0" y="140.0" text-anchor="middle">[roll &gt; 100]</text>
-<text class="fa-ac" x="681.0" y="154.0" text-anchor="middle">/ fertility = roll</text>
+<path class="fa-line" d="M653.0,260.0 C451.0,224.0 451.0,206.0 451.0,193.0 C451.0,180.0 451.0,172.0 451.0,164.0 C451.0,156.0 451.0,148.0 451.0,135.0 C451.0,122.0 451.0,104.0 655.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M653.0,260.0 C451.0,224.0 451.0,206.0 451.0,193.0 C451.0,180.0 451.0,172.0 451.0,164.0 C451.0,156.0 451.0,148.0 451.0,135.0 C451.0,122.0 451.0,104.0 655.0,68.0"/>
+<rect class="fa-lbg" x="367.0" y="140.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="451.0" y="154.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="451.0" y="168.0" text-anchor="middle">[fertility + roll &gt; 100]</text>
+<text class="fa-ac" x="451.0" y="182.0" text-anchor="middle">/ fertility += roll</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M591.0,224.3 C160.0,224.3 157.0,232.1 157.0,240.0 C157.0,247.9 160.0,255.7 591.0,255.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M591.0,224.3 C160.0,224.3 157.0,232.1 157.0,240.0 C157.0,247.9 160.0,255.7 591.0,255.7"/>
-<rect class="fa-lbg" x="24.0" y="223.0" width="130" height="34" rx="4"/>
-<text class="fa-ev" x="89.0" y="237.0" text-anchor="middle">age-tick</text>
-<text class="fa-ac" x="89.0" y="251.0" text-anchor="middle">/ fertility = roll</text>
+<path class="fa-line" d="M597.0,266.3 C166.0,266.3 163.0,274.1 163.0,282.0 C163.0,289.9 166.0,297.7 597.0,297.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,266.3 C166.0,266.3 163.0,274.1 163.0,282.0 C163.0,289.9 166.0,297.7 597.0,297.7"/>
+<rect class="fa-lbg" x="24.0" y="265.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="92.0" y="279.0" text-anchor="middle">age-tick</text>
+<text class="fa-ac" x="92.0" y="293.0" text-anchor="middle">/ fertility += roll</text>
 </g>
 <g class="fa-edge" data-i="4">
-<path class="fa-line" d="M710.0,68.0 C844.0,90.0 844.0,101.0 844.0,110.5 C844.0,120.0 844.0,128.0 844.0,136.0 C844.0,144.0 844.0,152.0 844.0,163.3 C844.0,174.5 844.0,189.0 711.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M710.0,68.0 C844.0,90.0 844.0,101.0 844.0,110.5 C844.0,120.0 844.0,128.0 844.0,136.0 C844.0,144.0 844.0,152.0 844.0,163.3 C844.0,174.5 844.0,189.0 711.0,218.0"/>
-<rect class="fa-lbg" x="760.0" y="112.0" width="168" height="48" rx="4"/>
-<text class="fa-ev" x="844.0" y="126.0" text-anchor="middle">age-tick</text>
-<text class="fa-gd" x="844.0" y="140.0" text-anchor="middle">[eligible &amp;&amp; husband_ok]</text>
-<text class="fa-ac" x="844.0" y="154.0" text-anchor="middle">/ fertility = -25 …</text>
+<path class="fa-line" d="M672.0,68.0 C672.0,104.0 672.0,134.0 672.0,164.0 C672.0,194.0 672.0,224.0 672.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M672.0,68.0 C672.0,104.0 672.0,134.0 672.0,164.0 C672.0,194.0 672.0,224.0 672.0,260.0"/>
+<rect class="fa-lbg" x="549.0" y="140.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="671.5" y="154.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="671.5" y="168.0" text-anchor="middle">[eligible &amp;&amp; spouse_exists &amp;&amp; !all…]</text>
+<text class="fa-ac" x="671.5" y="182.0" text-anchor="middle">/ fertility = -25 …</text>
 </g>
 <g class="fa-edge" data-i="5">
-<path class="fa-line" d="M651.0,68.0 C479.0,90.0 479.0,101.0 479.0,110.5 C479.0,120.0 479.0,128.0 479.0,136.0 C479.0,144.0 479.0,152.0 479.0,163.3 C479.0,174.5 479.0,189.0 621.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,68.0 C479.0,90.0 479.0,101.0 479.0,110.5 C479.0,120.0 479.0,128.0 479.0,136.0 C479.0,144.0 479.0,152.0 479.0,163.3 C479.0,174.5 479.0,189.0 621.0,218.0"/>
-<rect class="fa-lbg" x="417.0" y="112.0" width="123" height="48" rx="4"/>
-<text class="fa-ev" x="478.5" y="126.0" text-anchor="middle">age-tick</text>
-<text class="fa-gd" x="478.5" y="140.0" text-anchor="middle">[eligible]</text>
-<text class="fa-ac" x="478.5" y="154.0" text-anchor="middle">/ fertility = -25</text>
+<path class="fa-line" d="M689.0,68.0 C931.0,104.0 931.0,122.0 931.0,135.0 C931.0,148.0 931.0,156.0 931.0,164.0 C931.0,172.0 931.0,180.0 931.0,193.0 C931.0,206.0 931.0,224.0 691.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M689.0,68.0 C931.0,104.0 931.0,122.0 931.0,135.0 C931.0,148.0 931.0,156.0 931.0,164.0 C931.0,172.0 931.0,180.0 931.0,193.0 C931.0,206.0 931.0,224.0 691.0,260.0"/>
+<rect class="fa-lbg" x="808.0" y="140.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="930.5" y="154.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="930.5" y="168.0" text-anchor="middle">[eligible &amp;&amp; spouse_exists &amp;&amp; !all…]</text>
+<text class="fa-ac" x="930.5" y="182.0" text-anchor="middle">/ fertility = -25 + roll …</text>
 </g>
 <g class="fa-edge" data-i="6">
+<path class="fa-line" d="M706.0,68.0 C1190.0,104.0 1190.0,122.0 1190.0,135.0 C1190.0,148.0 1190.0,156.0 1190.0,164.0 C1190.0,172.0 1190.0,180.0 1190.0,193.0 C1190.0,206.0 1190.0,224.0 710.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M706.0,68.0 C1190.0,104.0 1190.0,122.0 1190.0,135.0 C1190.0,148.0 1190.0,156.0 1190.0,164.0 C1190.0,172.0 1190.0,180.0 1190.0,193.0 C1190.0,206.0 1190.0,224.0 710.0,260.0"/>
+<rect class="fa-lbg" x="1067.0" y="140.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1189.5" y="154.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="1189.5" y="168.0" text-anchor="middle">[eligible &amp;&amp; spouse_exists &amp;&amp; !all…]</text>
+<text class="fa-ac" x="1189.5" y="182.0" text-anchor="middle">/ fertility = -25 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M723.0,68.0 C1449.0,104.0 1449.0,122.0 1449.0,135.0 C1449.0,148.0 1449.0,156.0 1449.0,164.0 C1449.0,172.0 1449.0,180.0 1449.0,193.0 C1449.0,206.0 1449.0,224.0 728.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M723.0,68.0 C1449.0,104.0 1449.0,122.0 1449.0,135.0 C1449.0,148.0 1449.0,156.0 1449.0,164.0 C1449.0,172.0 1449.0,180.0 1449.0,193.0 C1449.0,206.0 1449.0,224.0 728.0,260.0"/>
+<rect class="fa-lbg" x="1326.0" y="140.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1448.5" y="154.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="1448.5" y="168.0" text-anchor="middle">[eligible &amp;&amp; spouse_exists &amp;&amp; allo…]</text>
+<text class="fa-ac" x="1448.5" y="182.0" text-anchor="middle">/ fertility = -25</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M638.0,68.0 C194.0,104.0 194.0,122.0 194.0,135.0 C194.0,148.0 194.0,156.0 194.0,164.0 C194.0,172.0 194.0,180.0 194.0,193.0 C194.0,206.0 194.0,224.0 616.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M638.0,68.0 C194.0,104.0 194.0,122.0 194.0,135.0 C194.0,148.0 194.0,156.0 194.0,164.0 C194.0,172.0 194.0,180.0 194.0,193.0 C194.0,206.0 194.0,224.0 616.0,260.0"/>
+<rect class="fa-lbg" x="97.0" y="140.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="194.0" y="154.0" text-anchor="middle">age-tick</text>
+<text class="fa-gd" x="194.0" y="168.0" text-anchor="middle">[eligible &amp;&amp; !spouse_exists]</text>
+<text class="fa-ac" x="194.0" y="182.0" text-anchor="middle">/ fertility = -25</text>
+</g>
+<g class="fa-edge" data-i="9">
 <path class="fa-line" d="M621.0,38.7 C611.0,38.7 608.0,42.3 608.0,46.0 C608.0,49.7 611.0,53.3 621.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M621.0,38.7 C611.0,38.7 608.0,42.3 608.0,46.0 C608.0,49.7 611.0,53.3 621.0,53.3"/>
 <rect class="fa-lbg" x="537.0" y="36.0" width="68" height="20" rx="4"/>
 <text class="fa-ev" x="571.0" y="50.0" text-anchor="middle">age-tick</text>
 </g>
-<circle class="fa-dot" cx="578" cy="152" r="6"/>
+<circle class="fa-dot" cx="329" cy="180" r="6"/>
 <g class="fa-state fa-initial" data-id="not-pregnant">
-<rect x="591" y="218" width="150" height="44" rx="22"/>
-<text x="666" y="245" text-anchor="middle">Not expecting</text>
+<rect x="597" y="260" width="150" height="44" rx="22"/>
+<text x="672" y="287" text-anchor="middle">Not expecting</text>
 </g>
 <g class="fa-state" data-id="expecting">
 <rect x="621" y="24" width="119" height="44" rx="22"/>

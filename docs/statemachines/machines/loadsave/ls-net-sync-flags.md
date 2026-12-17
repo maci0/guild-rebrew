@@ -12,7 +12,7 @@ A bit set on the client that the server controls with commands. During a network
 | --- | --- | ---: | ---: | --- |
 | flags | 3 (Component) | 3 | 10 | `nt_NetSyncFlags` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client network sync flags (nt_NetSyncFlags)](../../svg/loadsave/ls-net-sync-flags.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Cleared | `0` | initial | The client waits for the server to say what its role is. |  |
-| Role known |  | normal | Bit 1 set: this client is the host and uploads the savegame. Bit 2 set: it is a joining client. The host value 9 also sets bit 8. |  |
+| Role known |  | normal | Mask 1 set: this client is the host and uploads the savegame. Mask 2 set: it is a joining client. The host value 9 also sets mask 8, so the host starts as the client that runs the shared world simulation. |  |
 | Go received | `4` | normal | Bit 4 set: the server released the start of the game. |  |
 
 ## Transitions
@@ -51,10 +51,10 @@ stateDiagram-v2
 | 2 | Role known | server-flags | `payload == 4` | Go received | Every player is allocated and the server lets all clients start. | `flags \|= payload` |  | `cm_OrCommandFlags.c:8` |
 | 3 | Role known | server-flags |  | Role known | Another role command only adds bits. | `flags \|= payload` |  | `cm_OrCommandFlags.c:8` |
 | 4 | Go received | server-flags |  | Go received | Further flag commands only add bits. | `flags \|= payload` |  | `cm_OrCommandFlags.c:8` |
-| 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `command.c:5680` |
-| 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `command.c:5683` |
-| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:145` |
-| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:145` |
+| 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `0x004c95dc` |
+| 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `0x004c95f3` |
+| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:83` |
+| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:83` |
 | 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `ls_LoadNetworkGame.c:36` |
 
 ## Events
@@ -80,6 +80,7 @@ stateDiagram-v2
 | `cm_OrCommandFlags` | C source | RELOC | GOLDTL `0x004c7600` | [`cm_OrCommandFlags.c`](../../../../src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c) |
 | `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
 | `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`ls_LoadNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c) |
+| `cm_ExSysMessage` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

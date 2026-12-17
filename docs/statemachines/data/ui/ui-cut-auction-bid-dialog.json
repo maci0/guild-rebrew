@@ -262,6 +262,6 @@
   ],
   "notes": [
     "Same code in GOLD 0x004e24c0 and GOLDDETL 0x004d07f0 (all RELOC, 514 bytes). GOLD reads the window width as a short at +8 and uses accept code 0.",
-    "The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town."
+    "The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town. That clamp (d2_ClampAmountToRange.c:12) caps the upper end at min_bid + 0x20 * 10000, so the most a bidder can enter is the smaller of its funds and min_bid + 320000. With min_bid below 1 the clamp returns without writing the upper end, which stays uninitialised."
   ]
 }

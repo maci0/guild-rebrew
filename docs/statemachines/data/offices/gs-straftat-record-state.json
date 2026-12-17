@@ -185,10 +185,13 @@
       "guard": "free_slot",
       "calls": [
         "cm_FindFreeCrimeSlot",
+        "gm_IncrementMissionActionCount",
         "gm_AddNeighborhoodLawEffect",
-        "gs_AddBeweis"
+        "he_StartHandlungSearch",
+        "gs_AddBeweis",
+        "he_NotifyCrimeRecorded"
       ],
-      "doc": "The crime is stored with a new id, the neighbourhood's crime level rises, and every character currently watching the victim receives evidence.",
+      "doc": "The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender.",
       "src": "command.c:5944"
     },
     {
@@ -334,6 +337,7 @@
     "cm_PruneCompletedStraftaten waits for the last command after every 32 removals.",
     "gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.",
     "cm_InitCrimeRecords sets all 512 records to free and the id counter to 0.",
+    "ls_LoadCrimeRecords also writes the state: it reads every record, state included, from the save game, so a loaded record can start in any state.",
     "The cm_ files are candidates of the commands slice. They are sources here because they write the same state field."
   ]
 }

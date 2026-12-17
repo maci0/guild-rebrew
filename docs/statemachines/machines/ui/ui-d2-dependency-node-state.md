@@ -88,6 +88,12 @@ stateDiagram-v2
 | `d2_UpdateDependencyDiagram` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0050ee80` | [`d2_UpdateDependencyDiagram.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c) |
 | `d2_BuildDependencyDiagram` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0050e830` | [`d2_BuildDependencyDiagram.c`](../../../../src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d2_BuildDependencyDiagram.c:42-54 starts the search for the item in the building's production list at index *a0 (the building type); native GoldTL starts at 0 (xor ecx,ecx at 0x0050e851). The function is SIZE_MISMATCH.
+
 ## Notes
 
 - The C body is SIZE_MISMATCH on GOLDTL and GOLDDETL and NEAR_MATCHING on GOLD. The state computation (0x0050eef3 to 0x0050f1b8), the compare with the stored byte at node+0x30 (0x0050f1cc), the four rebuild branches and the store at 0x0050f5e8 were read from the GOLDTL bytes and agree with the C.

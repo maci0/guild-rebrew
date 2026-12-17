@@ -65,12 +65,12 @@
     {
       "id": "ok",
       "label": "OK button pressed",
-      "doc": "The player presses the button that confirms the choice."
+      "doc": "The player presses the first button of the button row (text 0x1ca2)."
     },
     {
       "id": "cancel",
       "label": "Cancel button pressed",
-      "doc": "The player presses the button that backs out without ordering anything."
+      "doc": "The player presses the second button of the button row (text 0x1ca3), which discards the changes."
     },
     {
       "id": "drag",
@@ -149,7 +149,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "doc": "The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame.",
       "src": "d2_RunAdvancedGfxOptionsDialog.c:102"
     },
     {
@@ -163,7 +163,7 @@
         "d2_GetControlValue",
         "d3_SetGammaParams"
       ],
-      "doc": "The player drags a slider. The screen colors change at once so the effect can be judged.",
+      "doc": "While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once.",
       "src": "d2_RunAdvancedGfxOptionsDialog.c:106"
     },
     {
@@ -194,6 +194,6 @@
     }
   ],
   "notes": [
-    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (lines 108-112)."
+    "Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (lines 108-112). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (lines 80-92)."
   ]
 }

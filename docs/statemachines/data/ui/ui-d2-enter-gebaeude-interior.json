@@ -207,7 +207,7 @@
       "from": "prepare",
       "to": "dispatch",
       "guard": "context == 0",
-      "doc": "Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene.",
+      "doc": "Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene. This path skips the store of d2_InteriorBuilding (0x005a81f7), so the interior loop and the teardown get whatever d2_InteriorBuilding held before.",
       "src": "0x005a819e"
     },
     {
@@ -261,7 +261,8 @@
       "to": "holz",
       "guard": "building_type == 0x1e",
       "calls": [
-        "d2_RunHolzfaellerInteriorHud"
+        "d2_RunHolzfaellerInteriorHud",
+        "d3_HideSubtreeEntries"
       ],
       "doc": "Building type 0x1e has a dedicated interior screen.",
       "src": "0x005a84b8"
@@ -270,7 +271,7 @@
       "from": "holz",
       "to": "teardown",
       "event": "leave",
-      "doc": "The player left the interior screen.",
+      "doc": "The player left the interior screen. Only for this type the scene subtree of building field +0x71 is hidden again afterwards (d3_HideSubtreeEntries at 0x005a84c7).",
       "src": "0x005a852f"
     },
     {
@@ -409,6 +410,8 @@
     }
   ],
   "notes": [
+    "d2_EnterGebaeudeInterior clears d2_InsideBuildingActive only when entry is refused (0x005a80ed is its only write of 0x7e2700). After a successful visit the flag is left for d3_UpdateBuildingInteriorState, which the dedicated interior loops call.",
+    "The teardown runs for every path, also for scene slot 0: d3_CleanupBuildingScene(d2_InteriorBuilding), d3_DeinitUniverse(3), d3_SelectSceneContext(saved context), then d2_InteriorBuilding is set to 0 (0x005a85e0). When the slot is not -1 its scene record field +0x1043378 and 0x6b89c0 are cleared first (0x005a8523).",
     "The C body is SIZE_MISMATCH in GOLDTL (1488 bytes) and GOLD, NEAR_MATCHING in GOLDDETL. Call order and the type switch were read from the GOLDTL listing. The switch covers types 0x1e to 0x50 through the jump table at 0x005a8640: 0x1e Holzfaeller, 0x1f Steinbruch, 0x20 Schmiede, 0x27 Raeuber, 0x47 Kontor, 0x48 to 0x4a Friedhof, 0x4e to 0x50 Zigeuner, everything else default.",
     "Camera placement, read from 0x005a82f8 to 0x005a843e and equal to the C body: in an own building the camera takes the default position +0x5c and rotation +0x90. In someone else's building of category 2 it takes the visitor position +0x114 and rotation +0x120 unless either vector is within 0.1 of zero, in which case it stays where the scene put it. Other categories do the same, except prototype class 0x1c, which always uses +0x5c and +0x90. The result is then stored as d3_SavedCameraPos and d3_CameraTargetRotation.",
     "Rooms inside a building are entered by d2_EnterObjektInterior (machine ui-d2-enter-objekt-interior) from within the interior loops."

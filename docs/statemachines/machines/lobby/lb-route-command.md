@@ -12,7 +12,7 @@ Server handler of lobby request 6 (cm_RouteCommand). A message with a target id 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Lobby chat routing](../../svg/lobby/lb-route-command.svg)
 
@@ -50,8 +50,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | request |  | Choose recipients | A player has written a chat line. |  |  | `lobbycommands.c:474` |
 | 1 | Choose recipients | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:476` |
-| 2 | Choose recipients | automatic | `target != 0 && target_found` | Delivered to one player | The message names a player who is in the lobby. It goes there, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:481-496). | `recipients = 1`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:486` |
-| 3 | Choose recipients | automatic | `target != 0` | Refused | The named player is not in the lobby (any more). | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:497` |
+| 2 | Choose recipients | automatic | `target != 0 && target_found` | Delivered to one player | The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:481-496). The slot's state flags are not checked. | `recipients = 1`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:486` |
+| 3 | Choose recipients | automatic | `target != 0` | Refused | No connection slot holds the named id. | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:497` |
 | 4 | Choose recipients | automatic |  | Delivered to the lobby | No target: the line is sent to everybody in the lobby. | `recipients = 2`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:500` |
 | 5 | Delivered to one player | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:496` |
 | 6 | Delivered to the lobby | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:513` |
@@ -70,7 +70,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `in_game_or_leaving` | input | bool | 0 |  | The sender's connection has flag 0x4000 (game running) or 0x2000 (not yet joined) set. Lobby requests are only valid from a joined player before the game starts. |
 | `target` | input | int | 0 | 0..65535 | Target player id at +0x18. 0 means everybody. |
-| `target_found` | input | bool | 1 |  | A lobby connection has the target id. |
+| `target_found` | input | bool | 1 |  | Some connection slot holds the target id at +4. The search does not test the slot's flags, so it is not limited to lobby members. |
 | `recipients` | output | int | 0 | 0 = none, 1 = target and sender, 2 = whole lobby | Who received the message. |
 | `reply` | output | int | 0 | 0 = nothing sent, 1 = update sent to the lobby, 2 = refusal sent to the sender | What the server sent in answer. |
 

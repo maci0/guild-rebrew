@@ -5,7 +5,7 @@
   "parent": "server-overview",
   "subsystem": "server",
   "kind": "sequence",
-  "summary": "The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to the other clients, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.",
+  "summary": "The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to every connected client, the host included, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.",
   "stateVar": "position in ServerMainThread (local phase_complete ends each loop)",
   "sources": [
     {
@@ -97,7 +97,7 @@
     {
       "id": "mark-ingame",
       "label": "Mark slots in game",
-      "doc": "Every slot with bit 1 gets flag 0x200 cleared and 0x4004 set. Then the first slot with 0x400 is searched.",
+      "doc": "Every slot with flag 1 gets flag 0x200 cleared and 0x4004 set. Then the first slot with 0x400 is searched.",
       "machine": "server-host-selection"
     },
     {
@@ -131,7 +131,7 @@
     {
       "id": "send-save",
       "label": "Relay savegame to clients",
-      "doc": "Log \"Sending data...\". Loops until no slot has flag 4.",
+      "doc": "Log \"Sending data...\". Loops until no slot has flag 4. The host slot also got flag 4 at mark-ingame, so it receives its own savegame back.",
       "machine": "server-save-relay"
     },
     {

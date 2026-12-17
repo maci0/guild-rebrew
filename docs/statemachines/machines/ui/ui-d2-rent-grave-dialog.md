@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-rent-grave-dialog.json`](../../data/ui/ui-d2-rent
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md) / [Graveyard rent menu loop](ui-d2-rent-a-grave-menu.md)
 
-Form Locations\Friedhof\RentAGrave with four grave options and one action button. Option 0 is always offered; options 1 to 3 are enabled by the graveyard's flags at +0x19, +0x1a and +0x1b. Clicking another option rebuilds the row with that option selected; an option that is not enabled falls back to option 0. d2_OpenRentAGraveDialog (no grave rented yet) confirms the choice through d2_ConfirmRentAGrave. d2_RunRentGraveDialog (from the rent a grave menu) also disables the options up to the current one and those the server reports inactive, and passes the choice to d2_RunFriedhofDialog. A right click closes either variant.
+Form Locations\Friedhof\RentAGrave with four grave options and one action button. Option 0 is always offered; options 1 to 3 are enabled by the graveyard's flags at +0x19, +0x1a and +0x1b. Clicking another option rebuilds the row with that option selected; an option that is not enabled falls back to option 0. d2_OpenRentAGraveDialog (no grave rented yet) confirms the choice through d2_ConfirmRentAGrave. d2_RunRentGraveDialog (from the rent a grave menu) also disables the options 0 to the current one and enables each higher option only when gv_CheckSlotActive finds both its flag (+0x18 + option) and its dword (+8 + 4 * option) set in the graveyard record, and passes the choice to d2_RunFriedhofDialog. A right click closes either variant.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-rent-grave-dialog)
 
@@ -12,7 +12,7 @@ Form Locations\Friedhof\RentAGrave with four grave options and one action button
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 7 | `sel` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Grave choice dialog](../../svg/ui/ui-d2-rent-grave-dialog.svg)
 
@@ -85,5 +85,5 @@ stateDiagram-v2
 ## Notes
 
 - d2_OpenRentAGraveDialog keeps a second copy of the selection (selected) that it passes to d2_ConfirmRentAGrave; it is updated from sel after each rebuild, so both stay equal.
-- d2_UpdateRentGraveOptions takes the current option count a1 and disables options 0 to a1; options above it are enabled when gv_CheckSlotActive reports them active for the graveyard. It returns whether any option was enabled, which enables the action button.
+- d2_UpdateRentGraveOptions takes the current option count a1 and disables options 0 to a1; options above it are enabled when gv_CheckSlotActive reports them active for the graveyard (flag byte +0x18 + option and dword +8 + 4 * option both nonzero, friedhof_logic.c:19, EXACT). Option 0 is therefore always disabled in this variant. It returns whether any option was enabled, which enables the action button.
 - The option controls are recreated on every rebuild: the window is cleared with $C and four new elements (images from d2_GraveSlotIconIds, objects from d2_GraveSlotObjektIds) are added.

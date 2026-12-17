@@ -12,7 +12,7 @@ The ninth slot takes a connection when all 8 player slots are used. Its first co
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 | `srv_OverflowConnectionFlags` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server overflow connection slot](../../svg/server/server-overflow-slot.svg)
 
@@ -68,4 +68,4 @@ stateDiagram-v2
 ## Notes
 
 - The type 2 reply is queued with srv_PutConnSCommand and the slot is closed in the next statement, before ProcessSendData could send it. ProcessSendData also visits only the 8 player slots (server.c:1514). The client never receives the reply. srv_PutConnSCommand (server.c:1554, SERVER 0x1000a9a0, EXACT) only links the command into the slot's outgoing list at +0x2641f4; sending happens in srv_SendPlayerData, which only ProcessSendData calls (0x1000a86e, 0x1000a8b2). cm_ClosePlayerConnection (server.c:1452, 0x1000a2e0, EXACT) shuts down and closes the socket right after, so the peer sees the connection close without the reply.
-- The loop at server.c:1444 repeats while bit 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent. srv_ReceivePacketHeader returns 0 without data in that case, which keeps the loop running until data, an error or the 300000 ms deadline.
+- The loop at server.c:1444 repeats while flag 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent. srv_ReceivePacketHeader returns 0 without data in that case, which keeps the loop running until data, an error or the 300000 ms deadline.

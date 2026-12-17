@@ -12,7 +12,7 @@ Life of one heap block from m_alloc to m_FreeTracked. A block is tracked when a 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tracked heap block lifecycle](../../svg/runtime/runtime-m-alloc-block-lifecycle.svg)
 

@@ -12,7 +12,7 @@ dd_BeginLines, dd_Line and dd_EndLines draw screen space lines in one batch. Beg
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 12 | `dd_LineVertexCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![2D line batch](../../svg/runtime/runtime-dd-line-batch.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 6 | Batch full | line |  | Batch full | The batch limit of 32 lines is reached. The line is dropped and the message names the constant to raise. | `warned = 3` | `ReportClientMessage` | `d8_vesa.c:67` |
 | 7 | Batch open | end | `count > 0 && scene_ok` | No batch | The buffer is unlocked and all queued lines are drawn in one call as a line list with depth testing off. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `SetVertexShader` `SetStreamSource` `SetRenderState` `DrawPrimitive` `EndScene` | `d8_vesa.c:87` |
 | 8 | Batch open | end |  | No batch | Nothing to draw, or the device cannot begin a scene. The buffer is unlocked and the batch closed. | `drawn = 0`<br>`count = -1`<br>`warned = 0` | `Unlock` | `d8_vesa.c:91` |
-| 9 | Batch full | end | `scene_ok` | No batch | A full batch draws its 32 lines. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `DrawPrimitive` `EndScene` | `d8_vesa.c:87` |
+| 9 | Batch full | end | `scene_ok` | No batch | A full batch draws its 32 lines. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `SetVertexShader` `SetStreamSource` `SetRenderState` `DrawPrimitive` `EndScene` | `d8_vesa.c:87` |
 | 10 | Batch full | end |  | No batch | The device cannot begin a scene. The lines are lost and the batch closed. | `drawn = 0`<br>`count = -1`<br>`warned = 0` | `Unlock` | `d8_vesa.c:91` |
 | 11 | No batch | end |  | No batch | End without a batch is reported and nothing is drawn. | `drawn = 0`<br>`warned = 4` | `ReportClientMessage` | `d8_vesa.c:76` |
 

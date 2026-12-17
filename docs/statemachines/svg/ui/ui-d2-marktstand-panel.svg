@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 618" width="513" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-marktstand-panel" data-body="0 74 513 544">
-<title id="t">Marktstand (market stall) trade panel loop</title><desc id="d">Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel is run again and again until the selection is cleared, then the info panel comes back.</desc>
+<title id="t">Marktstand (market stall) trade panel loop</title><desc id="d">Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel is run again and again until the selection is cleared, then an info panel, if one exists again by then, is made visible.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -12,7 +12,7 @@ Domizil cabinet order: pick a target person, choose one of three quality levels 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Beweise faelschen (forge evidence) dialog](../../svg/ui/ui-d2-beweise-faelschen-dialog.svg)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Target picker | The player orders forged evidence in the Domizil cabinet. The prices are worked out from wealth and the target picker opens. |  | `gm_CalcPersonWealth` `d2_OpenTargetPicker` | `d2_RunBeweiseFaelschenDialog.c:140` |
 | 1 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. Nothing is ordered. |  |  | `d2_RunBeweiseFaelschenDialog.c:141` |
 | 2 | Target picker | automatic |  | Level dialog open | A target was picked. The dialog appears with a three step quality gauge showing price and action point cost. |  | `amt_GetRoleLevel` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_GetWindowListItem` | `d2_RunBeweiseFaelschenDialog.c:152` |
-| 3 | Level dialog open | confirm | `stock_ok && blocker_ok && no_assassin` | Wait for the command | The player confirms, can pay money and action points, and no assassin order blocks the cabinet. The price is paid, the action points are taken and the order is sent. | `sent = 1` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `d2_RunBeweiseFaelschenDialog.c:195` |
+| 3 | Level dialog open | confirm | `stock_ok && blocker_ok && no_assassin` | Wait for the command | The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player. | `sent = 1` | `gm_CheckEntityStock` `d2_CheckActionBlocker` `he_HasNoActiveAssassinAction` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `d2_RunBeweiseFaelschenDialog.c:195` |
 | 4 | Wait for the command | command-done |  | Level dialog open | The server processed the order. A sound confirms it and the dialog closes. | `close_requested = 1` | `d3snd_PlaySoundEffect` | `d2_RunBeweiseFaelschenDialog.c:262` |
 | 5 | Level dialog open | cancel |  | Level dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog.c:266` |
 | 6 | Level dialog open | right-click |  | Level dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog.c:187` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `level` | input | int | 0 | 0..2 | Quality level of the forgery chosen on the gauge. Higher levels cost more money and action points. |
 | `stock_ok` | input | bool | 1 |  | gm_CheckEntityStock(player, price[level], town) returned nonzero. |
 | `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(player, points[level]) returned 1. |
-| `no_assassin` | input | bool | 1 |  | he_HasNoActiveAssassinAction(building) returned nonzero. |
+| `no_assassin` | input | bool | 1 |  | he_HasNoActiveAssassinAction(building) returned nonzero: no action of type 0x99 (the forgery order this dialog sends) with this building id at +0xb0 is running. Despite the function name it does not look for an assassin order. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | The forgery order (packet 0x99) was sent to the server. |
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - The early return without a target does not call d3_EndCameraAndUiMode (line 142).
-- A failed check leaves the dialog open without a message from this function.
+- A failed check leaves the dialog open. The checks show their own message boxes: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.
 - The target picker state links to ui-d2-target-picker, which keeps its own parent.

@@ -117,7 +117,7 @@
     {
       "id": "parsed",
       "label": "Parsed",
-      "doc": "The server has built its world from the savegame. The raw bytes are kept for the clients."
+      "doc": "srv_RecvGame has run. On success the server has built its world from the savegame; it fails when the stream cannot be opened, the header lacks mask 2 (short save) or the save version is outside 0x10013 to 0x1005a. ServerMainThread ignores the result, so the raw bytes are relayed to the clients either way."
     },
     {
       "id": "relaying",
@@ -184,7 +184,7 @@
         "vfs_OpenStream",
         "srv_RecvGame"
       ],
-      "doc": "The server reads the savegame as a gzip stream and loads the world from it.",
+      "doc": "The server reads the savegame as a gzip stream and loads the world from it. A failed load is not reported to the caller (server.c:485).",
       "src": "loadsave.c:2803"
     },
     {

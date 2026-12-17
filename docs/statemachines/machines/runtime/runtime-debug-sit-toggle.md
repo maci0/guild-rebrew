@@ -12,7 +12,7 @@ The A debug key keeps a marker byte in the local player's entity slot and flips 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 6 | `gm_EntitySlotTable[local].+0x166` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Debug sit toggle (A key)](../../svg/runtime/runtime-debug-sit-toggle.svg)
 
@@ -33,8 +33,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Marker clear | `0` | initial | The local player's slot is not marked. The D debug key skips unmarked slots when it looks for a second participant. |  |
-| Marker set | `15` | normal | The local player's slot carries the value 0x0f in byte +0x166. What the game proper uses this byte for was not established. |  |
+| Marker clear | `0` | initial | Byte +0x166 of the local player's slot is 0, so the player holds no public office. The D debug key always skips the local player's own slot (0x00535f54), so this byte does not change what D picks. |  |
+| Marker set | `15` | normal | Byte +0x166 of the local player's slot is 0x0f. The game reads this byte as the public office held (gs_StartCourtTrial.c:83 and :104 test it for offices 13 and 0x11), so the key gives the player office 0x0f; which office that is was not checked against the office names. |  |
 
 ## Transitions
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `person_selected` | input | bool | 1 |  | d2_SelectedPerson != 0. |
 | `seated` | input | bool | 0 |  | Bit 0x10 of byte +0x8c in the selected person's character object: the character is sitting. |
-| `marker` | internal | int | 0 | 0 = clear, 15 = 0x0f set | Byte +0x166 of the local player's slot. |
+| `marker` | internal | int | 0 | 0 = clear, 15 = 0x0f set | Byte +0x166 of the local player's slot, the public office held (0 none). |
 | `anim` | output | int | 0 | 0 = none, 1 = stand up (sitzend/aufstehen), 2 = sit down, then seated writing (sitzend/hinsetzen, sitzend/sitz_schreiben) | Animation queued by the press. |
 
 ## Sources

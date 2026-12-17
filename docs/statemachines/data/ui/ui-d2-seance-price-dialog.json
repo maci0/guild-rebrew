@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The local player's entity flags have bit 8 set."
+      "doc": "The local player's entity flags have mask 8 set."
     },
     {
       "name": "blocker_ok",
@@ -109,7 +109,7 @@
       "id": "check",
       "label": "Player flag check",
       "kind": "choice",
-      "doc": "A player entity flag (bit 8, exact meaning unknown) blocks the seance. The game tests it before showing prices."
+      "doc": "A player entity flag (mask 8, exact meaning unknown) blocks the seance. The game tests it before showing prices."
     },
     {
       "id": "open",
@@ -138,7 +138,7 @@
       "calls": [
         "d2_ShowGreenMessageBox"
       ],
-      "doc": "The player's flag 8 is set. A green message box explains that no seance is possible and nothing is chosen.",
+      "doc": "The player's flag mask 8 is set. A green message box explains that no seance is possible and nothing is chosen.",
       "src": "d2_OpenSeanceDialog.c:74"
     },
     {
@@ -201,6 +201,36 @@
       ],
       "doc": "The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes.",
       "src": "d2_OpenSeanceDialog.c:106"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-4",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player has fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open.",
+      "src": "d2_OpenSeanceDialog.c:112"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-6",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player has fewer than 6 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open.",
+      "src": "d2_OpenSeanceDialog.c:112"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-8",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player has fewer than 8 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open.",
+      "src": "d2_OpenSeanceDialog.c:112"
     },
     {
       "from": "open",

@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "g_crash_dump_all_frames, flag bit 0x10 of the handler. Set in the client."
+      "doc": "g_crash_dump_all_frames, mask 0x10 of the handler flags. Set in the client: main_InitRuntime passes flags 0x10."
     },
     {
       "name": "budget",

@@ -12,7 +12,7 @@ Controls live in the d2_Controls table. Creation resolves a resource id to its d
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 4 | 18 | `d2_Controls[i].used` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GUI control slot lifecycle by kind](../../svg/ui/ui-element-lifecycle.svg)
 
@@ -23,7 +23,7 @@ stateDiagram-v2
     state "Control in use" as s2
     state "Release by kind" as s3
     [*] --> s0
-    s0 --> s0: create [!resource_valid || !slot_ok]
+    s0 --> s0: create [!resource_valid]
     s0 --> s1: create
     s1 --> s2: [kind == 1]
     s1 --> s2: [kind == 4]
@@ -56,8 +56,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot unused | create | `!resource_valid \|\| !slot_ok` | Slot unused | Unknown resource or no free slot: the caller gets -1. | `ret = -1` | `d2_AllocateElement` | `0x004699e3` |
-| 1 | Slot unused | create |  | Initialise by kind | Position, clip rectangle and default font are stored and the resource reference count is raised. Kind 8 controls are marked clickable. | `ret = 1`<br>`released = 0` | `d2_ResolveResourceEntry` `d2_AddRefcount` | `0x00469a0e` |
+| 0 | Slot unused | create | `!resource_valid` | Slot unused | Unknown resource: the caller gets -1 before any slot is taken. | `ret = -1` |  | `0x004699e3` |
+| 1 | Slot unused | create |  | Initialise by kind | A slot is taken, then position, clip rectangle and default font are stored and the resource reference count is raised. Kind 8 controls are marked clickable. The slot limit test never fails, see notes. | `ret = 1`<br>`released = 0` | `d2_AllocateElement` `d2_ResolveResourceEntry` `d2_AddRefcount` | `0x00469a0e` |
 | 2 | Initialise by kind | automatic | `kind == 1` | Control in use | A picture takes its width and height from the resource header. |  |  | `0x00469ad0` |
 | 3 | Initialise by kind | automatic | `kind == 4` | Control in use | An animation gets a playback slot and takes its size from the resource header. |  | `d2_AllocAnimationSlot` | `0x00469af3` |
 | 4 | Initialise by kind | automatic | `kind == 5 \|\| kind == 8` | Control in use | A shape bank control starts at frame d2_ResourceOffset and takes its size from that frame. Its hover fields are reset. |  | `d2_GetBankEntry` | `0x00469b7e` |
@@ -88,7 +88,6 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `resource_valid` | input | bool | 1 |  | The resource id is not above d2_ResourceCount. |
-| `slot_ok` | input | bool | 1 |  | d2_AllocateElement returned an index below the table limit (0x400, 0x300 in GOLDDETL and GOLD). |
 | `kind` | input | int | 5 | 1 = 1 picture, 4 = 4 animation, 5 = 5 shape bank, 8 = 8 shape bank button, 9 = 9, 17 = 17, 64 = 0x40 window, 65 = 0x41 input field, 67 = 0x43, 69 = 0x45 slider, 71 = 0x47 | Control kind. |
 | `released` | output | int | 0 |  | Kind specific release path taken on destroy (the kind value, 0 for none). |
 | `ret` | output | int | 0 |  | Return value of the create call (1 stands for a slot index). |
@@ -103,11 +102,13 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [2D resource reference count](ui-d2-resource-refcount.md): Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button or form item raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
+- [2D resource reference count](ui-d2-resource-refcount.md): Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
 
 ## Notes
 
+- The slot limit test cannot reject. d2_FindFreeElementSlot scans slots 0 to 0x3fe and returns -1 when all are used (GOLDTL 0x0046593e); d2_AllocateElement passes the -1 on (0x0046989a). d2_CreateElementCore then compares the index with 0x400 signed (cmp and jl at 0x004699fa), so -1 passes and the control is written to index -1, the 0x2f4 bytes before d2_Controls, and the call returns -1. With a full table the caller still gets -1, but memory before the table is overwritten.
 - d2_CreateElementCore is SIZE_MISMATCH in GOLDTL and GOLDDETL. The kind switch was read from the GOLDTL jump table at 0x00469bfc: kind 1 to 0x469ad0, 4 to 0x469af3, 5 and 8 to 0x469b7e, 17 to 0x469b45, all others to 0x469bf2. The field writes were checked in the GOLDTL listing and match the C body: the common part 0x00469a1e to 0x00469ab5 (+8, +0xc, kind +0x20, position, clip +0x28 to +0x34, +0x24 = 2, font +0x84, +0x5c = 1 for kind 8, +0x1e4 = -1, +0x1e8 = +0x1ec = 0), kind 1 and 4 size from header +6 and +8 (4 also gets d2_AllocAnimationSlot(x, y, data, 0) in +0x88), kind 17 size from signed +0xc and +0xe and +0x88 = 2, kind 5 and 8 +0x88 = d2_ResourceOffset, size from the bank entry +2 and +6, +0x1dc = +0x1e0 = -1, +0x1d4 and +0x1d8 from header +6 and +8, bytes +0x7c and +0x7d = 8.
 - GOLD twin of the create path is d2_CreateGuiElement (0x0046cb10, status STUB, 608 bytes). The GOLD listing has the same guards and kind switch (jump table 0x0046cd40, same kind map) with 0x2ec byte controls and a slot limit of 0x300. The fields differ in layout: 16 bit x, y, width and height at +0x10 to +0x16, clip words +0x1e to +0x24, kind at +0x18, mode +0x1c = 2, clickable +0x4c for kind 8, payload at +0x78; picture and animation sizes come from header +0x2c and +0x2e, the shape bank size from entry +6 and +0xa.
+- In GOLD the d2_AddDirtyRect that d2_DestroyGuiElement calls for a control without an active window (0x0046e899) is the per page repair list adder at GOLD 0x00468ea0 (machine ui-d2-gold-dirty-rect-pages; C bodies d2_AddSlotDirtyRect.c and GOLD.d2_AddDirtyRect.c, which agree), not the owner list function of the add-on editions. The GOLD body of GOLD.d2_AddDirtyRect.c was compared with the native code: same 0x300 capacity test, clipping, even left edge and skip of the area 0x00fb9060..0x00fb906c.
 - In d2_DestroyGuiElement every kind case continues into the common tail (lines 103 to 148). The model shows the tail only on the default row.
 - d2_DestroyGuiElement is the GOLD destructor (RELOC). The add-on editions call d2_DestroyElement (GOLDTL 0x0046b2b0, RELOC), modelled in ui-element-destroy; it has the same kind switch except that it has no teardown for kind 0x45 and releases a surface at +0x8c for kind 0x47.

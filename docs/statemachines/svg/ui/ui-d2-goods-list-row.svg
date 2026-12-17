@@ -69,14 +69,14 @@
 <rect class="fa-lbg" x="322.0" y="292.0" width="111" height="48" rx="4"/>
 <text class="fa-ev" x="377.5" y="306.0" text-anchor="middle">populate</text>
 <text class="fa-gd" x="377.5" y="320.0" text-anchor="middle">[in_store == 0]</text>
-<text class="fa-ac" x="377.5" y="334.0" text-anchor="middle">/ key = 0 …</text>
+<text class="fa-ac" x="377.5" y="334.0" text-anchor="middle">/ key = 0</text>
 </g>
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M378.0,68.0 C378.0,90.0 378.0,113.0 378.0,136.0 C378.0,159.0 378.0,182.0 378.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,68.0 C378.0,90.0 378.0,113.0 378.0,136.0 C378.0,159.0 378.0,182.0 378.0,204.0"/>
 <rect class="fa-lbg" x="322.0" y="112.0" width="111" height="48" rx="4"/>
 <text class="fa-ev" x="377.5" y="126.0" text-anchor="middle">populate</text>
 <text class="fa-gd" x="377.5" y="140.0" text-anchor="middle">[in_store == 0]</text>
-<text class="fa-ac" x="377.5" y="154.0" text-anchor="middle">/ key = 0 …</text>
+<text class="fa-ac" x="377.5" y="154.0" text-anchor="middle">/ key = 0</text>
 </g>
 <circle class="fa-dot" cx="284" cy="152" r="6"/>
 <g class="fa-state fa-initial" data-id="free">

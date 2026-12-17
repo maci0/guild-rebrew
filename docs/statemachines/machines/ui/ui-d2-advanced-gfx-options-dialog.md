@@ -12,7 +12,7 @@ Options sub dialog with twelve sliders: offset, scale and gamma for three color 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Advanced graphics options dialog](../../svg/ui/ui-d2-advanced-gfx-options-dialog.svg)
 
@@ -49,8 +49,8 @@ stateDiagram-v2
 | 1 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. The changes are discarded. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:94` |
 | 2 | Dialog open | escape |  | Dialog open | The player presses Escape. The changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:94` |
 | 3 | Dialog open | ok |  | Dialog open | The player presses OK. The slider values will be kept when the dialog closes. | `accepted = 1`<br>`close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:98` |
-| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:102` |
-| 5 | Dialog open | drag |  | Dialog open | The player drags a slider. The screen colors change at once so the effect can be judged. | `preview = 1` | `d2_GetControlValue` `d3_SetGammaParams` | `d2_RunAdvancedGfxOptionsDialog.c:106` |
+| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:102` |
+| 5 | Dialog open | drag |  | Dialog open | While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once. | `preview = 1` | `d2_GetControlValue` `d3_SetGammaParams` | `d2_RunAdvancedGfxOptionsDialog.c:106` |
 | 6 | Dialog open | automatic | `close_requested && accepted` | Closed | The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display. | `saved = 1` | `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:117` |
 | 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:128` |
 
@@ -61,8 +61,8 @@ stateDiagram-v2
 | `enter` | d2_RunAdvancedGfxOptionsDialog() | Another part of the game calls this function, which starts the dialog or menu. |
 | `right-click` | Right mouse button released | io_RightButtonReleased is nonzero. |
 | `escape` | Key scancode 1 | io_LastKeyScancode is 1. |
-| `ok` | OK button pressed | The player presses the button that confirms the choice. |
-| `cancel` | Cancel button pressed | The player presses the button that backs out without ordering anything. |
+| `ok` | OK button pressed | The player presses the first button of the button row (text 0x1ca2). |
+| `cancel` | Cancel button pressed | The player presses the second button of the button row (text 0x1ca3), which discards the changes. |
 | `drag` | Left button held | io_LeftButtonHeld is nonzero. |
 
 ## Variables
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (lines 108-112).
+- Preview values: offset = (v + 50) * (master + 50) * 1e-4 - 0.5, scale and gamma = v * master * 1e-4 (lines 108-112). Slider ranges: offset -50 to 50, scale 0 to 200, gamma 50 to 600 per channel; masters 0 to 100 (offset) and 0 to 150 (scale, gamma), all in hundredths (lines 80-92).

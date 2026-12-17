@@ -12,7 +12,7 @@ Server handler of lobby request 2. A connection that is in lobby mode but not ye
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Join request handling](../../svg/lobby/lb-player-has-joined.svg)
 
@@ -23,7 +23,7 @@ stateDiagram-v2
     state "Refused" as s2
     state "Game is full" as s3
     state "Pick colour slot" as s4
-    state "Moved to first free slot" as s5
+    state "Moved to another slot" as s5
     state "Joined and announced" as s6
     [*] --> s0
     s0 --> s1: request
@@ -48,7 +48,7 @@ stateDiagram-v2
 | Refused | `2` | normal | The join is refused and only the sender is told. |  |
 | Game is full |  | normal | All seats are taken. The newcomer is refused and its connection is closed. |  |
 | Pick colour slot |  | choice | Each player has a slot index from 0 to 7 that selects its colour and position in the list. Two players cannot share one. |  |
-| Moved to first free slot |  | normal | The wanted slot was taken, so the server gives the newcomer the lowest free one. |  |
+| Moved to another slot |  | normal | The wanted slot was taken. The server marks, by connection position 0 to 7, every other lobby connection that holds a slot index from 0 to 7, and gives the newcomer the first unmarked position as its slot index. That equals the lowest free slot index only while slot indices match connection positions; otherwise the newcomer can get an index another player still uses. |  |
 | Joined and announced | `1` | normal | The record is stored, the 'not yet joined' flag is cleared and every lobby member receives the new player's entry. |  |
 
 ## Transitions
@@ -60,9 +60,9 @@ stateDiagram-v2
 | 2 | Validate | automatic | `already_joined` | Refused | This connection has joined before. A second join is refused. | `reply = 2` |  | `lobbycommands.c:129` |
 | 3 | Validate | automatic | `joined_count >= max_players` | Game is full | The lobby has no free seat. The server logs 'Game is full' and drops the connection. | `reply = 2` | `cm_ClosePlayerConnection` | `lobbycommands.c:145` |
 | 4 | Validate | automatic |  | Pick colour slot | The newcomer may join. Its slot index is checked next. |  |  | `lobbycommands.c:155` |
-| 5 | Pick colour slot | automatic | `slot_taken` | Moved to first free slot | Somebody already has this colour slot. The server searches slots 0 to 7 for a free one (lobbycommands.c:155-233). |  |  | `lobbycommands.c:163` |
+| 5 | Pick colour slot | automatic | `slot_taken` | Moved to another slot | Somebody already has this colour slot. The server picks a new index from the connection positions of the other lobby members (lobbycommands.c:198-232). |  |  | `lobbycommands.c:202` |
 | 6 | Pick colour slot | automatic |  | Joined and announced | The wanted slot is free. The record is stored as sent. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:237` |
-| 7 | Moved to first free slot | return |  | Joined and announced | The record is stored with the new slot index and announced. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:237` |
+| 7 | Moved to another slot | return |  | Joined and announced | The record is stored with the new slot index and announced. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:237` |
 | 8 | Joined and announced | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:253` |
 | 9 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:126` |
 | 10 | Game is full | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:152` |
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `already_joined` | input | bool | 0 |  | Sender flag 0x2000 is clear: this player joined before. |
 | `joined_count` | input | int | 1 | 0..8 | Players already joined in the lobby. |
 | `max_players` | input | int | 4 | 1..8 | srv_MaxPlayers, the number of seats of this session. |
-| `slot_taken` | input | bool | 0 |  | Another joined player already uses the colour slot index the newcomer asks for. |
+| `slot_taken` | input | bool | 0 |  | Another lobby connection (flags 1 and 0x200, joined or not) already uses the colour slot index the newcomer asks for. |
 | `reply` | output | int | 0 | 0 = nothing sent, 1 = update sent to the lobby, 2 = refusal sent to the sender | What the server sent in answer. |
 
 ## Sources
@@ -94,6 +94,6 @@ stateDiagram-v2
 ## Notes
 
 - The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.
-- The ready field of the incoming record is cleared before it is stored (lobbycommands.c:158 in SERVERDE, :201 in SERVER), so a new player always starts as not ready.
-- The free slot search is written out as eight separate loops over all connections (lobbycommands.c:155-233). The case that no slot is free cannot occur while joined_count < 8.
+- The ready field of the incoming record is cleared before it is stored (lobbycommands.c:158 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.
+- The replacement search (lobbycommands.c:159-196 in SERVERDE, :198-232 in SERVER) fills arr[k] for connection position k, not for slot index k: arr[k] is 1 when connection k is another lobby member whose slot index is 0 to 7. The newcomer gets the first k with arr[k] == 0. Its own position is never marked, so a value is always found, but it need not be an unused slot index. SERVER is EXACT, so this is the shipped behaviour.
 - The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.

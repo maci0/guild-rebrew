@@ -12,7 +12,7 @@ Once per frame the UI turns the mouse state into the values every dialog loop re
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 9 | `d2_DialogButtonAction` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Per frame mouse click dispatch](../../svg/ui/ui-d2-mouse-click-dispatch.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Between frames |  | initial | The dialog code reads the published values. d2_CurrentElementId names the control under the cursor. |  |
 | What is under the cursor? |  | choice | The hit test found the control and window under the cursor. Hover state and wheel scrolling are already updated. |  |
-| Button activated |  | choice | The control's action code is published and the form of the control is remembered. |  |
+| Button activated |  | choice | The control's action code is published and io_MessageBoxClickPending is set to 1. A control without a form record sets the active form id (0x100f884) to -1; one whose form record has +0x19c set and +0x198 clear sets it to that form's id; otherwise the id is kept (0x00474f84..0x00474fa9). |  |
 | Radio group check |  | choice | If the control belongs to a radio group, the group must show exactly this entry as selected. |  |
 
 ## Transitions
@@ -54,8 +54,8 @@ stateDiagram-v2
 | 3 | What is under the cursor? | automatic | `!(clickable \|\| toggle) \|\| kind == 0x45` | Between frames | The player clicked a control that is not a button, such as a label or a gauge. No action is published. |  |  | `0x00474f63` |
 | 4 | What is under the cursor? | automatic |  | Button activated | The player clicked a button. Its action code becomes visible to the dialog loop for this frame. | `action = hit_code` |  | `0x00474f78` |
 | 5 | Button activated | automatic | `toggle` | Radio group check | A check box flips between on and off and the click sound plays. | `checked = !checked` | `sb_PlayVoice` | `0x00474fc7` |
-| 6 | Button activated | automatic |  | Radio group check | A plain button plays the click sound. Action code 1, used by cancel style buttons, has its own sound. |  | `sb_PlayVoice` | `0x00474ff4` |
-| 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off. |  |  | `0x0047506e` |
+| 6 | Button activated | automatic |  | Radio group check | A plain button plays the left click sound MausclickLinks_s_01; a control whose action code is 1 plays MausclickRechts_s_01 instead (0x00474ff4). |  | `sb_PlayVoice` | `0x00474ff4` |
+| 7 | Radio group check | automatic | `in_radio_group` | Between frames | The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off. |  | `d2_SetElementValue` | `0x0047506e` |
 | 8 | Radio group check | automatic |  | Between frames | The control is in no radio group. The child index of the pressed control is stored and the frame continues. |  |  | `0x004750d4` |
 
 ## Events

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-marktstand-panel.json`](../../data/ui/ui-d2-markt
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel is run again and again until the selection is cleared, then the info panel comes back.
+Opens the trade panel of a market stall. The stall is looked up in the market by its type id and becomes the selected building. The trade inventory panel is run again and again until the selection is cleared, then an info panel, if one exists again by then, is made visible.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-marktstand-panel)
 
@@ -12,7 +12,7 @@ Opens the trade panel of a market stall. The stall is looked up in the market by
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Marktstand (market stall) trade panel loop](../../svg/ui/ui-d2-marktstand-panel.svg)
 
@@ -36,9 +36,9 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not trading |  | initial | The player is on the market without a stall panel. |  |
-| Find the stall |  | choice | The old selection and its panel are dropped and the info panel is hidden before the stall is looked up. |  |
+| Find the stall |  | choice | The old selection and its panel are dropped before the stall is looked up. d2_DestroySelectionPanel has already set d2_InfoPanelFormId to -1, so the following hide test finds no panel and hides nothing. |  |
 | Trade panel running |  | normal | The player sees the stall's goods and can buy and sell. Mode 9 is passed to the trade panel. |  |
-| Left the stall |  | final | The tutorial was told, the selection is cleared and the info panel is visible again. |  |
+| Left the stall |  | final | The tutorial was told and the selection is cleared. An info panel is made visible only if one was created again while the trade panel ran. |  |
 
 ## Transitions
 

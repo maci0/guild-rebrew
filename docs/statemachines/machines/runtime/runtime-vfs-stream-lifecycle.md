@@ -10,9 +10,9 @@ A stream is a 0x140 byte record from the stream pool that stands for one open ga
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 4 (Micro) | 10 | 28 | `stream[0x13c]` |
+| lifecycle | 4 (Micro) | 10 | 29 | `stream[0x13c]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stream handle lifecycle](../../svg/runtime/runtime-vfs-stream-lifecycle.svg)
 
@@ -29,6 +29,7 @@ stateDiagram-v2
     state "Writing a raw memory buffer" as s8
     state "Deflating into a memory buffer" as s9
     [*] --> s0
+    s0 --> s0: fopen [!args_ok]
     s0 --> s0: fopen [want_read && !found]
     s0 --> s0: fopen [want_read && in_archive && !binary]
     s0 --> s0: fopen [want_read && in_archive && !member_ok]
@@ -78,34 +79,35 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No stream | fopen | `want_read && !found` | No stream | The path is not in the directory tree. The text "vfs_Tfopen: Could not find ..." is formatted and the caller gets no stream. | `ret = 0`<br>`err = 2` | `vfs_LookupPath` `sprintf` | `0x00430018` |
-| 1 | No stream | fopen | `want_read && in_archive && !binary` | No stream | Text mode is not supported for archive members. The message "Unsupported Read-Mode in vfs:Open (textfile inside zip)" is reported. | `ret = 0`<br>`err = 1` | `ReportClientMessage` | `0x00430031` |
-| 2 | No stream | fopen | `want_read && in_archive && !member_ok` | No stream | The archive cannot be opened or the member is not where the tree says. Treated as file not found. | `ret = 0`<br>`err = 2` | `unzOpen` `unzClose` | `0x00430272` |
-| 3 | No stream | fopen | `want_read && in_archive` | Reading an archive member | The archive named by the entry is opened, the member is reached by its recorded position (or by walking the archive when no position is recorded) and a stream is created with the zip and first-read bits set. | `open_count++`<br>`ret = 1`<br>`err = 0` | `unzOpen` `unzGoToFilePos` `unzGetCurrentFileInfo` `unzOpenCurrentFile` `m_PoolAlloc` | `0x004301a0` |
-| 4 | No stream | fopen | `want_read && !handle_ok` | No stream | The file is listed in the tree but cannot be opened on disk. Treated as file not found. | `ret = 0`<br>`err = 2` |  | `0x00430272` |
-| 5 | No stream | fopen | `want_read && packed` | Reading through gzip | Default read mode: the file on disk is opened through the gzip layer. | `open_count++`<br>`ret = 1`<br>`err = 0` | `gzopen` `m_PoolAlloc` | `0x004302f3` |
-| 6 | No stream | fopen | `want_read` | Reading a plain file | A file on disk is opened for reading without unpacking. Mode letter N selects the plain C file functions. | `open_count++`<br>`ret = 1`<br>`err = 0` | `fopen` `m_PoolAlloc` | `0x004302fa` |
-| 7 | No stream | fopen | `(!found \|\| in_archive) && !dirs_ok` | No stream | A new file needs folders that cannot be created. The caller gets no stream. | `ret = 0`<br>`err = 3` | `vfs_MakeDirs` | `0x00430408` |
-| 8 | No stream | fopen | `!handle_ok` | No stream | The file cannot be created on disk, for example because it is write protected. | `ret = 0`<br>`err = 3` |  | `0x004304cf` |
-| 9 | No stream | fopen | `packed` | Writing through gzip | A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk and the file is created through the gzip layer. | `open_count++`<br>`ret = 1`<br>`err = 0` | `vfs_AddFilePath` `gzopen` `m_PoolAlloc` | `0x004304bc` |
-| 10 | No stream | fopen |  | Writing a plain file | A new file is created and written without compression. Mode letter N selects the plain C file functions. | `open_count++`<br>`ret = 1`<br>`err = 0` | `vfs_AddFilePath` `fopen` `m_PoolAlloc` | `0x004304c3` |
-| 11 | No stream | open-memory | `!mem_valid` | No stream | A null buffer or a size of 0 or less is refused before a stream is allocated. | `ret = 0`<br>`err = 4` |  | `vfs.c:2839` |
-| 12 | No stream | open-memory | `!zlib_ok && ((want_read && ((mem_auto && mem_size > 10 && mem_gzip) \|\| (!mem_auto && packed))) \|\| (!want_read && packed && mem_size >= 18))` | No stream | zlib cannot be set up, so the fresh stream record is returned to the pool. | `ret = 0`<br>`err = 4` | `m_PoolAlloc` `m_pool_free` | `vfs.c:2937` |
-| 13 | No stream | open-memory | `want_read && ((mem_auto && mem_size > 10 && mem_gzip) \|\| (!mem_auto && packed))` | Inflating a memory buffer | The buffer holds gzip data, detected by its magic bytes or demanded with Z. Inflate starts behind the 10 byte header. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` `inflateInit2_` | `vfs.c:2886` |
-| 14 | No stream | open-memory | `want_read` | Reading a raw memory buffer | The buffer is read as it is: mode N, a buffer of 10 bytes or less, or no gzip magic. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` | `vfs.c:2881` |
-| 15 | No stream | open-memory | `packed && mem_size < 18` | No stream | A compressed write needs room for the 10 byte gzip header and the 8 byte trailer. A smaller buffer is refused. | `ret = 0`<br>`err = 4` | `m_PoolAlloc` `m_pool_free` | `vfs.c:2898` |
-| 16 | No stream | open-memory | `packed` | Deflating into a memory buffer | Compressed write into memory: a gzip header is stored at the start of the buffer and deflate is set up for the rest. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` `deflateInit2_` | `vfs.c:2897` |
-| 17 | No stream | open-memory |  | Writing a raw memory buffer | Raw write into memory, mode letters W and N. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` | `vfs.c:2924` |
-| 18 | Reading a plain file | close |  | No stream | The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `fclose` `m_pool_free` | `vfs.c:2004` |
-| 19 | Reading through gzip | close |  | No stream | The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `gzclose` `m_pool_free` | `vfs.c:2001` |
-| 20 | Reading an archive member | close |  | No stream | The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `unzCloseCurrentFile` `unzClose` `m_pool_free` | `vfs.c:1997` |
-| 21 | Writing a plain file | close |  | No stream | The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `fclose` `m_pool_free` | `vfs.c:2004` |
-| 22 | Writing through gzip | close |  | No stream | The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `gzclose` `m_pool_free` | `vfs.c:2001` |
-| 23 | Reading a raw memory buffer | close |  | No stream | The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `m_pool_free` | `vfs.c:2008` |
-| 24 | Inflating a memory buffer | close |  | No stream | The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `inflateEnd` `m_pool_free` | `vfs.c:1962` |
-| 25 | Writing a raw memory buffer | close |  | No stream | The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `m_pool_free` | `vfs.c:1990` |
-| 26 | Deflating into a memory buffer | close |  | No stream | Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `deflate` `deflateEnd` `m_pool_free` | `vfs.c:1965` |
-| 27 | No stream | close |  | No stream | Closing a null stream does nothing. | `ret = 0` |  | `vfs.c:1958` |
+| 0 | No stream | fopen | `!args_ok` | No stream | A null or empty path, a null mode string or a null root is refused before the mode is parsed. | `ret = 0`<br>`err = 2` |  | `0x0042ff69` |
+| 1 | No stream | fopen | `want_read && !found` | No stream | The path is not in the directory tree. The text "vfs_Tfopen: Could not find ..." is formatted and the caller gets no stream. | `ret = 0`<br>`err = 2` | `vfs_LookupPath` `sprintf` | `0x00430018` |
+| 2 | No stream | fopen | `want_read && in_archive && !binary` | No stream | Text mode is not supported for archive members. The message "Unsupported Read-Mode in vfs:Open (textfile inside zip)" is reported. | `ret = 0`<br>`err = 1` | `ReportClientMessage` | `0x00430031` |
+| 3 | No stream | fopen | `want_read && in_archive && !member_ok` | No stream | The archive cannot be opened or the member is not where the tree says. Treated as file not found. | `ret = 0`<br>`err = 2` | `unzOpen` `unzClose` | `0x00430272` |
+| 4 | No stream | fopen | `want_read && in_archive` | Reading an archive member | The archive named by the entry is opened, the member is reached by its recorded position (or by walking the archive when no position is recorded) and a stream is created with the zip and first-read bits set. | `open_count++`<br>`ret = 1`<br>`err = 0` | `unzOpen` `unzGoToFilePos` `unzGetCurrentFileInfo` `unzOpenCurrentFile` `m_PoolAlloc` | `0x004301a0` |
+| 5 | No stream | fopen | `want_read && !handle_ok` | No stream | The file is listed in the tree but cannot be opened on disk. Treated as file not found. | `ret = 0`<br>`err = 2` |  | `0x00430272` |
+| 6 | No stream | fopen | `want_read && packed` | Reading through gzip | Default read mode: the file on disk is opened through the gzip layer. | `open_count++`<br>`ret = 1`<br>`err = 0` | `gzopen` `m_PoolAlloc` | `0x004302f3` |
+| 7 | No stream | fopen | `want_read` | Reading a plain file | A file on disk is opened for reading without unpacking. Mode letter N selects the plain C file functions. | `open_count++`<br>`ret = 1`<br>`err = 0` | `fopen` `m_PoolAlloc` | `0x004302fa` |
+| 8 | No stream | fopen | `(!found \|\| in_archive) && !dirs_ok` | No stream | A new file needs folders that cannot be created. The caller gets no stream. | `ret = 0`<br>`err = 3` | `vfs_MakeDirs` | `0x00430408` |
+| 9 | No stream | fopen | `!handle_ok` | No stream | The file cannot be created on disk, for example because it is write protected. | `ret = 0`<br>`err = 3` |  | `0x004304cf` |
+| 10 | No stream | fopen | `packed` | Writing through gzip | A new file is created and everything written to it will be compressed. This is the default Z mode: the tree entry is pointed at the file on disk and the file is created through the gzip layer. vfs_MakeDirs runs unless the name is already a loose file, and vfs_AddFilePath only for a name that is not yet in the tree. | `open_count++`<br>`ret = 1`<br>`err = 0` | `vfs_LookupPath` `vfs_MakeDirs` `vfs_AddFilePath` `gzopen` `m_PoolAlloc` | `0x004304bc` |
+| 11 | No stream | fopen |  | Writing a plain file | A new file is created and written without compression. Mode letter N selects the plain C file functions. vfs_MakeDirs runs unless the name is already a loose file, and vfs_AddFilePath only for a name that is not yet in the tree. | `open_count++`<br>`ret = 1`<br>`err = 0` | `vfs_LookupPath` `vfs_MakeDirs` `vfs_AddFilePath` `fopen` `m_PoolAlloc` | `0x004304c3` |
+| 12 | No stream | open-memory | `!mem_valid` | No stream | A null buffer or a size of 0 or less is refused before a stream is allocated. | `ret = 0`<br>`err = 4` |  | `vfs.c:2839` |
+| 13 | No stream | open-memory | `!zlib_ok && ((want_read && ((mem_auto && mem_size > 10 && mem_gzip) \|\| (!mem_auto && packed))) \|\| (!want_read && packed && mem_size >= 18))` | No stream | zlib cannot be set up, so the fresh stream record is returned to the pool. | `ret = 0`<br>`err = 4` | `m_PoolAlloc` `m_pool_free` | `vfs.c:2937` |
+| 14 | No stream | open-memory | `want_read && ((mem_auto && mem_size > 10 && mem_gzip) \|\| (!mem_auto && packed))` | Inflating a memory buffer | The buffer holds gzip data, detected by its magic bytes or demanded with Z. Inflate starts behind the 10 byte header. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` `inflateInit2_` | `vfs.c:2886` |
+| 15 | No stream | open-memory | `want_read` | Reading a raw memory buffer | The buffer is read as it is: mode N, a buffer of 10 bytes or less, or no gzip magic. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` | `vfs.c:2881` |
+| 16 | No stream | open-memory | `packed && mem_size < 18` | No stream | A compressed write needs room for the 10 byte gzip header and the 8 byte trailer. A smaller buffer is refused. | `ret = 0`<br>`err = 4` | `m_PoolAlloc` `m_pool_free` | `vfs.c:2898` |
+| 17 | No stream | open-memory | `packed` | Deflating into a memory buffer | Compressed write into memory: a gzip header is stored at the start of the buffer and deflate is set up for the rest. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` `deflateInit2_` | `vfs.c:2897` |
+| 18 | No stream | open-memory |  | Writing a raw memory buffer | Raw write into memory, mode letters W and N. | `open_count++`<br>`ret = 1`<br>`err = 0` | `m_PoolAlloc` | `vfs.c:2924` |
+| 19 | Reading a plain file | close |  | No stream | The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `fclose` `m_pool_free` | `vfs.c:2004` |
+| 20 | Reading through gzip | close |  | No stream | The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `gzclose` `m_pool_free` | `vfs.c:2001` |
+| 21 | Reading an archive member | close |  | No stream | The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `unzCloseCurrentFile` `unzClose` `m_pool_free` | `vfs.c:1997` |
+| 22 | Writing a plain file | close |  | No stream | The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `fclose` `m_pool_free` | `vfs.c:2004` |
+| 23 | Writing through gzip | close |  | No stream | The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `gzclose` `m_pool_free` | `vfs.c:2001` |
+| 24 | Reading a raw memory buffer | close |  | No stream | The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `m_pool_free` | `vfs.c:2008` |
+| 25 | Inflating a memory buffer | close |  | No stream | The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 0` | `inflateEnd` `m_pool_free` | `vfs.c:1962` |
+| 26 | Writing a raw memory buffer | close |  | No stream | The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `m_pool_free` | `vfs.c:1990` |
+| 27 | Deflating into a memory buffer | close |  | No stream | Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one. | `open_count--`<br>`ret = 1` | `deflate` `deflateEnd` `m_pool_free` | `vfs.c:1965` |
+| 28 | No stream | close |  | No stream | Closing a null stream does nothing. | `ret = 0` |  | `vfs.c:1958` |
 
 ## Events
 
@@ -119,6 +121,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
+| `args_ok` | input | bool | 1 |  | vfs_Tfopen got a non-null, non-empty path, a mode string and a root directory. |
 | `want_read` | input | bool | 1 |  | Mode letter R (default) or W. |
 | `binary` | input | bool | 1 |  | Mode letter B (default) or T for text. |
 | `packed` | input | bool | 1 |  | Mode letter Z (default) or N. Z selects the gzip functions, which also read plain files. |
@@ -159,5 +162,7 @@ stateDiagram-v2
 - When the lookup still fails after the new name was added, the write branch reports "vfs_Tfopen: Could write to ..." through ReportClientMessage (0x0043050e). This case has no input in the model.
 - The "Could not find" text is formatted but not reported in the client build.
 - GOLD: the memory open function is vfs_OpenMemoryStream at 0x004311d0 (SIZE_MISMATCH). Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.
-- Mode byte at stream + 0x13c: bit 0 read, bit 1 binary, bit 2 first read not yet probed, bit 3 compressed, bit 4 zip member, bit 5 memory.
+- Mode byte at stream + 0x13c: mask 1 read, mask 2 binary, mask 4 first read not yet probed, mask 8 compressed, mask 0x10 zip member, mask 0x20 memory.
 - On close with ret = 1 the real return value is the byte count at stream + 0x114.
+- Zip member open: when unzGoToFilePos succeeds but the member name read back differs from the entry, the native code skips unzOpenCurrentFile and still returns a stream (0x0043017f jumps to 0x0043018c, which tests only the unzGoToFilePos result); reads of that stream then fail.
+- A write open marks the directory entry as written before fopen or gzopen runs, so a failed create still leaves the entry changed (see runtime-vfs-file-entry-override).

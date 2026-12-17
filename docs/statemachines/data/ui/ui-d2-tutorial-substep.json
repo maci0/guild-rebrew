@@ -188,6 +188,28 @@
     },
     {
       "from": "s2",
+      "to": "s2",
+      "event": "buy-event",
+      "guard": "msg == 0x27 && element == 0x1d0",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat12BuyGate.c:18",
+      "doc": "Using control 0x1d0 again keeps the step at 2; the test is 'at least 1'."
+    },
+    {
+      "from": "s3",
+      "to": "s2",
+      "event": "buy-event",
+      "guard": "msg == 0x27 && element == 0x1d0",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat12BuyGate.c:18",
+      "doc": "Using control 0x1d0 after the purchase sets the step back to 2."
+    },
+    {
+      "from": "s2",
       "to": "s3",
       "event": "buy-event",
       "guard": "msg == 0x24 && category == 0x12",
@@ -196,6 +218,17 @@
       ],
       "src": "d2_CheckTutCh3Cat12BuyGate.c:25",
       "doc": "The player bought a category 0x12 building of their own."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "buy-event",
+      "guard": "msg == 0x24 && category == 0x12",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "d2_CheckTutCh3Cat12BuyGate.c:25",
+      "doc": "A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3."
     },
     {
       "from": "*",

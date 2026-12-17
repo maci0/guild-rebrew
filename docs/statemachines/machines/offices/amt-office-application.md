@@ -10,9 +10,9 @@ A character applies for a city office. The client picks the open seat or seats o
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| protocol | 2 (Feature) | 5 | 14 |  |
+| protocol | 2 (Feature) | 5 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office application (Amtsbewerbung)](../../svg/offices/amt-office-application.svg)
 
@@ -33,8 +33,9 @@ stateDiagram-v2
     s1 --> s0
     s2 --> s3: validate
     s3 --> s0: [!record_ok || applied]
-    s3 --> s4: [twin_role && seat_a_open && seat_b_open]
-    s3 --> s4: [seat_a_open || (twin_role && seat_b_open)]
+    s3 --> s4: [alt_named && seat_a_open && seat_b_open]
+    s3 --> s0: [alt_named]
+    s3 --> s4: [primary_b ? seat_b_open ∶ seat_a_open]
     s3 --> s0
     s4 --> s0: appointed
     s4 --> s0: dropped
@@ -57,17 +58,18 @@ stateDiagram-v2
 | 0 | No application | apply |  | Pick seats | The character asks to apply for an office. |  |  | `amt_ApplyForOffice.c:35` |
 | 1 | Pick seats | automatic | `applied` | No application | The character already has a pending application and cannot apply for a second office. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice.c:36` |
 | 2 | Pick seats | automatic | `!role_known` | No application | No city office with that role exists, so nothing is sent. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice.c:44` |
-| 3 | Pick seats | automatic | `twin_role && (seat_a_open \|\| seat_b_open)` | Command sent | Two seat role: an open first seat becomes the primary seat and an open second seat the alternate. If only the second seat is open it becomes the primary. | `ret = 1` | `cm_SendAssignOffice` | `amt_ApplyForOffice.c:77` |
+| 3 | Pick seats | automatic | `twin_role && (seat_a_open \|\| seat_b_open)` | Command sent | Two seat role: an open first seat becomes the primary seat and an open second seat the alternate. If only the second seat is open it becomes the primary. | `alt_named = seat_a_open && seat_b_open`<br>`primary_b = !seat_a_open`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_ApplyForOffice.c:77` |
 | 4 | Pick seats | automatic | `twin_role` | No application | Neither seat of this office is open, so the character cannot apply. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice.c:83` |
-| 5 | Pick seats | automatic | `seat_a_open` | Command sent | The office has one seat and it is vacant and open, so the application is sent. | `ret = 1` | `cm_SendAssignOffice` | `amt_ApplyForOffice.c:94` |
+| 5 | Pick seats | automatic | `seat_a_open` | Command sent | The office has one seat and it is vacant and open, so the application is sent. | `alt_named = 0`<br>`primary_b = 0`<br>`ret = 1` | `cm_SendAssignOffice` | `amt_ApplyForOffice.c:94` |
 | 6 | Pick seats | automatic |  | No application | The seat is held, closed or already has 4 applicants, so the application is not sent. | `ret = -1`<br>returns `-1` |  | `amt_ApplyForOffice.c:83` |
 | 7 | Command sent | validate |  | Check on execution | The application command reaches execution. |  | `amt_ValidateOfficeApplication` | `cm_ExAssignOffice.c:23` |
 | 8 | Check on execution | automatic | `!record_ok \|\| applied` | No application | The applicant vanished or applied elsewhere in the meantime, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8008` |
-| 9 | Check on execution | automatic | `twin_role && seat_a_open && seat_b_open` | Applicant registered | With an alternate seat: both seats must share the role, the template id must equal the role and its two seat flag must be set. Primary: holder -1, status 3, count below 4. Alternate: holder -1 and count below 4, its status is not tested. Both counts are raised. | `applied = 1`<br>`seats_counted = 2`<br>`reply = 1` |  | `0x004e8125` |
-| 10 | Check on execution | automatic | `seat_a_open \|\| (twin_role && seat_b_open)` | Applicant registered | No alternate seat: primary seat must have holder -1, status 3 and count below 4. | `applied = 1`<br>`seats_counted = 1`<br>`reply = 1` |  | `0x004e8179` |
-| 11 | Check on execution | automatic |  | No application | The seat is no longer vacant and open, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
-| 12 | Applicant registered | appointed |  | No application | The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role. | `applied = 0` |  | `aemter.c:1085` |
-| 13 | Applicant registered | dropped |  | No application | The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots. | `applied = 0` |  | `aemter.c:1584` |
+| 9 | Check on execution | automatic | `alt_named && seat_a_open && seat_b_open` | Applicant registered | With an alternate seat: both seats must share the role, the template id must equal the role and its two seat flag must be set. Primary: holder -1, status 3, count below 4. Alternate: holder -1 and count below 4, its status is not tested. Both counts are raised. | `applied = 1`<br>`seats_counted = 2`<br>`reply = 1` |  | `0x004e8125` |
+| 10 | Check on execution | automatic | `alt_named` | No application | An alternate seat was named but one of the two seats no longer passes its test, so the whole application is refused. There is no fallback to the seat that is still open. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
+| 11 | Check on execution | automatic | `primary_b ? seat_b_open : seat_a_open` | Applicant registered | No alternate seat: primary seat must have holder -1, status 3 and count below 4. | `applied = 1`<br>`seats_counted = 1`<br>`reply = 1` |  | `0x004e8179` |
+| 12 | Check on execution | automatic |  | No application | The seat is no longer vacant and open, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
+| 13 | Applicant registered | appointed |  | No application | The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role. | `applied = 0` |  | `aemter.c:1085` |
+| 14 | Applicant registered | dropped |  | No application | The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots. | `applied = 0` |  | `aemter.c:1584` |
 
 ## Events
 
@@ -88,6 +90,8 @@ stateDiagram-v2
 | `seat_a_open` | input | bool | 1 |  | First seat: holder -1, status 3, fewer than 4 applicants. |
 | `seat_b_open` | input | bool | 0 |  | Second seat of a two seat role, same test. |
 | `record_ok` | input | bool | 1 |  | The character record exists and its index word is not 0xffff. |
+| `alt_named` | internal | bool | 0 |  | The sent command names an alternate seat (byte 5 not 0xff): both seats of a two seat role were open when the client picked them. |
+| `primary_b` | internal | bool | 0 |  | The primary seat of the sent command is the second seat of a two seat role, because only that seat was open when the client picked it. |
 | `ret` | output | int | 0 |  | Return value of amt_ApplyForOffice: -1 or the command handle (shown as 1). |
 | `seats_counted` | output | int | 0 |  | Number of seats whose applicant count was raised. |
 | `reply` | output | int | 0 |  | Reply code of cm_ExAssignOffice: 1 accepted, 2 refused. |

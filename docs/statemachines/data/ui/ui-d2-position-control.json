@@ -47,7 +47,7 @@
     {
       "id": "dispatch",
       "label": "Position and clip set",
-      "doc": "The control has its new x and y and its clip rectangle is cut at the screen edges.",
+      "doc": "The control has its new x and y. A window (kind 0x40) clips to its own rectangle, every other kind to the whole screen; when the control has a parent rectangle the clip is then cut to it and to the screen edges.",
       "kind": "choice"
     },
     {
@@ -80,7 +80,7 @@
       "from": "idle",
       "to": "dispatch",
       "event": "move",
-      "doc": "The control gets its new position. Its clip rectangle is kept inside the viewport.",
+      "doc": "The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle.",
       "src": "d2_PositionControl.c:105"
     },
     {

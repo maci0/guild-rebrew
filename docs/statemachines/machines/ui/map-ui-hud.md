@@ -33,14 +33,14 @@ stateDiagram-v2
     state "Loading progress overlay" as s13
     state "Market square object clicks" as s14
     state "Market square object clicks" as s15
-    state "Player bar form for person pick dialogs" as s16
-    state "Player bar open" as s17
-    state "Quick chat line overlay" as s18
-    state "Right click and Enter handling in the" as s19
-    state "Scene and element tooltip" as s20
-    state "Selection info panel" as s21
-    state "Status banner text" as s22
-    state "Town overview fade transition" as s23
+    state "Options menu fade transition" as s16
+    state "Player bar form for person pick dialogs" as s17
+    state "Player bar open" as s18
+    state "Quick chat line overlay" as s19
+    state "Right click and Enter handling in the" as s20
+    state "Scene and element tooltip" as s21
+    state "Selection info panel" as s22
+    state "Status banner text" as s23
     state "What a clicked person says" as s24
     state "World HUD loop" as s25
     [*] --> s0
@@ -74,21 +74,21 @@ stateDiagram-v2
     s14 --> s0: done
     s0 --> s15: to-ui-d2-market-square-objects
     s15 --> s0: done
-    s0 --> s16: to-ui-d2-player-bar-form
+    s0 --> s16: to-ui-d2-town-view-fade
     s16 --> s0: done
-    s0 --> s17: to-ui-d2-player-bar-open
+    s0 --> s17: to-ui-d2-player-bar-form
     s17 --> s0: done
-    s0 --> s18: to-ui-d2-quick-chat-overlay
+    s0 --> s18: to-ui-d2-player-bar-open
     s18 --> s0: done
-    s0 --> s19: to-ui-d2-building-view-right-click
+    s0 --> s19: to-ui-d2-quick-chat-overlay
     s19 --> s0: done
-    s0 --> s20: to-ui-d2-scene-tooltip
+    s0 --> s20: to-ui-d2-building-view-right-click
     s20 --> s0: done
-    s0 --> s21: to-ui-d2-selection-info-panel
+    s0 --> s21: to-ui-d2-scene-tooltip
     s21 --> s0: done
-    s0 --> s22: to-ui-d2-status-banner
+    s0 --> s22: to-ui-d2-selection-info-panel
     s22 --> s0: done
-    s0 --> s23: to-ui-d2-town-view-fade
+    s0 --> s23: to-ui-d2-status-banner
     s23 --> s0: done
     s0 --> s24: to-ui-d2-person-speech-click
     s24 --> s0: done
@@ -111,11 +111,12 @@ stateDiagram-v2
 | Floating stat text over a character |  | normal | Sixteen slots hold numbers that float up over a character during fights and cutscenes. | [Floating stat text over a character](ui-floating-stat-text.md) |
 | HUD click rectangle slots |  | normal | Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. | [HUD click rectangle slots](ui-d2-hud-rect-slots.md) |
 | HUD visibility switch |  | normal | Shows or hides the whole world HUD at once: info panel, event bar, the row of HUD buttons, treasury label, top bar and the floor plan elements. | [HUD visibility switch](ui-d2-hud-visible-flag.md) |
-| Info panel slot |  | normal | The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions fill the slot only while it is empty, and d2_DestroySelectionPanel empties it. | [Info panel slot (right side panel)](ui-d2-info-panel-open.md) |
+| Info panel slot |  | normal | The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. | [Info panel slot (right side panel)](ui-d2-info-panel-open.md) |
 | Inventory panel item slot |  | normal | One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone. | [Inventory panel item slot](ui-d2-inventory-item-slot.md) |
 | Loading progress overlay |  | normal | The loading bar shown while a scene is built. The first call hides the HUD, clears the screen and creates a 400 unit gauge near the bottom. Phase 0 fills the first half, phase 1 the second. | [Loading progress overlay](ui-d2-progress-overlay.md) |
 | Market square object clicks |  | normal | Per frame handler of the Marktplatz (market square) scene. It registers hover texts for the stalls, the notice board and the stand, and opens the matching panel or dialog when the player clicks one of them. | [Market square object clicks](ui-d2-marktplatz-click-dispatch.md) |
 | Market square object clicks |  | normal | Per frame handler of the market square (Marktplatz) scene. | [Market square object clicks](ui-d2-market-square-objects.md) |
+| Options menu fade transition |  | normal | Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions). | [Options menu fade transition (GOLD)](ui-d2-town-view-fade.md) |
 | Player bar form for person pick dialogs |  | normal | Dialogs that let the player pick one of their own people (training, healing, attack, Razzia, grave care and others) show the player bar, a side panel with up to 32 worker slots, in place of the info panel. d2_InitPlayerBar creates it once and d2_RestoreHudAfterDialog removes it and brings the info panel back. | [Player bar form for person pick dialogs](ui-d2-player-bar-form.md) |
 | Player bar open |  | normal | GOLD: opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks. | [Player bar open (GOLD)](ui-d2-player-bar-open.md) |
 | Quick chat line overlay |  | normal | Shows the most recent chat line in a small box for 0x23a ticks after it arrived, unless the full chat console is open. | [Quick chat line overlay](ui-d2-quick-chat-overlay.md) |
@@ -123,7 +124,6 @@ stateDiagram-v2
 | Scene and element tooltip |  | normal | The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person. | [Scene and element tooltip](ui-d2-scene-tooltip.md) |
 | Selection info panel |  | normal | Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots. | [Selection info panel](ui-d2-selection-info-panel.md) |
 | Status banner text |  | normal | One line of announcement text near the bottom of the screen. Any code can set it; it is drawn every frame and erases itself after 0x15e game ticks. The tutorial uses it for lesson completion messages. | [Status banner text](ui-d2-status-banner.md) |
-| Town overview fade transition |  | normal | Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition. | [Town overview fade transition](ui-d2-town-view-fade.md) |
 | What a clicked person says |  | normal | When the player clicks a person in the street, that person says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event. | [What a clicked person says](ui-d2-person-speech-click.md) |
 | World HUD loop |  | normal | Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience; each frame handles jail, camera, chimney smoke, the build button, entering the selected building and the pending building entry flag; teardown restores cursor and bounds. | [World HUD loop (town view)](ui-d2-world-hud-loop.md) |
 
@@ -161,22 +161,22 @@ stateDiagram-v2
 | 27 | Market square object clicks | done |  | View shown | Market square object clicks has finished its step and control returns to the caller. |  |  |  |
 | 28 | View shown | to-ui-d2-market-square-objects |  | Market square object clicks | The player is in the town view or uses the HUD. |  |  |  |
 | 29 | Market square object clicks | done |  | View shown | Market square object clicks has finished its step and control returns to the caller. |  |  |  |
-| 30 | View shown | to-ui-d2-player-bar-form |  | Player bar form for person pick dialogs | The player is in the town view or uses the HUD. |  |  |  |
-| 31 | Player bar form for person pick dialogs | done |  | View shown | Player bar form for person pick dialogs has finished its step and control returns to the caller. |  |  |  |
-| 32 | View shown | to-ui-d2-player-bar-open |  | Player bar open | The player is in the town view or uses the HUD. |  |  |  |
-| 33 | Player bar open | done |  | View shown | Player bar open has finished its step and control returns to the caller. |  |  |  |
-| 34 | View shown | to-ui-d2-quick-chat-overlay |  | Quick chat line overlay | The player is in the town view or uses the HUD. |  |  |  |
-| 35 | Quick chat line overlay | done |  | View shown | Quick chat line overlay has finished its step and control returns to the caller. |  |  |  |
-| 36 | View shown | to-ui-d2-building-view-right-click |  | Right click and Enter handling in the | The player is in the town view or uses the HUD. |  |  |  |
-| 37 | Right click and Enter handling in the | done |  | View shown | Right click and Enter handling in the has finished its step and control returns to the caller. |  |  |  |
-| 38 | View shown | to-ui-d2-scene-tooltip |  | Scene and element tooltip | The player is in the town view or uses the HUD. |  |  |  |
-| 39 | Scene and element tooltip | done |  | View shown | Scene and element tooltip has finished its step and control returns to the caller. |  |  |  |
-| 40 | View shown | to-ui-d2-selection-info-panel |  | Selection info panel | The player is in the town view or uses the HUD. |  |  |  |
-| 41 | Selection info panel | done |  | View shown | Selection info panel has finished its step and control returns to the caller. |  |  |  |
-| 42 | View shown | to-ui-d2-status-banner |  | Status banner text | The player is in the town view or uses the HUD. |  |  |  |
-| 43 | Status banner text | done |  | View shown | Status banner text has finished its step and control returns to the caller. |  |  |  |
-| 44 | View shown | to-ui-d2-town-view-fade |  | Town overview fade transition | The player is in the town view or uses the HUD. |  |  |  |
-| 45 | Town overview fade transition | done |  | View shown | Town overview fade transition has finished its step and control returns to the caller. |  |  |  |
+| 30 | View shown | to-ui-d2-town-view-fade |  | Options menu fade transition | The player is in the town view or uses the HUD. |  |  |  |
+| 31 | Options menu fade transition | done |  | View shown | Options menu fade transition has finished its step and control returns to the caller. |  |  |  |
+| 32 | View shown | to-ui-d2-player-bar-form |  | Player bar form for person pick dialogs | The player is in the town view or uses the HUD. |  |  |  |
+| 33 | Player bar form for person pick dialogs | done |  | View shown | Player bar form for person pick dialogs has finished its step and control returns to the caller. |  |  |  |
+| 34 | View shown | to-ui-d2-player-bar-open |  | Player bar open | The player is in the town view or uses the HUD. |  |  |  |
+| 35 | Player bar open | done |  | View shown | Player bar open has finished its step and control returns to the caller. |  |  |  |
+| 36 | View shown | to-ui-d2-quick-chat-overlay |  | Quick chat line overlay | The player is in the town view or uses the HUD. |  |  |  |
+| 37 | Quick chat line overlay | done |  | View shown | Quick chat line overlay has finished its step and control returns to the caller. |  |  |  |
+| 38 | View shown | to-ui-d2-building-view-right-click |  | Right click and Enter handling in the | The player is in the town view or uses the HUD. |  |  |  |
+| 39 | Right click and Enter handling in the | done |  | View shown | Right click and Enter handling in the has finished its step and control returns to the caller. |  |  |  |
+| 40 | View shown | to-ui-d2-scene-tooltip |  | Scene and element tooltip | The player is in the town view or uses the HUD. |  |  |  |
+| 41 | Scene and element tooltip | done |  | View shown | Scene and element tooltip has finished its step and control returns to the caller. |  |  |  |
+| 42 | View shown | to-ui-d2-selection-info-panel |  | Selection info panel | The player is in the town view or uses the HUD. |  |  |  |
+| 43 | Selection info panel | done |  | View shown | Selection info panel has finished its step and control returns to the caller. |  |  |  |
+| 44 | View shown | to-ui-d2-status-banner |  | Status banner text | The player is in the town view or uses the HUD. |  |  |  |
+| 45 | Status banner text | done |  | View shown | Status banner text has finished its step and control returns to the caller. |  |  |  |
 | 46 | View shown | to-ui-d2-person-speech-click |  | What a clicked person says | The player is in the town view or uses the HUD. |  |  |  |
 | 47 | What a clicked person says | done |  | View shown | What a clicked person says has finished its step and control returns to the caller. |  |  |  |
 | 48 | View shown | to-ui-d2-world-hud-loop |  | World HUD loop | The player is in the town view or uses the HUD. |  |  |  |
@@ -201,6 +201,7 @@ stateDiagram-v2
 | `to-ui-d2-progress-overlay` | Loading progress overlay | The player is in the town view or uses the HUD: Loading progress overlay. |
 | `to-ui-d2-marktplatz-click-dispatch` | Market square object clicks | The player is in the town view or uses the HUD: Market square object clicks. |
 | `to-ui-d2-market-square-objects` | Market square object clicks | The player is in the town view or uses the HUD: Market square object clicks. |
+| `to-ui-d2-town-view-fade` | Options menu fade transition | The player is in the town view or uses the HUD: Options menu fade transition (GOLD). |
 | `to-ui-d2-player-bar-form` | Player bar form for person pick dialogs | The player is in the town view or uses the HUD: Player bar form for person pick dialogs. |
 | `to-ui-d2-player-bar-open` | Player bar open | The player is in the town view or uses the HUD: Player bar open (GOLD). |
 | `to-ui-d2-quick-chat-overlay` | Quick chat line overlay | The player is in the town view or uses the HUD: Quick chat line overlay. |
@@ -208,7 +209,6 @@ stateDiagram-v2
 | `to-ui-d2-scene-tooltip` | Scene and element tooltip | The player is in the town view or uses the HUD: Scene and element tooltip. |
 | `to-ui-d2-selection-info-panel` | Selection info panel | The player is in the town view or uses the HUD: Selection info panel. |
 | `to-ui-d2-status-banner` | Status banner text | The player is in the town view or uses the HUD: Status banner text. |
-| `to-ui-d2-town-view-fade` | Town overview fade transition | The player is in the town view or uses the HUD: Town overview fade transition. |
 | `to-ui-d2-person-speech-click` | What a clicked person says | The player is in the town view or uses the HUD: What a clicked person says. |
 | `to-ui-d2-world-hud-loop` | World HUD loop | The player is in the town view or uses the HUD: World HUD loop (town view). |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
@@ -232,6 +232,7 @@ stateDiagram-v2
 | `d2_UpdateProgressOverlay` | C source | RELOC | GOLDTL `0x00526bf0` | [`d2_UpdateProgressOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c) |
 | `d2_UpdateMarktplatzInteractions` | C source | RELOC | GOLD `0x0059a950` | [`d2_UpdateMarktplatzInteractions.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c) |
 | `d2_HandleMarketSquareObjects` | C source | RELOC | GOLDTL `0x005a3b30` | [`d2_HandleMarketSquareObjects.c`](../../../../src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c) |
+| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewFadeIn.c) |
 | `d2_InitPlayerBar` | C source | RELOC | GOLDTL `0x0052a0c0` | [`d2_InitPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_InitPlayerBar.c) |
 | `d2_OpenPlayerBar` | C source | RELOC | GOLD `0x00525260` | [`d2_OpenPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPlayerBar.c) |
 | `d2_UpdateQuickChatOverlay` | C source | RELOC | GOLDTL `0x00536b10` | [`d2_UpdateQuickChatOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c) |
@@ -239,7 +240,6 @@ stateDiagram-v2
 | `d2_UpdateSceneTooltip` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00590670` | [`d2_UpdateSceneTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c) |
 | `d2_UpdateSelectionPanels` | native disassembly | NEAR_MATCHING | GOLDTL `0x0052f7b0` | [`d2_UpdateSelectionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c) |
 | `d2_ShowStatusBanner` | C source | RELOC | GOLDTL `0x00533a40` | [`d2_ShowStatusBanner.c`](../../../../src/Develop/Units/d2.v1/d2_ShowStatusBanner.c) |
-| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewFadeIn.c) |
 | `d2_UpdateHoverTooltip` | native disassembly | RELOC | GOLDTL `0x00531d20` | [`d2_UpdateHoverTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c) |
 | `d2_RunWorldHudLoop` | C source | RELOC | GOLDTL `0x0059a340` | [`d2_RunWorldHudLoop.c`](../../../../src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c) |
 
@@ -255,11 +255,12 @@ stateDiagram-v2
 - [Floating stat text over a character](ui-floating-stat-text.md): Sixteen slots hold numbers that float up over a character during fights and cutscenes. A slot is filled by d3_ScheduleActionTimer, gets a text element on the first update while the character is on screen, rises by half a pixel per update, and is released after 128 updates.
 - [HUD click rectangle slots](ui-d2-hud-rect-slots.md): Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. The only allocation in the reconstruction is the 48x48 clock rectangle created with the HUD panels and freed when they are destroyed. Allocation always uses the slot numbered count + 1; freeing clears the given slot and decrements the count without checking that it was the last one.
 - [HUD visibility switch](ui-d2-hud-visible-flag.md): Shows or hides the whole world HUD at once: info panel, event bar, the row of HUD buttons, treasury label, top bar and the floor plan elements.
-- [Info panel slot (right side panel)](ui-d2-info-panel-open.md): The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions fill the slot only while it is empty, and d2_DestroySelectionPanel empties it.
+- [Info panel slot (right side panel)](ui-d2-info-panel-open.md): The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions modelled here fill the slot only while it is empty, and d2_DestroySelectionPanel empties it. d2_ShowBuildingInfoPanel and d2_ShowGebaeudeItemInfoPanel also load panel\infopanel_gebaeude into the same slot when it is empty; they are not modelled here.
 - [Inventory panel item slot](ui-d2-inventory-item-slot.md): One of six item buttons of the inventory panel. A slot binds to an item instance carried by the shown person, shows its count, greys out while a special item is in use, and is removed when the item is gone.
 - [Loading progress overlay](ui-d2-progress-overlay.md): The loading bar shown while a scene is built. The first call hides the HUD, clears the screen and creates a 400 unit gauge near the bottom. Phase 0 fills the first half, phase 1 the second. When phase 1 reaches its end the gauge is removed and the screen fades in from black.
 - [Market square object clicks](ui-d2-market-square-objects.md): Per frame handler of the market square (Marktplatz) scene. It registers the hover names of the clickable objects and opens the screen that belongs to the clicked one: seven market stall panels, the notice board, the bard poem, and in Nuernberg three contact stalls.
 - [Market square object clicks](ui-d2-marktplatz-click-dispatch.md): Per frame handler of the Marktplatz (market square) scene. It registers hover texts for the stalls, the notice board and the stand, and opens the matching panel or dialog when the player clicks one of them.
+- [Options menu fade transition (GOLD)](ui-d2-town-view-fade.md): Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
 - [Player bar form for person pick dialogs](ui-d2-player-bar-form.md): Dialogs that let the player pick one of their own people (training, healing, attack, Razzia, grave care and others) show the player bar, a side panel with up to 32 worker slots, in place of the info panel. d2_InitPlayerBar creates it once and d2_RestoreHudAfterDialog removes it and brings the info panel back.
 - [Player bar open (GOLD)](ui-d2-player-bar-open.md): GOLD: opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.
 - [Quick chat line overlay](ui-d2-quick-chat-overlay.md): Shows the most recent chat line in a small box for 0x23a ticks after it arrived, unless the full chat console is open.
@@ -267,7 +268,6 @@ stateDiagram-v2
 - [Scene and element tooltip](ui-d2-scene-tooltip.md): The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person. Leaving the hover or releasing the button destroys it.
 - [Selection info panel](ui-d2-selection-info-panel.md): Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots. On a difference, or when the dirty flag is set, the panel is destroyed and the first matching opener builds the new one.
 - [Status banner text](ui-d2-status-banner.md): One line of announcement text near the bottom of the screen. Any code can set it; it is drawn every frame and erases itself after 0x15e game ticks. The tutorial uses it for lesson completion messages.
-- [Town overview fade transition](ui-d2-town-view-fade.md): Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition. Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.
 - [What a clicked person says](ui-d2-person-speech-click.md): When the player clicks a person in the street, that person says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event. The function picks one text and hands it to the label above the character.
 - [World HUD loop (town view)](ui-d2-world-hud-loop.md): Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience; each frame handles jail, camera, chimney smoke, the build button, entering the selected building and the pending building entry flag; teardown restores cursor and bounds.
 

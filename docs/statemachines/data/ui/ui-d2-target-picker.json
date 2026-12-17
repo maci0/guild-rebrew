@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Query byte +0x14 has bit 4 set: the caller wants the overview to stay open after a pick."
+      "doc": "Query byte +0x14 has mask 4 set: the caller wants the overview to stay open after a pick."
     },
     {
       "name": "close_requested",

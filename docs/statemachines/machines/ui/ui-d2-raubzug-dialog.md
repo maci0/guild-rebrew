@@ -12,7 +12,7 @@ Modal two button dialog that sends the selected characters on a raid against a b
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Raubzug (raid) order dialog](../../svg/ui/ui-d2-raubzug-dialog.svg)
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `valid_target` | input | bool | 1 |  | The target record exists and its owner slot is not 0xffff. |
 | `action_free` | input | bool | 1 |  | he_HasNoActiveAction0x62(target) returned nonzero: no protection money action on the target has its answer field +0xb8 at 1. |
-| `selected_count` | input | int | 1 | 0..8 | Entity slots with the selected flag. |
+| `selected_count` | input | int | 1 | 0..8 | Entity slots with the selected flag, counted over all 768 slots. The packet has room for 8 ids and the loop has no cap (see notes). |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | Packet 0x75 was sent and the player lost 1 action point. |
 | `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a92, target under protection money, 2 = g_14abd04, nobody selected | Which message box the player was shown instead of, or after, the order. |
@@ -83,3 +83,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_OpenRaubzugDialog` | C source | RELOC | GOLDTL `0x0059da50` | [`d2_OpenRaubzugDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenRaubzugDialog.c) |
+
+## Notes
+
+- The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog.c:87-92 copies every selected entity without a limit. A ninth selected entity overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet.

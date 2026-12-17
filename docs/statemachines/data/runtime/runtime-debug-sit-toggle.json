@@ -41,7 +41,7 @@
         "0": "clear",
         "15": "0x0f set"
       },
-      "doc": "Byte +0x166 of the local player's slot."
+      "doc": "Byte +0x166 of the local player's slot, the public office held (0 none)."
     },
     {
       "name": "anim",
@@ -69,13 +69,13 @@
       "id": "clear",
       "label": "Marker clear",
       "value": "0",
-      "doc": "The local player's slot is not marked. The D debug key skips unmarked slots when it looks for a second participant."
+      "doc": "Byte +0x166 of the local player's slot is 0, so the player holds no public office. The D debug key always skips the local player's own slot (0x00535f54), so this byte does not change what D picks."
     },
     {
       "id": "marked",
       "label": "Marker set",
       "value": "15",
-      "doc": "The local player's slot carries the value 0x0f in byte +0x166. What the game proper uses this byte for was not established."
+      "doc": "Byte +0x166 of the local player's slot is 0x0f. The game reads this byte as the public office held (gs_StartCourtTrial.c:83 and :104 test it for offices 13 and 0x11), so the key gives the player office 0x0f; which office that is was not checked against the office names."
     }
   ],
   "transitions": [

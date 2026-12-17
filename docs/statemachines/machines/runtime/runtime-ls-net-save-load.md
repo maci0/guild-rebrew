@@ -12,7 +12,7 @@ ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 15 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Network save game load](../../svg/runtime/runtime-ls-net-save-load.svg)
 
@@ -79,7 +79,7 @@ stateDiagram-v2
 | Load entity records |  | choice | The entity records themselves are read (ls_LoadEntities). Afterwards every used slot of kind 6 (the local human player) is set back to kind 5 (computer dynasty). |  |
 | Load town data |  | choice | The data of the town is read (ls_LoadTownData). |  |
 | Load offices |  | choice | The Aemter (public offices) are read for saves of version 0x10045 or later (amt_fio_LoadAemter). |  |
-| Load scene and terrain |  | choice | The 3D scene and terrain are read unless header bit 4 says the save has none (d3_LoadSceneAndTerrain). |  |
+| Load scene and terrain |  | choice | The 3D scene and terrain are read unless header flag mask 4 says the save has none (d3_LoadSceneAndTerrain). |  |
 | Rebuild references |  | choice | Pointers between the loaded objects are rebuilt from their ids (gm_RebuildLoadedReferences). |  |
 | Save loaded |  | final | The client holds the same game state as the host. Stream and buffer are released and the function returns 1. |  |
 | Load failed |  | final | The stream is closed, the buffer freed and the function returns 0. The client cannot join the game. |  |
@@ -93,8 +93,8 @@ stateDiagram-v2
 | 2 | Waiting for the save data | pump |  | Open the buffer as a stream | The buffer exists and its fill offset has reached its size. |  |  | `ls_WaitAndLoadNetSave.c:57` |
 | 3 | Open the buffer as a stream | automatic | `fail_at == 1` | Load failed | The buffer cannot be opened as a stream, for example when its gzip header is damaged. |  | `vfs_OpenStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:59` |
 | 4 | Open the buffer as a stream | automatic |  | Check the save header | The stream is open and the header is read. |  | `vfs_OpenStream` `ls_LoadSavegameHeader` | `ls_WaitAndLoadNetSave.c:64` |
-| 5 | Check the save header | automatic | `fail_at == 2 \|\| version > 0x1005a` | Load failed | Header bit 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:66` |
-| 6 | Check the save header | automatic |  | Read global counters | The save sent by the host is the short kind and not from a newer version, so its content is read. |  |  | `ls_WaitAndLoadNetSave.c:71` |
+| 5 | Check the save header | automatic | `fail_at == 2 \|\| version > 0x1005a` | Load failed | Header flag mask 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:66` |
+| 6 | Check the save header | automatic |  | Read global counters | The save sent by the host carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5). |  |  | `ls_WaitAndLoadNetSave.c:71` |
 | 7 | Read global counters | automatic | `fail_at == 3` | Load failed | The save data ends inside the global counters. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:79` |
 | 8 | Read global counters | automatic |  | Load existing entities | The counters are in place. The sync time is set to the loaded game time; saves from version 0x10030 also carry the next cutscene id and from 0x1003d the last crime id (older saves start it at 1000000). |  |  | `ls_WaitAndLoadNetSave.c:96` |
 | 9 | Load existing entities | automatic | `fail_at == 4` | Load failed | The existing entity block cannot be read. |  | `CloseVfsStream` `m_FreeTracked` | `ls_WaitAndLoadNetSave.c:97` |
@@ -128,7 +128,7 @@ stateDiagram-v2
 | `buffer_complete` | input | bool | 0 |  | cm_LoadBuf is set and cm_LoadBufOffset has reached cm_LoadBufSize. |
 | `fail_at` | input | int | 0 | 0 = none, 1 = stream open, 2 = header flag, 3 = global counters, 4 = existing entities, 5 = building state, 6 = dynamic entities, 7 = entity records, 8 = town data, 9 = offices, 10 = scene and terrain, 11 = reference rebuild | Which step fails in this run. |
 | `version` | input | int | 65626 |  | Save version from the header (hdr[0], also ls_SaveVersion). |
-| `has_scene` | input | bool | 1 |  | Header bit 4 is clear, so the save contains scene and terrain. |
+| `has_scene` | input | bool | 1 |  | Header flag mask 4 is clear, so the save contains scene and terrain. |
 | `ret` | output | int | 0 |  | 1 when the game state was loaded. |
 
 ## Sources
@@ -140,6 +140,7 @@ stateDiagram-v2
 ## Notes
 
 - Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.
+- The return value of ls_LoadSavegameHeader is not checked (ls_WaitAndLoadNetSave.c:64). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave.c:63) and stays 0 when the header check fails.
 - The wait loop has no timeout. If the host never completes the transfer the client stays in it.
 - The reads at ls_WaitAndLoadNetSave.c:85 to ls_WaitAndLoadNetSave.c:91 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.
 - The state is the person kind byte +0x02: 5 is a computer dynasty, 6 the local human player, 7 another human player (see entity-kind-lifecycle). Which record is made kind 6 again after the load was not traced here.

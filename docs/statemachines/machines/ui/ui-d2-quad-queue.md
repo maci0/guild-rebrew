@@ -10,9 +10,9 @@ In hardware drawing mode the 2D interface queues clipped textured quads in d2_Qu
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 10 | `d2_QueuedQuadCount` |
+| fsm | 3 (Component) | 3 | 17 | `d2_QueuedQuadCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![2D textured quad queue](../../svg/ui/ui-d2-quad-queue.svg)
 
@@ -28,6 +28,13 @@ stateDiagram-v2
     s1 --> s2: queue [visible && count == 1023]
     any_state --> any_state: queue [!visible]
     s2 --> s2: queue
+    s2 --> s1: queue-auto [lock_ok && visible]
+    s2 --> s0: queue-auto [lock_ok && !visible]
+    s2 --> s2: queue-auto
+    s0 --> s1: queue-auto [visible]
+    s1 --> s1: queue-auto [visible && count ＜ 1023]
+    s1 --> s2: queue-auto [visible && count == 1023]
+    any_state --> any_state: queue-auto [!visible]
     s1 --> s0: flush [lock_ok && idx == 0]
     s2 --> s0: flush [lock_ok && idx == 0]
     s1 --> s1: flush [lock_ok && idx ＞ 0]
@@ -41,7 +48,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 empty | `0` | initial | No quad waits. |  |
 | quads queued |  | normal | Some interface images wait to be drawn. |  |
-| 0x400 full | `1024` | normal | The queue is full; further images of this frame are dropped until a flush. |  |
+| 0x400 full | `1024` | normal | The queue is full. d2_QueueClippedTexturedQuad drops further images until a flush; d2_QueueTexturedQuad and d2_QueueScaledQuad call d2_FlushQueuedQuads(0, 0, 0) first and then queue. |  |
 
 ## Transitions
 
@@ -52,17 +59,25 @@ stateDiagram-v2
 | 2 | quads queued | queue | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:141` |
 | 3 | any state | queue | `!visible` | same state | An image outside the clip rectangle is not queued. |  |  | `d2_BuildQuadVertices.c:98` |
 | 4 | 0x400 full | queue |  | 0x400 full | The image is dropped because the queue is full. |  |  | `d2_BuildQuadVertices.c:94` |
-| 5 | quads queued | flush | `lock_ok && idx == 0` | 0 empty | All queued images are drawn in runs that share a texture and the queue is emptied. | `count = 0` | `d2_BindQuadVertexBuffer` `IDirect3DDevice8::DrawPrimitive` `d2_ResetQuadDeviceState` | `0x0047c76c` |
-| 6 | 0x400 full | flush | `lock_ok && idx == 0` | 0 empty | A full queue is drawn and emptied. | `count = 0` |  | `0x0047c76c` |
-| 7 | quads queued | flush | `lock_ok && idx > 0` | quads queued | Only the quads from idx on are drawn and removed; the earlier ones stay queued. | `count = idx` |  | `0x0047c76c` |
-| 8 | any state | flush | `!lock_ok` | same state | The vertex buffer cannot be locked, so nothing is drawn and the queue keeps its quads. |  |  | `0x0047c5a1` |
-| 9 | any state | reset |  | same state | A new frame starts its draw order at the back again. | `depth = 0` | `d2_ResetQuadDeviceState` | `d2_ResetDrawState.c:10` |
+| 5 | 0x400 full | queue-auto | `lock_ok && visible` | quads queued | The full queue is drawn and emptied, then the new image becomes its first quad. | `count = 1`<br>`depth++` | `d2_FlushQueuedQuads` `d2_BuildQuadVertices` | `d2_QueueTexturedQuad.c:52` |
+| 6 | 0x400 full | queue-auto | `lock_ok && !visible` | 0 empty | The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued. | `count = 0` | `d2_FlushQueuedQuads` | `d2_QueueTexturedQuad.c:58` |
+| 7 | 0x400 full | queue-auto |  | 0x400 full | The flush could not lock the vertex buffer, so the queue stays full and the image is dropped. |  |  | `d2_QueueTexturedQuad.c:54` |
+| 8 | 0 empty | queue-auto | `visible` | quads queued | The image becomes the first queued quad. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad.c:103` |
+| 9 | quads queued | queue-auto | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad.c:103` |
+| 10 | quads queued | queue-auto | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad.c:103` |
+| 11 | any state | queue-auto | `!visible` | same state | An image outside the clip rectangle is not queued. d2_QueueScaledQuad also skips an image without data or with no size left after clipping. |  |  | `d2_QueueTexturedQuad.c:58` |
+| 12 | quads queued | flush | `lock_ok && idx == 0` | 0 empty | All queued images are drawn in runs that share a texture and the queue is emptied. | `count = 0` | `d2_BindQuadVertexBuffer` `IDirect3DDevice8::DrawPrimitive` `d2_ResetQuadDeviceState` | `0x0047c76c` |
+| 13 | 0x400 full | flush | `lock_ok && idx == 0` | 0 empty | A full queue is drawn and emptied. | `count = 0` |  | `0x0047c76c` |
+| 14 | quads queued | flush | `lock_ok && idx > 0` | quads queued | Only the quads from idx on are drawn and removed; the earlier ones stay queued. | `count = idx` |  | `0x0047c76c` |
+| 15 | any state | flush | `!lock_ok` | same state | The vertex buffer cannot be locked, so nothing is drawn and the queue keeps its quads. |  |  | `0x0047c5a1` |
+| 16 | any state | reset |  | same state | A new frame starts its draw order at the back again. | `depth = 0` | `d2_ResetQuadDeviceState` | `d2_ResetDrawState.c:10` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `queue` | d2_QueueClippedTexturedQuad() | An interface image is drawn in hardware mode. |
+| `queue-auto` | d2_QueueTexturedQuad() / d2_QueueScaledQuad() | An interface image is queued by one of the two queuers that empty a full queue themselves before they add the image. |
 | `flush` | d2_FlushQueuedQuads(idx, target, surface) | The queued images are drawn, to the screen or to a render target surface. |
 | `reset` | d2_ResetDrawState() | Start of a new 2D frame. |
 
@@ -86,4 +101,5 @@ stateDiagram-v2
 
 ## Notes
 
+- d2_QueueTexturedQuad (RELOC) and d2_QueueScaledQuad (SIZE_MISMATCH; the flush-and-retry on a full queue was checked natively at 0x0047ba4f..0x0047ba6f) are further writers of d2_QueuedQuadCount and d2_DrawDepthIndex. d2_DrawTexturedQuad and d2_DrawSurfaceQuad draw at once without queuing but also raise d2_DrawDepthIndex. d2_BuildQuadVertices always returns 1, so its failure test never skips a quad.
 - d2_FlushQueuedQuads is NEAR_MATCHING. Native code was checked for the count read at 0x0047c579, the early return without reset when Lock fails (0x0047c5a1), the store of idx into d2_QueuedQuadCount (0x00772604) at 0x0047c76c and the d2_ResetQuadDeviceState call at 0x0047c794.

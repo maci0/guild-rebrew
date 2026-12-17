@@ -12,7 +12,7 @@ The game client's single TCP connection to the game server. nt_ConnectTcp opens 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 3 | 11 | `nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client TCP connection to the server](../../svg/network/net-client-connection.svg)
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 - [Client command receive (nt_Recv)](net-client-recv.md): Reads one command from the server into the buffer the command layer provides. The first 3 bytes give type and total length, then the rest is read. A complete command is checked against the expected sequence number, counted in the statistics and handed over by clearing nt_RecvBuffer.
 - [Client command send (nt_FlushSend)](net-client-send.md): Sends the command that nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next one.
-- [Client packet statistics counters](net-packet-stats.md): Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and updated for each complete command. nt_FormatPacketStats turns them into text.
+- [Client packet statistics counters](net-packet-stats.md): Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and again at every round start, and updated for each complete command. main_RundenBeginn formats them with nt_FormatPacketStats just before clearing them, so each set covers one round.
 - [nt_ConnectTcp connect sequence](net-connect-tcp.md): Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.
 
 ## Notes

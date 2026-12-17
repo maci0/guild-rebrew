@@ -12,7 +12,7 @@ Modal overview with seven office building buttons (form of d2_OpenTargetPicker w
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Amt (office) chamber overview menu](../../svg/ui/ui-d2-amt-chamber-menu.svg)
 
@@ -37,14 +37,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Overview open |  | normal | The player sees a picture of seven office buildings of the town and clicks one to look inside. |  |
-| Callback dialog |  | normal | d2_RunAmtCandidatesMenu passes d2_RunAmtCandidatesDialog, d2_OpenTagesordnungDialog passes d2_RunTagesordnungDialog. | [Amt (office) candidates dialog](ui-d2-amt-candidates-dialog.md) |
+| Callback dialog |  | normal | d2_RunAmtCandidatesMenu and d2_ShowAmtInfo pass d2_RunAmtCandidatesDialog, d2_OpenTagesordnungDialog passes d2_RunTagesordnungDialog, d2_RunAmtChamberMenuEntry passes d2_RunAmtChamberDialog, d2_RunHighOfficePrivilegeDialog passes d2_RunOfficeDiscordDialog or d2_RunOfficeFeudDialog. | [Amt (office) candidates dialog](ui-d2-amt-candidates-dialog.md) |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Overview open | The player opens the office overview, for example to see candidates or the Tagesordnung (agenda). |  | `d2_LoadForm` `d2_AddElementToWindow` `d2_ShowCenteredText` | `d2_RunAmtChamberMenu.c:47` |
+| 0 | Not running | enter |  | Overview open | The player opens the office overview, for example to see candidates or the Tagesordnung (agenda). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_SetOverlayAnimation` | `d2_RunAmtChamberMenu.c:47` |
 | 1 | Overview open | office-button | `has_callback && (sel != 0 \|\| enable_first)` | Callback dialog | The player clicks an office building. The overview is hidden and the caller's dialog for that office group opens. | `office = sel == 0 ? 8 : sel == 1 ? 6 : sel == 2 ? 4 : sel == 3 ? 5 : sel == 4 ? 1 : sel == 5 ? 2 : 3` | `d2_SetFormVisibility` | `d2_RunAmtChamberMenu.c:110` |
 | 2 | Callback dialog | callback-returned |  | Overview open | The office dialog closed. The overview is shown again so another building can be chosen. |  | `d2_SetFormVisibility` | `d2_RunAmtChamberMenu.c:113` |
 | 3 | Overview open | right-click |  | Overview open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtChamberMenu.c:99` |
@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). Both callers in this slice pass 1.
+- Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog, d2_ShowAmtInfo and d2_RunAmtChamberMenuEntry pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:58-61). The title text is the second argument, or text 0xa2 when it is 0 (line 50).
 - d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu.c:10) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog.c:10) call d3_EndCameraAndUiMode after the menu returns.
 - The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state.

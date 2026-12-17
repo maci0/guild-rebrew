@@ -12,7 +12,7 @@ One run of the multimedia timer callback. A busy flag drops overlapping ticks. A
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 9 | `tb_TimerInCallback` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Time base tick](../../svg/runtime/runtime-tb-timer-tick.svg)
 

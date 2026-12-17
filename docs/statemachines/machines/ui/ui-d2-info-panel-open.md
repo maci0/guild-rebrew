@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-info-panel-open.json`](../../data/ui/ui-d2-info-p
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions fill the slot only while it is empty, and d2_DestroySelectionPanel empties it.
+The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the form shown there or -1. Three open functions modelled here fill the slot only while it is empty, and d2_DestroySelectionPanel empties it. d2_ShowBuildingInfoPanel and d2_ShowGebaeudeItemInfoPanel also load panel\infopanel_gebaeude into the same slot when it is empty; they are not modelled here.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-info-panel-open)
 
@@ -12,7 +12,7 @@ The right edge of the HUD has one info panel slot. d2_InfoPanelFormId holds the 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 5 | 22 | `d2_InfoPanelFormId` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Info panel slot (right side panel)](../../svg/ui/ui-d2-info-panel-open.svg)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | 0 | No panel | open-building | `!interior && !visiting` | Standard panel | The player is on the town map and in no building. The standard panel with the build button and the picker button appears. |  | `d2_LoadForm` `d2_CreateWindowTextButton` | `d2_OpenBuildingInfoPanel.c:57` |
 | 1 | No panel | open-building | `interior && own_building` | Gebaeude (building) panel | The player is inside one of their own buildings. The panel shows owner, building name, picture and a mood gauge. Building type 0x1e gets a planting button, others the picker button. |  | `gm_GetEntityMood` `d2_LoadForm` `io_AppendText` `d2_AddWindowValueGauge` `d2_CreateWindowTextButton` | `d2_OpenBuildingInfoPanel.c:67` |
 | 2 | No panel | open-building |  | No panel | The player visits a foreign building or one without interior data. No panel is shown. |  |  | `d2_OpenBuildingInfoPanel.c:55` |
-| 3 | No panel | open-person |  | Personen (person) panel | The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count. |  | `d2_LoadForm` `gm_GetEntityRelation` `d2_AddWindowValueGauge` `d2_AddElementToWindow` | `d2_OpenPersonInfoPanel.c:135` |
+| 3 | No panel | open-person |  | Personen (person) panel | The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count. |  | `d2_LoadForm` `gm_GetEntityRelation` `gm_GetEntityHealthRatio` `d2_AddWindowValueGauge` `d2_AddElementToWindow` | `d2_OpenPersonInfoPanel.c:135` |
 | 4 | No panel | open-transporter | `has_parent` | Transporter (cart) panel | The player selected a cart. The panel shows its owner, type picture and a condition gauge. The owner also gets a trade route button. |  | `gm_ResolveParentEntity` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_CreateWindowTextButton` | `d2_OpenTransporterInfoPanel.c:68` |
 | 5 | No panel | open-transporter |  | No panel | The cart has no owning building record, so no panel is shown. |  |  | `d2_OpenTransporterInfoPanel.c:67` |
 | 6 | Standard panel | open-building |  | Standard panel | A panel is already on screen (the outdoor build panel), so the request is ignored. |  |  | `d2_OpenBuildingInfoPanel.c:50` |

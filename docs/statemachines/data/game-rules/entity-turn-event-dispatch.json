@@ -44,7 +44,7 @@
       "init": 8,
       "min": 0,
       "max": 64,
-      "doc": "First dword of gm_GameTime. Events are ignored while it is below 8."
+      "doc": "First dword of gm_GameTime, the round counter (gm_GetSeason takes it modulo 4, so one round is one season). Events are ignored while it is below 8, the first two years."
     },
     {
       "name": "msg_null",
@@ -146,7 +146,7 @@
       "id": "gate",
       "label": "Check time, message and entity",
       "kind": "choice",
-      "doc": "Decides whether the event may happen at all: the game must be past its opening days and the person must exist and be eligible."
+      "doc": "Decides whether the event may happen at all: the game must be past its first 8 rounds and the person must exist and be present."
     },
     {
       "id": "handler-low",
@@ -223,7 +223,7 @@
         "ret = 0"
       ],
       "returns": "0",
-      "doc": "Grace period: no random events strike while the game clock value is below 8, so the event is silently dropped.",
+      "doc": "Grace period: no random events strike during the first 8 rounds (two years), so the event is silently dropped.",
       "src": "gm_entity_turn_events.c:35"
     },
     {

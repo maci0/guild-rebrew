@@ -12,7 +12,7 @@ Moves one UI control to a new position and clips it to the screen. What else mus
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 6 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Control move by kind](../../svg/ui/ui-d2-position-control.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | At rest |  | initial | The control sits at its old position. |  |
-| Position and clip set |  | choice | The control has its new x and y and its clip rectangle is cut at the screen edges. |  |
+| Position and clip set |  | choice | The control has its new x and y. A window (kind 0x40) clips to its own rectangle, every other kind to the whole screen; when the control has a parent rectangle the clip is then cut to it and to the screen edges. |  |
 | Animation follows |  | final | Kind 4: the animation slot of the control gets the same screen position, so the moving picture stays on its control. |  |
 | Window and children moved |  | final | Kind 0x40: the window record moves and every child control is moved by the same offset through a recursive call. |  |
 | Input field follows |  | final | Kind 0x41: the input field record gets the new x and the control's y. |  |
@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | At rest | move |  | Position and clip set | The control gets its new position. Its clip rectangle is kept inside the viewport. |  |  | `d2_PositionControl.c:105` |
+| 0 | At rest | move |  | Position and clip set | The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle. |  |  | `d2_PositionControl.c:105` |
 | 1 | Position and clip set | automatic | `kind == 4` | Animation follows | The control shows an animation, so the animation slot is told where to draw. |  |  | `d2_PositionControl.c:106` |
 | 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl.c:110` |
 | 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl.c:129` |

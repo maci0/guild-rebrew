@@ -5,7 +5,7 @@
   "parent": "map-game-rules-people",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "In the hourly character update gm_UpdateEntityAgingAndTraining lets non player craftsmen rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+  "summary": "In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
   "sources": [
     {
       "function": "gm_UpdateEntityAgingAndTraining",
@@ -90,7 +90,7 @@
       "id": "check",
       "label": "Ready for the exam?",
       "kind": "choice",
-      "doc": "Only AI characters with a trade, finished training and no running exam qualify."
+      "doc": "Only non dynasty characters with a trade, finished training, no running exam and no negative action points qualify."
     },
     {
       "id": "started",
@@ -120,8 +120,11 @@
       "from": "check",
       "to": "idle",
       "guard": "kind == 6 || kind == 7 || kind >= 10",
-      "doc": "Human players take the exam by their own choice, and non person kinds are skipped.",
-      "src": "gm_UpdateEntityAgingAndTraining.c:111"
+      "doc": "Dynasty characters (kind 6 and 7) are not promoted here and kinds 10 and above are skipped; kinds 6 and 7 only get field +0x174 set.",
+      "src": "gm_UpdateEntityAgingAndTraining.c:111",
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ]
     },
     {
       "from": "check",

@@ -24,7 +24,7 @@
       "init": 3,
       "min": 0,
       "max": 64,
-      "doc": "Category 7 buildings with an owner and bit 1 of +0x5a clear."
+      "doc": "Category 7 buildings with an owner and mask 1 of +0x5a clear. The scan stops once 16 candidates are collected."
     },
     {
       "name": "candidates",

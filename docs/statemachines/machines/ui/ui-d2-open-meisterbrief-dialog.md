@@ -12,7 +12,7 @@ Entry point for the master craftsman certificate (Meisterbrief) of a workshop ow
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 11 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterbrief dialog dispatch](../../svg/ui/ui-d2-open-meisterbrief-dialog.svg)
 

@@ -159,7 +159,7 @@
         "m_alloc",
         "d2_AddElementToWindow"
       ],
-      "doc": "The record is filled, a kind 0x40 control is allocated for it, child storage is reserved and optional icons (flag 8, flag 0x20) and text storage (flag 0x10) are added. The return value is the id of that control.",
+      "doc": "The record is filled, a kind 0x40 control is allocated for it, child storage is reserved and optional icons (flag 8, flag 0x20) and text storage (flag 0x10) are added. The window becomes the current window and the return value is its record index (the control id is kept in record +0x27c).",
       "src": "0x0046eb0d"
     },
     {
@@ -171,9 +171,9 @@
       ],
       "calls": [
         "d2_DestroyElement",
-        "d2_DestroyElementWindow"
+        "d2_DestroyWindow"
       ],
-      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyGuiElement.c:74 in GOLD).",
+      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:48 calls d2_DestroyWindow; GOLD d2_DestroyGuiElement.c:75 calls d2_DestroyElementWindow).",
       "src": "d2_CloseWindow.c:32"
     },
     {

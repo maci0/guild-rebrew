@@ -12,7 +12,7 @@ vfs_MountPath decides what a path is. A name with an archive extension is opened
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 3 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mount of one path](../../svg/runtime/runtime-vfs-mount-path.svg)
 

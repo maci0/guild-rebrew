@@ -5,7 +5,7 @@
   "parent": "round-update",
   "subsystem": "game-rules",
   "kind": "fsm",
-  "summary": "The shown city population moves toward a target. gm_UpdateCityStats (and its Gold add on twin gm_UpdateEconomyStats in the round update) sets the target from the city statistics; gm_StepCityPopulation moves the population along a slope during the day hours.",
+  "summary": "The shown city population moves toward a target. In the round update gm_UpdateEconomyStats sets the target from the occupancy statistics and sends target, population and slope to all clients (cm_ExUpdateCityEconomy, gm_UpdateCityEconomyStats); gm_StepCityPopulation moves the population along the slope during the day hours.",
   "stateVar": "gm_CityPopulation, gm_TargetCityPopulation",
   "sources": [
     {
@@ -45,7 +45,7 @@
       "init": 1000,
       "min": 0,
       "max": 100000,
-      "doc": "(1 + change ratio from gm_GetCityStatsSummary) * previous population."
+      "doc": "Population figure (field +0x14) returned by gm_CollectOccupancyStats in gm_UpdateEconomyStats."
     },
     {
       "name": "minutes",
@@ -54,7 +54,7 @@
       "init": 10,
       "min": 0,
       "max": 1440,
-      "doc": "Game minutes since the last population step."
+      "doc": "Game minutes since gm_LastCityPopTime, which is reset by every statistics pass and by every step that moved the population. Minutes at night are not discarded, so the first day step adds them all."
     },
     {
       "name": "hour",
@@ -90,8 +90,8 @@
   "events": [
     {
       "id": "stats",
-      "label": "gm_UpdateCityStats()",
-      "doc": "The city statistics are recomputed, once per round."
+      "label": "gm_UpdateEconomyStats()",
+      "doc": "The city statistics are recomputed in the round update (gm_RunRoundUpdate) and once at game start (gm_InitStartingEntitiesAndRelations); every client then copies the result through cm_ExUpdateCityEconomy."
     },
     {
       "id": "tick",
@@ -120,11 +120,15 @@
       "event": "stats",
       "actions": [
         "target = projected",
-        "population = projected * 3 / 4",
+        "population = projected * 95 / 100",
         "slope1000 = (target - population) * 734 / 1000"
       ],
-      "doc": "First statistics pass: the target is the projection and the city starts at three quarters of it, so it visibly grows in the first year.",
-      "src": "gm_UpdateCityStats.c:36"
+      "doc": "First statistics pass: the target is the statistics figure and the city starts at 95 percent of it.",
+      "src": "0x004fb3c9",
+      "calls": [
+        "gm_CollectOccupancyStats",
+        "cm_RequestUpdateEconomyStats"
+      ]
     },
     {
       "from": "drift",
@@ -134,8 +138,12 @@
         "target += (projected - target) / 2",
         "slope1000 = (target - population) * 734 / 1000"
       ],
-      "doc": "Later passes move the target only half way to the new projection, which smooths jumps. The slope is set so the gap closes over about 1363 game minutes.",
-      "src": "gm_UpdateCityStats.c:42"
+      "doc": "Later passes move the target only half way to the new figure, which smooths jumps. The slope is set so the gap closes over about 1363 game minutes; it is not recomputed before the next pass, so the population can overshoot the target.",
+      "src": "0x004fb3e1",
+      "calls": [
+        "gm_CollectOccupancyStats",
+        "cm_RequestUpdateEconomyStats"
+      ]
     },
     {
       "from": "drift",
@@ -153,7 +161,7 @@
       "from": "drift",
       "to": "drift",
       "event": "tick",
-      "doc": "At night, or when no time has passed, the population stands still.",
+      "doc": "At night, or without a target, the population stands still. When minutes have passed the clock mark is left unchanged, so the night minutes are applied at the first step after 6:59; with no minutes passed the mark is refreshed.",
       "src": "gm_StepCityPopulation.c:32"
     },
     {
@@ -165,7 +173,8 @@
     }
   ],
   "notes": [
-    "gm_UpdateEconomyStats (GoldTL 0x004fb390, NEAR_MATCHING) and gm_UpdateCityEconomyStats (GoldTL 0x004fb4e0, SIZE_MISMATCH) were checked against native code: with population 0 they set target = stat and population = stat * 0.95, otherwise target += (stat - target) * 0.5. They write the same globals (GoldTL 0x00773d4c and 0x00773d50). The 0.95 start factor differs from the 0.75 in gm_UpdateCityStats.",
+    "gm_UpdateEconomyStats (GoldTL 0x004fb390, NEAR_MATCHING) was checked against native code: with population 0 it sets target = stat and population = stat * 0.95, otherwise target += (stat - target) * 0.5. gm_UpdateCityEconomyStats (GoldTL 0x004fb4e0, SIZE_MISMATCH) copies target, population, slope and the clock mark from the command packet.",
+    "gm_UpdateCityStats (GoldTL 0x004fb2c0) has no references in the GoldTL program (rebrew binary xrefs finds none), so its 0.75 start factor and ratio based projection never run.",
     "The constant 0.0007336182331406322 is the slope factor per game minute.",
     "Integer arithmetic stands in for the floats of the game."
   ]

@@ -4,15 +4,15 @@ Generated from [`data/runtime/runtime-sbs-bank-edits.json`](../../data/runtime/r
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md) / [Sound sample bank compile](runtime-sbs-compile.md)
 
-The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. No game code outside the sbs_ functions calls these editor entry points.
+The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySB), and nothing in src/Develop calls sb_ShutdownAudio.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-sbs-bank-edits)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 3 | 14 | `sbs_BankManager, sbs_BankCount` |
+| lifecycle | 3 (Component) | 3 | 18 | `sbs_BankManager, sbs_BankCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sample bank description and unsaved edit counter](../../svg/runtime/runtime-sbs-bank-edits.svg)
 
@@ -21,10 +21,15 @@ stateDiagram-v2
     state "No bank" as s0
     state "Bank, saved" as s1
     state "Bank, unsaved edits" as s2
+    state "any state" as any_state
     [*] --> s0
     s0 --> s2: create [alloc_ok]
     s0 --> s0: create [!alloc_ok]
     s1 --> s2: create [alloc_ok]
+    s1 --> s0: create
+    s2 --> s0: create [!alloc_ok]
+    s0 --> s1: load [alloc_ok]
+    any_state --> any_state: load
     s2 --> s2: create [alloc_ok]
     s1 --> s2: edit
     s2 --> s2: edit
@@ -53,17 +58,21 @@ stateDiagram-v2
 | 0 | No bank | create | `alloc_ok` | Bank, unsaved edits | A new root set record is allocated and named. The creation itself counts as an unsaved edit. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB.c:41` |
 | 1 | No bank | create | `!alloc_ok` | No bank | Without memory for the root record (or without a name) no bank exists. | `ret = -1` |  | `sbs_CreateSB.c:45` |
 | 2 | Bank, saved | create | `alloc_ok` | Bank, unsaved edits | Creating a bank first destroys the current one, then starts a new one. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB.c:14` |
-| 3 | Bank, unsaved edits | create | `alloc_ok` | Bank, unsaved edits | Unsaved edits of the old bank are dropped without a warning and the new bank starts at one edit. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB.c:14` |
-| 4 | Bank, saved | edit |  | Bank, unsaved edits | The first edit after a save marks the bank as changed. | `count++`<br>`ret = 0` |  | `sbs_set_rename.c:14` |
-| 5 | Bank, unsaved edits | edit |  | Bank, unsaved edits | Each further edit raises the counter. | `count++`<br>`ret = 0` |  | `sbs_set_rename.c:31` |
-| 6 | No bank | edit |  | No bank | Edits without a bank fail. | `ret = -1` |  | `sbs_set_rename.c:17` |
-| 7 | Bank, unsaved edits | write | `alloc_ok` | Bank, saved | The root samples and every variation set are written as text, blanks in names replaced by '~', and the edit counter returns to 0. | `count = 0`<br>`ret = 0` | `fopen` `fprintf` `fclose` | `sbs_WriteSampleBank.c:49` |
-| 8 | Bank, saved | write | `alloc_ok` | Bank, saved | Writing an unchanged bank writes the same file again. | `ret = 0` |  | `sbs_WriteSampleBank.c:49` |
-| 9 | Bank, unsaved edits | write | `!alloc_ok` | Bank, unsaved edits | When the file cannot be opened the counter keeps the unsaved edits. | `ret = -1` |  | `sbs_WriteSampleBank.c:52` |
-| 10 | No bank | write |  | No bank | Without a bank nothing is written. | `ret = -1` |  | `sbs_WriteSampleBank.c:52` |
-| 11 | Bank, saved | destroy |  | No bank | All set and sample records and the root record are freed. | `count = 0`<br>`ret = 0` | `sbs_FreeSampleBank` `sbs_UnloadSoundBanks` `m_FreeTracked` | `sbs_DestroySB.c:16` |
-| 12 | Bank, unsaved edits | destroy |  | No bank | Unsaved edits are discarded with the bank. | `count = 0`<br>`ret = 0` | `sbs_FreeSampleBank` `sbs_UnloadSoundBanks` `m_FreeTracked` | `sbs_DestroySB.c:17` |
-| 13 | No bank | destroy |  | No bank | Destroying without a bank fails. | `ret = -1` |  | `sbs_DestroySB.c:20` |
+| 3 | Bank, saved | create |  | No bank | The old bank is destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left. | `count = 0`<br>`ret = -1` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB.c:45` |
+| 4 | Bank, unsaved edits | create | `!alloc_ok` | No bank | The old bank and its unsaved edits are destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left. | `count = 0`<br>`ret = -1` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB.c:45` |
+| 5 | No bank | load | `alloc_ok` | Bank, saved | The sample list file is read into a new bank description. Loading never touches the edit counter, so the bank starts without unsaved edits. | `ret = 0` | `fopen` `m_alloc` `sbs_GetFileSize` | `0x00424e2e` |
+| 6 | any state | load |  | same state | A bank is already in memory, the file does not open or the root record cannot be allocated: nothing is loaded and the call returns -1. | `ret = -1` |  | `0x00424df9` |
+| 7 | Bank, unsaved edits | create | `alloc_ok` | Bank, unsaved edits | Unsaved edits of the old bank are dropped without a warning and the new bank starts at one edit. | `count = 1`<br>`ret = 0` | `sbs_DestroySB` `m_alloc` | `sbs_CreateSB.c:14` |
+| 8 | Bank, saved | edit |  | Bank, unsaved edits | The first edit after a save marks the bank as changed. | `count++`<br>`ret = 0` |  | `sbs_set_rename.c:14` |
+| 9 | Bank, unsaved edits | edit |  | Bank, unsaved edits | Each further edit raises the counter. | `count++`<br>`ret = 0` |  | `sbs_set_rename.c:31` |
+| 10 | No bank | edit |  | No bank | Edits without a bank fail. | `ret = -1` |  | `sbs_set_rename.c:17` |
+| 11 | Bank, unsaved edits | write | `alloc_ok` | Bank, saved | The root samples and every variation set are written as text, blanks in names replaced by '~', and the edit counter returns to 0. | `count = 0`<br>`ret = 0` | `fopen` `fprintf` `fclose` | `sbs_WriteSampleBank.c:49` |
+| 12 | Bank, saved | write | `alloc_ok` | Bank, saved | Writing an unchanged bank writes the same file again. | `ret = 0` |  | `sbs_WriteSampleBank.c:49` |
+| 13 | Bank, unsaved edits | write | `!alloc_ok` | Bank, unsaved edits | When the file cannot be opened the counter keeps the unsaved edits. | `ret = -1` |  | `sbs_WriteSampleBank.c:52` |
+| 14 | No bank | write |  | No bank | Without a bank nothing is written. | `ret = -1` |  | `sbs_WriteSampleBank.c:52` |
+| 15 | Bank, saved | destroy |  | No bank | All set and sample records and the root record are freed. | `count = 0`<br>`ret = 0` | `sbs_FreeSampleBank` `sbs_UnloadSoundBanks` `m_FreeTracked` | `sbs_DestroySB.c:16` |
+| 16 | Bank, unsaved edits | destroy |  | No bank | Unsaved edits are discarded with the bank. | `count = 0`<br>`ret = 0` | `sbs_FreeSampleBank` `sbs_UnloadSoundBanks` `m_FreeTracked` | `sbs_DestroySB.c:17` |
+| 17 | No bank | destroy |  | No bank | Destroying without a bank fails. | `ret = -1` |  | `sbs_DestroySB.c:20` |
 
 ## Events
 
@@ -72,6 +81,7 @@ stateDiagram-v2
 | `create` | sbs_CreateSB(name) | Start a new, empty bank description with the given root set name. |
 | `edit` | add, remove or rename | Any successful edit: sbs_AddSample, sbs_AddSampleToSet, sbs_CreateSet, sbs_RemoveSetSamples, sbs_FreeSampleBank, sbs_UnloadSoundBanks, sbs_RenameCurrentSet or sbs_RenameNamedSet. |
 | `write` | sbs_WriteSampleBank(path) | Write the bank description as a text file. |
+| `load` | sbs_LoadSampleBanks(path, suffix) | Read a bank description from a sample list text file. |
 | `destroy` | sbs_DestroySB() | Free every sample and set record and the root record. |
 
 ## Variables
@@ -93,9 +103,10 @@ stateDiagram-v2
 | `sbs_GetSBCount` | C source | RELOC | GOLDTL `0x00425850` | [`sbs_GetSBCount.c`](../../../../src/Develop/Units/Msx/sbs_GetSBCount.c) |
 | `sbs_AddSample` | C source | RELOC | GOLDTL `0x00424420` | [`sbs_AddSample.c`](../../../../src/Develop/Units/m_alloc/sbs_AddSample.c) |
 | `sbs_CreateSet` | C source | RELOC | GOLDTL `0x00423e10` | [`sbs_CreateSet.c`](../../../../src/Develop/Units/m_alloc/sbs_CreateSet.c) |
+| `sbs_LoadSampleBanks` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00424de0` | [`sbs_LoadSampleBanks.c`](../../../../src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c) |
 
 ## Notes
 
 - sbs_FreeSampleBank (SIZE_MISMATCH) and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.
-- sbs_LoadSampleBanks (SIZE_MISMATCH, 0x00424de0) also allocates sbs_BankManager from a text file. Its effect on sbs_BankCount was not verified from native code.
+- sbs_LoadSampleBanks (SIZE_MISMATCH) was read from GOLDTL 0x00424de0: it returns -1 at once when sbs_BankManager is set (0x00424df9), opens the file, allocates the root record and parses it. It never reads or writes sbs_BankCount (0x006b7d6c). Its parse failure paths after the root allocation were not modelled. Nothing in src/Develop calls it.
 - The edit event merges the success paths of several edit functions; each of them returns -1 without raising the counter when the named set or sample is missing.

@@ -12,7 +12,7 @@ GOLD edition only. main_InitGraphicsAndUi asks DirectDraw which of the three sup
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GOLD resolution fallback](../../svg/runtime/runtime-gold-resolution-fallback.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not chosen | init |  | Ask DirectDraw for modes | Before the window is sized the game checks what the display can do. | `chosen = -1`<br>`ret = 0` | `dd_EnumerateDisplayModes` | `0x00531cb0` |
+| 0 | Not chosen | init |  | Ask DirectDraw for modes | Before the window is sized the game checks what the display can do. | `chosen = -1`<br>`ret = 0` | `io_LoadIniSettings` `dd_EnumerateDisplayModes` | `0x00531cb0` |
 | 1 | Ask DirectDraw for modes | automatic | `!enum_ok` | No usable mode | DirectDraw could not be created, so no mode list exists. |  |  | `0x00531d7d` |
 | 2 | Ask DirectDraw for modes | automatic | `!has800 && !has1024 && !has1152` | No usable mode | None of the three supported sizes is available. |  |  | `0x00531d9d` |
 | 3 | Ask DirectDraw for modes | automatic |  | Pick a resolution | At least one supported size exists. |  |  | `0x00531d9d` |

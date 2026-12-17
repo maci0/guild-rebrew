@@ -12,7 +12,7 @@ Lists up to three active draw slots (recipes) with four essence bars each, selec
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemy recipe order dialog](../../svg/ui/ui-d2-alchemy-dialog.svg)
 

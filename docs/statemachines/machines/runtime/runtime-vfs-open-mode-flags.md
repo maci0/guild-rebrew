@@ -12,7 +12,7 @@ vfs_Tfopen reads its mode string one letter at a time, ignoring case and unknown
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Open mode letters](../../svg/runtime/runtime-vfs-open-mode-flags.svg)
 
@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `binary` | output | bool | 1 |  | Binary access. Stored in bit 1 of the stream mode byte. |
-| `packed` | output | bool | 1 |  | gzip layer in use. Stored in bit 3 of the stream mode byte. |
-| `read` | output | bool | 1 |  | Direction. Stored in bit 0 of the stream mode byte. |
+| `binary` | output | bool | 1 |  | Binary access. Stored as mask 2 of the stream mode byte (+0x13c). |
+| `packed` | output | bool | 1 |  | gzip layer in use. Stored as mask 8 of the stream mode byte (+0x13c). |
+| `read` | output | bool | 1 |  | Direction. Stored as mask 1 of the stream mode byte (+0x13c). |
 
 ## Sources
 

@@ -28,6 +28,13 @@
       "module": "GOLDTL",
       "va": "0x00514a20",
       "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "function": "cm_ExSysMessage",
+      "module": "GOLDTL",
+      "va": "0x004c9550",
+      "basis": "native"
     }
   ],
   "variables": [
@@ -86,7 +93,7 @@
     {
       "id": "role-known",
       "label": "Role known",
-      "doc": "Bit 1 set: this client is the host and uploads the savegame. Bit 2 set: it is a joining client. The host value 9 also sets bit 8."
+      "doc": "Mask 1 set: this client is the host and uploads the savegame. Mask 2 set: it is a joining client. The host value 9 also sets mask 8, so the host starts as the client that runs the shared world simulation."
     },
     {
       "id": "go",
@@ -157,7 +164,7 @@
         "flags = (flags & 0xffffffef) | 8"
       ],
       "doc": "This client is first in the server's list for the new round and gets bit 8.",
-      "src": "command.c:5680"
+      "src": "0x004c95dc"
     },
     {
       "from": "go",
@@ -167,7 +174,7 @@
         "flags = (flags & 0xfffffff7) | 0x10"
       ],
       "doc": "Another client is first. This client gets bit 0x10 instead of bit 8.",
-      "src": "command.c:5683"
+      "src": "0x004c95f3"
     },
     {
       "from": "go",
@@ -177,7 +184,7 @@
         "flags = 0"
       ],
       "doc": "A new network start clears all bits.",
-      "src": "ls_StartNetworkGame.c:145"
+      "src": "ls_StartNetworkGame.c:83"
     },
     {
       "from": "role-known",
@@ -187,7 +194,7 @@
         "flags = 0"
       ],
       "doc": "A new network start clears all bits.",
-      "src": "ls_StartNetworkGame.c:145"
+      "src": "ls_StartNetworkGame.c:83"
     },
     {
       "from": "cleared",

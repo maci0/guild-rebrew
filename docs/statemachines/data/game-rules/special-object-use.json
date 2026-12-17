@@ -86,7 +86,7 @@
         "0": "effect declined",
         "1": "used"
       },
-      "doc": "Return value of gm_UseSpecialObject. -1 to -3 all mean a missing argument."
+      "doc": "Return value of gm_UseSpecialObject. -1 to -3 all mean a missing argument; after a successful effect it is the handler's own nonzero return value, modelled as 1."
     }
   ],
   "events": [
@@ -171,7 +171,7 @@
       "from": "check",
       "to": "effect",
       "src": "gm_UseSpecialObject.c:72",
-      "doc": "The use is allowed. For object 0x175 the result text is shown only on a roll of 0.66 or more."
+      "doc": "The use is allowed. Request field +0xc (show result text) is set to 1, except for object 0x175, where it is 1 only on a roll of 0.66 or more."
     },
     {
       "from": "effect",
@@ -181,7 +181,7 @@
         "ret = 1"
       ],
       "src": "gm_UseSpecialObject.c:73",
-      "doc": "The effect handler succeeded, or the entry has no handler and counts as used."
+      "doc": "The effect handler returned nonzero, or the entry has no handler and counts as used (return value 1); gm_UseSpecialObject returns the handler's value."
     },
     {
       "from": "effect",
@@ -228,7 +228,7 @@
   ],
   "notes": [
     "The effect handlers are listed per object id in gm_SpecialObjectOffers (offer_tables.c). Their coverage rows point to this machine.",
-    "The player's result text is shown only when the user is kind 6 and the handler did not set cmd->done; handlers that show their own dialog set it.",
+    "The player's result dialog d2_ShowUseObjDialog opens only when the user is kind 6 and the handler did not set cmd->done; handlers that show their own dialog set it. With field +0xc at 0 (object 0x175 after a failed roll) the dialog still opens, but text 0xfe8 is not formatted into its buffer, so it shows whatever the uninitialised stack buffer holds.",
     "Flags written by the entry (cm_RequestChangeBits on +0x1ec) are the same bits tested as blocked on the next use."
   ]
 }

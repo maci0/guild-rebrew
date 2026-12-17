@@ -5,7 +5,7 @@
   "parent": "map-ui-session",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or leave to the game loop. Each choice sends system message 10 and waits for the command.",
+  "summary": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_RunGameLoop). Each choice sends system message 10 and waits for the command.",
   "sources": [
     {
       "function": "d2_RunActiveHistoryMissionDialog",
@@ -36,7 +36,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "The player took the third choice and leaves to the game loop."
+      "doc": "The player took the third choice, which ends the game loop."
     },
     {
       "name": "outcome",
@@ -137,6 +137,7 @@
       "calls": [
         "gm_AllocRandomMissionJob",
         "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
       "doc": "The player takes a follow up mission. A random mission job is created, the server is told and the game waits for the reply.",
@@ -151,6 +152,7 @@
       ],
       "calls": [
         "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
       "doc": "The player continues without a mission. The selected mission is cleared, the server is told and the game waits for the reply.",
@@ -166,6 +168,7 @@
       ],
       "calls": [
         "cm_RequestSysMessage",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
       "doc": "The player ends the session. The selected mission is cleared, the server is told with the end flag set and the game waits for the reply.",
@@ -206,7 +209,7 @@
         "main_ExitToGameLoop",
         "sb_ReleaseSampleBank"
       ],
-      "doc": "The player chose to leave. The game exits to the main game loop and the mission voice samples are freed.",
+      "doc": "The player chose to leave. main_ExitToGameLoop sets main_ExitGameLoopFlag so the game loop ends, and the mission voice samples are freed.",
       "src": "d2_RunActiveHistoryMissionDialog.c:122"
     },
     {

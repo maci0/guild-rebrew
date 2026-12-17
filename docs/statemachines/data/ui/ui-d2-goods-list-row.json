@@ -33,10 +33,10 @@
     },
     {
       "name": "ent",
-      "role": "internal",
+      "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Row +0x14, the amount chosen on the icon's slider, read each pass with d2_GetControlValue."
+      "doc": "Row +0x14, the amount chosen on the icon's slider, read each pass with d2_GetControlValue. Freeing a row does not clear it."
     },
     {
       "name": "in_store",
@@ -158,8 +158,7 @@
       "event": "populate",
       "guard": "in_store == 0",
       "actions": [
-        "key = 0",
-        "ent = 0"
+        "key = 0"
       ],
       "calls": [
         "d2_DestroyElement",
@@ -174,8 +173,7 @@
       "event": "populate",
       "guard": "in_store == 0",
       "actions": [
-        "key = 0",
-        "ent = 0"
+        "key = 0"
       ],
       "calls": [
         "d2_DestroyElement",
@@ -188,7 +186,7 @@
   ],
   "notes": [
     "When all 16 rows are in use a new goods type gets no row, but the pass still counts as changed and re-sorts the list.",
-    "d2_LayoutEntityList is a SIZE_MISMATCH match; the sort order (the town's own good first, empty rows last) is taken from its C body.",
+    "d2_LayoutEntityList is a SIZE_MISMATCH match; the sort order (the town's own good first as \"AAAAAAAAA\", empty rows last as \"ZZZZZZZZZ\", others ascending by name, swap when the inlined strcmp returns 1) was checked in GOLDTL native code at 0x005a5256, 0x005a527d and 0x005a5351, and the rows are then placed 0x4c apart by d2_PositionControl (0x005a53f3).",
     "Callers: d2_RunGeldleiheWechselDialog, d2_ShowMoneyExchangeDialog, d2_RunGeldInfoDialog and d2_OpenPlayerStats."
   ]
 }

@@ -10,9 +10,9 @@ Office related fields of one character record: held city office, highest office 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| flags | 2 (Feature) | 3 | 17 | `entity bytes +0x166, +0x167, +0x168, +0x169 and bits of the dword at +0x1cc` |
+| flags | 2 (Feature) | 3 | 18 | `entity bytes +0x166, +0x167, +0x168, +0x169 and bits of the dword at +0x1cc` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office bytes and title bits of a character](../../svg/offices/amt-office-holder-flags.svg)
 
@@ -35,6 +35,7 @@ stateDiagram-v2
     any_state --> s0: swapped
     any_state --> s0: released-all
     any_state --> s0: released-application
+    any_state --> s0: daily-sync [holder_dead && f166 != 0]
     any_state --> s0: daily-sync
     any_state --> s0: nominated
     any_state --> s0: nominations-cleared
@@ -66,11 +67,12 @@ stateDiagram-v2
 | 9 | any state | swapped |  | Evaluate | Each of the two holders takes the role of the other slot. +0x167 is not updated. | `f166 = role` |  | `aemter.c:1391` |
 | 10 | any state | released-all |  | Evaluate | The title bits in +0x1cc are not touched. | `f166 = 0`<br>`f169 = 0`<br>`f168 = 0` |  | `aemter.c:1529` |
 | 11 | any state | released-application |  | Evaluate | A blocked character stops being an applicant but keeps office and council seat. | `f168 = 0` |  | `aemter.c:1584` |
-| 12 | any state | daily-sync |  | Evaluate | Sent as an attribute change for every character with a nonzero byte. | `f168 = 0` |  | `0x004ea404` |
-| 13 | any state | nominated |  | Evaluate | The character is marked as nominee for the title of this year. | `bits \|= role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000)` |  | `amt_NominateSpecialOfficeCandidates.c:109` |
-| 14 | any state | nominations-cleared |  | Evaluate | One of the three bits is cleared on all characters when the title is assigned, or by amt_AssignSpecialOffices when no ruler exists. | `bits &= ~0x1c000` |  | `aemter.c:1154` |
-| 15 | any state | ruler-created |  | Evaluate | The new ruler is marked as holder of ruler office 0x26 or 0x27. | `bits \|= role == 0x26 ? 0x1000 : 0x2000` |  | `amt_InitRulerEntity.c:67` |
-| 16 | any state | support-used |  | Evaluate | The office support privilege is marked as used so it cannot be used again. | `bits \|= 0x80000` |  | `amt_ApplyOfficeSupportEffect.c:46` |
+| 12 | any state | daily-sync | `holder_dead && f166 != 0` | Evaluate | A dead character still listed as holder of a city seat loses his city office byte through an attribute change, after the seat is vacated if it was not already status 3. His application byte is cleared by the second loop as for everyone. | `f166 = 0`<br>`f168 = 0` |  | `0x004ea3ab` |
+| 13 | any state | daily-sync |  | Evaluate | Sent as an attribute change for every character with a nonzero byte. | `f168 = 0` |  | `0x004ea404` |
+| 14 | any state | nominated |  | Evaluate | The character is marked as nominee for the title of this year. | `bits \|= role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000)` |  | `amt_NominateSpecialOfficeCandidates.c:109` |
+| 15 | any state | nominations-cleared |  | Evaluate | The nomination bit of one title is cleared on all characters when the title is assigned, or by amt_AssignSpecialOffices when no ruler exists. | `bits &= ~(role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000))` |  | `aemter.c:1154` |
+| 16 | any state | ruler-created |  | Evaluate | The new ruler is marked as holder of ruler office 0x26 or 0x27. | `bits \|= role == 0x26 ? 0x1000 : 0x2000` |  | `amt_InitRulerEntity.c:67` |
+| 17 | any state | support-used |  | Evaluate | The office support privilege is marked as used so it cannot be used again. | `bits \|= 0x80000` |  | `amt_ApplyOfficeSupportEffect.c:46` |
 
 ## Events
 
@@ -94,6 +96,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `role` | input | int | 1 | 1..39 | Office role used by the next event. |
 | `rank_not_lower` | input | bool | 1 |  | Rank of the new role is not lower than the rank of the held office. |
+| `holder_dead` | input | bool | 0 |  | For the daily synchronisation: the character holds a city seat in the slot table but his record has byte +8 zero (dead). |
 | `f166` | internal | int | 0 |  | +0x166 held city office (1 to 0x1b), 0 none. |
 | `f167` | internal | int | 0 |  | +0x167 highest city office reached. |
 | `f168` | internal | int | 0 |  | +0x168 city office applied for, 0 none. |
@@ -121,7 +124,8 @@ stateDiagram-v2
 
 - Bit map of +0x1cc as used in this slice: 0x40, 0x80, 0x100 top city office of groups 4, 5, 6 (roles 0xf, 0x15, 0x1b). 0x200, 0x400, 0x800 titles 0x23, 0x24, 0x25. 0x1000, 0x2000 rulers 0x26, 0x27. 0x4000, 0x8000, 0x10000 nominated for title 0x23, 0x24, 0x25. 0x80000 office support privilege used.
 - amt_InitOfficeHolders sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.
+- amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders.c:349, 374): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
 - amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcRoleFavor (Gold only) uses the same order.
-- amt_ProcessPrivilegeIncome pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the role level (cm_RequestModifyHealth).
+- amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome.c:78-83). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.

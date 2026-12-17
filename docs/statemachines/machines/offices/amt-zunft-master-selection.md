@@ -12,7 +12,7 @@ Fills one guild master office (Zunftmeister, roles 0x1e to 0x21). It needs at le
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Guild master selection (amt_calc_zuenfte)](../../svg/offices/amt-zunft-master-selection.svg)
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 | 4 | Count buildings and candidates | automatic | `total < 3 \|\| candidates == 0` | Done | Fewer than three workshops or no owner of the right profession: the guild is too small for a master. |  |  | `aemter.c:4002` |
 | 5 | Count buildings and candidates | automatic |  | Guild house | The guild is large enough. Its guild house is looked for. |  | `gm_StartFilteredEntitySearch` | `aemter.c:4003` |
 | 6 | Guild house | automatic | `guild_house == 0` | Order guild house | No guild house stands yet, so one is ordered before a master can be named. |  |  | `aemter.c:4004` |
-| 7 | Guild house | automatic | `guild_house == 2` | Done | The guild house exists but is flagged (meaning of the flag unknown, likely unfinished), so no master is named. |  |  | `aemter.c:4050` |
+| 7 | Guild house | automatic | `guild_house == 2` | Done | The guild house exists but is still under construction, so no master is named. |  |  | `aemter.c:4050` |
 | 8 | Guild house | automatic |  | Compare wealth | The guild house stands. The master is chosen by wealth. |  | `gm_CalcPersonWealth` | `aemter.c:4052` |
 | 9 | Order guild house | automatic | `plot_found` | Done | A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw. | `outcome = 1` | `lc_GetBauplatzPrefix` `d3_CollectUnusedSceneObjects` `cm_SendCopyEntityData` | `aemter.c:4043` |
 | 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `ReportClientMessage` | `aemter.c:4046` |
@@ -86,9 +86,9 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 30 | 28..34 | Office role passed in. |
 | `any_building` | input | bool | 1 |  | The search for trade buildings returned at least one building. |
-| `total` | input | int | 3 | 0..64 | Trade buildings with an owner and bit 1 of +0x5a clear. |
+| `total` | input | int | 3 | 0..64 | Trade buildings with an owner and mask 1 of +0x5a clear (not under construction). |
 | `candidates` | input | int | 1 | 0..16 | Distinct owners whose profession byte +0x164 lies in the range of the guild. |
-| `guild_house` | input | int | 1 | 0 = none, 1 = exists, 2 = exists, bit 1 of +0x5a set | Whether the guild house (Zunfthaus) of this guild stands in town, and whether its bit 1 of byte +0x5a is set. |
+| `guild_house` | input | int | 1 | 0 = none, 1 = exists, 2 = exists, mask 1 of +0x5a set (under construction) | Whether the guild house (Zunfthaus) of this guild stands in town, and whether mask 1 of its byte +0x5a (under construction) is set. |
 | `plot_found` | input | bool | 1 |  | A free building plot object was found. |
 | `richer_candidate` | input | bool | 1 |  | A candidate is richer than the current master (or has wealth above 0 when there is none) and is not the master. |
 | `has_master` | input | bool | 0 |  | The guild master seat currently has a holder. |

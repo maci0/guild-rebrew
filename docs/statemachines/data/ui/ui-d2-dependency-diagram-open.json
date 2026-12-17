@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Byte *b is 0xfd. The title is then the building name, otherwise the name of the good."
+      "doc": "The 16 bit word *b is 0xfd. The title is then the building name, otherwise the name of the good."
     },
     {
       "name": "build_failed",

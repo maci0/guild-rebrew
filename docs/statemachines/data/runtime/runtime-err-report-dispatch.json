@@ -119,7 +119,7 @@
     {
       "id": "report-error",
       "label": "ReportError(module, line, msg)",
-      "doc": "Game code reports a recoverable error with source module and line."
+      "doc": "Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1446-1450)."
     },
     {
       "id": "report-message",
@@ -134,7 +134,7 @@
     {
       "id": "log-message",
       "label": "LogClientMessage(msg)",
-      "doc": "Server name: LogMessage."
+      "doc": "Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1554-1556)."
     }
   ],
   "initial": "idle",
@@ -408,7 +408,7 @@
     "The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.",
     "LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.",
     "The format string without timestamp starts with a literal 't' (\"tModule\"), as stored in the binary (Error.c:1548).",
-    "SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:514, m_alloc.c:582, m_alloc.c:662, m_alloc.c:1256).",
+    "SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:514, m_alloc.c:582, m_alloc.c:662, m_alloc.c:774 inside the server-only m_FreeTracked body, m_alloc.c:1256), so no client function in src/Develop calls ReportFatalError.",
     "GOLD has no LogClientMessage (Error.c:1569)."
   ]
 }

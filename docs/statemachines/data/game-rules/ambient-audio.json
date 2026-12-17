@@ -70,21 +70,21 @@
       "init": 0,
       "min": 0,
       "max": 8,
-      "doc": "Play count field +0xc of the primary voice; above 2 no further cricket voice is started."
+      "doc": "Loop count field +0xc of the primary voice (the debug text at 0x68a0d0 calls it loopCount). While it is above 2 no new cricket playback is started."
     },
     {
       "name": "primary",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AmbientPrimaryVoice is playing (sample Grillen_l, crickets)."
+      "doc": "gm_AmbientPrimaryVoice is set: the cricket sample Grillen_l plays a random number of loops (2 to the season row count + 1)."
     },
     {
       "name": "secondary",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AmbientSecondaryVoice is playing (the base cricket loop at half volume)."
+      "doc": "gm_AmbientSecondaryVoice is set: Grillen_l plays as an endless loop (loop count 0) at half volume. Summer only."
     }
   ],
   "events": [
@@ -104,12 +104,17 @@
     {
       "id": "crickets",
       "label": "Cricket voice",
-      "doc": "A random cricket variation plays; its volume follows the camera height."
+      "doc": "Grillen_l plays a limited number of loops; its volume follows the camera height."
+    },
+    {
+      "id": "base-only",
+      "label": "Base loop only",
+      "doc": "Summer only: the endless Grillen_l loop runs without a limited playback, because the probability roll failed when the timer fired."
     },
     {
       "id": "crickets-full",
       "label": "Cricket voice and base loop",
-      "doc": "Season 1 only: the base cricket loop runs under the random variation."
+      "doc": "Summer only: the endless Grillen_l loop runs as well as the limited playback."
     }
   ],
   "transitions": [
@@ -205,7 +210,7 @@
       "calls": [
         "sb_PlayVoice"
       ],
-      "doc": "The cricket timer fires: a random variation of Grillen_l starts.",
+      "doc": "The cricket timer fires and the probability roll passes: Grillen_l starts with a random loop count.",
       "src": "gm_UpdateAmbientAudio.c:175"
     },
     {
@@ -233,7 +238,7 @@
       "calls": [
         "sb_StopVoice"
       ],
-      "doc": "Outside season 1 the base loop is dropped on the next timer.",
+      "doc": "Outside summer the endless loop is dropped when the timer fires. Not reachable in practice, because a season change already stops both voices; the original code would also write through the cleared pointer here.",
       "src": "gm_UpdateAmbientAudio.c:209"
     },
     {
@@ -244,7 +249,7 @@
       "calls": [
         "sb_PlayVoice"
       ],
-      "doc": "Another variation replaces the current one, as long as fewer than three have played on this voice.",
+      "doc": "The timer fires again and the current playback has at most 2 loops left: a new Grillen_l playback starts. The old voice is not stopped; only the pointer is replaced, so it plays out its remaining loops.",
       "src": "gm_UpdateAmbientAudio.c:167"
     },
     {
@@ -265,7 +270,60 @@
         "sb_SetVoiceVolume"
       ],
       "doc": "Between timers only the volumes are adjusted to the camera height.",
-      "src": "gm_UpdateAmbientAudio.c:6"
+      "src": "gm_UpdateAmbientAudio.c:148"
+    },
+    {
+      "from": "silent",
+      "to": "base-only",
+      "event": "frame",
+      "guard": "cricket_due && season == 1",
+      "actions": [
+        "secondary = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice"
+      ],
+      "doc": "The cricket timer fires in summer but the probability roll fails: only the endless loop starts.",
+      "src": "gm_UpdateAmbientAudio.c:187"
+    },
+    {
+      "from": "base-only",
+      "to": "silent",
+      "event": "frame",
+      "guard": "!outdoor || season_changed || rain > 100",
+      "actions": [
+        "secondary = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player went indoors, the season changed or heavy rain began: the endless loop stops.",
+      "src": "gm_UpdateAmbientAudio.c:132"
+    },
+    {
+      "from": "base-only",
+      "to": "crickets-full",
+      "event": "frame",
+      "guard": "cricket_due && cricket_luck",
+      "actions": [
+        "primary = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "sb_SetVoiceVolume"
+      ],
+      "doc": "The timer fires and the roll passes: a limited playback joins the endless loop.",
+      "src": "gm_UpdateAmbientAudio.c:175"
+    },
+    {
+      "from": "base-only",
+      "to": "base-only",
+      "event": "frame",
+      "calls": [
+        "sb_SetVoiceVolume"
+      ],
+      "doc": "The endless loop volume follows the camera height.",
+      "src": "gm_UpdateAmbientAudio.c:148"
     },
     {
       "from": "silent",
@@ -276,10 +334,11 @@
     }
   ],
   "notes": [
-    "One shot sounds, each with its own timer and probability in the season row: Voegel_s (birds, only when rain is below 350, sometimes doubled), Bellt_s (dog bark), Wiehern_s or Schnauben_s (horse), Gackern_s (chickens). They have no state besides the timer.",
+    "One shot sounds, each with its own timer and probability in the season row: Voegel_s (birds, only when rain is below 350; a second Voegel_s plays with a separate 3 in 10 chance whether or not the first played, and the bird timer is not reset while rain is 350 or more), Bellt_s (dog bark), Wiehern_s or Schnauben_s (horse), Gackern_s (chickens). They have no state besides the timer.",
     "Season rows of the table (GoldTL 0x00681820): bird probability 0.9, 0.7, 0.3, 0.15 and cricket probability 0.45, 0.9, 0.2, 0.0 for seasons 0 to 3. Season = round & 3, with 0 spring, 1 summer, 2 autumn, 3 winter (confirmed by the maintainer).",
     "The market crowd voice volume is set from the number of characters near the market (20 per character, capped at 127).",
     "In the branch that drops the base loop the original code clears the pointer first and then writes through it (kept in the source with a comment).",
-    "Height factor: (2000 - camera height - average terrain height) * 0.0005."
+    "Height factor: (2000 - camera height - average terrain height) * 0.0005.",
+    "The debug strings name the voices hpLocusts (limited playback) and hpLocustsPerm (endless loop), season 1 GM_SUMMER and the rain value numDropsModifier."
   ]
 }

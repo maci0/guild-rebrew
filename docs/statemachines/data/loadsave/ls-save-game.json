@@ -5,7 +5,7 @@
   "parent": "loadsave-overview",
   "subsystem": "loadsave",
   "kind": "sequence",
-  "summary": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With flag 2 the sequence stops after the scene snapshot, which gives the short file used for the server and for joining clients.",
+  "summary": "Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.",
   "stateVar": "position in ls_SaveGame",
   "sources": [
     {
@@ -46,7 +46,7 @@
       "init": 1,
       "min": 0,
       "max": 7,
-      "doc": "Third argument. Bit 2 selects the short server save. ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file."
+      "doc": "Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file."
     },
     {
       "name": "ret",
@@ -64,7 +64,7 @@
     {
       "id": "call",
       "label": "ls_SaveGame(name, title, flags)",
-      "doc": "A save is requested by the save dialog, the autosave or ls_SaveNetworkGame."
+      "doc": "A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or ls_SaveNetworkGame."
     },
     {
       "id": "step",
@@ -450,7 +450,7 @@
         "CloseVfsStream",
         "ls_RebindSavedSceneRefs"
       ],
-      "doc": "A server save (flag 2) ends here. It holds only what the server and a joining client need to build the world.",
+      "doc": "A short save (mask 2) ends here: the .SRV file of a network save or a city start file. It holds only what is needed to build the world.",
       "src": "ls_SaveGame.c:224"
     },
     {

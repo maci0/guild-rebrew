@@ -23,7 +23,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "he_StartHandlungSearch(2, 0, type, 3, building id) found an action whose field +0xb0 + index * 4 is nonzero."
+      "doc": "The first action that he_StartHandlungSearch(2, 0, type, 3, building id) returns has field +0xb0 + index * 4 nonzero. Later actions of the same type are not examined (no he_fn_Handlung loop)."
     },
     {
       "name": "has_person",

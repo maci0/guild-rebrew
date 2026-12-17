@@ -59,7 +59,7 @@
       "role": "input",
       "type": "int",
       "init": 32,
-      "doc": "Value returned by gs_StartCourtTrial or by the details dialog."
+      "doc": "Value returned by gs_StartCourtTrial on the AI path, or by d2_RunBeweiseDetailsTrialDialog on the player path. The details dialog returns 0 when it was shown or the slot is invalid and 0x60 without evidence; it drops the gs_StartCourtTrial result."
     },
     {
       "name": "close_requested",
@@ -73,7 +73,7 @@
       "role": "output",
       "type": "int",
       "init": 32,
-      "doc": "Return code, 0x20 by default and 0x60 when the AI path has no case."
+      "doc": "Return code: 0x20 by default, 0x60 when the AI path has no case, the gs_StartCourtTrial result on the AI path, and after a card click the details dialog result (0 or 0x60)."
     }
   ],
   "events": [
@@ -156,10 +156,14 @@
       "calls": [
         "d2_LoadForm",
         "gm_CollectEntityCrimesByGroup",
+        "gm_LookupEntityRecordById",
         "d2_BuildPersonStatusDesc",
-        "d2_DrawPersonCard"
+        "io_FormatTextBuffer",
+        "d2_DrawPersonCard",
+        "d2_CreateRightAlignedText",
+        "io_AppendText"
       ],
-      "doc": "The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs.",
+      "doc": "The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. With no such person text 0x1741 is shown instead.",
       "src": "d2_RunBeweiseSichtenDialog.c:78"
     },
     {
@@ -227,7 +231,7 @@
       "actions": [
         "result = trial_result"
       ],
-      "doc": "The details dialog closed. If a trial was started there, its result becomes the handler's result.",
+      "doc": "The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result.",
       "src": "d2_RunBeweiseSichtenDialog.c:132"
     },
     {

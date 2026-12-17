@@ -181,11 +181,27 @@
       "from": "ready",
       "to": "ready",
       "event": "init",
+      "guard": "n <= 4",
       "actions": [
         "ret = 0"
       ],
-      "doc": "A refused or failed second init. The model keeps the old tables; in the code a failed allocation also overwrites the old pointers.",
+      "doc": "A second init with fewer than five slots is refused and the old tables stay.",
       "src": "d3sndw_Init.c:23"
+    },
+    {
+      "from": "ready",
+      "to": "down",
+      "event": "init",
+      "actions": [
+        "slots = n",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_FreeTracked"
+      ],
+      "doc": "A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked.",
+      "src": "d3sndw_Init.c:27"
     },
     {
       "from": "ready",

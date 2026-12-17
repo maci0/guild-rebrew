@@ -5,7 +5,7 @@
   "parent": "runtime-vfs-dir-node-lifecycle",
   "subsystem": "runtime",
   "kind": "fsm",
-  "summary": "When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written always wins.",
+  "summary": "When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written carries the highest date, so only an archive that ranks before its kept archive number can take it back.",
   "stateVar": "entry.source",
   "sources": [
     {
@@ -56,6 +56,13 @@
       "min": 0,
       "max": 6,
       "doc": "Archive number of the offered copy: 0 for .BIN5 up to 6 for .BIN. Loose files pass 0."
+    },
+    {
+      "name": "dirs_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_MakeDirs could create the folders of the path. It runs for a new name and for an archive member, not for a loose file."
     },
     {
       "name": "date",
@@ -119,7 +126,7 @@
       "id": "written",
       "label": "Written by the game",
       "value": "offset == 0xffffffff",
-      "doc": "The game created or overwrote this file. The stored date is the highest possible value, so no scan result can take the name back."
+      "doc": "The game created or overwrote this file. The stored date is the highest possible value, so no newer scan result exists. The archive number is kept from the archive member it replaced, so a later offer from a lower numbered archive, or a loose file when that number is above 0, still takes the name back."
     }
   ],
   "transitions": [
@@ -233,6 +240,17 @@
     },
     {
       "from": "absent",
+      "to": "absent",
+      "event": "open-write",
+      "guard": "!dirs_ok",
+      "calls": [
+        "vfs_MakeDirs"
+      ],
+      "doc": "A missing folder cannot be created. vfs_Tfopen returns 0 and no entry is added.",
+      "src": "0x00430412"
+    },
+    {
+      "from": "absent",
       "to": "written",
       "event": "open-write",
       "actions": [
@@ -255,8 +273,19 @@
         "date = -1",
         "replaced = 1"
       ],
-      "doc": "The game overwrites a file on disk.",
+      "doc": "The game overwrites a file on disk. Date becomes 0xffffffff, source and position 0.",
       "src": "0x0043047b"
+    },
+    {
+      "from": "packed",
+      "to": "packed",
+      "event": "open-write",
+      "guard": "!dirs_ok",
+      "calls": [
+        "vfs_MakeDirs"
+      ],
+      "doc": "A missing folder cannot be created. vfs_Tfopen returns 0 and the archive member stays in use.",
+      "src": "0x00430412"
     },
     {
       "from": "packed",
@@ -264,13 +293,12 @@
       "event": "open-write",
       "actions": [
         "date = -1",
-        "archive = 0",
         "replaced = 1"
       ],
       "calls": [
         "vfs_MakeDirs"
       ],
-      "doc": "The game writes a file that so far only existed inside an archive. The entry is redirected to the new file on disk.",
+      "doc": "The game writes a file that so far only existed inside an archive. Missing folders are created and the entry is redirected to the new file on disk: date 0xffffffff, source and position 0. The archive number and the entry count stay as they were.",
       "src": "0x0043047b"
     },
     {
@@ -282,12 +310,38 @@
     },
     {
       "from": "written",
+      "to": "packed",
+      "event": "add",
+      "guard": "new_packed && new_archive < archive",
+      "actions": [
+        "date = new_date",
+        "archive = new_archive",
+        "replaced = 1"
+      ],
+      "doc": "A member of an archive that ranks before the kept archive number takes the entry back, and reads go to the archive again.",
+      "src": "0x0042ea14"
+    },
+    {
+      "from": "written",
+      "to": "loose",
+      "event": "add",
+      "guard": "!new_packed && new_archive < archive",
+      "actions": [
+        "date = new_date",
+        "archive = 0",
+        "replaced = 1"
+      ],
+      "doc": "The written file kept the archive number of the member it replaced. A loose file offer with archive number 0 ranks before it and takes the entry, with its own date.",
+      "src": "0x0042ea14"
+    },
+    {
+      "from": "written",
       "to": "written",
       "event": "add",
       "actions": [
         "replaced = 0"
       ],
-      "doc": "No scan result is newer than the highest date value and no archive number is below 0, so the written file stays.",
+      "doc": "No scan result is newer than the highest date value and the archive number of the offer is not lower than the stored one, so the written file stays.",
       "src": "0x0042ea19"
     },
     {
@@ -301,7 +355,7 @@
         "remove"
       ],
       "doc": "The file is deleted from disk and from the directory table.",
-      "src": "vfs.c:1466"
+      "src": "vfs.c:1473"
     },
     {
       "from": "written",
@@ -314,7 +368,7 @@
         "remove"
       ],
       "doc": "A file the game wrote, such as a save game, is deleted again.",
-      "src": "vfs.c:1466"
+      "src": "vfs.c:1473"
     },
     {
       "from": "packed",
@@ -331,6 +385,8 @@
     "Native compare in the loaded branch: `cmp new_date, entry.date; ja replace` (0x0042ea0b), `cmp new_date, -1; je replace` (0x0042ea0f), `cmp new_archive, entry.archive; jb replace` (0x0042ea14), then equality and source == 0 (0x0042ea19 to 0x0042ea24). The pending list branch repeats the same test at 0x0042ec2f to 0x0042ec4d.",
     "Both compares are unsigned, so the value 0xffffffff used for written files is the largest date.",
     "In the tie case the code clears source, zip position, entry count and archive number (0x0042ea2a). The model shows this as the switch to the loose file.",
-    "The model treats an add with date 0xffffffff (the add call inside vfs_Tfopen) as the open-write event."
+    "The model treats an add with date 0xffffffff (the add call inside vfs_Tfopen) as the open-write event.",
+    "vfs_Tfopen marks the entry as written (0x0043047b to 0x00430485) before it opens the file. If the open fails afterwards the entry keeps the date 0xffffffff.",
+    "vfs_RemoveFile also fails, returning 0 and keeping the entry, when the directory is not loaded (vfs.c:1463)."
   ]
 }

@@ -12,7 +12,7 @@ Shows the hired alchemist of a Domizil with four skill bars, a training button a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 17 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemist contract (workshop) dialog](../../svg/ui/ui-d2-alchemistry-workshop-dialog.svg)
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `has_owner` | input | bool | 1 |  | ahm_GetWorkshopOwner(building) returned a record. |
-| `action_kind` | input | int | 0 | 0 = idle, 1 = text 0x404b, 2 = text 0x404c with an object name, 3 = text 0x404d with a skill name | What the hired alchemist is doing right now (he_GetActionProgress): idle or one of three tasks, each with its own text. |
+| `action_kind` | input | int | 0 | 0 = idle, 1 = text 0x404b, 2 = text 0x404c with an object name, 3 = text 0x404d with a skill name, 4 = gauge without a text of its own | What the hired alchemist is doing right now (he_GetActionProgress returns 0 to 4): idle or one of four tasks. Kinds 1 to 3 have their own text; for kind 4 the gauge is added but the progress text buffer is not filled before it is shown (lines 207-228). |
 | `fire_confirmed` | input | bool | 0 |  | d2_ConfirmFireAlchemist returned nonzero. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `progress_shown` | output | int | 0 |  | Progress gauge and text of the last frame, same values as action_kind. |

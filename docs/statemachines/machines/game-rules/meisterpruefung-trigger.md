@@ -4,7 +4,7 @@ Generated from [`data/game-rules/meisterpruefung-trigger.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-In the hourly character update gm_UpdateEntityAgingAndTraining lets non player craftsmen rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.
+In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/meisterpruefung-trigger)
 
@@ -12,7 +12,7 @@ In the hourly character update gm_UpdateEntityAgingAndTraining lets non player c
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meisterpruefung (master exam) trigger](../../svg/game-rules/meisterpruefung-trigger.svg)
 
@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | Nothing is pending for this character. |  |
-| Ready for the exam? |  | choice | Only AI characters with a trade, finished training and no running exam qualify. |  |
+| Ready for the exam? |  | choice | Only non dynasty characters with a trade, finished training, no running exam and no negative action points qualify. |  |
 | Exam started |  | normal | Action 0x24 was sent for the character and 4 action points were deducted. A debug text "MeisterPruefung started: player_id beruf grad" is formatted. |  |
 
 ## Transitions
@@ -43,7 +43,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | hour |  | Ready for the exam? | The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established. |  | `cm_RequestChangeAttribute` | `gm_UpdateEntityAgingAndTraining.c:54` |
 | 1 | Exam started | hour |  | Ready for the exam? | An hour has passed, and it is checked again whether the craftsman can take an exam. |  |  | `gm_UpdateEntityAgingAndTraining.c:54` |
-| 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Human players take the exam by their own choice, and non person kinds are skipped. |  |  | `gm_UpdateEntityAgingAndTraining.c:111` |
+| 2 | Ready for the exam? | automatic | `kind == 6 \|\| kind == 7 \|\| kind >= 10` | Idle | Dynasty characters (kind 6 and 7) are not promoted here and kinds 10 and above are skipped; kinds 6 and 7 only get field +0x174 set. |  | `cm_RequestChangeAttribute` | `gm_UpdateEntityAgingAndTraining.c:111` |
 | 3 | Ready for the exam? | automatic | `!has_trade \|\| exam_running \|\| grade == 0 \|\| grade >= 6 \|\| !trained \|\| ap < 0` | Idle | No trade, an exam already under way, the top grade reached, training not finished or no action points. |  | `he_StartHandlungSearch` `gm_CalcActionCompletionTime` | `gm_UpdateEntityAgingAndTraining.c:86` |
 | 4 | Ready for the exam? | automatic |  | Exam started | The exam action for the next grade is started. | `ap -= 4`<br>`exams++` | `cm_SendCopyEntityData` `gm_ModifyHealth` | `gm_UpdateEntityAgingAndTraining.c:91` |
 

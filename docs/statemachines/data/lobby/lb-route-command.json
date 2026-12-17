@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "A lobby connection has the target id."
+      "doc": "Some connection slot holds the target id at +4. The search does not test the slot's flags, so it is not limited to lobby members."
     },
     {
       "name": "recipients",
@@ -147,7 +147,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "doc": "The message names a player who is in the lobby. It goes there, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:481-496).",
+      "doc": "The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:481-496). The slot's state flags are not checked.",
       "src": "lobbycommands.c:486"
     },
     {
@@ -158,7 +158,7 @@
         "reply = 2",
         "recipients = 0"
       ],
-      "doc": "The named player is not in the lobby (any more).",
+      "doc": "No connection slot holds the named id.",
       "src": "lobbycommands.c:497"
     },
     {

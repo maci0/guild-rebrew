@@ -12,7 +12,7 @@ How a client resumes a saved network game. The host uploads the server part of t
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 | `position in ls_LoadNetworkGame; nt_NetSyncFlags` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![ls_LoadNetworkGame: client continues a saved network game](../../svg/loadsave/ls-load-network-game.svg)
 
@@ -44,9 +44,9 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Wait for role |  | initial | The loading screen shows text 7352 "Waiting for the other players to connect..." while the client waits for the server's start command. |  |
+| Wait for role |  | initial | nt_NetSyncFlags is cleared, then the loading screen shows text 7352 "Waiting for the other players to connect..." while the client waits for the server's start command. |  |
 | Upload server save |  | normal | Host only. Status text 7348 "Sending town data...". The file Gamedata/network/<name>.SRV is sent to the server. |  |
-| Wait for go |  | normal | The client waits for bit 4. The server skips the relay and the player allocation for a saved network game, so the go command follows the upload directly. |  |
+| Wait for go |  | normal | The client waits for mask 4. The server skips the relay and the player allocation for a saved network game, so the go command follows the upload directly. |  |
 | Load local save |  | normal | The client loads Gamedata/network/<name>.SAV from its own disk with ls_LoadSavegame. The result is not checked. |  |
 | Sync and local data |  | normal | All clients meet at a sync point. Then status text 7351 "Initialising local data..." is shown and the local data is built. |  |
 | Game continued |  | final | The overlay is shown again and play resumes. |  |
@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `sync_flags` | input | int | 0 | 0..31 | nt_NetSyncFlags. Bit 1: host. Bit 4: go. |
+| `sync_flags` | input | int | 0 | 0..31 | nt_NetSyncFlags. Mask 1: host. Mask 4: go. |
 | `send_ok` | input | bool | 1 |  | ls_SendGame returned non zero. |
 | `synced` | input | bool | 1 |  | The sync system message was answered. |
 | `ret` | output | int | 0 | 0 = continued, 1 = upload failed | Return value. |

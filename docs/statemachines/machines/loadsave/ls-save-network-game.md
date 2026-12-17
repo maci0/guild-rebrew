@@ -12,7 +12,7 @@ Saving in a network game. The saving client syncs all clients, writes a header o
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 9 | 9 | `ls_NetSavePeerChecksums[8].id, position in ls_SaveNetworkGame` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![ls_SaveNetworkGame: saving a network game](../../svg/loadsave/ls-save-network-game.svg)
 
@@ -81,7 +81,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `mode4` | input | bool | 1 |  | gm_ClientModeFlags & 4. The same bit gates other network only code. Its exact name is not in the code. |
-| `players` | input | int | 2 | 0..8 | gm_PlayerCount after the recount: used entity slots of kind 6 or 7. |
+| `players` | input | int | 2 | 0..8 | gm_PlayerCount after the recount over all 768 entity slots: used slots (entity_index not 0xffff) whose entity_state is 6 or 7. Only 8 answer entries exist, so a count above 8 would never be reached. |
 | `answers` | input | int | 0 | 0..8 | Entries of ls_NetSavePeerChecksums whose id is not -1. |
 | `files` | output | int | 0 |  | Full save files written. |
 
@@ -95,6 +95,6 @@ stateDiagram-v2
 ## Notes
 
 - Every client of the network game runs this function: system message 15 (command.c:5775) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop.c:615). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (command.c:5789, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader.c:192).
-- The results of both ls_SaveGame calls and of the header probe are not checked.
+- The results of both ls_SaveGame calls and of ls_WriteSaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame.c:71,76).
 - The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame.c:86).
 - GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC.

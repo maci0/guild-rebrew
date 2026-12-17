@@ -5,7 +5,7 @@
   "parent": "ui-element-lifecycle",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button or form item raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.",
+  "summary": "Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.",
   "stateVar": "d2_FileObjTable[i] +0x40",
   "sources": [
     {
@@ -58,7 +58,7 @@
     {
       "id": "add",
       "label": "d2_AddRefcount(i)",
-      "doc": "A control that shows this resource is created (d2_CreateElementCore, d2_CreateField, d2_CreateTextButton, d2_LoadForm)."
+      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:37)."
     },
     {
       "id": "sub",

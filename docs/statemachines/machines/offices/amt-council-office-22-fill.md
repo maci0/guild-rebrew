@@ -12,7 +12,7 @@ Gives council office 0x22 to the richest owner of a building of category 7 whose
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Council office 0x22 by wealth](../../svg/offices/amt-council-office-22-fill.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `total` | input | int | 3 | 0..64 | Category 7 buildings with an owner and bit 1 of +0x5a clear. |
+| `total` | input | int | 3 | 0..64 | Category 7 buildings with an owner and mask 1 of +0x5a clear. The scan stops once 16 candidates are collected. |
 | `candidates` | input | int | 1 | 0..16 | Distinct owners of category 7 buildings whose profession byte lies in 0xd to 0x12. |
 | `has_holder` | input | bool | 0 |  | Council seat 0x22 currently has a holder. |
 | `richer` | input | bool | 1 |  | A candidate other than the holder is richer than the holder, or has wealth above 0 when the office is empty. |

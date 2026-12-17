@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Every sample has a known audio format and its file could be read."
+      "doc": "Every single sample has a base name that fits the 0x32 byte directory field (sbs_ExtractBaseName finds a backslash and a dot), every sample has a known audio format and its file could be read."
     },
     {
       "name": "ret",
@@ -187,7 +187,7 @@
         "sbs_ReadSampleFile",
         "sb_ReleaseSampleBank"
       ],
-      "doc": "A sample has an unknown audio format or its file cannot be read. The half built bank is released again.",
+      "doc": "A single sample path has no backslash or extension or a base name of 0x32 bytes or more, a sample has an unknown audio format, or its file cannot be read. The half built bank is released again.",
       "src": "0x00424dad"
     },
     {

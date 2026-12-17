@@ -12,7 +12,7 @@ Sends one outgoing command at a time from the slot's send buffer. ProcessSendDat
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 12 | `flag 0x100, *(unsigned short*)(conn + 0x14c) (bytes sent)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server packet send framing](../../svg/server/server-send-framing.svg)
 

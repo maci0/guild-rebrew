@@ -12,7 +12,7 @@ Scroll dialog (misc\perga_rolle) that orders a beating of a person, action type 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Beat up order dialog](../../svg/ui/ui-d2-beatup-dialog.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 6 | Prechecks | automatic |  | Scroll dialog open | All checks pass. The scroll appears with the target's status and the price. |  | `d2_LoadForm` `d2_GetWindowListItem` `d2_DrawLawCandidateStatus` | `d2_RunBeatupDialog.c:93` |
 | 7 | Scroll dialog open | right-click |  | Scroll dialog open | The player right-clicks to dismiss the scroll without ordering. | `close_requested = 1` |  | `d2_RunBeatupDialog.c:112` |
 | 8 | Scroll dialog open | decline |  | Scroll dialog open | The player declines. Nothing is ordered and the scroll closes. | `close_requested = 1` |  | `d2_RunBeatupDialog.c:112` |
-| 9 | Scroll dialog open | confirm |  | Scroll dialog open | The player orders the beating. A random thug is chosen, the order is sent and a message box confirms it. | `res = 1`<br>`msgbox = 5`<br>`close_requested = 1` | `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` `d2_ShowModalMessageBox` | `d2_RunBeatupDialog.c:120` |
+| 9 | Scroll dialog open | confirm |  | Scroll dialog open | The player orders the beating. gm_SelectRandomEntityCandidate picks one building at random from the target's home building, the building the target is in, and up to 16 randomly found buildings of 20 building types; its id goes into the action at +0x58. The action (type 0x1a, player, visited building, target at +0x60, price at +0x84) is sent and message 0x1709 confirms it. | `res = 1`<br>`msgbox = 5`<br>`close_requested = 1` | `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` `d2_ShowModalMessageBox` | `d2_RunBeatupDialog.c:120` |
 | 10 | Scroll dialog open | automatic | `close_requested` | Returned | The scroll is removed. The caller learns from the result whether a beating was ordered. |  | `d2_DestroyForm` | `d2_RunBeatupDialog.c:111` |
 
 ## Events

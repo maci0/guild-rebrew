@@ -128,9 +128,13 @@
       "event": "load",
       "guard": "free_slot && file_ok",
       "calls": [
+        "sprintf",
         "vfs_Tfopen",
+        "vfs_fseek",
         "vfs_ReadData",
-        "m_alloc"
+        "m_alloc",
+        "CloseVfsStream",
+        "m_FreeTracked"
       ],
       "doc": "The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1.",
       "src": "txt_loadTextFile.c:79"
@@ -160,16 +164,45 @@
     },
     {
       "from": "released",
+      "to": "released",
+      "event": "release",
+      "calls": [
+        "txt_FindTextBank",
+        "m_FreeTracked"
+      ],
+      "doc": "Releasing a bank that is already released passes the null buffer to m_FreeTracked again and changes nothing.",
+      "src": "txt_ReleaseTextBank.c:16"
+    },
+    {
+      "from": "released",
       "to": "loaded",
       "event": "reload",
       "guard": "file_ok",
       "calls": [
         "txt_FindTextBank",
+        "sprintf",
         "vfs_Tfopen",
-        "m_alloc"
+        "vfs_fseek",
+        "vfs_ReadData",
+        "m_alloc",
+        "CloseVfsStream",
+        "m_FreeTracked"
       ],
       "doc": "The bank is read again from textbin_german\\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer.",
       "src": "vfs_text.c:69"
+    },
+    {
+      "from": "released",
+      "to": "released",
+      "event": "reload",
+      "guard": "!file_ok",
+      "calls": [
+        "txt_FindTextBank",
+        "sprintf",
+        "vfs_Tfopen"
+      ],
+      "doc": "The german .res file cannot be opened. The call returns 0 without a message and the bank stays without its buffer; hst_LoadHistoryText then sets hst_HistoryTextActive to 0 (hst_LoadHistoryText.c:49).",
+      "src": "vfs_text.c:71"
     },
     {
       "from": "loaded",
@@ -177,8 +210,14 @@
       "event": "reload",
       "guard": "file_ok",
       "calls": [
+        "txt_FindTextBank",
+        "sprintf",
         "vfs_Tfopen",
-        "m_alloc"
+        "vfs_fseek",
+        "vfs_ReadData",
+        "m_alloc",
+        "CloseVfsStream",
+        "m_FreeTracked"
       ],
       "doc": "A reload of a bank that still has its buffer allocates a new buffer without freeing the old one.",
       "src": "vfs_text.c:87"

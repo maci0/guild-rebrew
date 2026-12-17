@@ -12,7 +12,7 @@ Window procedure of the movie playback window. It closes the video when the wind
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 2 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Video window message dispatch](../../svg/ui/ui-video-window-proc.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | `wm-destroy` | WM_DESTROY | Windows tells the movie window that it is being destroyed. |
 | `wm-keydown` | WM_KEYDOWN | The player presses a key while a movie plays. |
 | `graph-notify` | Message 0x9021 | lParam is the video id. |
-| `other` | Any other message | Any other window message, including the playback notification 0x9021. |
+| `other` | Any other message | Any window message other than WM_DESTROY, WM_KEYDOWN and the playback notification 0x9021. |
 
 ## Variables
 

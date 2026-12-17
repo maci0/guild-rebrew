@@ -14,6 +14,13 @@
       "module": "GOLDTL",
       "va": "0x00474e80",
       "basis": "native"
+    },
+    {
+      "function": "d2_ResetSelectionAndInput",
+      "file": "src/Develop/Units/d2.v1/d2_ResetSelectionAndInput.c",
+      "module": "GOLDTL",
+      "va": "0x00473660",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -61,7 +68,7 @@
       "values": {
         "0": "none",
         "1": "MausclickLinks_s_01",
-        "2": "alternate sample"
+        "2": "MausclickRechts_s_01"
       }
     }
   ],
@@ -75,6 +82,11 @@
       "id": "frame-click",
       "label": "Frame with left button press",
       "doc": "A frame in which the player pressed the left mouse button somewhere on screen."
+    },
+    {
+      "id": "reset",
+      "label": "Dialog clears the action",
+      "doc": "d2_ResetSelectionAndInput, or a dialog body before its loop or after it handled a click, writes -1 so the same click is not handled twice."
     }
   ],
   "initial": "none",
@@ -131,13 +143,27 @@
       "from": "pressed",
       "to": "pressed",
       "event": "frame-click",
-      "doc": "Not clickable: the previous code stays until a frame without a press.",
+      "doc": "No control hit, or the control is not clickable: the previous code stays until a frame without a press or a reset.",
       "src": "0x00474f6d"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "reset",
+      "actions": [
+        "action = -1"
+      ],
+      "calls": [
+        "io_ClearInputState"
+      ],
+      "doc": "The dialog code drops the latched click; d2_ResetSelectionAndInput also clears the input state and the last key scancode.",
+      "src": "d2_ResetSelectionAndInput.c:18"
     }
   ],
   "notes": [
     "The C body is SIZE_MISMATCH in all three editions. States and transitions were read from the GOLDTL listing at 0x00474e80.",
     "d2_UpdateRadioGroup also writes d2_DialogButtonAction when Enter presses the selected radio control. That path belongs to ui-radio-group-update.",
+    "Other writers: about 130 dialog bodies write -1 directly before their loop or after handling a click (for example d2_RunAmtChamberMenu.c:97), d2_ShowPokerHandsDialog.c:180 writes 1, and d2_ShowOfficeApplicationDialog.c:78 writes a saved previous value.",
     "GOLD (d2_ProcessMouseInput 0x004784b0, SIZE_MISMATCH) was read: it uses 0x2ec byte controls, takes the hit code from d2_HitTestGui, treats a control as clickable when +0x48 or +0x4c is nonzero and the kind at +0x18 is not 0x45 (0x0047856e to 0x00478584), then stores the code in d2_DialogButtonAction (0xf8a668) and sets io_MessageBoxClickPending (0x6310bc) to 1. A toggle (+0x48) flips +0x28, copies it to +0x2c and plays MausclickLinks_s_01; otherwise code 1 plays MausclickRechts_s_01 and other codes MausclickLinks_s_01. The 8 radio groups (stride 0x8c) are updated as in GOLDTL, and without a press the global is set to -1 (0x0047871a). The same transitions hold."
   ]
 }

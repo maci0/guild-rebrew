@@ -12,7 +12,7 @@ Opens the form of the poker (card game) dialog once. The form id is kept in a gl
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 2 | 3 | `g_6ad568` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Poker dialog form slot](../../svg/ui/ui-d2-poker-dialog-open.svg)
 
@@ -37,7 +37,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No poker dialog | open | `load_ok` | Poker dialog loaded | The form is loaded at position 0, 0 and its id stored. A second global (0x6ad580) is reset to -1 and the dialog content is set up by callees whose names are not resolved in this file. | `ret = 1` | `d2_LoadForm` | `d2_OpenPokerDialog.c:62` |
+| 0 | No poker dialog | open | `load_ok` | Poker dialog loaded | The form Locations\zigeuner\poker is loaded, centered and its id stored. A second global (0x6ad580) is reset to -1, the slot records of sub windows 2, 3 and 6 are reset, a row of five buttons is created in window 6 and the third button (0x6ad574) starts disabled. | `ret = 1` | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_CreateButtonRow` `d2_SetElementEnabled` | `d2_OpenPokerDialog.c:62` |
 | 1 | No poker dialog | open |  | No poker dialog | The form cannot be loaded. The id stays -1 and the card game gets 0. | `ret = 0` | `d2_LoadForm` | `d2_OpenPokerDialog.c:71` |
 | 2 | Poker dialog loaded | open |  | Poker dialog loaded | The dialog is already on screen, so the call is refused with 0. | `ret = 0` |  | `d2_OpenPokerDialog.c:30` |
 
@@ -63,4 +63,4 @@ stateDiagram-v2
 ## Notes
 
 - The C file is a byte transcription of the native code (naked function with _emit). Line numbers point at the transcribed instructions.
-- Which function resets the form id to -1 is outside this candidate list.
+- d2_DestroyCardGameForm (GOLDTL 0x005e6dd0) destroys the form and writes -1 back (0x005e6dde); it is the only other writer of 0x6ad568 (rebrew binary xrefs). GOLD and GOLDDETL bodies are STUB and were not compared.

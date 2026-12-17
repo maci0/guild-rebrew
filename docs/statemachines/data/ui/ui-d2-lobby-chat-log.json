@@ -5,7 +5,7 @@
   "parent": "ui-d2-net-lobby-setup",
   "subsystem": "ui",
   "kind": "lifecycle",
-  "summary": "The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (sender text, sender name, scene entry id and a target id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: d2_GetCurrentTextLogRecord puts it on the first line and d2_NextTextLogRecord walks forward until it reaches the write index. d2_ResetTextLog empties the ring when the lobby opens.",
+  "summary": "The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (chat text, sender name, target id and scene entry id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: d2_GetCurrentTextLogRecord puts it on the first line and d2_NextTextLogRecord walks forward until it reaches the write index. d2_ResetTextLog empties the ring when the lobby opens.",
   "stateVar": "lb_ChatLogCount",
   "sources": [
     {
@@ -231,6 +231,6 @@
   "notes": [
     "With a full ring the listing depends on the write index: with write 0 all 15 lines are listed, records 1 to 14 then record 0, so the oldest line comes last; with write 1 to 13 the oldest line (record write) is left out and 14 lines are listed.",
     "With a full ring and write 14 the first record read is index 15, past the 1620 byte lb_ChatLogRecords object, and d2_NextTextLogRecord never wraps from there because it only resets the cursor when it equals 15 after the increment. d2_RefreshNetLobbyChatLog loops until a 0 return, so it keeps reading memory past the ring. This follows from the C bodies, which are RELOC matches in all three editions; the behaviour was not observed in the running game.",
-    "The record layout: text at +0, name at +0x40, scene entry id at +0x60 and a target id at +0x64. The refresh prints a whisper form with the local player's name when the target id is set and matches the local player."
+    "The record layout: chat text at +0 (0x40 bytes), the sender's formatted name at +0x40, the target id at +0x64 and the scene entry id at +0x68 (lb_AppendChatLog stores at 0x004cdfb5 and 0x004cdfbb). The refresh prints a whisper form with the local player's name when the target id is set and matches the local player."
   ]
 }

@@ -12,7 +12,7 @@ State of one of the 512 crime records. A record is created when a crime is commi
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 13 | `cm_CrimeRecords[i].state (STRAFTAT_RECORD +0x25)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Crime record state (Straftat)](../../svg/offices/gs-straftat-record-state.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character currently watching the victim receives evidence. |  | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:5944` |
+| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `gm_IncrementMissionActionCount` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `he_NotifyCrimeRecorded` | `command.c:5944` |
 | 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:5939` |
 | 2 | 1 Active | hold |  | Held by a court action | A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial. |  |  | `cm_UpdateStraftatState.c:33` |
 | 3 | Held by a court action | unhold |  | 1 Active | The trial released the crime without a verdict on it, so it is on file again. |  |  | `cm_UpdateStraftatState.c:45` |
@@ -101,7 +101,7 @@ stateDiagram-v2
 ## Sub-machines
 
 - [Charge text by crime kind](gs-straftat-text-format.md): Builds the sentence that names a crime in the trial. The crime kind selects one of three range handlers and inside it one text id. Text ids come in pairs: the id as listed is used for a repeated offence and the next id for a single one.
-- [Evidence link slot (Beweis)](gs-evidence-link-slot.md): One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased.
+- [Evidence link slot (Beweis)](gs-evidence-link-slot.md): One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased, when the evidence is used up in a duel challenge, or when the culprit dies.
 
 ## Notes
 
@@ -112,4 +112,5 @@ stateDiagram-v2
 - cm_PruneCompletedStraftaten waits for the last command after every 32 removals.
 - gs_CollectStraftatenByState(state, out) lists up to 32 record indexes with a given state. cut_RunProzess uses it with the action id to get the crimes of a trial.
 - cm_InitCrimeRecords sets all 512 records to free and the id counter to 0.
+- ls_LoadCrimeRecords also writes the state: it reads every record, state included, from the save game, so a loaded record can start in any state.
 - The cm_ files are candidates of the commands slice. They are sources here because they write the same state field.

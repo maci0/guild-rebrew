@@ -12,7 +12,7 @@ GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct p
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![GOLD primary surface lock with restore](../../svg/runtime/runtime-dd-surface-lock-retry.svg)
 

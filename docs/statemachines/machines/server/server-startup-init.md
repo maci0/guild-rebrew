@@ -12,7 +12,7 @@ Server start up: thread priority, log and allocator, game files, world reset, th
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 16 | 22 | `position in srv_Init and srv_CreateListenSocket; result in srv_ListenSocket` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![srv_Init and listen socket setup](../../svg/server/server-startup-init.svg)
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | 0 | Thread and runtime | step |  | Open game files | The server thread raises its priority and starts logging and memory management. |  | `SetThreadPriority` `InitializeLogAndErrorHandler` `m_init` | `server.c:835` |
 | 1 | Open game files | step | `gm_open_ok` | Reset world | The game data directory was found. |  | `gm_Open` | `server.c:841` |
 | 2 | Open game files | step |  | Game files missing | The game data directory is missing, so the server has no world rules and opens no socket. |  |  | `server.c:842` |
-| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the Gebaeude (building) type table is rebuilt. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `server.c:846` |
+| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `server.c:846` |
 | 4 | Reset 8 slots | step |  | WSAStartup(0x101) | All player seats are marked free. |  |  | `server.c:878` |
 | 5 | WSAStartup(0x101) | step | `socket_ok` | SO_REUSEADDR | The network library is up and a TCP socket exists. |  | `WSAStartup` `socket` | `server.c:887` |
 | 6 | WSAStartup(0x101) | step |  | Socket setup failed | Windows gave no socket, so the server cannot accept players. | `listen_socket = -1` | `WSACleanup` | `server.c:890` |

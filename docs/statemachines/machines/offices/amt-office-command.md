@@ -12,7 +12,7 @@ Every change of an office holder goes through one command. The sender builds a 1
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 8 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office command round trip](../../svg/offices/amt-office-command.svg)
 

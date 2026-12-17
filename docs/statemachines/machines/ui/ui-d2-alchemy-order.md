@@ -12,7 +12,7 @@ Hires one of the alchemists offered for the player's country seat (Domizil). The
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemist hiring confirmation](../../svg/ui/ui-d2-alchemy-order.svg)
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Applicant selected |  | initial | The player picked one of the offered alchemists in the alchemist contract dialog. |  |
-| Money and workshop check |  | choice | Without enough money nothing happens. A player who already employs an alchemist gets a notice instead of the question. |  |
+| Money and workshop check |  | choice | Without enough money the player only gets the money notice from gm_CheckEntityStock. A player who already employs an alchemist gets a notice instead of the question. |  |
 | Already under contract notice |  | normal | A message box with one button (style 0x100) shows text 0x4048 "You already have an alchemist under contract." |  |
 | Confirm hiring |  | normal | A yes or no box asks "Do you want to engage >%s %s<?" (text 0x4044) with the alchemist's name: a first name from texts 0x417a.. (row of the slot, e.g. Arminius) and an epithet from texts 0x4193.. (column, e.g. the Wise). |  |
 | Waiting for the command |  | normal | The hiring command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status. |  |
@@ -58,7 +58,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Applicant selected | order |  | Money and workshop check | The dialog asks to hire the selected alchemist. | `ret = 0` | `ahm_GetWorkshopOwner` `gm_CheckEntityStock` | `d2_DispatchAlchemyOrder.c:41` |
-| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. The function returns without any message. |  |  | `d2_DispatchAlchemyOrder.c:42` |
+| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking. |  |  | `d2_DispatchAlchemyOrder.c:42` |
 | 2 | Money and workshop check | automatic | `workshop_busy` | Already under contract notice | The country seat (building class 0x1e) already has an alchemist bound through its field +0x65. |  | `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:45` |
 | 3 | Money and workshop check | automatic |  | Confirm hiring | Hiring is possible, so the player is asked to confirm it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:48` |
 | 4 | Already under contract notice | answered |  | Nobody hired | The player closed the notice. |  |  | `d2_DispatchAlchemyOrder.c:72` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, cost, town) is nonzero. |
+| `can_pay` | input | bool | 1 |  | gm_CheckEntityStock(local player, cost, town) is nonzero. When it is zero, gm_CheckEntityStock itself has already shown message box text 0x75 (not enough money). |
 | `workshop_busy` | input | bool | 0 |  | ahm_GetWorkshopOwner(building) is not null: the country seat already has an alchemist under contract. |
 | `confirmed` | input | bool | 1 |  | d2_ShowModalMessageBox(question, 1) returned nonzero. |
 | `command_valid` | input | bool | 1 |  | ahm_DispatchAlchemistCommand returned an id other than -1. |

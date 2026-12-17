@@ -173,7 +173,7 @@
     {
       "id": "ui-d2-active-history-mission-dialog",
       "label": "History mission end dialog",
-      "doc": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or leave to the game loop. Each choice sends system message 10 and waits for the command.",
+      "doc": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or end the game (main_ExitToGameLoop sets main_ExitGameLoopFlag and returns to the frame handler of main_RunGameLoop).",
       "machine": "ui-d2-active-history-mission-dialog"
     },
     {

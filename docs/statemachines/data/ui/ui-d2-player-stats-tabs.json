@@ -26,6 +26,13 @@
       "doc": "d2_TutorialAllowsFlag(0x800) returned nonzero."
     },
     {
+      "name": "meister_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunMeisterListeDialog returned a form id other than -1. Otherwise the masters radio button is disabled."
+    },
+    {
       "name": "saved_tab",
       "role": "internal",
       "type": "int",
@@ -163,9 +170,10 @@
         "d2_CreateGebaeudeListPanel",
         "d2_RunMeisterListeDialog",
         "d2_CreateRadioGroup",
-        "d2_SelectRadioGroup"
+        "d2_SelectRadioGroup",
+        "d2_SetElementEnabled"
       ],
-      "doc": "The panel is allowed. The tutorial is told, the frame and the three sub pages are built and the saved tab is preselected.",
+      "doc": "The panel is allowed. The tutorial is told, the frame and the three sub pages are built and the saved tab is preselected. Without a masters list form the masters button is disabled.",
       "src": "d2_OpenPlayerStats.c:97"
     },
     {
@@ -232,6 +240,7 @@
       "from": "tab0",
       "to": "tab2",
       "event": "tab-meister",
+      "guard": "meister_ok",
       "calls": [
         "d2_SetFormVisibility"
       ],
@@ -242,6 +251,7 @@
       "from": "tab1",
       "to": "tab2",
       "event": "tab-meister",
+      "guard": "meister_ok",
       "calls": [
         "d2_SetFormVisibility"
       ],
@@ -370,6 +380,8 @@
   ],
   "notes": [
     "The row and scroll buttons are tested in every tab as long as their form exists. They are modeled only in the tab where the form is visible.",
+    "When the masters list form is -1 but the saved tab is 2, tab 2 is still preselected and no sub form is visible (d2_SetFormVisibility is called with -1). The masters button is disabled at line 121.",
+    "While the money form exists it is refilled every frame with d2_PopulateInventoryGrid (lines 143-152), whatever tab is shown. On close the three sub forms are destroyed as well (lines 212-220).",
     "The file header comment describes a scripted scene driver. The code is the statistics panel described here."
   ]
 }

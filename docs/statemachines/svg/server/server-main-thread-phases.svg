@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5507 504" width="5507" height="504" role="img" aria-labelledby="t d" data-machine="server-main-thread-phases" data-body="0 74 5507 430">
-<title id="t">ServerMainThread phases</title><desc id="d">The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to the other clients, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.</desc>
+<title id="t">ServerMainThread phases</title><desc id="d">The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to every connected client, the host included, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

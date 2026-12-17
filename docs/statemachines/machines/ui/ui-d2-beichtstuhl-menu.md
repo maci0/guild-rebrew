@@ -12,7 +12,7 @@ Interior loop of the confessional. While UI flag 0x200 is clear it registers the
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Beichtstuhl (confessional) hotspot menu](../../svg/ui/ui-d2-beichtstuhl-menu.svg)
 

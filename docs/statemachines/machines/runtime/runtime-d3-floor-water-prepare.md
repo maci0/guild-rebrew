@@ -12,7 +12,7 @@ PrepareFloorWater builds the water layer of one terrain tile. It finds the tile'
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 9 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Floor tile water build](../../svg/runtime/runtime-d3-floor-water-prepare.svg)
 
@@ -48,14 +48,14 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Tile not being built |  | initial | The water data of the tile is as the last build left it. |  |
-| Find the water texture slot |  | choice | The tile's texture names are searched for the water slot and the water flag of each of the 8x8 cells is cleared. |  |
+| Find the water texture slot |  | choice | When no water slot is cached (+0x8034 is 0xff), the 8 texture names of the tile are copied, upper-cased and searched for WASSER; the first match is cached as the slot. The water flag of each of the 8x8 cells is cleared. |  |
 | Build the water mask |  | choice | A byte mask with one entry per height sample records where the water texture covers the tile. |  |
 | Build the water height map |  | normal | Water heights are interpolated across each span of water samples so that the surface is smooth between its banks. |  |
 | Label connected water regions |  | choice | Connected water samples get a common region number by a fill. Each region is one body of water such as a pond or a river stretch. |  |
 | Rebuild the region table |  | normal | The table with one 0x158 byte record per region is reallocated. New regions get the animated water texture and the current game tick as start time. |  |
 | Build per cell strips and triangles |  | normal | For each of the 8x8 cells the water strips and the triangles per region are generated for the renderer. |  |
-| Free the work buffers |  | choice | The label and mask buffers are freed and cells without water lose their old strip tables. |  |
-| Release water data |  | normal | The tile has no water any more: region textures, the region table and the height map are released. |  |
+| Free the work buffers |  | choice | The label and mask buffers are freed. Cells without water free their two old tables and release their two Direct3D buffers. |  |
+| Release water data |  | normal | The tile has no water any more: the region table and the height map are freed and the region count stays 0. The region textures are not released, because the count the release loop runs over was zeroed at entry. |  |
 
 ## Transitions
 
@@ -72,8 +72,8 @@ stateDiagram-v2
 | 8 | Rebuild the region table | automatic |  | Build per cell strips and triangles | Every body of water on the tile has its record; now its visible surface is built cell by cell. |  |  | `0x0043e375` |
 | 9 | Build per cell strips and triangles | automatic |  | Free the work buffers | All 64 cells were processed. Regions that end up without geometry are dropped with the text "PrepareFloorWater: removed region ...". | `built = 1` | `m_alloc` `m_FreeTracked` `d3_MapWaterRangeIndex` | `0x0043e435` |
 | 10 | Free the work buffers | automatic | `!water` | Release water data | Work buffers are freed and the tile turns out dry. |  | `m_FreeTracked` | `0x0043ec78` |
-| 11 | Free the work buffers | automatic |  | Tile not being built | Work buffers are freed and the tile is flagged for redraw (render flag bit 1). |  | `m_FreeTracked` | `0x0043ecf1` |
-| 12 | Release water data | automatic |  | Tile not being built | Every region gives back its texture, the region table and the height map are freed and the tile is flagged for redraw. | `released = 1` | `d3_ReleaseTexture` `m_FreeTracked` | `0x0043ecf1` |
+| 11 | Free the work buffers | automatic |  | Tile not being built | Work buffers are freed and the tile is flagged for redraw (mask 1 of +0x8036). |  | `m_FreeTracked` | `0x0043ecf1` |
+| 12 | Release water data | automatic |  | Tile not being built | The region table and the height map are freed and the tile is flagged for redraw (mask 1 of +0x8036). The d3_ReleaseTexture loop at 0x0043ec89 runs over the region count at +0x8035, which the function cleared at 0x0043db89 and no dry path refills, so it releases nothing and the region textures keep their references. | `released = 1` | `m_FreeTracked` | `0x0043ecf1` |
 
 ## Events
 

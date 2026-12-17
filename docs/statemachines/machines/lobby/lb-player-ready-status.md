@@ -12,7 +12,7 @@ Server handler of lobby request 1. It accepts a ready value of 0 or 1 from a joi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ready request handling](../../svg/lobby/lb-player-ready-status.svg)
 

@@ -12,7 +12,7 @@ One pass of the lobby loop in ServerMainThread. It counts connected slots, accep
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 10 | 13 | `phase_complete (local), slot flags 0x800, 0x1000, 0x400` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server lobby loop pass](../../svg/server/server-lobby-loop.svg)
 
@@ -118,3 +118,4 @@ stateDiagram-v2
 
 - The comparison at server.c:321 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.
 - The leave check and the sleep still run in the pass that sets phase_complete.
+- The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, server.c:1071), so the host test comes first and nobody else is closed when the host leaves.

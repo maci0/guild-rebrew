@@ -12,7 +12,7 @@ Developer cheat keys of the client. While the cached debug mode is 2, gm_Dispatc
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 4 | 26 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Debug hotkey dispatch](../../svg/runtime/runtime-d2-debug-hotkey-dispatch.svg)
 
@@ -86,8 +86,8 @@ stateDiagram-v2
 | 18 | Switch on the scancode | automatic | `scancode == 0x2e && !combat_lighting` | Waiting for a key | C stages a cutscene request of type 6 (sub code 0x20) between the local player and the first entity slot whose type byte +9 differs from the player's, timed 30 units ahead. The guard on combat cutscene lighting suggests a fight scene, which was not confirmed. | `action = 12` | `gm_AddTime` `cm_EnqueueStagedPacket` | `0x005363b0` |
 | 19 | Switch on the scancode | automatic | `scancode == 0x2e` | Waiting for a key | C is ignored while a combat cutscene is already on screen. | `action = 0` |  | `0x005363b7` |
 | 20 | Switch on the scancode | automatic | `scancode == 0x1e` | Sit toggle | The developer pressed A to make the selected person sit down or stand up. Runs the sit toggle. | `action = 13` |  | `0x00536487` |
-| 21 | Switch on the scancode | automatic | `scancode == 0x1f && mode_flag4` | Waiting for a key | S sends system message 0x11 to the server. It only works when client mode bit 4 is set. | `action = 14` | `cm_RequestSysMessage` | `0x00536529` |
-| 22 | Switch on the scancode | automatic | `scancode == 0x1f` | Waiting for a key | S does nothing when client mode bit 4 is clear. | `action = 0` |  | `0x00536530` |
+| 21 | Switch on the scancode | automatic | `scancode == 0x1f && mode_flag4` | Waiting for a key | S sends system message 0x11 to the server. It only works when mask 4 of gm_ClientModeFlags is set. | `action = 14` | `cm_RequestSysMessage` | `0x00536529` |
+| 22 | Switch on the scancode | automatic | `scancode == 0x1f` | Waiting for a key | S does nothing when mask 4 of gm_ClientModeFlags is clear. | `action = 0` |  | `0x00536530` |
 | 23 | Switch on the scancode | automatic |  | Waiting for a key | Any other key has no debug action. |  |  | `0x0053655f` |
 | 24 | Sit toggle | automatic |  | Waiting for a key | The public office byte +0x166 of the local player's slot is flipped and a selected person has been told to sit down or stand up. |  | `ch_CancelActionQueue` `ch_QueueStandUpAnimation` `CreateAnimationEvent` `ch_QueuePlayAnimation` | `0x00536498` |
 | 25 | Waiting for the spawned character | command-done |  | Waiting for a key | The new character exists. If it has a 3D model it is flagged as seated, gets a beer mug ("ub_BIERKRUG") in its hand, sits down ("sitzend/hinsetzen") and plays the seated writing animation ("sitzend/sitz_schreiben"). |  | `cm_GetCommandResult` `ch_SetBodyAttachment` `CreateAnimationEvent` `ch_QueuePlayAnimation` | `0x0053626f` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | `has_partner` | input | bool | 0 |  | Field +0x5c of the local player's entity slot is not -1. |
 | `candidate_found` | input | bool | 1 |  | Some later slot below 0xff has type byte +9 == 1, state byte +2 != 0x0a and field +0x5c == -1. |
 | `combat_lighting` | input | bool | 0 |  | cut_CombatCutsceneLightingActive: a combat cutscene is on screen. |
-| `mode_flag4` | input | bool | 0 |  | gm_ClientModeFlags & 4. The meaning of this client mode bit is not established. |
+| `mode_flag4` | input | bool | 0 |  | gm_ClientModeFlags & 4 (mask 4). The meaning of this client mode flag is not established. |
 | `action` | output | int | 0 | 1 = D: stage cutscene packet type 4, 2 = P: set player entity level 1, 3 = G: free character model of selected person, 4 = J: write 2 to the blocked field, 5 = U: add random amount to field +0x24, 6 = B: message 0x47 for selected building, 7 = H: link player with a free entity, 8 = I: mission override, 9 = W: spawn seated character, 10 = K: message 0x72 for selected person, 11 = L: destroy building object, 12 = C: stage cutscene packet type 6, 13 = A: sit toggle, 14 = S: system message 0x11 | Action that ran, 0 when the key did nothing. |
 
 ## Sources
@@ -128,7 +128,7 @@ stateDiagram-v2
 - d2_DispatchDebugHotkey is SIZE_MISMATCH. The jump table (targets at 0x0053656c, index bytes at 0x005365a8) and every guard were read from the native code. The C source agrees with them.
 - The key letters assume a QWERTY layout. On a German keyboard the same scancodes carry the same letters for all keys used here.
 - Byte +0x166 is the public office held (0 for none; +0x167 is the highest office so far, +0x168 the office applied for, +0x169 the guild office 0x1E..0x21). A toggles it on the local player, and D picks the first other office holder.
-- The UI slice documents the same function as runtime-d2-debug-hotkey-dispatch. This machine was written independently from the native code.
+- No other machine models this function; debug-key-mode (game-rules) covers the caller gm_DispatchDebugMode.
 - gm_DispatchDebugMode (0x005365d0) belongs to another slice. It was only read far enough to see the call condition gm_CachedDebugMode == 2.
 - The time offset in the two cutscene requests is gm_AddTime(time, 0, 0x1e, 0). gm_AddTime (GOLDTL 0x00500bb0, EXACT) takes hours, minutes and seconds of the game clock, so the cutscenes are stamped 30 game minutes ahead.
 - The C body has status SIZE_MISMATCH. The key to handler mapping was read from the byte table at 0x005365a8 and the jump table at 0x0053656c, and every handler was compared with the C text. They agree.
@@ -142,5 +142,5 @@ stateDiagram-v2
 - key-d at 0x00535eeb: Stage a type 4 cutscene packet (byte +0x08 = 4, byte +0x26 = 0x22, +0x14 = -1, byte +0x30 = 2). Sender and first actor are the local player's entity id. The second actor is the first table record that is in use, holds a public office (nonzero byte +0x166) and is not the local player. The time stamp is the game time plus 0x1e in the second gm_AddTime field.
 - key-h at 0x005361ba: Link the local player to a partner: search records after the local slot, up to index 0xfe, for one with byte +0x09 == 1, byte +0x02 != 0x0a and +0x5c == -1. That record gets byte +0x02 = 8, +0x5c = local entity id and the local word +0x50. The local record gets +0x5c = partner entity id and byte +0x08 = 0.
 - key-k at 0x005362ed: Send message type 0x72 (byte +0x04) with +0x0c = -1, byte +0x36 = 2, sender = local entity id, the game time at +0x28, and the selected person's id (+0x04) at +0x5c.
-- key-c at 0x005363bd: Stage a type 6 cutscene packet (byte +0x08 = 6, byte +0x26 = 0x20, +0x14 = -1, byte +0x30 = 2). +0x0c and +0x34 are the local player's entity id. +0x38 is the entity id of the first record from index 1 whose byte +0x09 differs from the local player's. Time stamp as for key D.
+- key-c at 0x005363bd: Stage a type 6 cutscene packet (byte +0x08 = 6, byte +0x26 = 0x20, +0x14 = -1, byte +0x30 = 2). +0x0c and +0x34 are the local player's entity id. +0x38 is the entity id of the first record from index 1 whose byte +0x09 differs from the local player's; when none differs the loop ends at index 768 and reads the id one record past the 768 entry table (0x005363f7). Time stamp as for key D.
 - key-b at 0x00536093: Send message type 0x47 (byte +0x04) with +0x0c = -1, byte +0x36 = 2, sender = local entity id, the game time at +0x28, +0x5c = local entity id, +0x58 = entity id of the record indexed by the selected building's word +0x27, word +0x60 = 0x1d6d and word +0x62 = 0x1d76.

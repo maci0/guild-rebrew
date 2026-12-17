@@ -12,7 +12,7 @@ vfs_init scans the game data folder and the archives inside it into a directory 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 3 | 6 | `vfs_RootDir` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Virtual file system lifecycle](../../svg/runtime/runtime-vfs-lifecycle.svg)
 
@@ -46,8 +46,8 @@ stateDiagram-v2
 | 1 | Scanning the data folder | automatic | `root_found` | Mounted | The data folder was found and indexed. The game can now load its files. | `ret = 1` |  | `vfs.c:3014` |
 | 2 | Scanning the data folder | automatic |  | Not mounted | The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail. | `ret = 0` |  | `vfs.c:3014` |
 | 3 | Mounted | exit | `open_streams != 0 && verbose` | Not mounted | Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed. | `warned = 1`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `ReportClientMessage` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3049` |
-| 4 | Mounted | exit |  | Not mounted | Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released. | `warned = 0`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `m_pool_first` `CloseVfsStream` `m_pool_free_all` | `vfs.c:3045` |
-| 5 | Not mounted | exit |  | Not mounted | Unmounting without a tree only resets the stream counter and the compare mode. | `warned = 0` |  | `vfs.c:3059` |
+| 4 | Mounted | exit |  | Not mounted | Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released. | `warned = 0`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3045` |
+| 5 | Not mounted | exit |  | Not mounted | Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset. | `warned = open_streams != 0 && verbose`<br>`closed_leftovers = open_streams` | `ReportClientMessage` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3059` |
 
 ## Events
 

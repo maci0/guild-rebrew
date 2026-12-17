@@ -12,7 +12,7 @@ The client builds contain a function that the source lists under the name lb_ExP
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client function at the lb_ExPlayerRecordBroadcast address](../../svg/lobby/lb-client-hatred-reply-check.svg)
 

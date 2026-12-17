@@ -12,7 +12,7 @@ EmitCrashModuleLine decides for each stack walk candidate whether a symbol line 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 7 | `st[4]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Crash dump frame line filter](../../svg/runtime/runtime-err-crash-frame-filter.svg)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `in_symbols` | input | bool | 1 |  | The address lies inside a function record of the symbol blob. |
 | `calls_previous` | input | bool | 1 |  | st[4] == st[3]: the call in front of this return address targets the function printed last. |
-| `all_frames` | input | bool | 1 |  | g_crash_dump_all_frames, flag bit 0x10 of the handler. Set in the client. |
+| `all_frames` | input | bool | 1 |  | g_crash_dump_all_frames, mask 0x10 of the handler flags. Set in the client: main_InitRuntime passes flags 0x10. |
 | `budget` | internal | int | 0 |  | st[5]. The exception filter starts it at 0 and nothing in this function raises it. |
 | `chain` | internal | int | 0 |  | st[6]. Counts confirmed caller links. |
 | `emitted` | output | int | 0 | 0 = none, 1 = plain, 2 = with "--> " prefix, 3 = with "??? " prefix | Line written for this candidate. |

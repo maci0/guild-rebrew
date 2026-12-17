@@ -5,7 +5,7 @@
   "parent": "runtime-sbs-compile",
   "subsystem": "runtime",
   "kind": "lifecycle",
-  "summary": "The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. No game code outside the sbs_ functions calls these editor entry points.",
+  "summary": "The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. Outside the sbs_ functions only sb_ShutdownAudio calls one of them (sbs_DestroySB), and nothing in src/Develop calls sb_ShutdownAudio.",
   "stateVar": "sbs_BankManager, sbs_BankCount",
   "sources": [
     {
@@ -56,6 +56,13 @@
       "module": "GOLDTL",
       "va": "0x00423e10",
       "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c",
+      "function": "sbs_LoadSampleBanks",
+      "module": "GOLDTL",
+      "va": "0x00424de0",
+      "basis": "native"
     }
   ],
   "variables": [
@@ -97,6 +104,11 @@
       "id": "write",
       "label": "sbs_WriteSampleBank(path)",
       "doc": "Write the bank description as a text file."
+    },
+    {
+      "id": "load",
+      "label": "sbs_LoadSampleBanks(path, suffix)",
+      "doc": "Read a bank description from a sample list text file."
     },
     {
       "id": "destroy",
@@ -165,6 +177,63 @@
       ],
       "src": "sbs_CreateSB.c:14",
       "doc": "Creating a bank first destroys the current one, then starts a new one."
+    },
+    {
+      "from": "clean",
+      "to": "none",
+      "event": "create",
+      "actions": [
+        "count = 0",
+        "ret = -1"
+      ],
+      "calls": [
+        "sbs_DestroySB",
+        "m_alloc"
+      ],
+      "src": "sbs_CreateSB.c:45",
+      "doc": "The old bank is destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left."
+    },
+    {
+      "from": "dirty",
+      "to": "none",
+      "event": "create",
+      "guard": "!alloc_ok",
+      "actions": [
+        "count = 0",
+        "ret = -1"
+      ],
+      "calls": [
+        "sbs_DestroySB",
+        "m_alloc"
+      ],
+      "src": "sbs_CreateSB.c:45",
+      "doc": "The old bank and its unsaved edits are destroyed first; when the new root record cannot be allocated (or no name is given) the call fails and no bank is left."
+    },
+    {
+      "from": "none",
+      "to": "clean",
+      "event": "load",
+      "guard": "alloc_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "fopen",
+        "m_alloc",
+        "sbs_GetFileSize"
+      ],
+      "src": "0x00424e2e",
+      "doc": "The sample list file is read into a new bank description. Loading never touches the edit counter, so the bank starts without unsaved edits."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "load",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "0x00424df9",
+      "doc": "A bank is already in memory, the file does not open or the root record cannot be allocated: nothing is loaded and the call returns -1."
     },
     {
       "from": "dirty",
@@ -308,7 +377,7 @@
   ],
   "notes": [
     "sbs_FreeSampleBank (SIZE_MISMATCH) and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.",
-    "sbs_LoadSampleBanks (SIZE_MISMATCH, 0x00424de0) also allocates sbs_BankManager from a text file. Its effect on sbs_BankCount was not verified from native code.",
+    "sbs_LoadSampleBanks (SIZE_MISMATCH) was read from GOLDTL 0x00424de0: it returns -1 at once when sbs_BankManager is set (0x00424df9), opens the file, allocates the root record and parses it. It never reads or writes sbs_BankCount (0x006b7d6c). Its parse failure paths after the root allocation were not modelled. Nothing in src/Develop calls it.",
     "The edit event merges the success paths of several edit functions; each of them returns -1 without raising the counter when the named set or sample is missing."
   ]
 }

@@ -35,10 +35,10 @@
 </g>
 <g class="fa-edge" data-i="0">
 <path class="fa-line" d="M407.0,293.6 C397.0,293.6 394.0,295.8 394.0,298.0 C394.0,300.2 397.0,302.4 407.0,302.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M407.0,293.6 C397.0,293.6 394.0,295.8 394.0,298.0 C394.0,300.2 397.0,302.4 407.0,302.4"/>
-<rect class="fa-lbg" x="191.0" y="274.0" width="200" height="48" rx="4"/>
-<text class="fa-ev" x="291.0" y="288.0" text-anchor="middle">create</text>
-<text class="fa-gd" x="291.0" y="302.0" text-anchor="middle">[!resource_valid || !slot_ok]</text>
-<text class="fa-ac" x="291.0" y="316.0" text-anchor="middle">/ ret = -1</text>
+<rect class="fa-lbg" x="268.0" y="274.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="329.5" y="288.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="329.5" y="302.0" text-anchor="middle">[!resource_valid]</text>
+<text class="fa-ac" x="329.5" y="316.0" text-anchor="middle">/ ret = -1</text>
 </g>
 <g class="fa-edge" data-i="1">
 <path class="fa-line" d="M475.0,320.0 C360.0,344.0 360.0,355.0 360.0,365.2 C360.0,375.3 360.0,384.7 360.0,396.3 C360.0,408.0 360.0,422.0 360.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M475.0,320.0 C360.0,344.0 360.0,355.0 360.0,365.2 C360.0,375.3 360.0,384.7 360.0,396.3 C360.0,408.0 360.0,422.0 360.0,444.0"/>
@@ -80,9 +80,9 @@
 <text class="fa-ev" x="54.5" y="387.0" text-anchor="middle">destroy</text>
 </g>
 <g class="fa-edge" data-i="9">
-<path class="fa-line" d="M407.0,284.8 C177.0,284.8 174.0,291.4 174.0,298.0 C174.0,304.6 177.0,311.2 407.0,311.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M407.0,284.8 C177.0,284.8 174.0,291.4 174.0,298.0 C174.0,304.6 177.0,311.2 407.0,311.2"/>
-<rect class="fa-lbg" x="110.0" y="288.0" width="61" height="20" rx="4"/>
-<text class="fa-ev" x="140.5" y="302.0" text-anchor="middle">destroy</text>
+<path class="fa-line" d="M407.0,284.8 C254.0,284.8 251.0,291.4 251.0,298.0 C251.0,304.6 254.0,311.2 407.0,311.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M407.0,284.8 C254.0,284.8 251.0,291.4 251.0,298.0 C251.0,304.6 254.0,311.2 407.0,311.2"/>
+<rect class="fa-lbg" x="187.0" y="288.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="217.5" y="302.0" text-anchor="middle">destroy</text>
 </g>
 <g class="fa-edge" data-i="10">
 <path class="fa-line" d="M442.0,68.0 C201.0,111.0 201.0,132.5 201.0,146.1 C201.0,159.7 201.0,165.3 201.0,171.0 C201.0,176.7 201.0,182.3 201.0,195.9 C201.0,209.5 201.0,231.0 448.0,276.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M442.0,68.0 C201.0,111.0 201.0,132.5 201.0,146.1 C201.0,159.7 201.0,165.3 201.0,171.0 C201.0,176.7 201.0,182.3 201.0,195.9 C201.0,209.5 201.0,231.0 448.0,276.0"/>

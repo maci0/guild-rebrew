@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-resource-refcount.json`](../../data/ui/ui-d2-reso
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [GUI window slot lifecycle](ui-window-lifecycle.md) / [GUI control slot lifecycle by kind](ui-element-lifecycle.md)
 
-Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button or form item raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
+Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-resource-refcount)
 
@@ -12,7 +12,7 @@ Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource)
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d2_FileObjTable[i] +0x40` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![2D resource reference count](../../svg/ui/ui-d2-resource-refcount.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | d2_AddRefcount(i) | A control that shows this resource is created (d2_CreateElementCore, d2_CreateField, d2_CreateTextButton, d2_LoadForm). |
+| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:37). |
 | `sub` | d2_DecrementRefcount(i) | A control that showed this resource goes away. |
 
 ## Variables

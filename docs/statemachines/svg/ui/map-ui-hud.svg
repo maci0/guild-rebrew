@@ -185,8 +185,8 @@
 </g>
 <g class="fa-edge" data-i="30">
 <path class="fa-line" d="M877.0,673.0 C792.0,640.0 749.5,640.0 710.3,640.0 C671.2,640.0 635.3,640.0 599.5,640.0 C563.7,640.0 527.8,640.0 495.7,640.0 C463.5,640.0 435.0,640.0 378.0,633.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,673.0 C792.0,640.0 749.5,640.0 710.3,640.0 C671.2,640.0 635.3,640.0 599.5,640.0 C563.7,640.0 527.8,640.0 495.7,640.0 C463.5,640.0 435.0,640.0 378.0,633.0"/>
-<rect class="fa-lbg" x="512.0" y="629.0" width="175" height="20" rx="4"/>
-<text class="fa-ev" x="599.5" y="643.0" text-anchor="middle">to-ui-d2-player-bar-form</text>
+<rect class="fa-lbg" x="515.5" y="629.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="643.0" text-anchor="middle">to-ui-d2-town-view-fade</text>
 </g>
 <g class="fa-edge" data-i="31">
 <path class="fa-line" d="M378.0,653.0 C435.0,675.0 463.5,675.0 502.7,675.0 C542.0,675.0 592.0,675.0 654.5,675.0 C717.0,675.0 792.0,675.0 877.0,675.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,653.0 C435.0,675.0 463.5,675.0 502.7,675.0 C542.0,675.0 592.0,675.0 654.5,675.0 C717.0,675.0 792.0,675.0 877.0,675.0"/>
@@ -196,7 +196,7 @@
 <g class="fa-edge" data-i="32">
 <path class="fa-line" d="M877.0,681.0 C792.0,780.0 749.5,780.0 710.3,780.0 C671.2,780.0 635.3,780.0 599.5,780.0 C563.7,780.0 527.8,780.0 495.7,780.0 C463.5,780.0 435.0,780.0 378.0,817.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,681.0 C792.0,780.0 749.5,780.0 710.3,780.0 C671.2,780.0 635.3,780.0 599.5,780.0 C563.7,780.0 527.8,780.0 495.7,780.0 C463.5,780.0 435.0,780.0 378.0,817.0"/>
 <rect class="fa-lbg" x="512.0" y="769.0" width="175" height="20" rx="4"/>
-<text class="fa-ev" x="599.5" y="783.0" text-anchor="middle">to-ui-d2-player-bar-open</text>
+<text class="fa-ev" x="599.5" y="783.0" text-anchor="middle">to-ui-d2-player-bar-form</text>
 </g>
 <g class="fa-edge" data-i="33">
 <path class="fa-line" d="M378.0,837.0 C435.0,815.0 463.5,815.0 495.7,815.0 C527.8,815.0 563.7,815.0 599.5,815.0 C635.3,815.0 671.2,815.0 710.3,815.0 C749.5,815.0 792.0,815.0 877.0,683.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,837.0 C435.0,815.0 463.5,815.0 495.7,815.0 C527.8,815.0 563.7,815.0 599.5,815.0 C635.3,815.0 671.2,815.0 710.3,815.0 C749.5,815.0 792.0,815.0 877.0,683.0"/>
@@ -205,8 +205,8 @@
 </g>
 <g class="fa-edge" data-i="34">
 <path class="fa-line" d="M1004.0,662.0 C1124.0,264.0 1184.0,264.0 1231.9,264.0 C1279.8,264.0 1315.7,264.0 1351.5,264.0 C1387.3,264.0 1423.2,264.0 1465.8,264.0 C1508.5,264.0 1558.0,264.0 1657.0,249.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1004.0,662.0 C1124.0,264.0 1184.0,264.0 1231.9,264.0 C1279.8,264.0 1315.7,264.0 1351.5,264.0 C1387.3,264.0 1423.2,264.0 1465.8,264.0 C1508.5,264.0 1558.0,264.0 1657.0,249.0"/>
-<rect class="fa-lbg" x="1254.0" y="253.0" width="195" height="20" rx="4"/>
-<text class="fa-ev" x="1351.5" y="267.0" text-anchor="middle">to-ui-d2-quick-chat-overlay</text>
+<rect class="fa-lbg" x="1264.0" y="253.0" width="175" height="20" rx="4"/>
+<text class="fa-ev" x="1351.5" y="267.0" text-anchor="middle">to-ui-d2-player-bar-open</text>
 </g>
 <g class="fa-edge" data-i="35">
 <path class="fa-line" d="M1657.0,229.0 C1558.0,229.0 1479.5,229.0 1414.1,229.0 C1348.7,229.0 1296.3,229.0 1240.2,229.0 C1184.0,229.0 1124.0,229.0 1004.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1657.0,229.0 C1558.0,229.0 1479.5,229.0 1414.1,229.0 C1348.7,229.0 1296.3,229.0 1240.2,229.0 C1184.0,229.0 1124.0,229.0 1004.0,660.0"/>
@@ -215,8 +215,8 @@
 </g>
 <g class="fa-edge" data-i="36">
 <path class="fa-line" d="M877.0,685.0 C792.0,850.0 749.5,850.0 710.3,850.0 C671.2,850.0 635.3,850.0 599.5,850.0 C563.7,850.0 527.8,850.0 495.7,850.0 C463.5,850.0 435.0,850.0 378.0,909.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,685.0 C792.0,850.0 749.5,850.0 710.3,850.0 C671.2,850.0 635.3,850.0 599.5,850.0 C563.7,850.0 527.8,850.0 495.7,850.0 C463.5,850.0 435.0,850.0 378.0,909.0"/>
-<rect class="fa-lbg" x="492.0" y="839.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="599.5" y="853.0" text-anchor="middle">to-ui-d2-building-view-right-…</text>
+<rect class="fa-lbg" x="502.0" y="839.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="853.0" text-anchor="middle">to-ui-d2-quick-chat-overlay</text>
 </g>
 <g class="fa-edge" data-i="37">
 <path class="fa-line" d="M378.0,929.0 C435.0,885.0 463.5,885.0 495.7,885.0 C527.8,885.0 563.7,885.0 599.5,885.0 C635.3,885.0 671.2,885.0 710.3,885.0 C749.5,885.0 792.0,885.0 877.0,687.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,929.0 C435.0,885.0 463.5,885.0 495.7,885.0 C527.8,885.0 563.7,885.0 599.5,885.0 C635.3,885.0 671.2,885.0 710.3,885.0 C749.5,885.0 792.0,885.0 877.0,687.0"/>
@@ -225,8 +225,8 @@
 </g>
 <g class="fa-edge" data-i="38">
 <path class="fa-line" d="M877.0,689.0 C792.0,920.0 749.5,920.0 710.3,920.0 C671.2,920.0 635.3,920.0 599.5,920.0 C563.7,920.0 527.8,920.0 495.7,920.0 C463.5,920.0 435.0,920.0 378.0,1001.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,689.0 C792.0,920.0 749.5,920.0 710.3,920.0 C671.2,920.0 635.3,920.0 599.5,920.0 C563.7,920.0 527.8,920.0 495.7,920.0 C463.5,920.0 435.0,920.0 378.0,1001.0"/>
-<rect class="fa-lbg" x="519.0" y="909.0" width="161" height="20" rx="4"/>
-<text class="fa-ev" x="599.5" y="923.0" text-anchor="middle">to-ui-d2-scene-tooltip</text>
+<rect class="fa-lbg" x="492.0" y="909.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="923.0" text-anchor="middle">to-ui-d2-building-view-right-…</text>
 </g>
 <g class="fa-edge" data-i="39">
 <path class="fa-line" d="M378.0,1021.0 C435.0,955.0 463.5,955.0 495.7,955.0 C527.8,955.0 563.7,955.0 599.5,955.0 C635.3,955.0 671.2,955.0 710.3,955.0 C749.5,955.0 792.0,955.0 877.0,691.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,1021.0 C435.0,955.0 463.5,955.0 495.7,955.0 C527.8,955.0 563.7,955.0 599.5,955.0 C635.3,955.0 671.2,955.0 710.3,955.0 C749.5,955.0 792.0,955.0 877.0,691.0"/>
@@ -235,8 +235,8 @@
 </g>
 <g class="fa-edge" data-i="40">
 <path class="fa-line" d="M877.0,693.0 C792.0,990.0 749.5,990.0 710.3,990.0 C671.2,990.0 635.3,990.0 599.5,990.0 C563.7,990.0 527.8,990.0 495.7,990.0 C463.5,990.0 435.0,990.0 378.0,1093.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,693.0 C792.0,990.0 749.5,990.0 710.3,990.0 C671.2,990.0 635.3,990.0 599.5,990.0 C563.7,990.0 527.8,990.0 495.7,990.0 C463.5,990.0 435.0,990.0 378.0,1093.0"/>
-<rect class="fa-lbg" x="495.5" y="979.0" width="208" height="20" rx="4"/>
-<text class="fa-ev" x="599.5" y="993.0" text-anchor="middle">to-ui-d2-selection-info-panel</text>
+<rect class="fa-lbg" x="519.0" y="979.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="993.0" text-anchor="middle">to-ui-d2-scene-tooltip</text>
 </g>
 <g class="fa-edge" data-i="41">
 <path class="fa-line" d="M378.0,1113.0 C435.0,1025.0 463.5,1025.0 495.7,1025.0 C527.8,1025.0 563.7,1025.0 599.5,1025.0 C635.3,1025.0 671.2,1025.0 710.3,1025.0 C749.5,1025.0 792.0,1025.0 877.0,695.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,1113.0 C435.0,1025.0 463.5,1025.0 495.7,1025.0 C527.8,1025.0 563.7,1025.0 599.5,1025.0 C635.3,1025.0 671.2,1025.0 710.3,1025.0 C749.5,1025.0 792.0,1025.0 877.0,695.0"/>
@@ -245,8 +245,8 @@
 </g>
 <g class="fa-edge" data-i="42">
 <path class="fa-line" d="M1004.0,673.0 C1124.0,632.0 1184.0,632.0 1231.9,632.0 C1279.8,632.0 1315.7,632.0 1351.5,632.0 C1387.3,632.0 1423.2,632.0 1465.8,632.0 C1508.5,632.0 1558.0,632.0 1657.0,617.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1004.0,673.0 C1124.0,632.0 1184.0,632.0 1231.9,632.0 C1279.8,632.0 1315.7,632.0 1351.5,632.0 C1387.3,632.0 1423.2,632.0 1465.8,632.0 C1508.5,632.0 1558.0,632.0 1657.0,617.0"/>
-<rect class="fa-lbg" x="1271.0" y="621.0" width="161" height="20" rx="4"/>
-<text class="fa-ev" x="1351.5" y="635.0" text-anchor="middle">to-ui-d2-status-banner</text>
+<rect class="fa-lbg" x="1247.5" y="621.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="1351.5" y="635.0" text-anchor="middle">to-ui-d2-selection-info-panel</text>
 </g>
 <g class="fa-edge" data-i="43">
 <path class="fa-line" d="M1657.0,597.0 C1558.0,597.0 1479.5,597.0 1414.1,597.0 C1348.7,597.0 1296.3,597.0 1240.2,597.0 C1184.0,597.0 1124.0,597.0 1004.0,671.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1657.0,597.0 C1558.0,597.0 1479.5,597.0 1414.1,597.0 C1348.7,597.0 1296.3,597.0 1240.2,597.0 C1184.0,597.0 1124.0,597.0 1004.0,671.0"/>
@@ -255,8 +255,8 @@
 </g>
 <g class="fa-edge" data-i="44">
 <path class="fa-line" d="M1004.0,676.0 C1124.0,709.0 1184.0,709.0 1240.2,709.0 C1296.3,709.0 1348.7,709.0 1414.1,709.0 C1479.5,709.0 1558.0,709.0 1657.0,709.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1004.0,676.0 C1124.0,709.0 1184.0,709.0 1240.2,709.0 C1296.3,709.0 1348.7,709.0 1414.1,709.0 C1479.5,709.0 1558.0,709.0 1657.0,709.0"/>
-<rect class="fa-lbg" x="1267.5" y="698.0" width="168" height="20" rx="4"/>
-<text class="fa-ev" x="1351.5" y="712.0" text-anchor="middle">to-ui-d2-town-view-fade</text>
+<rect class="fa-lbg" x="1271.0" y="698.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="1351.5" y="712.0" text-anchor="middle">to-ui-d2-status-banner</text>
 </g>
 <g class="fa-edge" data-i="45">
 <path class="fa-line" d="M1657.0,689.0 C1558.0,674.0 1508.5,674.0 1455.8,674.0 C1403.2,674.0 1347.3,674.0 1277.5,674.0 C1207.8,674.0 1124.0,674.0 1004.0,674.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1657.0,689.0 C1558.0,674.0 1508.5,674.0 1455.8,674.0 C1403.2,674.0 1347.3,674.0 1277.5,674.0 C1207.8,674.0 1124.0,674.0 1004.0,674.0"/>
@@ -363,45 +363,45 @@
 <text x="1787" y="879" text-anchor="middle">Market square object clicks</text>
 <text class="fa-child" x="1787" y="897" text-anchor="middle">▸ sub-machine</text>
 </g>
+<g class="fa-state fa-sub" data-id="ui-d2-town-view-fade" data-child="ui-d2-town-view-fade">
+<rect x="110" y="612" width="268" height="62" rx="31"/>
+<text x="244" y="639" text-anchor="middle">Options menu fade transition</text>
+<text class="fa-child" x="244" y="657" text-anchor="middle">▸ sub-machine</text>
+</g>
 <g class="fa-state fa-sub" data-id="ui-d2-player-bar-form" data-child="ui-d2-player-bar-form">
-<rect x="24" y="612" width="354" height="62" rx="31"/>
-<text x="201" y="639" text-anchor="middle">Player bar form for person pick dialogs</text>
-<text class="fa-child" x="201" y="657" text-anchor="middle">▸ sub-machine</text>
+<rect x="24" y="796" width="354" height="62" rx="31"/>
+<text x="201" y="823" text-anchor="middle">Player bar form for person pick dialogs</text>
+<text class="fa-child" x="201" y="841" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-player-bar-open" data-child="ui-d2-player-bar-open">
-<rect x="212" y="796" width="166" height="62" rx="31"/>
-<text x="295" y="823" text-anchor="middle">Player bar open</text>
-<text class="fa-child" x="295" y="841" text-anchor="middle">▸ sub-machine</text>
+<rect x="1657" y="208" width="166" height="62" rx="31"/>
+<text x="1740" y="235" text-anchor="middle">Player bar open</text>
+<text class="fa-child" x="1740" y="253" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-quick-chat-overlay" data-child="ui-d2-quick-chat-overlay">
-<rect x="1657" y="208" width="229" height="62" rx="31"/>
-<text x="1771.5" y="235" text-anchor="middle">Quick chat line overlay</text>
-<text class="fa-child" x="1771.5" y="253" text-anchor="middle">▸ sub-machine</text>
+<rect x="149" y="888" width="229" height="62" rx="31"/>
+<text x="263.5" y="915" text-anchor="middle">Quick chat line overlay</text>
+<text class="fa-child" x="263.5" y="933" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-building-view-right-click" data-child="ui-d2-building-view-right-click">
-<rect x="40" y="888" width="338" height="62" rx="31"/>
-<text x="209" y="915" text-anchor="middle">Right click and Enter handling in the</text>
-<text class="fa-child" x="209" y="933" text-anchor="middle">▸ sub-machine</text>
+<rect x="40" y="980" width="338" height="62" rx="31"/>
+<text x="209" y="1007" text-anchor="middle">Right click and Enter handling in the</text>
+<text class="fa-child" x="209" y="1025" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-scene-tooltip" data-child="ui-d2-scene-tooltip">
-<rect x="134" y="980" width="244" height="62" rx="31"/>
-<text x="256" y="1007" text-anchor="middle">Scene and element tooltip</text>
-<text class="fa-child" x="256" y="1025" text-anchor="middle">▸ sub-machine</text>
+<rect x="134" y="1072" width="244" height="62" rx="31"/>
+<text x="256" y="1099" text-anchor="middle">Scene and element tooltip</text>
+<text class="fa-child" x="256" y="1117" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-selection-info-panel" data-child="ui-d2-selection-info-panel">
-<rect x="173" y="1072" width="205" height="62" rx="31"/>
-<text x="275.5" y="1099" text-anchor="middle">Selection info panel</text>
-<text class="fa-child" x="275.5" y="1117" text-anchor="middle">▸ sub-machine</text>
+<rect x="1657" y="576" width="205" height="62" rx="31"/>
+<text x="1759.5" y="603" text-anchor="middle">Selection info panel</text>
+<text class="fa-child" x="1759.5" y="621" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-status-banner" data-child="ui-d2-status-banner">
-<rect x="1657" y="576" width="189" height="62" rx="31"/>
-<text x="1751.5" y="603" text-anchor="middle">Status banner text</text>
-<text class="fa-child" x="1751.5" y="621" text-anchor="middle">▸ sub-machine</text>
-</g>
-<g class="fa-state fa-sub" data-id="ui-d2-town-view-fade" data-child="ui-d2-town-view-fade">
-<rect x="1657" y="668" width="276" height="62" rx="31"/>
-<text x="1795" y="695" text-anchor="middle">Town overview fade transition</text>
-<text class="fa-child" x="1795" y="713" text-anchor="middle">▸ sub-machine</text>
+<rect x="1657" y="668" width="189" height="62" rx="31"/>
+<text x="1751.5" y="695" text-anchor="middle">Status banner text</text>
+<text class="fa-child" x="1751.5" y="713" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-person-speech-click" data-child="ui-d2-person-speech-click">
 <rect x="126" y="704" width="252" height="62" rx="31"/>

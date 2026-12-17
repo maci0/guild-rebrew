@@ -12,7 +12,7 @@ The tutorial explains each step in a popup with spoken text and a continue butto
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 4 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tutorial main dialog: open and wait for continue](../../svg/ui/ui-d2-tutorial-main-dialog.svg)
 
@@ -44,7 +44,7 @@ stateDiagram-v2
 | No tutorial popup |  | initial | The tutorial shows no explanation. The popup field of the owner object is 0. |  |
 | Create the popup |  | choice | The popup is created from form tutorial\main with element id 0x5ec. |  |
 | Popup shown, waiting |  | normal | The player reads or hears the explanation. A continue button (text 0x7d) sits at the bottom. |  |
-| Player continued |  | final | The poll returned 1. The tutorial script moves to its next step and removes the popup itself. |  |
+| Player continued |  | final | The poll returned 1. d2_StepTutorialStateMachine (states 2 and 3) moves to the next tutorial step. Neither function removes the popup: owner field +0x74 stays set and later steps poll the same popup again. |  |
 
 ## Transitions
 

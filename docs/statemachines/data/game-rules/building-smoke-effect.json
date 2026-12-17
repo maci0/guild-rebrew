@@ -14,6 +14,13 @@
       "module": "GOLDTL",
       "va": "0x0052db70",
       "basis": "source"
+    },
+    {
+      "function": "cm_ExDestroyBuilding",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "module": "GOLDTL",
+      "va": "0x004cbc90",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -29,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The character object of that worker has field +0xc8 set. Its meaning is not established; when set the smoke is stopped."
+      "doc": "The character object of the first busy worker found has field +0xc8 set. Its meaning is not established; when set the smoke is stopped even if another worker of the building is busy."
     },
     {
       "name": "open",
@@ -43,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The building model has a marker dummy_RAUCH_0 and the script loads."
+      "doc": "The building model has a marker dummy_RAUCH_0, the script loads and evt_CallScriptFunction returns nonzero; otherwise +0x95 stays -1 and the start is retried on the next update."
     },
     {
       "name": "smoking",
@@ -57,7 +64,12 @@
     {
       "id": "update",
       "label": "gm_UpdateBuildingSmokeEffect(building)",
-      "doc": "Called for buildings from the world HUD loop and after the world scene is rebuilt."
+      "doc": "Called for buildings from the world HUD loop (d2_RunWorldHudLoop), after the world scene is rebuilt (d3_RebuildWorldScene), by the command cm_ExUpdateBuildingSmoke and after a building upgrade (cm_ExUpgradeBuilding, cm_ExGebUpgrade)."
+    },
+    {
+      "id": "destroy",
+      "label": "cm_ExDestroyBuilding",
+      "doc": "The building is torn down; its scene object is destroyed."
     }
   ],
   "initial": "off",
@@ -120,11 +132,26 @@
       "event": "update",
       "doc": "Still working; the running script is left alone, also after closing time.",
       "src": "gm_UpdateBuildingSmokeEffect.c:68"
+    },
+    {
+      "from": "on",
+      "to": "off",
+      "event": "destroy",
+      "actions": [
+        "smoking = 0"
+      ],
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "The building is destroyed: its smoke script is asked to exit and the id is cleared.",
+      "src": "command.c:6616"
     }
   ],
   "notes": [
     "Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.",
     "The same field +0x95 gates the workshop ambience track in interior-ambient-track.",
-    "The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4."
+    "The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.",
+    "+0x95 is also set to -1 when a building record is initialised (spiel.c:3122) and after loading a save (loadsave.c:1803), so smoke always restarts from off."
   ]
 }

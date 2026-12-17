@@ -218,7 +218,7 @@
     {
       "id": "meisterpruefung-trigger",
       "label": "Meisterpruefung trigger",
-      "doc": "In the hourly character update gm_UpdateEntityAgingAndTraining lets non player craftsmen rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
+      "doc": "In the hourly character update gm_UpdateEntityAgingAndTraining lets craftsmen outside the dynasties (kinds below 10 other than 6 and 7) rise in their trade: when the training time for the next grade is complete and no exam is running, it starts action 0x24, the Meisterpruefung (master craftsman exam), at a cost of 4 action points.",
       "machine": "meisterpruefung-trigger"
     },
     {

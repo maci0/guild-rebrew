@@ -12,7 +12,7 @@ Draws one point into a paintbox window, a window with its own pixel surface used
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 5 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Paintbox plot brush](../../svg/ui/ui-d2-plot-brush.svg)
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `window_active` | input | bool | 1 |  | The current window's active field is nonzero. |
 | `has_surface` | input | bool | 1 |  | The current window has its own surface (it is a paintbox). |
-| `in_bounds` | input | bool | 1 |  | The point is at least the brush radius away from every window edge. |
+| `in_bounds` | input | bool | 1 |  | radius <= x <= width - radius and radius <= y <= height - radius. The upper test allows x = width - radius, so a brush of radius 1 or 2 can write one pixel at x = width or y = height. |
 | `radius` | input | int | 0 | 0 = single pixel, 1 = plus, 5 pixels, 2 = diamond, 13 pixels | d2_PlotRadius as an unsigned byte. |
 | `pixels` | output | int | 0 |  | Number of pixels written. |
 
@@ -87,4 +87,5 @@ stateDiagram-v2
 ## Notes
 
 - Line numbers are for the GOLDTL body (lines 76-121).
-- d2_PlotRadius is set by other code. This function only reads it.
+- d2_PlotRadius is set by other code. This function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts.c:71-156).
+- The result of d2_LockSurface is not checked; the pixels are written even when the lock fails.

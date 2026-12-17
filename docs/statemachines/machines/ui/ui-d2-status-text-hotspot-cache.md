@@ -12,7 +12,7 @@ d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D s
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `d2_StatusTextObjectCache[i].obj` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Interior hotspot status text slots](../../svg/ui/ui-d2-status-text-hotspot-cache.svg)
 

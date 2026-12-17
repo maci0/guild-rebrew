@@ -135,15 +135,35 @@
         "close_requested = 1"
       ],
       "calls": [
+        "gm_CheckEntityStock",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gs_ClearTargetStraftaten",
         "cm_RequestMoveCredits",
         "he_NotifyAblassPurchase",
+        "cm_GetCommandStatus",
         "cm_StepCommandQueue",
+        "io_FormatTextBuffer",
+        "gm_GetKircheRank",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player buys the indulgence and can pay. All crimes are wiped and a message box confirms it. In a foreign church the owner receives cost / log10(cost) of the price.",
+      "doc": "The player buys the indulgence and can pay. The price is added to the player's field +0x1ac, the counted crimes are wiped, the price is paid, and a message box (text 0x1964 with the new +0x1ac value and the church rank) confirms it. In a foreign church the owner receives cost / log10(cost) of the price.",
       "src": "d2_RunAblassDialog.c:107"
+    },
+    {
+      "from": "open-offer",
+      "to": "open-offer",
+      "event": "buy",
+      "guard": "!stock_ok",
+      "calls": [
+        "gm_CheckEntityStock",
+        "gm_QueryEntitySum",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player cannot pay: gm_CheckEntityStock shows message 0x75 in a message box and the dialog stays open.",
+      "src": "d2_RunAblassDialog.c:109"
     },
     {
       "from": "open-offer",

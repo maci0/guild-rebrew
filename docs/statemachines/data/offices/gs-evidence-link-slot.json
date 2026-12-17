@@ -5,7 +5,7 @@
   "parent": "gs-straftat-record-state",
   "subsystem": "offices",
   "kind": "lifecycle",
-  "summary": "One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased.",
+  "summary": "One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased, when the evidence is used up in a duel challenge, or when the culprit dies.",
   "stateVar": "cm_CrimeEvidenceLinks[i] {owner, key}",
   "sources": [
     {
@@ -30,6 +30,38 @@
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5940",
+      "status": "RELOC"
+    },
+    {
+      "function": "cm_ExLinkEvidence",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004c9c70",
+      "status": "RELOC"
+    },
+    {
+      "function": "cm_ExClearEvidenceLink",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExClearEvidenceLink.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004c9cb0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gm_KillSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00506ab0",
+      "status": "RELOC"
+    },
+    {
+      "function": "cm_InitCrimeRecords",
+      "file": "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f6740",
       "status": "RELOC"
     },
     {
@@ -76,7 +108,22 @@
     {
       "id": "add",
       "label": "gs_AddBeweis(crime id, owner)",
-      "doc": "A witness of a new crime is given evidence."
+      "doc": "A witness of a new crime is given evidence: gs_AddBeweis directly, or the link evidence command (cm_ExLinkEvidence, sent by cm_RequestLinkEvidence from ai_RequestBuyGood and he_RunPruegel), which uses the same slot search."
+    },
+    {
+      "id": "evidence-spent",
+      "label": "cm_ExClearEvidenceLink(key, owner)",
+      "doc": "One piece of evidence is used up. he_StartDuellChallenge sends it for up to 3 random pieces the challenger holds against the challenged character."
+    },
+    {
+      "id": "culprit-killed",
+      "label": "gm_KillSpieler(culprit)",
+      "doc": "The character a crime record names at +0x16 dies. Every such crime record and all evidence for it are erased without a notice."
+    },
+    {
+      "id": "reset",
+      "label": "cm_InitCrimeRecords()",
+      "doc": "The crime and evidence tables are reset to empty."
     },
     {
       "id": "crime-removed",
@@ -140,8 +187,29 @@
       "calls": [
         "he_NotifyStraftatExpired"
       ],
-      "doc": "The evidence is destroyed with its crime. The local player is told when it was his and the removal was not forced.",
+      "doc": "The evidence is destroyed with its crime. The local player is told when it was his, the culprit record still exists and the removal was not forced.",
       "src": "gs_RemoveStraftat.c:55"
+    },
+    {
+      "from": "linked",
+      "to": "free",
+      "event": "evidence-spent",
+      "doc": "The first pair with this owner and crime id is released. The crime record itself stays.",
+      "src": "cm_ExClearEvidenceLink.c:13"
+    },
+    {
+      "from": "linked",
+      "to": "free",
+      "event": "culprit-killed",
+      "doc": "The evidence disappears together with the crimes of the dead culprit.",
+      "src": "spiel.c:4079"
+    },
+    {
+      "from": "*",
+      "to": "free",
+      "event": "reset",
+      "doc": "Owner and key of every pair are set to -1.",
+      "src": "cm_InitCrimeRecords.c:23"
     }
   ],
   "notes": [

@@ -12,7 +12,7 @@ Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each cal
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 14 | `game + 8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tavern dice game state](../../svg/game-rules/dice-game-state.svg)
 

@@ -372,7 +372,7 @@
         "gm_UpdateMarketStockSlots",
         "cm_SendRandomMarktSlotDelta"
       ],
-      "doc": "The host refreshes the list of goods on sale and may shift the price of one random good of the active town.",
+      "doc": "The host refreshes the list of goods on sale. cm_SendRandomMarktSlotDelta then, with chance 1 in 4, halves the price factor and price of one random slot 0 to 83 of the active town if that slot is on offer; its 1.5 branch never runs because gm_RandomMod(1) is always 0. It is called for every town, but always changes the active town.",
       "src": "0x0050242c"
     },
     {

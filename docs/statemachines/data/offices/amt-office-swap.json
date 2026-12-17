@@ -251,7 +251,7 @@
         "amt_NotifyOfficeSwap"
       ],
       "returns": "1",
-      "doc": "The two holders exchange office bytes and slots. A holder who is the local player gets text 0x1dcc naming the initiator and the other holder. If no local player is involved all get text 0x1dcd through the local player's message list.",
+      "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",
       "src": "aemter.c:1390"
     }
   ],

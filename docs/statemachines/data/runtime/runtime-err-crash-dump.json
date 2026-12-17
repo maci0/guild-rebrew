@@ -236,13 +236,13 @@
         "CreateFileA"
       ],
       "src": "Error.c:828",
-      "doc": "The symbol file exists, which is the case on developer installs that ship the .dbg file."
+      "doc": "The symbol file next to the executable exists and opens for reading."
     },
     {
       "from": "dbg-open",
       "to": "late-notify",
       "src": "Error.c:828",
-      "doc": "There is no symbol file, as on a normal player install. The crash log is not written."
+      "doc": "There is no readable symbol file next to the executable, so no crash log entry is written. Whether retail installs ship the .dbg file is not shown by the code."
     },
     {
       "from": "dbg-size",
@@ -407,7 +407,7 @@
   ],
   "notes": [
     "SERVER and SERVERDE use CrashDumpUnhandledExceptionFilter with the same steps. Their failure branches also log \"no dbg file\", \"bad dbg file\", \"no memory\", \"bad (small) dbg file\" and \"not open crashdump\" through LogMessageInternal (Error.c:733 to Error.c:751). The client version has no such log calls.",
-    "AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF /2 register and memory forms (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.",
+    "AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF with a ModRM byte below 0x40 (any reg field, so not only call /2), FF D0 to D7, FF 50 to 57 disp8 and FF 90 to 97 disp32 (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.",
     "The exception name switch is a pure code to text mapping and is not modeled as states."
   ]
 }

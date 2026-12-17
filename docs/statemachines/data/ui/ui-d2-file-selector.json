@@ -78,12 +78,12 @@
     {
       "id": "open-pick",
       "label": "Open, pick mode",
-      "doc": "The player sees a list of files and picks one with a single click. Used where an existing file is loaded."
+      "doc": "The player sees a list of files and picks one with a single click. Every caller uses this mode to pick a city INI file for a new game."
     },
     {
       "id": "open-name",
       "label": "Open, name field and OK",
-      "doc": "The player sees the file list plus a name field and an OK button. Used where a file name may be typed, such as saving."
+      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (main_Menue.c:298 and 321, d2_AddStatusTextButton.c:238 and 254) pass mode 1 to pick a city INI file."
     },
     {
       "id": "closed",

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 336" width="420" height="336" role="img" aria-labelledby="t d" data-machine="gs-evidence-link-slot" data-body="0 74 420 262">
-<title id="t">Evidence link slot (Beweis)</title><desc id="d">One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 378" width="634" height="378" role="img" aria-labelledby="t d" data-machine="gs-evidence-link-slot" data-body="0 74 634 304">
+<title id="t">Evidence link slot (Beweis)</title><desc id="d">One of 2048 pairs that say a character holds evidence for a crime. A pair is taken when a witness sees a crime and is released when the crime record is erased, when the evidence is used up in a duel challenge, or when the culprit dies.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,46 +25,62 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="420" height="336" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · offices · 2 states · 4 transitions</text>
+<rect class="fa-bg" width="634" height="378" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · offices · 2 states · 7 transitions</text>
 <text class="fa-title" x="24" y="53">Evidence link slot (Beweis)</text>
-<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
-<g class="fa-body" transform="translate(10.0,74)">
+<line class="fa-rule" x1="24" y1="66" x2="301" y2="66"/><line class="fa-rule" x1="333" y1="66" x2="610" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="317.0" cy="66.0" r="7"/><circle cx="317.0" cy="66.0" r="2.4"/><line x1="324.0" y1="66.0" x2="327.0" y2="66.0"/><line x1="321.9" y1="70.9" x2="324.1" y2="73.1"/><line x1="317.0" y1="73.0" x2="317.0" y2="76.0"/><line x1="312.1" y1="70.9" x2="309.9" y2="73.1"/><line x1="310.0" y1="66.0" x2="307.0" y2="66.0"/><line x1="312.1" y1="61.1" x2="309.9" y2="58.9"/><line x1="317.0" y1="59.0" x2="317.0" y2="56.0"/><line x1="321.9" y1="61.1" x2="324.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M368.0,146.0 C368.0,146.0 362.6,168.0 314.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M368.0,146.0 C368.0,146.0 362.6,168.0 314.0,192.0"/>
+<path class="fa-line" d="M128.0,160.0 C128.0,160.0 143.9,196.0 287.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M128.0,160.0 C128.0,160.0 143.9,196.0 287.0,234.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M236.0,209.6 C226.0,209.6 223.0,211.8 223.0,214.0 C223.0,216.2 226.0,218.4 236.0,218.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,209.6 C226.0,209.6 223.0,211.8 223.0,214.0 C223.0,216.2 226.0,218.4 236.0,218.4"/>
-<rect class="fa-lbg" x="135.0" y="190.0" width="85" height="48" rx="4"/>
-<text class="fa-ev" x="177.5" y="204.0" text-anchor="middle">add</text>
-<text class="fa-gd" x="177.5" y="218.0" text-anchor="middle">[duplicate]</text>
-<text class="fa-ac" x="177.5" y="232.0" text-anchor="middle">/ ret = 0 …</text>
+<path class="fa-line" d="M257.0,251.6 C247.0,251.6 244.0,253.8 244.0,256.0 C244.0,258.2 247.0,260.4 257.0,260.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M257.0,251.6 C247.0,251.6 244.0,253.8 244.0,256.0 C244.0,258.2 247.0,260.4 257.0,260.4"/>
+<rect class="fa-lbg" x="156.0" y="232.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="198.5" y="246.0" text-anchor="middle">add</text>
+<text class="fa-gd" x="198.5" y="260.0" text-anchor="middle">[duplicate]</text>
+<text class="fa-ac" x="198.5" y="274.0" text-anchor="middle">/ ret = 0 …</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M236.0,200.8 C121.0,200.8 118.0,207.4 118.0,214.0 C118.0,220.6 121.0,227.2 236.0,227.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,200.8 C121.0,200.8 118.0,207.4 118.0,214.0 C118.0,220.6 121.0,227.2 236.0,227.2"/>
-<rect class="fa-lbg" x="24.0" y="190.0" width="91" height="48" rx="4"/>
-<text class="fa-ev" x="69.5" y="204.0" text-anchor="middle">add</text>
-<text class="fa-gd" x="69.5" y="218.0" text-anchor="middle">[table_full]</text>
-<text class="fa-ac" x="69.5" y="232.0" text-anchor="middle">/ ret = 0 …</text>
+<path class="fa-line" d="M257.0,242.8 C142.0,242.8 139.0,249.4 139.0,256.0 C139.0,262.6 142.0,269.2 257.0,269.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M257.0,242.8 C142.0,242.8 139.0,249.4 139.0,256.0 C139.0,262.6 142.0,269.2 257.0,269.2"/>
+<rect class="fa-lbg" x="45.0" y="232.0" width="91" height="48" rx="4"/>
+<text class="fa-ev" x="90.5" y="246.0" text-anchor="middle">add</text>
+<text class="fa-gd" x="90.5" y="260.0" text-anchor="middle">[table_full]</text>
+<text class="fa-ac" x="90.5" y="274.0" text-anchor="middle">/ ret = 0 …</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M288.0,192.0 C288.0,168.0 288.0,154.0 288.0,142.3 C288.0,130.7 288.0,121.3 288.0,111.2 C288.0,101.0 288.0,90.0 231.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M288.0,192.0 C288.0,168.0 288.0,154.0 288.0,142.3 C288.0,130.7 288.0,121.3 288.0,111.2 C288.0,101.0 288.0,90.0 231.0,68.0"/>
-<rect class="fa-lbg" x="245.0" y="112.0" width="85" height="34" rx="4"/>
-<text class="fa-ev" x="287.5" y="126.0" text-anchor="middle">add</text>
-<text class="fa-ac" x="287.5" y="140.0" text-anchor="middle">/ ret = 1 …</text>
+<path class="fa-line" d="M302.0,234.0 C209.0,196.0 209.0,178.0 209.0,166.2 C209.0,154.3 209.0,148.7 209.0,143.0 C209.0,137.3 209.0,131.7 209.0,121.6 C209.0,111.5 209.0,97.0 286.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,234.0 C209.0,196.0 209.0,178.0 209.0,166.2 C209.0,154.3 209.0,148.7 209.0,143.0 C209.0,137.3 209.0,131.7 209.0,121.6 C209.0,111.5 209.0,97.0 286.0,68.0"/>
+<rect class="fa-lbg" x="166.0" y="126.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="208.5" y="140.0" text-anchor="middle">add</text>
+<text class="fa-ac" x="208.5" y="154.0" text-anchor="middle">/ ret = 1 …</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M181.0,68.0 C181.0,90.0 181.0,104.0 181.0,115.7 C181.0,127.3 181.0,136.7 181.0,146.8 C181.0,157.0 181.0,168.0 262.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M181.0,68.0 C181.0,90.0 181.0,104.0 181.0,115.7 C181.0,127.3 181.0,136.7 181.0,146.8 C181.0,157.0 181.0,168.0 262.0,192.0"/>
-<rect class="fa-lbg" x="130.0" y="119.0" width="101" height="20" rx="4"/>
-<text class="fa-ev" x="180.5" y="133.0" text-anchor="middle">crime-removed</text>
+<path class="fa-line" d="M316.0,68.0 C316.0,97.0 316.0,121.8 316.0,146.5 C316.0,171.3 316.0,196.0 316.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,68.0 C316.0,97.0 316.0,121.8 316.0,146.5 C316.0,171.3 316.0,196.0 316.0,234.0"/>
+<rect class="fa-lbg" x="265.0" y="133.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="315.5" y="147.0" text-anchor="middle">crime-removed</text>
 </g>
-<circle class="fa-dot" cx="368" cy="138" r="6"/>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M346.0,68.0 C434.0,97.0 434.0,111.5 434.0,121.6 C434.0,131.7 434.0,137.3 434.0,143.0 C434.0,148.7 434.0,154.3 434.0,166.2 C434.0,178.0 434.0,196.0 331.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M346.0,68.0 C434.0,97.0 434.0,111.5 434.0,121.6 C434.0,131.7 434.0,137.3 434.0,143.0 C434.0,148.7 434.0,154.3 434.0,166.2 C434.0,178.0 434.0,196.0 331.0,234.0"/>
+<rect class="fa-lbg" x="380.0" y="133.0" width="108" height="20" rx="4"/>
+<text class="fa-ev" x="434.0" y="147.0" text-anchor="middle">evidence-spent</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M376.0,68.0 C556.0,97.0 556.0,111.5 556.0,121.6 C556.0,131.7 556.0,137.3 556.0,143.0 C556.0,148.7 556.0,154.3 556.0,166.2 C556.0,178.0 556.0,196.0 346.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M376.0,68.0 C556.0,97.0 556.0,111.5 556.0,121.6 C556.0,131.7 556.0,137.3 556.0,143.0 C556.0,148.7 556.0,154.3 556.0,166.2 C556.0,178.0 556.0,196.0 346.0,234.0"/>
+<rect class="fa-lbg" x="502.0" y="133.0" width="108" height="20" rx="4"/>
+<text class="fa-ev" x="556.0" y="147.0" text-anchor="middle">culprit-killed</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M66.0,68.0 C66.0,97.0 66.0,112.7 66.0,125.9 C66.0,139.0 66.0,149.5 66.0,163.7 C66.0,178.0 66.0,196.0 272.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M66.0,68.0 C66.0,97.0 66.0,112.7 66.0,125.9 C66.0,139.0 66.0,149.5 66.0,163.7 C66.0,178.0 66.0,196.0 272.0,234.0"/>
+<rect class="fa-lbg" x="42.0" y="133.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="66.0" y="147.0" text-anchor="middle">reset</text>
+</g>
+<circle class="fa-dot" cx="128" cy="152" r="6"/>
+<g class="fa-any"><rect x="24" y="38" width="84" height="30" rx="15"/><text x="66" y="57" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial" data-id="free">
-<rect x="236" y="192" width="104" height="44" rx="22"/>
-<text x="288" y="219" text-anchor="middle">Free</text>
+<rect x="257" y="234" width="104" height="44" rx="22"/>
+<text x="309" y="261" text-anchor="middle">Free</text>
 </g>
 <g class="fa-state" data-id="linked">
-<rect x="131" y="24" width="150" height="44" rx="22"/>
-<text x="206" y="51" text-anchor="middle">Evidence held</text>
+<rect x="256" y="24" width="150" height="44" rx="22"/>
+<text x="331" y="51" text-anchor="middle">Evidence held</text>
 </g>
 </g></svg>

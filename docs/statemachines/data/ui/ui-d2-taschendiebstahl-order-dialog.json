@@ -137,7 +137,7 @@
       "calls": [
         "he_AssignActionSlot"
       ],
-      "doc": "The building already has an attack running against this target. The selected characters join that action instead of starting a second one.",
+      "doc": "The building already has an attack running against this target. The selected characters join that action instead of starting a second one. There is no selection check on this path: with nobody selected the dialog still closes and returns 1.",
       "src": "d2_OpenTaschendiebstahlDialog.c:133"
     },
     {
@@ -202,6 +202,7 @@
     }
   ],
   "notes": [
-    "d2_OpenAngriffDialog (d2_OpenAngriffDialog.c:31-38) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback."
+    "d2_OpenAngriffDialog (d2_OpenAngriffDialog.c:31-38) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback.",
+    "GOLD (GOLD.d2_OpenTaschendiebstahlDialog.c, 0x005a4a20, RELOC) has the same body as the GoldTL file, line for line."
   ]
 }

@@ -12,7 +12,7 @@ Per frame handler of the market square (Marktplatz) scene. It registers the hove
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 12 | 23 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Market square object clicks](../../svg/ui/ui-d2-market-square-objects.svg)
 

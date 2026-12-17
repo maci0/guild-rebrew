@@ -12,7 +12,7 @@ Server handler of lobby request 3 (lb_BroadcastStateChange). It marks the sender
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Leave request handling](../../svg/lobby/lb-leave-lobby.svg)
 

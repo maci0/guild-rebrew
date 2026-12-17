@@ -419,7 +419,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "returns": "0",
-      "doc": "The event happens. On one of two coin sides only a message is posted. On the other the chosen worker loses health. The entity is told by a message.",
+      "doc": "On one coin side (rand(2) nonzero) the message is posted and the chosen worker loses rand(30 percent of his health, field +0x1c) plus 10 percent of it; on the other side nothing is posted or changed. Both sides return 0.",
       "src": "gm_HandleDrainWorkerHealthMsg.c:72"
     },
     {
@@ -470,7 +470,8 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "he_PostEntityMessage"
+        "he_PostEntityMessage",
+        "gm_ApplyEntityHealthDelta"
       ],
       "returns": "0",
       "doc": "The event happens. Two different workers of the workshop are picked. On one coin side (rand(2) nonzero) the message is posted and the first worker loses his health plus 1, which kills him; on the other nothing is posted or changed.",
@@ -527,7 +528,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "returns": "0",
-      "doc": "The event happens. On one of two coin sides only a message is posted. On the other the entity itself loses health. The entity is told by a message.",
+      "doc": "On one coin side (rand(2) nonzero) the message is posted and the entity itself loses rand(25 percent of its health, field +0x1c) plus 5 percent of it; on the other side nothing is posted or changed. Both sides return 0.",
       "src": "gm_HandleMsg1fDrainHealth.c:64"
     },
     {
@@ -577,7 +578,8 @@
         "ret = 0"
       ],
       "calls": [
-        "he_PostEntityMessage"
+        "he_PostEntityMessage",
+        "gm_ModifyHealth"
       ],
       "returns": "0",
       "doc": "The event happens. The entity loses the rolled 2 to 4 action points. The entity is told by a message.",
@@ -608,7 +610,9 @@
         "ret = 0"
       ],
       "calls": [
-        "he_PostEntityMessage"
+        "gm_ConvertUnitsToAmount",
+        "he_PostEntityMessage",
+        "gm_ModifyHealth"
       ],
       "returns": "0",
       "doc": "The event happens. The entity gains rand(3) + 3 action points. The text names one currency unit (gm_ConvertUnitsToAmount(1)) as the offering, but no money is moved. The entity is told by a message.",
@@ -704,11 +708,13 @@
         "ret = 0"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "gm_CalcPersonWealth",
         "cm_RequestTransferCurrencyNoKill",
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and gets news of kind 0x5ef. The entity is told by a message.",
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth. News of kind 0x5ef follows only when both ends of the chosen trip still resolve; the money is taken either way.",
       "src": "gm_HandleMsg24FineWorkshop.c:91"
     },
     {
@@ -859,7 +865,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. For a random matching route the message names the date one unit after the current game time as the new arrival. The entity is told by a message.",
+      "doc": "The event happens. For a random matching route the message (kind 0x5ef) names the date one unit after the current game time as the new arrival; it is posted only when both ends of the trip resolve. Nothing else changes.",
       "src": "gm_HandleLostLongDistanceTransport.c:96"
     },
     {
@@ -986,7 +992,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity owns a workshop or raw material site (category 1 or 2) and an AI character below kind 10 is found.",
+      "doc": "The event is declined with code 0x400 when the entity owns no workshop or raw material site (category 1 or 2) or no character is found. The search covers slots 0 to 0x17f or 0x180 to 0x2ff and skips kinds 6, 7 and 10 and above. A second rand(2) picks a downward search (start 0x180, end 0, step -1) half of the time, but the loop runs only while the index is below the end, so that search finds nobody and the event is always declined.",
       "src": "gm_DamageRandomBuilding.c:189"
     },
     {
@@ -1281,7 +1287,7 @@
   "notes": [
     "Routing transitions cite the slot of the handler table at GoldTL 0x006811b8. The handler bodies are byte matched (RELOC or EXACT) in GoldTL.",
     "All handlers format their text with id request.f4 + 0x12e7, where f4 is the event number. The message kind is 0x603 unless a transition names another. The event names in the state labels were read from the game's text data (keys _ZF_PERS_*, 0x12e7 + event number).",
-    "cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. Only handlers that take money or favor from the entity test the protective object 0x290, which supports this reading.",
+    "cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. In this range only handlers of harmful events test the protective object 0x290 (0x1d to 0x20, 0x22, 0x23, 0x25, 0x26, 0x29, 0x2b, 0x38); the handlers of good or neutral events (0x21, 0x24, 0x27, 0x2a, 0x2c, 0x31) do not, which fits this reading.",
     "Where a handler has several decline tests they are folded into cond; the transition cites the first one.",
     "Building categories come from gm_GetBuildingTypeCategory (spiel.c:3352), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).",
     "gm_DamageRandomBuilding has a separate Gold body in the same file (lines 18 to 110) with the same tests; line numbers cite the GoldTL body.",

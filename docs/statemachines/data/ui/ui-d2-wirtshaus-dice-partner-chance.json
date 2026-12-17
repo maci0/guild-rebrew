@@ -254,6 +254,7 @@
   "notes": [
     "Readers and writers: d2_ShowWirtshausDialog reads and lowers the value; gm_BeginPlayerTurn (0x00540020) sets it to 1.0 at 0x005400bc through the record returned by gm_GetEntityTableEntry for the local player; gm_KillAllSpieler clears it with the whole record, ls_SaveDynamicEntities (0x0051f170) writes it and ls_LoadDynamicEntities reads it. An earlier search for float stores to [reg + 0x5c] missed the round start because it stores the constant through an integer register. GOLD (0x0059830f) and GOLDDETL (0x0058636f) have the same accesses in d2_ShowWirtshausDialog; their round start was not checked.",
     "The dice game is reachable: the round start resets the chance to 1.0, so the dialog offers a game on the first visit of a round from 12:00 on with a wealth of at least 10000; a second visit in the same round succeeds with probability 0.56, a third with about 0.27.",
-    "Constants read from GOLDTL data: 0.66 at 0x00664178, 0.1 at 0x00662a3c, 0.02 at 0x006628ac. The simulator uses integer thousandths, so its rounding differs slightly from the float arithmetic."
+    "Constants read from GOLDTL data: 0.66 at 0x00664178, 0.1 at 0x00662a3c, 0.02 at 0x006628ac. The simulator uses integer thousandths, so its rounding differs slightly from the float arithmetic.",
+    "gm_AllocClientSpieler (0x0050a7e0) is listed as a source but does not write +0x5c: through gm_GetEntityTableEntry it sets only the record's word +0 and the float +0x88 = -1.0 (0x0050b4ce)."
   ]
 }

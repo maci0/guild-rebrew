@@ -2,7 +2,7 @@
 <style>.t{font:600 24px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#f3ead2}.k{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}.big{font:600 44px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}.s{font:500 12px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;fill:#f3ead2}.n{font:400 11px ui-monospace,Menlo,Consolas,monospace;fill:#98a2c6}</style>
 <rect width="980" height="1403" rx="10" fill="#0a1130"/>
 <text class="k" x="32" y="34">Coverage map · one cell per source file or native function</text>
-<text class="t" x="32" y="66">1430 machines, 7843 states, 16574 transitions</text>
+<text class="t" x="32" y="66">1430 machines, 7845 states, 16652 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
 <rect x="32.0" y="92" width="204.3" height="10" fill="#e3b44b"/>

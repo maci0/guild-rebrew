@@ -12,7 +12,7 @@ How a click on 'ready' travels: the client sends lobby request 1 with its id, th
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Ready and game start protocol](../../svg/lobby/lb-ready-protocol.svg)
 

@@ -69,7 +69,7 @@
     {
       "id": "other",
       "label": "Any other message",
-      "doc": "Any other window message, including the playback notification 0x9021."
+      "doc": "Any window message other than WM_DESTROY, WM_KEYDOWN and the playback notification 0x9021."
     }
   ],
   "initial": "playing",

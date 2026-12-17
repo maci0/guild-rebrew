@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2612 690" width="2612" height="690" role="img" aria-labelledby="t d" data-machine="amt-office-holder-flags" data-body="0 74 2612 616">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2898 704" width="2898" height="704" role="img" aria-labelledby="t d" data-machine="amt-office-holder-flags" data-body="0 74 2898 630">
 <title id="t">Office bytes and title bits of a character</title><desc id="d">Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits. They are written by office commands, releases, the daily synchronisation and privileges, and read by salary, favour and election code.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,129 +25,136 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="2612" height="690" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 2 · offices · 3 states · 17 transitions</text>
+<rect class="fa-bg" width="2898" height="704" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 2 · offices · 3 states · 18 transitions</text>
 <text class="fa-title" x="24" y="53">Office bytes and title bits of a character</text>
-<line class="fa-rule" x1="24" y1="66" x2="1290" y2="66"/><line class="fa-rule" x1="1322" y1="66" x2="2588" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="1306.0" cy="66.0" r="7"/><circle cx="1306.0" cy="66.0" r="2.4"/><line x1="1313.0" y1="66.0" x2="1316.0" y2="66.0"/><line x1="1310.9" y1="70.9" x2="1313.1" y2="73.1"/><line x1="1306.0" y1="73.0" x2="1306.0" y2="76.0"/><line x1="1301.1" y1="70.9" x2="1298.9" y2="73.1"/><line x1="1299.0" y1="66.0" x2="1296.0" y2="66.0"/><line x1="1301.1" y1="61.1" x2="1298.9" y2="58.9"/><line x1="1306.0" y1="59.0" x2="1306.0" y2="56.0"/><line x1="1310.9" y1="61.1" x2="1313.1" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="1433" y2="66"/><line class="fa-rule" x1="1465" y1="66" x2="2874" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="1449.0" cy="66.0" r="7"/><circle cx="1449.0" cy="66.0" r="2.4"/><line x1="1456.0" y1="66.0" x2="1459.0" y2="66.0"/><line x1="1453.9" y1="70.9" x2="1456.1" y2="73.1"/><line x1="1449.0" y1="73.0" x2="1449.0" y2="76.0"/><line x1="1444.1" y1="70.9" x2="1441.9" y2="73.1"/><line x1="1442.0" y1="66.0" x2="1439.0" y2="66.0"/><line x1="1444.1" y1="61.1" x2="1441.9" y2="58.9"/><line x1="1449.0" y1="59.0" x2="1449.0" y2="56.0"/><line x1="1453.9" y1="61.1" x2="1456.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M185.0,230.0 C185.0,230.0 296.6,301.0 1301.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M185.0,230.0 C185.0,230.0 296.6,301.0 1301.0,372.0"/>
+<path class="fa-line" d="M185.0,244.0 C185.0,244.0 296.9,315.0 1304.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M185.0,244.0 C185.0,244.0 296.9,315.0 1304.0,386.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M1362.0,416.0 C1362.0,438.0 1362.0,460.0 1362.0,482.0 C1362.0,504.0 1362.0,526.0 1362.0,548.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1362.0,416.0 C1362.0,438.0 1362.0,460.0 1362.0,482.0 C1362.0,504.0 1362.0,526.0 1362.0,548.0"/>
-<rect class="fa-lbg" x="1239.0" y="472.0" width="245" height="20" rx="4"/>
-<text class="fa-gd" x="1361.5" y="486.0" text-anchor="middle">[f166 != 0 || f169 != 0 || (bits &amp;…]</text>
+<path class="fa-line" d="M1366.0,430.0 C1366.0,452.0 1366.0,474.0 1366.0,496.0 C1366.0,518.0 1366.0,540.0 1366.0,562.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1366.0,430.0 C1366.0,452.0 1366.0,474.0 1366.0,496.0 C1366.0,518.0 1366.0,540.0 1366.0,562.0"/>
+<rect class="fa-lbg" x="1243.0" y="486.0" width="245" height="20" rx="4"/>
+<text class="fa-gd" x="1365.5" y="500.0" text-anchor="middle">[f166 != 0 || f169 != 0 || (bits &amp;…]</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M1325.0,416.0 C1325.0,416.0 1167.5,438.0 1150.0,460.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1325.0,416.0 C1325.0,416.0 1167.5,438.0 1150.0,460.0"/>
+<path class="fa-line" d="M1329.0,430.0 C1329.0,430.0 1171.5,452.0 1154.0,474.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1329.0,430.0 C1329.0,430.0 1171.5,452.0 1154.0,474.0"/>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M1316.0,54.0 C297.0,118.0 297.0,150.0 297.0,170.0 C297.0,190.0 297.0,198.0 297.0,206.0 C297.0,214.0 297.0,222.0 297.0,243.8 C297.0,265.5 297.0,301.0 1308.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1316.0,54.0 C297.0,118.0 297.0,150.0 297.0,170.0 C297.0,190.0 297.0,198.0 297.0,206.0 C297.0,214.0 297.0,222.0 297.0,243.8 C297.0,265.5 297.0,301.0 1308.0,372.0"/>
-<rect class="fa-lbg" x="223.0" y="182.0" width="148" height="48" rx="4"/>
-<text class="fa-ev" x="297.0" y="196.0" text-anchor="middle">application-accepted</text>
-<text class="fa-gd" x="297.0" y="210.0" text-anchor="middle">[f168 == 0]</text>
-<text class="fa-ac" x="297.0" y="224.0" text-anchor="middle">/ f168 = role</text>
+<path class="fa-line" d="M1317.0,54.0 C297.0,125.0 297.0,160.5 297.0,182.3 C297.0,204.0 297.0,212.0 297.0,220.0 C297.0,228.0 297.0,236.0 297.0,257.8 C297.0,279.5 297.0,315.0 1311.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1317.0,54.0 C297.0,125.0 297.0,160.5 297.0,182.3 C297.0,204.0 297.0,212.0 297.0,220.0 C297.0,228.0 297.0,236.0 297.0,257.8 C297.0,279.5 297.0,315.0 1311.0,386.0"/>
+<rect class="fa-lbg" x="223.0" y="196.0" width="148" height="48" rx="4"/>
+<text class="fa-ev" x="297.0" y="210.0" text-anchor="middle">application-accepted</text>
+<text class="fa-gd" x="297.0" y="224.0" text-anchor="middle">[f168 == 0]</text>
+<text class="fa-ac" x="297.0" y="238.0" text-anchor="middle">/ f168 = role</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M1321.0,54.0 C501.0,118.0 501.0,150.0 501.0,170.0 C501.0,190.0 501.0,198.0 501.0,206.0 C501.0,214.0 501.0,222.0 501.0,243.8 C501.0,265.5 501.0,301.0 1314.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1321.0,54.0 C501.0,118.0 501.0,150.0 501.0,170.0 C501.0,190.0 501.0,198.0 501.0,206.0 C501.0,214.0 501.0,222.0 501.0,243.8 C501.0,265.5 501.0,301.0 1314.0,372.0"/>
-<rect class="fa-lbg" x="385.0" y="182.0" width="232" height="48" rx="4"/>
-<text class="fa-ev" x="501.0" y="196.0" text-anchor="middle">appointed</text>
-<text class="fa-gd" x="501.0" y="210.0" text-anchor="middle">[role &lt;= 0x1b]</text>
-<text class="fa-ac" x="501.0" y="224.0" text-anchor="middle">/ f167 = rank_not_lower ? role … …</text>
+<path class="fa-line" d="M1322.0,54.0 C501.0,125.0 501.0,160.5 501.0,182.3 C501.0,204.0 501.0,212.0 501.0,220.0 C501.0,228.0 501.0,236.0 501.0,257.8 C501.0,279.5 501.0,315.0 1317.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1322.0,54.0 C501.0,125.0 501.0,160.5 501.0,182.3 C501.0,204.0 501.0,212.0 501.0,220.0 C501.0,228.0 501.0,236.0 501.0,257.8 C501.0,279.5 501.0,315.0 1317.0,386.0"/>
+<rect class="fa-lbg" x="385.0" y="196.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="501.0" y="210.0" text-anchor="middle">appointed</text>
+<text class="fa-gd" x="501.0" y="224.0" text-anchor="middle">[role &lt;= 0x1b]</text>
+<text class="fa-ac" x="501.0" y="238.0" text-anchor="middle">/ f167 = rank_not_lower ? role … …</text>
 </g>
 <g class="fa-edge" data-i="4">
-<path class="fa-line" d="M1326.0,54.0 C683.0,118.0 683.0,150.0 683.0,170.0 C683.0,190.0 683.0,198.0 683.0,206.0 C683.0,214.0 683.0,222.0 683.0,243.8 C683.0,265.5 683.0,301.0 1321.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1326.0,54.0 C683.0,118.0 683.0,150.0 683.0,170.0 C683.0,190.0 683.0,198.0 683.0,206.0 C683.0,214.0 683.0,222.0 683.0,243.8 C683.0,265.5 683.0,301.0 1321.0,372.0"/>
-<rect class="fa-lbg" x="631.0" y="182.0" width="104" height="48" rx="4"/>
-<text class="fa-ev" x="683.0" y="196.0" text-anchor="middle">appointed</text>
-<text class="fa-gd" x="683.0" y="210.0" text-anchor="middle">[role &lt;= 0x22]</text>
-<text class="fa-ac" x="683.0" y="224.0" text-anchor="middle">/ f169 = role</text>
+<path class="fa-line" d="M1327.0,54.0 C683.0,125.0 683.0,160.5 683.0,182.3 C683.0,204.0 683.0,212.0 683.0,220.0 C683.0,228.0 683.0,236.0 683.0,257.8 C683.0,279.5 683.0,315.0 1323.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1327.0,54.0 C683.0,125.0 683.0,160.5 683.0,182.3 C683.0,204.0 683.0,212.0 683.0,220.0 C683.0,228.0 683.0,236.0 683.0,257.8 C683.0,279.5 683.0,315.0 1323.0,386.0"/>
+<rect class="fa-lbg" x="631.0" y="196.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="683.0" y="210.0" text-anchor="middle">appointed</text>
+<text class="fa-gd" x="683.0" y="224.0" text-anchor="middle">[role &lt;= 0x22]</text>
+<text class="fa-ac" x="683.0" y="238.0" text-anchor="middle">/ f169 = role</text>
 </g>
 <g class="fa-edge" data-i="5">
-<path class="fa-line" d="M1331.0,54.0 C865.0,118.0 865.0,150.0 865.0,170.0 C865.0,190.0 865.0,198.0 865.0,206.0 C865.0,214.0 865.0,222.0 865.0,243.8 C865.0,265.5 865.0,301.0 1327.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1331.0,54.0 C865.0,118.0 865.0,150.0 865.0,170.0 C865.0,190.0 865.0,198.0 865.0,206.0 C865.0,214.0 865.0,222.0 865.0,243.8 C865.0,265.5 865.0,301.0 1327.0,372.0"/>
-<rect class="fa-lbg" x="749.0" y="189.0" width="232" height="34" rx="4"/>
-<text class="fa-ev" x="865.0" y="203.0" text-anchor="middle">appointed</text>
-<text class="fa-ac" x="865.0" y="217.0" text-anchor="middle">/ bits = (bits &amp; ~0xe00) | (role …</text>
+<path class="fa-line" d="M1332.0,54.0 C865.0,125.0 865.0,160.5 865.0,182.3 C865.0,204.0 865.0,212.0 865.0,220.0 C865.0,228.0 865.0,236.0 865.0,257.8 C865.0,279.5 865.0,315.0 1329.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1332.0,54.0 C865.0,125.0 865.0,160.5 865.0,182.3 C865.0,204.0 865.0,212.0 865.0,220.0 C865.0,228.0 865.0,236.0 865.0,257.8 C865.0,279.5 865.0,315.0 1329.0,386.0"/>
+<rect class="fa-lbg" x="749.0" y="203.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="865.0" y="217.0" text-anchor="middle">appointed</text>
+<text class="fa-ac" x="865.0" y="231.0" text-anchor="middle">/ bits = (bits &amp; ~0xe00) | (role …</text>
 </g>
 <g class="fa-edge" data-i="6">
-<path class="fa-line" d="M1337.0,54.0 C1047.0,118.0 1047.0,150.0 1047.0,170.0 C1047.0,190.0 1047.0,198.0 1047.0,206.0 C1047.0,214.0 1047.0,222.0 1047.0,243.8 C1047.0,265.5 1047.0,301.0 1334.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1337.0,54.0 C1047.0,118.0 1047.0,150.0 1047.0,170.0 C1047.0,190.0 1047.0,198.0 1047.0,206.0 C1047.0,214.0 1047.0,222.0 1047.0,243.8 C1047.0,265.5 1047.0,301.0 1334.0,372.0"/>
-<rect class="fa-lbg" x="995.0" y="182.0" width="104" height="48" rx="4"/>
-<text class="fa-ev" x="1047.0" y="196.0" text-anchor="middle">superseded</text>
-<text class="fa-gd" x="1047.0" y="210.0" text-anchor="middle">[f166 == role]</text>
-<text class="fa-ac" x="1047.0" y="224.0" text-anchor="middle">/ f166 = 0</text>
+<path class="fa-line" d="M1337.0,54.0 C1047.0,125.0 1047.0,160.5 1047.0,182.3 C1047.0,204.0 1047.0,212.0 1047.0,220.0 C1047.0,228.0 1047.0,236.0 1047.0,257.8 C1047.0,279.5 1047.0,315.0 1335.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1337.0,54.0 C1047.0,125.0 1047.0,160.5 1047.0,182.3 C1047.0,204.0 1047.0,212.0 1047.0,220.0 C1047.0,228.0 1047.0,236.0 1047.0,257.8 C1047.0,279.5 1047.0,315.0 1335.0,386.0"/>
+<rect class="fa-lbg" x="995.0" y="196.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="1047.0" y="210.0" text-anchor="middle">superseded</text>
+<text class="fa-gd" x="1047.0" y="224.0" text-anchor="middle">[f166 == role]</text>
+<text class="fa-ac" x="1047.0" y="238.0" text-anchor="middle">/ f166 = 0</text>
 </g>
 <g class="fa-edge" data-i="7">
-<path class="fa-line" d="M1342.0,54.0 C1165.0,118.0 1165.0,150.0 1165.0,170.0 C1165.0,190.0 1165.0,198.0 1165.0,206.0 C1165.0,214.0 1165.0,222.0 1165.0,243.8 C1165.0,265.5 1165.0,301.0 1340.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1342.0,54.0 C1165.0,118.0 1165.0,150.0 1165.0,170.0 C1165.0,190.0 1165.0,198.0 1165.0,206.0 C1165.0,214.0 1165.0,222.0 1165.0,243.8 C1165.0,265.5 1165.0,301.0 1340.0,372.0"/>
-<rect class="fa-lbg" x="1113.0" y="182.0" width="104" height="48" rx="4"/>
-<text class="fa-ev" x="1165.0" y="196.0" text-anchor="middle">superseded</text>
-<text class="fa-gd" x="1165.0" y="210.0" text-anchor="middle">[f169 == role]</text>
-<text class="fa-ac" x="1165.0" y="224.0" text-anchor="middle">/ f169 = 0</text>
+<path class="fa-line" d="M1342.0,54.0 C1165.0,125.0 1165.0,160.5 1165.0,182.3 C1165.0,204.0 1165.0,212.0 1165.0,220.0 C1165.0,228.0 1165.0,236.0 1165.0,257.8 C1165.0,279.5 1165.0,315.0 1341.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1342.0,54.0 C1165.0,125.0 1165.0,160.5 1165.0,182.3 C1165.0,204.0 1165.0,212.0 1165.0,220.0 C1165.0,228.0 1165.0,236.0 1165.0,257.8 C1165.0,279.5 1165.0,315.0 1341.0,386.0"/>
+<rect class="fa-lbg" x="1113.0" y="196.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="1165.0" y="210.0" text-anchor="middle">superseded</text>
+<text class="fa-gd" x="1165.0" y="224.0" text-anchor="middle">[f169 == role]</text>
+<text class="fa-ac" x="1165.0" y="238.0" text-anchor="middle">/ f169 = 0</text>
 </g>
 <g class="fa-edge" data-i="8">
-<path class="fa-line" d="M1347.0,54.0 C1347.0,118.0 1347.0,163.8 1347.0,209.5 C1347.0,255.3 1347.0,301.0 1347.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1347.0,54.0 C1347.0,118.0 1347.0,163.8 1347.0,209.5 C1347.0,255.3 1347.0,301.0 1347.0,372.0"/>
-<rect class="fa-lbg" x="1231.0" y="189.0" width="232" height="34" rx="4"/>
-<text class="fa-ev" x="1347.0" y="203.0" text-anchor="middle">superseded</text>
-<text class="fa-ac" x="1347.0" y="217.0" text-anchor="middle">/ bits &amp;= ~(role == 0x23 ? 0x200 …</text>
+<path class="fa-line" d="M1347.0,54.0 C1347.0,125.0 1347.0,172.5 1347.0,220.0 C1347.0,267.5 1347.0,315.0 1347.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1347.0,54.0 C1347.0,125.0 1347.0,172.5 1347.0,220.0 C1347.0,267.5 1347.0,315.0 1347.0,386.0"/>
+<rect class="fa-lbg" x="1231.0" y="203.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="1347.0" y="217.0" text-anchor="middle">superseded</text>
+<text class="fa-ac" x="1347.0" y="231.0" text-anchor="middle">/ bits &amp;= ~(role == 0x23 ? 0x200 …</text>
 </g>
 <g class="fa-edge" data-i="9">
-<path class="fa-line" d="M1352.0,54.0 C1526.0,118.0 1526.0,150.0 1526.0,170.0 C1526.0,190.0 1526.0,198.0 1526.0,206.0 C1526.0,214.0 1526.0,222.0 1526.0,243.8 C1526.0,265.5 1526.0,301.0 1353.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1352.0,54.0 C1526.0,118.0 1526.0,150.0 1526.0,170.0 C1526.0,190.0 1526.0,198.0 1526.0,206.0 C1526.0,214.0 1526.0,222.0 1526.0,243.8 C1526.0,265.5 1526.0,301.0 1353.0,372.0"/>
-<rect class="fa-lbg" x="1477.0" y="189.0" width="98" height="34" rx="4"/>
-<text class="fa-ev" x="1526.0" y="203.0" text-anchor="middle">swapped</text>
-<text class="fa-ac" x="1526.0" y="217.0" text-anchor="middle">/ f166 = role</text>
+<path class="fa-line" d="M1351.0,54.0 C1526.0,125.0 1526.0,160.5 1526.0,182.3 C1526.0,204.0 1526.0,212.0 1526.0,220.0 C1526.0,228.0 1526.0,236.0 1526.0,257.8 C1526.0,279.5 1526.0,315.0 1354.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1351.0,54.0 C1526.0,125.0 1526.0,160.5 1526.0,182.3 C1526.0,204.0 1526.0,212.0 1526.0,220.0 C1526.0,228.0 1526.0,236.0 1526.0,257.8 C1526.0,279.5 1526.0,315.0 1354.0,386.0"/>
+<rect class="fa-lbg" x="1477.0" y="203.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="1526.0" y="217.0" text-anchor="middle">swapped</text>
+<text class="fa-ac" x="1526.0" y="231.0" text-anchor="middle">/ f166 = role</text>
 </g>
 <g class="fa-edge" data-i="10">
-<path class="fa-line" d="M1358.0,54.0 C1637.0,118.0 1637.0,150.0 1637.0,170.0 C1637.0,190.0 1637.0,198.0 1637.0,206.0 C1637.0,214.0 1637.0,222.0 1637.0,243.8 C1637.0,265.5 1637.0,301.0 1360.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1358.0,54.0 C1637.0,118.0 1637.0,150.0 1637.0,170.0 C1637.0,190.0 1637.0,198.0 1637.0,206.0 C1637.0,214.0 1637.0,222.0 1637.0,243.8 C1637.0,265.5 1637.0,301.0 1360.0,372.0"/>
-<rect class="fa-lbg" x="1589.0" y="189.0" width="95" height="34" rx="4"/>
-<text class="fa-ev" x="1636.5" y="203.0" text-anchor="middle">released-all</text>
-<text class="fa-ac" x="1636.5" y="217.0" text-anchor="middle">/ f166 = 0 …</text>
+<path class="fa-line" d="M1356.0,54.0 C1637.0,125.0 1637.0,160.5 1637.0,182.3 C1637.0,204.0 1637.0,212.0 1637.0,220.0 C1637.0,228.0 1637.0,236.0 1637.0,257.8 C1637.0,279.5 1637.0,315.0 1360.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1356.0,54.0 C1637.0,125.0 1637.0,160.5 1637.0,182.3 C1637.0,204.0 1637.0,212.0 1637.0,220.0 C1637.0,228.0 1637.0,236.0 1637.0,257.8 C1637.0,279.5 1637.0,315.0 1360.0,386.0"/>
+<rect class="fa-lbg" x="1589.0" y="203.0" width="95" height="34" rx="4"/>
+<text class="fa-ev" x="1636.5" y="217.0" text-anchor="middle">released-all</text>
+<text class="fa-ac" x="1636.5" y="231.0" text-anchor="middle">/ f166 = 0 …</text>
 </g>
 <g class="fa-edge" data-i="11">
-<path class="fa-line" d="M1363.0,54.0 C1772.0,118.0 1772.0,150.0 1772.0,170.0 C1772.0,190.0 1772.0,198.0 1772.0,206.0 C1772.0,214.0 1772.0,222.0 1772.0,243.8 C1772.0,265.5 1772.0,301.0 1366.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1363.0,54.0 C1772.0,118.0 1772.0,150.0 1772.0,170.0 C1772.0,190.0 1772.0,198.0 1772.0,206.0 C1772.0,214.0 1772.0,222.0 1772.0,243.8 C1772.0,265.5 1772.0,301.0 1366.0,372.0"/>
-<rect class="fa-lbg" x="1698.0" y="189.0" width="148" height="34" rx="4"/>
-<text class="fa-ev" x="1772.0" y="203.0" text-anchor="middle">released-application</text>
-<text class="fa-ac" x="1772.0" y="217.0" text-anchor="middle">/ f168 = 0</text>
+<path class="fa-line" d="M1361.0,54.0 C1772.0,125.0 1772.0,160.5 1772.0,182.3 C1772.0,204.0 1772.0,212.0 1772.0,220.0 C1772.0,228.0 1772.0,236.0 1772.0,257.8 C1772.0,279.5 1772.0,315.0 1366.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1361.0,54.0 C1772.0,125.0 1772.0,160.5 1772.0,182.3 C1772.0,204.0 1772.0,212.0 1772.0,220.0 C1772.0,228.0 1772.0,236.0 1772.0,257.8 C1772.0,279.5 1772.0,315.0 1366.0,386.0"/>
+<rect class="fa-lbg" x="1698.0" y="203.0" width="148" height="34" rx="4"/>
+<text class="fa-ev" x="1772.0" y="217.0" text-anchor="middle">released-application</text>
+<text class="fa-ac" x="1772.0" y="231.0" text-anchor="middle">/ f168 = 0</text>
 </g>
 <g class="fa-edge" data-i="12">
-<path class="fa-line" d="M1368.0,54.0 C1901.0,118.0 1901.0,150.0 1901.0,170.0 C1901.0,190.0 1901.0,198.0 1901.0,206.0 C1901.0,214.0 1901.0,222.0 1901.0,243.8 C1901.0,265.5 1901.0,301.0 1373.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1368.0,54.0 C1901.0,118.0 1901.0,150.0 1901.0,170.0 C1901.0,190.0 1901.0,198.0 1901.0,206.0 C1901.0,214.0 1901.0,222.0 1901.0,243.8 C1901.0,265.5 1901.0,301.0 1373.0,372.0"/>
-<rect class="fa-lbg" x="1860.0" y="189.0" width="81" height="34" rx="4"/>
-<text class="fa-ev" x="1900.5" y="203.0" text-anchor="middle">daily-sync</text>
-<text class="fa-ac" x="1900.5" y="217.0" text-anchor="middle">/ f168 = 0</text>
+<path class="fa-line" d="M1366.0,54.0 C1951.0,125.0 1951.0,160.5 1951.0,182.3 C1951.0,204.0 1951.0,212.0 1951.0,220.0 C1951.0,228.0 1951.0,236.0 1951.0,257.8 C1951.0,279.5 1951.0,315.0 1372.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1366.0,54.0 C1951.0,125.0 1951.0,160.5 1951.0,182.3 C1951.0,204.0 1951.0,212.0 1951.0,220.0 C1951.0,228.0 1951.0,236.0 1951.0,257.8 C1951.0,279.5 1951.0,315.0 1372.0,386.0"/>
+<rect class="fa-lbg" x="1860.0" y="196.0" width="181" height="48" rx="4"/>
+<text class="fa-ev" x="1950.5" y="210.0" text-anchor="middle">daily-sync</text>
+<text class="fa-gd" x="1950.5" y="224.0" text-anchor="middle">[holder_dead &amp;&amp; f166 != 0]</text>
+<text class="fa-ac" x="1950.5" y="238.0" text-anchor="middle">/ f166 = 0 …</text>
 </g>
 <g class="fa-edge" data-i="13">
-<path class="fa-line" d="M1373.0,54.0 C2071.0,118.0 2071.0,150.0 2071.0,170.0 C2071.0,190.0 2071.0,198.0 2071.0,206.0 C2071.0,214.0 2071.0,222.0 2071.0,243.8 C2071.0,265.5 2071.0,301.0 1379.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1373.0,54.0 C2071.0,118.0 2071.0,150.0 2071.0,170.0 C2071.0,190.0 2071.0,198.0 2071.0,206.0 C2071.0,214.0 2071.0,222.0 2071.0,243.8 C2071.0,265.5 2071.0,301.0 1379.0,372.0"/>
-<rect class="fa-lbg" x="1955.0" y="189.0" width="232" height="34" rx="4"/>
-<text class="fa-ev" x="2071.0" y="203.0" text-anchor="middle">nominated</text>
-<text class="fa-ac" x="2071.0" y="217.0" text-anchor="middle">/ bits |= role == 0x23 ? 0x4000 :…</text>
+<path class="fa-line" d="M1371.0,54.0 C2096.0,125.0 2096.0,160.5 2096.0,182.3 C2096.0,204.0 2096.0,212.0 2096.0,220.0 C2096.0,228.0 2096.0,236.0 2096.0,257.8 C2096.0,279.5 2096.0,315.0 1378.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1371.0,54.0 C2096.0,125.0 2096.0,160.5 2096.0,182.3 C2096.0,204.0 2096.0,212.0 2096.0,220.0 C2096.0,228.0 2096.0,236.0 2096.0,257.8 C2096.0,279.5 2096.0,315.0 1378.0,386.0"/>
+<rect class="fa-lbg" x="2055.0" y="203.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="2095.5" y="217.0" text-anchor="middle">daily-sync</text>
+<text class="fa-ac" x="2095.5" y="231.0" text-anchor="middle">/ f168 = 0</text>
 </g>
 <g class="fa-edge" data-i="14">
-<path class="fa-line" d="M1379.0,54.0 C2272.0,118.0 2272.0,150.0 2272.0,170.0 C2272.0,190.0 2272.0,198.0 2272.0,206.0 C2272.0,214.0 2272.0,222.0 2272.0,243.8 C2272.0,265.5 2272.0,301.0 1386.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1379.0,54.0 C2272.0,118.0 2272.0,150.0 2272.0,170.0 C2272.0,190.0 2272.0,198.0 2272.0,206.0 C2272.0,214.0 2272.0,222.0 2272.0,243.8 C2272.0,265.5 2272.0,301.0 1386.0,372.0"/>
-<rect class="fa-lbg" x="2201.0" y="189.0" width="141" height="34" rx="4"/>
-<text class="fa-ev" x="2271.5" y="203.0" text-anchor="middle">nominations-cleared</text>
-<text class="fa-ac" x="2271.5" y="217.0" text-anchor="middle">/ bits &amp;= ~0x1c000</text>
+<path class="fa-line" d="M1376.0,54.0 C2266.0,125.0 2266.0,160.5 2266.0,182.3 C2266.0,204.0 2266.0,212.0 2266.0,220.0 C2266.0,228.0 2266.0,236.0 2266.0,257.8 C2266.0,279.5 2266.0,315.0 1385.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1376.0,54.0 C2266.0,125.0 2266.0,160.5 2266.0,182.3 C2266.0,204.0 2266.0,212.0 2266.0,220.0 C2266.0,228.0 2266.0,236.0 2266.0,257.8 C2266.0,279.5 2266.0,315.0 1385.0,386.0"/>
+<rect class="fa-lbg" x="2150.0" y="203.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="2266.0" y="217.0" text-anchor="middle">nominated</text>
+<text class="fa-ac" x="2266.0" y="231.0" text-anchor="middle">/ bits |= role == 0x23 ? 0x4000 :…</text>
 </g>
 <g class="fa-edge" data-i="15">
-<path class="fa-line" d="M1384.0,54.0 C2472.0,118.0 2472.0,150.0 2472.0,170.0 C2472.0,190.0 2472.0,198.0 2472.0,206.0 C2472.0,214.0 2472.0,222.0 2472.0,243.8 C2472.0,265.5 2472.0,301.0 1392.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1384.0,54.0 C2472.0,118.0 2472.0,150.0 2472.0,170.0 C2472.0,190.0 2472.0,198.0 2472.0,206.0 C2472.0,214.0 2472.0,222.0 2472.0,243.8 C2472.0,265.5 2472.0,301.0 1392.0,372.0"/>
-<rect class="fa-lbg" x="2356.0" y="189.0" width="232" height="34" rx="4"/>
-<text class="fa-ev" x="2472.0" y="203.0" text-anchor="middle">ruler-created</text>
-<text class="fa-ac" x="2472.0" y="217.0" text-anchor="middle">/ bits |= role == 0x26 ? 0x1000 :…</text>
+<path class="fa-line" d="M1381.0,54.0 C2512.0,125.0 2512.0,160.5 2512.0,182.3 C2512.0,204.0 2512.0,212.0 2512.0,220.0 C2512.0,228.0 2512.0,236.0 2512.0,257.8 C2512.0,279.5 2512.0,315.0 1391.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1381.0,54.0 C2512.0,125.0 2512.0,160.5 2512.0,182.3 C2512.0,204.0 2512.0,212.0 2512.0,220.0 C2512.0,228.0 2512.0,236.0 2512.0,257.8 C2512.0,279.5 2512.0,315.0 1391.0,386.0"/>
+<rect class="fa-lbg" x="2396.0" y="203.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="2512.0" y="217.0" text-anchor="middle">nominations-cleared</text>
+<text class="fa-ac" x="2512.0" y="231.0" text-anchor="middle">/ bits &amp;= ~(role == 0x23 ? 0x4000…</text>
 </g>
 <g class="fa-edge" data-i="16">
-<path class="fa-line" d="M1310.0,54.0 C86.0,118.0 86.0,150.0 86.0,170.0 C86.0,190.0 86.0,198.0 86.0,206.0 C86.0,214.0 86.0,222.0 86.0,243.8 C86.0,265.5 86.0,301.0 1295.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1310.0,54.0 C86.0,118.0 86.0,150.0 86.0,170.0 C86.0,190.0 86.0,198.0 86.0,206.0 C86.0,214.0 86.0,222.0 86.0,243.8 C86.0,265.5 86.0,301.0 1295.0,372.0"/>
-<rect class="fa-lbg" x="24.0" y="189.0" width="123" height="34" rx="4"/>
-<text class="fa-ev" x="85.5" y="203.0" text-anchor="middle">support-used</text>
-<text class="fa-ac" x="85.5" y="217.0" text-anchor="middle">/ bits |= 0x80000</text>
+<path class="fa-line" d="M1386.0,54.0 C2758.0,125.0 2758.0,160.5 2758.0,182.3 C2758.0,204.0 2758.0,212.0 2758.0,220.0 C2758.0,228.0 2758.0,236.0 2758.0,257.8 C2758.0,279.5 2758.0,315.0 1397.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1386.0,54.0 C2758.0,125.0 2758.0,160.5 2758.0,182.3 C2758.0,204.0 2758.0,212.0 2758.0,220.0 C2758.0,228.0 2758.0,236.0 2758.0,257.8 C2758.0,279.5 2758.0,315.0 1397.0,386.0"/>
+<rect class="fa-lbg" x="2642.0" y="203.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="2758.0" y="217.0" text-anchor="middle">ruler-created</text>
+<text class="fa-ac" x="2758.0" y="231.0" text-anchor="middle">/ bits |= role == 0x26 ? 0x1000 :…</text>
 </g>
-<circle class="fa-dot" cx="185" cy="222" r="6"/>
-<g class="fa-any"><rect x="1305" y="24" width="84" height="30" rx="15"/><text x="1347" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M1312.0,54.0 C86.0,125.0 86.0,160.5 86.0,182.3 C86.0,204.0 86.0,212.0 86.0,220.0 C86.0,228.0 86.0,236.0 86.0,257.8 C86.0,279.5 86.0,315.0 1298.0,386.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1312.0,54.0 C86.0,125.0 86.0,160.5 86.0,182.3 C86.0,204.0 86.0,212.0 86.0,220.0 C86.0,228.0 86.0,236.0 86.0,257.8 C86.0,279.5 86.0,315.0 1298.0,386.0"/>
+<rect class="fa-lbg" x="24.0" y="203.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="85.5" y="217.0" text-anchor="middle">support-used</text>
+<text class="fa-ac" x="85.5" y="231.0" text-anchor="middle">/ bits |= 0x80000</text>
+</g>
+<circle class="fa-dot" cx="185" cy="236" r="6"/>
+<g class="fa-any"><rect x="1307" y="24" width="84" height="30" rx="15"/><text x="1349" y="43" text-anchor="middle">any state</text></g>
 <g class="fa-state fa-initial fa-choice" data-id="eval">
-<rect x="1288" y="372" width="111" height="44" rx="22"/>
-<text x="1343.5" y="399" text-anchor="middle">Evaluate</text>
+<rect x="1292" y="386" width="111" height="44" rx="22"/>
+<text x="1347.5" y="413" text-anchor="middle">Evaluate</text>
 </g>
 <g class="fa-state" data-id="none">
-<rect x="1090" y="460" width="119" height="44" rx="22"/>
-<text x="1149.5" y="487" text-anchor="middle">No office</text>
+<rect x="1094" y="474" width="119" height="44" rx="22"/>
+<text x="1153.5" y="501" text-anchor="middle">No office</text>
 </g>
 <g class="fa-state" data-id="holder">
-<rect x="1244" y="548" width="236" height="44" rx="22"/>
-<text x="1362" y="575" text-anchor="middle">Holds an office or title</text>
+<rect x="1248" y="562" width="236" height="44" rx="22"/>
+<text x="1366" y="589" text-anchor="middle">Holds an office or title</text>
 </g>
 </g></svg>

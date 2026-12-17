@@ -24,7 +24,7 @@
       "init": 0,
       "min": 0,
       "max": 31,
-      "doc": "nt_NetSyncFlags. Bit 1: host. Bit 4: go."
+      "doc": "nt_NetSyncFlags. Mask 1: host. Mask 4: go."
     },
     {
       "name": "send_ok",
@@ -64,7 +64,7 @@
     {
       "id": "wait-role",
       "label": "Wait for role",
-      "doc": "The loading screen shows text 7352 \"Waiting for the other players to connect...\" while the client waits for the server's start command."
+      "doc": "nt_NetSyncFlags is cleared, then the loading screen shows text 7352 \"Waiting for the other players to connect...\" while the client waits for the server's start command."
     },
     {
       "id": "upload",
@@ -74,7 +74,7 @@
     {
       "id": "wait-go",
       "label": "Wait for go",
-      "doc": "The client waits for bit 4. The server skips the relay and the player allocation for a saved network game, so the go command follows the upload directly."
+      "doc": "The client waits for mask 4. The server skips the relay and the player allocation for a saved network game, so the go command follows the upload directly."
     },
     {
       "id": "load",

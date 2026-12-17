@@ -12,7 +12,7 @@ Each goods row of the Produktion (production) stock list can carry a small statu
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 16 | `row icon control resource id (control +8)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Produktion stock row status icon](../../svg/ui/ui-d2-produktion-stock-row-icon.svg)
 

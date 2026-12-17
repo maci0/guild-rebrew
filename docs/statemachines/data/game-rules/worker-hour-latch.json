@@ -31,7 +31,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "A character with the same home, role byte +0x165 equal to 0x1c, kind 0x14 (a churchyard helper, as seen in running games), bit 0 of +0x1b4 set (the helper is idling) and a job at that home exists (see character-script-flag)."
+      "doc": "A character linked to the same building at +0x16c (the workplace link, named home in the C), with role byte +0x165 equal to 0x1c, kind 0x14 (a churchyard helper, as seen in running games), mask 1 of +0x1b4 set (the helper is idling) and a character instance at +0x184 whose +0x2c holds the id of that building (see character-script-flag)."
     },
     {
       "name": "lucky",
@@ -90,7 +90,7 @@
       "calls": [
         "he_SetEntityScriptFlag"
       ],
-      "doc": "At a shift hour a churchyard helper of the same home is picked and, one time in four, its script flag is set to 0. What the helper then does is decided by its script and was not read here.",
+      "doc": "At a shift hour the first churchyard helper of the same building is picked and, one time in four, its script flag is set to 0. What the helper then does is decided by its script and was not read here.",
       "src": "gm_UpdateWorkerArrival.c:51"
     },
     {

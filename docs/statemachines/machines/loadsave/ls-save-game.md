@@ -4,7 +4,7 @@ Generated from [`data/loadsave/ls-save-game.json`](../../data/loadsave/ls-save-g
 
 [Atlas](../../README.md) / [loadsave](README.md) / [All systems of the game](../app/game-systems.md) / [Saving and loading overview](loadsave-overview.md)
 
-Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With flag 2 the sequence stops after the scene snapshot, which gives the short file used for the server and for joining clients.
+Writes a savegame file block by block in a fixed order. Any failing block closes the file and returns 0. With mask 2 in the flags the sequence stops after the scene snapshot, which gives the short file: the .SRV file of a network save and the city start files (.CTY, .NET) written by main_LoadCitySelectionScene.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ls-save-game)
 
@@ -12,7 +12,7 @@ Writes a savegame file block by block in a fixed order. Any failing block closes
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 27 | 51 | `position in ls_SaveGame` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![ls_SaveGame write sequence](../../svg/loadsave/ls-save-game.svg)
 
@@ -155,7 +155,7 @@ stateDiagram-v2
 | 14 | Aemter | step | `!ok` | Save failed | The Aemter (public offices) cannot be written, so the game is not saved. amt_fio_SaveAemter reported a write error and the file is closed. | `ret = 0` | `amt_fio_SaveAemter` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame.c:89` |
 | 15 | Aemter | step |  | Scene snapshot | The block is written and the next one follows. |  | `amt_fio_SaveAemter` | `ls_SaveGame.c:89` |
 | 16 | Scene snapshot | step | `!ok` | Save failed | The 3D scene of the town cannot be written, so the game is not saved. gm_SaveSceneSnapshot reported a write error and the file is closed. | `ret = 0` | `gm_SaveSceneSnapshot` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame.c:95` |
-| 17 | Scene snapshot | step | `flags & 2` | Saved | A server save (flag 2) ends here. It holds only what the server and a joining client need to build the world. | `ret = 1` | `gm_SaveSceneSnapshot` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame.c:224` |
+| 17 | Scene snapshot | step | `flags & 2` | Saved | A short save (mask 2) ends here: the .SRV file of a network save or a city start file. It holds only what is needed to build the world. | `ret = 1` | `gm_SaveSceneSnapshot` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame.c:224` |
 | 18 | Scene snapshot | step |  | Crime records | The block is written and the next one follows. |  | `gm_SaveSceneSnapshot` | `ls_SaveGame.c:95` |
 | 19 | Crime records | step | `!ok` | Save failed | The known crimes cannot be written, so the game is not saved. ls_SaveCrimeRecords reported a write error and the file is closed. | `ret = 0` | `ls_SaveCrimeRecords` `CloseVfsStream` `ls_RebindSavedSceneRefs` | `ls_SaveGame.c:101` |
 | 20 | Crime records | step |  | Relation matrices | The block is written and the next one follows. |  | `ls_SaveCrimeRecords` | `ls_SaveGame.c:101` |
@@ -194,7 +194,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | ls_SaveGame(name, title, flags) | A save is requested by the save dialog, the autosave or ls_SaveNetworkGame. |
+| `call` | ls_SaveGame(name, title, flags) | A save is requested by the save dialog, the autosave, the quicksave, main_LoadCitySelectionScene or ls_SaveNetworkGame. |
 | `step` | Next block | The next writer function runs. |
 
 ## Variables
@@ -203,7 +203,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `open_ok` | input | bool | 1 |  | vfs_Tfopen(name, "wb") returned a stream. |
 | `ok` | input | bool | 1 |  | The writer called in the current step returned non zero. |
-| `flags` | input | int | 1 | 0..7 | Third argument. Bit 2 selects the short server save. ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file. |
+| `flags` | input | int | 1 | 0..7 | Third argument, also written into the header. Mask 2 selects the short save. Callers pass 1 (save dialog, autosave, quicksave), 2 (city start file .CTY or .NET from main_LoadCitySelectionScene), and ls_SaveNetworkGame passes 6 for the .SRV file and 5 for the .SAV file. |
 | `ret` | output | int | 0 | 0 = failed, 1 = saved | Return value. |
 
 ## Sources

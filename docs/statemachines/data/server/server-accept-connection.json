@@ -159,7 +159,10 @@
       "from": "find-slot",
       "to": "overflow",
       "src": "server.c:1042",
-      "doc": "All eight seats are taken, so the server falls back to the spare slot used to turn clients away."
+      "doc": "All eight seats are taken, so the server falls back to the spare slot used to turn clients away.",
+      "calls": [
+        "LogMessageInternal"
+      ]
     },
     {
       "from": "overflow",
@@ -210,7 +213,12 @@
         "ret = 1"
       ],
       "doc": "Slot index 0 becomes the host.",
-      "src": "server.c:1072"
+      "src": "server.c:1072",
+      "calls": [
+        "GetTickCount",
+        "sprintf",
+        "LogMessageInternal"
+      ]
     },
     {
       "from": "init-slot",
@@ -220,7 +228,12 @@
         "ret = 1"
       ],
       "src": "server.c:1067",
-      "doc": "A normal player seat is prepared and waits for the client's hello."
+      "doc": "A normal player seat is prepared and waits for the client's hello.",
+      "calls": [
+        "GetTickCount",
+        "sprintf",
+        "LogMessageInternal"
+      ]
     }
   ],
   "notes": [

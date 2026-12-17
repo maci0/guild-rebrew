@@ -139,7 +139,7 @@
     {
       "id": "ambient-animal-slot",
       "label": "Ambient animal slot",
-      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks, updates one slot per call in rotation, and retires animals that are old, when winter comes or when the detail setting is lowered.",
+      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation.",
       "machine": "ambient-animal-slot"
     },
     {

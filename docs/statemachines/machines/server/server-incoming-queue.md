@@ -12,7 +12,7 @@ Each slot owns 0x2000 incoming command nodes. srv_QueueCommandForProcessing appe
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `queue head at slot + 0x2641f0, free list head at slot + 0x2641f8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server incoming command queue of a slot](../../svg/server/server-incoming-queue.svg)
 

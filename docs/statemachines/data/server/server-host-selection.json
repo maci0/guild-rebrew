@@ -115,7 +115,7 @@
     {
       "id": "no-host-start",
       "label": "Started without host",
-      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets ran at server.c:405, then the start commands are sent with payload 2 to every slot.",
+      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at server.c:405: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further.",
       "kind": "final"
     }
   ],
@@ -186,10 +186,11 @@
         "start_payload = 2"
       ],
       "calls": [
-        "srv_CleanupSockets"
+        "srv_CleanupSockets",
+        "srv_PutConnSCommand"
       ],
       "src": "server.c:405",
-      "doc": "No host exists when the lobby ends, so nobody is asked for a savegame."
+      "doc": "No host exists when the lobby ends. Instead of asking anyone for a savegame the server tears down its sockets and its game state with srv_CleanupSockets."
     }
   ],
   "notes": [

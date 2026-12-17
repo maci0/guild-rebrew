@@ -12,7 +12,7 @@ While the player is inside a building gm_UpdateAmbientAudio keeps one looping am
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 8 | `msx_ActiveAmbientTrackIdx` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Interior ambience track](../../svg/game-rules/interior-ambient-track.svg)
 

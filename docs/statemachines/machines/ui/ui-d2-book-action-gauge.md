@@ -12,7 +12,7 @@ A person slot on a book page (for example in the worker roster) shows who fills 
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 9 | `g->state` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Book page person slot state](../../svg/ui/ui-d2-book-action-gauge.svg)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `action_running` | input | bool | 0 |  | he_StartHandlungSearch(2, 0, type, 3, building id) found an action whose field +0xb0 + index * 4 is nonzero. |
+| `action_running` | input | bool | 0 |  | The first action that he_StartHandlungSearch(2, 0, type, 3, building id) returns has field +0xb0 + index * 4 nonzero. Later actions of the same type are not examined (no he_fn_Handlung loop). |
 | `has_person` | input | bool | 0 |  | g->obj is not null and its byte +8 is nonzero. |
 
 ## Sources

@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ls_LoadSavegameHeader succeeded and header flag bit 2 is clear."
+      "doc": "ls_LoadSavegameHeader succeeded and header byte 4 has mask 2 clear."
     },
     {
       "name": "slot_assigned",
@@ -67,7 +67,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_PopulateSaveSlotList(form, window, path, items, records)",
+      "label": "d2_PopulateSaveSlotList(form, window, items, records, path, mode)",
       "doc": "The load or save screen opens."
     },
     {
@@ -132,6 +132,9 @@
       "to": "files",
       "event": "next-file",
       "guard": "!file_opens",
+      "calls": [
+        "vfs_Tfopen"
+      ],
       "doc": "The file cannot be opened and is skipped.",
       "src": "d2_PopulateSaveSlotList.c:65"
     },
@@ -141,10 +144,11 @@
       "event": "next-file",
       "guard": "!header_ok",
       "calls": [
+        "vfs_Tfopen",
         "ls_LoadSavegameHeader",
         "CloseVfsStream"
       ],
-      "doc": "The file is not a readable savegame or is flagged with header bit 2 (hidden from the list, exact meaning unknown). It is skipped.",
+      "doc": "The file is not a readable savegame or has mask 2 set in header byte 4 (hidden from the list, exact meaning unknown). It is skipped.",
       "src": "d2_PopulateSaveSlotList.c:69"
     },
     {
@@ -153,6 +157,9 @@
       "event": "next-file",
       "guard": "!slot_assigned",
       "calls": [
+        "vfs_Tfopen",
+        "ls_LoadSavegameHeader",
+        "CloseVfsStream",
         "ls_AssignSavegameSlot"
       ],
       "doc": "The slot number stored in the savegame is already taken or invalid. The file is skipped.",
@@ -167,9 +174,16 @@
         "used_rows = used_rows + 1"
       ],
       "calls": [
+        "vfs_Tfopen",
+        "ls_LoadSavegameHeader",
+        "CloseVfsStream",
+        "ls_AssignSavegameSlot",
+        "d2_SetForm",
         "d2_CreateChildWindow",
         "d2_ShowTxt",
+        "d2_SetElementFont",
         "d2_AddWindowBitmapElement",
+        "sprintf",
         "io_AppendText"
       ],
       "doc": "A row is created for the savegame: clickable title, the 160x120 preview picture for newer saves, the date line and the dynasty line with money and difficulty.",
@@ -198,6 +212,10 @@
       "to": "placeholders",
       "event": "next-slot",
       "guard": "!slot_assigned",
+      "calls": [
+        "sprintf",
+        "ls_AssignSavegameSlot"
+      ],
       "doc": "No row index can be assigned for this slot. It is skipped.",
       "src": "d2_PopulateSaveSlotList.c:143"
     },
@@ -209,11 +227,15 @@
         "rows = rows + 1"
       ],
       "calls": [
+        "sprintf",
         "ls_AssignSavegameSlot",
+        "d2_SetForm",
         "d2_CreateChildWindow",
         "d2_ShowTxt",
+        "d2_SetElementFont",
         "d2_AddWindowBitmapElement",
-        "d2_AddElementToWindow"
+        "d2_AddElementToWindow",
+        "io_AppendText"
       ],
       "doc": "The free slot gets a row with a numbered 'empty slot' label (text 0x1cc8), a black preview with icon 0x4fb and the text 0x1cc7.",
       "src": "d2_PopulateSaveSlotList.c:155"
@@ -228,6 +250,7 @@
   ],
   "notes": [
     "Preview pictures are only drawn when ls_SaveVersion is 0x10028 or newer (line 92).",
+    "GOLD (GOLD.d2_PopulateSaveSlotList.c, 0x005d3c00, RELOC) has the same control flow and constants; only the window and control table layouts differ.",
     "The savegame dialog that uses this list is documented by another machine (ui-d2-save-game-dialog)."
   ]
 }

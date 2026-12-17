@@ -10,9 +10,9 @@ Every 2D surface must be locked before its pixels are read or written and unlock
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 2 | 7 | `surface->ready` |
+| fsm | 4 (Micro) | 2 | 8 | `surface->ready` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![UI surface lock state](../../svg/ui/ui-d2-surface-lock.svg)
 
@@ -25,6 +25,7 @@ stateDiagram-v2
     s0 --> s1: lock [has_texture]
     s0 --> s0: lock [has_plain_surface && !lock_ok]
     s0 --> s1: lock
+    s1 --> s1: lock [!open]
     s1 --> s1: lock
     s1 --> s0: unlock
     s0 --> s0: unlock
@@ -45,9 +46,10 @@ stateDiagram-v2
 | 1 | Unlocked | lock | `has_texture` | Locked | A texture backed surface is locked and its pixel pointer and size are stored. | `ret = 1` |  | `d2_LockSurface.c:126` |
 | 2 | Unlocked | lock | `has_plain_surface && !lock_ok` | Unlocked | The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw. | `ret = 0` |  | `d2_LockSurface.c:133` |
 | 3 | Unlocked | lock |  | Locked | A plain surface is locked, or the surface has no device object at all and is only marked ready. | `ret = 1` |  | `d2_LockSurface.c:139` |
-| 4 | Locked | lock |  | Locked | The surface is already locked. The call succeeds without locking twice, so one unlock is enough. | `ret = 1` |  | `d2_LockSurface.c:123` |
-| 5 | Locked | unlock |  | Unlocked | The device object is unlocked and the pixel pointer and sizes are cleared. | `ret = 1` |  | `d2_UnlockSurface.c:44` |
-| 6 | Unlocked | unlock |  | Unlocked | Nothing is locked, so there is nothing to release. | `ret = 0` |  | `d2_UnlockSurface.c:30` |
+| 4 | Locked | lock | `!open` | Locked | The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call. | `ret = 0` |  | `d2_LockSurface.c:119` |
+| 5 | Locked | lock |  | Locked | The surface is already locked. The call succeeds without locking twice, so one unlock is enough. | `ret = 1` |  | `d2_LockSurface.c:123` |
+| 6 | Locked | unlock |  | Unlocked | The device object is unlocked and the pixel pointer and sizes are cleared. | `ret = 1` |  | `d2_UnlockSurface.c:44` |
+| 7 | Unlocked | unlock |  | Unlocked | Nothing is locked, so there is nothing to release. | `ret = 0` |  | `d2_UnlockSurface.c:30` |
 
 ## Events
 
@@ -75,4 +77,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report.
+- Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (d2_LockSurface.c:77-110, GOLD RELOC).

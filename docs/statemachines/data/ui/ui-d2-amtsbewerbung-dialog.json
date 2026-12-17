@@ -167,13 +167,17 @@
       ],
       "calls": [
         "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation",
+        "d2_SetForm",
+        "io_AppendText",
         "d2_CreateButtonRow",
         "d2_ClearWindowChildren",
         "d2_BuildPersonStatusDesc",
         "d2_DrawPersonCard",
         "d2_SetElementEnabled"
       ],
-      "doc": "The number of applicants changed. The cards are redrawn, and the apply button is greyed out when four have applied or the player already has.",
+      "doc": "The number of applicants changed. The form and its three buttons are created on the first such frame. The cards are redrawn (text 0x1a0c when nobody applied), and the apply button is greyed out when four have applied or the player already has.",
       "src": "d2_RunAmtsbewerbungDialog.c:118"
     },
     {
@@ -233,7 +237,7 @@
         "d2_DestroyForm",
         "d2_DispatchTutorialInput"
       ],
-      "doc": "The dialog is removed and the tutorial is told. After a successful application the caller's own dialog is asked to close as well.",
+      "doc": "The dialog is removed if its form was created. Only after a successful application is the tutorial told again (d2_DispatchTutorialInput(0x2f, 0, 1, id)) and the caller's own dialog asked to close as well.",
       "src": "d2_RunAmtsbewerbungDialog.c:186"
     }
   ],

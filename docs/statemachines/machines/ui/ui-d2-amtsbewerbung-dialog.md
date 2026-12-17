@@ -12,7 +12,7 @@ Shows the applicants for one office as up to four person cards and polls them ev
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Amtsbewerbung (office application) dialog](../../svg/ui/ui-d2-amtsbewerbung-dialog.svg)
 
@@ -47,12 +47,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Polling loop | The player asks to apply for an Amt (office). The dialog starts polling the office before it draws anything. |  |  | `d2_RunAmtsbewerbungDialog.c:96` |
 | 1 | Polling loop | poll | `!office_exists` | Polling loop | The office no longer exists, for example the election already happened. The dialog closes on its own. | `close_requested = 1` |  | `d2_RunAmtsbewerbungDialog.c:104` |
-| 2 | Polling loop | poll | `prev != applicants` | Polling loop | The number of applicants changed. The cards are redrawn, and the apply button is greyed out when four have applied or the player already has. | `prev = applicants`<br>`form_loaded = 1`<br>`apply_enabled = applicants < 4 && !already_applied` | `d2_LoadForm` `d2_CreateButtonRow` `d2_ClearWindowChildren` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `d2_SetElementEnabled` | `d2_RunAmtsbewerbungDialog.c:118` |
+| 2 | Polling loop | poll | `prev != applicants` | Polling loop | The number of applicants changed. The form and its three buttons are created on the first such frame. The cards are redrawn (text 0x1a0c when nobody applied), and the apply button is greyed out when four have applied or the player already has. | `prev = applicants`<br>`form_loaded = 1`<br>`apply_enabled = applicants < 4 && !already_applied` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_AppendText` `d2_CreateButtonRow` `d2_ClearWindowChildren` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `d2_SetElementEnabled` | `d2_RunAmtsbewerbungDialog.c:118` |
 | 3 | Polling loop | apply | `form_loaded` | Polling loop | The player presses apply. The application is sent, the game waits for the server and the tutorial is told. | `res = cmd_status == 1 ? 1 : res` | `amt_ApplyForOffice` `cm_StepCommandQueue` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog.c:163` |
 | 4 | Polling loop | list | `form_loaded` | Polling loop | The player presses the list button. The list of office holders of that office group opens on top. |  | `amt_GetOfficeGroup` `d2_RunOfficeListDialog` | `d2_RunAmtsbewerbungDialog.c:178` |
 | 5 | Polling loop | info | `form_loaded` | Polling loop | The player presses the info button. The description of the office opens on top. |  | `d2_ShowAmtInfo` | `d2_RunAmtsbewerbungDialog.c:182` |
 | 6 | Polling loop | right-click |  | Polling loop | The player right-clicks to dismiss the application dialog. | `close_requested = 1` |  | `d2_RunAmtsbewerbungDialog.c:159` |
-| 7 | Polling loop | automatic | `close_requested` | Returned | The dialog is removed and the tutorial is told. After a successful application the caller's own dialog is asked to close as well. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog.c:186` |
+| 7 | Polling loop | automatic | `close_requested` | Returned | The dialog is removed if its form was created. Only after a successful application is the tutorial told again (d2_DispatchTutorialInput(0x2f, 0, 1, id)) and the caller's own dialog asked to close as well. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunAmtsbewerbungDialog.c:186` |
 
 ## Events
 

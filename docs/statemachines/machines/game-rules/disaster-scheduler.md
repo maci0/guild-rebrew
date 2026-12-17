@@ -12,7 +12,7 @@ Once per round the host adds a random amount to a disaster meter. When the meter
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 16 | `gm_DisasterState[7]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Random disaster scheduler](../../svg/game-rules/disaster-scheduler.svg)
 
@@ -60,13 +60,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not set up | init |  | 0 Meter charging | The state is created: base step 1.0, random part 0.5, and a threshold that is lower on easier settings of gm_DifficultyLevel. | `enabled = 1`<br>`meter = 0`<br>`last = 0`<br>`count = 0`<br>`threshold = 1000 - (4 - difficulty) * 250` | `cm_SendRandomEventState` | `gm_RunRoundUpdate.c:237` |
+| 0 | Not set up | init |  | 0 Meter charging | The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often. | `enabled = 1`<br>`meter = 0`<br>`last = 0`<br>`count = 0`<br>`threshold = 1000 - (4 - difficulty) * 250` | `cm_SendRandomEventState` | `gm_RunRoundUpdate.c:237` |
 | 1 | 0 Meter charging | round | `meter + gain > threshold` | Choose the disaster | The meter passed the threshold, so a disaster starts this round. | `meter += gain`<br>`count++` |  | `0x004fb82a` |
 | 2 | 0 Meter charging | round |  | 0 Meter charging | Not yet: the higher meter is broadcast (tag "set ") and nothing else happens. | `meter += gain` | `cm_SendRandomEventState` | `0x004fb80f` |
-| 3 | Choose the disaster | automatic | `last == 0 \|\| last >= 4` | 3 Storm running | The first disaster of a game is always a storm. It starts within 0 to 3 hours and 0 or 30 minutes (7 more hours if it is 23:00 or later). | `last = 3` | `gm_AddTime` `cm_SendCopyEntityData` | `0x004fb86a` |
-| 4 | Choose the disaster | automatic | `pick == 1` | 1 Pest (plague) running | Plague is drawn: 2 of 16 after a plague, 7 of 16 otherwise. It starts within hours, delayed to the morning if it is night, with a random strength parameter of 0, 3 or 6. | `last = 1` | `gm_AddTime` `cm_SendCopyEntityData` | `0x004fb91d` |
-| 5 | Choose the disaster | automatic | `pick == 2` | 2 Brand (fire) running | Fire is drawn: 7 of 16 after a plague, 2 of 16 after a fire, 7 of 16 after a storm. Its field +0x9c is 1000. | `last = 2` | `gm_AddTime` `cm_SendCopyEntityData` | `0x004fba39` |
-| 6 | Choose the disaster | automatic |  | 3 Storm running | Storm is drawn: 7 of 16 after a plague or a fire, 2 of 16 after a storm. Its field +0x9c is 1000. | `last = 3` | `gm_AddTime` `cm_SendCopyEntityData` | `0x004fbb3c` |
+| 3 | Choose the disaster | automatic | `last == 0 \|\| last >= 4` | 3 Storm running | The first disaster of a game is always a storm. It starts within 0 to 3 hours and 0 or 30 minutes (7 more hours if it is 23:00 or later). | `last = 3` | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendRandomEventState` | `0x004fb86a` |
+| 4 | Choose the disaster | automatic | `pick == 1` | 1 Pest (plague) running | Plague is drawn: 2 of 16 after a plague, 7 of 16 otherwise. It starts 0 to 3 hours and 0 or 30 minutes later, or 7 to 10 hours later when it is before 7:00 or from 23:00, with a random strength parameter of 0, 3 or 6. | `last = 1` | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendRandomEventState` | `0x004fb91d` |
+| 5 | Choose the disaster | automatic | `pick == 2` | 2 Brand (fire) running | Fire is drawn: 7 of 16 after a plague, 2 of 16 after a fire, 7 of 16 after a storm. It starts 0 to 3 hours and 0 or 30 minutes later (7 more hours from 23:00); its field +0x9c is 1000. | `last = 2` | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendRandomEventState` | `0x004fba39` |
+| 6 | Choose the disaster | automatic |  | 3 Storm running | Storm is drawn: 7 of 16 after a plague or a fire, 2 of 16 after a storm. Its field +0x9c is 1000. | `last = 3` | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendRandomEventState` | `0x004fbb3c` |
 | 7 | 1 Pest (plague) running | round | `running` | 1 Pest (plague) running | The plague is still in the city; nothing new is scheduled. |  |  | `0x004fb7fa` |
 | 8 | 1 Pest (plague) running | round |  | 0 Meter charging | The plague is over and the meter starts from zero. | `meter = 0` | `cm_SendRandomEventState` | `0x004fb80a` |
 | 9 | 2 Brand (fire) running | round | `running` | 2 Brand (fire) running | The fire is still burning; nothing new is scheduled. |  |  | `0x004fb7fa` |

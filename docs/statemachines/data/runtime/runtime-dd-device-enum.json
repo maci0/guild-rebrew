@@ -60,7 +60,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The last kept device was marked as software (bit 4 of byte 0x30d in its entry)."
+      "doc": "The last kept device was marked as software (mask 4 of byte +0x30d in its entry)."
     },
     {
       "name": "ret",

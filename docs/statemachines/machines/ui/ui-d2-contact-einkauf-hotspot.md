@@ -12,7 +12,7 @@ Called every frame inside a building. In a building of another dynasty it labels
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Einkauf (purchase) hotspot of foreign buildings](../../svg/ui/ui-d2-contact-einkauf-hotspot.svg)
 

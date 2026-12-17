@@ -12,7 +12,7 @@ Execution of the tier 2 guild privilege. The guild master pays a sum to incite t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Guild unrest (Aufruhr)](../../svg/offices/amt-zunft-aufruhr.svg)
 

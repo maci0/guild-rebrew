@@ -215,6 +215,46 @@
       "doc": "The owner lets its routine run again."
     },
     {
+      "from": "paused",
+      "to": "paused",
+      "event": "pause",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "tb_SetCallbackPaused.c:12",
+      "doc": "Pausing a routine that is already paused stores the flag again and reports success."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "resume",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "tb_SetCallbackPaused.c:12",
+      "doc": "Resuming a routine that is not paused stores the flag again and reports success."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "pause",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "tb_SetCallbackPaused.c:16",
+      "doc": "The routine is not registered, so nothing is paused and the call returns 0."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "resume",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "tb_SetCallbackPaused.c:16",
+      "doc": "The routine is not registered, so nothing is resumed and the call returns 0."
+    },
+    {
       "from": "active",
       "to": "active",
       "event": "tick",

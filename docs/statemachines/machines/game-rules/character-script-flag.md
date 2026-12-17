@@ -12,7 +12,7 @@ Bit 0 of the character flag word at +0x1b4 (the bit he_SetEntityScriptFlag write
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 14 | `*(unsigned int*)(character + 0x1b4) & 1` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character flag +0x1b4 bit 0: master active, assistant idling](../../svg/game-rules/character-script-flag.svg)
 
@@ -53,10 +53,10 @@ stateDiagram-v2
 | 1 | any state | alloc |  | Bit 0 clear | Any other new character starts with the bit clear. | `flag = 0` |  | `0x0050b660` |
 | 2 | any state | employ | `stored_active` | Bit 0 set | The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten. | `flag = 1` | `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:135` |
 | 3 | any state | employ |  | Bit 0 clear | The building's stored settings say the master stays out of the business. | `flag = 0` |  | `cm_ClientExEmployWorker.c:135` |
-| 4 | any state | box-on |  | Bit 0 set | The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99. | `flag = 1` | `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunProdSettingsDialog.c:268` |
-| 5 | any state | box-off |  | Bit 0 clear | The player takes the business back from the master. | `flag = 0` | `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `d2_RunProdSettingsDialog.c:284` |
+| 4 | any state | box-on |  | Bit 0 set | The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99. | `flag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:268` |
+| 5 | any state | box-off |  | Bit 0 clear | The player takes the business back from the master. | `flag = 0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:284` |
 | 6 | Bit 0 clear | city-tick | `city_building && is_master` | Bit 0 set | A master of a city owned building of class 0xb, 0xc or 0xd is always made to run it: the word with bit 0 set is sent as an attribute change. A city building without a master gets one requested instead. | `flag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `0x0054249e` |
-| 7 | Bit 0 set | owner-change | `player_takes_building` | Bit 0 clear | When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared. | `flag = 0` |  | `spiel.c:3549` |
+| 7 | Bit 0 set | owner-change | `player_takes_building` | Bit 0 clear | When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared. | `flag = 0` |  | `spiel.c:3724` |
 | 8 | Bit 0 clear | a93-idle | `!is_master && job_ok && roll > 75` | Bit 0 set | A Friedhof worker on one of the jobs 4, 0x8c or 0x8d starts idling. The threshold rises with the building's tech effect 0x15, so better equipped buildings idle less. | `flag = 1`<br>`script_exits++` | `he_SetEntityScriptFlag` | `0x0057b457` |
 | 9 | Bit 0 set | a93-resume | `!is_master && job_ok && (roll > 75 \|\| master_active)` | Bit 0 clear | An idling worker who is not the building's master goes back to work one time in four, or always when the building has an active master and the worker has a job record. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` | `0x0057b5da` |
 | 10 | Bit 0 set | shift-hour | `!is_master && roll > 75` | Bit 0 clear | At a shift hour one idling assistant (role 0x1c, kind 0x14) working at the household's home may be put back to work, one time in four. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival.c:51` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 | `roll` | input | int | 0 | 0..100 | gm_RandomFloat01() times 100. Action 0x93 state 0 starts idling above 75 plus the building tech effect 0x15 bonus (0.25 percent per point); state 1, gm_UpdateWorkerArrival and the thrash do not need it except for the 75 threshold. |
 | `master_active` | input | bool | 0 |  | Action 0x93 state 1: the building's master has this same bit set and the assistant has a job record at +0x184. Then the assistant always stops idling. |
 | `flag` | internal | bool | 0 | 0 = master stays out of the business / assistant working, 1 = master runs the business / assistant idling | Bit 0 of +0x1b4. The other bits of the word are separate latches (worker-hour-latch, the ai-meister-*-latch machines, 0x10 recovery). |
-| `script_exits` | output | int | 0 |  | Times he_SetEntityScriptFlag asked the character's running gfx script (id at job record +0x28) to exit before it wrote the bit, so the scene script is rebuilt for the new state. |
+| `script_exits` | output | int | 0 |  | Times he_SetEntityScriptFlag wrote the bit. Before the write it asks the character's running gfx script (id at job record +0x28) to exit when that id is not -1 and the script is found, so the scene script is rebuilt for the new state. |
 
 ## Sources
 

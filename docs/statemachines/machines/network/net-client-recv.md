@@ -12,7 +12,7 @@ Reads one command from the server into the buffer the command layer provides. Th
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 6 | 18 | `nt_RecvBuffer, nt_RecvOffset, nt_LastRecvSequence` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client command receive (nt_Recv)](../../svg/network/net-client-recv.svg)
 

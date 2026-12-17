@@ -110,7 +110,7 @@
     {
       "id": "done",
       "label": "Player continued",
-      "doc": "The poll returned 1. The tutorial script moves to its next step and removes the popup itself.",
+      "doc": "The poll returned 1. d2_StepTutorialStateMachine (states 2 and 3) moves to the next tutorial step. Neither function removes the popup: owner field +0x74 stays set and later steps poll the same popup again.",
       "kind": "final"
     }
   ],

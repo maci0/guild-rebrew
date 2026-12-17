@@ -12,7 +12,7 @@ m_pool_first and m_pool_next walk all used items of a pool. The three word itera
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 10 | `it[0]` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Pool item iterator](../../svg/runtime/runtime-m-pool-iterator.svg)
 
@@ -87,4 +87,4 @@ stateDiagram-v2
 ## Notes
 
 - it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1326).
-- vfs_exit uses this pair to close every stream that is still in vfs_StreamPool (vfs.c:3053).
+- vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3053).

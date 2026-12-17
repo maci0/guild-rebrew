@@ -113,15 +113,22 @@
       "event": "enter",
       "guard": "frame_loop_alive",
       "calls": [
-        "d2_ClearStatusTextSlots"
+        "d2_ClearStatusTextSlots",
+        "main_RunFrameLoop",
+        "RegisterStatusText"
       ],
-      "doc": "The player enters the bank. The status texts are cleared and the clickable counters are registered.",
+      "doc": "The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200).",
       "src": "d2_RunBankContactMenu.c:25"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "enter",
+      "guard": "!frame_loop_alive",
+      "calls": [
+        "d2_ClearStatusTextSlots",
+        "main_RunFrameLoop"
+      ],
       "doc": "The frame loop ended before the first frame, so the bank view is left at once.",
       "src": "d2_RunBankContactMenu.c:26"
     },

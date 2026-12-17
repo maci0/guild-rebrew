@@ -5,7 +5,7 @@
   "parent": "ui-d2-markup-text-escapes",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Draws one already laid out text line. Most markup commands were consumed by the layout pass. A few remain in the line as $ tokens and are handled while drawing: tab positions, highlight, and the two bracket symbols.",
+  "summary": "Draws one already laid out text line, stored by the layout pass as a list of word records (0x10119e0, 0x10c bytes each, count at 0x772530). Most markup commands were consumed by the layout pass. A few remain as words starting with $ and are handled while drawing: tab positions, highlight, a hidden marker and the two bracket symbols. Any other word, including other $ words, is drawn as text.",
   "sources": [
     {
       "function": "d2_RenderMarkupLine",
@@ -32,6 +32,13 @@
         "93": "]"
       },
       "doc": "Character code of the token letter that follows the $."
+    },
+    {
+      "name": "suppress",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SuppressTextOutput is 1: text is laid out but not drawn."
     }
   ],
   "events": [
@@ -42,18 +49,18 @@
     },
     {
       "id": "char",
-      "label": "Ordinary character",
-      "doc": "Any character other than $."
+      "label": "Ordinary word",
+      "doc": "The next word record does not start with $, or starts with $ followed by a letter other than H, M, T, [ or ]."
     },
     {
       "id": "dollar",
-      "label": "$ token",
-      "doc": "A token kept from the layout pass."
+      "label": "$ word",
+      "doc": "The next word record starts with $ (0x0046b7a2)."
     },
     {
       "id": "end",
       "label": "End of line",
-      "doc": "The terminating zero byte."
+      "doc": "All word records of the line were handled."
     }
   ],
   "initial": "idle",
@@ -66,7 +73,7 @@
     {
       "id": "glyphs",
       "label": "Drawing glyphs",
-      "doc": "The characters of one laid out line are drawn left to right in the current font and color."
+      "doc": "The words of one laid out line are drawn left to right, glyph by glyph. A word is pushed right past image controls of the window that overlap the line, a word with color mask 0x40 is drawn colored (font 0x55 switched to 0x53 and 0x56 to 0x54 for it), '~' characters are not drawn and suppress the word gap, and a word stops when the pen passes the right limit. Window flag 0x80 spreads the spare width over the gaps, 0x40 aligns right and 0x100 centers."
     },
     {
       "id": "token",
@@ -82,27 +89,27 @@
     {
       "id": "highlight",
       "label": "Highlight token ($H)",
-      "doc": "Highlighting is switched for the following glyphs, then the token is skipped like $M."
+      "doc": "The next drawn word is drawn with d2_DrawHighlightSprite; the $H word itself is skipped like $M."
     },
     {
       "id": "skip",
       "label": "Skipped token ($M)",
-      "doc": "The token takes no space and draws nothing. What it marks was not decoded."
+      "doc": "The word takes no space, adds no word gap and draws nothing. What it marks was not decoded."
     },
     {
       "id": "bracket-open",
       "label": "Opening bracket ($[)",
-      "doc": "Special glyph 0, the opening bracket symbol, is drawn."
+      "doc": "Glyph 0 of the bracket font for the current font (resource 0x67d3b4 + 2 * (current font - default font)) is drawn and followed by the normal word gap."
     },
     {
       "id": "bracket-close",
       "label": "Closing bracket ($])",
-      "doc": "Special glyph 1, the closing bracket symbol, is drawn."
+      "doc": "Glyph 1 of the same bracket font is drawn and followed by the normal word gap."
     },
     {
       "id": "other",
       "label": "Other token",
-      "doc": "Any other letter after $ is handled by the default case. Its effect was not decoded."
+      "doc": "Any other letter after $ has no case: the word, including the $, is drawn as ordinary text (the default target 0x0046b83b is the ordinary word path)."
     },
     {
       "id": "done",
@@ -114,6 +121,14 @@
   "transitions": [
     {
       "from": "idle",
+      "to": "done",
+      "event": "begin",
+      "guard": "suppress",
+      "doc": "Text output is suppressed, so nothing is drawn; the window flags are restored and the word count is left as it is.",
+      "src": "0x0046b5f0"
+    },
+    {
+      "from": "idle",
       "to": "glyphs",
       "event": "begin",
       "doc": "A window is redrawn and one of its text lines is drawn.",
@@ -123,14 +138,22 @@
       "from": "glyphs",
       "to": "glyphs",
       "event": "char",
-      "doc": "An ordinary character is drawn and the pen advances by its width.",
-      "src": "0x0046b5f0"
+      "doc": "An ordinary word is drawn glyph by glyph and the pen advances by each glyph's advance plus the font spacing, then by the word gap.",
+      "calls": [
+        "d2_GetBankEntry",
+        "d2_SetTextColor",
+        "d2_SelectFont",
+        "d2_DrawSpriteFromSet",
+        "d2_DrawBankSpriteColored",
+        "d2_DrawHighlightSprite"
+      ],
+      "src": "0x0046ba51"
     },
     {
       "from": "glyphs",
       "to": "token",
       "event": "dollar",
-      "doc": "The line contains a $ token that still matters at draw time.",
+      "doc": "The next word starts with $; its second letter selects the case.",
       "src": "0x0046b5f0"
     },
     {
@@ -177,6 +200,11 @@
       "to": "bracket-open",
       "guard": "tok == 91",
       "doc": "The token letter selects this case. Opening bracket ($[).",
+      "calls": [
+        "d2_GetResourceData",
+        "d2_GetBankEntry",
+        "d2_DrawSpriteFromSet"
+      ],
       "src": "0x0046b7ec"
     },
     {
@@ -190,6 +218,11 @@
       "to": "bracket-close",
       "guard": "tok == 93",
       "doc": "The token letter selects this case. Closing bracket ($]).",
+      "calls": [
+        "d2_GetResourceData",
+        "d2_GetBankEntry",
+        "d2_DrawSpriteFromSet"
+      ],
       "src": "0x0046b811"
     },
     {
@@ -201,7 +234,7 @@
     {
       "from": "token",
       "to": "other",
-      "doc": "No other token matches. Other token.",
+      "doc": "No case matches, so the word is drawn as ordinary text.",
       "src": "0x0046b83b"
     },
     {
@@ -214,11 +247,11 @@
       "from": "glyphs",
       "to": "done",
       "event": "end",
-      "doc": "The end of the line is reached.",
+      "doc": "All words are drawn; the word count 0x772530 is reset to 0 and the window flags are restored.",
       "src": "0x0046b5f0"
     }
   ],
   "notes": [
-    "Read from GOLDTL native code (status SIZE_MISMATCH). The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48. The case targets were decoded from the tables. The glyph loop and the default case at 0x0046b83b were only skimmed, and the transitions for the glyph loop cite the function start."
+    "Read from GOLDTL native code (status SIZE_MISMATCH). The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48. The case targets were decoded from the tables. The word loop 0x0046b784..0x0046bb6a, the bracket glyph path 0x0046b94a, the highlight path 0x0046b994 and the plain or colored path 0x0046ba51 were read and agree with the C body; the $T word sets the pen to the x position stored in the record (+0x108)."
   ]
 }

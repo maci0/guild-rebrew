@@ -97,7 +97,7 @@
       "init": 2,
       "min": 0,
       "max": 768,
-      "doc": "Characters with the required bit, none of the bits 0x3e00, byte +0xd at least 7 and type 2 to 7."
+      "doc": "Characters with the required bit, none of the bits 0x3e00, byte +0xd at least 7 and type 2 to 7, whose nomination score is above 0. The top-four insertion starts from empty entries of score 0, so a candidate scoring 0 or less is never nominated (amt_NominateSpecialOfficeCandidates.c:86-90)."
     },
     {
       "name": "title_holder_alive",

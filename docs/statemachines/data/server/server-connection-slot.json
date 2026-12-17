@@ -90,6 +90,13 @@
       "doc": "g_host_flags & 4 (saved network game)."
     },
     {
+      "name": "game_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The count of used lobby slots that already joined (mask 1 and 0x200 set, 0x2000 clear) has reached srv_MaxPlayers."
+    },
+    {
       "name": "flags",
       "role": "output",
       "type": "int",
@@ -285,6 +292,21 @@
     },
     {
       "from": "lobby",
+      "to": "free",
+      "event": "lobby-join",
+      "guard": "(flags & 0x6000) == 0x2000 && game_full",
+      "actions": [
+        "flags = 0"
+      ],
+      "calls": [
+        "srv_PutConnSCommand",
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "The game is full: the client gets a type 2 reply, \"Game is full\" is logged and its connection is closed, which frees the seat. The server thread keeps running.",
+      "src": "lobbycommands.c:145"
+    },
+    {
+      "from": "lobby",
       "to": "lobby",
       "event": "lobby-join",
       "guard": "(flags & 0x6000) == 0x2000",
@@ -365,7 +387,7 @@
       "actions": [
         "flags = (flags & 0xfffffdff) | 0x4004"
       ],
-      "doc": "The loop at server.c:387 tests bit 1 only.",
+      "doc": "The loop at server.c:387 tests only mask 1 (used), so a client that never sent its hello is moved on as well.",
       "src": "server.c:390"
     },
     {
@@ -508,6 +530,7 @@
     "Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.",
     "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:59, lobbycommands.c:122, lobbycommands.c:269). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
     "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (server.c:1401).",
-    "After a drop in any phase the calling loop receives -1 and the server thread ends (see server-main-thread-phases)."
+    "A drop caused by a timeout or a socket error inside srv_LoadBuf or ProcessSendData makes them return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (server.c:379) or of a client refused because the game is full (lobbycommands.c:151) does not end the thread.",
+    "The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lobbycommands.c:66, lobbycommands.c:71); the flag word stays unchanged."
   ]
 }

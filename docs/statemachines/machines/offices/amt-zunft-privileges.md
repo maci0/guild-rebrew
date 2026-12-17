@@ -10,9 +10,9 @@ A guild master (council offices 0x1e to 0x21) has three privileges of rising str
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 2 (Feature) | 9 | 22 |  |
+| dispatcher | 2 (Feature) | 9 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Guild master privileges (three tiers)](../../svg/offices/amt-zunft-privileges.svg)
 
@@ -47,6 +47,9 @@ stateDiagram-v2
     s3 --> s4: [points ＜ 8]
     s3 --> s7
     s4 --> s0: finished
+    s5 --> s0: finished [!executed]
+    s6 --> s0: finished [!executed]
+    s7 --> s0: finished [!executed]
     s5 --> s8: finished
     s6 --> s8: finished
     s7 --> s8: finished
@@ -78,21 +81,24 @@ stateDiagram-v2
 | 4 | Tier 1 check | automatic |  | Tier 1: price manipulation | Price manipulation is allowed and its dialog or AI action may run. | `check = 1`<br>returns `1` |  | `aemter.c:4323` |
 | 5 | Idle | request-tier2 |  | Tier 2 check | A guild master wants to use the level 2 privilege. |  |  | `aemter.c:4376` |
 | 6 | Tier 2 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `aemter.c:4377` |
-| 7 | Tier 2 check | automatic | `house_level < 2` | Denied | The guild house is missing, flagged or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a. | `check = 0`<br>returns `0` |  | `aemter.c:4399` |
+| 7 | Tier 2 check | automatic | `house_level < 2` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a. | `check = 0`<br>returns `0` |  | `aemter.c:4399` |
 | 8 | Tier 2 check | automatic | `used & 0x8000000` | Denied | The level 2 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4402` |
 | 9 | Tier 2 check | automatic | `points < 5` | Denied | The character has fewer than 5 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4405` |
 | 10 | Tier 2 check | automatic |  | Tier 2: unrest | The level 2 privilege is allowed. | `check = 1`<br>returns `1` |  | `aemter.c:4405` |
 | 11 | Idle | request-tier3 |  | Tier 3 check | A guild master wants to use the level 3 privilege. |  |  | `aemter.c:4458` |
 | 12 | Tier 3 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `aemter.c:4459` |
-| 13 | Tier 3 check | automatic | `house_level < 3` | Denied | The guild house is missing, flagged or below level 3. | `check = 0`<br>returns `0` |  | `aemter.c:4481` |
+| 13 | Tier 3 check | automatic | `house_level < 3` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3. | `check = 0`<br>returns `0` |  | `aemter.c:4481` |
 | 14 | Tier 3 check | automatic | `used & 0x10000000` | Denied | The level 3 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4484` |
 | 15 | Tier 3 check | automatic | `points < 8` | Denied | The character has fewer than 8 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4487` |
 | 16 | Tier 3 check | automatic |  | Tier 3: office intrigue | The level 3 privilege is allowed. | `check = 1`<br>returns `1` |  | `aemter.c:4487` |
 | 17 | Denied | finished |  | Idle | The menu returns without running the privilege. |  |  | `aemter.c:4313` |
-| 18 | Tier 1: price manipulation | finished |  | Privilege marked as used | Price manipulation ran and set its used mark. |  |  | `aemter.c:4605` |
-| 19 | Tier 2: unrest | finished |  | Privilege marked as used | The unrest ran and set its used mark. |  |  | `aemter.c:4683` |
-| 20 | Tier 3: office intrigue | finished |  | Privilege marked as used | The office intrigue ran and set its used mark. |  |  | `aemter.c:4764` |
-| 21 | Privilege marked as used | automatic |  | Idle | Control returns to the caller. The mark stays on the character. |  |  | `aemter.c:4605` |
+| 18 | Tier 1: price manipulation | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftPreismanipulation refused the request (no building, recipe or market slot), so nothing is marked. |  |  | `aemter.c:4520` |
+| 19 | Tier 2: unrest | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked. |  |  | `aemter.c:4641` |
+| 20 | Tier 3: office intrigue | finished | `!executed` | Idle | The dialog was closed or amt_HandleOfficeAction refused the target, so nothing is marked. |  |  | `aemter.c:4743` |
+| 21 | Tier 1: price manipulation | finished |  | Privilege marked as used | Price manipulation ran and set its used mark. |  |  | `aemter.c:4605` |
+| 22 | Tier 2: unrest | finished |  | Privilege marked as used | The unrest ran and set its used mark. |  |  | `aemter.c:4683` |
+| 23 | Tier 3: office intrigue | finished |  | Privilege marked as used | The office intrigue ran and set its used mark. |  |  | `aemter.c:4764` |
+| 24 | Privilege marked as used | automatic |  | Idle | Control returns to the caller. The mark stays on the character. |  |  | `aemter.c:4605` |
 
 ## Events
 
@@ -111,6 +117,7 @@ stateDiagram-v2
 | `used` | input | int | 0 |  | Used bits in the dword at +0x1c8: 0x4000000 tier 1, 0x8000000 tier 2, 0x10000000 tier 3. |
 | `points` | input | int | 8 | 0..20 | Action points of the character, dword at +0x194. The office swap spends from the same field. |
 | `house_level` | input | int | 3 | 0..3 | Level of the guild house prototype of the guild. 0 when no usable guild house exists. |
+| `executed` | input | bool | 1 |  | The execution function accepted the request and set the used mark. 0 when it returned on a validation failure (bad request, missing building or market slot, invalid target), which leaves the mark clear and costs no points. |
 | `check` | output | int | 0 |  | Check result: 1 allowed, 0 not a guild master or guild house too small, -1 already used, -2 not enough points. |
 
 ## Sources

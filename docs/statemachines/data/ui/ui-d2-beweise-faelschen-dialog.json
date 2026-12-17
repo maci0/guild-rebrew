@@ -52,7 +52,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "he_HasNoActiveAssassinAction(building) returned nonzero."
+      "doc": "he_HasNoActiveAssassinAction(building) returned nonzero: no action of type 0x99 (the forgery order this dialog sends) with this building id at +0xb0 is running. Despite the function name it does not look for an assassin order."
     },
     {
       "name": "close_requested",
@@ -167,12 +167,16 @@
         "sent = 1"
       ],
       "calls": [
+        "gm_CheckEntityStock",
+        "d2_CheckActionBlocker",
+        "he_HasNoActiveAssassinAction",
+        "gm_GetEntityTableEntry",
         "cm_RequestTransferCurrencyNoKill",
         "gm_ModifyHealth",
         "ai_FindEntityInFavorRange",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player confirms, can pay money and action points, and no assassin order blocks the cabinet. The price is paid, the action points are taken and the order is sent.",
+      "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player.",
       "src": "d2_RunBeweiseFaelschenDialog.c:195"
     },
     {
@@ -222,7 +226,7 @@
   ],
   "notes": [
     "The early return without a target does not call d3_EndCameraAndUiMode (line 142).",
-    "A failed check leaves the dialog open without a message from this function.",
+    "A failed check leaves the dialog open. The checks show their own message boxes: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.",
     "The target picker state links to ui-d2-target-picker, which keeps its own parent."
   ]
 }

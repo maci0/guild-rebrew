@@ -173,7 +173,7 @@
       "id": "attack",
       "label": "2 Attack target",
       "value": "2",
-      "doc": "The unit closes in on its target or shooting position and strikes or shoots when in range. Each attack rolls a hit chance and a damage value."
+      "doc": "The unit closes in on its target or shooting position and strikes or shoots when in range. A strike rolls a hit chance (weapons with gear field +0x58 = 2 always hit) and a damage value."
     },
     {
       "id": "hide",
@@ -389,9 +389,13 @@
         "cut_RandMod",
         "cm_RequestChTalkAction",
         "cm_SendCutCommand55",
-        "cut_AssignTargetOrder"
+        "cut_AssignTargetOrder",
+        "gm_FindOrCreateEntitySlot",
+        "gm_FindEntityActiveItem",
+        "cm_RequestChangeBits",
+        "gm_HasActiveSpecialObject"
       ],
-      "doc": "The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). A struck defender who is still armed gets a counter attack order.",
+      "doc": "The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C).",
       "src": "0x004d969f"
     },
     {

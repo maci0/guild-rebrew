@@ -12,7 +12,7 @@ Runs when the local player's own character is held captive and the player clicks
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Breakout attempt of the captive player](../../svg/ui/ui-d2-thief-rescue-attempt.svg)
 

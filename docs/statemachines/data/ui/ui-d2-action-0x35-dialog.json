@@ -212,7 +212,7 @@
         "gm_RandomMod",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player accepts. The action is sent with a random helper person and a random strength below 0x1d, and the scroll closes.",
+      "doc": "The player accepts. A kind 0x35 message is sent with the local player as both actor fields (+8 and +0xc), the target's id (+0x68), the current game time and a random byte 0 to 0x1c at +0x6d, whose use is not in this file; the scroll closes. The gm_StartFilteredEntitySearch(1, 5, 0xa) call before it has its result discarded.",
       "src": "d2_RunAction0x35Dialog.c:107"
     },
     {

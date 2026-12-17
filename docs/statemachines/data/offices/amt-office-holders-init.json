@@ -137,7 +137,7 @@
       "calls": [
         "amt_CalcOfficeHolderAges"
       ],
-      "doc": "Rank values for the characters still to be spawned are derived from the level of the seat each will get.",
+      "doc": "amt_CalcOfficeHolderAges picks the profession (occupation code, byte +0x164) for each character still to be spawned: it walks a table of 15 trade values cyclically from a random start and subtracts half the role level of the seat the character will get. Despite its name it computes no ages.",
       "src": "0x00511e76"
     },
     {
@@ -155,7 +155,7 @@
         "cm_AreQueuedCommandsDone",
         "cm_GetCommandResult"
       ],
-      "doc": "One holder is spawned. Normally a character of type 3. Up to three times, for seat index above 12 and with a 1 in 4 chance, a character of type 0x10 is spawned instead.",
+      "doc": "One holder is spawned at age 16 (0x10). Normally a character of type 3 with the profession picked above and a random gender. Up to three times, for seat index above 12 and with a 1 in 4 chance, a character of type 0x10 with occupation 0 and gender 0 is spawned instead.",
       "src": "0x00511eb3"
     },
     {
@@ -186,7 +186,7 @@
         "cm_RequestChangeBits",
         "amt_FindOfficeSlotByType"
       ],
-      "doc": "The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag bit 0x80 and roles 0x16, 0x17, 0x19 get 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23.",
+      "doc": "The holder gets his starting money and rank, his age, and is appointed to the shuffled seat by a status 1 system command that is waited for. Roles 0x18, 0x1a, 0x1b get flag mask 0x80 and roles 0x16, 0x17, 0x19 get mask 0x40. The holder of role 0x1b also gets title 0x25, role 0x1a title 0x24 and role 0x19 title 0x23.",
       "src": "0x005121a2"
     },
     {

@@ -261,5 +261,8 @@
     "Windows are only rebuilt when the computed state differs from the stored byte (0x0050f1ce). The eval exits here always pass through the rebuild call sites; rebuilds counts the real rebuilds.",
     "Parent counting for upgrade nodes (kind 6) additionally requires field +0x60 of the parent's icon control to be 0 (0x0050efb6). Non upgrade nodes do not test that field.",
     "Nodes are 0x34 bytes at 0x7f3f00 on GOLDTL. Only nodes before the current one in the array are scanned as parents."
+  ],
+  "findings": [
+    "d2_BuildDependencyDiagram.c:42-54 starts the search for the item in the building's production list at index *a0 (the building type); native GoldTL starts at 0 (xor ecx,ecx at 0x0050e851). The function is SIZE_MISMATCH."
   ]
 }

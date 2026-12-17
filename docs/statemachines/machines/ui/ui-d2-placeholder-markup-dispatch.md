@@ -10,9 +10,9 @@ Appends a text to the current window and expands its directives first. A directi
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 3 (Component) | 13 | 19 |  |
+| dispatcher | 3 (Component) | 13 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Text placeholder expansion](../../svg/ui/ui-d2-placeholder-markup-dispatch.svg)
 
@@ -41,10 +41,12 @@ stateDiagram-v2
     s3 --> s4: [letter == 67]
     s4 --> s2: next
     s3 --> s5: [is_subst]
+    s5 --> s12: next [overflow]
     s5 --> s2: next
     s3 --> s6: [is_icon]
     s6 --> s2: next
     s3 --> s7: [letter == 71]
+    s7 --> s12: next [overflow]
     s7 --> s2: next
     s3 --> s8: [letter == 37]
     s8 --> s2: next
@@ -65,14 +67,14 @@ stateDiagram-v2
 | Scan for a directive |  | choice | Characters are copied unchanged until a percent sign, a dollar sign or an opening brace is found. |  |
 | Read digit and letter |  | choice | An optional digit 0 to 9 follows the trigger character, then the directive letter decides what happens. |  |
 | Clear the window text (C) |  | normal | $C wipes the text and icon list collected so far for the window and removes its child controls. |  |
-| Replace with a value (w I W u U b B e E N a r D T S s) |  | normal | The directive is replaced in place by text built from game data, for example a number (I), the season of a date (D), a text table entry (r) or a string from the argument record (S, s). The per letter meaning is only partly known. |  |
+| Replace with a value (w I W u U b B e E N a r D T S s) |  | normal | Most of these letters insert fixed sample text, not live game data: I the number 9999, i with a digit 999 with thousands dots, S and s the string XXXXXXXXX (or ten spaces after $), N the text Spielername, D the season of a zeroed date, r a random entry of a text family (gm_RandomMod). u U b B e E insert nothing: they remove themselves and set the article case that the next S, s or G uses for its prefix. W copies the text scanned so far into the window text, marks the window field 0x10161b8 with 2 and calls d2_SetForm with the digit arguments. |  |
 | Record an icon slot (t l m i) |  | normal | The directive reserves an entry in the window's icon list (value 0x1c70 for t, l and mt, -1 for the i family). More than 0x40 icons are reported as an error text and skipped. |  |
-| Start a group (G) |  | normal | G reads the record's first byte times 7 and steps the read position back by two. Its purpose was not established. |  |
+| Start a group (G) |  | normal | G inserts text entry 0x48e + 14 * rec[0]. rec is a local record whose first byte is always 0x0b (0x0051c8b7), so the entry is 0x528, optionally narrowed by the digit through io_SelectDelimitedString and prefixed with the article chosen by an earlier u U b B e E. What entry 0x528 says was not looked up. |  |
 | Literal percent sign (%) |  | normal | A doubled percent sign becomes the control character 0x16, which the text drawer shows as a percent sign. |  |
 | Leave as is (F and all others) |  | normal | F and unknown letters are stepped over without change. |  |
 | Does the result fit? |  | choice | The window text plus the expanded text may not exceed 0x17cf characters. |  |
 | Text appended |  | final | The expanded text is added to the window text and a per window field (table at 0x10161b8) is set to 2. The meaning of that field is not established. |  |
-| Nothing appended |  | final | The caller gets -1 and the window text is unchanged. |  |
+| Nothing appended |  | final | The caller gets -1 and the work buffer is not appended. Window changes made by directives before the failure stay: C has already cleared the window text and icons, and W has already copied the text before it into the window. |  |
 
 ## Transitions
 
@@ -86,23 +88,25 @@ stateDiagram-v2
 | 5 | Read digit and letter | automatic | `letter == 67` | Clear the window text (C) | The text asks to wipe what the window shows so far. Directive letter C. |  |  | `0x0051ca07` |
 | 6 | Clear the window text (C) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
 | 7 | Read digit and letter | automatic | `is_subst` | Replace with a value (w I W u U b B e E N a r D T S s) | One of the directive letters w I W u U b B e E N a r D T S s. |  |  | `0x0051ca43` |
-| 8 | Replace with a value (w I W u U b B e E N a r D T S s) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
-| 9 | Read digit and letter | automatic | `is_icon` | Record an icon slot (t l m i) | One of the directive letters t l m i. |  |  | `0x0051ceb0` |
-| 10 | Record an icon slot (t l m i) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
-| 11 | Read digit and letter | automatic | `letter == 71` | Start a group (G) | The text contains the group directive, letter G. Its meaning is unknown. |  |  | `0x0051db24` |
-| 12 | Start a group (G) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
-| 13 | Read digit and letter | automatic | `letter == 37` | Literal percent sign (%) | The text asks for a real percent sign. Directive letter %. |  |  | `0x0051de36` |
-| 14 | Literal percent sign (%) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
-| 15 | Read digit and letter | automatic |  | Leave as is (F and all others) | One of the directive letters F and all others. |  |  | `0x0051c9af` |
-| 16 | Leave as is (F and all others) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
-| 17 | Does the result fit? | automatic | `!fits` | Nothing appended | The window text would become too long. | `ret = -1` |  | `0x0051debd` |
-| 18 | Does the result fit? | automatic |  | Text appended | The text fits and is appended. | `ret = 0` |  | `0x0051dec3` |
+| 8 | Replace with a value (w I W u U b B e E N a r D T S s) | next | `overflow` | Nothing appended | An S or s substitution would make the work buffer too long, so the whole call gives up with -1. | `ret = -1` |  | `0x0051cad6` |
+| 9 | Replace with a value (w I W u U b B e E N a r D T S s) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
+| 10 | Read digit and letter | automatic | `is_icon` | Record an icon slot (t l m i) | One of the directive letters t l m i. |  |  | `0x0051ceb0` |
+| 11 | Record an icon slot (t l m i) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
+| 12 | Read digit and letter | automatic | `letter == 71` | Start a group (G) | The text contains the group directive, letter G. Its meaning is unknown. |  |  | `0x0051db24` |
+| 13 | Start a group (G) | next | `overflow` | Nothing appended | The inserted G text would make the work buffer too long, so the whole call gives up with -1. | `ret = -1` |  | `0x0051dbd6` |
+| 14 | Start a group (G) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
+| 15 | Read digit and letter | automatic | `letter == 37` | Literal percent sign (%) | The text asks for a real percent sign. Directive letter %. |  |  | `0x0051de36` |
+| 16 | Literal percent sign (%) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
+| 17 | Read digit and letter | automatic |  | Leave as is (F and all others) | One of the directive letters F and all others. |  |  | `0x0051c9af` |
+| 18 | Leave as is (F and all others) | next |  | Scan for a directive | Scanning continues behind the directive. |  |  | `0x0051c9af` |
+| 19 | Does the result fit? | automatic | `!fits` | Nothing appended | The window text would become too long. | `ret = -1` |  | `0x0051debd` |
+| 20 | Does the result fit? | automatic |  | Text appended | The text fits and is appended. | `ret = 0` |  | `0x0051dec3` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `append` | d2_AppendPlaceholderMarkup(id, record) | Some screen adds a line of text to the window it is filling. |
+| `append` | d2_AppendPlaceholderMarkup(id) | Some screen adds a line of text to the window it is filling. |
 | `next` | Directive handled | The directive was expanded or skipped and the scan goes on with the rest of the text. |
 
 ## Variables
@@ -113,11 +117,12 @@ stateDiagram-v2
 | `text_ok` | input | bool | 1 |  | The text entry exists and is not longer than 0x17c0. |
 | `directives` | input | int | 1 | 0.. | Trigger characters in the text. |
 | `letter` | input | int | 73 |  | Character code of the directive letter. |
-| `is_subst` | input | bool | 1 |  | The letter is one of w I W u U b B e E N a r D T S s. |
+| `is_subst` | input | bool | 1 |  | The letter is one of w I W u U b B e E N a r D T S s. The model groups them; each has its own case. |
 | `is_icon` | input | bool | 0 |  | The letter is one of t l m i. |
 | `fits` | input | bool | 1 |  | strlen(window text) + strlen(buffer) is at most 0x17cf. |
 | `remaining` | internal | int | 0 |  | Directives not yet handled. |
 | `ret` | output | int | 0 |  | Return value: 0 appended, -1 rejected. |
+| `overflow` | input | bool | 0 |  | An S, s or G directive would push the work buffer past 0x17cb characters (0x0051cad0, 0x0051ce1f, 0x0051dbd0, 0x0051dda2). The function then returns -1 at once. |
 
 ## Sources
 

@@ -10,9 +10,9 @@ txt_TextBanks holds 128 slots of 0x74 bytes, one per compiled text file (.res): 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 3 | 7 | `txt_TextBanks[i].name[0], txt_TextBanks[i].buffer (+0x68)` |
+| lifecycle | 3 (Component) | 3 | 9 | `txt_TextBanks[i].name[0], txt_TextBanks[i].buffer (+0x68)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Text bank slot](../../svg/runtime/runtime-txt-text-bank-slot.svg)
 
@@ -25,7 +25,9 @@ stateDiagram-v2
     s0 --> s1: load [free_slot && file_ok]
     s0 --> s0: load [free_slot && !file_ok]
     s1 --> s2: release
+    s2 --> s2: release
     s2 --> s1: reload [file_ok]
+    s2 --> s2: reload [!file_ok]
     s1 --> s1: reload [file_ok]
     s1 --> s0: release-all
     s2 --> s2: release-all
@@ -43,13 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free (name empty) | load | `free_slot && file_ok` | Loaded | The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1. |  | `vfs_Tfopen` `vfs_ReadData` `m_alloc` | `txt_loadTextFile.c:79` |
+| 0 | Free (name empty) | load | `free_slot && file_ok` | Loaded | The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1. |  | `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_ReadData` `m_alloc` `CloseVfsStream` `m_FreeTracked` | `txt_loadTextFile.c:79` |
 | 1 | Free (name empty) | load | `free_slot && !file_ok` | Free (name empty) | The file cannot be opened: "Could not open textfile:<path>" is reported and 0 is returned before the name is stored. |  | `vfs_Tfopen` `ReportClientMessage` | `txt_loadTextFile.c:70` |
 | 2 | Loaded | release |  | Released (name kept) | The string buffer is freed and the pointer cleared; the rest of the slot is left as is. |  | `txt_FindTextBank` `m_FreeTracked` | `txt_ReleaseTextBank.c:18` |
-| 3 | Released (name kept) | reload | `file_ok` | Loaded | The bank is read again from textbin_german\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer. |  | `txt_FindTextBank` `vfs_Tfopen` `m_alloc` | `vfs_text.c:69` |
-| 4 | Loaded | reload | `file_ok` | Loaded | A reload of a bank that still has its buffer allocates a new buffer without freeing the old one. |  | `vfs_Tfopen` `m_alloc` | `vfs_text.c:87` |
-| 5 | Loaded | release-all |  | Free (name empty) | The buffer is freed and the whole 0x74 byte slot is cleared. |  | `m_FreeTracked` `memset` | `txt_ReleaseTextBanks.c:16` |
-| 6 | Released (name kept) | release-all |  | Released (name kept) | Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup. |  |  | `txt_ReleaseTextBanks.c:16` |
+| 3 | Released (name kept) | release |  | Released (name kept) | Releasing a bank that is already released passes the null buffer to m_FreeTracked again and changes nothing. |  | `txt_FindTextBank` `m_FreeTracked` | `txt_ReleaseTextBank.c:16` |
+| 4 | Released (name kept) | reload | `file_ok` | Loaded | The bank is read again from textbin_german\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer. |  | `txt_FindTextBank` `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_ReadData` `m_alloc` `CloseVfsStream` `m_FreeTracked` | `vfs_text.c:69` |
+| 5 | Released (name kept) | reload | `!file_ok` | Released (name kept) | The german .res file cannot be opened. The call returns 0 without a message and the bank stays without its buffer; hst_LoadHistoryText then sets hst_HistoryTextActive to 0 (hst_LoadHistoryText.c:49). |  | `txt_FindTextBank` `sprintf` `vfs_Tfopen` | `vfs_text.c:71` |
+| 6 | Loaded | reload | `file_ok` | Loaded | A reload of a bank that still has its buffer allocates a new buffer without freeing the old one. |  | `txt_FindTextBank` `sprintf` `vfs_Tfopen` `vfs_fseek` `vfs_ReadData` `m_alloc` `CloseVfsStream` `m_FreeTracked` | `vfs_text.c:87` |
+| 7 | Loaded | release-all |  | Free (name empty) | The buffer is freed and the whole 0x74 byte slot is cleared. |  | `m_FreeTracked` `memset` | `txt_ReleaseTextBanks.c:16` |
+| 8 | Released (name kept) | release-all |  | Released (name kept) | Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup. |  |  | `txt_ReleaseTextBanks.c:16` |
 
 ## Events
 

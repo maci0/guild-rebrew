@@ -12,7 +12,7 @@ While a connection is in the lobby, the server passes every packet of type 0x5f 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 9 | 16 | `*(int*) (msg + 0x10)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server lobby request dispatch (command 0x5f)](../../svg/lobby/lb-server-lobby-command-dispatch.svg)
 

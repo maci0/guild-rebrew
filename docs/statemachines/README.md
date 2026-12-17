@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1430 machines, 7843 states, 16574 transitions. 5551 of 5551 source files and native functions ruled on (100.0%).
+1430 machines, 7845 states, 16652 transitions. 5551 of 5551 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -102,16 +102,16 @@ flowchart LR
 | [engine3d](machines/engine3d/README.md) | 160 | 636 | 1361 | [3D engine overview](machines/engine3d/engine3d-overview.md) |
 | [events](machines/events/README.md) | 21 | 143 | 300 | [Event scripts overview](machines/events/events-overview.md) |
 | [game-core](machines/game-core/README.md) | 32 | 209 | 365 | [World records overview](machines/game-core/game-core-overview.md) |
-| [game-rules](machines/game-rules/README.md) | 87 | 550 | 1408 | [Game rules overview](machines/game-rules/game-rules-overview.md) |
-| [loadsave](machines/loadsave/README.md) | 12 | 140 | 245 | [Saving and loading overview](machines/loadsave/loadsave-overview.md) |
+| [game-rules](machines/game-rules/README.md) | 87 | 552 | 1419 | [Game rules overview](machines/game-rules/game-rules-overview.md) |
+| [loadsave](machines/loadsave/README.md) | 12 | 140 | 248 | [Saving and loading overview](machines/loadsave/loadsave-overview.md) |
 | [lobby](machines/lobby/README.md) | 12 | 74 | 123 | [Multiplayer lobby overview](machines/lobby/lobby-overview.md) |
 | [native](machines/native/README.md) | 0 | 0 | 0 |  |
 | [network](machines/network/README.md) | 9 | 41 | 95 | [Network overview](machines/network/network-overview.md) |
-| [offices](machines/offices/README.md) | 32 | 187 | 354 | [Offices and court overview](machines/offices/offices-overview.md) |
-| [plants](machines/plants/README.md) | 5 | 24 | 44 | [Plants overview](machines/plants/plants-overview.md) |
-| [runtime](machines/runtime/README.md) | 43 | 198 | 559 | [Runtime services overview](machines/runtime/runtime-overview.md) |
-| [server](machines/server/README.md) | 21 | 126 | 232 | [Game server overview](machines/server/server-overview.md) |
-| [ui](machines/ui/README.md) | 442 | 2240 | 4467 | [User interface overview](machines/ui/ui-overview.md) |
+| [offices](machines/offices/README.md) | 32 | 187 | 365 | [Offices and court overview](machines/offices/offices-overview.md) |
+| [plants](machines/plants/README.md) | 5 | 24 | 45 | [Plants overview](machines/plants/plants-overview.md) |
+| [runtime](machines/runtime/README.md) | 43 | 198 | 580 | [Runtime services overview](machines/runtime/runtime-overview.md) |
+| [server](machines/server/README.md) | 21 | 126 | 234 | [Game server overview](machines/server/server-overview.md) |
+| [ui](machines/ui/README.md) | 442 | 2240 | 4496 | [User interface overview](machines/ui/ui-overview.md) |
 | [unassigned](machines/unassigned/README.md) | 0 | 0 | 0 |  |
 
 ## Regenerate

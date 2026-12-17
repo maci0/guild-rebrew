@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Another player currently has the requested slot index."
+      "doc": "Another lobby connection (flags 1 and 0x200, joined or not) currently has the requested slot index."
     },
     {
       "name": "slot_kept",

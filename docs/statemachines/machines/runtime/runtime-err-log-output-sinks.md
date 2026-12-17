@@ -12,7 +12,7 @@ DispatchLogOutput sends one text line to up to three sinks chosen by flag bits: 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 4 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Log output sink selection](../../svg/runtime/runtime-err-log-output-sinks.svg)
 

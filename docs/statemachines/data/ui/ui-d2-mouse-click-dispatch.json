@@ -104,7 +104,7 @@
     {
       "id": "activate",
       "label": "Button activated",
-      "doc": "The control's action code is published and the form of the control is remembered.",
+      "doc": "The control's action code is published and io_MessageBoxClickPending is set to 1. A control without a form record sets the active form id (0x100f884) to -1; one whose form record has +0x19c set and +0x198 clear sets it to that form's id; otherwise the id is kept (0x00474f84..0x00474fa9).",
       "kind": "choice"
     },
     {
@@ -179,13 +179,16 @@
       "calls": [
         "sb_PlayVoice"
       ],
-      "doc": "A plain button plays the click sound. Action code 1, used by cancel style buttons, has its own sound.",
+      "doc": "A plain button plays the left click sound MausclickLinks_s_01; a control whose action code is 1 plays MausclickRechts_s_01 instead (0x00474ff4).",
       "src": "0x00474ff4"
     },
     {
       "from": "radio",
       "to": "idle",
       "guard": "in_radio_group",
+      "calls": [
+        "d2_SetElementValue"
+      ],
       "doc": "The clicked entry becomes the selected one of its radio group and all other entries of the group are switched off.",
       "src": "0x0047506e"
     },

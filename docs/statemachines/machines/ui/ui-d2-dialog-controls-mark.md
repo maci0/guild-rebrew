@@ -12,7 +12,7 @@ d2_MarkDialogFormControls(1) hides every control that belongs to a used form wit
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 3 | 5 | `d2_MarkedDialogControlCount` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hide and restore the controls of open forms](../../svg/ui/ui-d2-dialog-controls-mark.svg)
 
@@ -71,5 +71,5 @@ stateDiagram-v2
 ## Notes
 
 - The restore does not check that the remembered controls still exist or still belong to the same form; a control slot freed and reused between mark and restore gets its hide flag cleared.
-- GOLD stores the ids as 16 bit values and scans 0x300 controls; GoldTL scans d2_ELEMENT_CAPACITY controls.
+- All editions store the ids as 16 bit values (GoldTL 0x00533d49). GOLD scans 0x300 controls and reads the owner form at +0x40 and the hide flag at +0x38; GoldTL scans d2_ELEMENT_CAPACITY controls with owner +0x50 and hide flag +0x48.
 - The +0x1a0 form field is set to 1 by d2_LoadForm together with the used flag; what else writes it was not traced.

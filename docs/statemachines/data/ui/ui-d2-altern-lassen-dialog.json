@@ -191,7 +191,7 @@
         "ai_FindEntityInFavorRange",
         "cm_SendCopyEntityData"
       ],
-      "doc": "The player presses OK with enough action points and a worker selected. The order is sent with a third person linked to the target.",
+      "doc": "The player presses OK with enough action points and a worker selected. The kind 0x89 message carries the building owner and building as actor (+8, +0xc), the selected worker (+0x60, +0x38), the picked target (+0x5c), the value 4 (+0x64) and a second person (+0x58): the entity at target record +0x170, else the one at +0x16c, and only when both are empty the person ai_FindEntityInFavorRange finds for the local player (0x0058f8d7..0x0058f95e).",
       "src": "0x0058f96a"
     },
     {
@@ -246,6 +246,6 @@
   "notes": [
     "Read from GOLDTL native code (status NEAR_MATCHING). The whole function was read and matches the C control flow.",
     "The target picker state links to ui-d2-target-picker, which is shared by several callers and keeps its own parent.",
-    "When cm_SendCopyEntityData returns -1 the wait is skipped (0x0058f974)."
+    "When cm_SendCopyEntityData returns -1 the wait is skipped (0x0058f974), but the confirmation text 0x40a7 is still shown and the dialog closes."
   ]
 }

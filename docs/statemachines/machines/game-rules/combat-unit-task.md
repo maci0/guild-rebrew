@@ -12,7 +12,7 @@ In a tactical battle (building raid, duel of bands) each side has up to 16 unit 
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 10 | 48 | `task + 4 (16 records at side context + 0x94, stride 0x2c)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Tactical combat unit task](../../svg/game-rules/combat-unit-task.svg)
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | 0 No task | `0` | initial | The record is free or its task is finished. The updater skips it. |  |
 | Which order? |  | choice | The order kind becomes the task state. |  |
 | 1 Move to tile | `1` | normal | The unit walks to a grid tile and reports when it is within 30 units of it. |  |
-| 2 Attack target | `2` | normal | The unit closes in on its target or shooting position and strikes or shoots when in range. Each attack rolls a hit chance and a damage value. |  |
+| 2 Attack target | `2` | normal | The unit closes in on its target or shooting position and strikes or shoots when in range. A strike rolls a hit chance (weapons with gear field +0x58 = 2 always hit) and a damage value. |  |
 | 3 Move and hide | `3` | normal | The unit walks to a tile and is hidden there (cut command 1, QUEUE_HIDE_CHARACTER), for example when it retreats into a building. |  |
 | 4 Capture flag | `4` | normal | The unit goes to a conquer flag. A living enemy holder standing at the flag is attacked; a free or abandoned flag is taken (cut command 3, UPDATE_CONQUER_FLAG); a flag held by the own side is left alone. |  |
 | 5 Cancel | `5` | normal | All queued actor actions of the unit are cancelled (cut command 7) and the task ends. |  |
@@ -116,7 +116,7 @@ stateDiagram-v2
 | 15 | 2 Attack target | tick | `!cmd_done` | 2 Attack target | The last strike or walk is still running; wait. |  |  | `0x004d8f01` |
 | 16 | 2 Attack target | tick | `target_out` | 0 No task | The target is down or out of the fight, so the attack ends. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8fa9` |
 | 17 | 2 Attack target | tick | `no_ammo` | 0 No task | A ranged unit has run out of charges and gives up the attack. | `reports++` | `gm_FindEntityActiveItem` `cm_SendUpdateCutsceneEntitySlot` | `0x004d8f77` |
-| 18 | 2 Attack target | tick |  | 2 Attack target | The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). A struck defender who is still armed gets a counter attack order. |  | `gm_CalcEntityFlatDistance` `gm_RandomMod` `cut_RandMod` `cm_RequestChTalkAction` `cm_SendCutCommand55` `cut_AssignTargetOrder` | `0x004d969f` |
+| 18 | 2 Attack target | tick |  | 2 Attack target | The unit moves into range or strikes (cut command 2, START_COMBAT_ATTACK). Once a melee attacker is in range, hit or miss, a target whose own task record is free and whose active item still has charges gets a counter attack order (only when cut_ActivePlayerEntity +4 equals the value at 0x0068b79c, cut_CombatActive in the C). |  | `gm_CalcEntityFlatDistance` `gm_RandomMod` `cut_RandMod` `cm_RequestChTalkAction` `cm_SendCutCommand55` `cut_AssignTargetOrder` `gm_FindOrCreateEntitySlot` `gm_FindEntityActiveItem` `cm_RequestChangeBits` `gm_HasActiveSpecialObject` | `0x004d969f` |
 | 19 | 3 Move and hide | tick | `unit_lost` | 0 No task | The unit died; the record is released. |  |  | `0x004d8da1` |
 | 20 | 3 Move and hide | tick | `!cmd_done` | 3 Move and hide | The last command is still running; wait. |  |  | `0x004d977a` |
 | 21 | 3 Move and hide | tick | `arrived` | 0 No task | The unit is at the hiding place: it is hidden and the task is done. | `reports++` | `cm_SendCutCommand55` `cm_SendUpdateCutsceneEntitySlot` | `0x004d986b` |

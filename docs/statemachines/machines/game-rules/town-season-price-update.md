@@ -12,7 +12,7 @@ gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the si
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Yearly town price update](../../svg/game-rules/town-season-price-update.svg)
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | 11 | Produced in town? | automatic | `supply_fixed` | Going through the goods | The good has known producers, so its basis stock becomes the supply. The four trade counters of the slot are cleared. | `basis = supply` |  | `0x00502400` |
 | 12 | Produced in town? | automatic |  | Going through the goods | The basis stock stays. The four trade counters of the slot are cleared. |  |  | `0x00502406` |
 | 13 | Going through the goods | goods-end |  | Refresh the offer? | The town has new prices and stocks for all 85 goods. The last question is which of them are on offer. |  |  | `0x00502422` |
-| 14 | Refresh the offer? | automatic | `host` | Town updated | The host refreshes the list of goods on sale and may shift the price of one random good of the active town. |  | `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` | `0x0050242c` |
+| 14 | Refresh the offer? | automatic | `host` | Town updated | The host refreshes the list of goods on sale. cm_SendRandomMarktSlotDelta then, with chance 1 in 4, halves the price factor and price of one random slot 0 to 83 of the active town if that slot is on offer; its 1.5 branch never runs because gm_RandomMod(1) is always 0. It is called for every town, but always changes the active town. |  | `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` | `0x0050242c` |
 | 15 | Refresh the offer? | automatic |  | Town updated | A network client receives the offer from the host. |  |  | `0x0050243a` |
 
 ## Events

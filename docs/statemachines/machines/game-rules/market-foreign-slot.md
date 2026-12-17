@@ -10,9 +10,9 @@ For towns other than the active one, each of the 85 goods slots of the market ta
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 4 | 12 | `slot.value, slot.active` |
+| fsm | 3 (Component) | 4 | 14 | `slot.value, slot.active` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Foreign town goods availability](../../svg/game-rules/market-foreign-slot.svg)
 
@@ -32,7 +32,9 @@ stateDiagram-v2
     s2 --> s3: update [!listed]
     s2 --> s1: update [value + step ＞ 255]
     s2 --> s2: update
-    s3 --> s1: update [listed && value ≤ 0x80]
+    s3 --> s1: update [listed && value == 0 && seed ≤ 0x80]
+    s3 --> s2: update [listed && value == 0]
+    s3 --> s1: update [listed && ((value + step) & 255) ≤ 0x80]
     s3 --> s2: update [listed]
     s3 --> s3: update
 ```
@@ -59,9 +61,11 @@ stateDiagram-v2
 | 6 | Not on offer | update | `!listed` | Not traded there | The good left the lists of the trading post. | `active = 0` |  | `0x00501c6d` |
 | 7 | Not on offer | update | `value + step > 255` | On offer | The byte wraps around and the good is on offer again. | `value = value + step - 256`<br>`active = 1` |  | `0x00501cad` |
 | 8 | Not on offer | update |  | Not on offer | The player still cannot buy the good in that town. The counter rises but does not wrap around yet. | `value += step` |  | `0x00501cad` |
-| 9 | Not traded there | update | `listed && value <= 0x80` | On offer | The good is listed again and its old counter is in the lower half. | `active = 1` |  | `0x00501c4f` |
-| 10 | Not traded there | update | `listed` | Not on offer | The good is listed again but its counter is in the upper half. | `active = 0` |  | `0x00501c4f` |
-| 11 | Not traded there | update |  | Not traded there | The town still does not trade this good, because neither goods list of its trading post names it. |  |  | `0x00501c6d` |
+| 9 | Not traded there | update | `listed && value == 0 && seed <= 0x80` | On offer | The good is listed again and its counter was never seeded: a random start value in the lower half puts it on offer. | `value = seed`<br>`active = 1` |  | `0x00501c86` |
+| 10 | Not traded there | update | `listed && value == 0` | Not on offer | The good is listed again and its counter was never seeded: a random start value in the upper half withholds it. | `value = seed`<br>`active = 0` |  | `0x00501c86` |
+| 11 | Not traded there | update | `listed && ((value + step) & 255) <= 0x80` | On offer | The good is listed again: its old counter gets the normal step and lands in the lower half. | `value = (value + step) & 255`<br>`active = 1` |  | `0x00501cad` |
+| 12 | Not traded there | update | `listed` | Not on offer | The good is listed again: its old counter gets the normal step and lands in the upper half. | `value = (value + step) & 255`<br>`active = 0` |  | `0x00501cad` |
+| 13 | Not traded there | update |  | Not traded there | The town still does not trade this good, because neither goods list of its trading post names it. |  |  | `0x00501c6d` |
 
 ## Events
 
@@ -88,7 +92,8 @@ stateDiagram-v2
 ## Notes
 
 - gm_UpdateMarketStockSlots is SIZE_MISMATCH (GoldTL 0x005017a0). The foreign town branch (0x00501bbc to 0x00501cfd) was read natively and agrees with the C body: seed with rand(0xff) when the counter is 0, else add (byte) rand(8) + 0x18, active = value <= 0x80.
-- A wrap that lands exactly on 0 makes the slot look unseeded again and it is seeded anew on the next update.
+- A seed or wrap that lands exactly on 0 makes the slot look unseeded again (on offer, since 0 <= 0x80) and it is seeded anew on the next update.
 - With a mean step of 27.5 a full cycle takes about nine updates, a little more than half of them on offer.
 - The branch for the active town (0x00501835 to 0x00501bba) was read natively too and agrees with C: it marks a slot active when some production building of the town holds the good or a good made from it, creates or removes the matching sale objects at the market building, and trims the counters of the market stands 0x92 to 0x97 and 0x2db.
 - Changed slots are sent with cm_SendUpdateSlot80 inside a command sync block.
+- If the town has no trading post (gm_FindKind47ByOwner) or either goods list object 0x1db or 0x1dc is missing, the function returns before the loop and no slot changes.

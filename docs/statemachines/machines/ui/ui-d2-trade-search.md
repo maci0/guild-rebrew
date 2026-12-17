@@ -12,7 +12,7 @@ GOLD only modal dialog (form HANDEL\HANDEL_SUCHEN) that sends selected workers t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Handel suchen (raw material search) dialog](../../svg/ui/ui-d2-trade-search.svg)
 
@@ -91,3 +91,4 @@ stateDiagram-v2
 - Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (lines 81-98).
 - The right button is only read in frames without a button action (else-if at line 253).
 - When cm_SendCopyEntityData returns -1 the wait is skipped (line 236).
+- The unused worker ids of the packet are filled with a step of 2 (line 231: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1.

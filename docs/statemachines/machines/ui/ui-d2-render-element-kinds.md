@@ -12,7 +12,7 @@ The frame renderer of the 2D UI draws every control with the routine for its kin
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 11 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![UI control drawing by kind](../../svg/ui/ui-d2-render-element-kinds.svg)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | Which kind of control? |  | choice | The clip rectangle is set to the control's rectangle cut down by the rectangles of all enclosing windows. A pending tooltip of a previous window group is drawn first. The control kind selects the draw routine through a jump table. |  |
 | Picture |  | normal | Kind 1: a picture. It is drawn normal, highlighted, dimmed or scaled depending on the control's mode and flags. |  |
 | Animation |  | normal | Kind 4: an animated picture. The animation slot draws its current frame. |  |
-| Picture button |  | normal | Kinds 5 and 8: a button made of a picture with an optional caption. It is drawn highlighted while the mouse is over it, dimmed while disabled, and with a dimmed fill and a percent label while its progress value (+0x1f4) is nonzero. A button under the mouse with tooltip text registers its tooltip. |  |
+| Picture button |  | normal | Kinds 5 and 8: a button made of a picture with an optional caption. With flag mask 1 in +0x1d0 it is drawn highlighted while the mouse is over it or its +0x38 value is set (0x0046a583..0x0046a5a9), dimmed while disabled, and with a dimmed fill and a percent label while its progress value (+0x1f4) is nonzero. A button under the mouse with tooltip text registers its tooltip. |  |
 | Text button |  | normal | Kind 9: a framed button with a text label. |  |
 | Window frame |  | normal | Kind 0x40: a window background and border. It is skipped while its mode is 0 or less (hidden). |  |
 | Input field |  | normal | Kind 0x41: an edit field with its text and cursor. |  |
@@ -74,11 +74,11 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between controls | element |  | Which kind of control? | The next control in z order is due for drawing. |  | `d2_SetClipRect` | `0x0046a110` |
-| 1 | Which kind of control? | automatic | `kind == 1` | Picture | The control is of this kind, so the picture routine draws it. |  | `d2_DrawSpriteFromSet` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `d2_DrawScaledSpriteQuad` | `0x0046a380` |
+| 1 | Which kind of control? | automatic | `kind == 1` | Picture | The control is of this kind, so the picture routine draws it. |  | `d2_GetResourceData` `d2_DrawSpriteFromSet` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `d2_DrawScaledSpriteQuad` | `0x0046a380` |
 | 2 | Picture | automatic |  | Between controls | The picture is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
 | 3 | Which kind of control? | automatic | `kind == 4` | Animation | The control is of this kind, so the animation routine draws it. |  | `d2_DrawAnimationSlot` | `0x0046a514` |
 | 4 | Animation | automatic |  | Between controls | The animation is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
-| 5 | Which kind of control? | automatic | `kind == 5 \|\| kind == 8` | Picture button | The control is of this kind, so the picture button routine draws it. |  | `d2_DrawSpriteFromSet` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `d2_DrawWordWrappedText` | `0x0046a52b` |
+| 5 | Which kind of control? | automatic | `kind == 5 \|\| kind == 8` | Picture button | The control is of this kind, so the picture button routine draws it. |  | `d2_GetResourceData` `d2_DrawSpriteFromSet` `d2_DrawScaledSpriteQuad` `d2_DrawHighlightSprite` `d2_DrawDimmedSpriteFrame` `d2_SetClipRect` `d2_SelectFont` `d2_GetElementResourceSize` `d2_DrawWordWrappedText` | `0x0046a52b` |
 | 6 | Picture button | automatic |  | Between controls | The picture button is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
 | 7 | Which kind of control? | automatic | `kind == 9` | Text button | The control is of this kind, so the text button routine draws it. |  | `d2_DrawTextButton` | `0x0046aa7c` |
 | 8 | Text button | automatic |  | Between controls | The text button is on the screen surface. The renderer goes on to the next control. |  |  | `0x0046aaac` |
@@ -118,8 +118,14 @@ stateDiagram-v2
 - [Full screen backdrop picture](ui-d2-backdrop-resource.md): One full screen backdrop picture (main menu, loading screen, credits, lobby, round summary) drawn behind all GUI elements. Setting a backdrop releases the previous one and takes a reference on the new resource; clearing the screen drops it.
 - [Label first draw mode](ui-d2-label-redraw-mode.md): A text label has a mode value: 0 or less hides it, 2 marks a label that was just created or changed, 1 a label that was already drawn once. The renderer turns 2 into 1 when it draws the label.
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- d2_RenderAllElements.c:710-717 (kinds 5 and 8) sets +0x3c to 0 when the control is not under the mouse and +0x38 is set, otherwise 1; native GOLDTL 0x0046a583..0x0046a5a9 sets it to 1 when the control is under the mouse or +0x38 is set and to 0 only when neither holds (both only with flag mask 1 in +0x1d0).
+
 ## Notes
 
 - Read from GOLDTL native code (status SIZE_MISMATCH). The switch at 0x0046a37x subtracts 1 from the kind, compares with 0x46 and uses the byte table at 0x0046abe4 and the jump table at 0x0046abbc. All ten case targets were decoded from those tables and match the C switch.
-- The whole GOLDTL listing 0x0046a110 to 0x0046abb9 was read. Before the loop the frame clears the whole render target when the argument is nonzero, otherwise only the bars above and below the game area (0x0046a168 to 0x0046a1ec). GOLDTL keeps no dirty rectangle list; only the GOLD branch of the C body calls d2_AddDirtyRect. Apart from the three findings, the cases agree with the C body.
-- d2_RenderFormToTextures (0x00471490) draws one form into book page textures with the same kind switch (tables 0x004719e0 and 0x004719c4): kinds 1, 4, 5/8, 0x41, 0x43 and 0x45 are handled, windows, text buttons and bitmaps are not.
+- The whole GOLDTL listing 0x0046a110 to 0x0046abb9 was read. Before the loop the frame clears the whole render target when the argument is nonzero, otherwise only the bars above and below the game area (0x0046a168 to 0x0046a1ec). GOLDTL keeps no dirty rectangle list; only the GOLD branch of the C body calls d2_AddDirtyRect. Apart from the finding, the cases agree with the C body.
+- d2_RenderFormToTextures (0x00471490) draws one form into book page textures with the same kind switch (tables 0x004719e0 and 0x004719c4): kinds 1, 4, 5/8, 0x41, 0x43 and 0x45 are handled, text buttons and bitmaps are not. Kind 0x40 is not in that switch, but each window of the form is drawn with d2_DrawWindow (0x00471575) before its controls, once per 256 pixel texture strip.

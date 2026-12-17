@@ -10,9 +10,9 @@ An office holder has another office holder interrogated and gets a hold over him
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 7 | 15 |  |
+| sequence | 3 (Component) | 7 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Verhoer (interrogation) privilege dialog](../../svg/ui/ui-d2-verhoer-dialog.svg)
 
@@ -38,6 +38,7 @@ stateDiagram-v2
     s4 --> s6: [!picked]
     s4 --> s5
     s5 --> s5: ok [blocker_ok]
+    s5 --> s5: ok
     s5 --> s5: cancel
     s5 --> s5: right-click
     s5 --> s6: [close_requested]
@@ -72,9 +73,10 @@ stateDiagram-v2
 | 9 | Office list target picker | automatic | `!picked` | Returned | The player left the office list without picking anyone. Nothing is ordered. | `ret = 2` |  | `d2_OpenVerhoerDialog.c:79` |
 | 10 | Office list target picker | automatic |  | Confirm dialog open | The player picked a target. The confirm scroll appears. | `ret = 2` | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenVerhoerDialog.c:82` |
 | 11 | Confirm dialog open | ok | `blocker_ok` | Confirm dialog open | The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it. | `ret = 0x91`<br>`close_requested = 1` | `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_OpenVerhoerDialog.c:92` |
-| 12 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog.c:100` |
-| 13 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog.c:104` |
-| 14 | Confirm dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenVerhoerDialog.c:107` |
+| 12 | Confirm dialog open | ok |  | Confirm dialog open | The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenVerhoerDialog.c:92` |
+| 13 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog.c:100` |
+| 14 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenVerhoerDialog.c:104` |
+| 15 | Confirm dialog open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenVerhoerDialog.c:107` |
 
 ## Events
 
@@ -90,7 +92,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `is_player` | input | bool | 1 |  | Entity type byte e+2 is 6, the human player's character. |
-| `flag100` | input | bool | 0 |  | Dword e+0x1c8 has bit 0x100 set: the character already blackmails or interrogates somebody. |
+| `flag100` | input | bool | 0 |  | Dword e+0x1c8 has mask 0x100 set: the character already blackmails or interrogates somebody. |
 | `action_points` | input | int | 4 | 0.. | Action points of the acting character (dword +0x194), compared with the cost of 4. |
 | `target_ok` | input | bool | 1 |  | The requested target record exists and its byte +0x166 is nonzero. |
 | `picked` | input | bool | 1 |  | d2_RunOfficeListDialog(4, ...) returned a target. |

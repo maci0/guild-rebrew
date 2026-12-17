@@ -10,9 +10,9 @@ d3sndw_Init allocates three tables with one entry per sound slot: a sine table o
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 2 (Feature) | 2 | 9 | `d3snd_ProbeSinTable` |
+| lifecycle | 2 (Feature) | 2 | 10 | `d3snd_ProbeSinTable` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Water sound slot tables](../../svg/runtime/runtime-d3sndw-tables.svg)
 
@@ -27,7 +27,8 @@ stateDiagram-v2
     s0 --> s0: init [fail_alloc == 3]
     s0 --> s1: init
     s1 --> s1: init [n ＞ 4 && fail_alloc == 0]
-    s1 --> s1: init
+    s1 --> s1: init [n ≤ 4]
+    s1 --> s0: init
     s1 --> s0: shutdown
     s0 --> s0: shutdown
 ```
@@ -49,9 +50,10 @@ stateDiagram-v2
 | 3 | No tables | init | `fail_alloc == 3` | No tables | No memory for the state table. The two earlier tables are freed again. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init.c:82` |
 | 4 | No tables | init |  | Tables allocated | All tables are allocated and the sine table filled in steps of 2 pi / n. | `slots = n`<br>`ret = 1` | `m_alloc` `sin` | `d3sndw_Init.c:80` |
 | 5 | Tables allocated | init | `n > 4 && fail_alloc == 0` | Tables allocated | A second init has no guard: it allocates new tables and the old ones are leaked. | `slots = n`<br>`ret = 1` | `m_alloc` | `d3sndw_Init.c:27` |
-| 6 | Tables allocated | init |  | Tables allocated | A refused or failed second init. The model keeps the old tables; in the code a failed allocation also overwrites the old pointers. | `ret = 0` |  | `d3sndw_Init.c:23` |
-| 7 | Tables allocated | shutdown |  | No tables | The three tables are freed and their pointers cleared. |  | `m_FreeTracked` | `d3sndw_Shutdown.c:10` |
-| 8 | No tables | shutdown |  | No tables | The water sounds were never set up, so there is nothing to free. |  |  | `d3sndw_Shutdown.c:9` |
+| 6 | Tables allocated | init | `n <= 4` | Tables allocated | A second init with fewer than five slots is refused and the old tables stay. | `ret = 0` |  | `d3sndw_Init.c:23` |
+| 7 | Tables allocated | init |  | No tables | A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init.c:27` |
+| 8 | Tables allocated | shutdown |  | No tables | The three tables are freed and their pointers cleared. |  | `m_FreeTracked` | `d3sndw_Shutdown.c:10` |
+| 9 | No tables | shutdown |  | No tables | The water sounds were never set up, so there is nothing to free. |  |  | `d3sndw_Shutdown.c:9` |
 
 ## Events
 

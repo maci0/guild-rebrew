@@ -12,7 +12,7 @@ Interior loop of the bank. Registers the exchange and loan hotspots, plus Meiste
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Bank hotspot menu](../../svg/ui/ui-d2-bank-contact-menu.svg)
 
@@ -24,7 +24,7 @@ stateDiagram-v2
     state "Left" as s2
     [*] --> s0
     s0 --> s1: enter [frame_loop_alive]
-    s0 --> s2: enter
+    s0 --> s2: enter [!frame_loop_alive]
     s1 --> s1: click-meisterbrief [ui_flag_200]
     s1 --> s1: click-vermoegen [ui_flag_200]
     s1 --> s1: click-geldwechsel [own_bank]
@@ -47,8 +47,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter | `frame_loop_alive` | Hotspot loop | The player enters the bank. The status texts are cleared and the clickable counters are registered. |  | `d2_ClearStatusTextSlots` | `d2_RunBankContactMenu.c:25` |
-| 1 | Not running | enter |  | Left | The frame loop ended before the first frame, so the bank view is left at once. |  |  | `d2_RunBankContactMenu.c:26` |
+| 0 | Not running | enter | `frame_loop_alive` | Hotspot loop | The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200). |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` `RegisterStatusText` | `d2_RunBankContactMenu.c:25` |
+| 1 | Not running | enter | `!frame_loop_alive` | Left | The frame loop ended before the first frame, so the bank view is left at once. |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` | `d2_RunBankContactMenu.c:26` |
 | 2 | Hotspot loop | click-meisterbrief | `ui_flag_200` | Hotspot loop | The player clicks the Meisterbrief (master's certificate) hotspot. Its purchase dialog opens. | `opened = 1` | `d2_OpenMeisterbriefDialog` | `d2_RunBankContactMenu.c:38` |
 | 3 | Hotspot loop | click-vermoegen | `ui_flag_200` | Hotspot loop | The player clicks the Vermoegensuebersicht (wealth overview) hotspot. A target selection for the wealth report opens. | `opened = 2` | `d2_SelectWealthOverviewTarget` | `d2_RunBankContactMenu.c:42` |
 | 4 | Hotspot loop | click-geldwechsel | `own_bank` | Hotspot loop | The player clicks money exchange in a bank they own. The owner's dialog for setting exchange terms opens. | `opened = 3` | `d2_RunGeldleiheWechselDialog` | `d2_RunBankContactMenu.c:48` |

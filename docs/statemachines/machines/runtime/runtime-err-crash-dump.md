@@ -12,7 +12,7 @@ Top level exception filter of the client. It loads the encrypted .dbg symbol fil
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 14 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Unhandled exception crash dump](../../svg/runtime/runtime-err-crash-dump.svg)
 
@@ -83,8 +83,8 @@ stateDiagram-v2
 | 0 | Filter installed | exception |  | Filter removed | The game crashed. Windows hands the exception to the filter, which first removes itself so a second fault inside the dump code is not caught again. | `dumped = 0`<br>`callback_arg = 0`<br>`ret = 0` | `SetUnhandledExceptionFilter` | `Error.c:795` |
 | 1 | Filter removed | automatic | `module_path_ok` | Open .dbg file | The path of the running executable is known, so the matching symbol file can be located next to it. |  | `GetModuleFileNameA` | `Error.c:798` |
 | 2 | Filter removed | automatic |  | Late crash callback | The executable path is unknown. No dump is possible and the filter goes straight to the final notification. |  |  | `Error.c:798` |
-| 3 | Open .dbg file | automatic | `dbg_file_ok` | Read blob size | The symbol file exists, which is the case on developer installs that ship the .dbg file. |  | `CreateFileA` | `Error.c:828` |
-| 4 | Open .dbg file | automatic |  | Late crash callback | There is no symbol file, as on a normal player install. The crash log is not written. |  |  | `Error.c:828` |
+| 3 | Open .dbg file | automatic | `dbg_file_ok` | Read blob size | The symbol file next to the executable exists and opens for reading. |  | `CreateFileA` | `Error.c:828` |
+| 4 | Open .dbg file | automatic |  | Late crash callback | There is no readable symbol file next to the executable, so no crash log entry is written. Whether retail installs ship the .dbg file is not shown by the code. |  |  | `Error.c:828` |
 | 5 | Read blob size | automatic | `dbg_size_ok` | Allocate symbol buffer | The size field was read, so the filter knows how much symbol data to load. |  | `ReadFile` | `Error.c:831` |
 | 6 | Read blob size | automatic |  | Close .dbg file | The symbol file is too short to hold a size. The dump is abandoned. |  |  | `Error.c:831` |
 | 7 | Allocate symbol buffer | automatic | `dbg_alloc_ok` | Read symbol blob | Windows granted the memory for the symbol data. |  | `VirtualAlloc` | `Error.c:834` |
@@ -138,5 +138,5 @@ stateDiagram-v2
 ## Notes
 
 - SERVER and SERVERDE use CrashDumpUnhandledExceptionFilter with the same steps. Their failure branches also log "no dbg file", "bad dbg file", "no memory", "bad (small) dbg file" and "not open crashdump" through LogMessageInternal (Error.c:733 to Error.c:751). The client version has no such log calls.
-- AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF /2 register and memory forms (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.
+- AnalyzeInstruction accepts these byte patterns before a return address: E8 rel32 (returns 1 and the call target), FF 14 xx, FF 15 abs32, FF with a ModRM byte below 0x40 (any reg field, so not only call /2), FF D0 to D7, FF 50 to 57 disp8 and FF 90 to 97 disp32 (returns 2). check_memory_protection accepts PAGE_EXECUTE variants, and read-only or read-write pages only when the function's own page has that protection.
 - The exception name switch is a pure code to text mapping and is not modeled as states.

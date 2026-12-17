@@ -12,7 +12,7 @@ Creates an edit field: finds a free slot in the 128 entry field table, fills in 
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 3 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Input field creation](../../svg/ui/ui-d2-input-field-open.svg)
 

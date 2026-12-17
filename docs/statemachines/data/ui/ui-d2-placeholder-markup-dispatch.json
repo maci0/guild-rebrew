@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The letter is one of w I W u U b B e E N a r D T S s."
+      "doc": "The letter is one of w I W u U b B e E N a r D T S s. The model groups them; each has its own case."
     },
     {
       "name": "is_icon",
@@ -79,12 +79,19 @@
       "type": "int",
       "init": 0,
       "doc": "Return value: 0 appended, -1 rejected."
+    },
+    {
+      "name": "overflow",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An S, s or G directive would push the work buffer past 0x17cb characters (0x0051cad0, 0x0051ce1f, 0x0051dbd0, 0x0051dda2). The function then returns -1 at once."
     }
   ],
   "events": [
     {
       "id": "append",
-      "label": "d2_AppendPlaceholderMarkup(id, record)",
+      "label": "d2_AppendPlaceholderMarkup(id)",
       "doc": "Some screen adds a line of text to the window it is filling."
     },
     {
@@ -126,7 +133,7 @@
     {
       "id": "subst",
       "label": "Replace with a value (w I W u U b B e E N a r D T S s)",
-      "doc": "The directive is replaced in place by text built from game data, for example a number (I), the season of a date (D), a text table entry (r) or a string from the argument record (S, s). The per letter meaning is only partly known."
+      "doc": "Most of these letters insert fixed sample text, not live game data: I the number 9999, i with a digit 999 with thousands dots, S and s the string XXXXXXXXX (or ten spaces after $), N the text Spielername, D the season of a zeroed date, r a random entry of a text family (gm_RandomMod). u U b B e E insert nothing: they remove themselves and set the article case that the next S, s or G uses for its prefix. W copies the text scanned so far into the window text, marks the window field 0x10161b8 with 2 and calls d2_SetForm with the digit arguments."
     },
     {
       "id": "icon",
@@ -136,7 +143,7 @@
     {
       "id": "group",
       "label": "Start a group (G)",
-      "doc": "G reads the record's first byte times 7 and steps the read position back by two. Its purpose was not established."
+      "doc": "G inserts text entry 0x48e + 14 * rec[0]. rec is a local record whose first byte is always 0x0b (0x0051c8b7), so the entry is 0x528, optionally narrowed by the digit through io_SelectDelimitedString and prefixed with the article chosen by an earlier u U b B e E. What entry 0x528 says was not looked up."
     },
     {
       "id": "percent",
@@ -164,7 +171,7 @@
       "id": "rejected",
       "label": "Nothing appended",
       "kind": "final",
-      "doc": "The caller gets -1 and the window text is unchanged."
+      "doc": "The caller gets -1 and the work buffer is not appended. Window changes made by directives before the failure stay: C has already cleared the window text and icons, and W has already copied the text before it into the window."
     }
   ],
   "transitions": [
@@ -233,6 +240,17 @@
     },
     {
       "from": "subst",
+      "to": "rejected",
+      "event": "next",
+      "guard": "overflow",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "An S or s substitution would make the work buffer too long, so the whole call gives up with -1.",
+      "src": "0x0051cad6"
+    },
+    {
+      "from": "subst",
       "to": "scan",
       "event": "next",
       "doc": "Scanning continues behind the directive.",
@@ -258,6 +276,17 @@
       "guard": "letter == 71",
       "doc": "The text contains the group directive, letter G. Its meaning is unknown.",
       "src": "0x0051db24"
+    },
+    {
+      "from": "group",
+      "to": "rejected",
+      "event": "next",
+      "guard": "overflow",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The inserted G text would make the work buffer too long, so the whole call gives up with -1.",
+      "src": "0x0051dbd6"
     },
     {
       "from": "group",

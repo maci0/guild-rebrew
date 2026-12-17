@@ -12,7 +12,7 @@ A privilege used once per character: the actor publicly backs one office holder.
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 7 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office support privilege](../../svg/offices/amt-office-support-privilege.svg)
 

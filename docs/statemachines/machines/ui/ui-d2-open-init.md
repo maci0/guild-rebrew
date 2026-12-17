@@ -12,7 +12,7 @@ One time start of the 2D UI layer: allocates the control tables, reads the resou
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 8 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![2D UI layer start-up (d2_Open)](../../svg/ui/ui-d2-open-init.svg)
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | 3 | Read resource index | automatic | `!index_opened` | Start-up failed | The resource index file cannot be opened. An error text is formatted and start-up stops. |  |  | `d2_Open.c:346` |
 | 4 | Read resource index | automatic | `resource_count > 0x800` | Start-up failed | The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops. |  | `fclose` `ReportClientMessage` | `d2_Open.c:352` |
 | 5 | Read resource index | automatic |  | Read excluded shapes | All index entries are read into the resource table. |  | `fread` `fclose` | `d2_Open.c:355` |
-| 6 | Read excluded shapes | automatic |  | Pick resolution tier | The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag bit 1 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown). |  | `fopen` `fgets` `m_alloc` `shp_InitRenderState` `d2_Show` | `d2_Open.c:410` |
+| 6 | Read excluded shapes | automatic |  | Pick resolution tier | The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown). |  | `fopen` `fgets` `m_alloc` `shp_InitRenderState` `d2_Show` | `d2_Open.c:410` |
 | 7 | Pick resolution tier | automatic | `screen_width == 0x320` | Create helper surfaces | The game runs at 800x600, so the smallest UI art is used. | `tier = 0` |  | `d2_Open.c:419` |
 | 8 | Pick resolution tier | automatic | `screen_width == 0x400` | Create helper surfaces | The game runs at 1024x768, so the middle UI art is used. | `tier = 1` |  | `d2_Open.c:422` |
 | 9 | Pick resolution tier | automatic | `screen_width == 0x480` | Create helper surfaces | The game runs at 1152x864, so the largest UI art is used. | `tier = 2` |  | `d2_Open.c:425` |
@@ -104,5 +104,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Line numbers are for the GOLDTL body (lines 287-486). The GOLD body is at lines 134-274 of the same file and follows the same order.
+- Line numbers are for the GOLDTL body (lines 287-486). The GOLD body (lines 134-274, SIZE_MISMATCH, not compared with native) differs: it reads no excluded shape list, creates four surfaces (screen sized 0xb, 256x256, screen sized 4 and 6) instead of the screen and white surfaces, and falls back to the previous resource id + 8 when the last standard name is missing.
+- d2_ResourceFile is closed but never cleared. After a successful start it holds the closed handle of the excluded shape list, or 0 when that file is missing, so the re-entry refusal at line 323 only works when the list exists. After the more than 0x800 entries failure it keeps the closed index handle, so every later start is refused.
 - A missing black texture only reports a message (line 473) and does not fail the start.

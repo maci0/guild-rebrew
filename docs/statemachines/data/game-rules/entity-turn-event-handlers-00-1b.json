@@ -760,7 +760,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity receives wealth * d / 120 (source -1), d from rand(3). The entity is told by a message.",
+      "doc": "The event happens. The entity receives wealth * (rand(3) + 2) / 120, 2 to 4 120ths of its wealth (source -1). The entity is told by a message.",
       "src": "gm_HandleMsg0bGrantBonus.c:33"
     },
     {
@@ -900,7 +900,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth. If the amount exceeds the wealth it returns 0 without a transfer (line 35). The entity is told by a message.",
+      "doc": "The event happens. The entity loses (rand(2) + 1) percent of its wealth and is told by a message. If the amount exceeds the wealth (possible only with negative wealth) it returns 0 without a transfer and without a message (line 35).",
       "src": "gm_HandleMsg0eGrantBonus.c:39"
     },
     {

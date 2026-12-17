@@ -219,6 +219,7 @@
     "No GOLDTL row exists for this function in functions.tsv.",
     "Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (lines 81-98).",
     "The right button is only read in frames without a button action (else-if at line 253).",
-    "When cm_SendCopyEntityData returns -1 the wait is skipped (line 236)."
+    "When cm_SendCopyEntityData returns -1 the wait is skipped (line 236).",
+    "The unused worker ids of the packet are filled with a step of 2 (line 231: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1."
   ]
 }

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 410" width="878" height="410" role="img" aria-labelledby="t d" data-machine="net-packet-stats" data-body="0 74 878 336">
-<title id="t">Client packet statistics counters</title><desc id="d">Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and updated for each complete command. nt_FormatPacketStats turns them into text.</desc>
+<title id="t">Client packet statistics counters</title><desc id="d">Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and again at every round start, and updated for each complete command. main_RundenBeginn formats them with nt_FormatPacketStats just before clearing them, so each set covers one round.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

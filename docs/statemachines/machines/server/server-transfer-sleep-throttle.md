@@ -12,7 +12,7 @@ In server_de.dll the receive, send and allocation loops call Sleep(15) only when
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `sleep_count (local of ServerMainThread, SERVERDE only)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Transfer loop sleep throttle (German server)](../../svg/server/server-transfer-sleep-throttle.svg)
 

@@ -233,7 +233,7 @@
         "srv_InitBuildingTypeTable"
       ],
       "src": "server.c:846",
-      "doc": "Old players are removed and the Gebaeude (building) type table is rebuilt."
+      "doc": "Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table."
     },
     {
       "from": "slot-reset",

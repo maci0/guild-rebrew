@@ -12,7 +12,7 @@ A static value that alternates between 0 and 1 on every outside candidate spawne
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 4 | `dword at GoldTL 0x0068de28 (GoldDETL 0x006383a8, Gold 0x0060f0f8), initial value 2` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alternating spawn argument of office candidates](../../svg/offices/amt-office-candidate-spawn-toggle.svg)
 

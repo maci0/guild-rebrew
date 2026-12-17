@@ -12,7 +12,7 @@ Which connection is the host. Flag 0x400 is given to the connection accepted int
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 7 | `slot flag 0x400, then 0x8` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Host selection](../../svg/server/server-host-selection.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | Host in lobby | `0x400` | normal | The client in the first seat is the host of the session. |  |
 | Host uploads savegame | `0x400 \| 0x8` | normal | The host is the client that sends the world savegame to the server. |  |
 | Session ended by host |  | final | Log "Terminating, serving host requested <<END OF SESSION>>". |  |
-| Started without host |  | final | No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets ran at server.c:405, then the start commands are sent with payload 2 to every slot. |  |
+| Started without host |  | final | No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at server.c:405: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further. |  |
 
 ## Transitions
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | 3 | Host in lobby | hello |  | Host in lobby | The host is told its connection id and that it is the host. | `is_host_reply = 1` | `srv_PutConnSCommand` | `server.c:1339` |
 | 4 | Host in lobby | leave |  | Session ended by host | The host left the lobby, so the server shuts the session down. |  |  | `server.c:370` |
 | 5 | Host in lobby | lobby-end |  | Host uploads savegame | The lobby is over and the host is told to send the savegame. | `start_payload = 9` |  | `server.c:455` |
-| 6 | No host slot | lobby-end |  | Started without host | No host exists when the lobby ends, so nobody is asked for a savegame. | `start_payload = 2` | `srv_CleanupSockets` | `server.c:405` |
+| 6 | No host slot | lobby-end |  | Started without host | No host exists when the lobby ends. Instead of asking anyone for a savegame the server tears down its sockets and its game state with srv_CleanupSockets. | `start_payload = 2` | `srv_CleanupSockets` `srv_PutConnSCommand` | `server.c:405` |
 
 ## Events
 

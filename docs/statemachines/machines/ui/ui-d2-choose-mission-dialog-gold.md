@@ -12,7 +12,7 @@ History mission menu of the GOLD edition (form Menu\CHOOSEHISTORY). Under the he
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Mission choice dialog (GOLD)](../../svg/ui/ui-d2-choose-mission-dialog-gold.svg)
 

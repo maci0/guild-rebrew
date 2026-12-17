@@ -12,7 +12,7 @@ Graveyard order: pick a target person, then confirm in a two button dialog. Conf
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Altern lassen (age a person) dialog](../../svg/ui/ui-d2-altern-lassen-dialog.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | Target picker | automatic |  | Confirm dialog open | A target was picked. The HUD switches to the player bar so a worker can be selected, and the confirm scroll appears. |  | `d2_InitPlayerBar` `d2_LoadForm` `d2_GetWindowListItem` | `0x0058f706` |
 | 3 | Confirm dialog open | ok | `!blocker_ok` | Confirm dialog open | The player presses OK without the 4 action points the order costs. The blocker check shows its own message and the dialog stays open. |  | `d2_CheckActionBlocker` | `0x0058f836` |
 | 4 | Confirm dialog open | ok | `!worker_selected` | Confirm dialog open | The player presses OK without a selected worker. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` | `0x0058f83e` |
-| 5 | Confirm dialog open | ok |  | Wait for the command | The player presses OK with enough action points and a worker selected. The order is sent with a third person linked to the target. | `sent = 1` | `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `0x0058f96a` |
+| 5 | Confirm dialog open | ok |  | Wait for the command | The player presses OK with enough action points and a worker selected. The kind 0x89 message carries the building owner and building as actor (+8, +0xc), the selected worker (+0x60, +0x38), the picked target (+0x5c), the value 4 (+0x64) and a second person (+0x58): the entity at target record +0x170, else the one at +0x16c, and only when both are empty the person ai_FindEntityInFavorRange finds for the local player (0x0058f8d7..0x0058f95e). | `sent = 1` | `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `0x0058f96a` |
 | 6 | Wait for the command | command-done |  | Confirm dialog open | The server processed the order. A message box confirms it to the player and the dialog closes. | `msgbox = 2`<br>`close_requested = 1` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x0058f996` |
 | 7 | Confirm dialog open | cancel |  | Confirm dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `0x0058f9d6` |
 | 8 | Confirm dialog open | right-click |  | Confirm dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `0x0058f7b5` |
@@ -93,4 +93,4 @@ stateDiagram-v2
 
 - Read from GOLDTL native code (status NEAR_MATCHING). The whole function was read and matches the C control flow.
 - The target picker state links to ui-d2-target-picker, which is shared by several callers and keeps its own parent.
-- When cm_SendCopyEntityData returns -1 the wait is skipped (0x0058f974).
+- When cm_SendCopyEntityData returns -1 the wait is skipped (0x0058f974), but the confirmation text 0x40a7 is still shown and the dialog closes.

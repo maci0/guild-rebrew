@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetEntityUiFlags(local player, building) has bit 1."
+      "doc": "gm_GetEntityUiFlags(local player, building) has mask 1 set."
     }
   ],
   "events": [

@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Header bit 4 is clear, so the save contains scene and terrain."
+      "doc": "Header flag mask 4 is clear, so the save contains scene and terrain."
     },
     {
       "name": "ret",
@@ -147,7 +147,7 @@
     {
       "id": "scene",
       "label": "Load scene and terrain",
-      "doc": "The 3D scene and terrain are read unless header bit 4 says the save has none (d3_LoadSceneAndTerrain).",
+      "doc": "The 3D scene and terrain are read unless header flag mask 4 says the save has none (d3_LoadSceneAndTerrain).",
       "kind": "choice"
     },
     {
@@ -228,13 +228,13 @@
         "CloseVfsStream",
         "m_FreeTracked"
       ],
-      "doc": "Header bit 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused.",
+      "doc": "Header flag mask 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused.",
       "src": "ls_WaitAndLoadNetSave.c:66"
     },
     {
       "from": "header",
       "to": "globals",
-      "doc": "The save sent by the host is the short kind and not from a newer version, so its content is read.",
+      "doc": "The save sent by the host carries header flag mask 2 and is not from a newer version, so its content is read. What mask 2 stands for is not established here; ls_SaveNetworkGame sets it in the .SRV copy (flags 6) and not in the .SAV copy (flags 5).",
       "src": "ls_WaitAndLoadNetSave.c:71"
     },
     {
@@ -404,6 +404,7 @@
   ],
   "notes": [
     "Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.",
+    "The return value of ls_LoadSavegameHeader is not checked (ls_WaitAndLoadNetSave.c:64). gm_CityEntity is cleared before it (ls_WaitAndLoadNetSave.c:63) and stays 0 when the header check fails.",
     "The wait loop has no timeout. If the host never completes the transfer the client stays in it.",
     "The reads at ls_WaitAndLoadNetSave.c:85 to ls_WaitAndLoadNetSave.c:91 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",
     "The state is the person kind byte +0x02: 5 is a computer dynasty, 6 the local human player, 7 another human player (see entity-kind-lifecycle). Which record is made kind 6 again after the load was not traced here.",

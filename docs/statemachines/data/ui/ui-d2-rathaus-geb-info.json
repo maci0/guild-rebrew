@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal list of buildings that are flagged for sale (state flag bit 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.",
+  "summary": "Modal list of buildings that are flagged for sale (state flag mask 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.",
   "sources": [
     {
       "function": "d2_OpenRathausGebInfo",
@@ -155,6 +155,24 @@
     {
       "from": "listing",
       "to": "listing",
+      "event": "row-click",
+      "guard": "!own_building",
+      "calls": [
+        "gm_CheckEntityStock"
+      ],
+      "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays.",
+      "src": "d2_OpenRathausGebInfo.c:122"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "row-click",
+      "doc": "The player clicks one of their own buildings. Nothing happens.",
+      "src": "d2_OpenRathausGebInfo.c:121"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
       "event": "right-click",
       "actions": [
         "close_requested = 1"
@@ -177,6 +195,7 @@
     }
   ],
   "notes": [
-    "The row click does not set d2_DialogCloseRequested here. Whether d2_EnterBuildingObjekt closes the dialog is decided in that function."
+    "The row click does not set d2_DialogCloseRequested here. Whether d2_EnterBuildingObjekt closes the dialog is decided in that function.",
+    "rows holds 128 entries and the rebuild loop has no bound check."
   ]
 }

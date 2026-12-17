@@ -12,7 +12,7 @@ Takes the player from a building's main room into one of its rooms (Objekt) and 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 17 | 30 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Room visit inside a building](../../svg/ui/ui-d2-enter-objekt-interior.svg)
 
@@ -124,7 +124,7 @@ stateDiagram-v2
 | 26 | 0x27f Theater | leave |  | Return to the main room | The player left the room screen. |  |  | `d2_EnterObjektInterior.c:149` |
 | 27 | Pick the room screen | automatic |  | Standard interior loop | The room has no screen of its own, so the common interior loop runs for it. |  | `d2_RunDefaultBuildingInterior` | `d2_EnterObjektInterior.c:146` |
 | 28 | Standard interior loop | leave |  | Return to the main room | The player left the room and goes back to the main room of the building. |  |  | `d2_EnterObjektInterior.c:149` |
-| 29 | Return to the main room | ready |  | In the building's main room | The previous scene context, camera position and camera step values are restored and the base frame depth is lowered again. |  | `d2_ClearStatusTextSlots` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DeinitUniverse` `d3_SelectSceneContext` `gm_QueryEntities` | `d2_EnterObjektInterior.c:171` |
+| 29 | Return to the main room | ready |  | In the building's main room | The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior.c:92 and 99), so they get whatever the stack held. |  | `d2_ClearStatusTextSlots` `evt_RequestScriptExit` `evt_WaitForScriptExit` `d3_DeinitUniverse` `d3_SelectSceneContext` `gm_QueryEntities` | `d2_EnterObjektInterior.c:171` |
 
 ## Events
 

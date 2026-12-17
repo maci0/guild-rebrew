@@ -12,7 +12,7 @@ d2_RenderAllElements counts every rendered 2D frame in d2_RenderedFrameCounter (
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 2 | 4 | `d2_RenderedFrameCounter` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Rendered frame counter](../../svg/ui/ui-d2-frame-rate-counter.svg)
 

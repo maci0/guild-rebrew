@@ -5,7 +5,7 @@
   "parent": "map-game-rules-time",
   "subsystem": "game-rules",
   "kind": "lifecycle",
-  "summary": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks, updates one slot per call in rotation, and retires animals that are old, when winter comes or when the detail setting is lowered.",
+  "summary": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.",
   "stateVar": "gm_AmbientAnimals[i].objekt, .done",
   "sources": [
     {
@@ -87,7 +87,7 @@
       },
       "min": 0,
       "max": 7,
-      "doc": "Rolled kind: 70 percent 3 to 7, else 0 or 1."
+      "doc": "Rolled kind: when gm_RandomMod(100) > 30 (69 of 100 values) gm_RandomMod(5) + 3 gives 3 to 7, else gm_RandomMod(2) gives 0 or 1."
     },
     {
       "name": "age",
@@ -103,7 +103,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The random retirement test passed (only tried after 0x834 = 2100 ticks)."
+      "doc": "The retirement test gm_RandomFloat01() > (created + 0x834) / (now - (created + 0x834)) passed. The quotient is an unsigned integer division, so the test fails while now <= 2 * (created + 0x834) and passes (unless rand() returned 0) once now is larger. created and now are absolute gm_GameTicks values, so the test is a time threshold, not a chance."
     },
     {
       "name": "off_screen",
@@ -149,6 +149,12 @@
       "doc": "The animal walks around the city. Cats and dogs use anm_UpdateCat, farm animals anm_UpdateSheep, birds gm_InitAmbientBirds."
     },
     {
+      "id": "retire-check",
+      "label": "Removal check",
+      "kind": "choice",
+      "doc": "Same cursor visit: a marked animal is tested for removal right after it was marked or updated."
+    },
+    {
       "id": "retiring",
       "label": "Marked for removal",
       "value": "done == 1",
@@ -184,19 +190,29 @@
     },
     {
       "from": "roaming",
-      "to": "retiring",
+      "to": "retire-check",
       "event": "cursor",
       "guard": "season == 3",
-      "doc": "Winter has come: every animal is marked to leave.",
-      "src": "gm_UpdateAmbientAnimals.c:92"
+      "doc": "The animal gets its movement update and is marked to leave because it is winter.",
+      "src": "gm_UpdateAmbientAnimals.c:92",
+      "calls": [
+        "anm_UpdateCat",
+        "anm_UpdateSheep",
+        "gm_InitAmbientBirds"
+      ]
     },
     {
       "from": "roaming",
-      "to": "retiring",
+      "to": "retire-check",
       "event": "cursor",
       "guard": "age > 0x834 && retire_roll",
-      "doc": "The animal has been around for more than 2100 ticks and a random test retires it.",
-      "src": "gm_UpdateAmbientAnimals.c:98"
+      "doc": "The animal gets its movement update and is marked to leave because the game clock has passed twice its creation tick plus 2100 ticks (the formula looks like a random test but the integer division makes it a fixed threshold).",
+      "src": "gm_UpdateAmbientAnimals.c:98",
+      "calls": [
+        "anm_UpdateCat",
+        "anm_UpdateSheep",
+        "gm_InitAmbientBirds"
+      ]
     },
     {
       "from": "roaming",
@@ -211,9 +227,8 @@
       "src": "gm_UpdateAmbientAnimals.c:75"
     },
     {
-      "from": "retiring",
+      "from": "retire-check",
       "to": "free",
-      "event": "cursor",
       "guard": "off_screen || season == 3 || active > limit",
       "actions": [
         "active--"
@@ -222,15 +237,26 @@
         "gm_DestroyAmbientAnimal",
         "ch_DestroyCharacter"
       ],
-      "doc": "The animal is removed: it is out of view, it is winter, or there are more animals than the detail setting allows.",
+      "doc": "The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows.",
       "src": "gm_UpdateAmbientAnimals.c:110"
     },
     {
-      "from": "retiring",
+      "from": "retire-check",
       "to": "retiring",
-      "event": "cursor",
-      "doc": "Still visible, so it stays a little longer.",
+      "doc": "The marked animal is still visible and within the budget, so it stays until a later cursor visit.",
       "src": "gm_UpdateAmbientAnimals.c:101"
+    },
+    {
+      "from": "retiring",
+      "to": "retire-check",
+      "event": "cursor",
+      "calls": [
+        "anm_UpdateCat",
+        "anm_UpdateSheep",
+        "gm_InitAmbientBirds"
+      ],
+      "doc": "A marked animal still gets its movement update on each cursor visit, then the removal test runs again.",
+      "src": "gm_UpdateAmbientAnimals.c:75"
     }
   ],
   "notes": [
@@ -238,6 +264,7 @@
     "Kind 2 (birds) is never produced by the spawn roll in this function; the update switch handles it, so birds are created elsewhere.",
     "The retirement test is rand01 > (created + 0x834) / (now - (created + 0x834)) in unsigned integer division.",
     "The render flag byte is at node +0x163d in GoldTL and GOLDDETL and +0x096d in Gold.",
-    "The scene context is switched to the city (context 0) for the call and restored afterwards."
+    "The scene context is switched to the city (context 0) for the call and restored afterwards.",
+    "Lowering the detail setting does not mark animals; it only stops spawning and lets already marked animals go without waiting until they are out of view."
   ]
 }

@@ -12,7 +12,7 @@ Counter of applicants on one vacant office seat. It is raised by each accepted a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 | `amt_OfficeSlots[i].pcount (OFFICE_SLOT +0x0c)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Applicant counter of an office seat](../../svg/offices/amt-office-applicant-count.svg)
 
@@ -56,15 +56,15 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `accept` | Application accepted | An application for this seat passed the check. |
-| `applicant-gone` | Applicant released or appointed to the twin seat | One applicant no longer competes for this seat. |
+| `accept` | Application accepted | An application for this seat passed the check. A combined application for two seats of the same role (arg[5] != 0xff) raises the count of both seats; the second seat must be vacant with fewer than 4 applicants but its status is not checked (0x004e810d to 0x004e8141). |
+| `applicant-gone` | Applicant released or appointed to the twin seat | One applicant no longer competes for this seat. On release (amt_ClearEntityOffices, amt_ReleaseEntityOffices) every seat whose role equals the applicant's +0x168 byte and has a count above 0 is lowered, so both seats of a combined application lose one. |
 | `reset` | Seat vacated | The seat is vacated or reopened and starts with no applicants. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `n` | internal | int | 0 | 0..4 | pcount (+0x0c). |
+| `n` | internal | int | 0 | 0..4 | pcount (+0x0c): number of characters applying for this seat. The client never raises it above 4. |
 
 ## Sources
 
@@ -74,9 +74,11 @@ stateDiagram-v2
 | `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ClearEntityOffices` | C source | RELOC | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_FindOfficeWantingApplicants` | C source | RELOC | GOLDTL `0x004e9530` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_RankAvailableOffices` | C source | RELOC | GOLDTL `0x004e8ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Notes
 
 - The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.
 - The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1103).
+- The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5092); that writer is not modelled.

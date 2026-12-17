@@ -74,7 +74,7 @@
     {
       "id": "server-main-thread-phases",
       "label": "ServerMainThread phases",
-      "doc": "The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to the other clients, wait for player allocation, then run the game loop.",
+      "doc": "The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to every connected client, the host included, wait for player allocation, then run the game loop.",
       "machine": "server-main-thread-phases"
     }
   ],

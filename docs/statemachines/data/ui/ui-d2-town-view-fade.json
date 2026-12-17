@@ -1,11 +1,11 @@
 {
   "id": "ui-d2-town-view-fade",
-  "title": "Town overview fade transition",
+  "title": "Options menu fade transition (GOLD)",
   "level": 3,
   "parent": "map-ui-hud",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Screen transition between the 3D world HUD and the 2D town overview in the GOLD edition. Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.",
+  "summary": "Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.",
   "sources": [
     {
       "function": "d2_RunTownViewFadeIn",
@@ -83,8 +83,8 @@
     },
     {
       "id": "town-view",
-      "label": "Town overview shown",
-      "doc": "Backdrop sprite 0x794, HUD hidden, dialog form controls marked. A second overlay (BLACK, 0x32, 10) fades the picture in."
+      "label": "Options menu backdrop shown",
+      "doc": "Backdrop sprite 0x794, HUD hidden, dialog form controls marked; the options menu runs over it. A second overlay (BLACK, 0x32, 10) fades the picture in."
     },
     {
       "id": "fading-to-hud",
@@ -137,7 +137,7 @@
         "d2_CreateOverlaySprite",
         "main_RunFrameLoop"
       ],
-      "doc": "The player leaves the town overview. The screen fades to black again.",
+      "doc": "The options menu loop has ended. The screen fades to black again.",
       "src": "d2_RunTownViewReturn.c:19"
     },
     {

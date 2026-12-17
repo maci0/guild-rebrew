@@ -4,7 +4,7 @@ Generated from [`data/server/server-main-thread-phases.json`](../../data/server/
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md)
 
-The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to the other clients, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.
+The phases of the dedicated server thread: read configuration, open the listen socket, run the lobby, pick the host, receive the host's savegame, relay it to every connected client, the host included, wait for player allocation, then run the game loop. Each phase is a polling loop that ends when its slot flag condition holds.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-main-thread-phases)
 
@@ -12,7 +12,7 @@ The phases of the dedicated server thread: read configuration, open the listen s
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 16 | 27 | `position in ServerMainThread (local phase_complete ends each loop)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![ServerMainThread phases](../../svg/server/server-main-thread-phases.svg)
 
@@ -74,13 +74,13 @@ stateDiagram-v2
 | Read configuration |  | initial | Reads Port (default 0x1d6b) and GamePath from game.ini next to the module. srv_MaxPlayers is 2 unless the session record has type 1 or 4, then it is the byte at +0x26. |  |
 | srv_Init |  | normal | Logging, allocator, game files, listen socket. The result is not checked. Logs "Waiting for %li Connection(s)" and seeds rand with timeGetTime. | [srv_Init and listen socket setup](server-startup-init.md) |
 | Lobby loop |  | normal | Accepts connections and broadcasts the session until srv_MaxPlayers slots are connected and all have flag 0x800. | [Server lobby loop pass](server-lobby-loop.md) |
-| Mark slots in game |  | normal | Every slot with bit 1 gets flag 0x200 cleared and 0x4004 set. Then the first slot with 0x400 is searched. | [Host selection](server-host-selection.md) |
+| Mark slots in game |  | normal | Every slot with flag 1 gets flag 0x200 cleared and 0x4004 set. Then the first slot with 0x400 is searched. | [Host selection](server-host-selection.md) |
 | Host found? |  | choice | The server checks whether a host seat exists. |  |
 | Send start commands |  | normal | Sleep(2000). Each connected slot gets command 4 with payload 9 (slot has flag 8) or 2, then command 0x20 sub 7 with a running index. |  |
 | Receive savegame from host |  | normal | Log "Receiving Data". Loops until no slot has flag 8. | [Savegame upload from the host](server-save-upload.md) |
 | srv_RecvGame |  | normal | Parses the uploaded savegame into the server world (machine ls-server-recv-game in the loadsave slice). The return value is ignored. Log "Initializing Client(s)". |  |
 | Saved network game? |  | choice | The server checks whether the uploaded save is a saved network game that the clients already have. |  |
-| Relay savegame to clients |  | normal | Log "Sending data...". Loops until no slot has flag 4. | [Savegame relay to one client](server-save-relay.md) |
+| Relay savegame to clients |  | normal | Log "Sending data...". Loops until no slot has flag 4. The host slot also got flag 4 at mark-ingame, so it receives its own savegame back. | [Savegame relay to one client](server-save-relay.md) |
 | Free download buffer |  | normal | Every client has the world, so the server's copy of the savegame is thrown away. m_FreeTracked(srv_DownloadState.buffer), then buffer and total_size are set to 0. |  |
 | Wait for player allocation |  | normal | Log "Waiting for allocation of Player(s)". Every connected slot gets flag 0x10. Loops until no slot has 0x10. srv_LoadBuf clears it when the slot's next command is queued. |  |
 | Send go command |  | normal | Each connected slot gets command 4 with payload 4. Log "Let's go!". |  |

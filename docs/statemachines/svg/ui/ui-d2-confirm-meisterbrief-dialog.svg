@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 738" width="843" height="738" role="img" aria-labelledby="t d" data-machine="ui-d2-confirm-meisterbrief-dialog" data-body="0 74 843 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 738" width="929" height="738" role="img" aria-labelledby="t d" data-machine="ui-d2-confirm-meisterbrief-dialog" data-body="0 74 929 664">
 <title id="t">Meisterbrief request dialog</title><desc id="d">Asks the player to request the master craftsman certificate for a workshop. Mode 0x20 shows text 0x1938 with a confirm and a decline entry, mode 0x10 shows texts 0x1949 and 0x194b with one confirm entry. Confirming sends a type 7 action packet unless one is already queued, then shows a notice.</desc>
 <style>
 .fa-bg{fill:#0a1130}
@@ -25,79 +25,87 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="843" height="738" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · ui · 5 states · 8 transitions</text>
+<rect class="fa-bg" width="929" height="738" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · ui · 5 states · 9 transitions</text>
 <text class="fa-title" x="24" y="53">Meisterbrief request dialog</text>
-<line class="fa-rule" x1="24" y1="66" x2="405.5" y2="66"/><line class="fa-rule" x1="437.5" y1="66" x2="819" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="421.5" cy="66.0" r="7"/><circle cx="421.5" cy="66.0" r="2.4"/><line x1="428.5" y1="66.0" x2="431.5" y2="66.0"/><line x1="426.4" y1="70.9" x2="428.6" y2="73.1"/><line x1="421.5" y1="73.0" x2="421.5" y2="76.0"/><line x1="416.6" y1="70.9" x2="414.4" y2="73.1"/><line x1="414.5" y1="66.0" x2="411.5" y2="66.0"/><line x1="416.6" y1="61.1" x2="414.4" y2="58.9"/><line x1="421.5" y1="59.0" x2="421.5" y2="56.0"/><line x1="426.4" y1="61.1" x2="428.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="448.5" y2="66"/><line class="fa-rule" x1="480.5" y1="66" x2="905" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="464.5" cy="66.0" r="7"/><circle cx="464.5" cy="66.0" r="2.4"/><line x1="471.5" y1="66.0" x2="474.5" y2="66.0"/><line x1="469.4" y1="70.9" x2="471.6" y2="73.1"/><line x1="464.5" y1="73.0" x2="464.5" y2="76.0"/><line x1="459.6" y1="70.9" x2="457.4" y2="73.1"/><line x1="457.5" y1="66.0" x2="454.5" y2="66.0"/><line x1="459.6" y1="61.1" x2="457.4" y2="58.9"/><line x1="464.5" y1="59.0" x2="464.5" y2="56.0"/><line x1="469.4" y1="61.1" x2="471.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M649.0,40.0 C649.0,40.0 649.0,62.0 649.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M649.0,40.0 C649.0,40.0 649.0,62.0 649.0,84.0"/>
+<path class="fa-line" d="M735.0,40.0 C735.0,40.0 735.0,62.0 735.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M735.0,40.0 C735.0,40.0 735.0,62.0 735.0,84.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M649.0,128.0 C649.0,150.0 649.0,169.5 649.0,189.0 C649.0,208.5 649.0,228.0 649.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M649.0,128.0 C649.0,150.0 649.0,169.5 649.0,189.0 C649.0,208.5 649.0,228.0 649.0,250.0"/>
-<rect class="fa-lbg" x="577.0" y="172.0" width="143" height="34" rx="4"/>
-<text class="fa-ev" x="648.5" y="186.0" text-anchor="middle">enter</text>
-<text class="fa-ac" x="648.5" y="200.0" text-anchor="middle">/ request_sent = 0 …</text>
+<path class="fa-line" d="M735.0,128.0 C735.0,150.0 735.0,169.5 735.0,189.0 C735.0,208.5 735.0,228.0 735.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M735.0,128.0 C735.0,150.0 735.0,169.5 735.0,189.0 C735.0,208.5 735.0,228.0 735.0,250.0"/>
+<rect class="fa-lbg" x="663.0" y="172.0" width="143" height="34" rx="4"/>
+<text class="fa-ev" x="734.5" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="734.5" y="200.0" text-anchor="middle">/ request_sent = 0 …</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M702.0,294.0 C767.0,316.0 767.0,327.0 767.0,336.2 C767.0,345.3 767.0,352.7 767.0,360.0 C767.0,367.3 767.0,374.7 767.0,383.8 C767.0,393.0 767.0,404.0 694.0,428.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M702.0,294.0 C767.0,316.0 767.0,327.0 767.0,336.2 C767.0,345.3 767.0,352.7 767.0,360.0 C767.0,367.3 767.0,374.7 767.0,383.8 C767.0,393.0 767.0,404.0 694.0,428.0"/>
-<rect class="fa-lbg" x="715.0" y="350.0" width="104" height="20" rx="4"/>
-<text class="fa-gd" x="767.0" y="364.0" text-anchor="middle">[mode == 0x20]</text>
+<path class="fa-line" d="M788.0,294.0 C853.0,316.0 853.0,327.0 853.0,336.2 C853.0,345.3 853.0,352.7 853.0,360.0 C853.0,367.3 853.0,374.7 853.0,383.8 C853.0,393.0 853.0,404.0 780.0,428.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M788.0,294.0 C853.0,316.0 853.0,327.0 853.0,336.2 C853.0,345.3 853.0,352.7 853.0,360.0 C853.0,367.3 853.0,374.7 853.0,383.8 C853.0,393.0 853.0,404.0 780.0,428.0"/>
+<rect class="fa-lbg" x="801.0" y="350.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="853.0" y="364.0" text-anchor="middle">[mode == 0x20]</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M649.0,294.0 C649.0,316.0 649.0,338.0 649.0,360.0 C649.0,382.0 649.0,404.0 649.0,428.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M649.0,294.0 C649.0,316.0 649.0,338.0 649.0,360.0 C649.0,382.0 649.0,404.0 649.0,428.0"/>
-<rect class="fa-lbg" x="597.0" y="350.0" width="104" height="20" rx="4"/>
-<text class="fa-gd" x="649.0" y="364.0" text-anchor="middle">[mode == 0x10]</text>
+<path class="fa-line" d="M735.0,294.0 C735.0,316.0 735.0,338.0 735.0,360.0 C735.0,382.0 735.0,404.0 735.0,428.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M735.0,294.0 C735.0,316.0 735.0,338.0 735.0,360.0 C735.0,382.0 735.0,404.0 735.0,428.0"/>
+<rect class="fa-lbg" x="683.0" y="350.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="735.0" y="364.0" text-anchor="middle">[mode == 0x10]</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M595.0,294.0 C595.0,294.0 505.9,316.0 496.0,338.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M595.0,294.0 C595.0,294.0 505.9,316.0 496.0,338.0"/>
+<path class="fa-line" d="M681.0,294.0 C681.0,294.0 591.9,316.0 582.0,338.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M681.0,294.0 C681.0,294.0 591.9,316.0 582.0,338.0"/>
 </g>
 <g class="fa-edge" data-i="4">
-<path class="fa-line" d="M604.0,446.9 C594.0,446.9 591.0,448.4 591.0,450.0 C591.0,451.6 594.0,453.1 604.0,453.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M604.0,446.9 C594.0,446.9 591.0,448.4 591.0,450.0 C591.0,451.6 594.0,453.1 604.0,453.1"/>
-<rect class="fa-lbg" x="439.0" y="433.0" width="149" height="34" rx="4"/>
-<text class="fa-ev" x="513.5" y="447.0" text-anchor="middle">right-click</text>
-<text class="fa-ac" x="513.5" y="461.0" text-anchor="middle">/ close_requested = 1</text>
+<path class="fa-line" d="M690.0,447.6 C680.0,447.6 677.0,448.8 677.0,450.0 C677.0,451.2 680.0,452.4 690.0,452.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M690.0,447.6 C680.0,447.6 677.0,448.8 677.0,450.0 C677.0,451.2 680.0,452.4 690.0,452.4"/>
+<rect class="fa-lbg" x="525.0" y="433.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="599.5" y="447.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="599.5" y="461.0" text-anchor="middle">/ close_requested = 1</text>
 </g>
 <g class="fa-edge" data-i="5">
-<path class="fa-line" d="M604.0,440.6 C425.0,440.6 422.0,445.3 422.0,450.0 C422.0,454.7 425.0,459.4 604.0,459.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M604.0,440.6 C425.0,440.6 422.0,445.3 422.0,450.0 C422.0,454.7 425.0,459.4 604.0,459.4"/>
-<rect class="fa-lbg" x="193.0" y="433.0" width="226" height="34" rx="4"/>
-<text class="fa-ev" x="306.0" y="447.0" text-anchor="middle">confirm</text>
-<text class="fa-ac" x="306.0" y="461.0" text-anchor="middle">/ request_sent = !action_queued …</text>
+<path class="fa-line" d="M690.0,442.7 C511.0,442.7 508.0,446.3 508.0,450.0 C508.0,453.7 511.0,457.3 690.0,457.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M690.0,442.7 C511.0,442.7 508.0,446.3 508.0,450.0 C508.0,453.7 511.0,457.3 690.0,457.3"/>
+<rect class="fa-lbg" x="362.0" y="426.0" width="143" height="48" rx="4"/>
+<text class="fa-ev" x="433.5" y="440.0" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="433.5" y="454.0" text-anchor="middle">[!action_queued]</text>
+<text class="fa-ac" x="433.5" y="468.0" text-anchor="middle">/ request_sent = 1 …</text>
 </g>
 <g class="fa-edge" data-i="6">
-<path class="fa-line" d="M604.0,434.3 C179.0,434.3 176.0,442.1 176.0,450.0 C176.0,457.9 179.0,465.7 604.0,465.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M604.0,434.3 C179.0,434.3 176.0,442.1 176.0,450.0 C176.0,457.9 179.0,465.7 604.0,465.7"/>
+<path class="fa-line" d="M690.0,437.8 C348.0,437.8 345.0,443.9 345.0,450.0 C345.0,456.1 348.0,462.2 690.0,462.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M690.0,437.8 C348.0,437.8 345.0,443.9 345.0,450.0 C345.0,456.1 348.0,462.2 690.0,462.2"/>
+<rect class="fa-lbg" x="193.0" y="426.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="267.5" y="440.0" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="267.5" y="454.0" text-anchor="middle">[action_queued]</text>
+<text class="fa-ac" x="267.5" y="468.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M690.0,432.9 C179.0,432.9 176.0,441.4 176.0,450.0 C176.0,458.6 179.0,467.1 690.0,467.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M690.0,432.9 C179.0,432.9 176.0,441.4 176.0,450.0 C176.0,458.6 179.0,467.1 690.0,467.1"/>
 <rect class="fa-lbg" x="24.0" y="426.0" width="149" height="48" rx="4"/>
 <text class="fa-ev" x="98.5" y="440.0" text-anchor="middle">decline</text>
 <text class="fa-gd" x="98.5" y="454.0" text-anchor="middle">[mode == 0x20]</text>
 <text class="fa-ac" x="98.5" y="468.0" text-anchor="middle">/ close_requested = 1</text>
 </g>
-<g class="fa-edge" data-i="7">
-<path class="fa-line" d="M672.0,472.0 C672.0,496.0 672.0,515.5 672.0,535.0 C672.0,554.5 672.0,574.0 672.0,596.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M672.0,472.0 C672.0,496.0 672.0,515.5 672.0,535.0 C672.0,554.5 672.0,574.0 672.0,596.0"/>
-<rect class="fa-lbg" x="610.0" y="518.0" width="123" height="34" rx="4"/>
-<text class="fa-ev" x="671.5" y="532.0" text-anchor="middle">frame</text>
-<text class="fa-gd" x="671.5" y="546.0" text-anchor="middle">[close_requested]</text>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M758.0,472.0 C758.0,496.0 758.0,515.5 758.0,535.0 C758.0,554.5 758.0,574.0 758.0,596.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M758.0,472.0 C758.0,496.0 758.0,515.5 758.0,535.0 C758.0,554.5 758.0,574.0 758.0,596.0"/>
+<rect class="fa-lbg" x="696.0" y="518.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="757.5" y="532.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="757.5" y="546.0" text-anchor="middle">[close_requested]</text>
 </g>
-<circle class="fa-dot" cx="649" cy="32" r="6"/>
+<circle class="fa-dot" cx="735" cy="32" r="6"/>
 <g class="fa-state fa-initial" data-id="idle">
-<rect x="581" y="84" width="135" height="44" rx="22"/>
-<text x="648.5" y="111" text-anchor="middle">Not running</text>
+<rect x="667" y="84" width="135" height="44" rx="22"/>
+<text x="734.5" y="111" text-anchor="middle">Not running</text>
 </g>
 <g class="fa-state fa-choice" data-id="setup">
-<rect x="542" y="250" width="213" height="44" rx="22"/>
-<text x="648.5" y="277" text-anchor="middle">Build entries by mode</text>
+<rect x="628" y="250" width="213" height="44" rx="22"/>
+<text x="734.5" y="277" text-anchor="middle">Build entries by mode</text>
 </g>
 <g class="fa-state" data-id="open">
-<rect x="604" y="428" width="135" height="44" rx="22"/>
-<text x="671.5" y="455" text-anchor="middle">Dialog loop</text>
+<rect x="690" y="428" width="135" height="44" rx="22"/>
+<text x="757.5" y="455" text-anchor="middle">Dialog loop</text>
 </g>
 <g class="fa-state fa-final" data-id="closed">
-<rect x="620" y="596" width="104" height="44" rx="22"/>
-<rect class="fa-inner" x="623.5" y="599.5" width="97" height="37" rx="18.5"/>
-<text x="672" y="623" text-anchor="middle">Closed</text>
+<rect x="706" y="596" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="709.5" y="599.5" width="97" height="37" rx="18.5"/>
+<text x="758" y="623" text-anchor="middle">Closed</text>
 </g>
 <g class="fa-state fa-final" data-id="rejected">
-<rect x="425" y="338" width="142" height="44" rx="22"/>
-<rect class="fa-inner" x="428.5" y="341.5" width="135" height="37" rx="18.5"/>
-<text x="496" y="365" text-anchor="middle">Unknown mode</text>
+<rect x="511" y="338" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="514.5" y="341.5" width="135" height="37" rx="18.5"/>
+<text x="582" y="365" text-anchor="middle">Unknown mode</text>
 </g>
 </g></svg>

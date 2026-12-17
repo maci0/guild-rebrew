@@ -144,7 +144,7 @@
     {
       "from": "route",
       "to": "waiting",
-      "guard": "f_hello",
+      "guard": "f_hello && cmd == 3",
       "actions": [
         "route = 1",
         "f_hello = 0",
@@ -155,6 +155,18 @@
       ],
       "doc": "Type 3 is answered with the connection id and host marker. Flags 0x80 and 0x2 cleared, 0x200 set.",
       "src": "server.c:1315"
+    },
+    {
+      "from": "route",
+      "to": "waiting",
+      "guard": "f_hello",
+      "actions": [
+        "route = 1",
+        "f_hello = 0",
+        "f_lobby = 1"
+      ],
+      "doc": "A first packet of another type gets no answer, but the client is still moved to the lobby: flags 0x80 and 0x2 cleared, 0x200 set.",
+      "src": "server.c:1349"
     },
     {
       "from": "route",
@@ -251,7 +263,7 @@
     }
   ],
   "notes": [
-    "The inner loop repeats while bit 1 of the slot is set and stops when srv_ReceivePacketHeader leaves flag 0x80 clear.",
+    "The inner loop repeats while flag 1 of the slot is set and stops when srv_ReceivePacketHeader leaves flag 0x80 clear.",
     "The reply packet on the unexpected request arm is a local buffer of which only byte 0 is written (server.c:1405).",
     "SERVERDE indexes the slot table by slot number instead of walking a pointer (server.c:1296)."
   ]

@@ -12,7 +12,7 @@ A third character makes two office holders of the same group and level exchange 
 | --- | --- | ---: | ---: | --- |
 | protocol | 2 (Feature) | 6 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Office swap between two holders](../../svg/offices/amt-office-swap.svg)
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `aemter.c:1355` |
 | 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `aemter.c:1359` |
 | 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `aemter.c:1369` |
-| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. A holder who is the local player gets text 0x1dcc naming the initiator and the other holder. If no local player is involved all get text 0x1dcd through the local player's message list. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `aemter.c:1390` |
+| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `aemter.c:1390` |
 
 ## Events
 

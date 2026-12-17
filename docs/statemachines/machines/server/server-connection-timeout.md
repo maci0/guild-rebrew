@@ -4,7 +4,7 @@ Generated from [`data/server/server-connection-timeout.json`](../../data/server/
 
 [Atlas](../../README.md) / [server](README.md) / [The game server from start to exit](game-server.md) / [Game server overview](server-overview.md) / [Server connection slot flag word](server-connection-slot.md)
 
-Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed.
+Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body data and sent data move it forward. When a recv or send returns 0 after the deadline, the connection is closed. The sockets are non blocking, so a client that is merely idle gets WSAEWOULDBLOCK and is never closed here; recv returns 0 only after the client closed its side.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/server-connection-timeout)
 
@@ -12,7 +12,7 @@ Each slot holds a tick deadline 300000 ms (0x493e0) in the future. Received body
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 7 | `*(unsigned int*)(conn + 0x150)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server connection idle deadline](../../svg/server/server-connection-timeout.svg)
 
@@ -45,10 +45,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Slot free | accept |  | Deadline armed | A new client starts with a fresh five minute allowance. | `deadline = now + 0x493e0` |  | `server.c:1078` |
-| 1 | Deadline armed | recv-data |  | Deadline armed | Data from the client proves it is alive and restarts the allowance. | `deadline = now + 0x493e0` |  | `server.c:1216` |
+| 1 | Deadline armed | recv-data |  | Deadline armed | A complete or partial packet body from the client restarts the allowance. Header bytes alone do not. | `deadline = now + 0x493e0` |  | `server.c:1216` |
 | 2 | Deadline armed | send-data |  | Deadline armed | Data accepted by the client's socket restarts the allowance. | `deadline = now + 0x493e0` |  | `server.c:1267` |
-| 3 | Deadline armed | recv-zero | `deadline < now` | Timed out | The client was silent for more than five minutes and is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `server.c:1165` |
-| 4 | Deadline armed | recv-zero |  | Deadline armed | Nothing arrived, but the allowance has not run out. |  |  | `server.c:1165` |
+| 3 | Deadline armed | recv-zero | `deadline < now` | Timed out | The client has closed its connection and the deadline has passed, so its slot is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `server.c:1165` |
+| 4 | Deadline armed | recv-zero |  | Deadline armed | The client closed its connection, but the slot is kept until the deadline passes. |  |  | `server.c:1165` |
 | 5 | Deadline armed | send-zero | `deadline < now` | Timed out | Nothing could be sent for more than five minutes and the client is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `server.c:1251` |
 | 6 | Deadline armed | send-zero |  | Deadline armed | Nothing could be sent, but the allowance has not run out. |  |  | `server.c:1249` |
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | `accept` | Connection accepted | A client connected and got this slot. |
 | `recv-data` | Body recv returned data | The rest of a packet arrived from the client. |
 | `send-data` | send returned more than 0 | The client's socket accepted outgoing bytes. |
-| `recv-zero` | recv returned 0 | A read on the client's socket returned nothing. |
+| `recv-zero` | recv returned 0 | recv on the client's socket returned 0, which on a TCP socket means the client closed its side of the connection. |
 | `send-zero` | send returned 0 | A write on the client's socket accepted nothing. |
 
 ## Variables
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The comparisons are unsigned in the code. The simulator compares signed 32 bit values.
-- A recv or send that fails with WSAEWOULDBLOCK does not test the deadline, so an idle but open connection is only closed through a 0 result.
+- A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, server.c:924), so an idle but open connection never reaches the timeout path.

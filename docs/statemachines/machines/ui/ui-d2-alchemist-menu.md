@@ -12,7 +12,7 @@ Interior loop of the alchemist building. Registers 3D hotspots depending on the 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 3 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemist building hotspot menu](../../svg/ui/ui-d2-alchemist-menu.svg)
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 | `ui_flag_200` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200. Registers the recipe book and production hotspots. |
 | `ui_flag_400` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x400. Registers contract, Lager, transport and alchemist contract hotspots. |
 | `cabinet_busy` | input | bool | 0 |  | Dword room+0x1c is nonzero: the Domizil cabinet of this room is occupied, so every click leads to the cabinet dialog. |
-| `progress` | input | int | 0 | 0..3 | he_GetActionProgress result. Nonzero blocks the production dialog. |
+| `progress` | input | int | 0 | 0..4 | he_GetActionProgress result (0 to 4). Nonzero blocks the production dialog. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `opened` | output | int | 0 | 0 = none, 1 = d2_OpenTransportPanel, 2 = d2_ShowLagerOptions, 3 = d2_RunDomizilKabinettDialog, 4 = d2_RunProduktionDialog, 5 = message box g_14b59d0[progress], 6 = d2_ShowAlchemyFormulaBook, 7 = d2_RunAlchemistryWorkshopDialog, 8 = d2_RunAlchemyDialog | Which dialog the last hotspot click opened. |
 
@@ -101,4 +101,5 @@ stateDiagram-v2
 ## Notes
 
 - The hotspot handles are locals that keep their value from earlier frames. A hotspot registered once can still match after its UI flag was cleared. The guards model the registration frame only.
-- d2_RunAlchemistCreatureHud (d2_RunAlchemistCreatureHud.c:19-29) is a second loop of the same pattern with flags 0x67fff: with UI flag 0x200 it registers ob_FLIEGENGLAS, ob_TERRARIUM and ob_TEICH, and a click on ob_TEICH calls d2_RunHandelSuchenDialog. It has no right click exit.
+- d2_RunAlchemistCreatureHud (d2_RunAlchemistCreatureHud.c:19-29) is a second loop of the same pattern with flags 0x67fff: with UI flag 0x200 it registers ob_FLIEGENGLAS, ob_TERRARIUM and ob_TEICH, and a click on ob_TEICH calls d2_RunHandelSuchenDialog. It has no right click exit. The click test has no nonzero check: when ob_TEICH is not in the scene, RegisterStatusText returns 0, so a frame without any click (sv_ClickedObjekt 0) also opens d2_RunHandelSuchenDialog.
+- With the cabinet occupied (room +0x1c), a click on any object other than the transport and Lager hotspots opens the Domizil cabinet dialog, also on objects this menu did not register (line 63).

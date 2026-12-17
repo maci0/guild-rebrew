@@ -12,7 +12,7 @@ Shows up to eight holders or candidates of one office group as person cards with
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Amt (office) candidates dialog](../../svg/ui/ui-d2-amt-candidates-dialog.svg)
 

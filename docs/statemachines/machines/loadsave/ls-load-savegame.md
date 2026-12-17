@@ -12,7 +12,7 @@ Loads a savegame file into the running client. The world is cleared first, then 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 34 | 71 | `position in ls_LoadSavegame; save version from the header` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![ls_LoadSavegame read sequence](../../svg/loadsave/ls-load-savegame.svg)
 
@@ -138,7 +138,7 @@ stateDiagram-v2
 | Not loading |  | initial | The current game, if any, is still intact. |  |
 | Clear world, read header |  | normal | All players and characters are removed, the scene contexts are cleared and the file header is read. | [ls_LoadSavegameHeader](ls-load-savegame-header.md) |
 | Version check |  | choice | Files from versions outside 0x10026 to 0x1005a are refused. |  |
-| Counters and clock |  | normal | The id counters and the game clock are read. The clock is copied to the sync clock. |  |
+| Counters and clock |  | normal | The id counters and the game clock are read, from version 0x10022 one more dword, then 0x18 bytes of session state. The clock is copied to the sync clock. For a file without header flag 2 the header dword +0x98 is copied to g_6f23fc. |  |
 | Objects |  | normal | The Objekte (item instances) are read. |  |
 | Buildings |  | normal | The Gebaeude (buildings) are read. A saved building state above 4 is replaced by 2. |  |
 | Dynasties |  | normal | The dynasty records are read. |  |
@@ -203,7 +203,7 @@ stateDiagram-v2
 | 26 | Aemter (old position) | step | `version >= 0x10045` | Crime records | The file has version 0x10045 or newer and stores this block elsewhere. |  |  | `ls_LoadSavegame.c:165` |
 | 27 | Aemter (old position) | step | `!ok` | Load failed | The Aemter (public offices) of an older save cannot be read, so the game does not load. amt_fio_LoadAemter failed and the file is closed. | `ret = 0` | `amt_fio_LoadAemter` `CloseVfsStream` | `ls_LoadSavegame.c:166` |
 | 28 | Aemter (old position) | step |  | Crime records | The block was read and the next one follows. |  | `amt_fio_LoadAemter` | `ls_LoadSavegame.c:165` |
-| 29 | Crime records | step | `!ok` | Load failed | The known crimes cannot be read, so the game does not load. ls_LoadCrimeRecords failed and the file is closed. | `ret = 0` | `ls_LoadCrimeRecords` `CloseVfsStream` | `ls_LoadSavegame.c:170` |
+| 29 | Crime records | step | `!ok` | Load failed | The known crimes cannot be read, or the block's own version dword is not 0x1d, so the game does not load. ls_LoadCrimeRecords failed and the file is closed. | `ret = 0` | `ls_LoadCrimeRecords` `CloseVfsStream` | `ls_LoadSavegame.c:170` |
 | 30 | Crime records | step |  | Relation matrices | The block was read and the next one follows. |  | `ls_LoadCrimeRecords` | `ls_LoadSavegame.c:169` |
 | 31 | Relation matrices | step | `version < 0x10016` | Statistics and crime grid | The file is older than version 0x10016 and does not contain this block. |  |  | `ls_LoadSavegame.c:173` |
 | 32 | Relation matrices | step | `!ok` | Load failed | The relationships between the characters cannot be read, so the game does not load. ls_LoadGameMatrices failed and the file is closed. | `ret = 0` | `ls_LoadGameMatrices` `CloseVfsStream` | `ls_LoadSavegame.c:174` |
@@ -219,7 +219,7 @@ stateDiagram-v2
 | 42 | Cutscenes | step |  | History | The block was read and the next one follows. |  | `ls_LoadCutscenes` | `ls_LoadSavegame.c:189` |
 | 43 | History | step | `!ok` | Load failed | The town chronicle cannot be read, so the game does not load. ls_LoadHistoryState failed and the file is closed. | `ret = 0` | `ls_LoadHistoryState` `CloseVfsStream` | `ls_LoadSavegame.c:194` |
 | 44 | History | step |  | Command queue | The block was read and the next one follows. |  | `ls_LoadHistoryState` | `ls_LoadSavegame.c:193` |
-| 45 | Command queue | step | `!ok` | Load failed | The command queue could not be read. The file is closed and gm_RebuildLoadedReferences still runs before the load fails. | `ret = 0` | `ls_LoadCommandQueue` `CloseVfsStream` | `ls_LoadSavegame.c:198` |
+| 45 | Command queue | step | `!ok` | Load failed | The command queue could not be read. The file is closed and gm_RebuildLoadedReferences still runs before the load fails. | `ret = 0` | `ls_LoadCommandQueue` `CloseVfsStream` `gm_RebuildLoadedReferences` | `ls_LoadSavegame.c:198` |
 | 46 | Command queue | step |  | Tab and weather state | The block was read and the next one follows. |  | `ls_LoadCommandQueue` | `ls_LoadSavegame.c:197` |
 | 47 | Tab and weather state | step | `version < 0x1002e` | Rebuild references | The file is older than version 0x1002e and does not contain this block. |  |  | `ls_LoadSavegame.c:202` |
 | 48 | Tab and weather state | step | `!ok` | Load failed | The weather and the cannon towers cannot be read, so the game does not load. ls_LoadTabAndWeatherState failed and the file is closed. | `ret = 0` | `ls_LoadTabAndWeatherState` `CloseVfsStream` | `ls_LoadSavegame.c:203` |
@@ -242,9 +242,9 @@ stateDiagram-v2
 | 65 | High office targets | step | `version < 0x10052` | Route points | The file is older than version 0x10052 and does not contain this block. |  |  | `ls_LoadSavegame.c:245` |
 | 66 | High office targets | step | `!ok` | Load failed after rebuild | The targets of the highest offices cannot be read, so the game does not load. ls_LoadHighOfficeTargets failed and the file is closed. | `ret = 0` | `ls_LoadHighOfficeTargets` `CloseVfsStream` `m_FreeTracked` | `ls_LoadSavegame.c:246` |
 | 67 | High office targets | step |  | Route points | The block was read and the next one follows. |  | `ls_LoadHighOfficeTargets` | `ls_LoadSavegame.c:245` |
-| 68 | Route points | step | `version < 0x10053` | Loaded | The file is older than version 0x10053 and does not contain this block. | `ret = 1` |  | `ls_LoadSavegame.c:251` |
+| 68 | Route points | step | `version < 0x10053` | Loaded | The file is older than version 0x10053 and does not contain this block. | `ret = 1` | `CloseVfsStream` `d3_RefreshBuildingPennants` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadSavegame.c:251` |
 | 69 | Route points | step | `!ok` | Load failed after rebuild | The trade routes, the last block, cannot be read, so the game does not load. ls_LoadRoutePoints failed and the file is closed. | `ret = 0` | `ls_LoadRoutePoints` `CloseVfsStream` `m_FreeTracked` | `ls_LoadSavegame.c:252` |
-| 70 | Route points | step |  | Loaded | The last block was read. The file is closed and the world is shown. | `ret = 1` | `ls_LoadRoutePoints` | `ls_LoadSavegame.c:251` |
+| 70 | Route points | step |  | Loaded | The last block was read. The file is closed and the world is shown. | `ret = 1` | `ls_LoadRoutePoints` `CloseVfsStream` `d3_RefreshBuildingPennants` `d3_RebuildWorldScene` `d3_ResetWorldSceneState` `d3_UpdateSceneDetailLevel` | `ls_LoadSavegame.c:251` |
 
 ## Events
 

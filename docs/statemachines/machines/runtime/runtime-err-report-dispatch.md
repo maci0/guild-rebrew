@@ -12,7 +12,7 @@ Routes a report call to its outputs. Each of the five entry points first checks 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 2 | 17 | `err_LogOutputFlags` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Error report dispatch](../../svg/runtime/runtime-err-report-dispatch.svg)
 
@@ -76,10 +76,10 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `report-fatal` | ReportFatalError(module, line, msg) | Game code hit a condition it cannot continue from and names the source module and line. |
-| `report-error` | ReportError(module, line, msg) | Game code reports a recoverable error with source module and line. |
+| `report-error` | ReportError(module, line, msg) | Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1446-1450). |
 | `report-message` | ReportClientMessage(msg) | Server name: ReportMessage. |
 | `log-internal` | LogMessageInternal(module, line, msg, severity) | Game code writes a line to one of the topic logs (AI, simulation, script, cutscene, sound and so on) selected by severity. |
-| `log-message` | LogClientMessage(msg) | Server name: LogMessage. |
+| `log-message` | LogClientMessage(msg) | Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1554-1556). |
 
 ## Variables
 
@@ -108,5 +108,5 @@ stateDiagram-v2
 - The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.
 - LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.
 - The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (Error.c:1548).
-- SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:514, m_alloc.c:582, m_alloc.c:662, m_alloc.c:1256).
+- SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:514, m_alloc.c:582, m_alloc.c:662, m_alloc.c:774 inside the server-only m_FreeTracked body, m_alloc.c:1256), so no client function in src/Develop calls ReportFatalError.
 - GOLD has no LogClientMessage (Error.c:1569).

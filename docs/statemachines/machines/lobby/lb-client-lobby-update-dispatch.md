@@ -12,7 +12,7 @@ Client handler of command 0x5f. Every answer or broadcast of the server's lobby 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 10 | 18 | `*(int*) (rec + 0x10)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client lobby update dispatch (command 0x5f)](../../svg/lobby/lb-client-lobby-update-dispatch.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | 0 player id table | `0` | normal | The answer to a player list query. The client replaces its table of lobby player ids with the server's. |  |
 | 1 ready changed | `1` | normal | A player's ready box changed. The matching list entry gets the new mark. |  |
 | 2 player joined | `2` | normal | A new player entered the lobby. Its entry is put into the first free row of the list. |  |
-| 3 player left | `3` | normal | A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set, which signals that the session is over (its consumer was not traced). |  |
+| 3 player left | `3` | normal | A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here. |  |
 | 4 player record changed | `4` | normal | A player changed its entry (name, colour slot). The row is overwritten. |  |
 | 5 player record answer | `5` | normal | The answer to an entry query. The row is overwritten with the server's copy. |  |
 | 6 chat line | `6` | normal | A chat line arrived. It is appended to the lobby chat log the player sees. |  |
@@ -75,7 +75,7 @@ stateDiagram-v2
 | 3 | 1 ready changed | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
 | 4 | Idle | update | `sub == 2 && entry_ok` | 2 player joined | A new player entered the lobby. Its entry is put into the first free row of the list. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:58` |
 | 5 | 2 player joined | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 6 | Idle | update | `sub == 3 && entry_ok` | 3 player left | A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set, which signals that the session is over (its consumer was not traced). | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:68` |
+| 6 | Idle | update | `sub == 3 && entry_ok` | 3 player left | A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:68` |
 | 7 | 3 player left | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
 | 8 | Idle | update | `sub == 4 && entry_ok` | 4 player record changed | A player changed its entry (name, colour slot). The row is overwritten. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:75` |
 | 9 | 4 player record changed | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |

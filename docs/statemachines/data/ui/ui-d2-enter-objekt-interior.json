@@ -436,7 +436,7 @@
         "d3_SelectSceneContext",
         "gm_QueryEntities"
       ],
-      "doc": "The previous scene context, camera position and camera step values are restored and the base frame depth is lowered again.",
+      "doc": "The previous scene context, camera position and camera step values are restored, the building field +0x29 goes back to the main room 0xfd and the base frame depth is lowered again. For a room without its own scene (0xfe) the two camera step values are restored from locals that only the scene branch fills (d2_EnterObjektInterior.c:92 and 99), so they get whatever the stack held.",
       "src": "d2_EnterObjektInterior.c:171"
     }
   ],

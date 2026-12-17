@@ -369,6 +369,7 @@ Game functions cited as the source of a machine.
 | `amt_PurchaseOfficeApplication` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | RELOC |
 | `amt_RankAvailableOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | RELOC |
 | `amt_ReconcileOfficeHolders` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | RELOC |
+| `amt_ReleaseEntityOffices` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | RELOC |
 | `amt_ReleaseEntityOffices` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | RELOC |
 | `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | RELOC |
 | `amt_ReleaseEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | RELOC |
@@ -587,9 +588,11 @@ Game functions cited as the source of a machine.
 | `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
 | `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | RELOC |
+| `cm_ExClearEvidenceLink` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
 | `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
+| `cm_ExDestroyBuilding` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | RELOC |
 | `cm_ExDispatchCutsceneAction` | [Cutscene action dispatch (command 0x55)](machines/commands/cm-ex-dispatch-cutscene-action.md) | source | RELOC |
 | `cm_ExecCommand` | [Command group hold and all-or-nothing check](machines/commands/cm-command-group-check.md) | source | RELOC |
 | `cm_ExecCommand` | [Command id dispatch (client and server tables)](machines/commands/cm-command-dispatch.md) | source | RELOC |
@@ -604,6 +607,7 @@ Game functions cited as the source of a machine.
 | `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
 | `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
 | `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
+| `cm_ExLinkEvidence` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `cm_ExModifyEntityFieldBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ExModifyHealth` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
 | `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
@@ -621,6 +625,7 @@ Game functions cited as the source of a machine.
 | `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | RELOC |
 | `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
+| `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | SIZE_MISMATCH |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | SIZE_MISMATCH |
 | `cm_ExSysMessage` | [Server connection slot flag word](machines/server/server-connection-slot.md) | source | SIZE_MISMATCH |
 | `cm_ExSysMessage` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | SIZE_MISMATCH |
@@ -640,6 +645,7 @@ Game functions cited as the source of a machine.
 | `cm_InitCommandQueue` | [Command queue setup and handshake](machines/commands/cm-command-queue-lifecycle.md) | source | RELOC |
 | `cm_InitCommandQueue` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | RELOC |
 | `cm_InitCrimeRecords` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | RELOC |
+| `cm_InitCrimeRecords` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `cm_InitCrimeRecords` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | RELOC |
 | `cm_IsQueuedCommandComplete` | [Execute ready commands (client)](machines/commands/cm-exec-command.md) | source | RELOC |
 | `cm_IsQueuedCommandComplete` | [Fragment chain completion and reassembly](machines/commands/cm-fragment-reassembly.md) | source | RELOC |
@@ -996,6 +1002,7 @@ Game functions cited as the source of a machine.
 | `d2_ResetDrawState` | [2D textured quad queue](machines/ui/ui-d2-quad-queue.md) | source | RELOC |
 | `d2_ResetElementTriple` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | source | EXACT |
 | `d2_ResetQuadDeviceState` | [2D quad vertex buffer binding](machines/ui/ui-d2-quad-vb-bound.md) | source | RELOC |
+| `d2_ResetSelectionAndInput` | [Dialog button action latch](machines/ui/ui-dialog-button-action.md) | source | RELOC |
 | `d2_ResetTextLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | RELOC |
 | `d2_ResetTrainingRows` | [Training dialog unit row](machines/ui/ui-d2-training-row.md) | source | RELOC |
 | `d2_RestoreHudAfterDialog` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | RELOC |
@@ -1245,9 +1252,9 @@ Game functions cited as the source of a machine.
 | `d2_RunTheatreCutscenePicker` | [Theatre cutscene picker (test menu)](machines/ui/ui-d2-theatre-cutscene-picker.md) | source | RELOC |
 | `d2_RunTischlereiInteriorHud` | [Tischlerei (joinery) interior HUD](machines/ui/ui-d2-tischlerei-interior-hud.md) | source | RELOC |
 | `d2_RunTischlereiInteriorHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
-| `d2_RunTownViewFadeIn` | [Town overview fade transition](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
+| `d2_RunTownViewFadeIn` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
 | `d2_RunTownViewFadeIn` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
-| `d2_RunTownViewReturn` | [Town overview fade transition](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
+| `d2_RunTownViewReturn` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
 | `d2_RunTradeInventoryPanel` | [Handel/Transport panel (carts, storage and trade)](machines/ui/ui-d2-trade-inventory-panel.md) | native | SIZE_MISMATCH |
 | `d2_RunTradeInventoryPanel` | [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md) | native | SIZE_MISMATCH |
 | `d2_RunTradeInventoryPanel` | [Trade panel: who may move goods in which direction](machines/ui/ui-d2-trade-panel-mode.md) | native | SIZE_MISMATCH |
@@ -2273,6 +2280,7 @@ Game functions cited as the source of a machine.
 | `gm_KillAllSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_KillAllSpieler` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | source | RELOC |
 | `gm_KillSpieler` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | RELOC |
+| `gm_KillSpieler` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `gm_KillSpieler` | [gm_KillSpieler steps](machines/game-core/gm-kill-spieler.md) | source | RELOC |
 | `gm_KillSpieler` | [gm_KillSpieler steps](machines/game-core/gm-kill-spieler.md) | source | RELOC |
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
@@ -3219,6 +3227,7 @@ Game functions cited as the source of a machine.
 | `sbs_DestroySB` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |
 | `sbs_GetSBCount` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |
 | `sbs_IsSamplePlaying` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | RELOC |
+| `sbs_LoadSampleBanks` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | native | SIZE_MISMATCH |
 | `sbs_PlaySample` | [Sample bank preview sample](machines/audio/sbs-preview-sample.md) | source | RELOC |
 | `sbs_RenameCurrentSet` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |
 | `sbs_WriteSampleBank` | [Sample bank description and unsaved edit counter](machines/runtime/runtime-sbs-bank-edits.md) | source | RELOC |

@@ -172,6 +172,6 @@
   ],
   "notes": [
     "Node links: previous at +0x91, next at +0x95.",
-    "A -1 result ends the server thread in every caller except the savegame relay, which logs \"Error is not critical!\" and retries the chunk (server.c:521)."
+    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (server.c:521), and the refusal to the overflow slot ignores the result (server.c:1451)."
   ]
 }

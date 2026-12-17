@@ -96,7 +96,7 @@
       "id": "u3",
       "label": "3 player left",
       "value": "3",
-      "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set, which signals that the session is over (its consumer was not traced)."
+      "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here."
     },
     {
       "id": "u4",
@@ -195,7 +195,7 @@
         "status = 1",
         "dirty = 1"
       ],
-      "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set, which signals that the session is over (its consumer was not traced).",
+      "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here.",
       "src": "d3_ApplyLobbySceneUpdate.c:68"
     },
     {
