@@ -6,7 +6,6 @@ int he_RunTransport(void)
 	typedef int(__cdecl * F2)(int, int);
 	unsigned char* esi;
 	int eax;
-	int ecx;
 	int edx;
 	int edi;
 	int ebp;

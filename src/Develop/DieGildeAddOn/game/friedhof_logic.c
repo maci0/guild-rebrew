@@ -1107,7 +1107,6 @@ int gv_HireProductionWorker(void* req)
 	void* entity2;
 	void* workers;
 	void* slot;
-	unsigned short grave_id;
 	unsigned char field_id;
 	unsigned short word1;
 	unsigned short word2;

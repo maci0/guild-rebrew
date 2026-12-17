@@ -26,7 +26,6 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 	int k;
 	unsigned short n;
 	int sum;
-	int num;
 	int max;
 	int min;
 	int v;
@@ -35,7 +34,6 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 	int h;
 	int len;
 	int acc;
-	int half;
 	int d;
 	int base;
 	int flag;

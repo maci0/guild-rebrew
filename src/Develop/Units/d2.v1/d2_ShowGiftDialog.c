@@ -32,7 +32,6 @@ extern char str_misc_geschenck[15];
 int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 {
 	unsigned char _mk_26 = -1;
-	int _dummy_61;
 
 	ENTITY_SLOT* arg3 = target;
 	int v14 = _mk_26;

@@ -58,7 +58,6 @@ extern int d2_PrevSelectedCount;
 /* ADDRESS: GOLDDETL 0x00518130 */
 void d2_UpdateSelectionPanels(void)
 {
-	int _dummy_87;
 	int query[20];
 	char* selected;
 	char* record;
@@ -157,7 +156,6 @@ void d2_UpdateSelectionPanels(void)
 		if (d2_TutorialAllowsFlag(0x80) == 1) {
 			memset(query, 0, sizeof(query));
 			{
-				register int _reg_8;
 				query[1] = 0;
 				query[5] = 4;
 			}

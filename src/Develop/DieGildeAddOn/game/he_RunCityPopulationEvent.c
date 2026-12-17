@@ -56,16 +56,9 @@ void he_RunCityPopulationEvent(char* p)
 	int limits[2];
 	int initial_side;
 	int initial_entity_state;
-	BUILDING_RECORD* ent;
 	char* obj;
-	int n;
-	int found;
-	int i;
-	int key;
 	int idx;
-	int type;
 	int state;
-	int v;
 	float f;
 
 	idx = -1;

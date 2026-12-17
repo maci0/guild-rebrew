@@ -46,11 +46,7 @@ extern int gm_SlotTableKindView[768];
 void he_RunRohstoffsuchen(char* event)
 {
 	int has_yield_contributors;
-	char _pad_79[12];
-	volatile int _dummy_61;
 	int no_matching_inventory_item;
-	char _pad_61[16];
-	unsigned char _mk_26;
 	char text[1024];
 	char name[152];
 	char line[512];
@@ -65,8 +61,6 @@ void he_RunRohstoffsuchen(char* event)
 	int handle;
 	int mode;
 	int i;
-	unsigned short house;
-	int len;
 	float fvalue;
 	float increment;
 	float accumulated_search_yield;

@@ -70,7 +70,6 @@ void gm_UpdateAmbientAudio(void)
 	int i;
 	float f;
 	float fv;
-	unsigned char c;
 	unsigned char* p;
 
 	if (d3_CurrentFloor != 0 && d3snd_AmbientEnabled != 0) {

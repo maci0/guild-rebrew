@@ -40,8 +40,6 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 	int d;
 	float f;
 	unsigned char b;
-	unsigned char b2;
-	unsigned char zeroVal;
 
 	entity = (ENTITY_SLOT*) entityArg;
 	if (entity->patrol_target == -1) {

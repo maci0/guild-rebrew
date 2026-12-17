@@ -35,7 +35,6 @@ extern pos14_7f4c00 gm_GameTime;
 void he_RunBardeEvent(char* obj)
 {
 	char buf[0x200];
-	char* p;
 	EVT_SCRIPT_RECORD* e;
 	EVT_SCRIPT_RECORD* q;
 	BARD_EVENT* x;

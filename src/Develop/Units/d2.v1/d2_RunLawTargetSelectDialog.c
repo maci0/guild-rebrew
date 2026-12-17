@@ -91,8 +91,6 @@ void io_FormatTextBuffer(char*, int, ...);
 /* ADDRESS: GOLDDETL 0x005b1930 */
 int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int))
 {
-	char _pad_5[12];
-	int _dummy_3;
 	int n;
 	int flag;
 	int holder;
@@ -213,7 +211,6 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 							}
 						}
 						{
-							register int _reg_51;
 							progress = gm_CalcEntityFavor(gm_LocalPlayerSlot, s->id, 1);
 							s->label =
 								(d2_AddElementToWindow) (0x98,
@@ -229,7 +226,6 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 						d2_SetElementFont(name, 0x56);
 						((D2_CONTROL_TL*) (d2_Controls))[btn].value_060 = (!flag);
 						{
-							register int _reg_2;
 							((D2_CONTROL_TL*) (d2_Controls))[btn].value_05c = flag;
 							slider = d2_AddWindowValueGauge(
 								0x8c,
@@ -246,7 +242,6 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 						d2_SetElementValue(slider, 0, 0x64, progress);
 						d2_SetElementEnabled(slider, 0);
 						{
-							register int _reg_65;
 							d2_PositionControl(
 								((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->x -
 									((((D2_CONTROL_TL*) (d2_Controls))[slider]).width - width) / 2 + 0x96,

@@ -208,7 +208,6 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 						else {
 							int ok;
 							int rec;
-							int handle;
 							unsigned char* slot;
 							int row2;
 

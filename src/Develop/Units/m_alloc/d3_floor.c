@@ -153,7 +153,6 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	int* floor_patch;
 	char* raw;
 	void* dst;
-	void* src;
 	char* name;
 	char* slot;
 	int* cell;

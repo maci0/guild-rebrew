@@ -115,7 +115,6 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 	CANNON_VEC3 pv;
 	CANNON_VEC3 va;
 	CANNON_VEC3 vb;
-	CANNON_VEC3 ov;
 	char* in;
 	char* rec;
 	char* best;

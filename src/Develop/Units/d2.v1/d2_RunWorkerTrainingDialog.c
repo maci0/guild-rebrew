@@ -101,7 +101,6 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 {
 	unsigned char _mk_53 = 0x6c;
 	int _t925;
-	int _off_95;
 	char buf[0x800];
 	Packet pkt;
 	int out[9];

@@ -37,14 +37,12 @@ void d3_UpdateObjectTrackPose(int obj)
 	float w;
 	float t;
 	int* plan;
-	int* node;
 	unsigned char* sec;
 	unsigned char* cand;
 	unsigned char* names;
 	Edge* edge;
 	int nblock;
 	int count;
-	int lane;
 	int i;
 	int j;
 	int k;

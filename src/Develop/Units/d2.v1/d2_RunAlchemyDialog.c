@@ -92,7 +92,6 @@ void d2_RunAlchemyDialog(char* a0)
 	void* w;
 	unsigned int exp;
 	int* fields;
-	int* ent;
 	ALCHEMY_DRAW_SLOT* rp;
 
 	count = 0;

@@ -392,7 +392,6 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	char *vertex, *material, *face, *texture, *state, *heightBase, *lightBase;
 	int* span;
 	int* volatile cursor;
-	volatile int* vcursor;
 	int count, faces, n, mask, row, x, i, offset, sample, limit, rowOffset;
 	volatile int conv;
 	unsigned int temp;

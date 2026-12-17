@@ -5,7 +5,6 @@ void d3_BuildViewMatrix(char*, char*, int, float*);
 /* ADDRESS: GOLD 0x00458e60 */
 void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 {
-	int _dummy_6;
 	float matrix[16];
 	float viewNormal[4];
 	char* frame;

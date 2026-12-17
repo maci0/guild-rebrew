@@ -9,7 +9,6 @@ int d3_UpdateFloorChunkLods(void)
 	char* base;
 	char* p;
 	char* q;
-	char* r;
 	unsigned int i;
 	unsigned int j;
 	int count;

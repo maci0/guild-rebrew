@@ -23,9 +23,6 @@ void cut_UpdateCombatSelectionBox(int a0)
 {
 	char** q;
 	char* o;
-	char* p;
-	char sel;
-	unsigned char flags;
 
 	if (io_LeftButtonDoubleClicked == 0) {
 		if (d3_SelectionBoxActive != 0) {

@@ -112,7 +112,6 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	U16(window + 0x268) = 2;
 	I32(window + 0x388) = -1;
 	{
-		register int _reg_88;
 		U16(window + 0x27c) = d2_DefaultFontId;
 		I32(window + 0x3b8) = -1;
 	}

@@ -25,7 +25,6 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	float view[16];
 	float* f;
 	int count;
-	int total;
 	int index;
 	int i;
 	int m;

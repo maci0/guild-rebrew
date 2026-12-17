@@ -14,7 +14,6 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 	int year, month, curve_row_offset, last_curve_index, year_index, lo, curve_year, population_demand, previousYear,
 		slot_index;
 	unsigned char item_kind;
-	unsigned char* item;
 	gm_PackGameTime(time_source, calendar);
 	year = *(short*) (calendar + 2);
 	month = calendar[1];

@@ -2482,7 +2482,6 @@ int cm_ChkSellObjekt(char* cmd)
 	char* t_d;
 	char* query_result;
 	char* list_head;
-	int field;
 	unsigned short slot_index;
 
 	if (*(int*) (cmd + 0x14) != -1) {
@@ -5657,7 +5656,6 @@ int cm_ExSysMessage(char* pkt, char* out)
 	unsigned int cmd;
 	unsigned int cmd_masked;
 	int v;
-	int i;
 	int saved;
 	unsigned short* r;
 	unsigned char* e;

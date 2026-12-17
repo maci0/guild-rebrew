@@ -17,7 +17,6 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 	float initial[4], next[4], step[4], dv[4];
 	float force[4];
 	float inv;
-	float vx, vy, vz;
 	float height;
 	int map, n, remain, x, y, nx, ny, hit;
 	gravity = flt_9_81 * flt_inv_148;

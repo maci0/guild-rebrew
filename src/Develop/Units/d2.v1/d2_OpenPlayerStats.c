@@ -86,7 +86,6 @@ void d2_OpenPlayerStats(void)
 	int h;
 	int cur;
 	int obj;
-	int q;
 	int t1;
 	int t2;
 	int delta;

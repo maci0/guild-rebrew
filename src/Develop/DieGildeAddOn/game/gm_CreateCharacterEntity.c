@@ -373,7 +373,6 @@ short gm_CreateCharacterEntity(
 		strncpy(slot + 0x40, *(char**) ((char*) CHARACTER_SURNAMES + (gm_RandomMod(0x95) & 0xffff) * 4), 0xf);
 	}
 	else {
-		char* dst;
 
 		B(slot, 0xd) = 1;
 		if (B(mother, 2) == 6 || B(mother, 2) == 7 || B(mother, 2) == 5) {

@@ -95,7 +95,6 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	int idx;
 	char lighting_sample;
 	int patch_row_index;
-	char* fp;
 	int last_column;
 	volatile unsigned int red;
 	volatile unsigned int green;

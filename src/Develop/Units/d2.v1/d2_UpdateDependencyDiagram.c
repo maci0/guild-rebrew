@@ -72,7 +72,6 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 	int v1;
 	int windowId;
 	int h;
-	int y;
 	int k;
 	int ia;
 

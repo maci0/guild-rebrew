@@ -144,7 +144,6 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	int r;
 	float v;
 	char kind;
-	AI_BEATUP_MSG* dst;
 
 	va = gm_GetSeasonTreasury(e, gm_ActiveTownIndex);
 	if (busy != 0) {

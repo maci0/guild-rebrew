@@ -19,9 +19,7 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDDETL 0x00537780 */
 void he_RunChildBirth(char* action)
 {
-	int _dummy_15;
 	register int _dummy_reg_77 = 0;
-	int _dummy_28;
 	int _dummy_reg_1 = 8;
 	unsigned char _mk_22 = 0xac;
 	volatile char msg[0x114];

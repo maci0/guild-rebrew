@@ -19,9 +19,7 @@ int d3_RenderSceneObject(void)
 	float f1;
 	float f2;
 	float f3;
-	int sel;
 	int flags;
-	int retv;
 	unsigned char* b210;
 	arg = ((int*) &stack)[6];
 	esi = (char*) arg;

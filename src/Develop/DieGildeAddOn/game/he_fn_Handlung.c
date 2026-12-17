@@ -16,9 +16,6 @@ void ReportClientMessage(const char* msg);
 HE_ACTION* he_fn_Handlung(void)
 {
 	unsigned char _mk_86 = 0xff;
-	char _pad_99[8];
-	int _cond_325;
-	short _dummy_77;
 	HE_ACTION* base;
 	register char matched;
 	unsigned char kind;

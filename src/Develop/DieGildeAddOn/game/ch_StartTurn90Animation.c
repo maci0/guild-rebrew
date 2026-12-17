@@ -20,7 +20,6 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	char* animation_stream;
 	char* current_frame;
 	int animation_frame_code;
-	float x, y, z;
 	float rotation_delta_x, rotation_delta_y, rotation_delta_z;
 
 	if (!(angle >= dbl_0_2)) {

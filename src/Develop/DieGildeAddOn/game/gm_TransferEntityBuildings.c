@@ -49,7 +49,6 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int val;
 	int j;
 	int newState;
-	unsigned char kind;
 
 	cnt = 0;
 	flag = 0;

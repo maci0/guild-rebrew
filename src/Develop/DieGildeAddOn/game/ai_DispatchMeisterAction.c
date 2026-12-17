@@ -36,7 +36,6 @@ void ai_DispatchMeisterAction(int* actionCtx)
 	char m[0xf8];
 	char* e;
 	char* rec;
-	char* r;
 	char* free_rec;
 	int n;
 	int base;

@@ -33,7 +33,6 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 	int result;
 	int scale;
 	int e;
-	int occupied;
 
 	order[0] = 0;
 	order[1] = 8;

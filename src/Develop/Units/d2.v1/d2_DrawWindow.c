@@ -64,7 +64,6 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 	int horiz;
 	int step;
 	int off;
-	int mode;
 	int surf;
 	char buf[32];
 

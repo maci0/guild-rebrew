@@ -116,7 +116,6 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	int rowType;
 	int item;
 	int slot;
-	int ownerIdx;
 	int ext1;
 	int ext2;
 

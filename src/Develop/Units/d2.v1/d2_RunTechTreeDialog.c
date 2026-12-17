@@ -79,7 +79,6 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 	ENTITY_SLOT* house;
 	OBJECT_INSTANCE* q;
 	int h;
-	char* node;
 	int i;
 	int sel;
 	int ok;

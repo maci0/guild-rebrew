@@ -30,7 +30,6 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 /* ADDRESS: GOLDDETL 0x00486940 */
 int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 {
-	char _pad_7[4];
 	int n;
 	int chain[4] = {7, 6, 5, 4};
 	Cmd cmd;

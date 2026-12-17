@@ -49,7 +49,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 	int progressCallback;
 	int clockPausedHere;
 	int contextIndex;
-	int slot;
 	char* name;
 	char* character;
 	char* placementNode;

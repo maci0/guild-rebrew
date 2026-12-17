@@ -53,7 +53,6 @@ void ai_SendAction0x8f(char* e)
 	((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + gm_EntityIdField);
 	((HE_MESSAGE_HEADER*) s)->f_c.s32 = *(int*) (q + 1);
 	{
-		register int _reg_40;
 		*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
 		s[0x36] = 1;
 	}

@@ -36,7 +36,6 @@ int gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 	ENTITY_SLOT* q;
 	BUILDING_RECORD* h;
 	unsigned int len;
-	int flag;
 	double d;
 
 	n = gm_RandomMod(0xf) & 0xffff;

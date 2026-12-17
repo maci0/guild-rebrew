@@ -36,7 +36,6 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 	p = (unsigned char*) (0x770b80 + (entityIndex & 0xffff) * 0x1b0);
 	n = 0;
 	for (p = (unsigned char*) 0x91b6e4; (int) p < 0x91f6e4; p += 8) {
-		register int _reg_8;
 		if (*(int*) (p - 4) != slot_id) {
 			continue;
 		}

@@ -56,7 +56,6 @@ int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 	int value;
 	int result;
 	unsigned char* conn;
-	unsigned char* rec;
 
 	if ((*player & 0x6000) != 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x264, "invalid client state", 1);
@@ -113,7 +112,6 @@ int lb_ExPlayerHasJoined(char* player, char* msg)
 	PlayerSlot* slot2;
 	unsigned int flags;
 	int count;
-	int off;
 	int* slot_cursor;
 	int arr[8];
 	char buf[0x100];

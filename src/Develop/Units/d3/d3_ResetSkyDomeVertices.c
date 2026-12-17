@@ -10,7 +10,6 @@
 void d3_ResetSkyDomeVertices(register char* sky, char flags)
 {
 	unsigned char _mk_9 = 3;
-	register int _dummy_96;
 	float direction[4];
 	float edges[2][4];
 	float row_fraction;

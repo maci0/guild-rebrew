@@ -289,7 +289,6 @@ refresh_equipment_grid:
 			do {
 				if (training_row_cursor[-4] != 0) {
 					int* q2;
-					int n;
 					record_index_or_result = 6;
 					q2 = training_row_cursor;
 					do {

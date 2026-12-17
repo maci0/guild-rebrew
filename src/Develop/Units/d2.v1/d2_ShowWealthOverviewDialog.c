@@ -29,10 +29,10 @@ int d2_DestroyForm(int);
 int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 {
 	int activeTab, refreshNeeded;
-	int s18, s1c, s20, s24;
+	int s1c, s20, s24;
 	int arr[9][3];
 	int i;
-	int edi, ebx, dialogWindow, r;
+	int edi, dialogWindow, r;
 	int q1, q2;
 	int g;
 	int* p;

@@ -18,7 +18,6 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	int left_top_vertex, left_bottom_vertex, right_top_vertex, right_bottom_vertex, y1, y2, start_scanline,
 		left_edge_ends_first, scanline_count;
 	unsigned char uses_8bit_rows;
-	int pad;
 
 	texture_limit_fixed = size << 16;
 	top_y_fixed = size << 16;

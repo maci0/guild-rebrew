@@ -161,7 +161,6 @@ unsigned int ai_StartZunftPreismanipulation(
 	best = -1;
 	for (i = 0; i < 7; i++) {
 		int count;
-		int need;
 		int have;
 
 		scores[i] = -1.0f;

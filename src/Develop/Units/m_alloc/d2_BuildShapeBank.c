@@ -88,8 +88,6 @@ char* d2_BuildShapeBank(char* list)
 	D2_SHAPE_ENTRY* node;
 	char* surf;
 	char* base;
-	char* uv;
-	int count;
 	int i;
 	int j;
 	int k;

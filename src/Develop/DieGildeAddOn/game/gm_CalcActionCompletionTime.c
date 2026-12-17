@@ -30,7 +30,6 @@ float gm_CalcActionCompletionTime(int entity_slot_index, GAME_TIMESTAMP* complet
 	int d;
 	unsigned short current_hour;
 	float skill_value;
-	float f;
 	float base_effort;
 
 	opposite_stat_index = gm_GetOppositeStatIndex(gm_EntitySlotTable[entity_slot_index].stat);

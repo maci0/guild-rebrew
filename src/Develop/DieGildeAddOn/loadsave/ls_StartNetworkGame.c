@@ -74,7 +74,6 @@ int ls_StartNetworkGame(char* path)
 	int session;
 	int player_entity_record;
 	int mission_seed;
-	int result;
 	int previous_scene_context_index;
 	int town_index;
 	char* p;

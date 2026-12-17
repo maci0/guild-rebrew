@@ -47,7 +47,6 @@ int d2_ShowPersonTooltip(int*);
 void d2_UpdateSceneTooltip(void)
 {
 	int latched_hover_id;
-	int addr;
 	int item_id;
 	int tooltipWindow;
 	unsigned short* p;

@@ -211,7 +211,6 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 	unsigned char matLo;
 	unsigned char matHi;
 	unsigned char matShift;
-	unsigned char nodeFlags;
 	unsigned char nodeByte;
 
 	v3 = d3_SceneRenderLock;

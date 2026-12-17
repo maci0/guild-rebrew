@@ -52,7 +52,7 @@ int main_InitGraphicsAndUi(int mode)
 	MAIN_GRAPHICS_CONFIG config;
 	RECT work, rect;
 	char text[260];
-	unsigned char selected, flag0, flag1, flag2;
+	unsigned char selected, flag0, flag1;
 	unsigned char selected_index;
 	DWORD exstyle;
 	LONG style;

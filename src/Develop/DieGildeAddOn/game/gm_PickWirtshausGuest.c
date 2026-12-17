@@ -22,7 +22,6 @@ int gm_PickWirtshausGuest(int kind)
 	volatile int v;
 	int bl;
 	unsigned char sex;
-	char* src;
 
 	tab[0] = 0.2f;
 	tab[1] = 0.55f;

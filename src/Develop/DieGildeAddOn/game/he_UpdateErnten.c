@@ -183,7 +183,6 @@ void he_UpdateErnten(char* harvest_action)
 						char* p;
 						char* rec2;
 						int k;
-						int c;
 
 						cm_SendChainRecordLookup(
 							((HE_ACTION_RECORD*) harvest_action)->f_ac.s32,

@@ -128,10 +128,6 @@ void d2_RunGeldleiheWechselDialog(char* obj)
 	int btn1;
 	char text[8];
 	int saved_sel;
-	int arg;
-	int row;
-	int s;
-	unsigned char town;
 	ListRow list1[16];
 	ListRow list2[16];
 	selected = -1;

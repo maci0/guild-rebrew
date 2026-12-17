@@ -59,7 +59,6 @@ void he_RunTaschendieb(int event)
 	int thief_index_or_remaining_count;
 	int building_or_skill_or_search_budget;
 	int source_entity;
-	int* action_time_fields;
 	int i;
 
 	elapsed_minutes_or_credit_amount = gm_GetElapsedMinutes((char*) event + 0xc4, (char*) ADDR_7F4C00);

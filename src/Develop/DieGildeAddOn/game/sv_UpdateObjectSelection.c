@@ -83,7 +83,6 @@ void sv_UpdateObjectSelection(void)
 	int k = 0;
 	int cell;
 	int idx;
-	int c;
 	int dimension;
 	int ei;
 	int w;

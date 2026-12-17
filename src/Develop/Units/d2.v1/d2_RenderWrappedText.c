@@ -13,7 +13,6 @@ int d2_RenderWrappedText(void)
 	int idx;
 	int pos;
 	int line;
-	int last;
 	int avail;
 	int cur;
 	int drawx;
@@ -22,8 +21,6 @@ int d2_RenderWrappedText(void)
 	int mode;
 	int p;
 	int q;
-	int r;
-	int s;
 	int (*drawfn)(void);
 	args = (int*) ((char*) &top + 0x63c);
 	x = args[0];

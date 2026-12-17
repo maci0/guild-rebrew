@@ -226,7 +226,6 @@ void vfs_ShutdownResources(void)
 	int* track;
 
 	int i;
-	int off;
 	VfsEntry* entry;
 	void* object;
 

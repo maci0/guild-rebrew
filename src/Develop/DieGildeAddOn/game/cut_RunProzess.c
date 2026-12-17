@@ -106,7 +106,6 @@ int cut_RunProzess(int event)
 	int h14;
 	int hStrafe;
 	int hAnk;
-	int x68;
 	int x74;
 	int st;
 	int rnd;

@@ -39,7 +39,6 @@ void he_RunPlagueEvent(char* ev)
 	float scores[16];
 	char* ent;
 	char* slot;
-	BUILDING_RECORD* listp;
 	BUILDING_RECORD* rec;
 	void* found;
 	void* p;

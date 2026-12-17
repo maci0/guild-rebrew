@@ -19,7 +19,6 @@ void sb_UpdateVoices(void)
 	VOICE_FADE_STATE* voice_state;
 	int voice_index;
 	unsigned int value;
-	int dt;
 
 	if (sb_WaveDriver == 0) {
 		return;

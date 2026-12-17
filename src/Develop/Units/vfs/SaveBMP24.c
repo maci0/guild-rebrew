@@ -41,9 +41,6 @@ char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 	BITMAPFILEHEADER header;
 	BITMAPINFO info;
 	unsigned char* row;
-	unsigned char* src;
-	unsigned char* dst;
-	unsigned char* p;
 	int y;
 	int x;
 	char* stream;

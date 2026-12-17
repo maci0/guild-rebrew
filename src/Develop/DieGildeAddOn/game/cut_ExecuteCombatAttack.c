@@ -59,9 +59,6 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	int hit;
 	int i;
 	char actor_order_kind;
-	int* list;
-	char* slot;
-	unsigned char count;
 	int found;
 
 	w = actorArg;

@@ -21,7 +21,7 @@ void d3_CalcCameraViewOffset(float* out, float amount)
 	struct D3_CAMERA_TRANSPOSE_BLK blk;
 	float neg;
 	float scale;
-	float a, x, y;
+	float a, x;
 	char* base;
 
 	base = d3_ActiveCamera;

@@ -73,7 +73,6 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
 	volatile char* d;
 	char* p;
-	char* q;
 	char* e;
 	char* v4;
 	char* v5;

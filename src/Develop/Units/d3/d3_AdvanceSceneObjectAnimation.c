@@ -40,7 +40,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	int delta, i, j, boff, hi, lo, max, bit, off, r, cnt, saved;
 	unsigned char n;
 	char *ext, *frames, *sfr, *bld;
-	float g, t;
+	float t;
 	signed char completed;
 	float fractionCurrent, fractionNext;
 	float negative[3], tangent[3], vector[3], sampled[3];

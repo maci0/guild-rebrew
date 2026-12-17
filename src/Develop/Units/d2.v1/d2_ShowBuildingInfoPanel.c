@@ -88,7 +88,6 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 /* ADDRESS: GOLDDETL 0x005168d0 */
 void d2_ShowBuildingInfoPanel(unsigned char* building)
 {
-	int _dummy_98;
 	unsigned char _mk_73 = -1;
 	int _t7;
 	char name[128];

@@ -32,7 +32,6 @@ void d2_RunBorrowerKrediteDialog(char* owner, int id)
 	char* dlg;
 	int idx;
 	int i;
-	char* cur;
 	int esi;
 	acc = 0;
 	esi = 1;

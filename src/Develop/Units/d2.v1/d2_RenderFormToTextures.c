@@ -54,12 +54,11 @@ void d2_RenderFormToTextures(int k)
 	register D2_WIN* win;
 	int row;
 	int w;
-	int right;
 	int h;
 	D2_CONTROL_TL* obj;
 	int sx;
 	int sy;
-	int top, left;
+	int top;
 	int ctop;
 	int cright;
 	int cleft;

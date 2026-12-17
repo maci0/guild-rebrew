@@ -19,12 +19,6 @@ void d3_ResampleHeightMapRegion(
 )
 {
 	float parameter_step;
-	float parameter;
-	float start_height;
-	float end_height;
-	float start_tangent;
-	float end_tangent;
-	float interpolated_height;
 	int wrap_mask;
 	int column_limit;
 	int row_limit;
@@ -32,15 +26,10 @@ void d3_ResampleHeightMapRegion(
 	int first_sample_row;
 	int sample_column;
 	int sample_row;
-	int output_row;
-	int sample_offset;
-	int next_wrapped_row;
 	int row_offset;
 	int rows_remaining;
 	int segment_column;
 	int image_row;
-	unsigned char* output_pixel;
-	unsigned char* image;
 
 	if (sample_spacing == 1) {
 		return;

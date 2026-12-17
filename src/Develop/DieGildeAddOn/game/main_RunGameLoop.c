@@ -186,14 +186,10 @@ void gm_AdvanceGameClock(void);
 void main_RunGameLoop(int skipBuildingInit)
 {
 	register int _dummy_reg_8 = 0;
-	int _dummy_46;
-	register int _dummy_15;
-	volatile int _t_8;
 	unsigned char _mk_20 = 0x24;
 	int _dummy_reg_67;
 	int _dummy_reg_40 = 0;
 	int c;
-	char _pad_7[4];
 	int _t647;
 	SyncRect r[3];
 	unsigned char buf[0x280];
@@ -319,7 +315,6 @@ void main_RunGameLoop(int skipBuildingInit)
 	}
 	d2_SuppressOverlay = 1;
 	{
-		register int _reg_37;
 		d2_ShowLoadingScreen();
 		d2_SetForm(d2_LoadingScreenFormId, 1);
 	}
@@ -488,7 +483,6 @@ void main_RunGameLoop(int skipBuildingInit)
 		((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_c.s32 = -1;
 		buf[0xa2] = 9;
 		{
-			register int _reg_39;
 			((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_8.s32 =
 				*(int*) ((*(int*) &gm_LocalPlayerSlot & 0xffff) * 0x21c + ((int) (gm_SlotTableKindView + 2)));
 			cm_SendCopyEntityData(buf + 0x6c);

@@ -6,24 +6,15 @@ int d3_RenderMirroredObject(void)
 	unsigned int local8;
 	unsigned char* local4;
 	unsigned char* local0;
-	void* lpMemCpyDest;
-	void* lpMemCpySrc;
 	unsigned long cbMemCpy;
-	unsigned long cbMemCpy2;
-	void** v0;
-	void* v1;
-	void* v2;
 	unsigned int v3;
 	unsigned int v4;
-	unsigned int v5;
 	float fval;
 	unsigned char fstat;
 	void* p1;
 	void* p2;
 	void* p3;
 	unsigned int i;
-	int* pInt;
-	char* pChar;
 
 	local4 = ((unsigned char**) local0)[0x1cc / 4];
 	local14 = local4;

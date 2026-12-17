@@ -50,7 +50,6 @@ int ai_StartUpgradeZunft(int container_id, char* entity, int item_id, Blk24* ord
 	int val;
 	int flag;
 	int r;
-	unsigned short us;
 	BUILDING_RECORD* guild_building;
 	OBJECT_INSTANCE* item;
 	int price;

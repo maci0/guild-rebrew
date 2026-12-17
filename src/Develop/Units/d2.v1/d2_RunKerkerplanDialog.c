@@ -30,7 +30,6 @@ void d2_RunKerkerplanDialog(int obj)
 	char* entry;
 	int h;
 	int count;
-	int next;
 
 	count = 0;
 	if (gm_QueryEntities(((BUILDING_RECORD*) obj)->object_list_head.s32, 1, 0, 0xba) == 0) {

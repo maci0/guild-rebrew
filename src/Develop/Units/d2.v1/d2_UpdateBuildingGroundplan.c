@@ -88,8 +88,6 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 	char path[128];
 	OBJECT_INSTANCE* v8;
 	BUILDING_PROTOTYPE* bp;
-	OBJECT_PROTOTYPE* op;
-	short* e;
 	char* p;
 	char* q;
 	char* s;

@@ -90,7 +90,6 @@ void he_RunUeberfall(char* obj)
 	int limit;
 	int r;
 	int v11;
-	unsigned char mode;
 
 	code = ((HE_ACTION_RECORD*) obj)->pending_command_id;
 	if (code != -1 && !cm_GetCommandStatus(code)) {

@@ -15,7 +15,6 @@ void d3_DestroyFloor(char* scene)
 	char* rec;
 	char* row;
 	void** q;
-	unsigned char n;
 
 	row = scene + 0x30;
 	for (i = 8; i != 0; i--) {

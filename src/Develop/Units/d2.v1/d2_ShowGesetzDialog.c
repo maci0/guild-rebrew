@@ -47,7 +47,6 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 	int ctl;
 	int box;
 	int id;
-	int idx;
 	int delta;
 	int dlg;
 

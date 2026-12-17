@@ -75,7 +75,6 @@ int d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3,
 	char* name;
 	char* p;
 	char* obj;
-	char* e;
 	char* t;
 
 	int* list;

@@ -183,30 +183,10 @@ void cut_RunOfficeSessions(char* event)
 	int s5C;
 	int s60;
 	int v2[4];
-	int s78;
-	int s7C;
 	int acc;
 	int jc;
 	int s80;
-	int s88;
-	int s8C;
-	int s90;
-	int s94;
-	int sC0;
-	int sC4;
-	int sC8;
-	int sCC;
-	int sD4;
 	int sDC;
-	int sEC;
-	int sF0;
-	int sF8;
-	int sFC;
-	int s100;
-	int s104;
-	int s108;
-	int s10C;
-	int s110;
 	/* Declared before the string tables: the native body emits these six
        stores scattered into the fill stalls of the sitzung copies. */
 	int order[6] = {6, 5, 4, 3, 2, 1};

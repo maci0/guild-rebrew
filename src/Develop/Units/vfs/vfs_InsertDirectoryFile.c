@@ -69,7 +69,6 @@ void vfs_InsertDirectoryFile(
 	int len;
 	int off;
 	char* dst;
-	char* src;
 	int cnt;
 	char msg[0x400];
 	char dir_path[0x400];

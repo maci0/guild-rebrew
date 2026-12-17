@@ -274,7 +274,6 @@ int evt_AllocScriptEngineBuffers(void)
 	int n;
 	unsigned long single_head;
 	unsigned long single_tail;
-	int zero;
 	unsigned short wa;
 	unsigned short wc;
 	unsigned short wd;

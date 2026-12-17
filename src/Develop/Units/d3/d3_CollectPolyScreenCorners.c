@@ -63,7 +63,6 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 	int k;
 	int x;
 	int y;
-	int t;
 	volatile int saved;
 
 	obj = *(char**) (node + 0x1cc);
@@ -172,31 +171,10 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	float crossXY1;
 	float crossXY2;
 	float ex;
-	float ey;
-	float ez;
-	float fx;
-	float fy;
-	float fz;
-	float mx;
-	float my;
-	float mz;
 	float crossXY3;
 	float crossXY4;
 	volatile float distance2;
-	float ix2;
-	float iy2;
-	float iz2;
-	float dx;
-	float dy;
-	float dz;
-	float denominator;
 	volatile float distance;
-	float ix;
-	float iy;
-	float iz;
-	float cx;
-	float cy;
-	float cz;
 	float p[3];
 	float a[3];
 	float b[3];
@@ -212,7 +190,6 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	int high;
 	int side;
 	int remaining;
-	int alternate;
 
 	if (!texture) {
 		return 0;

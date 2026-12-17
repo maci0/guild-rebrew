@@ -29,7 +29,6 @@ int ai_ComputeActionScore(
 	char* effect_cursor;
 	float matching_effect_divisor;
 	float contribution;
-	int retval;
 	AM_METHOD* method;
 	int i;
 	register int has_relevant_effect;

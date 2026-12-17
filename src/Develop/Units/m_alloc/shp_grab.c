@@ -419,8 +419,6 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 /* ADDRESS: GOLDTL 0x00479330 */
 int shp_Convert24To16(char* raw)
 {
-	char _pad_54[8];
-	int _t449;
 	register int _dummy_reg_32 = 0;
 	register int _dummy_reg_30 = 0;
 	register int _dummy_reg_82 = 0;

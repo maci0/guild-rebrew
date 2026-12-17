@@ -59,7 +59,6 @@ void he_RunGebaeudeKaufangebot(char* e)
 	ENTITY_SLOT* q;
 	unsigned char type;
 	int k;
-	int c;
 
 	switch (((HE_ACTION_RECORD*) e)->action_state) {
 	case 0:

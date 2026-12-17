@@ -60,7 +60,6 @@ void d2_ScrollWindow(int a, int b, int c);
 void d2_RunStadtBauenDialog(void)
 {
 	int cats[5];
-	unsigned char* catp;
 	char name[260];
 	char key[128];
 	D2_STADT_BAUEN_MSG msg;

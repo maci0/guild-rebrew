@@ -54,7 +54,6 @@ void he_RunTrainierenSkill(char* e)
 	unsigned char* p;
 	BUILDING_PROTOTYPE* row;
 	unsigned char add;
-	unsigned char type;
 	float skill;
 	float n;
 	double months;

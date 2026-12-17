@@ -30,8 +30,6 @@ void cut_UpdateCombatTeamOrders(char* a0)
 	float pos[4]; /* native frame has one more word than three floats */
 	int col;
 	int row;
-	int colIn;
-	int eid;
 	float height;
 	char* volatile self;
 

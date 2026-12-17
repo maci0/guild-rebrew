@@ -121,7 +121,6 @@ void d2_RunRoundSummaryDialog(void)
 	unsigned char* win;
 	char* ent;
 
-	unsigned char b;
 	int runningTotal;
 	int b200;
 	int c1fc;

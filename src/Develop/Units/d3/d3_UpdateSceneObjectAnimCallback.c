@@ -128,11 +128,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	int boff2;
 	int i2;
 
-	char* ext2;
 	char* frames2;
 	char* sfr2;
 	int cnt2;
-	int bit2;
 	int tick;
 	int hi_v;
 	float f;

@@ -37,7 +37,6 @@ int he_RunHauchDesVerfalls(char* event)
 	char* m;
 	char* n;
 	char* tbl;
-	unsigned char c;
 	float t;
 	int s;
 

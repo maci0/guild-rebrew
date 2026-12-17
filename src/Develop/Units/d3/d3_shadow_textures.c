@@ -210,7 +210,7 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	float ox, oy, oz, sx, sy, sz;
 	float du, dv;
 	unsigned int hmapBase, mapWidth, blockSize;
-	int bx0, bx1, by0, by1;
+	int bx0, bx1, by1;
 	int bx, by, byNext;
 	int yStart, yEnd, xStart, xEnd;
 	unsigned int ustep;
@@ -558,11 +558,9 @@ char d3_BuildShadowGridMesh(
 char d3_SubmitShadowDecal(int* decal, void* lodMap)
 {
 	int drawData;
-	int* outMesh;
 	int tex;
 	float* mat;
 	unsigned int color;
-	unsigned char r;
 	float fx, fy, fz;
 	char ok;
 	int gridW, x0, x1, y0, y1, dx, dy;
@@ -575,9 +573,6 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	int vertCur;
 	float* pos;
 	int vertUsed;
-	int pad0;
-	unsigned int pad1;
-	int pad2;
 
 	ok = 0;
 	tex = decal[0];

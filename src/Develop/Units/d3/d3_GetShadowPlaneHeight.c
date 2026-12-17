@@ -187,7 +187,7 @@ void d3_RenderObjectShadowMap(
 	double t;
 	float dx, dy, dz;
 	double adx, adz, maxXCheck, minXCheck, maxZCheck, minZCheck;
-	int mapW, bx0, bx1, by0, by1, bx, by, count;
+	int mapW, bx0, bx1, by0, by1, by, count;
 	unsigned char* cellPtr;
 	unsigned int maxStep, mask, alignedEndX, alignedEndY;
 	float* smap;

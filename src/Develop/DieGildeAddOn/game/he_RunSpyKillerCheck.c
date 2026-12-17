@@ -31,7 +31,6 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 	char* ent;
 	ENTITY_SLOT* v1;
 	ENTITY_SLOT* v8;
-	unsigned short slot;
 	struct {
 		float p1[4], p2[4];
 	} positions;

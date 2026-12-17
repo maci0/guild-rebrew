@@ -30,12 +30,10 @@ void ch_UpdateContextCharacters(void)
 {
 	OBJECT_COLOR color;
 	int i;
-	int j;
 	char* e;
 	char* d;
 	char* o;
 	char* e34;
-	char* g34;
 	char* g;
 	char** cp;
 	char** cp2;

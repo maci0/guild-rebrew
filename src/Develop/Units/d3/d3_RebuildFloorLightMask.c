@@ -30,7 +30,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	float strength, gradient, vertical, horizontal, vertical_squared;
 	float slope_x, slope_y, inverse_length, dot, channel;
 	volatile float normal_x, normal_y;
-	int slope_x_int, slope_y_int, x_next;
+	int slope_x_int, slope_y_int;
 	volatile int channel_int;
 	volatile int* volatile channel_ptr;
 	unsigned int channel_u;

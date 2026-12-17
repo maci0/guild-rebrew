@@ -83,7 +83,6 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 	int k;
 	void* dlg;
 	int r1;
-	unsigned int* p;
 	char* t;
 	Ent* ent;
 

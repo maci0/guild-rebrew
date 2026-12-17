@@ -160,7 +160,6 @@ void d2_BuildCityScrollMap(char* town)
 	unsigned short kind;
 	float pos[4];
 	float height;
-	float gridw;
 	unsigned char copied;
 	ScrollSlot* candidate;
 	char* win;

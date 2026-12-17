@@ -160,7 +160,6 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 #endif
 	int n;
 	int i;
-	int k;
 	int j;
 	int base;
 	int step;

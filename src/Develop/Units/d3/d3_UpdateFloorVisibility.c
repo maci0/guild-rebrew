@@ -36,7 +36,6 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	float* p;
 	char* w;
 	void** objects;
-	D3_MESH_QUERY_FN fn;
 	int count;
 
 	float center[4];

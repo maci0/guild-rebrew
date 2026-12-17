@@ -109,7 +109,6 @@ void ai_SpawnRoundImmigrants(void)
 	u8* rp;
 	u8* tb;
 	u8* q;
-	u8 t;
 	u2 w;
 	u2* wp;
 	int msk;

@@ -112,7 +112,6 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 	int i;
 	int maxi;
 	int mini;
-	int best;
 
 	mesh = o->mesh;
 	if (mesh == 0) {

@@ -85,7 +85,6 @@ int cut_NotifyCombatCutscene(char* event)
 	if (flags & 1) {
 		io_FormatTextBuffer(buf, 0x11e0, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		{
-			register int _reg_87;
 			strcat(buf, g_14a9aa8);
 			he_SendCmdMessage(partyA, event, buf, str_empty);
 		}

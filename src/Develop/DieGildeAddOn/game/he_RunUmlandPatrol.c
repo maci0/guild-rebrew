@@ -31,12 +31,8 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDDETL 0x0053a520 */
 void he_RunUmlandPatrol(char* obj)
 {
-	int _dummy_1;
 	int _dummy_reg_60;
 	int _cond_179;
-	register int _t883;
-	int _t40;
-	char _pad_37[8];
 	unsigned char msg[0x114];
 	pos14_7f4c00 stamp;
 	pos14_7f4c00* time;
@@ -46,7 +42,6 @@ void he_RunUmlandPatrol(char* obj)
 	int count;
 	short idx;
 	int i;
-	unsigned short hi;
 	int added;
 	_dummy_reg_60 = 0;
 	count ^= count;
@@ -141,7 +136,6 @@ void he_RunUmlandPatrol(char* obj)
 					((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) ((unsigned int) i * 0x21c + 0x7f4ca4);
 					for (idx = 0; idx < 0x10; idx++) {
 						{
-							register int _reg_9;
 							*(int*) (msg + 0xc0 + idx * 4) = -1;
 							*(int*) (msg + 0x80 + idx * 4) = -1;
 						}

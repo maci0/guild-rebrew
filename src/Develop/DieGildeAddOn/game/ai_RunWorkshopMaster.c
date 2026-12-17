@@ -168,7 +168,6 @@ void ai_RunWorkshopMaster(Master47de* master)
 	Res483f20* res;
 	AI_MEISTER_PLAN plan;
 	char* slot;
-	char* type;
 	char* p;
 	void* rec;
 	void* stk;
@@ -181,7 +180,6 @@ void ai_RunWorkshopMaster(Master47de* master)
 	int t;
 	int n;
 	int id;
-	int hour;
 
 	found = 0;
 	e = (AI_MASTER_ENTITY*) master;
@@ -250,7 +248,6 @@ next_phase:
 		i = 0;
 		do {
 			if (scan->goods_id == id) {
-				char* t2;
 				void* obj;
 				int amt;
 

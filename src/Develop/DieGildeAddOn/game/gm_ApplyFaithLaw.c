@@ -49,7 +49,6 @@ void gm_ApplyFaithLaw(void)
 {
 	GM_LAW_ENTRY info;
 	int faith_law_mode;
-	unsigned char kind;
 	int new_faith_value;
 	int arg;
 	int i;

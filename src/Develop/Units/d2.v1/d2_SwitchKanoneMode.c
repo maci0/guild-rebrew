@@ -48,7 +48,6 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 	float f;
 	float vec[4];
 	float pos[4];
-	float t0, t1;
 	float factor;
 	int i;
 

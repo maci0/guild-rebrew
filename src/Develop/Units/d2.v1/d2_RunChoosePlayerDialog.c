@@ -129,7 +129,6 @@ extern char str_Familienname[13];
 int d2_RunChoosePlayerDialog(int a0, int a1)
 {
 	int list;
-	int glyphs;
 	int dlg;
 	int firstNameField;
 	int surnameField;

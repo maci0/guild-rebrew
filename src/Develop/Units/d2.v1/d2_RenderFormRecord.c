@@ -6,10 +6,6 @@ int d2_RenderFormRecord(void)
 	int* stk;
 	unsigned char* rec;
 	int surf;
-	int x1;
-	int y1;
-	int x2;
-	int y2;
 	int flags;
 	int a;
 	int b;
@@ -20,8 +16,6 @@ int d2_RenderFormRecord(void)
 	int w;
 	int h;
 	int t;
-	double u;
-	double v;
 	void* tex;
 	void* obj;
 	int* p;

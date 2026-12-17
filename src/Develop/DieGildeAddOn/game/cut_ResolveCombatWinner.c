@@ -48,7 +48,6 @@ char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 	int n;
 	int* p;
 	char* rec;
-	char* obj;
 	CUTSCENE_ENTITY_SLOT slot;
 	CUTSCENE_ENTITY_SLOT* src;
 	float out[4];

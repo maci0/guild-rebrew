@@ -33,7 +33,6 @@ unsigned int txt_LoadTextPointerTable(char* name)
 	int idx;
 	int n;
 	int size;
-	char* p;
 	char* f;
 	int* ofs;
 	char path[0x104];

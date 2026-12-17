@@ -14,7 +14,6 @@ char d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float 
 	unsigned int idx2;
 	char* firstFrame;
 	char* nextFrame;
-	unsigned int i;
 	char* dst;
 	int flag;
 	int firstFrameValuePresent;

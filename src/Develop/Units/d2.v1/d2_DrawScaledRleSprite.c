@@ -106,7 +106,6 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 	unsigned int* q;
 	unsigned int off;
 	int row;
-	unsigned int i;
 	unsigned int k;
 	unsigned int n;
 	unsigned int r;

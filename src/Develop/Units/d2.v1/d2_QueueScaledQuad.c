@@ -27,7 +27,6 @@ int d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 	int w;
 	int h;
 	int tw;
-	int base;
 	float ox;
 	float oy;
 	float term;

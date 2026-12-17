@@ -67,7 +67,6 @@ int ls_LoadCharacter(void* stream)
 	char text[260];
 	char* e;
 	char* rec;
-	char* base;
 	char* p;
 	unsigned short* found;
 	OBJECT_INSTANCE* alloc;
@@ -81,7 +80,6 @@ int ls_LoadCharacter(void* stream)
 	int tex;
 	unsigned char type;
 	unsigned char t;
-	unsigned short template_id;
 
 	found = 0;
 	alloc = 0;

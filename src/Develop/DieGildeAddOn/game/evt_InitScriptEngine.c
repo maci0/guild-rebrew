@@ -10,7 +10,6 @@ int evt_InitScriptEngine(void)
 {
 	unsigned int* slots;
 	unsigned int i;
-	unsigned int n;
 	unsigned int v;
 	unsigned int a;
 	unsigned int b;

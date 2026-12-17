@@ -344,7 +344,6 @@ tail:
 		pp = (int*) PLAN_ADDR(0x100b0c4, 0xf86a44, 0xfb2c04);
 		for (n = ai_ResourceCount; n > 0; n--) {
 			if ((pp[0xe] & 0x400) != 0 && (pp[0xe] & 0x10) != 0 && *pp >= 0) {
-				unsigned int* fl;
 
 				*(unsigned int*) (*pp * 0x58 + (int) ((char*) ai_ProductionGoodsPlans + 0x54)) |= 0x10;
 			}

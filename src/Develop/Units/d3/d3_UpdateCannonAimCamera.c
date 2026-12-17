@@ -31,12 +31,10 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	float f;
 	float d1;
 	float z;
-	int iv;
 	float iv_scale;
 	float u;
 	float v[8];
 	float a[3];
-	float worldMatrix[16];
 	void* c;
 	void** p;
 	int i;

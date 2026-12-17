@@ -51,7 +51,6 @@ int d3_AcquireFloorTileTexture(
 		unsigned int mask;
 		unsigned int size;
 		unsigned int lim;
-		unsigned char* dst;
 		char* s;
 		char* d;
 		char c;

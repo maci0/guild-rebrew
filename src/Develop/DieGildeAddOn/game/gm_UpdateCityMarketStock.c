@@ -31,7 +31,6 @@ int gm_UpdateCityMarketStock(void)
 	int v;
 	int d;
 	unsigned short w;
-	int ac;
 	unsigned char c;
 
 	sp = &a;

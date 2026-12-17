@@ -54,8 +54,6 @@ void he_RunKraeuter(char* action)
 	int value;
 	BUILDING_RECORD* nearest;
 	int rec;
-	int i;
-	int t;
 
 	win = gm_GetSeason(&gm_GameTime);
 	value = gm_GameTimeHour & 0xffff;

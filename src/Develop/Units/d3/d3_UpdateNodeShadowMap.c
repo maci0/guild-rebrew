@@ -235,7 +235,6 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 		if (a2 != 0) {
 			unsigned char mx;
 			unsigned char cv;
-			unsigned char* cp;
 			int x;
 			int y;
 

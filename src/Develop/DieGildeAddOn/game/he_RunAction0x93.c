@@ -54,7 +54,6 @@ void he_RunAction0x93(char* e)
 	char* s;
 	int p;
 	int k;
-	int n;
 	int d;
 	float r;
 

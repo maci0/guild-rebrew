@@ -85,8 +85,6 @@ void d2_ShowDunkleEcke(char* building, char* a1)
 	int j;
 	int i;
 	int found;
-	int* q;
-	char* p;
 
 	vals[0] = 0;
 	vals[1] = 0;

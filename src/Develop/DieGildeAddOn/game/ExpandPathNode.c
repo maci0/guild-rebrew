@@ -69,8 +69,6 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 	unsigned short h;
 	float score;
 	unsigned short idx;
-	unsigned short goal;
-	int shift;
 	p = &grid->nodes[node];
 	h = p->f16;
 	p->flags = ((p->flags & 0xfe) | 2);

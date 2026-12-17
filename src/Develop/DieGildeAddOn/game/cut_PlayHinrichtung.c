@@ -30,7 +30,6 @@ void cut_PlayHinrichtung(int eventRecord)
 	ENTITY_SLOT* q;
 	ENTITY_SLOT* r;
 	ENTITY_SLOT* s;
-	char* scene;
 	int id;
 	char* s_dst;
 	char* r_dst;

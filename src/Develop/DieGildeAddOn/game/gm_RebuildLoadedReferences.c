@@ -40,9 +40,6 @@ unsigned int gm_RebuildLoadedReferences(void)
 {
 	register int _dummy_reg_21 = 0;
 	register int _dummy_reg_44 = 0;
-	int retval;
-	int _dummy_11;
-	char _pad_11[8];
 	char* p;
 	char* r;
 	Ent525670* e;
@@ -61,7 +58,6 @@ unsigned int gm_RebuildLoadedReferences(void)
 	int saved_scene_link;
 	int resolved_record;
 	int saved_reference_id;
-	int zero;
 
 	gm_CityEntity = (char*) gm_LookupEntityRecordById((int) gm_CityEntity);
 	if (!gm_CityEntity) {

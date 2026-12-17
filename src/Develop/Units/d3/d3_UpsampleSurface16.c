@@ -17,10 +17,6 @@ void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
 	unsigned int next_column;
 	unsigned short* input;
 	unsigned short* output;
-	unsigned short a;
-	unsigned short b;
-	unsigned short c;
-	unsigned short d;
 	unsigned int ar, ag, ab, br, bg, bb, cr, cg, cb, dr, dg, db;
 	unsigned int lr, lg, lb, rr, rg, rb;
 	unsigned int left_r, left_g, left_b, right_r, right_g, right_b;

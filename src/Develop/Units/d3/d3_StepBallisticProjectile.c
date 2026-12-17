@@ -48,7 +48,6 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 	float pf[3];
 	float v[3];
 	float sum[3];
-	float inc[3];
 	float h;
 	int remain;
 	int n;

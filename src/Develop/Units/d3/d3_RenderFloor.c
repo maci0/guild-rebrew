@@ -17,9 +17,6 @@ int d3_RenderFloor(void)
 	float f1;
 	float f2;
 	float f3;
-	float f4;
-	float f5;
-	float f6;
 	unsigned char* p;
 	unsigned char* q;
 	extern char* d3_ActiveCamera;

@@ -1859,7 +1859,6 @@ int ls_LoadDynamicEntities(void* file)
 	int i;
 	int count;
 	int i2;
-	char* record_cursor;
 
 	for (i = 0; i < 16; i++) {
 

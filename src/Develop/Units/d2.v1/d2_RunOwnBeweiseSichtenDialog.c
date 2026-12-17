@@ -56,7 +56,6 @@ void d2_RunOwnBeweiseSichtenDialog(char* unused)
 	int n;
 	int count;
 	int selected;
-	int sum;
 	int y;
 	int h2;
 

@@ -13,7 +13,6 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 	unsigned short* dst;
 	unsigned short* src;
 	int col;
-	int row;
 	int end;
 	int step;
 	int total;

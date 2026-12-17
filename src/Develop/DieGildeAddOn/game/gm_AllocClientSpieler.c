@@ -83,7 +83,6 @@ short gm_AllocClientSpieler(
 	int best_father;
 	int best_mother;
 	int idx;
-	int delta;
 	int cnt;
 	int rnd;
 	int n;

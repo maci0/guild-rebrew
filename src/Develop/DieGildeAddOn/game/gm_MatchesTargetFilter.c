@@ -18,7 +18,6 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 	float f;
 	int b4;
 	int b5;
-	int b6;
 	int b7;
 	unsigned int cand;
 	unsigned char* pp;

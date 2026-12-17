@@ -176,7 +176,6 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 {
 	unsigned char _mk_38 = 0x10;
 	unsigned char _mk_43;
-	int _dummy_6;
 	float invScale[4];
 	float* vertex_coords;
 	unsigned char flags;
@@ -260,7 +259,6 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 					highest_vertex = *(unsigned char*) (vertex_c + 0x42);
 				}
 				{
-					register int _reg_96;
 					((int*) *(int**) 0xfc2dc8)[0] = (highest_vertex * 0x300);
 					*(int**) 0xfc2dc8 = (int**) ((int*) *(int**) 0xfc2dc8 + 2);
 				}

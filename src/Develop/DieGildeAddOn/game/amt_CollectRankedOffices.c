@@ -28,7 +28,6 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	int t;
 	int better;
 	unsigned char need;
-	OFFICE_PICK* p;
 
 	count = 0;
 	full = 0;

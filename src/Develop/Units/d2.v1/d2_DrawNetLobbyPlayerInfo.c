@@ -44,7 +44,6 @@ void d2_DrawNetLobbyPlayerInfo(void)
 	int i;
 	int x;
 	int y;
-	int z;
 
 	rec = d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + d2_NetLobbySelectedPlayerIdx * 4 + 4));
 	if (rec != 0) {

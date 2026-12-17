@@ -123,7 +123,6 @@ void d2_UpdateCityScrollMap(int* state)
 	int sx;
 	int sy;
 	int* slot;
-	int* list;
 	int obj;
 	unsigned short w;
 	unsigned char kind;

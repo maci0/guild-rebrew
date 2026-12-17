@@ -73,7 +73,6 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	int r2;
 	int w;
 	int offset;
-	int y0;
 	int y1;
 	int x0;
 	int x1;

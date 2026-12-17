@@ -10,8 +10,6 @@
 int nt_ReceivePacketFragments(void)
 {
 	unsigned int recv_result;
-	register int _t301;
-	char _pad_88[4];
 	char(buf)[256];
 	register int winsock_error;
 	int seq;
@@ -42,7 +40,6 @@ int nt_ReceivePacketFragments(void)
 			goto got_error;
 		}
 		{
-			register int _reg_25;
 			nt_ReceivedBytes += recv_result;
 			nt_RecvOffset = nt_RecvOffset + recv_result;
 		}
@@ -90,11 +87,8 @@ int nt_ReceivePacketFragments(void)
 	if (seq != nt_LastRecvSequence + 1) {
 		if (cm_LastSyncCount == seq) {
 			{
-				register int _reg_58;
 				{
-					volatile register int _reg_23;
 					{
-						register int _reg_69;
 						/* Preserve the measured native call and its argument conversions. */
 						/* clang-format off */
 						((int (*)(int, unsigned char, int, int)

@@ -12,14 +12,11 @@ void gm_ReplaceCardSlot(void*, int);
 /* ADDRESS: GOLDDETL 0x00495c50 */
 void ai_PlayCardGameTurn(void)
 {
-	char* p;
-	char* q;
 	char* seat;
 	int best_row;
 	int best_row2;
 	int best_col;
 	int move;
-	int off;
 	int cnt[6];
 	int count;
 	int max_row;

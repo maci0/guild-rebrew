@@ -25,7 +25,6 @@ unsigned int gm_FindEntityCandidatesInRange(
 	unsigned int idx;
 	int tries;
 	int hit;
-	unsigned short id;
 	float favor;
 	int hasFavorRange;
 

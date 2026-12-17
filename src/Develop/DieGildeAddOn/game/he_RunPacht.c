@@ -41,7 +41,6 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDDETL 0x0053af40 */
 void he_RunPacht(char* e)
 {
-	char _pad_40[12];
 	int _dummy_reg_57;
 	int _dummy_reg_72 = 0;
 	int _cond_204;
@@ -124,7 +123,6 @@ void he_RunPacht(char* e)
 				shift:
 					if (k < 7) {
 						for (m = 7; m > k; m--) {
-							int _reg_8;
 							L.ids[m] = L.ids[m - 1];
 							vals[m] = vals[m - 1];
 						}
@@ -150,7 +148,6 @@ void he_RunPacht(char* e)
 			*(volatile int*) (msg + 0x14) = -1;
 			msg[0x26] = 0x22;
 			{
-				register int _reg_68;
 				*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
 			}
 			*(int*) (msg + 0x80) = ((HE_ACTION_RECORD*) e)->f_b0;

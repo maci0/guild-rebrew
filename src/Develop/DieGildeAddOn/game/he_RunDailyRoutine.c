@@ -69,11 +69,9 @@ void he_RunDailyRoutine(char* action)
 {
 	char* p;
 	BUILDING_RECORD* q;
-	char* ent;
 	BUILDING_RECORD* other;
 	int hour;
 	int found;
-	int moved;
 	int home_building_or_move_count;
 	int out1;
 	int out2;
@@ -81,7 +79,6 @@ void he_RunDailyRoutine(char* action)
 	int count;
 	unsigned char kind;
 	unsigned char c2;
-	int id;
 	float dist;
 	char* list[0x20];
 	float home_world_position[4];
@@ -113,7 +110,6 @@ void he_RunDailyRoutine(char* action)
 							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x30) + 0x2c));
 							if (other != 0 && other->scene_object.s32 != 0) {
 								char* src;
-								char* dst;
 
 								src = *(char**) (*(int*) (p + 0x18) + 0x61);
 

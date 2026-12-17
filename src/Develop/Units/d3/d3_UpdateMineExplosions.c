@@ -69,8 +69,6 @@ int d3_UpdateFloorLighting(int m);
 int d3_UpdateMineExplosions(void)
 {
 	unsigned char _mk_18 = 3;
-	int retval;
-	volatile int _t_43;
 	register int _dummy_reg_60 = 0;
 	register int _dummy_reg_38 = 0;
 	register int _dummy_reg_71 = 0;

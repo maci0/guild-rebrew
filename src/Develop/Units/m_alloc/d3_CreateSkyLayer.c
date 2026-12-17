@@ -20,7 +20,6 @@ unsigned int* d3_CreateSkyLayer(
 	unsigned int* node;
 	int v3;
 	int* tail;
-	int* nx;
 
 	node = 0;
 	if (sceneObject != 0 && textureName != 0) {

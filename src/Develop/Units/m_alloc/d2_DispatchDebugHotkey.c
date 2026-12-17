@@ -87,7 +87,6 @@ void d2_DispatchDebugHotkey(void)
 		cm_RequestSetEntityLevel(*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4), 1);
 		return;
 	case 0x22: {
-		char* m;
 
 		if (d2_SelectedPerson == 0) {
 			return;

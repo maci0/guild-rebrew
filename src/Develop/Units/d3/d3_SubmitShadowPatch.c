@@ -88,8 +88,6 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	int z0;
 	int x1;
 	int z1;
-	float fw;
-	float fh;
 	float u0;
 	float texV;
 	float du;
@@ -107,7 +105,6 @@ char d3_SubmitShadowPatch(void* obj, void* map)
 	GOLDTL_DeviceVtbl* device;
 	unsigned char* entity;
 	int count;
-	int result;
 
 	s = (char*) obj;
 	verts = 0;

@@ -57,7 +57,6 @@ char* d3_CreateMorphTransition(
 	char* name_cursor_or_delta_buffer;
 	int attachment_or_vertex_index;
 	int target_attachment_index;
-	int k;
 	char copied_character;
 	float minx;
 	float miny;

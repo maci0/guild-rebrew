@@ -20,7 +20,6 @@ void d2_RunTagesordnungDialog(int a0, int a1, int level)
 {
 	char rec[0x90];
 	ENTITY_SLOT* s;
-	char* v5;
 	ENTITY_SLOT* otherEntity;
 	unsigned short* h;
 	unsigned short* pick[4];

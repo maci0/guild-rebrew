@@ -43,7 +43,6 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 	int h;
 	int v;
 	char* row;
-	char* rows;
 
 	switch (msg) {
 	case 0x111:

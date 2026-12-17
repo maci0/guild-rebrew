@@ -2,7 +2,6 @@
 int d3d_LogResultError(void)
 {
 	static volatile long result;
-	unsigned char text[1024];
 	unsigned char* buffer;
 	unsigned char* source;
 	unsigned char* destination;

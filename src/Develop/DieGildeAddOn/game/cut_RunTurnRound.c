@@ -90,7 +90,6 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	unsigned char kind;
 	int h;
 	int ent;
-	int pos;
 	int found;
 	rec35c* rec;
 	int* ids;

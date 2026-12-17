@@ -64,7 +64,6 @@ int d3_ClipVertexList(unsigned int* a0)
 	float dc;
 	volatile float dn;
 	volatile float t;
-	float dx, dy, dz, dw;
 	volatile float db0, db1, db2, db3, db4;
 	volatile int inside;
 	volatile int next_inside;

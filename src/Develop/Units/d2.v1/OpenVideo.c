@@ -62,13 +62,8 @@ void FreeVideoListNode(char*);
 /* ADDRESS: GOLDTL 0x0041ec50 */
 int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int mode_w, int mode_h, int mode_bpp)
 {
-	int _dummy_96;
-	int _dummy_90;
 	unsigned short _mk_78 = 0x114;
-	int _dummy_14;
-	char _pad_70[8];
 	register int _dummy_reg_32 = 0;
-	int _dummy_reg_30;
 	int _dummy_reg_82;
 	FILE* fp;
 	char* v;
@@ -99,7 +94,6 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				0 [desc] = 0;
 				wflags = 0;
 				for (i = 1; i < 0x1f; i++) {
-					register int _reg_76;
 					desc[i] = 0;
 				}
 				i &= (0);

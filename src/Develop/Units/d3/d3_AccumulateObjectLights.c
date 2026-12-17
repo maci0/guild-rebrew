@@ -38,8 +38,6 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 	float triNorm[3];
 	volatile float conv;
 	volatile int* pIdx;
-	char** listPtr;
-	D3_LIGHT_ACCUM_QUERY* volatile vq;
 
 	mesh = *(int**) (o + 0x1cc);
 	if (mesh == 0) {

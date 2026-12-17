@@ -180,7 +180,6 @@ void d2_ShowBuildingMenu(void)
 	char* obj;
 	unsigned char v;
 	unsigned int avail;
-	int one;
 
 	prevIdx = -1;
 	prev = -1;

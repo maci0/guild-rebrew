@@ -14,7 +14,6 @@ int* d3_CreateHardwareTexture(
 	int outIdx;
 	volatile int len;
 	int* p;
-	unsigned char* q;
 	unsigned char dl;
 	unsigned char bl;
 	unsigned char al;
