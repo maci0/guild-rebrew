@@ -633086,10 +633086,10 @@ name = "ai_MeisterTradeAllgemein"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c"
 symbol = "_ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:12+00:00"
 status = "SIZE_MISMATCH"
-blocker = "615/5062: faithful region fixes (price int, no phantom o+0x1b8, market recomputes, dead post-loop compare) each lower the positional score; 116-byte excess is allocator spread across nine bands with a whole-body slot-assignment difference; frame 0x694 exact, 1452 vs 1446 instructions"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 77.06% -> 77.52%; remaining size and layout differences not attributed"
 similarity = 77.524204
 
 ["GOLDTL.0x0048b220".verification]
@@ -633126,10 +633126,10 @@ name = "ai_MeisterTradeFernEinkauf"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c"
 symbol = "_ai_MeisterTradeFernEinkauf"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 94.89% -> 94.89%; remaining size and layout differences not attributed"
 similarity = 94.894366
 
 ["GOLDTL.0x0048c5b0".verification]
@@ -633245,10 +633245,10 @@ name = "amt_ExecGebaeudeBauen"
 file = "src/Develop/DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c"
 symbol = "_amt_ExecGebaeudeBauen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-10-27T06:53:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 82.43% -> 82.43%; remaining size and layout differences not attributed"
 similarity = 82.428115
 
 ["GOLDTL.0x004a4d90".verification]
@@ -633498,10 +633498,10 @@ name = "cm_ExChrGotoBuilding"
 file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c"
 symbol = "_cm_ExChrGotoBuilding"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:55+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 93.65% -> 93.76%; remaining size and layout differences not attributed"
 similarity = 93.759832
 
 ["GOLDTL.0x004ca970".verification]
@@ -635068,13 +635068,13 @@ kind = "FUNCTION"
 size = 7057
 note = "Goal63 native mapping. Council election/removal session cutscene controller. Coordinates Sitzung scene creation, AMTSWAHL/ABSETZUNG script resources, chamber votes and result scenes. The six location-specific Sitzung scenes and create/exit cutscenes provide a specific role. Evidence: 0x4dac50 -> cutscenes\\sitzung_main. retain fcn_004da690; role mapping only. Gold counterpart GOLD.0x004d8e20, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.906471 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
 updated_by = "blocker"
-updated_at = "2026-12-17T08:09:37+00:00"
+updated_at = "2026-12-17T13:44:28+00:00"
 file = "src/Develop/Units/d2.v1/cut_RunOfficeSessions.c"
 name = "cut_RunOfficeSessions"
 symbol = "_cut_RunOfficeSessions"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Body ported from the Kuna decompilation compiles at 7030 of 7057 bytes, 67.0% aligned, with the statement order and all callees of the native 0x900 frame. Remaining differences are mostly allocation: MSVC assigns the loop counters, s20, s28 and s0C to different registers and stack slots than the native (from the first loop on, the native keeps the found count in ebp and the index in esi), and the 0x18 result rows, 0x10e scene entries, 0x35c slots and 0xd7/0x2f4 vote tables are addressed through printed pointer arithmetic, not source-level types, so their strides do not fold to the native encodings. Byte recovery needs scene/vote types and a rewrite of the stride arithmetic."
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6) timed out after 900 s without a baseline result; not searched further"
 blocker_delta = 27
 similarity = 67.005076
 
@@ -635549,10 +635549,10 @@ name = "ai_MeisterTrade"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
 symbol = "_ai_MeisterTrade"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:52+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:43+00:00"
 status = "SIZE_MISMATCH"
-blocker = "whole-body allocator wall: 95 call targets and 22 string constants verified against the listing, Msg field offsets verified, so the body operations are right while register and stack assignment and interleaving differ (1662 of 1785 instructions structural). First divergence at offset 230 is the pricing-loop counter, native [esp+0x14] against the object's [esp+0x28]; redeclaring locals does not move it because slot assignment follows the whole function's expression set. Native keeps o in edi across the pricing loop while the object reloads it because o is volatile and hoists 0x100e748 into ebx"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 53.91% -> 54.04%; remaining size and layout differences not attributed"
 blocker_delta = 480
 similarity = 54.035683
 
@@ -638357,13 +638357,13 @@ kind = "FUNCTION"
 size = 4923
 note = "Goal72 inferred role: Combat outcome/results UI and post-combat settlement. Counterpart GOLD.0x004d4d70 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "d2_ShowCombatEndCutscene"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:49+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 symbol = "_d2_ShowCombatEndCutscene"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "slot permutation: mode at [esp+0x18] against native [esp+0x1c] and rec at [esp+0x24] against [esp+0x14] are allocator output, first mismatch offset 24"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6) timed out after 900 s without a baseline result; not searched further"
 similarity = 82.863771
 
 ["GOLDTL.0x004d6170".verification]
@@ -638503,12 +638503,12 @@ size = 4632
 note = "Goal72 inferred role: Combat scene task/actor command progression. Counterpart GOLD.0x004d76a0 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "gm_UpdateTaskProgress"
 updated_by = "blocker"
-updated_at = "2026-12-08T09:04:44+00:00"
+updated_at = "2026-12-17T13:43:01+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 symbol = "_gm_UpdateTaskProgress"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 4608 vs 4632 (-24): prologue scheduling. Target: push ebx/ebp, xor edx,edx (i), push esi/edi, spill edx to [esp+0x68]/[esp+0x6c], ecx=base to [esp+0x1c]. Candidate: xor ebx,ebx first, pushes interleaved differently, spills at [esp+0x70]/[esp+0x18]. base-first and i-init-hoist variants unchanged (1428 structural). Verified 2026-12-08 rebrew test --source-targets: still SIZE_MISMATCH obj 4608 vs 4632, 351 matched. File header already documents ent34 tail-sharing divergence; prologue is separate residual."
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6) timed out after 900 s without a baseline result; not searched further"
 similarity = 92.773571
 blocker_delta = 24
 
@@ -659147,10 +659147,10 @@ file = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 symbol = "_d3_FindNearestConquerNode"
 name = "d3_FindNearestConquerNode"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:37+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 85.99% -> 85.99%; remaining size and layout differences not attributed"
 similarity = 85.990338
 
 ["GOLDTL.0x004d36e0".verification]
@@ -662340,10 +662340,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c"
 symbol = "_gm_EvaluateCardGameBoard"
 name = "gm_EvaluateCardGameBoard"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:03+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 78.60% -> 78.60%; remaining size and layout differences not attributed"
 similarity = 78.60262
 
 ["GOLDTL.0x004a7be0".verification]
@@ -662849,10 +662849,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c"
 symbol = "_ai_FindPathFromNearestWalkable"
 name = "ai_FindPathFromNearestWalkable"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 53.56% -> 55.23%; remaining size and layout differences not attributed"
 similarity = 55.230125
 
 ["GOLDTL.0x004bdbe0".verification]
@@ -664351,10 +664351,10 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_GetOfficeGroupHumanFlags"
 name = "amt_GetOfficeGroupHumanFlags"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T05:55:23+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 90.77% -> 90.77%; remaining size and layout differences not attributed"
 similarity = 90.76923
 
 ["GOLDTL.0x004ea130".verification]
@@ -667114,10 +667114,10 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ValidateOfficeApplication"
 name = "amt_ValidateOfficeApplication"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T05:52:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:43+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 95.28% -> 96.85%; remaining size and layout differences not attributed"
 similarity = 96.850393
 
 ["GOLDTL.0x004e7ff0".verification]
@@ -667401,10 +667401,10 @@ file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 symbol = "_hst_ParseContext"
 name = "hst_ParseContext"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 60.74% -> 60.74%; remaining size and layout differences not attributed"
 similarity = 60.736196
 
 ["GOLDTL.0x004b2300".verification]
@@ -668219,10 +668219,10 @@ file = "src/Develop/Units/d3/d3_UpdateConquerFlag.c"
 symbol = "_d3_UpdateConquerFlag"
 name = "d3_UpdateConquerFlag"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:13:41+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:28+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 89.58% -> 89.58%; remaining size and layout differences not attributed"
 similarity = 89.575289
 
 ["GOLDTL.0x004d87f0".verification]
@@ -674604,10 +674604,10 @@ file = "src/Develop/Units/d3/d3_FindGridCellOutsideRadius.c"
 symbol = "_d3_FindGridCellOutsideRadius"
 name = "d3_FindGridCellOutsideRadius"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:04:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:06+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 78.10% -> 79.16%; remaining size and layout differences not attributed"
 similarity = 79.155672
 
 ["GOLDTL.0x004cecf0".verification]
@@ -675713,10 +675713,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartDomizil.c"
 symbol = "_ai_StartDomizil"
 name = "ai_StartDomizil"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 87.70% -> 87.70%; remaining size and layout differences not attributed"
 similarity = 87.700534
 
 ["GOLDTL.0x0048d6c0".verification]
@@ -675796,10 +675796,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartSculpture.c"
 symbol = "_ai_StartSculpture"
 name = "ai_StartSculpture"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 92.51% -> 92.51%; remaining size and layout differences not attributed"
 similarity = 92.513368
 
 ["GOLDTL.0x0048e850".verification]
@@ -676051,10 +676051,10 @@ file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
 symbol = "_d3snd_PrepareVoiceSample"
 name = "d3snd_PrepareVoiceSample"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:49+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 94.66% -> 94.66%; remaining size and layout differences not attributed"
 similarity = 94.656488
 
 ["GOLDTL.0x004c2de0".verification]
@@ -679650,10 +679650,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_ScheduleLevelTraining.c"
 symbol = "_ai_ScheduleLevelTraining"
 name = "ai_ScheduleLevelTraining"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 64.78% -> 64.78%; remaining size and layout differences not attributed"
 similarity = 64.777327
 
 ["GOLDTL.0x00493f80".verification]
@@ -680388,10 +680388,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c"
 symbol = "_ai_StartBuergermeister"
 name = "ai_StartBuergermeister"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 91.09% -> 95.20%; remaining size and layout differences not attributed"
 similarity = 95.201535
 
 ["GOLDTL.0x0049d300".verification]
@@ -680427,10 +680427,10 @@ file = "src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c"
 symbol = "_cut_ExecuteCombatAttack"
 name = "cut_ExecuteCombatAttack"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 77.20% -> 77.20%; remaining size and layout differences not attributed"
 similarity = 77.199281
 
 ["GOLDTL.0x004d89c0".verification]
@@ -681353,10 +681353,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c"
 symbol = "_ai_StartBuyObjekt"
 name = "ai_StartBuyObjekt"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:43+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 83.66% -> 83.66%; remaining size and layout differences not attributed"
 similarity = 83.66013
 
 ["GOLDTL.0x00497030".verification]
@@ -681853,10 +681853,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c"
 symbol = "_ai_RollWirtshausDice"
 name = "ai_RollWirtshausDice"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 94.52% -> 94.84%; remaining size and layout differences not attributed"
 similarity = 94.83568
 
 ["GOLDTL.0x004929e0".verification]
@@ -682121,10 +682121,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c"
 symbol = "_gm_ResolveCardGameWinner"
 name = "gm_ResolveCardGameWinner"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:01+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 78.83% -> 82.52%; remaining size and layout differences not attributed"
 similarity = 82.515337
 
 ["GOLDTL.0x004a82b0".verification]
@@ -685687,10 +685687,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c"
 symbol = "_ai_StartZunftPreismanipulation"
 name = "ai_StartZunftPreismanipulation"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 72.85% -> 72.85%; remaining size and layout differences not attributed"
 similarity = 72.849915
 
 ["GOLDTL.0x0049f6d0".verification]
@@ -686214,10 +686214,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 symbol = "_ai_StartBeatUp"
 name = "ai_StartBeatUp"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-13T17:52:52+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:13+00:00"
 status = "SIZE_MISMATCH"
-blocker = "kept body: 784 compiled vs 782 target (2 over), 192 matched, 166 structural; candidate emits an extra epilogue (add esp,0x284) and has comparison-direction swaps in the randomized arms"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 92.01% -> 92.01%; remaining size and layout differences not attributed"
 blocker_delta = 2
 similarity = 92.008639
 
@@ -687099,10 +687099,10 @@ file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExSysMessage"
 name = "cm_ExSysMessage"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T04:59:31+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:19+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 73.99% -> 73.99%; remaining size and layout differences not attributed"
 similarity = 73.990306
 
 ["GOLDTL.0x004c9550".verification]
@@ -687646,10 +687646,10 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_d2_RunTradeRouteEditor"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:37+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Town/entity-picker dialog; 87/1088, object 1080B. Body now covers the whole flow: 0x27dc local frame, MsgBox at loc+0x30, 8 IdSlots, node-list rebuild, event loop with 3-way id dispatch and slot scan, packet teardown and node free. Residual: the target frame is a 0x27dc chkstk local while this body declares a plain array (object 1080B, 8 short), and the two never-written header dwords at loc+4/loc+8 plus the header byte views at loc+3/+7/+0xb still need owner derivation, so frame and several slot offsets are off."
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 96.47% -> 97.07%; remaining size and layout differences not attributed"
 similarity = 97.072419
 
 ["GOLDTL.0x004bfe00".verification]
@@ -689196,10 +689196,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 symbol = "_ai_StartUseObjectGemeinheit"
 name = "ai_StartUseObjectGemeinheit"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:55+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 80.68% -> 80.68%; remaining size and layout differences not attributed"
 similarity = 80.680061
 
 ["GOLDTL.0x0049b1f0".verification]
@@ -689374,10 +689374,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
 symbol = "_d2_ShowRoutingChooseGoodDialog"
 name = "d2_ShowRoutingChooseGoodDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:58+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 93.06% -> 93.06%; remaining size and layout differences not attributed"
 similarity = 93.063583
 
 ["GOLDTL.0x004be560".verification]
@@ -691375,10 +691375,10 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ResolveOfficeApplications"
 name = "amt_ResolveOfficeApplications"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:06:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:40+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 59.65% -> 65.56%; remaining size and layout differences not attributed"
 similarity = 65.559246
 
 ["GOLDTL.0x004e99e0".verification]
@@ -695852,10 +695852,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
 symbol = "_ai_StartBetriebBauen"
 name = "ai_StartBetriebBauen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:37+00:00"
 status = "SIZE_MISMATCH"
-blocker = "AI action selector; SIZE_MISMATCH 143/1558, object 1565B (+7). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 60.24% -> 65.23%; remaining size and layout differences not attributed"
 similarity = 65.225563
 
 ["GOLDTL.0x00498670".verification]
@@ -696321,10 +696321,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c"
 symbol = "_ai_FireCannonVolley"
 name = "ai_FireCannonVolley"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:58+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 79.86% -> 80.14%; remaining size and layout differences not attributed"
 similarity = 80.138568
 
 ["GOLDTL.0x004a6550".verification]
@@ -697361,10 +697361,10 @@ file = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
 symbol = "_rd_ConnectBuildingToSupermap"
 name = "rd_ConnectBuildingToSupermap"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:57:06+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 83.40% -> 84.18%; remaining size and layout differences not attributed"
 similarity = 84.179687
 
 ["GOLDTL.0x004bd4e0".verification]
@@ -698726,10 +698726,10 @@ file = "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c"
 symbol = "_cut_RunTurnRound"
 name = "cut_RunTurnRound"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:28:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 90.22% -> 90.22%; remaining size and layout differences not attributed"
 similarity = 90.217391
 
 ["GOLDTL.0x004e51d0".verification]
@@ -699290,9 +699290,9 @@ symbol = "_cut_ExecuteCutscene"
 name = "cut_ExecuteCutscene"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:01:51+00:00"
+updated_at = "2026-12-17T13:44:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Block layout: native places the skip-mode mark/resume block after the scene setup and reaches it by jumps from the participant checks; MSVC6 places the goto-target block right after those checks, and a store-then-test if/else variant is not jump-threaded (measured 76.09 similarity but 2020 bytes), so the body differs in layout and is 5 bytes short. Raw-address macros still stand in for about 20 operands without data rows"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 74.94% -> 75.28%; remaining size and layout differences not attributed"
 similarity = 74.935842
 
 ["GOLDTL.0x004e5a00".verification]
@@ -700780,10 +700780,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
 symbol = "_ai_DispatchMeisterAction"
 name = "ai_DispatchMeisterAction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:04+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 92.65% -> 93.50%; remaining size and layout differences not attributed"
 similarity = 93.504639
 
 ["GOLDTL.0x00487f90".verification]
@@ -702120,10 +702120,10 @@ file = "src/Develop/DieGildeAddOn/game/cut_RunAuction.c"
 symbol = "_cut_RunAuction"
 name = "cut_RunAuction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:30:49+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:44:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "written body from pdg: 2166/2616 (450 short), 277 matched, 39 relocs. Frame/slots modeled first (no ebp frame; ebp holds the auction record, 0x354 locals, 8-slot bidder/verdict arrays). residual: the bidder-verdict loop reads native 0x9b0eb4 stride 0xd7 and the round table, the per-bidder model string pools (0x67fa48/0x68bff8/0x68bfe4 family) are collapsed to one arm, and the 0x4c4510/0x4c4570/0x4c51a0 packet path is simplified; needs a slot-level pass over 0x4e36xx-0x4e3bxx"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 69.90% -> 70.20%; remaining size and layout differences not attributed"
 blocker_delta = 450
 similarity = 70.203012
 
@@ -702887,10 +702887,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
 symbol = "_ai_BuildActionCandidates"
 name = "ai_BuildActionCandidates"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:10+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 92.02% -> 92.13%; remaining size and layout differences not attributed"
 similarity = 92.125134
 
 ["GOLDTL.0x004a3530".verification]
@@ -887269,9 +887269,9 @@ name = "init_SetPflanzenMap"
 symbol = "_init_SetPflanzenMap"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-14T14:53:48+00:00"
+updated_at = "2026-12-17T13:48:54+00:00"
 status = "SIZE_MISMATCH"
-blocker = "final pos[2] block scheduling differs: call-arg pushes hoisted before fild/fadd/fstp; folded add edx,dword ptr [eax+0x10] vs native mov+add; 544 vs 546 bytes. Comma form was 564. Plain iv forms all shift pushes early. GOLDDETL twin same delta."
+blocker = "x87 field loads and the integer index computation are scheduled in a different order (native fild/fmul/fadd/fstp before mov/imul/add); rebrew-sr unblock --reg-wall (913 compiles) found no change"
 similarity = 96.338028
 blocker_delta = 2
 
@@ -890330,9 +890330,9 @@ name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:04:18+00:00"
+updated_at = "2026-12-17T13:43:19+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Current source compiles to 8776 of 8798 bytes (frame 0x760, 91.0 aligned). Native also zeroes two head slots (esp+0x2c, esp+0x1c) and places the i = 4 clamp block out of line after the cut_RandMod jump; a nested-if clamp gives the native jge but keeps the block inline. Earlier measurement (2026-11): adding the head stores makes a thirteenth live stack value that shifts the message/table/record aggregates by 4 (table 0xb4, record 0x244 against native 0xb0, 0x240), and ebx stays a loop counter in the selection, filter, float and copy loops, so p38 never gets a register."
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 90.99% -> 90.99%; remaining size and layout differences not attributed"
 similarity = 90.994652
 
 ["GOLDTL.0x004dcf50".verification]
@@ -913059,10 +913059,11 @@ file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c"
 symbol = "_cut_UpdateCombatTeamAI"
 name = "cut_UpdateCombatTeamAI"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-26T20:47:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:42:40+00:00"
 status = "SIZE_MISMATCH"
 similarity = 96.221662
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 95.72% -> 96.22%; remaining size and layout differences not attributed"
 
 ["GOLDTL.0x004d7fa0".verification]
 source_hash = "35ffba30ec8d5b3284eeb7666fc803fecd9c328a9e2da11ac0bec3e7be9f0271"
@@ -917464,14 +917465,15 @@ status = "RELOC"
 measured_at = "2026-12-12T00:55:24+00:00"
 ["GOLDTL.0x00495fe0"]
 size = 1184
-updated_by = "rename"
-updated_at = "2026-11-27T01:10:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c"
 name = "ai_StartBildungBeruf"
 symbol = "_ai_StartBildungBeruf"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 87.39255
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 87.11% -> 87.39%; remaining size and layout differences not attributed"
 
 [["GOLDTL.0x00495fe0".binding_history]]
 action = "retire"
@@ -940811,14 +940813,15 @@ status = "RELOC"
 measured_at = "2026-12-12T00:55:25+00:00"
 ["GOLDTL.0x004d4430"]
 size = 391
-updated_by = "verify"
-updated_at = "2026-12-02T02:51:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T13:43:40+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c"
 name = "cut_UpdateCombatTeamOrders"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatTeamOrders"
 status = "SIZE_MISMATCH"
 similarity = 84.920634
+blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6) timed out after 900 s without a baseline result; not searched further"
 
 ["GOLDTL.0x004d4430".verification]
 source_hash = "a5e94f4fe89071dd3d29d6b4326d06bc55ec3f650da066e35f1f1770d2ea1066"
