@@ -227,6 +227,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 				dp[6] = -1;
 				dp[7] = -1;
 			}
+			dp = (int*) ((char*) dp + sizeof(Panel));
 		}
 	}
 }
