@@ -838912,37 +838912,37 @@ name = "shp_EncodeSpriteBlock"
 symbol = "_shp_EncodeSpriteBlock"
 kind = "FUNCTION"
 ["GOLD.0x00587600"]
-size = 861
-updated_by = "verify"
-updated_at = "2026-12-03T06:44:42+00:00"
+size = 47
+updated_by = "test"
+updated_at = "2026-12-17T15:46:35+00:00"
 file = "src/Develop/Units/d2.v1/d2_OpenFriedhofGehilfenDialog.c"
 name = "d2_OpenFriedhofGehilfenDialog"
 symbol = "_d2_OpenFriedhofGehilfenDialog"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 11.267605
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00587600".verification]
-source_hash = "eeba1334922f5353f152f04d3aaba5a82e54d92912284f2e81d8c7f92fc135ef"
-reference_hash = "048388daffceec5650edc1e9c8192313f484c1892f6faba30ccfbe08fd384c95"
-reference_size = "861"
-headers_hash = "3afb72b14ea024ca6cc42443eacfdb432e02e04c061b406e92cdfddc9faaa253"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+source_hash = "f511ea7aaf8f50358a077ae62423f00dded215fe0908354194c019a183d4b584"
+reference_hash = "bc3d6069bd7c4f6b9745ff267335602f58e845b60fe4d3687531ade6906fd808"
+reference_size = "47"
+headers_hash = "bf0a44e607055461251d6d6c72ad841d295076c9559d9b92eb978688d76e3abf"
+compiler_hash = "50531900746665e59bec9f27e2669628b2c093bfb8321e7ae93149d344a74535"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x587600"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "c0de48082f50aad25c0fb4baf4835af414537da2346b469760a7c348b7c492a7"
-aligned_pairs = 16
-target_instructions = 267
+input_hash = "a83c5152e5c1b3ae3f707cdc0bc0a2eeee01f6929d834fecce269573a766cac4"
+aligned_pairs = 17
+target_instructions = 17
 candidate_instructions = 17
-hunks = 2
-similarity = 11.267605
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:32+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-17T15:46:35+00:00"
 
 [["GOLD.0x00587600".binding_history]]
 action = "retire"
@@ -839009,6 +839009,12 @@ file = "src/Develop/Units/d2.v1/d2_OpenFriedhofGehilfenDialog.c"
 name = "d2_OpenFriedhofGehilfenDialog"
 symbol = "_d2_OpenFriedhofGehilfenDialog"
 kind = "FUNCTION"
+
+[["GOLD.0x00587600".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-17T15:46:35.675609+00:00"
+updated_by = "test"
 ["GOLD.0x00510770"]
 size = 863
 updated_by = "test"
