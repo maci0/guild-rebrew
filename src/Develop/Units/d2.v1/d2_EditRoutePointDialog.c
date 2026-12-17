@@ -54,7 +54,7 @@ void d2_ClearRouteMarkerSlot(int);
 #define POINT_FORM_WINDOW d2_GetWindowChildByIndex
 #define POINT_VISIBILITY d2_SetFormVisible
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
-#define POINT_CLEAR_GROUP d2_ClearRouteMarkerGroup
+#define POINT_CLEAR_GROUP d2_ResetRouteRadioGroup
 #define POINT_BUILDING_TABLE g_entity_type_table
 #define POINT_FIELD(index, field, offset) (*(int*) ((char*) &d2_Controls[index] + (offset)))
 #define POINT_WIDTH(index) (*(unsigned short*) &d2_Controls[index].w)

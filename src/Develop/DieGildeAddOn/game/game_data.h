@@ -774,7 +774,6 @@ int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag);
 int gm_CalcEscortCost(int v, int mode);
 float gm_CalcGoodBaseValue(int goodId);
 float gm_CalcLevelProductionBonus(int idx);
-int gm_CalcMarketEntityDemand(int a0, int a1);
 int gm_CalcMarketPopulationDemand(int a, int b);
 float gm_CalcMarketPriceFactor(int season, int slot);
 float gm_CalcMarketSlotPrice(int season, int slot);

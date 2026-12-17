@@ -1,15 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/head_set.h"
 
 #include <string.h>
 
 extern unsigned char gm_EntityOccupationCode[];
-extern char gm_WorkerMaleHeadSets[];
-extern char gm_WorkerFemaleHeadSets[];
-extern char gm_SpyHeadSets[];
-extern char gm_FemaleHeadSets[];
-extern char gm_MaleHeadSets[];
 int gm_RandomMod(unsigned short);
-void gm_ResolveHeadIconSlots(void*);
+void gm_ResolveHeadSetIcons(HEAD_SET* hs);
 
 typedef struct {
 	int id;
@@ -73,7 +69,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 			}
 			if (current->id == gm_EntityOccupationCode[off]) {
 				current = table + i;
-				gm_ResolveHeadIconSlots(current);
+				gm_ResolveHeadSetIcons((HEAD_SET*) current);
 				return current;
 			}
 			i++;
@@ -98,7 +94,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 			}
 			if (current->id == *(unsigned char*) (gm_EntitySlotTable + off + 0x165)) {
 				current = table + i;
-				gm_ResolveHeadIconSlots(current);
+				gm_ResolveHeadSetIcons((HEAD_SET*) current);
 				return current;
 			}
 			i++;

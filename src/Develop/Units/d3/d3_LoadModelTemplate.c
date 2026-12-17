@@ -4,7 +4,7 @@ extern int g_fc4c40;
 extern int g_fc4a40;
 
 char* d3_AppendVfsAssetPath(int, char*);
-void d3_LoadTextureSetGold(int, int*, int*, int*);
+void d3_LoadTextureSet(char* name, char** tex, int* width, int* height);
 int d3_LoadModelTemplateInternal(char*, int, int, int, int);
 void m_FreeTracked(int);
 /* ADDRESS: GOLD 0x0044df40 */
@@ -25,9 +25,9 @@ int d3_LoadModelTemplate(int model_asset_name, int texture_asset_name)
 		texture_height = 0;
 		texture_set = 0;
 		strcpy(model_path_buffer, model_vfs_path);
-		d3_LoadTextureSetGold(texture_asset_name, &texture_set, &texture_width, &texture_height);
+		d3_LoadTextureSet((char*) texture_asset_name, (char**) &texture_set, &texture_width, &texture_height);
 		if (texture_set == 0) {
-			d3_LoadTextureSetGold(model_asset_name, &texture_set, &texture_width, &texture_height);
+			d3_LoadTextureSet((char*) model_asset_name, (char**) &texture_set, &texture_width, &texture_height);
 		}
 		loaded_texture_set = texture_set;
 		model_template = d3_LoadModelTemplateInternal(

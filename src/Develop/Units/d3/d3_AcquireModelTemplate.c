@@ -13,7 +13,7 @@ char* d3_AcquireModelTemplate(char* name, char* path)
 	char* extra;
 	int i;
 
-	d3_FormatMeshAssetNames(name, path, 0, second, first);
+	d3_FormatModelVariantName(name, (int) path, 0, second, first);
 	result = d3_FindModelByName(first);
 	if (result == 0) {
 		result = d3_FindModelByName(second);
@@ -22,7 +22,7 @@ char* d3_AcquireModelTemplate(char* name, char* path)
 			if (result != 0) {
 				++*(int*) (result + 0x1dc);
 			}
-			if (d3_FormatMeshAssetNames(name, path, -1, second, first) != 0) {
+			if (d3_FormatModelVariantName(name, (int) path, -1, second, first) != 0) {
 				extra = d3_LoadModelTemplate(second, first);
 				if (extra != 0) {
 					++*(int*) (extra + 0x1dc);
@@ -30,7 +30,7 @@ char* d3_AcquireModelTemplate(char* name, char* path)
 			}
 			if ((*(unsigned int*) 0x5fbf78 & 0x7f) == 1) {
 				for (i = 1; i < 3; i++) {
-					if (d3_FormatMeshAssetNames(name, path, i, second, first) != 0) {
+					if (d3_FormatModelVariantName(name, (int) path, i, second, first) != 0) {
 						extra = d3_LoadModelTemplate(second, first);
 						if (extra != 0) {
 							++*(int*) (extra + 0x1dc);

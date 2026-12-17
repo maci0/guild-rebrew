@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short gm_RandomMod(unsigned short n);
-int gm_CollectTopStraftaten(int* ids, int* counts, unsigned short id);
+int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int he_HasNoActiveAction0x2e(char* a, char* b);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -24,7 +24,7 @@ int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 		return 0;
 	}
 #if defined(REBREW_GOLD)
-	count = gm_CollectTopStraftaten(ids, d, *(unsigned short*) entity);
+	count = gm_CollectFrequentCrimeTargets(ids, d, *(unsigned short*) entity);
 #else
 	count = gm_CollectFrequentCrimeTargets(ids, d, *(unsigned short*) entity);
 #endif

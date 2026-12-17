@@ -131,7 +131,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 			*(float*) (p - 4) = (((double) population_demand - *(float*) (p - 4)) * 0.5 + *(float*) (p - 4));
 		}
 		if (town_index == gm_ActiveTownIndex) {
-			p[1] = gm_CalcMarketEntityDemand(town_index, slot_index);
+			p[1] = gm_CalcTownSlotProductionSupply(town_index, slot_index);
 		}
 		else {
 			p[1] = p[0];

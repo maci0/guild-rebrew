@@ -333,7 +333,6 @@ void d2_ClearPaintbox(void);
 void d2_ClearPaintboxRect(int x, int y, int width, int height);
 void d2_ClearPreviewTexture(void);
 void d2_ClearRadioGroup(int i);
-void d2_ClearRouteMarkerGroup(void);
 void d2_ClearRouteMarkerSlot(int index);
 void d2_ClearRoutePointSlot(int index);
 void d2_ClearScreen(void);

@@ -356,7 +356,6 @@ char* d3_FindTextureFrame(int index, char frame);
 extern unsigned char d3_FloorMipmapEnabled;
 extern int d3_FogColor;
 char* d3_FormatDisplayMode(int* mode, char* buf);
-char d3_FormatMeshAssetNames(char* a, char* b, int n, char* da, char* db);
 extern int d3_FoundSceneObject;
 extern int d3_FrameFaceCount;
 extern int d3_FrameVertexCount;

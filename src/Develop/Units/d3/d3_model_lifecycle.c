@@ -5,7 +5,7 @@
 
 extern unsigned int d3_ModelDetailMode;
 
-char d3_FormatMeshAssetNames(char*, char*, int, char*, char*);
+char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
 void d3_AddObjectDrawData(char*);
 void d3_AttachObjectTextureSet(char*, int, char*);
 
@@ -41,7 +41,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 		return;
 	}
 
-	d3_FormatMeshAssetNames(asset_name, (char*) 0, 0, asset_name_buffer, (char*) 0);
+	d3_FormatModelVariantName(asset_name, 0, 0, asset_name_buffer, (char*) 0);
 	if (d3_FindModelByName(asset_name_buffer) == 0) {
 		return;
 	}
@@ -51,7 +51,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 	}
 	d3_AttachObjectTextureSet(object, *(int*) (object + 0x1ec) + 0xf4, asset_name_buffer);
 
-	has_variant_name = d3_FormatMeshAssetNames(asset_name, (char*) 0, -1, asset_name_buffer, (char*) 0);
+	has_variant_name = d3_FormatModelVariantName(asset_name, 0, -1, asset_name_buffer, (char*) 0);
 	if (has_variant_name != 0) {
 		if (d3_FindModelByName(asset_name_buffer) != 0) {
 			d3_AttachObjectTextureSet(object, *(int*) (object + 0x1ec) + 0x5bc, asset_name_buffer);
@@ -63,8 +63,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 			if (lod_slot_offset >= 0x4c8) {
 				return;
 			}
-			has_variant_name =
-				d3_FormatMeshAssetNames(asset_name, (char*) 0, lod_variant, asset_name_buffer, (char*) 0);
+			has_variant_name = d3_FormatModelVariantName(asset_name, 0, lod_variant, asset_name_buffer, (char*) 0);
 			if (has_variant_name != 0) {
 				if (d3_FindModelByName(asset_name_buffer) != 0) {
 					d3_AttachObjectTextureSet(
