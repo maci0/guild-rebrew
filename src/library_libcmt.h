@@ -77,6 +77,7 @@
 // GOLDDETL 0x006083ab 37 __amsg_exit
 // GOLDDETL 0x006083d0 36 _fast_error_exit
 // GOLDDETL 0x006083f4 126 __onexit
+// GOLDDETL 0x006084b3 20 __finite
 // GOLDDETL 0x006084c7 146 __fpclass
 // GOLDDETL 0x00608559 11 ??3@YAXPAX@Z
 // GOLDDETL 0x006085f2 94 ?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
@@ -226,6 +227,7 @@
 // GOLDDETL 0x0060f98c 37 __get_fname
 // GOLDDETL 0x0060f9b1 45 __errcode
 // GOLDDETL 0x0060f9de 18 __frnd
+// GOLDDETL 0x0060f9f0 41 __set_exp
 // GOLDDETL 0x0060fa19 90 __sptype
 // GOLDDETL 0x0060fa73 193 __decomp
 // GOLDDETL 0x0060fb34 14 __statfp
@@ -274,6 +276,7 @@
 // GOLDDETL 0x00611635 68 __getbuf
 // GOLDDETL 0x00611679 208 __87except
 // GOLDDETL 0x00611749 1233 ___strgtold12
+// GOLDDETL 0x00611d40 31 __allshl
 // GOLDDETL 0x00611d5f 110 __ungetc_lk
 // GOLDDETL 0x00611fe9 719 __sopen
 // GOLDDETL 0x006122e6 647 __tzset_lk

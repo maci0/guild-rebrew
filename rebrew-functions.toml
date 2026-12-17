@@ -627952,10 +627952,10 @@ updated_at = "2026-12-02T03:03:29+00:00"
 symbol = "CopyOverlappingBytes"
 
 ["GOLDTL.0x005f0e50"]
-size = 30
+size = 31
 note = "Provisional address-only identity. Complete 31-byte native body equals both stock D3DX8 createmesh.obj template aliases without relocation masking; fixed-byte and shifted-start controls reject. Extent ends at native ret 8, before the following method; no credited library overlap. Template identity and selected raw-link provider remain unresolved. See docs/TODO.md, 2026-10-15 D3DX lock audit; .scratch/goal45/d3dx-lock-full-proof.json."
-updated_by = "rehome"
-updated_at = "2026-10-27T01:25:20+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
 file = "src/library_d3dx8.h"
 symbol = "?LockIB@?$GXTri3Mesh@I$0A@$0?0@@QAEJPAPAEK@Z"
 name = "LockIB_GXTri3Mesh_I_0A_0_0_QAEJPAPAEK_Z"
@@ -638602,31 +638602,13 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:55:25+00:00"
 ["GOLDTL.0x005edcfa"]
-size = 23
+size = 17
 updated_by = "rehome"
-updated_at = "2026-11-21T20:04:58+00:00"
-
-["GOLDTL.0x005edcfa".verification]
-source_hash = "6abcaad02840e620c71f93152bf64bf87e3d002f0c20e4b980ca21ccfece4d87"
-reference_hash = "3551d51ec1fec94907c6da19de0d213ab5ee081b25f9a75191bd0dd35f19a8e1"
-reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5edcfa"
-context_hash = ""
-defines = "[]"
-input_hash = "17d53338b5007f5bfc99b0b675728d3b2cbba1b88c8ef2e10cb12f92016f625f"
-aligned_pairs = 7
-target_instructions = 7
-candidate_instructions = 7
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:25:02+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionSquadSetup@@YGXPAUD3DXQUATERNION@@00PBU1@111@Z"
+name = "init_D3DXQuaternionSquadSetup_YGXPAUD3DXQUATERNION_00PBU1_111_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005edcfa".status_history]]
 old_status = "STUB"
@@ -638691,6 +638673,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x005edcfa".binding_history.replacement]
+
+[["GOLDTL.0x005edcfa".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #406 (17 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?c_D3DXQuaternionSquad@@YGPAUD3DXQUATERNION@@PAU1@PBU1@111M@Z at 0x5edca3 (section #404) and before _D3DXQuaternionSquadSetup@28 at 0x5edd0b (section #408), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:25:02.343091+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005edcfa".binding_history.previous]
+size = 17
+
+["GOLDTL.0x005edcfa".binding_history.previous.verification]
+source_hash = "6abcaad02840e620c71f93152bf64bf87e3d002f0c20e4b980ca21ccfece4d87"
+reference_hash = "3551d51ec1fec94907c6da19de0d213ab5ee081b25f9a75191bd0dd35f19a8e1"
+reference_size = "23"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5edcfa"
+context_hash = ""
+defines = "[]"
+input_hash = "17d53338b5007f5bfc99b0b675728d3b2cbba1b88c8ef2e10cb12f92016f625f"
+aligned_pairs = 7
+target_instructions = 7
+candidate_instructions = 7
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x005edcfa".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionSquadSetup@@YGXPAUD3DXQUATERNION@@00PBU1@111@Z"
+name = "init_D3DXQuaternionSquadSetup_YGXPAUD3DXQUATERNION_00PBU1_111_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005edf4a"]
 size = 6
 updated_by = "rehome"
@@ -665532,26 +665551,13 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-12-07T23:42:53.497971+00:00"
 updated_by = "test"
 ["GOLDTL.0x005f178d"]
-size = 1537
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:20:34+00:00"
-
-["GOLDTL.0x005f178d".verification]
-source_hash = "078fbd3d72918ef81626a72905a94bbc0048afa8ac5491b06f6dec4189660ef4"
-reference_hash = "0afe9ca847bab37bc7b61b992831bf5f720409dfe9e967d22a3f494ec957ca1e"
-reference_size = "457"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5f178d"
-context_hash = ""
-defines = "[]"
-input_hash = "4b6d30166c5706aafb09df655e2ddfe38984450883ccb08aabf7c3301197e76e"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+size = 457
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:54+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?AllocateVSplitRecords@?$GXSimplifyMesh@I$0A@$0?0@@AAEJXZ"
+name = "AllocateVSplitRecords_GXSimplifyMesh_I_0A_0_0_AAEJXZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005f178d".binding_history]]
 action = "retire"
@@ -665586,6 +665592,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005f178d".binding_history.replacement]
+
+[["GOLDTL.0x005f178d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #309 (457 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GenerateWedgeList@?$GXSimplifyMesh@I$0A@$0?0@@AAEJXZ at 0x5f16f7 (section #307) and before ?SetupWeightInfo@?$GXSimplifyMesh@I$0A@$0?0@@AAEJQAU_D3DXATTRIBUTEWEIGHTS@@PBM1KPAE@Z at 0x5f1956 (section #311), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:32:54.103638+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f178d".binding_history.previous]
+size = 457
+
+["GOLDTL.0x005f178d".binding_history.previous.verification]
+source_hash = "078fbd3d72918ef81626a72905a94bbc0048afa8ac5491b06f6dec4189660ef4"
+reference_hash = "0afe9ca847bab37bc7b61b992831bf5f720409dfe9e967d22a3f494ec957ca1e"
+reference_size = "457"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5f178d"
+context_hash = ""
+defines = "[]"
+input_hash = "4b6d30166c5706aafb09df655e2ddfe38984450883ccb08aabf7c3301197e76e"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005f178d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?AllocateVSplitRecords@?$GXSimplifyMesh@I$0A@$0?0@@AAEJXZ"
+name = "AllocateVSplitRecords_GXSimplifyMesh_I_0A_0_0_AAEJXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005f1e3c"]
 size = 458
 updated_by = "rehome"
@@ -906081,8 +906119,12 @@ name = "KD3DXVECTOR2_QBE_AU0_M_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005eb22b"]
 size = 3
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T02:48:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:22:05+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXQUATERNION@@QAE@XZ"
+name = "_0D3DXQUATERNION_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eb22b".binding_history]]
 action = "retire"
@@ -906098,6 +906140,21 @@ name = "fcn_005eb22b"
 kind = "FUNCTION"
 
 ["GOLDTL.0x005eb22b".binding_history.replacement]
+
+[["GOLDTL.0x005eb22b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #102 (3 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after _D3DXVec3TransformCoord@12 at 0x5eb225 (section #100) and before ??0D3DXPLANE@@QAE@XZ at 0x5eb22e (section #104), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:22:05.715424+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb22b".binding_history.previous]
+size = 3
+
+["GOLDTL.0x005eb22b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXQUATERNION@@QAE@XZ"
+name = "_0D3DXQUATERNION_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x00628e32"]
 size = 111
 updated_by = "rehome"
@@ -906191,9 +906248,13 @@ symbol = "?c_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
 name = "c_D3DXMatrixTranslation_YGPAUD3DXMATRIX_PAU1_MMM_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005ed7fe"]
-size = 168
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:16:07+00:00"
+size = 150
+updated_by = "rehome"
+updated_at = "2026-12-17T09:24:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXQuaternionMultiply@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1@Z"
+name = "c_D3DXQuaternionMultiply_YGPAUD3DXQUATERNION_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005ed7fe".binding_history]]
 action = "retire"
@@ -906209,6 +906270,21 @@ name = "fcn_005ed7fe"
 kind = "FUNCTION"
 
 ["GOLDTL.0x005ed7fe".binding_history.replacement]
+
+[["GOLDTL.0x005ed7fe".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #367 (150 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after _D3DXQuaternionMultiply@12 at 0x5ed7f8 (section #365) and before ?init_D3DXQuaternionNormalize@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z at 0x5ed894 (section #369), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:24:39.377824+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed7fe".binding_history.previous]
+size = 150
+
+["GOLDTL.0x005ed7fe".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXQuaternionMultiply@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1@Z"
+name = "c_D3DXQuaternionMultiply_YGPAUD3DXQUATERNION_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00660606"]
 size = 180
 updated_by = "rehome"
@@ -916280,12 +916356,13 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-12T00:55:30+00:00"
 ["GOLDTL.0x005ebbbf"]
-updated_by = "rename"
-updated_at = "2026-11-21T13:05:20+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
 file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "?c_D3DXMatrixTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@@Z"
 symbol = "?c_D3DXMatrixTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@@Z"
+size = 128
 
 [["GOLDTL.0x005ebbbf".binding_history]]
 action = "rebind"
@@ -916324,12 +916401,13 @@ kind = "LIBRARY"
 name = "fcn_005edf88"
 symbol = "_fcn_005edf88"
 ["GOLDTL.0x005f0e6f"]
-updated_by = "rename"
-updated_at = "2026-12-02T03:03:08+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
 file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "D3DXUnlockMeshAuxiliaryBuffer"
 symbol = "_D3DXUnlockMeshAuxiliaryBuffer"
+size = 65
 
 [["GOLDTL.0x005f0e6f".binding_history]]
 action = "rebind"
@@ -927995,29 +928073,11 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x005efd86"]
 size = 3
 updated_by = "rehome"
-updated_at = "2026-11-21T20:06:44+00:00"
-
-["GOLDTL.0x005efd86".verification]
-source_hash = "e44e67876b6e43bdf256c9a13ca1576b27b94ea089a5d704efc546a748a0b6a5"
-reference_hash = "58367ffa2a0179375018fa0f5c26da24391e42ebe0ed8fdda35a21fc7bdc396f"
-reference_size = "3"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5efd86"
-context_hash = ""
-defines = "[]"
-input_hash = "5b9a55f0ff45380a4fec1b6984ca5f9a141c1a6fd470e06aa156ba0db8cd12ac"
-aligned_pairs = 2
-target_instructions = 2
-candidate_instructions = 2
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:27:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0CQuadric@@QAE@XZ"
+name = "_0CQuadric_QAE_XZ"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005efd86".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -928081,6 +928141,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x005efd86".binding_history.replacement]
+
+[["GOLDTL.0x005efd86".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #52 (3 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GreedyTSP@@YAJPAUSBoneCombinationNode@@PAPAU1@PAK2@Z at 0x5efc70 (section #50) and before ??1CQuadric@@QAE@XZ at 0x5efd89 (section #54), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:27:06.411137+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005efd86".binding_history.previous]
+size = 3
+
+["GOLDTL.0x005efd86".binding_history.previous.verification]
+source_hash = "e44e67876b6e43bdf256c9a13ca1576b27b94ea089a5d704efc546a748a0b6a5"
+reference_hash = "58367ffa2a0179375018fa0f5c26da24391e42ebe0ed8fdda35a21fc7bdc396f"
+reference_size = "3"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5efd86"
+context_hash = ""
+defines = "[]"
+input_hash = "5b9a55f0ff45380a4fec1b6984ca5f9a141c1a6fd470e06aa156ba0db8cd12ac"
+aligned_pairs = 2
+target_instructions = 2
+candidate_instructions = 2
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x005efd86".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0CQuadric@@QAE@XZ"
+name = "_0CQuadric_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x00499db0"]
 size = 6
 file = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
@@ -934069,29 +934166,11 @@ kind = "LIBRARY"
 ["GOLDTL.0x005ec938"]
 size = 6
 updated_by = "rehome"
-updated_at = "2026-11-21T20:06:33+00:00"
-
-["GOLDTL.0x005ec938".verification]
-source_hash = "4b61a42abcb78ff512fe6216b78a4e98d6877628c5f547e58fd749e82f8dc181"
-reference_hash = "e374041881d57101c549335e89a03b30f45bc1c142244877721ee78688fb15bc"
-reference_size = "6"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5ec938"
-context_hash = ""
-defines = "[]"
-input_hash = "993642a5a0f16651bf74a721eef7508cc3fb1c08ab98f58cacb5a4116b0e2d11"
-aligned_pairs = 1
-target_instructions = 1
-candidate_instructions = 1
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:23:48+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixAffineTransformation@20"
+name = "D3DXMatrixAffineTransformation"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005ec938".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -934143,6 +934222,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x005ec938".binding_history.replacement]
+
+[["GOLDTL.0x005ec938".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #276 (6 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?D3DXVec3LengthSq@@YAMPBUD3DXVECTOR3@@@Z at 0x5ec915 (section #274), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:48.121552+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec938".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005ec938".binding_history.previous.verification]
+source_hash = "4b61a42abcb78ff512fe6216b78a4e98d6877628c5f547e58fd749e82f8dc181"
+reference_hash = "e374041881d57101c549335e89a03b30f45bc1c142244877721ee78688fb15bc"
+reference_size = "6"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5ec938"
+context_hash = ""
+defines = "[]"
+input_hash = "993642a5a0f16651bf74a721eef7508cc3fb1c08ab98f58cacb5a4116b0e2d11"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x005ec938".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixAffineTransformation@20"
+name = "D3DXMatrixAffineTransformation"
+kind = "LIBRARY"
 ["GOLDTL.0x0061871f"]
 size = 171
 updated_by = "rehome"
@@ -937524,36 +937640,18 @@ status = "EXACT"
 measured_at = "2026-12-12T00:55:30+00:00"
 ["GOLDTL.0x005eaae0"]
 updated_by = "rehome"
-updated_at = "2026-12-15T01:20:29+00:00"
+updated_at = "2026-12-17T09:25:47+00:00"
 size = 5
+file = "src/library_mss32.h"
+symbol = "_MSS_cleanup"
+name = "MSS_cleanup"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eaae0".status_history]]
 old_status = "MISSING_SIZE"
 new_status = "RELOC"
 changed_at = "2026-11-02T08:54:20.004182+00:00"
 updated_by = "test"
-
-["GOLDTL.0x005eaae0".verification]
-source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
-reference_hash = "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859"
-reference_size = "5"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eaae0"
-context_hash = ""
-defines = "(none)"
-input_hash = "c7673ade23bed5e6a0d482d21c7ef8d41f144324a02ae670cda0a56fb986b9da"
-aligned_pairs = 1
-target_instructions = 1
-candidate_instructions = 1
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-12-12T00:55:30+00:00"
 
 [["GOLDTL.0x005eaae0".binding_history]]
 action = "retire"
@@ -937593,6 +937691,43 @@ status = "RELOC"
 measured_at = "2026-12-12T00:55:30+00:00"
 
 ["GOLDTL.0x005eaae0".binding_history.replacement]
+
+[["GOLDTL.0x005eaae0".binding_history]]
+action = "rebind"
+reason = "mss32.lib (MSS 6.1c) cleanup.obj second .text COMDAT, the static _MSS_cleanup: 16-byte body jmp _AIL_shutdown@0 plus 11 NOP fill; native 0x5eaae0 is jmp 0x5eaaf0 (the _AIL_shutdown@0 import thunk) followed by 11 NOPs to 0x5eaaf0, and _MSS_auto_cleanup at 0x5eaad0 (cleanup.obj first COMDAT) pushes 0x5eaae0 as its atexit handler. Not game code."
+changed_at = "2026-12-17T09:25:47.387242+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaae0".binding_history.previous]
+size = 5
+
+["GOLDTL.0x005eaae0".binding_history.previous.verification]
+source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
+reference_hash = "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859"
+reference_size = "5"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eaae0"
+context_hash = ""
+defines = "(none)"
+input_hash = "c7673ade23bed5e6a0d482d21c7ef8d41f144324a02ae670cda0a56fb986b9da"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:55:30+00:00"
+
+["GOLDTL.0x005eaae0".binding_history.replacement]
+file = "src/library_mss32.h"
+symbol = "_MSS_cleanup"
+name = "MSS_cleanup"
+kind = "LIBRARY"
 ["GOLD.0x004cca10"]
 file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExCutsceneReady.c"
 name = "cm_ExCutsceneReady"
@@ -938693,9 +938828,27 @@ status = "EXACT"
 measured_at = "2026-12-12T00:55:29+00:00"
 ["GOLDTL.0x005efd89"]
 size = 1
-updated_by = "fix-sizes"
-updated_at = "2026-11-12T14:24:38+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:27:15+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1CQuadric@@QAE@XZ"
+name = "_1CQuadric_QAE_XZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005efd89".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #54 (1 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0CQuadric@@QAE@XZ at 0x5efd86 (section #52), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:27:15.092450+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005efd89".binding_history.previous]
+size = 1
+
+["GOLDTL.0x005efd89".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1CQuadric@@QAE@XZ"
+name = "_1CQuadric_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005fc0f4"]
 size = 24
 updated_by = "fix-sizes"
@@ -941378,10 +941531,28 @@ updated_by = "fix-sizes"
 updated_at = "2026-11-21T08:40:54+00:00"
 
 ["GOLDTL.0x005eac49"]
-size = 37
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:10:55+00:00"
+size = 19
+updated_by = "rehome"
+updated_at = "2026-12-17T09:21:35+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sincosf@@YAXMPAM0@Z"
+name = "sincosf_YAXMPAM0_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eac49".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #8 (19 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?WithinEpsilon@@YAHMM@Z at 0x5eac1c (section #4) and before ?init_D3DXVec2Normalize@@YGPAUD3DXVECTOR2@@PAU1@PBU1@@Z at 0x5eac5c (section #10), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:21:35.810648+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eac49".binding_history.previous]
+size = 19
+
+["GOLDTL.0x005eac49".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sincosf@@YAXMPAM0@Z"
+name = "sincosf_YAXMPAM0_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005eb2cd"]
 size = 23
 updated_by = "rehome"
@@ -941523,10 +941694,28 @@ symbol = "??GD3DXVECTOR3@@QBE?AU0@ABU0@@Z"
 name = "GD3DXVECTOR3_QBE_AU0_ABU0_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005ec235"]
-size = 85
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:13:09+00:00"
+size = 39
+updated_by = "rehome"
+updated_at = "2026-12-17T09:22:37+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXQUATERNION@@QAEAAU0@M@Z"
+name = "_0D3DXQUATERNION_QAEAAU0_M_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec235".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #204 (39 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?c_D3DXMatrixInverse@@YGPAUD3DXMATRIX@@PAU1@PAMPBU1@@Z at 0x5ebea8 (section #202) and before ??GD3DXQUATERNION@@QBE?AU0@XZ at 0x5ec25c (section #206), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:22:37.183507+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec235".binding_history.previous]
+size = 39
+
+["GOLDTL.0x005ec235".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??_0D3DXQUATERNION@@QAEAAU0@M@Z"
+name = "_0D3DXQUATERNION_QAEAAU0_M_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005ec366"]
 size = 92
 updated_by = "rehome"
@@ -941613,15 +941802,51 @@ symbol = "?D3DXMatrixIdentity@@YAPAUD3DXMATRIX@@PAU1@@Z"
 name = "D3DXMatrixIdentity_YAPAUD3DXMATRIX_PAU1_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005ed1fe"]
-size = 74
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:15:06+00:00"
+size = 37
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:56+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?D3DXQuaternionConjugate@@YAPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "D3DXQuaternionConjugate_YAPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed1fe".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #314 (37 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after _D3DXMatrixOrthoRH@20 at 0x5ed18c (section #312) and before ?D3DXPlaneDot@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR4@@@Z at 0x5ed223 (section #316), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:56.736552+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed1fe".binding_history.previous]
+size = 37
+
+["GOLDTL.0x005ed1fe".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?D3DXQuaternionConjugate@@YAPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "D3DXQuaternionConjugate_YAPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005ed2bc"]
-size = 61
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:15:20+00:00"
+size = 32
+updated_by = "rehome"
+updated_at = "2026-12-17T09:24:12+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?D3DXPlaneDotCoord@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR3@@@Z"
+name = "D3DXPlaneDotCoord_YAMPBUD3DXPLANE_PBUD3DXVECTOR3_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed2bc".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #320 (32 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after _D3DXMatrixOrthoLH@20 at 0x5ed248 (section #318) and before ?D3DXPlaneDotNormal@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR3@@@Z at 0x5ed2dc (section #322), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:24:12.336668+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed2bc".binding_history.previous]
+size = 32
+
+["GOLDTL.0x005ed2bc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?D3DXPlaneDotCoord@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR3@@@Z"
+name = "D3DXPlaneDotCoord_YAMPBUD3DXPLANE_PBUD3DXVECTOR3_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005edb66"]
 size = 36
 updated_by = "rehome"
@@ -941669,10 +941894,28 @@ symbol = "?c_D3DXQuaternionSquadSetup@@YGXPAUD3DXQUATERNION@@00PBU1@111@Z"
 name = "c_D3DXQuaternionSquadSetup_YGXPAUD3DXQUATERNION_00PBU1_111_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005efb24"]
-size = 55
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:17:44+00:00"
+size = 24
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:37+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0CPMSharedData@@QAE@XZ"
+name = "_0CPMSharedData_QAE_XZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005efb24".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #21 (24 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0D3DXVECTOR3@@QAE@XZ at 0x5efb21 (section #17) and before ?AddRef@CPMSharedData@@UAGKXZ at 0x5efb3c (section #24), with 1 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:30:37.232459+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005efb24".binding_history.previous]
+size = 24
+
+["GOLDTL.0x005efb24".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0CPMSharedData@@QAE@XZ"
+name = "_0CPMSharedData_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005efb5b"]
 size = 16
 updated_by = "rehome"
@@ -941789,10 +942032,28 @@ symbol = "?D3DXVec3Length@@YAMPBUD3DXVECTOR3@@@Z"
 name = "D3DXVec3Length_YAMPBUD3DXVECTOR3_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005f0f67"]
-size = 23
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:19:51+00:00"
+size = 20
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:34+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?IGetPointIndex@?$CFaceListIter@I$0A@$0?0@@QBEIXZ"
+name = "IGetPointIndex_CFaceListIter_I_0A_0_0_QBEIXZ"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f0f67".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #267 (20 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?BEndOfList@?$CFaceListIter@I$0A@$0?0@@QAE_NXZ at 0x5f0f5d (section #265) and before ??0?$NeighborInfo@G@@QAE@XZ at 0x5f0f7b (section #269), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:32:34.277455+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0f67".binding_history.previous]
+size = 20
+
+["GOLDTL.0x005f0f67".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?IGetPointIndex@?$CFaceListIter@I$0A@$0?0@@QBEIXZ"
+name = "IGetPointIndex_CFaceListIter_I_0A_0_0_QBEIXZ"
+kind = "LIBRARY"
 ["GOLDTL.0x005f0faf"]
 size = 20
 updated_by = "rehome"
@@ -941817,15 +942078,51 @@ symbol = "?IGetPointIndex@?$CFaceListIter@G$00$0PPPP@@@QBEGXZ"
 name = "IGetPointIndex_CFaceListIter_G_00_0PPPP_QBEGXZ"
 kind = "LIBRARY"
 ["GOLDTL.0x005f2570"]
-size = 38
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:20:54+00:00"
+size = 25
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:14+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0?$CEdgeInfo@I@@QAE@IIMAAUD3DXVECTOR3@@@Z"
+name = "_0_CEdgeInfo_I_QAE_IIMAAUD3DXVECTOR3_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f2570".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #338 (25 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0?$CEdgeInfo@I@@QAE@XZ at 0x5f256d (section #336) and before ?SetHeapIndex@?$CEdgeInfo@I@@QAEXI@Z at 0x5f2589 (section #340), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:14.516150+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f2570".binding_history.previous]
+size = 25
+
+["GOLDTL.0x005f2570".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0?$CEdgeInfo@I@@QAE@IIMAAUD3DXVECTOR3@@@Z"
+name = "_0_CEdgeInfo_I_QAE_IIMAAUD3DXVECTOR3_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005f2596"]
-size = 38
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:21:00+00:00"
+size = 29
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0?$CEdgeInfo@G@@QAE@GGMAAUD3DXVECTOR3@@@Z"
+name = "_0_CEdgeInfo_G_QAE_GGMAAUD3DXVECTOR3_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f2596".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #344 (29 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0?$CEdgeInfo@G@@QAE@XZ at 0x5f2593 (section #342) and before ?SetHeapIndex@?$CEdgeInfo@G@@QAEXI@Z at 0x5f25b3 (section #346), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:39.440688+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f2596".binding_history.previous]
+size = 29
+
+["GOLDTL.0x005f2596".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0?$CEdgeInfo@G@@QAE@GGMAAUD3DXVECTOR3@@@Z"
+name = "_0_CEdgeInfo_G_QAE_GGMAAUD3DXVECTOR3_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005f37b3"]
 size = 19
 updated_by = "rehome"
@@ -941850,10 +942147,28 @@ symbol = "?BProcessed@?$CMeshStatus@I$0A@$0?0@@QBEEI@Z"
 name = "BProcessed_CMeshStatus_I_0A_0_0_QBEEI_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005f3835"]
-size = 52
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:21:27+00:00"
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?PwGetNeighbors@?$CMeshStatus@G$00$0PPPP@@@QAEPAGG@Z"
+name = "PwGetNeighbors_CMeshStatus_G_00_0PPPP_QAEPAGG_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f3835".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #440 (17 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?IFindInitialFace@?$CMeshStatus@G$00$0PPPP@@@QAEGXZ at 0x5f380c (section #438) and before ??1?$CIndexQueue@I$0?0@@QAE@XZ at 0x5f3846 (section #442), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:55.986646+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f3835".binding_history.previous]
+size = 17
+
+["GOLDTL.0x005f3835".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?PwGetNeighbors@?$CMeshStatus@G$00$0PPPP@@@QAEPAGG@Z"
+name = "PwGetNeighbors_CMeshStatus_G_00_0PPPP_QAEPAGG_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005f3a80"]
 size = 21
 updated_by = "rehome"
@@ -941878,10 +942193,28 @@ symbol = "?CUnprocessedNeighbors@?$CMeshStatus@I$0A@$0?0@@QBEII@Z"
 name = "CUnprocessedNeighbors_CMeshStatus_I_0A_0_0_QBEII_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005f3a95"]
-size = 56
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T13:21:54+00:00"
+size = 26
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:27+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CUnprocessedNeighbors@?$CMeshStatus@G$00$0PPPP@@@QBEGG@Z"
+name = "CUnprocessedNeighbors_CMeshStatus_G_00_0PPPP_QBEGG_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f3a95".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #472 (26 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?CUnprocessedNeighbors@?$CMeshStatus@I$0A@$0?0@@QBEII@Z at 0x5f3a80 (section #470) and before ?CcwFaceCorner@?$GXTri3Mesh@I$0A@$0?0@@AAE?AUSFaceCorner@@AAU2@@Z at 0x5f3aaf (section #474), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:34:27.152716+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f3a95".binding_history.previous]
+size = 26
+
+["GOLDTL.0x005f3a95".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CUnprocessedNeighbors@?$CMeshStatus@G$00$0PPPP@@@QBEGG@Z"
+name = "CUnprocessedNeighbors_CMeshStatus_G_00_0PPPP_QBEGG_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005f3ace"]
 size = 74
 updated_by = "rehome"
@@ -1137038,9 +1137371,27 @@ updated_at = "2026-12-13T11:06:59+00:00"
 
 ["GOLDTL.0x005ec3c2"]
 size = 46
-updated_by = "fix-sizes"
-updated_at = "2026-12-15T03:18:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:32+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "init_D3DXMatrixTranslation_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec3c2".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #222 (46 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z at 0x5ec366 (section #220), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:32.130067+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec3c2".binding_history.previous]
+size = 46
+
+["GOLDTL.0x005ec3c2".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixTranslation@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "init_D3DXMatrixTranslation_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005ec3f0"]
 size = 32
 updated_by = "rehome"
@@ -1137121,9 +1137472,27 @@ name = "GD3DXPLANE_QBE_AU0_XZ"
 kind = "LIBRARY"
 ["GOLDTL.0x005ec497"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-15T03:18:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:40+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixRotationX@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "init_D3DXMatrixRotationX_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec497".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #232 (28 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??GD3DXPLANE@@QBE?AU0@XZ at 0x5ec472 (section #230) and before _D3DXMatrixRotationX@8 at 0x5ec4b3 (section #234), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:40.321398+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec497".binding_history.previous]
+size = 28
+
+["GOLDTL.0x005ec497".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixRotationX@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "init_D3DXMatrixRotationX_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ccd63"]
 size = 148
 file = "src/library_d3dx8.h"
@@ -1137910,3 +1138279,1086 @@ similarity = 100.0
 status = "RELOC"
 writer = "test"
 measured_at = "2026-12-17T02:50:08+00:00"
+
+["GOLDTL.0x005eac5c"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:21:43+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec2Normalize@@YGPAUD3DXVECTOR2@@PAU1@PBU1@@Z"
+name = "init_D3DXVec2Normalize_YGPAUD3DXVECTOR2_PAU1_PBU1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eac5c".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #10 (13 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?sincosf@@YAXMPAM0@Z at 0x5eac49 (section #8) and before _D3DXVec2Normalize@8 at 0x5eac69 (section #12), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:21:43.774181+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eac5c".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005eac5c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec2Normalize@@YGPAUD3DXVECTOR2@@PAU1@PBU1@@Z"
+name = "init_D3DXVec2Normalize_YGPAUD3DXVECTOR2_PAU1_PBU1_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005eac69"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T09:21:51+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec2Normalize@8"
+name = "D3DXVec2Normalize"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eac69".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #12 (6 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?init_D3DXVec2Normalize@@YGPAUD3DXVECTOR2@@PAU1@PBU1@@Z at 0x5eac5c (section #10), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:21:51.491361+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eac69".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005eac69".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec2Normalize@8"
+name = "D3DXVec2Normalize"
+kind = "LIBRARY"
+["GOLDTL.0x005ec25c"]
+size = 37
+updated_by = "rehome"
+updated_at = "2026-12-17T09:22:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXQUATERNION@@QBE?AU0@XZ"
+name = "GD3DXQUATERNION_QBE_AU0_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec25c".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #206 (37 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??_0D3DXQUATERNION@@QAEAAU0@M@Z at 0x5ec235 (section #204) and before ??HD3DXQUATERNION@@QBE?AU0@ABU0@@Z at 0x5ec281 (section #208), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:22:44.963138+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec25c".binding_history.previous]
+size = 37
+
+["GOLDTL.0x005ec25c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXQUATERNION@@QBE?AU0@XZ"
+name = "GD3DXQUATERNION_QBE_AU0_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x005ec281"]
+size = 44
+updated_by = "rehome"
+updated_at = "2026-12-17T09:22:52+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??HD3DXQUATERNION@@QBE?AU0@ABU0@@Z"
+name = "HD3DXQUATERNION_QBE_AU0_ABU0_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec281".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #208 (44 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??GD3DXQUATERNION@@QBE?AU0@XZ at 0x5ec25c (section #206) and before ??GD3DXQUATERNION@@QBE?AU0@ABU0@@Z at 0x5ec2ad (section #210), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:22:52.666744+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec281".binding_history.previous]
+size = 44
+
+["GOLDTL.0x005ec281".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??HD3DXQUATERNION@@QBE?AU0@ABU0@@Z"
+name = "HD3DXQUATERNION_QBE_AU0_ABU0_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ec2ad"]
+size = 44
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:00+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXQUATERNION@@QBE?AU0@ABU0@@Z"
+name = "GD3DXQUATERNION_QBE_AU0_ABU0_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec2ad".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #210 (44 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??HD3DXQUATERNION@@QBE?AU0@ABU0@@Z at 0x5ec281 (section #208) and before ??DD3DXQUATERNION@@QBE?AU0@M@Z at 0x5ec2d9 (section #212), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:00.878810+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec2ad".binding_history.previous]
+size = 44
+
+["GOLDTL.0x005ec2ad".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??GD3DXQUATERNION@@QBE?AU0@ABU0@@Z"
+name = "GD3DXQUATERNION_QBE_AU0_ABU0_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ec2d9"]
+size = 44
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:19:05+00:00"
+
+["GOLDTL.0x005ec305"]
+size = 45
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:08+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??KD3DXQUATERNION@@QBE?AU0@M@Z"
+name = "KD3DXQUATERNION_QBE_AU0_M_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec305".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #214 (45 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??DD3DXQUATERNION@@QBE?AU0@M@Z at 0x5ec2d9 (section #212) and before ?init_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z at 0x5ec332 (section #216), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:08.707876+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec305".binding_history.previous]
+size = 45
+
+["GOLDTL.0x005ec305".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??KD3DXQUATERNION@@QBE?AU0@M@Z"
+name = "KD3DXQUATERNION_QBE_AU0_M_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ec332"]
+size = 46
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:16+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "init_D3DXMatrixScaling_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec332".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #216 (46 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??KD3DXQUATERNION@@QBE?AU0@M@Z at 0x5ec305 (section #214) and before _D3DXMatrixScaling@16 at 0x5ec360 (section #218), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:16.215050+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec332".binding_history.previous]
+size = 46
+
+["GOLDTL.0x005ec332".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z"
+name = "init_D3DXMatrixScaling_YGPAUD3DXMATRIX_PAU1_MMM_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ec360"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T09:23:23+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixScaling@16"
+name = "D3DXMatrixScaling"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec360".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #218 (6 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?init_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z at 0x5ec332 (section #216) and before ?c_D3DXMatrixScaling@@YGPAUD3DXMATRIX@@PAU1@MMM@Z at 0x5ec366 (section #220), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:23:23.821295+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec360".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005ec360".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixScaling@16"
+name = "D3DXMatrixScaling"
+kind = "LIBRARY"
+["GOLDTL.0x005ed223"]
+size = 37
+updated_by = "rehome"
+updated_at = "2026-12-17T09:24:04+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?D3DXPlaneDot@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR4@@@Z"
+name = "D3DXPlaneDot_YAMPBUD3DXPLANE_PBUD3DXVECTOR4_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed223".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #316 (37 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?D3DXQuaternionConjugate@@YAPAUD3DXQUATERNION@@PAU1@PBU1@@Z at 0x5ed1fe (section #314) and before _D3DXMatrixOrthoLH@20 at 0x5ed248 (section #318), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:24:04.470928+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed223".binding_history.previous]
+size = 37
+
+["GOLDTL.0x005ed223".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?D3DXPlaneDot@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR4@@@Z"
+name = "D3DXPlaneDot_YAMPBUD3DXPLANE_PBUD3DXVECTOR4_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ed2dc"]
+size = 29
+updated_by = "rehome"
+updated_at = "2026-12-17T09:24:19+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?D3DXPlaneDotNormal@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR3@@@Z"
+name = "D3DXPlaneDotNormal_YAMPBUD3DXPLANE_PBUD3DXVECTOR3_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed2dc".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #322 (29 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?D3DXPlaneDotCoord@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR3@@@Z at 0x5ed2bc (section #320), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:24:19.946521+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed2dc".binding_history.previous]
+size = 29
+
+["GOLDTL.0x005ed2dc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?D3DXPlaneDotNormal@@YAMPBUD3DXPLANE@@PBUD3DXVECTOR3@@@Z"
+name = "D3DXPlaneDotNormal_YAMPBUD3DXPLANE_PBUD3DXVECTOR3_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ed894"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:24:47+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionNormalize@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "init_D3DXQuaternionNormalize_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed894".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #369 (13 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?c_D3DXQuaternionMultiply@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1@Z at 0x5ed7fe (section #367) and before _D3DXQuaternionNormalize@8 at 0x5ed8a1 (section #371), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:24:47.187473+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed894".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005ed894".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionNormalize@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "init_D3DXQuaternionNormalize_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ed8a1"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T09:24:54+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXQuaternionNormalize@8"
+name = "D3DXQuaternionNormalize"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed8a1".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #371 (6 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?init_D3DXQuaternionNormalize@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z at 0x5ed894 (section #369), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:24:54.736232+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed8a1".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005ed8a1".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXQuaternionNormalize@8"
+name = "D3DXQuaternionNormalize"
+kind = "LIBRARY"
+["GOLDTL.0x005edd0b"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T09:25:10+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXQuaternionSquadSetup@28"
+name = "D3DXQuaternionSquadSetup"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005edd0b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #408 (6 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?init_D3DXQuaternionSquadSetup@@YGXPAUD3DXQUATERNION@@00PBU1@111@Z at 0x5edcfa (section #406), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:25:10.556996+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005edd0b".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005edd0b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXQuaternionSquadSetup@28"
+name = "D3DXQuaternionSquadSetup"
+kind = "LIBRARY"
+["GOLDTL.0x005edde4"]
+size = 164
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:19:05+00:00"
+
+["GOLDTL.0x005ede88"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:25:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXPlaneIntersectLine@@YGPAUD3DXVECTOR3@@PAU1@PBUD3DXPLANE@@PBU1@2@Z"
+name = "init_D3DXPlaneIntersectLine_YGPAUD3DXVECTOR3_PAU1_PBUD3DXPLANE_PBU1_2_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ede88".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #422 (13 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?c_D3DXPlaneNormalize@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z at 0x5edde4 (section #420) and before _D3DXPlaneIntersectLine@16 at 0x5ede95 (section #424), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:25:18.253211+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ede88".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005ede88".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXPlaneIntersectLine@@YGPAUD3DXVECTOR3@@PAU1@PBUD3DXPLANE@@PBU1@2@Z"
+name = "init_D3DXPlaneIntersectLine_YGPAUD3DXVECTOR3_PAU1_PBUD3DXPLANE_PBU1_2_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005ede95"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T09:25:25+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneIntersectLine@16"
+name = "D3DXPlaneIntersectLine"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ede95".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj .text section #424 (6 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?init_D3DXPlaneIntersectLine@@YGPAUD3DXVECTOR3@@PAU1@PBUD3DXPLANE@@PBU1@2@Z at 0x5ede88 (section #422) and before ?c_D3DXPlaneIntersectLine@@YGPAUD3DXVECTOR3@@PAU1@PBUD3DXPLANE@@PBU1@2@Z at 0x5ede9b (section #426), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:25:25.953610+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ede95".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005ede95".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneIntersectLine@16"
+name = "D3DXPlaneIntersectLine"
+kind = "LIBRARY"
+["GOLDTL.0x005eb218"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "init_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:21:58+00:00"
+
+["GOLDTL.0x005eb22e"]
+size = 3
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXPLANE@@QAE@XZ"
+name = "_0D3DXPLANE_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:22:12+00:00"
+
+["GOLDTL.0x005eb231"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "init_D3DXVec3TransformNormal_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:22:18+00:00"
+
+["GOLDTL.0x005eb23e"]
+size = 18
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXVECTOR2@@QAE@MM@Z"
+name = "_0D3DXVECTOR2_QAE_MM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:22:24+00:00"
+
+["GOLDTL.0x005eb250"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3TransformNormal@12"
+name = "D3DXVec3TransformNormal"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:22:30+00:00"
+
+["GOLDTL.0x005ed43f"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixShadow@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "init_D3DXMatrixShadow_YGPAUD3DXMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:24:26+00:00"
+
+["GOLDTL.0x005ed472"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXQuaternionToAxisAngle@12"
+name = "D3DXQuaternionToAxisAngle"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:24:32+00:00"
+
+["GOLDTL.0x005edf3d"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXPlaneFromPointNormal@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@1@Z"
+name = "init_D3DXPlaneFromPointNormal_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:25:32+00:00"
+
+["GOLDTL.0x005eab80"]
+size = 6
+file = "src/library_mss32.h"
+symbol = "_AIL_sample_pan@4"
+name = "AIL_sample_pan"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:25:55+00:00"
+
+["GOLDTL.0x005eac10"]
+size = 6
+file = "src/library_mss32.h"
+symbol = "_AIL_get_timer_highest_delay@0"
+name = "AIL_get_timer_highest_delay"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:26:01+00:00"
+
+["USER32.0x005ea9c0"]
+file = "src/library_user32.h"
+kind = "LIBRARY"
+name = "AdjustWindowRectEx"
+symbol = "AdjustWindowRectEx"
+
+["GOLDTL.0x005efb3c"]
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:46+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?AddRef@CPMSharedData@@UAGKXZ"
+name = "AddRef_CPMSharedData_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005efb3c".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #24 (17 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0CPMSharedData@@QAE@XZ at 0x5efb24 (section #21) and before ?READ_DWORD@@YAHAAPAE@Z at 0x5efb4d (section #26), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:30:46.443309+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005efb3c".binding_history.previous]
+size = 17
+
+["GOLDTL.0x005efb3c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?AddRef@CPMSharedData@@UAGKXZ"
+name = "AddRef_CPMSharedData_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005efb4d"]
+size = 14
+updated_by = "rehome"
+updated_at = "2026-12-17T09:30:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?READ_DWORD@@YAHAAPAE@Z"
+name = "READ_DWORD_YAHAAPAE_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005efb4d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #26 (14 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?AddRef@CPMSharedData@@UAGKXZ at 0x5efb3c (section #24) and before ??0CD3DXBitField256@@QAE@XZ at 0x5efb5b (section #28), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:30:55.725474+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005efb4d".binding_history.previous]
+size = 14
+
+["GOLDTL.0x005efb4d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?READ_DWORD@@YAHAAPAE@Z"
+name = "READ_DWORD_YAHAAPAE_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f0f7b"]
+size = 3
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0?$NeighborInfo@G@@QAE@XZ"
+name = "_0_NeighborInfo_G_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0f7b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #269 (3 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?IGetPointIndex@?$CFaceListIter@I$0A@$0?0@@QBEIXZ at 0x5f0f67 (section #267) and before ??0?$CFaceListIter@G$00$0PPPP@@@QAE@PAV?$GXTri3Mesh@G$00$0PPPP@@@@Z at 0x5f0f7e (section #271), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:32:44.493062+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0f7b".binding_history.previous]
+size = 3
+
+["GOLDTL.0x005f0f7b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0?$NeighborInfo@G@@QAE@XZ"
+name = "_0_NeighborInfo_G_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f1956"]
+size = 1081
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:05+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?SetupWeightInfo@?$GXSimplifyMesh@I$0A@$0?0@@AAEJQAU_D3DXATTRIBUTEWEIGHTS@@PBM1KPAE@Z"
+name = "SetupWeightInfo_GXSimplifyMesh_I_0A_0_0_AAEJQAU_D3DXATTRIBUTEWEIGHTS_PBM1KPAE_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f1956".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #311 (1081 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?AllocateVSplitRecords@?$GXSimplifyMesh@I$0A@$0?0@@AAEJXZ at 0x5f178d (section #309) and before ?GenerateWedgeList@?$GXSimplifyMesh@G$00$0PPPP@@@AAEJXZ at 0x5f1d8f (section #318), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:05.089350+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f1956".binding_history.previous]
+size = 1081
+
+["GOLDTL.0x005f1956".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?SetupWeightInfo@?$GXSimplifyMesh@I$0A@$0?0@@AAEJQAU_D3DXATTRIBUTEWEIGHTS@@PBM1KPAE@Z"
+name = "SetupWeightInfo_GXSimplifyMesh_I_0A_0_0_AAEJQAU_D3DXATTRIBUTEWEIGHTS_PBM1KPAE_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f2589"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:23+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?SetHeapIndex@?$CEdgeInfo@I@@QAEXI@Z"
+name = "SetHeapIndex_CEdgeInfo_I_QAEXI_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f2589".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #340 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0?$CEdgeInfo@I@@QAE@IIMAAUD3DXVECTOR3@@@Z at 0x5f2570 (section #338) and before ??0?$CEdgeInfo@G@@QAE@XZ at 0x5f2593 (section #342), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:23.553583+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f2589".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f2589".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?SetHeapIndex@?$CEdgeInfo@I@@QAEXI@Z"
+name = "SetHeapIndex_CEdgeInfo_I_QAEXI_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f2593"]
+size = 3
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:31+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0?$CEdgeInfo@G@@QAE@XZ"
+name = "_0_CEdgeInfo_G_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f2593".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #342 (3 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?SetHeapIndex@?$CEdgeInfo@I@@QAEXI@Z at 0x5f2589 (section #340) and before ??0?$CEdgeInfo@G@@QAE@GGMAAUD3DXVECTOR3@@@Z at 0x5f2596 (section #344), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:31.485824+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f2593".binding_history.previous]
+size = 3
+
+["GOLDTL.0x005f2593".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0?$CEdgeInfo@G@@QAE@XZ"
+name = "_0_CEdgeInfo_G_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f25b3"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:33:47+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?SetHeapIndex@?$CEdgeInfo@G@@QAEXI@Z"
+name = "SetHeapIndex_CEdgeInfo_G_QAEXI_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f25b3".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #346 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??0?$CEdgeInfo@G@@QAE@GGMAAUD3DXVECTOR3@@@Z at 0x5f2596 (section #344), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:33:47.896746+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f25b3".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f25b3".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?SetHeapIndex@?$CEdgeInfo@G@@QAEXI@Z"
+name = "SetHeapIndex_CEdgeInfo_G_QAEXI_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f3846"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:03+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1?$CIndexQueue@I$0?0@@QAE@XZ"
+name = "_1_CIndexQueue_I_0_0_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f3846".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #442 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?PwGetNeighbors@?$CMeshStatus@G$00$0PPPP@@@QAEPAGG@Z at 0x5f3835 (section #440) and before ??1?$CIndexQueue@G$0PPPP@@@QAE@XZ at 0x5f3850 (section #444), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:34:03.900891+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f3846".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f3846".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1?$CIndexQueue@I$0?0@@QAE@XZ"
+name = "_1_CIndexQueue_I_0_0_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f3850"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:11+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1?$CIndexQueue@G$0PPPP@@@QAE@XZ"
+name = "_1_CIndexQueue_G_0PPPP_QAE_XZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f3850".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #444 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??1?$CIndexQueue@I$0?0@@QAE@XZ at 0x5f3846 (section #442) and before ??0?$CIndexQueue@I$0?0@@QAE@I@Z at 0x5f385a (section #446), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:34:11.700360+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f3850".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f3850".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1?$CIndexQueue@G$0PPPP@@@QAE@XZ"
+name = "_1_CIndexQueue_G_0PPPP_QAE_XZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f385a"]
+size = 16
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:19+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0?$CIndexQueue@I$0?0@@QAE@I@Z"
+name = "_0_CIndexQueue_I_0_0_QAE_I_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f385a".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #446 (16 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ??1?$CIndexQueue@G$0PPPP@@@QAE@XZ at 0x5f3850 (section #444), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:34:19.462245+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f385a".binding_history.previous]
+size = 16
+
+["GOLDTL.0x005f385a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0?$CIndexQueue@I$0?0@@QAE@I@Z"
+name = "_0_CIndexQueue_I_0_0_QAE_I_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f3aaf"]
+size = 31
+updated_by = "rehome"
+updated_at = "2026-12-17T09:34:35+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CcwFaceCorner@?$GXTri3Mesh@I$0A@$0?0@@AAE?AUSFaceCorner@@AAU2@@Z"
+name = "CcwFaceCorner_GXTri3Mesh_I_0A_0_0_AAE_AUSFaceCorner_AAU2_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f3aaf".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #474 (31 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?CUnprocessedNeighbors@?$CMeshStatus@G$00$0PPPP@@@QBEGG@Z at 0x5f3a95 (section #472), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:34:35.365682+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f3aaf".binding_history.previous]
+size = 31
+
+["GOLDTL.0x005f3aaf".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CcwFaceCorner@?$GXTri3Mesh@I$0A@$0?0@@AAE?AUSFaceCorner@@AAU2@@Z"
+name = "CcwFaceCorner_GXTri3Mesh_I_0A_0_0_AAE_AUSFaceCorner_AAU2_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f076b"]
+size = 110
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:05+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@?$GXTri3Mesh@I$0A@$0?0@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_GXTri3Mesh_I_0A_0_0_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f076b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #146 (110 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it before ?GetNumFaces@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07d9 (section #148), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:31:05.203749+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f076b".binding_history.previous]
+size = 110
+
+["GOLDTL.0x005f076b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@?$GXTri3Mesh@I$0A@$0?0@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_GXTri3Mesh_I_0A_0_0_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f07d9"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:14+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetNumFaces@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetNumFaces_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f07d9".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #148 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?QueryInterface@?$GXTri3Mesh@I$0A@$0?0@@UAGJABU_GUID@@PAPAX@Z at 0x5f076b (section #146) and before ?GetNumVertices@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07e3 (section #150), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:31:14.659848+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f07d9".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f07d9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetNumFaces@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetNumFaces_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f07e3"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:24+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetNumVertices@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetNumVertices_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f07e3".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #150 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GetNumFaces@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07d9 (section #148) and before ?GetFVF@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07ed (section #152), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:31:24.136638+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f07e3".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f07e3".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetNumVertices@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetNumVertices_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f07ed"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:34+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetFVF@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetFVF_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f07ed".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #152 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GetNumVertices@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07e3 (section #150) and before ?GetOptions@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07f7 (section #154), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:31:34.825604+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f07ed".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f07ed".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetFVF@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetFVF_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f07f7"]
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:45+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetOptions@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetOptions_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f07f7".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #154 (10 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GetFVF@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07ed (section #152) and before ?CloneMesh@?$GXTri3Mesh@I$0A@$0?0@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z at 0x5f0801 (section #156), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:31:45.674589+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f07f7".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005f07f7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetOptions@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetOptions_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+["GOLDTL.0x005f0801"]
+size = 58
+updated_by = "rehome"
+updated_at = "2026-12-17T09:31:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?CloneMesh@?$GXTri3Mesh@I$0A@$0?0@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMesh_GXTri3Mesh_I_0A_0_0_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0801".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #156 (58 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GetOptions@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ at 0x5f07f7 (section #154) and before ?GetVertexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DVertexBuffer8@@@Z at 0x5f083b (section #158), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:31:55.281780+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0801".binding_history.previous]
+size = 58
+
+["GOLDTL.0x005f0801".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?CloneMesh@?$GXTri3Mesh@I$0A@$0?0@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMesh_GXTri3Mesh_I_0A_0_0_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f083b"]
+size = 38
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:03+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetVertexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DVertexBuffer8@@@Z"
+name = "GetVertexBuffer_GXTri3Mesh_I_0A_0_0_UAGJPAPAUIDirect3DVertexBuffer8_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f083b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #158 (38 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?CloneMesh@?$GXTri3Mesh@I$0A@$0?0@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z at 0x5f0801 (section #156) and before ?GetIndexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DIndexBuffer8@@@Z at 0x5f0861 (section #160), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:32:03.612988+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f083b".binding_history.previous]
+size = 38
+
+["GOLDTL.0x005f083b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetVertexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DVertexBuffer8@@@Z"
+name = "GetVertexBuffer_GXTri3Mesh_I_0A_0_0_UAGJPAPAUIDirect3DVertexBuffer8_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f0861"]
+size = 38
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:13+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetIndexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DIndexBuffer8@@@Z"
+name = "GetIndexBuffer_GXTri3Mesh_I_0A_0_0_UAGJPAPAUIDirect3DIndexBuffer8_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0861".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #160 (38 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GetVertexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DVertexBuffer8@@@Z at 0x5f083b (section #158) and before ?GetAttributeTable@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAU_D3DXATTRIBUTERANGE@@PAK@Z at 0x5f0887 (section #162), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:32:13.014925+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0861".binding_history.previous]
+size = 38
+
+["GOLDTL.0x005f0861".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetIndexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DIndexBuffer8@@@Z"
+name = "GetIndexBuffer_GXTri3Mesh_I_0A_0_0_UAGJPAPAUIDirect3DIndexBuffer8_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005f0887"]
+size = 64
+updated_by = "rehome"
+updated_at = "2026-12-17T09:32:23+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?GetAttributeTable@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAU_D3DXATTRIBUTERANGE@@PAK@Z"
+name = "GetAttributeTable_GXTri3Mesh_I_0A_0_0_UAGJPAU_D3DXATTRIBUTERANGE_PAK_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0887".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj .text section #162 (64 bytes): every fixed byte equal with relocations masked and g_D3DXFastTable slot operands equal to the object's addends; object order places it after ?GetIndexBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAPAUIDirect3DIndexBuffer8@@@Z at 0x5f0861 (section #160), with 0 skipped sections before it (.scratch/walk2.py)."
+changed_at = "2026-12-17T09:32:23.554189+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0887".binding_history.previous]
+size = 64
+
+["GOLDTL.0x005f0887".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?GetAttributeTable@?$GXTri3Mesh@I$0A@$0?0@@UAGJPAU_D3DXATTRIBUTERANGE@@PAK@Z"
+name = "GetAttributeTable_GXTri3Mesh_I_0A_0_0_UAGJPAU_D3DXATTRIBUTERANGE_PAK_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb111"]
+size = 124
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eb47c"]
+size = 59
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eb730"]
+size = 183
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eb7e7"]
+size = 178
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eb899"]
+size = 215
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eb976"]
+size = 585
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ebc3f"]
+size = 611
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ec4b9"]
+size = 156
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ec555"]
+size = 157
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ec5f2"]
+size = 162
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ec694"]
+size = 271
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ec7a9"]
+size = 295
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ed478"]
+size = 176
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ed528"]
+size = 346
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ed682"]
+size = 144
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ed712"]
+size = 236
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005ed973"]
+size = 193
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eda3a"]
+size = 139
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005edd46"]
+size = 152
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005edf9b"]
+size = 175
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005f030a"]
+size = 79
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005f0dd6"]
+size = 112
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005f38d8"]
+size = 52
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005f3bbe"]
+size = 73
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005f6677"]
+size = 735
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005f76f7"]
+size = 313
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005fbcbe"]
+size = 219
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:39:11+00:00"
+
+["GOLDTL.0x005eb337"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec4Cross@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z"
+name = "init_D3DXVec4Cross_YGPAUD3DXVECTOR4_PAU1_PBU1_11_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:39:57+00:00"
+
+["GOLDTL.0x005eb363"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec4Cross@16"
+name = "D3DXVec4Cross"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:40:03+00:00"
+
+["GOLDTL.0x005eca24"]
+size = 29
+file = "src/library_d3dx8.h"
+symbol = "?D3DXVec3Dot@@YAMPBUD3DXVECTOR3@@0@Z"
+name = "D3DXVec3Dot_YAMPBUD3DXVECTOR3_0_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:40:09+00:00"
+
+["GOLDTL.0x005f0061"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?CmpFunc@@YAHPBX0@Z"
+name = "CmpFunc_YAHPBX0_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:40:16+00:00"

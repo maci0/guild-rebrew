@@ -44,6 +44,7 @@
 // USER32 0x005ea9ae n/a ValidateRect
 // USER32 0x005ea9b4 n/a PostQuitMessage
 // USER32 0x005ea9ba n/a SystemParametersInfoA
+// USER32 0x005ea9c0 n/a AdjustWindowRectEx
 // USER32 0x005ea9c6 n/a GetWindowLongA
 // USER32 0x005ea9cc n/a MoveWindow
 // USER32 0x005ea9d2 n/a SetFocus

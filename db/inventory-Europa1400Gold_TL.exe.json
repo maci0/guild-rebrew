@@ -103721,7 +103721,7 @@
   },
   {
     "va": 6204489,
-    "size": 37,
+    "size": 19,
     "name": "fcn.005eac49",
     "extent_history": [
       {
@@ -103730,6 +103730,41 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 37,
+        "new_size": 19,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6204508,
+    "size": 13,
+    "name": "fcn.005eac5c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6204521,
+    "size": 6,
+    "name": "fcn.005eac69",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
@@ -104100,7 +104135,7 @@
   },
   {
     "va": 6205713,
-    "size": 123,
+    "size": 124,
     "name": "fcn.005eb111",
     "extent_history": [
       {
@@ -104109,6 +104144,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 123,
+        "new_size": 124,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -104372,6 +104414,20 @@
     ]
   },
   {
+    "va": 6206263,
+    "size": 13,
+    "name": "fcn.005eb337",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Unclaimed code between D3DX8 library functions in GoldTL's d3dx8.lib band, decoded as complete functions: 0x5eb337 push 1 / call / jmp dword ptr [0x6ad678] (13, the init_ dispatch-stub pattern), 0x5eb363 jmp dword ptr [0x6ad678] (6, the FastTable trampoline pattern), 0x5eca24 load two args, x87 dot product, ret (29), 0x5f0061 load two args, subtract, ret (13). Each ends where the next inventory function starts. Identities are recorded separately with rebrew library adopt.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:23.409103+00:00"
+      }
+    ]
+  },
+  {
     "va": 6206276,
     "size": 31,
     "name": "fcn.005eb344",
@@ -104389,6 +104445,20 @@
         "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-12-15T03:18:54.269679+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206307,
+    "size": 6,
+    "name": "fcn.005eb363",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Unclaimed code between D3DX8 library functions in GoldTL's d3dx8.lib band, decoded as complete functions: 0x5eb337 push 1 / call / jmp dword ptr [0x6ad678] (13, the init_ dispatch-stub pattern), 0x5eb363 jmp dword ptr [0x6ad678] (6, the FastTable trampoline pattern), 0x5eca24 load two args, x87 dot product, ret (29), 0x5f0061 load two args, subtract, ret (13). Each ends where the next inventory function starts. Identities are recorded separately with rebrew library adopt.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:23.409103+00:00"
       }
     ]
   },
@@ -104422,7 +104492,7 @@
   },
   {
     "va": 6206588,
-    "size": 58,
+    "size": 59,
     "name": "fcn.005eb47c",
     "extent_history": [
       {
@@ -104431,6 +104501,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 58,
+        "new_size": 59,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -104461,7 +104538,7 @@
   },
   {
     "va": 6207280,
-    "size": 182,
+    "size": 183,
     "name": "fcn.005eb730",
     "extent_history": [
       {
@@ -104470,12 +104547,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 182,
+        "new_size": 183,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6207463,
-    "size": 177,
+    "size": 178,
     "name": "fcn.005eb7e7",
     "extent_history": [
       {
@@ -104484,12 +104568,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 177,
+        "new_size": 178,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6207641,
-    "size": 214,
+    "size": 215,
     "name": "fcn.005eb899",
     "extent_history": [
       {
@@ -104498,6 +104589,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 214,
+        "new_size": 215,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -104517,7 +104615,7 @@
   },
   {
     "va": 6207862,
-    "size": 584,
+    "size": 585,
     "name": "fcn.005eb976",
     "extent_history": [
       {
@@ -104533,12 +104631,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 584,
+        "new_size": 585,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6208447,
-    "size": 127,
+    "size": 128,
     "name": "fcn.005ebbbf",
     "extent_history": [
       {
@@ -104547,12 +104652,19 @@
         "reason": "Reviewed native boundary repair in the declared static D3DX8 band (target external_ranges 0x5e0000-0x64ffff): status --json reports each listed range as NO_FUNCTION (bytes in no metadata-backed span) and capstone decodes the range start as code or data. Each container row below over-extends over that range, and the range ends at the following inventory start. Trim the container at the new boundary and admit the measured range as its own inventory entry so the band is fully tiled. These are library-band accounting extents, not reconstructed game functions.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T07:05:06.783977+00:00"
+      },
+      {
+        "old_size": 127,
+        "new_size": 128,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6208575,
-    "size": 610,
+    "size": 611,
     "name": "fcn.005ebc3f",
     "extent_history": [
       {
@@ -104561,6 +104673,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 610,
+        "new_size": 611,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -104600,84 +104719,8 @@
     ]
   },
   {
-    "va": 6210186,
-    "size": 220,
-    "name": "fcn.005ec28a",
-    "extent_history": [
-      {
-        "old_size": null,
-        "new_size": 79,
-        "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:00.367157+00:00"
-      },
-      {
-        "old_size": 79,
-        "new_size": 390,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.687359+00:00",
-        "merged": {
-          "va": 6210265,
-          "size": 311,
-          "name": "fcn.005ec2d9",
-          "extent_history": []
-        }
-      },
-      {
-        "old_size": 390,
-        "new_size": 396,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.687421+00:00",
-        "merged": {
-          "va": 6210576,
-          "size": 6,
-          "name": "fcn.005ec410",
-          "extent_history": [
-            {
-              "old_size": 163,
-              "new_size": 6,
-              "reason": "Stored extent starts with a 5-6 byte jump; trailing bytes are either fill or a separate following function, so the row shrinks to the body and the fragment becomes its own row",
-              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-23T19:08:23.029025+00:00"
-            }
-          ]
-        }
-      },
-      {
-        "old_size": 396,
-        "new_size": 553,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.687483+00:00",
-        "merged": {
-          "va": 6210582,
-          "size": 157,
-          "name": "fcn.005ec416",
-          "extent_history": [
-            {
-              "old_size": null,
-              "new_size": 157,
-              "reason": "Stored extent starts with a 5-6 byte jump; trailing bytes are either fill or a separate following function, so the row shrinks to the body and the fragment becomes its own row",
-              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-23T19:08:23.031512+00:00"
-            }
-          ]
-        }
-      },
-      {
-        "old_size": 553,
-        "new_size": 220,
-        "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T13:10:46.671204+00:00"
-      }
-    ]
-  },
-  {
     "va": 6210101,
-    "size": 85,
+    "size": 39,
     "name": "fcn.005ec235",
     "extent_history": [
       {
@@ -104686,6 +104729,123 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 85,
+        "new_size": 39,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210140,
+    "size": 37,
+    "name": "fcn.005ec25c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 37,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210177,
+    "size": 44,
+    "name": "fcn.005ec281",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 44,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      },
+      {
+        "old_size": 44,
+        "new_size": 44,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00",
+        "retired": {
+          "va": 6210186,
+          "size": 220,
+          "name": "fcn.005ec28a"
+        }
+      }
+    ]
+  },
+  {
+    "va": 6210221,
+    "size": 44,
+    "name": "fcn.005ec2ad",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 44,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210265,
+    "size": 44,
+    "name": "fcn.005ec2d9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 44,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210309,
+    "size": 45,
+    "name": "fcn.005ec305",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 45,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210354,
+    "size": 46,
+    "name": "fcn.005ec332",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 46,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6210400,
+    "size": 6,
+    "name": "fcn.005ec360",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
@@ -104817,7 +104977,7 @@
   },
   {
     "va": 6210745,
-    "size": 155,
+    "size": 156,
     "name": "fcn.005ec4b9",
     "extent_history": [
       {
@@ -104826,12 +104986,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 155,
+        "new_size": 156,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6210901,
-    "size": 156,
+    "size": 157,
     "name": "fcn.005ec555",
     "extent_history": [
       {
@@ -104840,12 +105007,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 156,
+        "new_size": 157,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6211058,
-    "size": 161,
+    "size": 162,
     "name": "fcn.005ec5f2",
     "extent_history": [
       {
@@ -104854,12 +105028,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 161,
+        "new_size": 162,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6211220,
-    "size": 270,
+    "size": 271,
     "name": "fcn.005ec694",
     "extent_history": [
       {
@@ -104868,6 +105049,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 270,
+        "new_size": 271,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -104887,7 +105075,7 @@
   },
   {
     "va": 6211497,
-    "size": 294,
+    "size": 295,
     "name": "fcn.005ec7a9",
     "extent_history": [
       {
@@ -104903,6 +105091,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 294,
+        "new_size": 295,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -104987,6 +105182,20 @@
         "reason": "reviewed ret termini: 0x5f37dc/0x5f37e4/0x5f37f2/0x5f3809; 0x6194f5/0x619503; 0x619519/0x619533 plus 5-byte jmp thunk 0x619536; 0x5ec912 ret 0x14, 0x5ec937 ret, 6-byte import thunk 0x5ec938",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T15:28:22.742073+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6212132,
+    "size": 29,
+    "name": "fcn.005eca24",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 29,
+        "reason": "Unclaimed code between D3DX8 library functions in GoldTL's d3dx8.lib band, decoded as complete functions: 0x5eb337 push 1 / call / jmp dword ptr [0x6ad678] (13, the init_ dispatch-stub pattern), 0x5eb363 jmp dword ptr [0x6ad678] (6, the FastTable trampoline pattern), 0x5eca24 load two args, x87 dot product, ret (29), 0x5f0061 load two args, subtract, ret (13). Each ends where the next inventory function starts. Identities are recorded separately with rebrew library adopt.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:23.409103+00:00"
       }
     ]
   },
@@ -105124,6 +105333,20 @@
     ]
   },
   {
+    "va": 6214179,
+    "size": 37,
+    "name": "fcn.005ed223",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 37,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
     "va": 6214216,
     "size": 116,
     "name": "fcn.005ed248",
@@ -105134,6 +105357,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6214364,
+    "size": 29,
+    "name": "fcn.005ed2dc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 29,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
@@ -105160,7 +105397,7 @@
   },
   {
     "va": 6214142,
-    "size": 74,
+    "size": 37,
     "name": "fcn.005ed1fe",
     "extent_history": [
       {
@@ -105169,6 +105406,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 74,
+        "new_size": 37,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
@@ -105257,13 +105501,41 @@
     ]
   },
   {
+    "va": 6215828,
+    "size": 13,
+    "name": "fcn.005ed894",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6215841,
+    "size": 6,
+    "name": "fcn.005ed8a1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
     "va": 6215847,
     "size": 198,
     "name": "fcn.005ed8a7"
   },
   {
     "va": 6214332,
-    "size": 61,
+    "size": 32,
     "name": "fcn.005ed2bc",
     "extent_history": [
       {
@@ -105272,6 +105544,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 61,
+        "new_size": 32,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
@@ -105291,7 +105570,7 @@
   },
   {
     "va": 6216051,
-    "size": 192,
+    "size": 193,
     "name": "fcn.005ed973",
     "extent_history": [
       {
@@ -105300,6 +105579,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 192,
+        "new_size": 193,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -105326,7 +105612,7 @@
   },
   {
     "va": 6214776,
-    "size": 175,
+    "size": 176,
     "name": "fcn.005ed478",
     "extent_history": [
       {
@@ -105335,12 +105621,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 175,
+        "new_size": 176,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6214952,
-    "size": 345,
+    "size": 346,
     "name": "fcn.005ed528",
     "extent_history": [
       {
@@ -105349,6 +105642,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 345,
+        "new_size": 346,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -105368,7 +105668,7 @@
   },
   {
     "va": 6215298,
-    "size": 143,
+    "size": 144,
     "name": "fcn.005ed682",
     "extent_history": [
       {
@@ -105377,12 +105677,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 143,
+        "new_size": 144,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6215442,
-    "size": 235,
+    "size": 236,
     "name": "fcn.005ed712",
     "extent_history": [
       {
@@ -105391,12 +105698,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 235,
+        "new_size": 236,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6215678,
-    "size": 168,
+    "size": 150,
     "name": "fcn.005ed7fe",
     "extent_history": [
       {
@@ -105405,12 +105719,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 168,
+        "new_size": 150,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
   {
     "va": 6216250,
-    "size": 138,
+    "size": 139,
     "name": "fcn.005eda3a",
     "extent_history": [
       {
@@ -105419,6 +105740,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 138,
+        "new_size": 139,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -105495,8 +105823,31 @@
   },
   {
     "va": 6216954,
-    "size": 23,
-    "name": "fcn.005edcfa"
+    "size": 17,
+    "name": "fcn.005edcfa",
+    "extent_history": [
+      {
+        "old_size": 23,
+        "new_size": 17,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6216971,
+    "size": 6,
+    "name": "fcn.005edd0b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
+      }
+    ]
   },
   {
     "va": 6216977,
@@ -105505,7 +105856,7 @@
   },
   {
     "va": 6217030,
-    "size": 151,
+    "size": 152,
     "name": "fcn.005edd46",
     "extent_history": [
       {
@@ -105514,6 +105865,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 151,
+        "new_size": 152,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -105533,7 +105891,7 @@
   },
   {
     "va": 6217188,
-    "size": 175,
+    "size": 164,
     "name": "fcn.005edde4",
     "extent_history": [
       {
@@ -105542,89 +105900,53 @@
         "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-24T13:52:00.375496+00:00"
+      },
+      {
+        "old_size": 175,
+        "new_size": 164,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
   {
-    "va": 6217363,
-    "size": 8,
-    "name": "fcn.005ede93",
+    "va": 6217352,
+    "size": 13,
+    "name": "fcn.005ede88",
     "extent_history": [
       {
         "old_size": null,
-        "new_size": 8,
-        "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
+        "new_size": 13,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:00.378251+00:00"
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       },
       {
-        "old_size": 8,
-        "new_size": 183,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": 13,
+        "new_size": 13,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.688479+00:00",
-        "merged": {
-          "va": 6217371,
-          "size": 175,
-          "name": "fcn.005ede9b",
-          "extent_history": []
+        "changed_at": "2026-12-17T09:19:04.312426+00:00",
+        "retired": {
+          "va": 6217363,
+          "size": 8,
+          "name": "fcn.005ede93"
         }
-      },
+      }
+    ]
+  },
+  {
+    "va": 6217365,
+    "size": 6,
+    "name": "fcn.005ede95",
+    "extent_history": [
       {
-        "old_size": 183,
-        "new_size": 189,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 6,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT boundaries: walking the object's .text sections in object order against GoldTL bytes (relocations masked, every fixed byte equal, g_D3DXFastTable 0x6ad638 slot addends equal to the native operands) places each section with no skipped section in these runs: WithinEpsilon 0x5eac1c (45), sincosf 0x5eac49 (19), init_D3DXVec2Normalize 0x5eac5c (13), _D3DXVec2Normalize@8 0x5eac69 (6, slot +0xb8); c_D3DXMatrixInverse 0x5ebea8 (909), ??_0D3DXQUATERNION 0x5ec235 (39), ??GD3DXQUATERNION unary 0x5ec25c (37), ??HD3DXQUATERNION 0x5ec281 (44), ??GD3DXQUATERNION binary 0x5ec2ad (44), ??DD3DXQUATERNION 0x5ec2d9 (44), ??KD3DXQUATERNION 0x5ec305 (45), init_D3DXMatrixScaling 0x5ec332 (46), _D3DXMatrixScaling@16 0x5ec360 (6); _D3DXMatrixOrthoRH@20 0x5ed18c (114), D3DXQuaternionConjugate 0x5ed1fe (37), D3DXPlaneDot 0x5ed223 (37), _D3DXMatrixOrthoLH@20 0x5ed248 (116), D3DXPlaneDotCoord 0x5ed2bc (32), D3DXPlaneDotNormal 0x5ed2dc (29); c_D3DXQuaternionMultiply 0x5ed7fe (150), init_D3DXQuaternionNormalize 0x5ed894 (13), _D3DXQuaternionNormalize@8 0x5ed8a1 (6); init_D3DXQuaternionSquadSetup 0x5edcfa (17), _D3DXQuaternionSquadSetup@28 0x5edd0b (6); c_D3DXPlaneNormalize 0x5edde4 (164), init_D3DXPlaneIntersectLine 0x5ede88 (13), _D3DXPlaneIntersectLine@16 0x5ede95 (6). 0x5ec28a lies inside ??HD3DXQUATERNION (0x5ec281-0x5ec2ad) and 0x5ede93 inside init_D3DXPlaneIntersectLine (0x5ede88-0x5ede95); no call, jump or pointer in the image targets either, so both inventory starts are retired. Walker: .scratch/walk2.py (rebrew project_match_index bodies).",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.688541+00:00",
-        "merged": {
-          "va": 6217546,
-          "size": 6,
-          "name": "fcn.005edf4a",
-          "extent_history": [
-            {
-              "old_size": 75,
-              "new_size": 6,
-              "reason": "Stored extent starts with a 5-6 byte jump; trailing bytes are either fill or a separate following function, so the row shrinks to the body and the fragment becomes its own row",
-              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-23T19:08:23.041521+00:00"
-            }
-          ]
-        }
-      },
-      {
-        "old_size": 189,
-        "new_size": 258,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.688602+00:00",
-        "merged": {
-          "va": 6217552,
-          "size": 69,
-          "name": "fcn.005edf50",
-          "extent_history": [
-            {
-              "old_size": null,
-              "new_size": 69,
-              "reason": "Stored extent starts with a 5-6 byte jump; trailing bytes are either fill or a separate following function, so the row shrinks to the body and the fragment becomes its own row",
-              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-23T19:08:23.044021+00:00"
-            }
-          ]
-        }
-      },
-      {
-        "old_size": 258,
-        "new_size": 245,
-        "reason": "Reviewed native boundary repair in the declared static D3DX8 band (target external_ranges 0x5e0000-0x64ffff): status --json reports each listed range as NO_FUNCTION (bytes in no metadata-backed span) and capstone decodes the range start as code or data. Each container row below over-extends over that range, and the range ends at the following inventory start. Trim the container at the new boundary and admit the measured range as its own inventory entry so the band is fully tiled. These are library-band accounting extents, not reconstructed game functions.",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-25T07:05:06.787226+00:00"
-      },
-      {
-        "old_size": 245,
-        "new_size": 8,
-        "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T13:10:46.671204+00:00"
+        "changed_at": "2026-12-17T09:19:04.312426+00:00"
       }
     ]
   },
@@ -105693,7 +106015,7 @@
   },
   {
     "va": 6217627,
-    "size": 174,
+    "size": 175,
     "name": "fcn.005edf9b",
     "extent_history": [
       {
@@ -105702,6 +106024,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 174,
+        "new_size": 175,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -106024,6 +106353,34 @@
     ]
   },
   {
+    "va": 6224700,
+    "size": 17,
+    "name": "fcn.005efb3c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6224717,
+    "size": 14,
+    "name": "fcn.005efb4d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
     "va": 6224780,
     "size": 82,
     "name": "fcn.005efb8c",
@@ -106112,7 +106469,7 @@
   },
   {
     "va": 6224676,
-    "size": 55,
+    "size": 24,
     "name": "fcn.005efb24",
     "extent_history": [
       {
@@ -106121,6 +106478,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 55,
+        "new_size": 24,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
@@ -106191,6 +106555,20 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6226017,
+    "size": 13,
+    "name": "fcn.005f0061",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Unclaimed code between D3DX8 library functions in GoldTL's d3dx8.lib band, decoded as complete functions: 0x5eb337 push 1 / call / jmp dword ptr [0x6ad678] (13, the init_ dispatch-stub pattern), 0x5eb363 jmp dword ptr [0x6ad678] (6, the FastTable trampoline pattern), 0x5eca24 load two args, x87 dot product, ret (29), 0x5f0061 load two args, subtract, ret (13). Each ends where the next inventory function starts. Identities are recorded separately with rebrew library adopt.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:23.409103+00:00"
       }
     ]
   },
@@ -106507,7 +106885,7 @@
   },
   {
     "va": 6226698,
-    "size": 78,
+    "size": 79,
     "name": "fcn.005f030a",
     "extent_history": [
       {
@@ -106516,6 +106894,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 78,
+        "new_size": 79,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -106541,7 +106926,7 @@
   },
   {
     "va": 6227819,
-    "size": 95,
+    "size": 110,
     "name": "fcn.005f076b",
     "extent_history": [
       {
@@ -106550,87 +106935,137 @@
         "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-24T13:52:00.384063+00:00"
+      },
+      {
+        "old_size": 95,
+        "new_size": 110,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      },
+      {
+        "old_size": 110,
+        "new_size": 110,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:23.511832+00:00",
+        "retired": {
+          "va": 6227914,
+          "size": 253,
+          "name": "fcn.005f07ca"
+        }
       }
     ]
   },
   {
-    "va": 6227914,
-    "size": 253,
-    "name": "fcn.005f07ca",
+    "va": 6227929,
+    "size": 10,
+    "name": "fcn.005f07d9",
     "extent_history": [
       {
         "old_size": null,
-        "new_size": 55,
-        "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:00.386855+00:00"
-      },
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227939,
+    "size": 10,
+    "name": "fcn.005f07e3",
+    "extent_history": [
       {
-        "old_size": 55,
-        "new_size": 253,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.689486+00:00",
-        "merged": {
-          "va": 6227969,
-          "size": 198,
-          "name": "fcn.005f0801",
-          "extent_history": []
-        }
-      },
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227949,
+    "size": 10,
+    "name": "fcn.005f07ed",
+    "extent_history": [
       {
-        "old_size": 253,
-        "new_size": 506,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.689583+00:00",
-        "merged": {
-          "va": 6228167,
-          "size": 253,
-          "name": "fcn.005f08c7",
-          "extent_history": []
-        }
-      },
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227959,
+    "size": 10,
+    "name": "fcn.005f07f7",
+    "extent_history": [
       {
-        "old_size": 506,
-        "new_size": 759,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.689680+00:00",
-        "merged": {
-          "va": 6228420,
-          "size": 253,
-          "name": "fcn.005f09c4",
-          "extent_history": []
-        }
-      },
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227969,
+    "size": 58,
+    "name": "fcn.005f0801",
+    "extent_history": [
       {
-        "old_size": 759,
-        "new_size": 930,
-        "reason": "Phase B merges: absorb contiguous interior inventory fragments into the phase-A library owner rows; protected live game claims and retirements excluded",
+        "old_size": null,
+        "new_size": 58,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-24T13:52:40.689778+00:00",
-        "merged": {
-          "va": 6228673,
-          "size": 171,
-          "name": "fcn.005f0ac1",
-          "extent_history": [
-            {
-              "old_size": 378,
-              "new_size": 171,
-              "reason": "Phase A extents: owner starts from the audit link map clamped to the next inventory start; straddling rows trimmed at owner boundaries; protected live game claims and retirements excluded",
-              "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-              "changed_at": "2026-10-24T13:52:00.386869+00:00"
-            }
-          ]
-        }
-      },
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6228027,
+    "size": 38,
+    "name": "fcn.005f083b",
+    "extent_history": [
       {
-        "old_size": 930,
-        "new_size": 253,
-        "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
+        "old_size": null,
+        "new_size": 38,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T13:10:46.671204+00:00"
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6228065,
+    "size": 38,
+    "name": "fcn.005f0861",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6228103,
+    "size": 64,
+    "name": "fcn.005f0887",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 64,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: .text COMDATs placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt): GXTri3Mesh<I>::QueryInterface 0x5f076b (110), then GetNumFaces, GetNumVertices, GetFVF, GetOptions (10 each), CloneMesh (58), GetVertexBuffer (38), GetIndexBuffer (38), GetAttributeTable (64), ending at 0x5f08c7 where the old 0x5f07ca row ended. 0x5f07ca lies inside QueryInterface (0x5f076b-0x5f07d9), so that inventory start is retired and the members are admitted.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:23.511832+00:00"
       }
     ]
   },
@@ -106650,7 +107085,7 @@
   },
   {
     "va": 6229584,
-    "size": 30,
+    "size": 31,
     "name": "fcn.005f0e50",
     "extent_history": [
       {
@@ -106659,12 +107094,19 @@
         "reason": "Restore full .text coverage after the control-flow boundary work: each residual unattributed range is either a gap between entries or code that the head entry's resize left outside its extent. Trim any container that crosses a range start and admit the range (and any remainder past it) as its own native entry, so no byte stays unowned; the rows for these entries remain unreconstructed work items, not matches.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T10:22:31.131791+00:00"
+      },
+      {
+        "old_size": 30,
+        "new_size": 31,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
   {
     "va": 6229615,
-    "size": 64,
+    "size": 65,
     "name": "fcn.005f0e6f",
     "extent_history": [
       {
@@ -106673,6 +107115,13 @@
         "reason": "Reviewed native boundary repair in the declared static D3DX8 band (target external_ranges 0x5e0000-0x64ffff): status --json reports each listed range as NO_FUNCTION (bytes in no metadata-backed span) and capstone decodes the range start as code or data. Each container row below over-extends over that range, and the range ends at the following inventory start. Trim the container at the new boundary and admit the measured range as its own inventory entry so the band is fully tiled. These are library-band accounting extents, not reconstructed game functions.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T07:05:06.793669+00:00"
+      },
+      {
+        "old_size": 64,
+        "new_size": 65,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -106789,6 +107238,20 @@
     ]
   },
   {
+    "va": 6229883,
+    "size": 3,
+    "name": "fcn.005f0f7b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
     "va": 6229886,
     "size": 49,
     "name": "fcn.005f0f7e",
@@ -106818,7 +107281,7 @@
   },
   {
     "va": 6229462,
-    "size": 111,
+    "size": 112,
     "name": "fcn.005f0dd6",
     "extent_history": [
       {
@@ -106827,6 +107290,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 111,
+        "new_size": 112,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -106862,7 +107332,7 @@
   },
   {
     "va": 6229863,
-    "size": 23,
+    "size": 20,
     "name": "fcn.005f0f67",
     "extent_history": [
       {
@@ -106871,6 +107341,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 23,
+        "new_size": 20,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
@@ -106925,6 +107402,20 @@
     ]
   },
   {
+    "va": 6232406,
+    "size": 1081,
+    "name": "fcn.005f1956",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1081,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
     "va": 6233487,
     "size": 173,
     "name": "fcn.005f1d8f",
@@ -106975,6 +107466,48 @@
     ]
   },
   {
+    "va": 6235529,
+    "size": 10,
+    "name": "fcn.005f2589",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6235539,
+    "size": 3,
+    "name": "fcn.005f2593",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6235571,
+    "size": 10,
+    "name": "fcn.005f25b3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
     "va": 6235581,
     "size": 184,
     "name": "fcn.005f25bd"
@@ -107019,7 +107552,7 @@
   },
   {
     "va": 6231949,
-    "size": 1537,
+    "size": 457,
     "name": "fcn.005f178d",
     "extent_history": [
       {
@@ -107028,6 +107561,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 1537,
+        "new_size": 457,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
@@ -107077,7 +107617,7 @@
   },
   {
     "va": 6235504,
-    "size": 38,
+    "size": 25,
     "name": "fcn.005f2570",
     "extent_history": [
       {
@@ -107086,12 +107626,19 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 38,
+        "new_size": 25,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
   {
     "va": 6235542,
-    "size": 38,
+    "size": 29,
     "name": "fcn.005f2596",
     "extent_history": [
       {
@@ -107100,6 +107647,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 38,
+        "new_size": 29,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
@@ -107322,6 +107876,48 @@
     ]
   },
   {
+    "va": 6240326,
+    "size": 10,
+    "name": "fcn.005f3846",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6240336,
+    "size": 10,
+    "name": "fcn.005f3850",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6240346,
+    "size": 16,
+    "name": "fcn.005f385a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
     "va": 6240362,
     "size": 71,
     "name": "fcn.005f386a"
@@ -107333,7 +107929,7 @@
   },
   {
     "va": 6240472,
-    "size": 51,
+    "size": 52,
     "name": "fcn.005f38d8",
     "extent_history": [
       {
@@ -107342,6 +107938,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 51,
+        "new_size": 52,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -107391,7 +107994,7 @@
   },
   {
     "va": 6240309,
-    "size": 52,
+    "size": 17,
     "name": "fcn.005f3835",
     "extent_history": [
       {
@@ -107400,6 +108003,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 52,
+        "new_size": 17,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
@@ -107418,6 +108028,20 @@
     ]
   },
   {
+    "va": 6240943,
+    "size": 31,
+    "name": "fcn.005f3aaf",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 31,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
+      }
+    ]
+  },
+  {
     "va": 6241048,
     "size": 103,
     "name": "fcn.005f3b18"
@@ -107429,7 +108053,7 @@
   },
   {
     "va": 6241214,
-    "size": 72,
+    "size": 73,
     "name": "fcn.005f3bbe",
     "extent_history": [
       {
@@ -107438,6 +108062,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 72,
+        "new_size": 73,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -107512,7 +108143,7 @@
   },
   {
     "va": 6240917,
-    "size": 56,
+    "size": 26,
     "name": "fcn.005f3a95",
     "extent_history": [
       {
@@ -107521,6 +108152,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 56,
+        "new_size": 26,
+        "reason": "d3dx8.lib obj\\i386\\createmesh.obj: each .text COMDAT placed by exact byte match with relocations masked, in object order (.scratch/walk2.py, .scratch/walk_all.txt). The inventory rows at 0x5efb24, 0x5f0f67, 0x5f178d, 0x5f2570, 0x5f2596, 0x5f3835 and 0x5f3a95 each spanned the matched body plus the following members, so each is cut to its member size and the following members are admitted: CPMSharedData ctor 24 + AddRef 17 + READ_DWORD 14; CFaceListIter<I>::IGetPointIndex 20 + NeighborInfo<G> ctor 3; GXSimplifyMesh<I>::AllocateVSplitRecords 457 + SetupWeightInfo 1081; CEdgeInfo<I>(I,I,M,V3) 25 + SetHeapIndex 10 + CEdgeInfo<G>() 3; CEdgeInfo<G>(G,G,M,V3) 29 + SetHeapIndex 10; CMeshStatus<G>::PwGetNeighbors 17 + CIndexQueue<I> dtor 10 + CIndexQueue<G> dtor 10 + CIndexQueue<I>(I) ctor 16; CMeshStatus<G>::CUnprocessedNeighbors 26 + GXTri3Mesh<I>::CcwFaceCorner 31.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:30:11.600174+00:00"
       }
     ]
   },
@@ -107854,7 +108492,7 @@
   },
   {
     "va": 6252151,
-    "size": 734,
+    "size": 735,
     "name": "fcn.005f6677",
     "extent_history": [
       {
@@ -107863,6 +108501,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 734,
+        "new_size": 735,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -107967,7 +108612,7 @@
   },
   {
     "va": 6256375,
-    "size": 312,
+    "size": 313,
     "name": "fcn.005f76f7",
     "extent_history": [
       {
@@ -107976,6 +108621,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 312,
+        "new_size": 313,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
@@ -108081,7 +108733,7 @@
   },
   {
     "va": 6274238,
-    "size": 218,
+    "size": 219,
     "name": "fcn.005fbcbe",
     "extent_history": [
       {
@@ -108090,6 +108742,13 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 218,
+        "new_size": 219,
+        "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:39:09.354175+00:00"
       }
     ]
   },
