@@ -12,7 +12,7 @@ extern char str_dummy_EINGANG_ZELLE[], g_62c1c4[], g_62c1b0[], g_62c19c[];
 extern char* gm_LookupEntityRecordById(int);
 extern int ch_CreateCharacterAtUniverse(char*, int, int, int, int, char*);
 extern void cm_RequestChrMoveToUniverse(int, int, int, char*);
-extern void d2_ClearInteractionSlots(void);
+void d2_ClearStatusTextSlots(void);
 extern int main_RunFrameLoop(void (*)(char*, char*), int);
 extern int RegisterStatusText(char*, int, int);
 extern void d2_StartEntfuehrungDialog(char*);
@@ -55,7 +55,7 @@ void d2_RunAbductionDialog(char* record, char* universe)
 		}
 	}
 
-	d2_ClearInteractionSlots();
+	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunAbductionDialog, 0x67fff)) {
 		if (g_6f231c & 0x200) {
 			abduct = RegisterStatusText(g_62c1c4, g_144089c, 0x16);

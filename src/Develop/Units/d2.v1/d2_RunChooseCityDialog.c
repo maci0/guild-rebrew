@@ -68,7 +68,6 @@ extern char str_NET[5];
 #define ADDR_6A41B0 ((int) str_NET)
 #endif
 #if defined(REBREW_GOLD)
-#define d2_ClearStatusTextSlots ((void (*)(void)) 0x52e1c0)
 #define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) 0x449de0)
 #define ls_LoadSavegameHeader ((int (*)(void*, char*)) 0x51cf10)
 #define d3_SpawnCityMapMarker ((char* (*)(char*) ) 0x59a3a0)

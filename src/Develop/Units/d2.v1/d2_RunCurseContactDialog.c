@@ -1,4 +1,4 @@
-int d2_ClearInteractionSlots(void);
+void d2_ClearStatusTextSlots(void);
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void he_ApplyFluchEffect(char* obj);
@@ -7,7 +7,7 @@ extern int sv_ClickedObjekt;
 void d2_RunCurseContactDialog(char* p)
 {
 	int status;
-	d2_ClearInteractionSlots();
+	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunCurseContactDialog, 0x67fff)) {
 		status = RegisterStatusText("contact_FLUCH_WIRKEN", *(int*) 0x144a8c0, 0x16);
 		if (sv_ClickedObjekt && sv_ClickedObjekt == status) {

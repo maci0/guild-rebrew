@@ -1,7 +1,17 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d3/d3_object_view_gold.h"
+typedef D3_OBJECT_VIEW_GOLD STATUS_TEXT_VIEW;
+#define STATUS_TEXT_PICK_MASK pick_mask
+#else
 #include "Develop/Units/d3/d3_object_view_tl.h"
+typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
+#define STATUS_TEXT_PICK_MASK pick_mask.s32
+#endif
 
 #if defined(REBREW_GOLDDETL)
 #define STATUS_TEXT_TABLE_VA 0x78c800
+#elif defined(REBREW_GOLD)
+#define STATUS_TEXT_TABLE_VA 0x760640
 #else
 #define STATUS_TEXT_TABLE_VA 0x7e46c0
 #endif
@@ -14,7 +24,7 @@ void d2_ClearStatusTextSlots(void)
 
 	for (a = STATUS_TEXT_TABLE_VA; a < STATUS_TEXT_TABLE_VA + 0x1900; a += 0xc8) {
 		if (*(int*) a != 0) {
-			(*(D3_OBJECT_VIEW_TL**) a)->pick_mask.s32 = 0;
+			(*(STATUS_TEXT_VIEW**) a)->STATUS_TEXT_PICK_MASK = 0;
 		}
 		*(int*) a = 0;
 	}

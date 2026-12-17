@@ -1,13 +1,13 @@
-/* d2_UpdateBuildingInteriorLoop -- d2_ClearInteractionSlots once, then main_RunFrameLoop until it returns 0. */
+/* d2_UpdateBuildingInteriorLoop -- d2_ClearStatusTextSlots once, then main_RunFrameLoop until it returns 0. */
 
-int d2_ClearInteractionSlots(void);
+void d2_ClearStatusTextSlots(void);
 int main_RunFrameLoop(void*, int);
 
 void d2_UpdateBuildingInteriorLoop(void)
 {
 	int r;
 
-	d2_ClearInteractionSlots();
+	d2_ClearStatusTextSlots();
 	do {
 		r = main_RunFrameLoop((void*) d2_UpdateBuildingInteriorLoop, 0x67fff);
 	} while (r != 0);
