@@ -94,7 +94,6 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	int found;
 	rec35c* rec;
 	int* ids;
-	int* p8;
 
 	saved = cut_GetRandSeed();
 	cut_ResetEventSlots(cutscene);
@@ -230,13 +229,12 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 				if (*(int*) (cutscene + 0xc) ==
 					*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 					rec = (rec35c*) cut_ParticipantSlots;
-					p8 = (int*) ((char*) cut_ParticipantSlots + 8);
 					ids = (int*) (cutscene + 0x34);
-					for (i = 0; i < (int) cutscene[0x30]; i++, ids++, rec++, p8++) {
+					for (i = 0; i < (int) cutscene[0x30]; i++, ids++, rec++) {
 						ent = gm_LookupEntityRecordById(*ids);
 						if (ent != 0 && *(unsigned char*) (ent + 2) != 6 && *(unsigned char*) (ent + 2) != 7 &&
 							(i == 0 || ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1) &&
-							*p8 == 0) {
+							rec->f8 == 0) {
 							c2 = ((rec35c*) cut_ParticipantSlots)[i];
 							cut_DuelTurnPhase = i;
 							cut_ActivePlayerEntity = ent;
