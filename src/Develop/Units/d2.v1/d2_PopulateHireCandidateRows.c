@@ -2,7 +2,6 @@
 extern char str_dollar_C[];
 void d2_FormatWorkerFullName(void*, void*);
 void d2_FormatCandidateRolePair(char*, char*);
-int d2_EqualizeWindowButtonWidths(int x, int y, char* text, int window_id);
 void d2_DrawSegmentedBar(int, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
@@ -35,7 +34,6 @@ int d2_ShowTxt(short, short, char*, int);
 int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementWidth(int, int);
-#define d2_EqualizeWindowButtonWidths d2_ShowTxt
 #define d2_CreateWindowScrollbar d2_AddSpinControl
 #define HIRE_WIDTH(n) (d2_Windows[(n)].width)
 #define HIRE_HEIGHT(n) (d2_Windows[(n)].height)
@@ -164,12 +162,12 @@ void d2_PopulateHireCandidateRows(
 			d2_FormatWorkerFullName((void*) *candidate_row_record_slot, display_text);
 			d2_FormatCandidateRolePair((char*) *candidate_row_record_slot, candidate_role_text);
 			text_y = HIRE_HEIGHT(state[3]) * rowIndex + 0x38;
-			window_control_or_row_index = d2_EqualizeWindowButtonWidths(0, text_y, display_text, state[3]);
+			window_control_or_row_index = d2_ShowTxt(0, text_y, display_text, state[3]);
 			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[window_control_or_row_index].value_06c) = 1;
 			HIRE_CONTROL_WIDTH(window_control_or_row_index) = HIRE_WIDTH(state[3]);
 			d2_SetElementFont(window_control_or_row_index, 0x54);
 			text_y += 0xd;
-			window_control_or_row_index = d2_EqualizeWindowButtonWidths(0, text_y, candidate_role_text, state[3]);
+			window_control_or_row_index = d2_ShowTxt(0, text_y, candidate_role_text, state[3]);
 			*(unsigned int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[window_control_or_row_index].value_06c) = 1;
 			HIRE_CONTROL_WIDTH(window_control_or_row_index) = HIRE_WIDTH(state[3]);
 			d2_SetElementFont(window_control_or_row_index, 0x54);
@@ -177,7 +175,7 @@ void d2_PopulateHireCandidateRows(
 			i = 0;
 			do {
 				io_FormatTextBuffer(display_text, "%s:", i + 0x16b7);
-				row_x_or_label_id = d2_EqualizeWindowButtonWidths(0x28, text_y, display_text, state[3]);
+				row_x_or_label_id = d2_ShowTxt(0x28, text_y, display_text, state[3]);
 				HIRE_CONTROL_WIDTH(row_x_or_label_id) = 300;
 				d2_SetElementFont(row_x_or_label_id, 0x54);
 				d2_DrawSegmentedBar(0xa0, text_y, *(unsigned char*) (*candidate_row_record_slot + 0x24 + i), 0x4df);

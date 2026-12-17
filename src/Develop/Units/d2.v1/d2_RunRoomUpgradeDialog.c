@@ -38,7 +38,7 @@ int io_AppendText(char*, ...);
 float eval_ObjektPreis2Credits(int, int);
 int d2_AddElementToWindow(int, int, char*, int);
 int io_FormatTextBuffer(char*, int, ...);
-int d2_EqualizeWindowButtonWidths(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 void d2_SetOverlayAnimation(int, int);
 void d2_ResetSelectionAndInput(void);
 char* gm_SearchTable67(int);
@@ -191,7 +191,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_x = -2;
 			((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_y = -2;
 			io_FormatTextBuffer(msg, 0x17d3, *(int*) (room_type * 8 + UPGRADE_TYPE_NAMES), room_price);
-			room_slots[room_index * 3 + 2] = d2_EqualizeWindowButtonWidths(0x60, row_y + 10, msg, d2_CurrentWindowId);
+			room_slots[room_index * 3 + 2] = d2_ShowTxt(0x60, row_y + 10, msg, d2_CurrentWindowId);
 			row_y += 0x3c;
 			room_index++;
 			i--;

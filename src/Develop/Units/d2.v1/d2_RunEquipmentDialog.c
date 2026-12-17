@@ -49,7 +49,6 @@ WEAPON_SPEC* gm_LookupWeaponSpec(int);
 int* gm_GetEquippedCombatGear(int);
 int gm_CheckBuildingCategoryForItem(void*, int);
 int cm_SendSellObjekt(int, int, int, int, char, int);
-int d2_CreateGuiWindow(int, int, int, ...);
 void cm_StepCommandQueue(void);
 void d2_ClearSelectedControl(void);
 int ch_UpdateHeldObjectAttachment(int);
@@ -154,7 +153,7 @@ refresh_equipment_grid:
 										gm_ActiveTownIndex,
 										0
 									);
-									d2_CreateGuiWindow(
+									d2_SetElementValue(
 										d2_StockUiSlots[record_index_or_result].x10,
 										0,
 										d2_StockUiSlots[record_index_or_result].x30,
@@ -187,7 +186,7 @@ refresh_equipment_grid:
 										gm_ActiveTownIndex,
 										0
 									);
-									d2_CreateGuiWindow(
+									d2_SetElementValue(
 										d2_TradeCartUiSlots[record_index_or_result].x10,
 										0,
 										d2_TradeCartUiSlots[record_index_or_result].x30,
@@ -274,7 +273,7 @@ refresh_equipment_grid:
 			do {
 				record_index_or_result = *q;
 				if (record_index_or_result != -1 && d2_GetControlValue(record_index_or_result) != 0) {
-					d2_CreateGuiWindow(*q, 0, q[8], 0, 0);
+					d2_SetElementValue(*q, 0, q[8], 0, 0);
 				}
 				q += 0xe;
 			} while ((int) q < ((int) d2_StockUiSlots + 0x390));
@@ -282,7 +281,7 @@ refresh_equipment_grid:
 			do {
 				record_index_or_result = *q;
 				if (record_index_or_result != -1 && d2_GetControlValue(record_index_or_result) != 0) {
-					d2_CreateGuiWindow(*q, 0, q[8], 0, 0);
+					d2_SetElementValue(*q, 0, q[8], 0, 0);
 				}
 				q += 0xe;
 			} while ((int) q < ((int) d2_TradeCartUiSlots + 0x1d0));
@@ -295,7 +294,7 @@ refresh_equipment_grid:
 					q2 = training_row_cursor;
 					do {
 						if (*q2 != -1) {
-							d2_CreateGuiWindow(*q2, 0, 0, 0);
+							d2_SetElementValue(*q2, 0, 0, 0);
 						}
 						q2 += 2;
 						record_index_or_result -= 1;

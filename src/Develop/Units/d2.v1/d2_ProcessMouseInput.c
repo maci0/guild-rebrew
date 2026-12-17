@@ -87,7 +87,6 @@ extern int d2_MousePressedRectId;
 
 void d2_UpdateSelectedControl(void);
 void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
-void d2_CreateGuiWindow(int object, int selected);
 void d2_WindowScrollChangedNoop(int index);
 
 typedef D2_HUD_RECT_SLOT MouseRect;
@@ -101,7 +100,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #define MOUSE_CONTROL_STATE(s) ((s).value_03c)
 #define MOUSE_FIELD(v, gold, tl) (*(int*) ((v) + (tl)))
 #define MOUSE_DIMENSION(v, gold, tl) (*(int*) ((v) + (tl)))
-#define MOUSE_SET_RADIO d2_CreateGuiWindow
+#define MOUSE_SET_RADIO d2_SetElementValue
 #define MOUSE_SCROLL_CHANGED d2_WindowScrollChangedNoop
 #define MOUSE_X (d2_MouseX)
 #define MOUSE_Y (d2_MouseY)

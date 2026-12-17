@@ -21,7 +21,6 @@ void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 int d2_CreateRadioGroup(int);
 int d2_AddElementToWindow(int, int, int, int);
-int d2_EqualizeWindowButtonWidths(int, int, char*, int);
 int io_FormatTextBuffer(char*, int, ...);
 void d2_SetElementFont(int, int);
 void d2_CreateButtonRow(int, int, void*, int, int, int);
@@ -63,6 +62,12 @@ void d2_RunAlchemyDialog(int, int);
 #define ADDR_14B58F4 0x14b58f4
 #define ADDR_14B5908 0x14b5908
 #define ADDR_14B596C 0x14b596c
+#endif
+#if defined(REBREW_GOLD)
+/* Gold d2_gui.h declares short coordinates; these calls pass ints. */
+#define ALCHEMY_SHOW_TXT ((int (*)(int, int, char*, int)) d2_ShowTxt)
+#else
+#define ALCHEMY_SHOW_TXT d2_ShowTxt
 #endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDE 0x0056a570 */
@@ -140,39 +145,39 @@ void d2_RunAlchemyDialog(char* a0)
 			*(unsigned int*) (ADDR_14B5908 + rp->screen_y * 4),
 			*(unsigned int*) (ADDR_14B596C + rp->screen_x * 4)
 		);
-		id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0, y - 0x30, buf, keep);
 		midx = keep * 0xF3;
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx];
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x6c) = 1;
 		d2_SetElementFont(id, 0x54);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58E8);
-		id = d2_EqualizeWindowButtonWidths(0x50, y - 0x1a, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0x50, y - 0x1a, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->player_prototype.essence_0, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58EC);
-		id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0x50, y - 0xd, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->player_prototype.essence_1, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F0);
-		id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0x50, y, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_2, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F4);
-		id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0x50, y + 0xd, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->player_prototype.essence_3, 0x4df);
 		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->player_prototype.alchemist_kind);
-		id = d2_EqualizeWindowButtonWidths(0xfa, y - 0x1b, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0xfa, y - 0x1b, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
 		io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(rp));
-		id = d2_EqualizeWindowButtonWidths(0xfa, y - 0xe, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0xfa, y - 0xe, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
 		io_FormatTextBuffer(buf, 0x4041, rp->player_prototype.recipe_object_id * 2 + 0x9a8);
-		id = d2_EqualizeWindowButtonWidths(0xfa, y - 1, buf, keep);
+		id = ALCHEMY_SHOW_TXT(0xfa, y - 1, buf, keep);
 		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
 		y += 0x64;
 		i++;

@@ -51,7 +51,7 @@ int d2_ClearWindowChildren(int, int);
 int d2_ClearRadioGroup(int);
 int* d2_CreateRadioGroup(int);
 int vfs_Tfopen(char*, int, int);
-int d2_InitScreenControls(int, char*);
+int ls_LoadSavegameHeader(void*, char*);
 int CloseVfsStream(int);
 char* _strupr(char*);
 int sprintf(char*, const char*, ...);
@@ -75,12 +75,10 @@ extern char lb_SavedPlayerLastName[16];
 void d2_UpdateWindowSpriteBounds(int);
 void d2_SetElementEnabledVisibility(int, int);
 void d2_FreeWindowSlot(int);
-int ls_LoadSavegameHeader(void*, char*);
 void d2_AssignElementFont(int, int);
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_InitScreenControls(stream, header) ls_LoadSavegameHeader((void*) (stream), (header))
 #define d2_SetElementFont d2_AssignElementFont
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
@@ -198,7 +196,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 						scan_offset_or_result = vfs_Tfopen(path, (int) str_rb, vfs_RootDir);
 						if (scan_offset_or_result != 0) {
 							refresh_or_save_match = 1;
-							d2_InitScreenControls(scan_offset_or_result, header1);
+							ls_LoadSavegameHeader((void*) scan_offset_or_result, header1);
 							header_index = 0;
 							if ((int) ((*(unsigned int*) (header1 + 0x31)) & 0xff) > 0) {
 								do {
@@ -328,7 +326,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 						memset(header2, 0, sizeof(header2));
 						scan_offset_or_result = vfs_Tfopen(savePath, (int) str_rb, vfs_RootDir);
 						if (scan_offset_or_result != 0) {
-							d2_InitScreenControls(scan_offset_or_result, (char*) ((int*) header2));
+							ls_LoadSavegameHeader((void*) scan_offset_or_result, (char*) ((int*) header2));
 							CloseVfsStream(scan_offset_or_result);
 						}
 						memset((void*) ADDR_9BADA0, 0, 0x30);

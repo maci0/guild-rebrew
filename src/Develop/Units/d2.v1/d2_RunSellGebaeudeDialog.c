@@ -16,7 +16,7 @@ int gm_AmountToUnits(int, char);
 int d2_SetForm(void*, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(void*, int, int);
-void d2_CreateGuiWindow(int, int, int, int);
+void d2_SetElementValue(int, int, int, int);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(void*, int);
 int gm_SearchTable67(int);
@@ -33,12 +33,12 @@ void cm_RequestChangeBits(int, int, int, int, int);
 #define SELL_REJECT_SLOT 0x144013c
 #elif defined(REBREW_GOLDDE)
 extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
-#define SELL_SET_VALUES d2_CreateGuiWindow
+#define SELL_SET_VALUES d2_SetElementValue
 #define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
 #define SELL_REJECT_SLOT 0x14501fc
 #else
 extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
-#define SELL_SET_VALUES d2_CreateGuiWindow
+#define SELL_SET_VALUES d2_SetElementValue
 #define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
 #define SELL_REJECT_SLOT 0x14ab29c
 #endif

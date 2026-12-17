@@ -28,7 +28,6 @@ int gm_AmountToUnits(int, unsigned char);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-void d2_CreateGuiWindow(int, int, int, int);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(void*, int);
 int gm_SearchTable67(int);
@@ -69,7 +68,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 		2,
 		io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8)
 	);
-	d2_CreateGuiWindow(h, (v * 0.5), (v * 1.5), v);
+	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * 1.5), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {

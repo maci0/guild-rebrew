@@ -30,7 +30,6 @@ void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
 int d2_GetControlValue(int);
 int d2_GetWindowListItem(int, int, int);
-void d2_CreateGuiWindow(int, int, int, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_InitWindowBounds(int);
@@ -64,7 +63,7 @@ void d2_SetElementValue(int, ...);
 #define SPEND_FORM "Locations\\Kirche\\Spenden"
 #define SPEND_FORMAT str_s_s_2
 #define SPEND_BOUNDS d2_InitWindowBounds
-#define SPEND_VALUE d2_CreateGuiWindow
+#define SPEND_VALUE d2_SetElementValue
 #define SPEND_ENTITY(n) ((char*) ((n) * 0x21c + (int) gm_EntitySlotTable))
 #define SPEND_ID(n) (*(int*) ((n) * 0x21c + (int) gm_EntityIdField))
 #define SPEND_SIDE(n) (*(unsigned char*) (gm_EntityIdField + (n) * 0x21c + 8))

@@ -54,7 +54,7 @@ int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_SetElementFont(int, int);
 int he_fn_Handlung(void);
 int gm_NextEntityQueryMatch(void);
-int d2_CreateGuiWindow(int, ...);
+void d2_SetElementValue(int, ...);
 void io_FormatTextBuffer(int, int, ...);
 int cm_BeginPacketFieldDelta(char*, int);
 int cm_AppendCommandSyncField(int, int, int, void*);
@@ -777,7 +777,7 @@ l_sel:
 			io_AppendText((char*) (0xde), "$Z%s");
 		}
 		if (e->entity_gauge_id != -1) {
-			d2_CreateGuiWindow(e->entity_gauge_id, 0, 0x64, (int) (*(unsigned char*) (idx + 0x12)));
+			d2_SetElementValue(e->entity_gauge_id, 0, 0x64, (int) (*(unsigned char*) (idx + 0x12)));
 		}
 		if (e->entity_icon_id == -1) {
 			goto l_slot_handles;
@@ -877,8 +877,8 @@ l_sel:
 					if (j > 0) {
 						f.has_cart_selection = 1;
 					}
-					d2_CreateGuiWindow(i, 0, ((int*) (f.inventory_stats_body + 0x64))[f.v24], j);
-					d2_CreateGuiWindow(
+					d2_SetElementValue(i, 0, ((int*) (f.inventory_stats_body + 0x64))[f.v24], j);
+					d2_SetElementValue(
 						((int*) ((char*) f.entity_slots + 0xe4))[f.v10 + f.v20],
 						0,
 						f.v1c,
@@ -1054,24 +1054,24 @@ l_sel:
 				if (e->entity_ptr != 0) {
 					for (j = 0; j < 3; j++) {
 						if (e->item_control_ids[j] != -1) {
-							d2_CreateGuiWindow(e->item_control_ids[j], 0, 0, 0);
+							d2_SetElementValue(e->item_control_ids[j], 0, 0, 0);
 						}
 					}
 				}
 			}
 			for (idx = 0x6f58b0; idx < 0x6f5a70; idx += 0x38) {
 				if (*(int*) idx != -1) {
-					d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+					d2_SetElementValue(*(int*) idx, 0, 0, 0);
 				}
 			}
 			for (idx = 0x6f4f70; idx < 0x6f52f0; idx += 0x38) {
 				if (*(int*) idx != -1) {
-					d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+					d2_SetElementValue(*(int*) idx, 0, 0, 0);
 				}
 			}
 			for (idx = (int) d2_InventoryItemButtons; idx < (int) ((char*) d2_InventoryItemButtons + 48); idx += 8) {
 				if (*(int*) (idx + 4) != 0) {
-					d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+					d2_SetElementValue(*(int*) idx, 0, 0, 0);
 				}
 			}
 			f.has_cart_selection = 0;
@@ -1083,7 +1083,7 @@ l_sel:
 			/* 0x5bc131: the panel's own row, or the pending dialog refresh */
 			i = f.option_control_id;
 			if (d2_GetControlValue(i) != 0) {
-				d2_CreateGuiWindow(i, 0);
+				d2_SetElementValue(i, 0);
 				f.previous_option_value = 0;
 			}
 			else if (d2_CanCloseWindowDuringTutorial() == 1) {
@@ -1251,7 +1251,7 @@ l_5bc253:
 			d2_ShowStatusBanner((f.dialog_workspace + 0x240));
 			sb_PlayVoice(0, (int) "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 		}
-		d2_CreateGuiWindow(*(int*) f.v30, 0, 0x64, 0);
+		d2_SetElementValue(*(int*) f.v30, 0, 0x64, 0);
 		continue;
 	l_5bca65:
 		if (j <= 0) {
@@ -1271,12 +1271,12 @@ l_5bcacf:
 	ResetDisplayCounters();
 	for (idx = 0x6f58b0; idx < 0x6f5a70; idx += 0x38) {
 		if (*(int*) idx != -1) {
-			d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+			d2_SetElementValue(*(int*) idx, 0, 0, 0);
 		}
 	}
 	for (idx = 0x6f4f70; idx < 0x6f52f0; idx += 0x38) {
 		if (*(int*) idx != -1) {
-			d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+			d2_SetElementValue(*(int*) idx, 0, 0, 0);
 		}
 	}
 	io_ClearInputState();
@@ -1346,7 +1346,7 @@ l_5bc453:
 				f.trade_town_index,
 				(*&f.v84)
 			);
-			d2_CreateGuiWindow(*(int*) i, 0, 0x64, 0);
+			d2_SetElementValue(*(int*) i, 0, 0x64, 0);
 		}
 		goto l_5bc1d3;
 	}
@@ -1397,7 +1397,7 @@ l_5bc632:
 		if (*(int*) (idx + 4) == 0) {
 			continue;
 		}
-		d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+		d2_SetElementValue(*(int*) idx, 0, 0, 0);
 	}
 	io_ClearInputState();
 	goto l_5bc1d7;
@@ -1448,7 +1448,7 @@ l_5bc700:
 			continue;
 		}
 		cm_SendSellObjekt(*(int*) (f.vA4 + 2), *(int*) (*(int*) 0x6f2f60 + 4), slot, j, f.trade_town_index, (*&f.v84));
-		d2_CreateGuiWindow(*(int*) idx, 0, 0x64, 0);
+		d2_SetElementValue(*(int*) idx, 0, 0x64, 0);
 	}
 	goto l_5bc1d7;
 
@@ -1506,7 +1506,7 @@ l_5bcb82:
 			f.v24,
 			0
 		);
-		d2_CreateGuiWindow(j, 0, 0x64, 0);
+		d2_SetElementValue(j, 0, 0x64, 0);
 	}
 l_5bcc9f:
 	f.v10 += 0xf0;
@@ -1516,12 +1516,12 @@ l_5bcc9f:
 	ResetDisplayCounters();
 	for (idx = 0x6f58b0; idx < 0x6f5a70; idx += 0x38) {
 		if (*(int*) idx != -1) {
-			d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+			d2_SetElementValue(*(int*) idx, 0, 0, 0);
 		}
 	}
 	for (idx = 0x6f4f70; idx < 0x6f52f0; idx += 0x38) {
 		if (*(int*) idx != -1) {
-			d2_CreateGuiWindow(*(int*) idx, 0, 0, 0);
+			d2_SetElementValue(*(int*) idx, 0, 0, 0);
 		}
 	}
 	io_ClearInputState();
@@ -1584,7 +1584,7 @@ l_5bcd9a:
 			j = d2_GetControlValue(*(int*) idx);
 			if (j > 0) {
 				cm_SendSellObjekt(-1, *(int*) (f.storage_object + 2), *(int*) (idx - 0x10), j, (gm_ActiveTownIndex), 0);
-				d2_CreateGuiWindow(*(int*) idx, 0, *(int*) (idx + 0x20), 0);
+				d2_SetElementValue(*(int*) idx, 0, *(int*) (idx + 0x20), 0);
 			}
 			else if (j < 0) {
 				cm_RequestClearLagerslot(*(int*) (f.storage_object + 2), *(int*) (idx - 0x10));
@@ -1597,7 +1597,7 @@ l_5bcd9a:
 			j = d2_GetControlValue(*(int*) idx);
 			if (j > 0) {
 				cm_SendSellObjekt(-1, *(int*) (f.storage_object + 2), *(int*) (idx - 0x10), j, (gm_ActiveTownIndex), 0);
-				d2_CreateGuiWindow(*(int*) idx, 0, *(int*) (idx + 0x20), 0);
+				d2_SetElementValue(*(int*) idx, 0, *(int*) (idx + 0x20), 0);
 			}
 			else if (j < 0) {
 				cm_RequestClearLagerslot(*(int*) (f.storage_object + 2), *(int*) (idx - 0x10));
@@ -1627,7 +1627,7 @@ l_5bcd9a:
 					continue;
 				}
 				cm_SendSellObjekt(-1, *(int*) (f.vA4 + 2), slot_value, j, (gm_ActiveTownIndex), 0);
-				d2_CreateGuiWindow(*(int*) f.v30, 0, ((int*) (f.inventory_stats_body + 0x64))[f.v24], 0);
+				d2_SetElementValue(*(int*) f.v30, 0, ((int*) (f.inventory_stats_body + 0x64))[f.v24], 0);
 			}
 		}
 		f.v24++;

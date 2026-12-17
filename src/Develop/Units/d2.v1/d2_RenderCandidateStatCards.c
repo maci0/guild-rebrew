@@ -24,7 +24,6 @@ int d2_AddElementToWindow(short x, short y, int id, int win);
 #else
 int d2_AddElementToWindow(int x, int y, int id, int win);
 #endif
-int d2_EqualizeWindowButtonWidths(int x, int y, char* text, int win);
 void d2_SetElementFont(int element, int value);
 int io_AppendText(char*, ...);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
@@ -50,10 +49,6 @@ void io_FormatTextBuffer(char* buf, char* fmt, ...);
 #define CARD_ROW_HEIGHT(w) (*(int*) ((w) * CARD_WINDOW_STRIDE + CARD_WINDOW_HEIGHT_BASE))
 #define CARD_WINDOW_WIDTH(w) (*(int*) ((w) * CARD_WINDOW_STRIDE + (int) d2_WindowMetricsView))
 #define CARD_CONTROL_WIDTH(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].width)))
-#endif
-
-#if defined(REBREW_GOLD)
-#define d2_EqualizeWindowButtonWidths d2_ShowTxt
 #endif
 
 /* ADDRESS: GOLDTL 0x0058bfd0 */
@@ -126,12 +121,12 @@ void d2_RenderCandidateStatCards(int* ctx)
 			d2_FormatWorkerFullName((void*) *row_cursor, display_text);
 			d2_FormatCandidateRolePair((char*) *row_cursor, role_text);
 			y = CARD_ROW_HEIGHT(ctx[2]) * i + 0x38;
-			h = d2_EqualizeWindowButtonWidths(0, y, display_text, ctx[2]);
+			h = d2_ShowTxt(0, y, display_text, ctx[2]);
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_06c)) = 1;
 			CARD_CONTROL_WIDTH(h) = CARD_WINDOW_WIDTH(ctx[2]);
 			d2_SetElementFont(h, 0x54);
 			y += 0xd;
-			h = d2_EqualizeWindowButtonWidths(0, y, role_text, ctx[2]);
+			h = d2_ShowTxt(0, y, role_text, ctx[2]);
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_06c)) = 1;
 			CARD_CONTROL_WIDTH(h) = CARD_WINDOW_WIDTH(ctx[2]);
 			d2_SetElementFont(h, 0x54);
@@ -139,7 +134,7 @@ void d2_RenderCandidateStatCards(int* ctx)
 			stat_index = 0;
 			do {
 				io_FormatTextBuffer(display_text, "%s:", 0x16b7 + stat_index);
-				h = d2_EqualizeWindowButtonWidths(0x28, y, display_text, ctx[2]);
+				h = d2_ShowTxt(0x28, y, display_text, ctx[2]);
 				CARD_CONTROL_WIDTH(h) = 0x12c;
 				d2_SetElementFont(h, 0x54);
 				d2_DrawSegmentedBar(0xa0, y, *(unsigned char*) (*row_cursor + 0x24 + stat_index), 0x4df);

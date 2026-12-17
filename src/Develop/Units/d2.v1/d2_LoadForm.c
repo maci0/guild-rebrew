@@ -30,7 +30,6 @@ void d2_SetBackgroundTexture(const char* name, int win);
 int d2_FindResourceByName(const char* name);
 int d2_AddElementToWindow(short, short, int, int);
 int txt_FindEntryIndex(const char*);
-int d2_EqualizeWindowButtonWidths(int a, int b, int c, int d);
 int d2_AttachWindowInputIcon(int, int, int, int, unsigned char, int);
 int d2_AddWindowSlider(
 	int x,
@@ -568,7 +567,8 @@ int d2_LoadForm(int posX, int posY, char* formName)
 						if (strcmp((char*) control_name_cursor, str_empty) != 0) {
 							button_text_index = txt_FindEntryIndex((char*) control_name_cursor);
 							if (button_text_index != -1) {
-								text_button_id = d2_EqualizeWindowButtonWidths(
+								/* Gold d2_gui.h declares short coordinates; this call passes ints. */
+								text_button_id = ((int (*)(int, int, int, int)) d2_ShowTxt)(
 									(short) *control_position_cursor,
 									(short) control_position_cursor[0x18],
 									*(int*) (button_text_index * 4 + FORM_ADDR(0x14a5320, 0x144a280)),

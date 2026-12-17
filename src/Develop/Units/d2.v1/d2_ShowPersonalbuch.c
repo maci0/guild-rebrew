@@ -120,7 +120,6 @@ int d2_DispatchTutorialInput(int, int, int, int);
 int gm_FormatEntityTitleAndName(int, int, int, void*);
 char* gm_FindBuildingOwner(char*);
 int d2_GetWindowListItem(int, int, int);
-void d2_CreateGuiWindow(int, int, int, int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_CreateGauge(void*, int, int);
@@ -291,11 +290,11 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	}
 	d2_SetForm(*(int*) (book + 0x228), 3);
 	f.v50 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 2);
-	d2_CreateGuiWindow(f.v50, 0x32, 0x96, *(int*) (a1 + 0x3d));
+	d2_SetElementValue(f.v50, 0x32, 0x96, *(int*) (a1 + 0x3d));
 	if (tbl[0] != 4 && tbl[0] != 0x13 && tbl[0] != 0x10) {
 		el = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 3);
 		f.v44 = el;
-		d2_CreateGuiWindow(el, 0, 4, *(int*) (a1 + 0x41));
+		d2_SetElementValue(el, 0, 4, *(int*) (a1 + 0x41));
 		d2_SetValueGaugeStepLabels(
 			el,
 			5,
