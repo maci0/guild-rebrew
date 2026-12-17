@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call between 22:30 and 22:49. Outside the awaited hour each tick only moves the due time one step past the current time.",
+  "summary": "Action kind 0x73. One record lives for one game day and steps through three announcements: the season's opening hour, the season's closing hour, and the night call at hour 22 or later with minutes 30 to 49. Outside the awaited window a tick sets the due time to now and calls gm_AddTime(&gm_GameTime, 0, 0, 1).",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -106,7 +106,7 @@
       "id": "s2",
       "label": "2 Wait for night call",
       "value": "2",
-      "doc": "Due time is today 22:30."
+      "doc": "Due time is today 22:30; the call is made at any tick with hour 22 or later and minutes 30 to 49."
     },
     {
       "id": "cancelled",
@@ -183,7 +183,7 @@
         "gm_AddTime"
       ],
       "src": "he_RunNightWatchmanAnnouncements.c:129",
-      "doc": "It is not closing time yet. The watchman stays silent and the action checks again at once."
+      "doc": "It is not closing time yet. The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
       "from": "s2",
@@ -209,7 +209,7 @@
         "gm_AddTime"
       ],
       "src": "he_RunNightWatchmanAnnouncements.c:199",
-      "doc": "It is not yet half past ten at night. The watchman stays silent and the action checks again at once."
+      "doc": "The time is outside the night window (hour 22 or later, minutes 30 to 49). The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
       "from": "cancelled",

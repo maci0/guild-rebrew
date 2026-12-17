@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything."
+      "doc": "Bit 2 (value 4) of the flags byte at +0x78 is set. The function returns without doing anything."
     },
     {
       "name": "cmd_pending",
@@ -230,9 +230,11 @@
       ],
       "calls": [
         "gm_GetJobTrainingAttributes",
+        "gm_RandomMod",
         "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "cm_RequestSetEntityLevel",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
@@ -248,8 +250,12 @@
         "level_set = 1"
       ],
       "calls": [
+        "gm_GetJobTrainingAttributes",
+        "gm_RandomMod",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "cm_RequestSetEntityLevel",
+        "gm_LookupEntityRecordById",
         "cm_SendSetHE"
       ],
       "doc": "The new rank and the two attributes are still set, but the payer at +0xac can no longer be found, so nobody is told. The due time is set to now and cm_SendSetHE(-1) ends the action.",

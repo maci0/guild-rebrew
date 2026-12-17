@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The create handler found the alchemist and a positive result to work toward."
+      "doc": "The create handler found the alchemist and ahm_PickRandomUnknownRecipe returned a recipe (the lab has a free recipe slot and some recipe is not yet in it). There is no check on the duration."
     },
     {
       "name": "valid",
@@ -103,7 +103,7 @@
       "id": "sm2",
       "label": "-2 Invalid",
       "value": "-2",
-      "doc": "Written by the handler itself when the alchemist or the research subject is gone, or by he_CancelInvalidBuildingAction."
+      "doc": "Written by the handler itself when the alchemist is gone or ahm_CheckFlag fails (this kind has no research subject check), or by he_CancelInvalidBuildingAction."
     },
     {
       "id": "freed",
@@ -119,7 +119,11 @@
       "event": "create",
       "guard": "start_ok",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_PickRandomUnknownRecipe",
+        "ahm_CalcUnlockDuration",
         "gm_AddTime",
+        "gm_QueryEntities",
         "he_AssignActionSlot",
         "d3snd_PlayWorkerOrderVoice"
       ],
@@ -131,10 +135,12 @@
       "to": "freed",
       "event": "create",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_PickRandomUnknownRecipe",
         "he_FreeAction"
       ],
       "src": "he_StartAhmUnlockRecipe.c:44",
-      "doc": "The alchemist is missing or there is nothing to gain, so the research order is dropped at once."
+      "doc": "The alchemist is missing, or the lab has no free recipe slot or no unknown recipe left, so the research order is dropped at once."
     },
     {
       "from": "s0",
@@ -142,7 +148,7 @@
       "event": "tick",
       "guard": "!valid",
       "src": "he_RunAhmUnlockRecipe.c:31",
-      "doc": "The alchemist left the profession or the subject of the research disappeared. The order is abandoned."
+      "doc": "The alchemist is gone or left the profession. The order is abandoned."
     },
     {
       "from": "s1",
@@ -150,7 +156,7 @@
       "event": "tick",
       "guard": "!valid",
       "src": "he_RunAhmUnlockRecipe.c:31",
-      "doc": "The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost."
+      "doc": "The alchemist is gone or left the profession before the result was applied. The work is lost."
     },
     {
       "from": "sm2",

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "sequence",
-  "summary": "Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. After the fourth pulse the record lingers 22 hours and ends, which blocks a second 0x90 on the same building for that time.",
+  "summary": "Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. The dispatch 30 minutes after the fourth pulse sets state -1 and the record lingers 22 more hours before it ends, which blocks a second 0x90 on the same building for that time.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -89,7 +89,7 @@
       "id": "sm1",
       "label": "-1 Finished or cancelled",
       "value": "-1",
-      "doc": "The aura has no effect any more. After the fourth pulse the record stays 22 hours and blocks a new aura on the same building. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+      "doc": "The aura has no effect any more. Set 30 minutes after the fourth pulse, the record then stays 22 hours and blocks a new aura on the same building. Set through cm_SendSetHE(-1). The next dispatch frees the record."
     },
     {
       "id": "sm2",
@@ -184,7 +184,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "Fourth pulse done: state -1 with due_time = now + 22 hours.",
+      "doc": "The dispatch 30 minutes after the fourth pulse applies nothing more: state -1 with due_time = now + 22 hours.",
       "src": "he_RunAction0x90.c:49"
     },
     {

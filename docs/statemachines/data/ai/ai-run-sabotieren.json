@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Executes method 0x17: the character orders a sabotage of a rival's building. Action message 0x19 names the actor, the building it acts from, the target and a strength value.",
+  "summary": "Executes method 0x17: the character orders a sabotage of a rival's building. Action message 0x19 names the actor, the building it acts from (its current building at +0x170, or -1 when it is in none), the target and a strength value.",
   "sources": [
     {
       "function": "ai_RunSabotieren",
@@ -84,7 +84,9 @@
       ],
       "calls": [
         "gm_SearchTable67",
-        "cm_SendCopyEntityData"
+        "cm_SendLogAction",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x17",
       "doc": "The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent.",

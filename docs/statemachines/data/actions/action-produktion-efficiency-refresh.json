@@ -68,7 +68,7 @@
       "from": "counting",
       "to": "refresh-due",
       "event": "tick",
-      "guard": "minutes + elapsed >= 60",
+      "guard": "((minutes + elapsed) & 0xff) >= 60",
       "actions": [
         "minutes = (minutes + elapsed) & 0xff"
       ],
@@ -82,9 +82,9 @@
       "from": "counting",
       "to": "counting",
       "event": "tick",
-      "guard": "minutes + elapsed < 60",
+      "guard": "((minutes + elapsed) & 0xff) < 60",
       "actions": [
-        "minutes += elapsed"
+        "minutes = (minutes + elapsed) & 0xff"
       ],
       "calls": [
         "gm_CalcElapsedWorkMinutes"
@@ -102,11 +102,16 @@
         "refreshes++"
       ],
       "calls": [
+        "cm_RequestCopyEntityData",
+        "gm_LookupEntityRecordById",
         "gm_GetEntityHealthRatio",
         "gm_GetEntitySkill",
         "ahm_CalcRecipeProductivityBonus",
+        "gm_HasActiveSpecialObject",
+        "he_HasZigeunerAction0x9f",
         "gm_CountBuildingWorkers",
-        "gm_CalcAvgEntityFavor"
+        "gm_CalcAvgEntityFavor",
+        "gm_CalcElapsedWorkMinutes"
       ],
       "doc": "Recompute, reset to 0, then add this pass's minutes.",
       "src": "0x00571ff0"

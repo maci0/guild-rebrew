@@ -164,6 +164,8 @@
       "guard": "buildings == 0 || !has_storage",
       "calls": [
         "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "gm_GetBuildingTypeCategory",
         "gm_RandomMod",
         "gm_QueryEntities",
         "he_FreeAction"
@@ -180,6 +182,13 @@
         "messages++"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "gm_GetBuildingTypeCategory",
+        "gm_RandomMod",
+        "gm_QueryEntities",
+        "gm_NextEntityQueryMatch",
+        "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_GetSeasonPrice",
         "io_FormatTextBuffer",
@@ -194,6 +203,13 @@
       "to": "freed",
       "event": "tick",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "gm_GetBuildingTypeCategory",
+        "gm_RandomMod",
+        "gm_QueryEntities",
+        "gm_NextEntityQueryMatch",
+        "gm_GetMsgField",
         "cm_SendSellObjekt",
         "gm_GetSeasonPrice",
         "he_FreeAction"

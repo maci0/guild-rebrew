@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything."
+      "doc": "Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything."
     },
     {
       "name": "building_found",

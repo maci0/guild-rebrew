@@ -91,6 +91,7 @@
         "ret = 0x42"
       ],
       "calls": [
+        "gm_ResolveEntityById",
         "ai_FireCannonVolley"
       ],
       "returns": "0x42",

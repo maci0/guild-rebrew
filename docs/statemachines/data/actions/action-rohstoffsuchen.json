@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also used by the Zigeuner (gypsy) building category 0x1f. Up to four workers search for the item named at +0xac. While the building is open, every call adds elapsed minutes times a tech factor per working actor to a float yield at +0xb0 and subtracts the elapsed minutes from a 360 minute budget at +0xb4. When the budget is used up, or the workers, building or store are gone, the same call pays out the yield, reports to the owner and frees the record.",
+  "summary": "Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also used by the Zigeuner (gypsy) building category 0x1f. Up to four workers search for the item named at +0xac. While the building is open, every call adds elapsed minutes / 60 times a tech factor per working actor (one unit per worker hour at factor 1) to a float yield at +0xb0 and subtracts the elapsed minutes from a 360 minute budget at +0xb4. When the budget is used up, or the workers, building or store are gone, the same call pays out the yield, reports to the owner and frees the record.",
   "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
   "sources": [
     {
@@ -223,7 +223,7 @@
         "he_AssignActionSlot",
         "gm_AddTime"
       ],
-      "doc": "Assigns each actor to the store's action slot, clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
+      "doc": "Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
       "src": "he_StartRohstoffsuchen.c:45"
     },
     {

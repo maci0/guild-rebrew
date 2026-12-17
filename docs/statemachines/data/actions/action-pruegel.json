@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 0x1a, Pruegel (pay a thug to beat up a person). The record waits for the thug character to be allocated, walks him to the victim's building, checks for a nearby patrol, resolves the beating by a skill check, walks him home and then removes him. Each he_RunPruegel call handles the current action_state. Kind 0x1a is HE_PRUEGEL (beating) in he_ActionNames.",
+  "summary": "Runs action kind 0x1a, Pruegel (pay a thug to beat up a person). The record waits for the thug character to be allocated, walks him to the victim's building, checks for a nearby patrol and resolves the beating by a skill check, then removes him. Only a thug released by a patrol (state 9) is sent home first; after a beating no walk is started, so state 5 normally finds him standing and ends the action. Each he_RunPruegel call handles the current action_state. Kind 0x1a is HE_PRUEGEL (beating) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -226,9 +226,9 @@
     },
     {
       "id": "s5",
-      "label": "5 Walking home",
+      "label": "5 Wait until thug stops",
       "value": "5",
-      "doc": "Polls the thug every 4 minutes until he stops moving."
+      "doc": "Polls the thug every 4 minutes until he stops moving. Only the state 9 exit starts a walk home; after the beating in state 4 nothing starts one, so the thug is usually already standing."
     },
     {
       "id": "s7",
@@ -527,6 +527,7 @@
         "attacker_ap_delta = -1"
       ],
       "calls": [
+        "gm_EvalSkill3PrivilegeCheck",
         "gm_HasActiveSpecialObject",
         "gm_ModifyHealth",
         "he_PostEntityMessage"
@@ -543,6 +544,7 @@
         "outcome = 2"
       ],
       "calls": [
+        "gm_EvalSkill3PrivilegeCheck",
         "gm_HasActiveSpecialObject",
         "he_PostEntityMessage"
       ],
@@ -582,7 +584,7 @@
         "gm_TryRecordCrime",
         "cm_RequestCopyEntityData"
       ],
-      "doc": "Failure: messages 0x173d and 0x173c, no damage, crime 0x15 still recorded.",
+      "doc": "Failure: messages 0x173d and 0x173c, no damage, crime 0x15 still recorded, and cm_RequestCopyEntityData(-0x19) unless the victim is type 6 or 7, as on success.",
       "src": "he_RunPruegel.c:259"
     },
     {
@@ -612,7 +614,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "doc": "The thug is still walking home. The next check is 4 minutes from now (+0x52).",
+      "doc": "The thug is still walking. The next check is 4 minutes from now (+0x52).",
       "src": "he_RunPruegel.c:270"
     },
     {
@@ -620,7 +622,7 @@
       "to": "sm1",
       "event": "tick",
       "guard": "fighter_found && !fighter_moving",
-      "doc": "The thug is home again and his job is done.",
+      "doc": "The thug has stopped moving (home again after a patrol release, or still at the victim after a beating) and his job is done.",
       "src": "he_RunPruegel.c:272"
     },
     {

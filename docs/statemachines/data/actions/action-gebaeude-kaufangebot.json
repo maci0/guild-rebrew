@@ -141,7 +141,7 @@
         "he_FreeAction"
       ],
       "src": "0x005647a0",
-      "doc": "The bidder or the building no longer exists, so the offer is dropped without a message."
+      "doc": "The bidder or the building no longer exists, so the offer is dropped without a message. Only he_FreeAction runs (0x0056479f): if the building still exists, the offer flag 0x200 that he_StartGebaeudeKaufangebot set in its field +0x5a is not cleared on this path."
     },
     {
       "from": "s0",

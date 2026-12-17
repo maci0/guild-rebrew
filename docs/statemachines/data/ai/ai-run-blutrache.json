@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Executes method 0x44: the character calls a blood feud against a family. It pays with action points, gets bit 8 of flags_1cc, and every listed member of the target family loses favor towards the target person according to a skill duel. The affected group is shown a message.",
+  "summary": "Executes method 0x44: the character calls a blood feud. It pays with action points and gets bit 8 of flags_1cc, then a relation change of minus (50 + 50 * skill duel score) is sent between the target person and each counted participant, and the group message is shown. Because of the inverted counting only the first participant (order 1 field +0xc) is affected when all lookups succeed; every failed later lookup adds a null entry to the list.",
   "sources": [
     {
       "function": "ai_RunBlutrache",
@@ -38,13 +38,13 @@
       "doc": "The first participant named in the order exists."
     },
     {
-      "name": "members",
+      "name": "failed_lookups",
       "role": "input",
       "type": "int",
-      "init": 2,
-      "doc": "Number of participants gathered (1..4).",
-      "min": 1,
-      "max": 4
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "How many of the three later participant lookups (order 1 field +8, order 2 fields +0xc and +8) found no entity. Each failure adds one entry to the participant count; a successful lookup is written into the next slot and overwritten by the following lookup without being counted."
     },
     {
       "name": "hit",
@@ -97,7 +97,10 @@
       ],
       "returns": "0",
       "doc": "The feud has no valid target or participants.",
-      "src": "ai_RunBlutrache.c:22"
+      "src": "ai_RunBlutrache.c:22",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "*",
@@ -105,9 +108,10 @@
       "event": "run",
       "actions": [
         "ret = 0x44",
-        "hit = members"
+        "hit = 1 + failed_lookups"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_ModifyHealth",
         "cm_RequestChangeBits",
         "gm_CalcSkillDuelScore",
@@ -115,12 +119,12 @@
         "he_ShowZigeunerGroupMessage"
       ],
       "returns": "0x44",
-      "doc": "The character declares the feud; each participant's standing drops by 50 plus up to 50 depending on the duel of skill 4.",
+      "doc": "The character declares the feud. The first participant's relation to the target drops by 50 plus up to 50 depending on the duel of skill 4; any extra counted entry is a null pointer whose first word is read at 0x4ab8cb.",
       "src": "ai_RunBlutrache.c:48"
     }
   ],
   "notes": [
-    "The participant counting in the C looks inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:35 to 47). The function is RELOC matched in the TL clients, so this is what the game does.",
+    "The participant counting is inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:31 to 45), and native GOLDTL 0x4ab83f to 0x4ab873 agrees. The loop then passes those null entries to gm_CalcSkillDuelScore and reads the slot word at address 0 (0x4ab8cb), so a failed later lookup would fault; when all lookups succeed only participant 0 is processed.",
     "No GOLD address in the source header; functions.tsv lists GOLD 0x004ab6b0."
   ]
 }

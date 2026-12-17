@@ -99,7 +99,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The chosen good has object kind 0x17 (a crop that is planted and harvested)."
+      "doc": "The chosen good has object kind 0x17, a raw material (see ai-run-resource-master-setup-latch for the list). In a category 0xb building it is planted and harvested (kind 0x28); elsewhere, for example ores and stone, it is mined (kind 3). The states call it a crop for short."
     },
     {
       "name": "crop_in_store",
@@ -439,6 +439,16 @@
     {
       "from": "owner-check",
       "to": "scan",
+      "guard": "human_owner",
+      "calls": [
+        "hp_PickWeightedProdItem"
+      ],
+      "src": "0x0047f9cd",
+      "doc": "The owner slot has kind 6 and hp_PickWeightedProdItem is called, but the setup left native register esi at 0, so the wish is ignored and the Meister decides alone."
+    },
+    {
+      "from": "owner-check",
+      "to": "scan",
       "src": "0x0047f9c0",
       "doc": "No human owner, so the Meister decides alone."
     },
@@ -656,7 +666,7 @@
     "ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.",
     "Checks shared by the wish and the scans: craft store bytes +0x1c and +0x1d must reach plan fields min_1 (+0x1c) and min_2 (+0x20) (native compares at 0x0047fafa), plan capacity must cover one batch (object prototype +0x36), gm_FindCityItemHolder must return a holder and gm_eval_SlotVoll for that holder must reach batch plus the plan's stock. min_1 and min_2 are only ever written 0 (ai_CollectBuildingGoodsPlan.c:78, 79 and the appended rows, GOLDTL 0x00484a2f, 0x00484a35, 0x00484d3f, 0x00484d45); no other C file or SIZE_MISMATCH native of the Meister planning writes them, so the level check always passes. Store bytes +0x1c and +0x1d are the store's slot limits (gm_eval_SlotVoll, spiel.c:7462).",
     "Action kind 9 is HE_NEUE_VORKOMMEN_SUCHEN (search for new deposits), see the actions slice. The setup message has type byte 9 and byte +0x36 set to 1.",
-    "The planting loop chooses the crop with up to 4 * ai_ProductionGoodsCount random draws and stops at the first row of object kind 0x17 (0x0048008f). The zone index is the last of 8 zone names that contains PFLANZBAR. If none matches, the index variable is used uninitialised (0x00480058 is the only write).",
+    "The planting loop chooses the crop with up to 4 * ai_ProductionGoodsCount random draws and stops at the first row of object kind 0x17 (0x0048008f). The zone index is the last of 8 zone names that contains PFLANZBAR. If none matches, the variable keeps the production list record pointer stored in the same stack slot at 0x0047f6e2; no grid cell byte can equal it, so nothing is planted but the latch is still set.",
     "ai_PlanGoodIngredients can set flag 8 on further rows, so several kind 4 actions can be dispatched in one pass. The simulation tracks one chosen row.",
     "When the Meister's building is the one shown in the debug view (ai_MeisterDebugState.owner), the worker count and up to 4 dispatched plan rows are copied to debug buffers (0x0047ff05, 0x004802b9). Left out of the states.",
     "The action kinds are 3 HE_ABBAU (mining), 4 HE_PRODUKTION, 8 HE_VORKOMMEN_SUCHEN (search a deposit) and 0x28 HE_ERNTEN (harvest a plant), see ai-meister-action-dispatch."

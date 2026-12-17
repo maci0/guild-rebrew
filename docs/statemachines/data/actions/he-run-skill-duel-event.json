@@ -204,6 +204,7 @@
       ],
       "calls": [
         "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
         "he_FreeAction"
@@ -221,6 +222,7 @@
       ],
       "calls": [
         "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
         "he_FreeAction"
@@ -264,6 +266,7 @@
       ],
       "calls": [
         "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
         "he_FreeAction"
@@ -281,6 +284,7 @@
       ],
       "calls": [
         "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
         "he_PostEntityMessage",
         "cm_RequestCopyEntityData",
         "he_FreeAction"

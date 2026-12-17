@@ -115,8 +115,10 @@
         "freed = 1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "he_StartHandlungSearch",
         "he_fn_Handlung",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "cm_SendSetHE",
         "he_FreeAction"
@@ -133,6 +135,9 @@
         "freed = 1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "he_FreeAction"
       ],
       "src": "he_StartHauchDesVerfalls.c:49",
@@ -146,6 +151,9 @@
         "requested_state = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "gm_AddTime",
         "gm_ModifyHealth",
         "gm_TryRecordCrime"

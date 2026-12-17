@@ -139,13 +139,13 @@
       "id": "s2",
       "label": "2 Walk to building",
       "value": "2",
-      "doc": "The spy is on the way to a building in town. Checked every five minutes."
+      "doc": "The spy is on the way to a building in town. While he walks, each check moves the due time 10 minutes on (5 at the start of the step and 5 more on the retry)."
     },
     {
       "id": "s3",
       "label": "3 Walk to watched house",
       "value": "3",
-      "doc": "The observation time is over and the spy heads for the watched house to finish the job. Checked every five minutes."
+      "doc": "The observation time is over and the spy heads for the watched house to finish the job. While he walks, each check moves the due time 10 minutes on."
     },
     {
       "id": "s4",
@@ -297,6 +297,8 @@
       "to": "s2",
       "event": "step",
       "calls": [
+        "io_FormatTextBuffer",
+        "gm_LookupEntityRecordById",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_AddTime",
@@ -326,7 +328,7 @@
         "cm_SendSetHE"
       ],
       "src": "he_RunSpionage.c:161",
-      "doc": "The spy disappeared on the way; the job is ended a minute later."
+      "doc": "The spy disappeared on the way; the job is ended with the due time 6 minutes after the previous one (5 added at the start of the step, 1 here)."
     },
     {
       "from": "s2",
@@ -337,7 +339,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "Not there yet: check again in five minutes.",
+      "doc": "Not there yet: check again 10 minutes after the previous due time, because the 5 minutes added at the start of the step are added again.",
       "src": "he_RunSpionage.c:167"
     },
     {
@@ -357,11 +359,15 @@
       "event": "step",
       "guard": "time_up",
       "calls": [
+        "gm_ResolveEntityById",
+        "gm_AddTime",
+        "gm_IsEntityAtBuilding",
+        "gm_CompareGameTime",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "cm_SendSetHE"
       ],
-      "doc": "Job time over: walk to the watched house.",
+      "doc": "Job time over: walk to the watched house. The due time is 5 minutes after the previous one.",
       "src": "he_RunSpionage.c:175"
     },
     {
@@ -369,9 +375,13 @@
       "to": "s1",
       "event": "step",
       "calls": [
+        "gm_ResolveEntityById",
+        "gm_AddTime",
+        "gm_IsEntityAtBuilding",
+        "gm_CompareGameTime",
         "cm_SendSetHE"
       ],
-      "doc": "Time left: pick the next building.",
+      "doc": "Time left: pick the next building, due 5 minutes after the previous due time.",
       "src": "he_RunSpionage.c:178"
     },
     {
@@ -395,7 +405,7 @@
         "cm_SendSetHE"
       ],
       "src": "he_RunSpionage.c:191",
-      "doc": "The spy is still walking to the watched house; look again in five minutes."
+      "doc": "The spy is still walking to the watched house; look again 10 minutes after the previous due time (5 at the start of the step, 5 more here)."
     },
     {
       "from": "s3",

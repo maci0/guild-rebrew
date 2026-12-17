@@ -111,7 +111,11 @@
       "event": "step",
       "guard": "action_state != 0",
       "src": "0x005555ec",
-      "doc": "The action is in some other state; it only collects the taverns and returns without visits or rescheduling."
+      "doc": "The action is in some other state; it only collects the taverns and returns without visits or rescheduling.",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities"
+      ]
     },
     {
       "from": "waiting",
@@ -123,11 +127,16 @@
         "day_wrap = 0"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
         "gm_FindMatchingSimEntry",
         "gm_GetSeasonPrice",
         "gm_AccumulateTyped2",
         "cm_SendSellObjekt",
         "cm_RequestTransferCurrencyNoKill",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
         "gm_AddTime"
       ],
       "src": "0x005559e5",
@@ -142,17 +151,24 @@
         "day_wrap = 1"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
         "gm_FindMatchingSimEntry",
+        "gm_GetSeasonPrice",
+        "gm_AccumulateTyped2",
         "cm_SendSellObjekt",
-        "cm_RequestTransferCurrencyNoKill"
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute"
       ],
       "src": "0x005559f3",
       "doc": "The last batch reached slot 0x300. The cursor and +0xb0 are cleared, the date word at +0x52 is advanced by one and +0x56 and +0x58 are set to 0x16 and 0x1e again, so the town visits the taverns once per day."
     }
   ],
   "notes": [
-    "Per person (native 0x0055562f..0x005559c7): prices are the season prices of 0x179 and 0x17a times 1.5, the amount bought is 3 to 6, and wealth w comes from gm_AccumulateTyped2. If w is above 0.65 times the dearer price and the tavern stocks both goods, a coin flip picks food or drink. Otherwise food is bought if w is above its price and food is stocked, else drink if w is above its price and drink is stocked, else only the visit counter +0x69 rises when w is above the food price.",
-    "Each sale makes two cm_RequestTransferCurrencyNoKill calls, 0.65 times the price for the person and the full price for the tavern owner (direction of each transfer not verified); the counters +0x65, +0x6b and +0x69 are cleared daily by gm_RolloverBuilding0x16Stats.",
+    "Per person (native 0x0055562f..0x005559c7): prices are the season prices of 0x179 and 0x17a times 1.5, wealth w comes from gm_AccumulateTyped2, and a number q of 3 to 6 is rolled. If w is above 0.65 times the dearer price and the tavern stocks both goods, a coin flip picks food or drink. Otherwise food is bought if w is above the food price and food is stocked, else drink if w is above the drink price and drink is stocked, else, when w is above the drink price but drink is not stocked, only the counter +0x69 rises by q if w is also above the food price. A purchase sells one unit (cm_SendSellObjekt amount 1); the tavern's +0x65 rises by the unit price and +0x6b and +0x69 rise by q.",
+    "Each sale makes two cm_RequestTransferCurrencyNoKill(destination, source, town, amount) calls: the person pays 0.65 times the price to destination -1, and the tavern owner receives the full price from source -1, so the owner's income does not come out of the person's money. The counters +0x65, +0x6b and +0x69 are cleared daily by gm_RolloverBuilding0x16Stats.",
     "The meaning of the due fields +0x52, +0x56 and +0x58 as date, hour 22 and minute 30 follows the pos14 game time layout and is not verified."
   ]
 }

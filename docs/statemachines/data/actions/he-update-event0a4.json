@@ -41,8 +41,8 @@
       "values": {
         "0": "none",
         "1": "item or gold",
-        "2": "skill or favor",
-        "3": "scaled gold"
+        "2": "3 to 6 action points",
+        "3": "gold, 1 to 3 times the price of object 0x2b7"
       }
     }
   ],
@@ -99,11 +99,13 @@
         "reward = 1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_RandomFloat01",
         "he_RewardRandomItemOrGold0a4",
         "he_FreeAction"
       ],
       "src": "he_UpdateEvent0a4.c:19",
-      "doc": "Best result, one chance in five: the owner gets a random item or gold."
+      "doc": "Best result, one chance in five: the owner gets one unit of a random good (gm_PickRandomOfferId(3, 6)), or its season price in gold when gm_CheckEntityObjectSlots reports no room for it."
     },
     {
       "from": "pending",
@@ -114,11 +116,13 @@
         "reward = 2"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_RandomFloat01",
         "he_GrantSmallSkillOrFavor0a4",
         "he_FreeAction"
       ],
       "src": "he_UpdateEvent0a4.c:22",
-      "doc": "Middle result, two chances in five: the owner gets a small skill or favor bonus."
+      "doc": "Middle result, two chances in five: the owner gains 3 to 6 action points (he_GrantSmallSkillOrFavor0a4 calls gm_ModifyHealth(owner, gm_RandomMod(4) + 3); the function name is misleading)."
     },
     {
       "from": "pending",
@@ -128,11 +132,13 @@
         "reward = 3"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_RandomFloat01",
         "he_GrantScaledGold0a4",
         "he_FreeAction"
       ],
       "src": "he_UpdateEvent0a4.c:25",
-      "doc": "Common result, two chances in five: the owner gets gold scaled to his situation."
+      "doc": "Common result, two chances in five: the owner gets gold worth the town's season price of object 0x2b7 times a random factor from 1 to 3."
     },
     {
       "from": "end",

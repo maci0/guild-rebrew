@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "dispatcher",
-  "summary": "Called once per frame from main_RunFrameLoop. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.",
+  "summary": "Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
@@ -69,7 +69,7 @@
     {
       "id": "frame",
       "label": "he_RunQueuedActions()",
-      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop.c:295)."
+      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop.c:295), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0."
     },
     {
       "id": "next",

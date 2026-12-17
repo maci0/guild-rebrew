@@ -49,13 +49,6 @@
       "doc": "An object of type 0xf2 is present in the church (query result)."
     },
     {
-      "name": "msg",
-      "role": "output",
-      "type": "int",
-      "init": 0,
-      "doc": "Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent."
-    },
-    {
       "name": "ret",
       "role": "output",
       "type": "int",
@@ -115,12 +108,17 @@
         "ret = 0x26"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
         "cm_RequestTransferCurrencyNoKill",
         "gs_ClearTargetStraftaten",
         "he_NotifyAblassPurchase"
       ],
       "returns": "0x26",
-      "doc": "The character pays for absolution. The method's effect on its drives is scaled by the bought weight.",
+      "doc": "The character pays for absolution: the amount is added to its wealth field and paid out, and the church owner receives amount / log10(amount). The saved drive effects of method 0x26 (am_Methods record, 0x1009b8c to 0x1009b9c) are set to its base effects times the bought weight.",
       "src": "ai_RunAblassKaufen.c:51"
     },
     {
@@ -132,6 +130,8 @@
         "ret = 0x26"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
         "gs_ClearTargetStraftaten",
         "gm_ModifyHealth",
         "he_NotifyConfession"

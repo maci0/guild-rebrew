@@ -192,7 +192,7 @@
     {
       "id": "housekeeping",
       "label": "Staff and upgrade upkeep",
-      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and buys goods for the sales stall."
+      "doc": "Before choosing a product the Meister hires or manages workers, asks for building upgrades and may pay for a repair or a missing building extension (ai_BuyStallGoods)."
     },
     {
       "id": "pick-graveyard",
@@ -280,7 +280,7 @@
         "trade_ran = 0"
       ],
       "src": "ai_EvaluateMeister.c:77",
-      "doc": "The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 1 of his flag word +0x1b4 is set."
+      "doc": "The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set."
     },
     {
       "from": "idle",
@@ -425,7 +425,7 @@
         "gm_UpdateWorkerArrival"
       ],
       "src": "0x004834e9",
-      "doc": "Graveyard upkeep: hire a worker, request slot and extension upgrades, restock the stall, flag workers for training, send action 0x8f and update arriving workers."
+      "doc": "Graveyard upkeep: hire a worker, request slot and extension upgrades, pay for a repair or a missing extension, flag workers for training, send action 0x8f and update arriving workers."
     },
     {
       "from": "collect",
@@ -438,7 +438,7 @@
         "ai_BuyStallGoods"
       ],
       "src": "0x0047f7fd",
-      "doc": "Raw material building upkeep: goods that are ingredients of another local good get flag 4, then workers are managed, upgrades requested and the stall restocked."
+      "doc": "Raw material building upkeep: goods that are ingredients of another local good get flag 4, then workers are managed, upgrades requested and a repair or missing extension paid for."
     },
     {
       "from": "housekeeping",
@@ -525,7 +525,7 @@
         "ai_StartGrabpflege"
       ],
       "src": "0x00483cf1",
-      "doc": "Graveyard: blocked actions of kind 4 are cancelled, workers that are idle or on a kind 4 action are counted, grave care (Grabpflege) is started."
+      "doc": "Graveyard: blocked actions of kind 4 are cancelled; workers that are idle or on a kind 4 action are taken off it (he_AssignActionSlot with action 0) and counted; grave care (Grabpflege) is started."
     },
     {
       "from": "prune",
@@ -540,7 +540,7 @@
         "he_AssignActionSlot"
       ],
       "src": "0x0047fe45",
-      "doc": "Resource building: blocked actions of kinds 4, 8 and 3 are cancelled and workers not on a kind 0x28 action are counted."
+      "doc": "Resource building: blocked actions of kinds 4, 8 and 3 are cancelled; workers not on a kind 0x28 action are taken off their action (he_AssignActionSlot with action 0) and counted."
     },
     {
       "from": "count",

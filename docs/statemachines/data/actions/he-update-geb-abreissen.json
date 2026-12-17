@@ -101,6 +101,7 @@
       "to": "s0",
       "event": "start",
       "calls": [
+        "gm_StartFilteredEntitySearch",
         "cm_RequestChangeBits"
       ],
       "doc": "The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0.",
@@ -119,12 +120,13 @@
       "to": "s1",
       "event": "step",
       "calls": [
+        "gm_StartFilteredEntitySearch",
         "cm_RequestCancelEntityEvent",
         "gm_FindFallbackPublicBuilding",
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "doc": "For each of the 768 entity slots whose +0x16c points at the building: cancels its running event and starts a movement named GebAbreissen. Next call after 5 minutes.",
+      "doc": "For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes.",
       "src": "he_UpdateGebAbreissen.c:72"
     },
     {
@@ -135,6 +137,8 @@
         "demolished = bld_found && !is_cat_0f"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "cm_RequestDestroyBuilding",
         "he_FreeAction"

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Moves employed characters between home and workplace once per day. The record is created with a due time of 06:15. In state 0 (morning) it sends workers to their workplace, one walking character per dispatch before opening time and everyone else by direct placement once the buildings open. In state 1 (evening, first due at closing time) it sends them home or to a Wirtshaus (tavern), and frees itself two hours after closing. Each character is marked in its flag word +0x1c8 so it is handled once, see action-daily-routine-worker-flags.",
+  "summary": "Moves employed characters between home and workplace once per day. The record is created with a due time of 06:15. In state 0 (morning) it sends workers to their workplace, one walking character per dispatch before opening time, workers of workplaces without a 3D object (or of the kind gm_CheckEntityType accepts) by direct placement at any hour, and everyone else by direct placement once the buildings open. In state 1 (evening, first due at closing time) it sends them home or to a Wirtshaus (tavern), and frees itself in the first dispatch more than two hours after closing. Each character is marked in its flag word +0x1c8 so it is handled once, see action-daily-routine-worker-flags.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
@@ -57,6 +57,13 @@
       "type": "bool",
       "init": 0,
       "doc": "This pass started at least one counted movement (a walk to work in state 0, any trip home in state 1)."
+    },
+    {
+      "name": "early_place",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The morning scan met a worker away from work whose workplace (+0x16c) is accepted by gm_CheckEntityType or has no 3D object (+0x61 == 0). Such a worker is placed at the workplace at once, whatever the hour; this does not stop the scan and does not move the due time."
     },
     {
       "name": "same_day",
@@ -213,8 +220,23 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "doc": "Before opening: the scan stops after the first worker it sends walking (\"Go to work\"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_CountCharacters(0, 0) and home and current building closer than the float at 0x665ec4. due = now + 5 minutes.",
+      "doc": "Before opening: the scan stops after the first worker it sends walking (\"Go to work\"). That needs hour < open_hour - 1, a workplace not owned by a human player (slot kind not 6 or 7), fewer than 0x20 characters from ch_CountCharacters(0, 0) and workplace and the building the worker is in closer than the float at 0x665ec4. due = now + 5 minutes.",
       "src": "0x00567834"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "early_place",
+      "calls": [
+        "he_GetEntityReturnTarget",
+        "gm_CheckEntityType",
+        "cm_RequestCancelEntityEvent",
+        "cm_RequestChrMoveToUniverse",
+        "cm_RequestChrWalkToDummy"
+      ],
+      "doc": "Before opening, a worker whose workplace is accepted by gm_CheckEntityType or has no 3D object is put straight at dummy_EINGANG of the workplace and flagged 0x1000. Nobody walks, so the due time stays and the handler runs again on the next pass.",
+      "src": "0x005677b0"
     },
     {
       "from": "s0",
@@ -249,7 +271,7 @@
       "from": "s1",
       "to": "freed",
       "event": "tick",
-      "guard": "hour >= close_hour + 2",
+      "guard": "hour > close_hour + 2",
       "actions": [
         "rechecks += walk_started",
         "all_sent_home = 1"
@@ -262,7 +284,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "doc": "Final sweep: every remaining worker without flag 0x800 is placed at home (dummy_EINGANG, or dummy_TUER when no inner target exists) or at a tavern, flagged, then the record is freed.",
+      "doc": "Final sweep, in the first dispatch whose whole hour is above closing + 2 (native strict compare at 0x00567dc2): every remaining worker without flag 0x800 is placed at home (dummy_EINGANG, or dummy_TUER when no inner target exists) or at a tavern, flagged, then the record is freed. In the season whose closing hour is 21 this never happens, because the hour never exceeds 23; the record is then freed by the day check.",
       "src": "0x00567fb1"
     },
     {
@@ -283,7 +305,7 @@
         "cm_RequestChangeBits",
         "gm_AddTime"
       ],
-      "doc": "The shops have closed and workers leave for home or the Wirtshaus (tavern). Workers of buildings owned by human players are all sent in one pass (\"Go home\", or \"Go to wirtshaus\" when taverns exist, gm_AccumulateTyped2 > 0xc80 and gm_RandomMod(2) != 0). Other workers follow one per pass. Each gets flag 0x800 and loses 0x1000. due = now + 5 minutes.",
+      "doc": "The shops have closed and workers leave for home or the Wirtshaus (tavern). Workers of buildings owned by human players are all sent in one pass (\"Go home\", or \"Go to wirtshaus\" when taverns exist, gm_AccumulateTyped2 > 0xc80 and gm_RandomMod(2) != 0). Other workers follow one per pass, and only in a pass where no player-owned workplace worker was handled. Each gets flag 0x800 and loses 0x1000. due = now + 5 minutes.",
       "src": "0x00567d97"
     },
     {
@@ -295,11 +317,16 @@
     }
   ],
   "notes": [
-    "he_RunDailyRoutine is SIZE_MISMATCH in GoldTL, GOLD and GoldDETL. Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeAction sites, the hour comparisons against the open and close tables, the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. These agree with the C body.",
+    "he_RunDailyRoutine is SIZE_MISMATCH in GoldTL, GOLD and GoldDETL. Verified from the GoldTL disassembly: the jump table on action_state + 2 (0x00567fd8: -2 and -1 free, 0 and 1 as modelled), the single state write (0x0056795d), the three he_FreeAction sites, the hour comparisons against the open and close tables (the final sweep test differs, see findings), the day and mode tests at 0x00567979, the flag tests and writes (0x1000 and 0x800) and the order of all calls. Apart from the findings these agree with the C body.",
     "The per-entity filters of the five scan loops were checked in the GoldTL disassembly. Each loop walks the entity slots with esi at a fixed field (0x7f4e0c = slot +0x16c, 0x7f4e04 = +0x164, 0x7f4e24 = +0x184) and tests the employment bytes +0x164/+0x165, the workplace building +0x16c, +0x170 (final sweep only), the current place +0x184 and the flag word +0x1c8; the evening passes skip workplaces whose building prototype type is 4, 0x10 or 0x13. All five loops agree with the C body. The float constants are [0x665ec4] 7000.0 (distance limit, 0x00567711), [0x6628a0] 1.0 (one hour before opening, 0x0056773f) and [0x662918] 2.0 (two hours after closing, 0x00567dbc), as in the C body.",
     "Buildings whose prototype type is 4, 0x10 or 0x13 are skipped by the evening passes.",
     "In the evening pass for player owned workplaces the walk home with an inner target is skipped once 0x40 characters were handled in the pass; the character is still flagged.",
     "GOLD (0x0055f2b0) is 8 bytes longer (2656 against 2648). The difference was not examined.",
-    "+0xac is written with the index of the last handled entity slot; no reader was found in this function."
+    "+0xac is written with the index of the last handled entity slot; no reader was found in this function.",
+    "The tables hold whole hours: open 8, 7, 8, 9 and close 20, 21, 20, 19 for season 0 to 3 (floats at 0x696540 and 0x696550)."
+  ],
+  "findings": [
+    "he_RunDailyRoutine.c:101 stores the workplace pointer (+0x16c) in the walk counter, so the C loop would stop at the first worker away from work and reschedule; native (0x00567631 to 0x005677db) never writes that pointer to the counter and increments it only after a walk (0x00567788).",
+    "he_RunDailyRoutine.c:277 runs the final sweep when hour >= close + 2; native at 0x00567dc2 (fcompp, test ah,5, jp) runs it only when close + 2 < hour."
   ]
 }

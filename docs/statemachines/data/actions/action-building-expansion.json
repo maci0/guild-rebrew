@@ -240,13 +240,15 @@
         "reported = 1"
       ],
       "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gm_FindBuildingOwner",
         "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "doc": "Last step of the first counter with nothing left in the second.",
+      "doc": "Last step of the first counter with nothing left in the second: the last unit is added to object+0x1c (when below the limit), then the owner gets text 0x1bba as in the final transition below and the record is freed.",
       "src": "he_RunBuildingExpansion.c:129"
     },
     {
@@ -275,6 +277,8 @@
         "reported = 1"
       ],
       "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gm_FindBuildingOwner",
         "gm_FindBuildingPrimarySlot",

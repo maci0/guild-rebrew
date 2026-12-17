@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned."
+      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2812); the slot then counts as resolved, which the model ignores (slot1 = 1 always)."
     },
     {
       "name": "status1",

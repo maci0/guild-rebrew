@@ -84,7 +84,7 @@
     {
       "id": "overfull-dump",
       "label": "Overfull lane dump",
-      "doc": "For each goods plan with (flags & 6) == 0 whose stock is above gm_GetStorageSlotCapacity * 3 / 4: sell quantity = max(stock / 4, 5)."
+      "doc": "For each goods plan with (flags & 6) == 0 whose stock is above gm_GetStorageSlotCapacity * 3 / 4: sell quantity = min(max(stock / 4, 5), stock)."
     }
   ],
   "transitions": [

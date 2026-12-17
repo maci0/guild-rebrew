@@ -128,9 +128,14 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Return value of he_RunSpyKillerCheck.",
-      "min": 0,
-      "max": 2
+      "doc": "Return value of he_RunSpyKillerCheck (spy record looked up by the serial in +0xc4).",
+      "min": -1,
+      "max": 1,
+      "values": {
+        "-1": "no check: no kind 0x18 record, +0xc4 not below 0x14, spy character missing, or the spy won the skill test",
+        "0": "spy 1850 units or more away: the assassin follows the spy's current target building",
+        "1": "spy caught: the Spionage action is cancelled"
+      }
     },
     {
       "name": "outcome",
@@ -144,7 +149,7 @@
         "2": "mode 1 failure",
         "3": "mode 2 success",
         "4": "mode 2 failure",
-        "5": "mode 4 triggered"
+        "5": "mode 4 attempted"
       }
     },
     {
@@ -446,7 +451,7 @@
         "cm_GetCommandResult",
         "cm_SendSetHE"
       ],
-      "doc": "The assassin has arrived and is hired to kill spies, so he goes straight on the hunt instead of to a target building. +0xb8 = id of the spawned assassin. Mode 3: due time = now, cm_SendSetHE(6).",
+      "doc": "The assassin character was spawned and is hired to kill spies, so he goes straight on the hunt instead of to a target building. +0xb8 = id of the spawned assassin. Mode 3: due time = now, cm_SendSetHE(6).",
       "src": "he_RunAssassinAction.c:86"
     },
     {
@@ -593,7 +598,7 @@
         "he_TryTriggerAction0x9b",
         "cm_SendSetHE"
       ],
-      "doc": "The assassin tries to weaken the victim, whose skills count only half for two days if it works (follow-up action 0x9b). Both sides are told whether it worked. Mode 4: he_TryTriggerAction0x9b(building id, victim).",
+      "doc": "The assassin tries to weaken the victim, whose skills count only half for two days if it works (follow-up action 0x9b). Both sides are told whether it worked, unless the victim already has a 0x9b record or the home building is gone; then nothing happens. Mode 4: he_TryTriggerAction0x9b(home building id, victim).",
       "src": "he_RunAssassinAction.c:171"
     },
     {
@@ -747,9 +752,12 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_RunSpyKillerCheck",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The spy is still too far away to be caught, so the assassin keeps after him. he_RunSpyKillerCheck returned 0: due time = now, cm_SendSetHE(7).",
+      "doc": "The spy is still too far away to be caught, so the assassin keeps after him and is redirected when the spy's target building changed. he_RunSpyKillerCheck returned 0 (it also added 1 to +0xc4): the 6 minutes added by gm_AddTime are overwritten, due time = now, cm_SendSetHE(7).",
       "src": "he_RunAssassinAction.c:276"
     },
     {
@@ -757,10 +765,12 @@
       "to": "s6",
       "event": "tick",
       "calls": [
+        "he_StartHandlungSearch",
         "he_RunSpyKillerCheck",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "he_PostEntityMessage"
       ],
-      "doc": "Any other result: back to the hunt with cm_SendSetHE(6).",
+      "doc": "Result 1: the spy was caught; his Spionage action is cancelled with cm_SendSetHE(-1), text 0x4028 goes to the spy's employer and 0x4029 to the assassin's employer. Result -1: no catch. Either way the assassin goes back to the search with cm_SendSetHE(6).",
       "src": "he_RunAssassinAction.c:281"
     }
   ],
@@ -768,6 +778,7 @@
     "No code path writes state 2.",
     "Every state change goes through cm_SendSetHE, so the new state is visible only after the command round-trip. In states 0 (to 1) and the mode branches the command id is not always stored in pending_command_id.",
     "Mode 3 in state 3 sends cm_SendSetHE(6) and then cm_SendSetHE(4) in the same call (he_RunAssassinAction.c:164 and 171). The machine follows the later packet. In practice mode 3 leaves state 0 directly for state 6 and does not pass state 3.",
+    "he_RunSpyKillerCheck treats +0xc4 as a check counter: it checks only while +0xc4 < 0x14 and adds 1 to it (he_RunSpyKillerCheck.c:130-131), but state 6 stores the spy record's serial there (he_RunAssassinAction.c:237). Serials come from the global he_NextEventSerial, so once a game has created 20 actions every check returns -1 at once and the spy killer never catches a spy. With a lower serial the increment makes the next state 7 lookup search for serial + 1. In state 6, he_FindNearestAction0x18 skips the record whose serial equals +0xc4, so the assassin alternates between spies or roams.",
     "On a replica the handler returns before the switch; the state follows the driving peer's packets.",
     "GoldDETL uses a different address for the movement label string (ADDR_6A7E3C), no logic difference."
   ]

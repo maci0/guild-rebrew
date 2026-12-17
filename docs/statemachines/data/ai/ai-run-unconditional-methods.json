@@ -179,8 +179,10 @@
         "ret = 0x0f"
       ],
       "calls": [
+        "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData",
+        "cm_SendTraceEnd",
         "gm_GetEntityTableEntry"
       ],
       "returns": "0x0f",
@@ -222,6 +224,7 @@
         "ret = 0x47"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
         "gm_ModifyHealth",
         "cm_RequestCopyEntityData"
@@ -239,7 +242,10 @@
       ],
       "returns": "0",
       "doc": "The person to honour no longer exists.",
-      "src": "ai_RunEhrerbietung.c:14"
+      "src": "ai_RunEhrerbietung.c:14",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ]
     },
     {
       "from": "*",

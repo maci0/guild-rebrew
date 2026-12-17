@@ -355,11 +355,12 @@
         "success = 0"
       ],
       "calls": [
+        "gm_AddTime",
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01",
         "he_NotifyFriedhof13"
       ],
-      "doc": "The victim withstands the curse and is told about the attempt. he_NotifyFriedhof13(victim), +0xbc = 0, action_state++.",
+      "doc": "The victim withstands the curse and is told about the attempt. +0x52 = now + 1 hour; he_NotifyFriedhof13(victim), +0xbc = 0, action_state++.",
       "src": "0x00578c28"
     },
     {
@@ -367,8 +368,12 @@
       "to": "s3",
       "event": "tick",
       "guard": "!moving && !victim_found",
-      "doc": "No victim record: action_state++ with +0xbc unchanged.",
-      "src": "0x00578c28"
+      "doc": "The agent has arrived but the victim record is gone, so no curse is attempted. +0x52 = now + 1 hour; the duel score is still computed but unused; action_state++ with +0xbc unchanged.",
+      "src": "0x00578c28",
+      "calls": [
+        "gm_AddTime",
+        "gm_CalcSkillDuelScore"
+      ]
     },
     {
       "from": "s3",
@@ -414,7 +419,10 @@
       "event": "tick",
       "guard": "has_home && !moving && !victim_found",
       "doc": "The victim no longer exists when the agent gets home, so the action ends without a report.",
-      "src": "0x00578dbc"
+      "src": "0x00578dbc",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ]
     },
     {
       "from": "s4",
@@ -425,6 +433,7 @@
         "report = 1"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
         "gm_GetEntitySkill",
         "gm_RandomFloat01",
         "he_NotifyHauchDesVerfalls"
@@ -441,6 +450,7 @@
         "report = 2"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
         "gm_GetEntitySkill",
         "gm_RandomFloat01",
         "he_NotifyHauchDesVerfalls"
@@ -457,6 +467,7 @@
         "report = 3"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
         "he_ShowFriedhofMessage"
       ],
       "doc": "The agent is home and the house learns that the curse failed. he_ShowFriedhofMessage(house slot, agent, victim); action_state = -1.",

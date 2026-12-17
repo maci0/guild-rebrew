@@ -267,7 +267,11 @@
         "evidence = 0"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_AddTime",
         "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_ResolveEntityById",
         "gm_QueryEntities",
         "cm_SendSetHE"
       ],
@@ -283,9 +287,19 @@
         "evidence = 0"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_AddTime",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_ResolveEntityById",
+        "gm_QueryEntities",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
+        "cm_SendLogAction",
         "cm_SendAllocCharacter",
-        "cm_SendSetHE"
+        "cm_SendSetHE",
+        "cm_SendTraceEnd"
       ],
       "doc": "The owner of the Dunkle Ecke (dark corner) hires an informant, who appears at the home building. +0xc4 = random start slot, +0xc8 = random stride, +0xb8 = -1, start time +0x44 = now, due in 1 minute. Stamps the current day into the corner object (+0x28) and requests a character of type 0xe; the command id goes to +0xac.",
       "src": "he_InitDunkleEcke.c:63"
@@ -361,7 +375,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "Due + 1 minute. The scan position +0xc4 is advanced in both cases.",
+      "doc": "No suitable building other than the home was found in 0x100 tries, or the informant is gone, so the hunt ends. Due + 1 minute; the scan position +0xc4 is advanced in both cases.",
       "src": "0x00557619"
     },
     {
@@ -370,6 +384,8 @@
       "event": "tick",
       "guard": "!replica && cmd_done && 1",
       "calls": [
+        "io_FormatTextBuffer",
+        "gm_LookupEntityRecordById",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_AddTime",

@@ -172,7 +172,7 @@
     {
       "id": "answered",
       "label": "Answer returned",
-      "doc": "The order records of the winning helper were copied into the caller's records and its plan id returned."
+      "doc": "The search is over. After a scan the order records of the winning helper were copied into the caller's records and its plan id returned; when nobody could help, the caller's records are still overwritten with the empty second-channel records (type 0, other fields never set) and 0 is returned. A refused call leaves the records untouched."
     }
   ],
   "transitions": [

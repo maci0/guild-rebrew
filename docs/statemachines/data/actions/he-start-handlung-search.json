@@ -34,6 +34,13 @@
       "doc": "At least one of the 0x400 slots has a nonzero kind byte."
     },
     {
+      "name": "first_used_is_last",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first used slot found by he_StartHandlungSearch is slot he_LastEventSlot, so the cursor starts on the address that he_fn_Handlung treats as the end."
+    },
+    {
       "name": "match_ahead",
       "role": "input",
       "type": "bool",
@@ -99,14 +106,29 @@
       "event": "start",
       "guard": "!any_used_slot",
       "actions": [
-        "init_flag = 0",
+        "init_flag = 1",
         "result = 0"
       ],
       "calls": [
         "he_fn_Handlung"
       ],
-      "doc": "A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once.",
+      "doc": "A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once, before it clears init_flag.",
       "src": "he_StartHandlungSearch.c:56"
+    },
+    {
+      "from": "*",
+      "to": "exhausted",
+      "event": "start",
+      "guard": "first_used_is_last",
+      "actions": [
+        "init_flag = 1",
+        "result = 0"
+      ],
+      "calls": [
+        "he_fn_Handlung"
+      ],
+      "doc": "The only used slot at or after the start is the last used slot, and the search returns nothing without testing it, even when that record fits the filter. he_fn_Handlung compares the cursor with the address of slot he_LastEventSlot before it reads init_flag and returns 0 when they are equal; the cursor and init_flag stay as set.",
+      "src": "0x005462f1"
     },
     {
       "from": "*",

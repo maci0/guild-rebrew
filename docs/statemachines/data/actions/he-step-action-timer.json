@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Run handler of kind 0x51 (81), HE_EVT_RAUBRITTER (robber knight event) in he_ActionNames. he_StartRaubritter makes the first call due 24 hours after creation. While action_state is 0 each call decrements the byte counter at +0xac. The record is freed when the counter is used up or when action_state is -2. The handler does nothing else, so the record only marks how long the event lasts.",
+  "summary": "Run handler of kind 0x51 (81), HE_EVT_RAUBRITTER (robber knight event) in he_ActionNames. he_StartRaubritter makes the first call due 24 hours after creation. While action_state is 0 each call decrements the byte counter at +0xac. The record is freed when the counter is used up or when action_state is -2. The handler never moves the due time, so once the 24 hours are over he_RunDueActions calls it on every pass and the counter runs out within +0xac + 1 passes. The record therefore lasts about 24 hours whatever the counter holds, and the handler does nothing else.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -52,7 +52,7 @@
       "id": "s0",
       "label": "0 Counting down",
       "value": "0",
-      "doc": "The robber knight event is running. Each handler call takes one off the counter that came with the request. What the robber knight does in this time is not visible in this function."
+      "doc": "The robber knight event is running. Each handler call takes one off the counter that came with the request; after the first due time the calls follow on consecutive dispatch passes. What the robber knight does in this time is not visible in this function."
     },
     {
       "id": "abort",
@@ -88,7 +88,7 @@
         "ret = ticks"
       ],
       "src": "he_StepActionTimer.c:22",
-      "doc": "One more period of the timed action has passed; the counter goes down by one."
+      "doc": "The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time."
     },
     {
       "from": "s0",
@@ -110,6 +110,7 @@
   ],
   "notes": [
     "Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.",
-    "Registered in he_RegisterEventHandlers.c:156 as the run handler of kind 81 with he_StartRaubritter as start handler."
+    "Registered in he_RegisterEventHandlers.c:156 as the run handler of kind 81 with he_StartRaubritter as start handler.",
+    "he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each of its calls; he_StepActionTimer writes no due time, so a due record is stepped on every pass."
   ]
 }

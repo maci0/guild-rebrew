@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "More than 4 kind 0x35 records exist at creation."
+      "doc": "More than 4 kind 0x35 records, the new one included, exist at creation."
     },
     {
       "name": "target_protected",
@@ -169,7 +169,7 @@
         "he_NotifyObjektMessage"
       ],
       "src": "he_StartPamphlet.c:51",
-      "doc": "Five pamphlet campaigns are already running in the town. The new one is refused and its owner is told."
+      "doc": "Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told."
     },
     {
       "from": "created",

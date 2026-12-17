@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Hour field of the due time (+0x56, just copied from gm_GameTime) is >= 0x14."
+      "doc": "Hour field of the due time (+0x56) is >= 0x14 after the handler set the due time to now + 5 minutes, so the performance ends at the first dispatch from 19:55 on."
     },
     {
       "name": "script_alive",

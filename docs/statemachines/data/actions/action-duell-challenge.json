@@ -129,7 +129,7 @@
       "id": "sm1",
       "label": "-1 Ended",
       "value": "-1",
-      "doc": "The blackmail is over or was rejected at the start. Set by cm_SendSetHE(-1). The next dispatch clears the bits again on the driving peer and frees the record."
+      "doc": "The blackmail is over or was rejected at the start. Set by cm_SendSetHE(-1). On the next dispatch the driving peer clears bit 0x100 on the blackmailer and 0x200 on the victim and frees the record. After a rejection those bits belong to the other kind 0x45 action that caused it, so that action loses its marks while it keeps running."
     },
     {
       "id": "sm2",
@@ -178,6 +178,7 @@
       ],
       "doc": "The interrogation puts pressure on the victim for 24 hours. Message 0x1e18 to a player victim, then the common tail sets the bits and takes 4 action points from the actor.",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
         "io_FormatTextBuffer",
         "he_PostEntityMessage",
@@ -198,7 +199,9 @@
       ],
       "doc": "The blackmail begins and lasts 96 hours. Message 0x1d5b to a player victim, crime 0x16 recorded, cm_RequestCopyEntityData(actor, target, 0x34, 1) raises the victim's favor toward the blackmailer by 52, up to three evidence links the blackmailer holds against the victim are cleared (gs_CollectEvidenceForTarget, cm_RequestClearEvidenceLink), mission counter 0xb for a player actor (entity_state 6), 2 action points spent.",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_TryRecordCrime",
         "cm_RequestCopyEntityData",
@@ -246,8 +249,9 @@
       "actions": [
         "bits_set = 0"
       ],
-      "doc": "With flags & 2 the bits are cleared again, then he_FreeAction.",
+      "doc": "With flags & 2 bit 0x100 is cleared on the blackmailer and 0x200 on the victim, whoever set them, then he_FreeAction. When this record was rejected at creation it never set the bits, so this removes the marks of the running action that blocked it, and the pair can be pressed again.",
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
@@ -261,6 +265,7 @@
         "bits_set = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],

@@ -275,7 +275,7 @@
       "to": "rejected",
       "guard": "cnt_total >= 6 && cnt_free == 0",
       "returns": "0",
-      "doc": "Excluded by the earlier check; kept as in the code.",
+      "doc": "The inventory holds 6 or more items (kind 9 not counted) and none is a usable alchemy object. The earlier check only rejects exactly 6; this one also catches more than 6. Whether an inventory can hold more than 6 such items was not checked.",
       "src": "ai_StartAlchemistryItems.c:121"
     },
     {

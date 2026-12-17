@@ -113,7 +113,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "doc": "The countdown starts and all peers are told. What it counts for is unknown. due time = time at +0x44, pending_command_id = cm_SendSetHE(0).",
+      "doc": "The fallow period of the guild seats starts and all peers are told. due time = time at +0x44, pending_command_id = cm_SendSetHE(0).",
       "src": "he_StartCountdownAction.c:11"
     },
     {

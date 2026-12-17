@@ -73,7 +73,7 @@
     {
       "id": "enrolled",
       "label": "Study started",
-      "doc": "The study action was sent and the study flag set."
+      "doc": "The study action was sent and the study flag set, both for the entity with id 0."
     },
     {
       "id": "rejected",
@@ -96,7 +96,7 @@
         "cm_RequestChangeBits"
       ],
       "returns": "0x3b",
-      "doc": "The student goes to university and the fee is part of the order. Action 0x5f (HE_UNI) is sent.",
+      "doc": "Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes).",
       "src": "ai_RunStudium.c:21"
     },
     {

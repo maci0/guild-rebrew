@@ -118,9 +118,12 @@
         "ret = 1"
       ],
       "calls": [
+        "cm_BeginSecondaryPacketDelta",
         "cm_AppendDesireDelta",
-        "cm_SendChangeDesire",
-        "cm_RequestChangeAttribute"
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "cm_SendChangeDesire"
       ],
       "returns": "1",
       "doc": "The executed method is the goal itself.",
@@ -137,9 +140,12 @@
         "ret = 1"
       ],
       "calls": [
+        "cm_BeginSecondaryPacketDelta",
         "cm_AppendDesireDelta",
-        "cm_SendChangeDesire",
-        "cm_RequestChangeAttribute"
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "cm_SendChangeDesire"
       ],
       "returns": "1",
       "doc": "The executed method only prepares the goal.",
@@ -155,10 +161,12 @@
         "ret = 0"
       ],
       "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute"
       ],
       "returns": "0",
-      "doc": "Nothing happened in the game world; only the feud counter of a watched entity grows by 3.",
+      "doc": "The run routine reported nothing done. Some routines still acted before returning 0 (ai_RunKreditNehmen always pays the loan out and returns 0), but the drives are not lowered; only the feud counter of a watched entity grows by 3.",
       "src": "ai_RunSelectedMethod.c:73"
     }
   ],

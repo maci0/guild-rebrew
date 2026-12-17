@@ -162,6 +162,7 @@
         "visits++"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "he_FindNextTargetBuilding0a1",
         "he_AssignActionSlot",
         "cm_SendCancelCharacterActions",
@@ -176,11 +177,15 @@
       "to": "s1",
       "event": "step",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_ResolveEntityById",
+        "gm_SetupEntityQuery",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "doc": "Time budget used up: the actors walk back to the building in +0x10.",
+      "doc": "Time budget used up: each actor is bound to the record again, stops what it does and walks back to the building in +0x10. Next call after 10 minutes.",
       "src": "he_UpdateEvent0a1.c:93"
     },
     {
@@ -197,6 +202,8 @@
       "event": "step",
       "guard": "!all_arrived",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_ResolveEntityById",
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
@@ -209,6 +216,9 @@
       "event": "step",
       "guard": "remaining <= 0",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_ResolveEntityById",
+        "gm_IsEntityAtBuilding",
         "he_AssignActionSlot",
         "he_AwardEvent0a1Yield"
       ],
@@ -220,8 +230,12 @@
       "to": "s2",
       "event": "step",
       "calls": [
-        "cm_RequestPlayAnimation",
-        "gm_AddTime"
+        "gm_LookupEntityRecordById",
+        "gm_ResolveEntityById",
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime",
+        "gm_RandomMod",
+        "cm_RequestPlayAnimation"
       ],
       "doc": "Each actor with a character instance queues eight random zirkus/* animations. Next call after 2 hours.",
       "src": "he_UpdateEvent0a1.c:137"
@@ -242,6 +256,8 @@
         "remaining -= 0x78"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_ResolveEntityById",
         "cm_SendCancelCharacterActions",
         "he_AccumulateEvent0a1Yield"
       ],

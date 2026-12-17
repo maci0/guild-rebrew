@@ -92,10 +92,15 @@
       "to": "s1",
       "event": "step",
       "calls": [
+        "gm_SearchTable67",
+        "gm_QueryEntities",
+        "gm_AddTime",
+        "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",
+        "init_EnsureObjektSceneContext",
+        "d3_SelectSceneContext",
         "evt_LoadGfxScript",
-        "evt_CallScriptFunction",
-        "gm_AddTime"
+        "evt_CallScriptFunction"
       ],
       "doc": "The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found.",
       "src": "he_UpdateEvent0a0.c:82"

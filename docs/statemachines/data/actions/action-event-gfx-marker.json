@@ -71,7 +71,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The kind's own condition holds: the building or scene object was found and, for kinds 4, 0x35, 0x40 and 0x6b, the action concerns the local player."
+      "doc": "The kind's own condition holds: the building or scene object was found (for 0x1c, 0x1e, 0x1f, 2, 0x40, 0x1a and 4 also with a scene object); for 4 and 0x40 the action's house is the local player, for 0x35 the target person is the local player; 0x35 and 0x6b also need scene context 0, and 0x6b needs action_state 2 and flag 0x20000 of the local player's entity record clear."
     },
     {
       "name": "marker_free",
@@ -135,7 +135,7 @@
         "he_CreateGfxInfo",
         "he_CreateAnimatedEntityMarker"
       ],
-      "doc": "The player has building info switched on and this action has something to point at, so an icon is attached: coin (he_muenze) for a building offered for sale 0x1b, golden hammer for repair 0x1c, saw and hammer for 0x1e, plus and hammer for extensions 0x1f and 2, spyglass for the local player's own building spying 0x40, blows icon for a beating 0x1a, exclamation mark at the notice board (SCHWARZES_BRETT) for a pamphlet 0x35 against the local player, at the stage (TRIBUENE) for a bard performance 0x6b in state 2, and at the workshop for a production 4 with field +0xc8 set.",
+      "doc": "The player has building info switched on and this action has something to point at, so an icon is attached: coin (he_muenze) for a building offered for sale 0x1b, golden hammer for repair 0x1c, saw and hammer for 0x1e, plus and hammer for extensions 0x1f and 2, spyglass for the local player's own building spying 0x40, blows icon for a beating 0x1a, exclamation mark at the notice board (SCHWARZES_BRETT) for a pamphlet 0x35 against the local player, at the stage (TRIBUENE) for a bard performance 0x6b in state 2 while the local player's flag 0x20000 is clear, and at the workshop for a production 4 with field +0xc8 set.",
       "src": "he_CreateEventGfxInfo.c:53"
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d3_FreeEventGfxSlot"
       ],
-      "doc": "A handler clears the leftover pointer. d3_FreeEventGfxSlot on the already emptied entry only resets it again.",
+      "doc": "A handler clears the leftover pointer. d3_FreeEventGfxSlot resets the entry again; if the option was switched back on and another record has taken that entry meanwhile, this call removes the other record's icon.",
       "src": "he_RunBardeEvent.c:144"
     }
   ],

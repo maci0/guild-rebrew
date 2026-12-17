@@ -100,7 +100,7 @@
         "steps_required = calc_steps"
       ],
       "src": "he_StartCourtship.c:63",
-      "doc": "A new courtship starts with zero completed steps and the number of steps the target demands."
+      "doc": "A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_StartCourtship writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset."
     },
     {
       "from": "courting",
@@ -111,8 +111,13 @@
         "steps_required = elig ? calc_steps : steps_required",
         "steps_done += elig"
       ],
-      "doc": "Signed byte compare at 0x0054cfe3 (jl).",
-      "src": "0x0054d01e"
+      "doc": "Enough steps are done: the courtship is rescheduled 2 game minutes ahead and cm_SendSetHE(1) asks to advance it. Signed byte compare at 0x0054cfe3 (jl).",
+      "src": "0x0054d01e",
+      "calls": [
+        "gm_CalcWerbungSteps",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ]
     },
     {
       "from": "courting",
@@ -123,8 +128,16 @@
         "steps_done += elig",
         "steps_done += bonus_steps"
       ],
-      "doc": "Bonus written at 0x0054d0c5 (entity_state 5) or 0x0054d0dc (1 in 4 chance).",
-      "src": "0x0054d0b1"
+      "doc": "Not enough steps yet: a suitor in entity_state 6 gets a message with the remaining steps, state 5 gains 1 or 2 bonus steps, others gain 1 step with a 1 in 4 chance; the check is rescheduled 24 hours ahead. Bonus written at 0x0054d0c5 (entity_state 5) or 0x0054d0dc.",
+      "src": "0x0054d0b1",
+      "calls": [
+        "gm_CalcWerbungSteps",
+        "he_PostEntityMessage",
+        "gm_RandomMod",
+        "gm_AddTime",
+        "he_RollTripletEventScores",
+        "cm_SendSetHE"
+      ]
     }
   ],
   "notes": [

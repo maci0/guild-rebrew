@@ -100,6 +100,30 @@
       "from": "*",
       "to": "loan-taken",
       "event": "run",
+      "guard": "o1_kind == 4 && o2_kind == 0x14 && lender_ok && booked_building",
+      "actions": [
+        "ret = 0",
+        "msg = 0x23",
+        "paid_out = 1"
+      ],
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "cm_SendTraceEnd"
+      ],
+      "returns": "0",
+      "doc": "The character borrows money (log tag AI_Kredit) and the principal is added to the purchase budget of the building named in the order. Because 0 is returned, its drives are not relieved and the next turn may plan again.",
+      "src": "ai_RunKreditNehmen.c:59"
+    },
+    {
+      "from": "*",
+      "to": "loan-taken",
+      "event": "run",
       "guard": "o1_kind == 4 && o2_kind == 0x14 && lender_ok",
       "actions": [
         "ret = 0",
@@ -107,13 +131,15 @@
         "paid_out = 1"
       ],
       "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendLogAction",
         "cm_RequestMoveCredits",
         "cm_SendCopyEntityData",
-        "cm_RequestChangeAttribute"
+        "cm_SendTraceEnd"
       ],
       "returns": "0",
-      "doc": "The character borrows money (log tag AI_Kredit). Because 0 is returned, its drives are not relieved and the next turn may plan again.",
-      "src": "ai_RunKreditNehmen.c:59"
+      "doc": "The character borrows money (log tag AI_Kredit), but the building to be funded no longer resolves, so no budget is raised. The loan is still paid out and 0 is returned.",
+      "src": "ai_RunKreditNehmen.c:66"
     },
     {
       "from": "*",

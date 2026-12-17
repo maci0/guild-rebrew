@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNames. On its single call it formats text 0x10c2 with the town name and a random text 0x10c4..0x10c6, then walks all dynasty slots: each slot with state 5, 6 or 7 and level byte +8 of at least 2 that has an entity in favor range receives gm_CalcPersonWealth * 0.01 * (gm_RandomMod(4) + 2), 2 to 5 percent of its wealth. Player slots (6, 7) get messages. The record is freed in the same call.",
+  "summary": "One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNames. On its single call it formats text 0x10c2 with the town name and a random text 0x10c4..0x10c6, then walks all dynasty slots: each slot with state 5, 6 or 7 and health byte +8 of at least 2 that has an entity in favor range receives gm_CalcPersonWealth * 0.01 * (gm_RandomMod(4) + 2), 2 to 5 percent of its wealth. Player slots (6, 7) get messages. The record is freed in the same call.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {

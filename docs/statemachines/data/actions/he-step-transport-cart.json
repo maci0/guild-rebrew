@@ -94,6 +94,8 @@
       "event": "step",
       "guard": "transport_found",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
@@ -111,15 +113,33 @@
         "moved_in = !dest_warehouse"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
+        "he_ApplyTransportSpeedModifiers",
+        "CompareVector3WithinTolerance",
         "gm_IsWarehouse",
         "cm_RequestMoveObjekt",
         "cm_SendCreateAction0x38",
         "cm_RequestChangeBits",
         "io_FormatTextBuffer",
+        "gm_FindBuildingPrimarySlot",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],
-      "doc": "The cart has stopped at its target (or took too long and is treated as arrived): it is booked into the destination and the owner gets an arrival message. Clears bit 0x40 of transporter +0x13. Text 0x1c43 for a warehouse, 0x1c41 for other destinations unless the origin prototype kind is 0x1d or 0x1f (then 0x1c44). The message box (code 0x608) is shown only to slot kinds 6 and 7, not while the trade panel shows the destination, and only when transporter +0x20 bit 1 and +0xf2 are clear. Ends with cm_SendSetHE(3).",
+      "doc": "The cart has stopped at its target (or took too long and is treated as arrived): it is booked into the destination and the owner gets an arrival message. Clears bit 0x40 of transporter +0x13. Text 0x1c43 for a warehouse, 0x1c41 for other destinations unless the origin prototype kind is 0x1d or 0x1f (then 0x1c44). The message box (code 0x608) is shown only to slot kinds 6 and 7, not while the trade panel shows the destination, not while the trade panel is open for a warehouse destination and the selected building word is 0x92 to 0x97 or 0x2db, and only when transporter +0x20 bit 1 and +0xf2 are clear. Ends with cm_SendSetHE(3).",
+      "src": "he_StepTransportCart.c:103"
+    },
+    {
+      "from": "d1",
+      "to": "d1",
+      "event": "step",
+      "guard": "!(transport_found && idle && (at_target || ticks_over_6))",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
+        "he_ApplyTransportSpeedModifiers"
+      ],
+      "doc": "The cart is still driving, busy with a character action, or the transporter is gone, so nothing is booked yet.",
       "src": "he_StepTransportCart.c:103"
     }
   ],

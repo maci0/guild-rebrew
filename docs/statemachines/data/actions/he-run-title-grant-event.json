@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with fanfare and speech, applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code because the C body is SIZE_MISMATCH. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.",
+  "summary": "Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech (and a fanfare when the character is the player's own), applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code because the C body is SIZE_MISMATCH. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -131,7 +131,7 @@
       "id": "s1",
       "label": "1 Wait for confirmation",
       "value": "1",
-      "doc": "The announcement popup is on screen and the fanfare and speech play. The player has to confirm."
+      "doc": "The announcement popup is on screen and the speech plays, with a fanfare before it only for the player's own character. The player has to confirm."
     },
     {
       "id": "cx",

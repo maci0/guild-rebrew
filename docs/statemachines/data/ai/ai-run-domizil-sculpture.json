@@ -100,8 +100,10 @@
         "msg = 0x1e"
       ],
       "calls": [
+        "cm_SendLogAction",
         "cm_RequestMoveCredits",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x40",
       "doc": "The dynasty extends its residence.",
@@ -133,7 +135,10 @@
       ],
       "returns": "0",
       "doc": "The residence cannot be built here.",
-      "src": "ai_RunDomizil.c:44"
+      "src": "ai_RunDomizil.c:44",
+      "calls": [
+        "amt_ExecGebaeudeBauen"
+      ]
     },
     {
       "from": "*",
@@ -145,8 +150,10 @@
         "msg = 0x1e"
       ],
       "calls": [
+        "cm_SendLogAction",
         "cm_RequestMoveCredits",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x43",
       "doc": "The character has its sculpture enlarged and pays 30 percent of the type value. Action 0x1e (HE_GEB_UPGRADEN) is sent.",
@@ -178,7 +185,10 @@
       ],
       "returns": "0",
       "doc": "The sculpture cannot be placed here.",
-      "src": "ai_RunSculpture.c:44"
+      "src": "ai_RunSculpture.c:44",
+      "calls": [
+        "amt_ExecGebaeudeBauen"
+      ]
     }
   ],
   "notes": [

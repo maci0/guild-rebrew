@@ -89,6 +89,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung",
         "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
       "src": "he_StartEntfuehren.c:31",
@@ -103,6 +104,9 @@
         "requested_state = -1"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_StartFilteredEntitySearch",
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
@@ -117,6 +121,10 @@
         "requested_state = 0"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
       "src": "he_StartEntfuehren.c:38",

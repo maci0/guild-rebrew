@@ -225,7 +225,7 @@
       "actions": [
         "reported = 1"
       ],
-      "doc": "Sends the spies home, builds the report (target id, 10 percent of the owner's wealth capped at 1600000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag \"_NACHRICHTEN_HS_78\". Then he_FreeAction (0x56b5a9).",
+      "doc": "Sends the spies home, builds the report (target id, 10 percent of the target owner's wealth, the wealth first capped at 1600000 so the figure is at most 160000, stock value of storage object 0x2a at season prices, tech effect 7, a percentage clamped to 2..100 from spy count * max(42, average skill) * 0.25 / protection level + gm_RandomMod(4) - 2) and sends cm_RequestAllocWarEvent(home building, report). If the spying dynasty is a player (state 6 or 7) and the home building owner does not have bit 0 at +0x1b4, shows text 0x19f8 with kind 0x5f0 and tag \"_NACHRICHTEN_HS_78\". Then he_FreeAction (0x56b5a9).",
       "calls": [
         "gm_SetupEntityQuery",
         "gm_GetScaledEntitySkill",

@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56).",
+  "summary": "Action kind 122. A permanent action that runs every 5 minutes over ten politician job slots at +0xac (16 bytes each). Before 17:00 it simulates each slot and dispatches at most one NPC action per tick; from 17:00 on it only calls the politicians back, and once none is still on the way it moves its due time to the next day. action_state stays 0; the phase is the hour word of the due time (+0x56), read after the tick has set the due time to now + 5 minutes.",
   "stateVar": "action_state (always 0) and the due hour ((HE_ACTION_RECORD*) u)->f_56",
   "sources": [
     {
@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything."
+      "doc": "Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything."
     },
     {
       "name": "cmd_pending",
@@ -45,7 +45,7 @@
       "init": 11,
       "min": 0,
       "max": 23,
-      "doc": "f_56 (+0x56), the hour word of the due time when the tick runs. he_InitPoliticians sets it to 0xb."
+      "doc": "f_56 (+0x56), the hour word of the due time after the tick has reset it to now + 5 minutes, so it is the hour 5 minutes after the current time. he_InitPoliticians sets it to 0xb."
     },
     {
       "name": "returning",
@@ -71,7 +71,7 @@
       "values": {
         "1": "1 (after a dispatch)",
         "5": "5",
-        "0": "next day 0:00"
+        "0": "next day, hour 0, minute left as set by now + 5 minutes"
       },
       "doc": "Minutes from now to the next due time."
     }

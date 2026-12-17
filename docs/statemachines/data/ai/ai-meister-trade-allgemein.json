@@ -221,7 +221,7 @@
       "id": "load-staged",
       "label": "Load staged sell quantities",
       "machine": "ai-meister-trade-sell-quantity",
-      "doc": "Goods plan sell quantities (+0x44), then resource request sell quantities (+0x18). A resource good without a city holder is sold directly."
+      "doc": "Goods plan sell quantities (+0x44), then resource request sell quantities (+0x18). A resource good without a city holder is sold directly. The limit of 3 sale lines is checked only before each goods plan or request (0x48c164, 0x48c370), not inside a plan's lane loop, so one plan can add more lines."
     },
     {
       "id": "collect-purchases",
@@ -409,7 +409,7 @@
         "gm_FindCityItemHolder"
       ],
       "src": "0x0048c376",
-      "doc": "The cart holds up to three goods to sell; next come the purchases."
+      "doc": "The planned sales are on the cart; next come the purchases."
     },
     {
       "from": "collect-purchases",

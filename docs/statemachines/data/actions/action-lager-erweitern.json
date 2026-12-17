@@ -63,7 +63,7 @@
         "1542": "0x606",
         "1547": "0x60b"
       },
-      "doc": "Text id passed to he_MessageBoxQuickjump when the extension completes."
+      "doc": "Message type passed to he_MessageBoxQuickjump when the extension completes (the text is always 0x1bbb)."
     },
     {
       "name": "units_added",
@@ -171,6 +171,9 @@
       ],
       "doc": "Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action.",
       "calls": [
+        "gm_ResolveEntityById",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gm_StartFilteredEntitySearch",
         "gm_FindBuildingOwner",
@@ -192,6 +195,9 @@
       ],
       "doc": "Last unit, building not found: frees the action without a message.",
       "calls": [
+        "gm_ResolveEntityById",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "gm_StartFilteredEntitySearch",
         "he_FreeAction"

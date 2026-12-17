@@ -84,7 +84,10 @@
       ],
       "returns": "0",
       "doc": "No building could be placed.",
-      "src": "ai_RunChangeProfession.c:17"
+      "src": "ai_RunChangeProfession.c:17",
+      "calls": [
+        "amt_ExecGebaeudeBauen"
+      ]
     }
   ]
 }

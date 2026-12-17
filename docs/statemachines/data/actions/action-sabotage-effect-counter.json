@@ -72,7 +72,7 @@
       "to": "c1",
       "event": "tick5",
       "guard": "target_found",
-      "doc": "Explosion effects and damage record, then increment.",
+      "doc": "The target building still exists, so the explosion is shown once. The sound plays only while the scene context index at 0x6b8010 is 0; the 0x4f entity record and the smoke, debris and explosion emitters need the building's scene object, and the emitters also need that index to be 0. The counter is incremented in every case and the next run is 0 or 1 minute later.",
       "src": "0x00562096"
     },
     {

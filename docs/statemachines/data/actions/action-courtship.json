@@ -290,11 +290,15 @@
         "steps_required = calc_steps"
       ],
       "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "he_StartHandlungSearch",
         "gm_CalcWerbungSteps",
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
+      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship.c:36-49). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
       "src": "he_StartCourtship.c:70"
     },
     {
@@ -388,7 +392,7 @@
         "he_PostEntityMessage"
       ],
       "src": "0x0054cb10",
-      "doc": "The suitor is currently blocked from courting (entity field +0x1b1, meaning unknown). The suitor is told with text 0x42f6 and the courtship ends."
+      "doc": "The suitor is currently blocked from courting: his block counter +0x1b1 is above 0 (set through cm_SendBlockCharacter, for example while he is held in the Kerker). The suitor is told with text 0x42f6 and the courtship ends."
     },
     {
       "from": "s0",
@@ -404,7 +408,7 @@
         "he_PostEntityMessage"
       ],
       "src": "0x0054cb96",
-      "doc": "The target is currently blocked from being courted (entity field +0x1b1, meaning unknown). The suitor is told with text 0x42f7 and the courtship ends."
+      "doc": "The target is currently blocked from being courted: her block counter +0x1b1 is above 0 (set through cm_SendBlockCharacter, for example while held in the Kerker). The suitor is told with text 0x42f7 and the courtship ends."
     },
     {
       "from": "s0",
@@ -497,8 +501,12 @@
         "engaged = 1"
       ],
       "calls": [
+        "cm_SendLogAction",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "cm_RequestChangeBits",
+        "cm_SendTraceEnd",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -538,7 +546,7 @@
         "cm_SendSetHE",
         "cm_EnqueueStagedPacket"
       ],
-      "doc": "The engagement holds and the wedding is set for a suitable hour. Mirrors the relation values of both entities, hands over the target's grave slot if one exists, builds the cutscene packet for now + 2 hours (moved to 11:00, next day when the hour is above 22, same day when below 7). The record's due time becomes the cutscene time. +0xbb = 1.",
+      "doc": "The engagement holds and the wedding is set for a suitable hour. Raises the favor of each toward the other to 0x7f (cm_RequestCopyEntityData with 0x7f minus the current gm_EntityRelationMatrix value), tells a suitor of entity state 5 or 6 with text 0x1d31, hands over the target's grave slot if one exists, builds the cutscene packet for now + 2 hours (moved to 11:00, next day when the hour is above 22, same day when below 7). The record's due time becomes the cutscene time. +0xbb = 1.",
       "src": "0x0054d6ab"
     },
     {

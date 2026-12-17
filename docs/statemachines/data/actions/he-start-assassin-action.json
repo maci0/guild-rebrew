@@ -5,7 +5,7 @@
   "parent": "action-assassin",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the assassin action. A house may run one assassin at a time; the survivor requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.",
+  "summary": "Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -104,6 +104,7 @@
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "cm_SendSetHE",
         "he_FreeAction"
@@ -119,6 +120,8 @@
         "requested_state = 0"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendAllocCharacter",
         "cm_SendSetHE"

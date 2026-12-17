@@ -22,8 +22,8 @@
       "name": "no_active_0x9a",
       "role": "input",
       "type": "bool",
-      "init": 1,
-      "doc": "he_HasNoActiveAction0x9a(f_ac, record of f_b0) != 0."
+      "init": 0,
+      "doc": "he_HasNoActiveAction0x9a(f_ac, record of f_b0) != 0. The search walks all kind 0x9a records, including this new one, which already has kind 0x9a and the same f_ac and f_b0. It is therefore 0 unless the search never reaches the new record: he_fn_Handlung returns nothing at once when the first used slot is he_LastEventSlot, so only a new record that is the only one in slots 0 to he_LastEventSlot gives 1."
     },
     {
       "name": "state0_sent",
@@ -59,7 +59,7 @@
       "label": "0 requested, due in 24 hours",
       "kind": "choice",
       "value": "0",
-      "doc": "No action of this kind is active for the pair yet, so this one is scheduled to live for a day."
+      "doc": "The search did not reach any kind 0x9a record for the pair (not even this one), so this one is scheduled to live for a day."
     },
     {
       "id": "cancel-sent",
@@ -80,12 +80,13 @@
         "requested_state = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "he_HasNoActiveAction0x9a",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
       "src": "he_StartAction0x9a.c:16",
-      "doc": "Nothing of this kind is active for this actor and target, so the record is first kept alive for one day."
+      "doc": "The search found no kind 0x9a record for this actor and target, so the record is first kept alive for one day. This happens only in the rare case described for no_active_0x9a."
     },
     {
       "from": "created",
@@ -95,10 +96,12 @@
         "requested_state = -1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "he_HasNoActiveAction0x9a",
         "cm_SendSetHE"
       ],
       "src": "he_StartAction0x9a.c:23",
-      "doc": "An action of this kind is already active, so the new record is cancelled straight away."
+      "doc": "The search found a kind 0x9a record for the pair, normally the new record itself, so the record is cancelled with due time now and freed on its next dispatch. This is the usual outcome."
     },
     {
       "from": "state0-sent",
@@ -116,6 +119,10 @@
   "notes": [
     "Create handler registered for action kind 0x9a; the per-step handler is he_FreeActionEvent154Thunk, which owns the states after this decision.",
     "The cancel at line 23 is unconditional. With the per-step handler being a free thunk the action seems to exist only as a one day marker that he_HasNoActiveAction0x9a can find; how the two queued requests are ordered against the due time is decided outside this file.",
-    "Not present in the GOLD function table."
+    "Not present in the GOLD function table.",
+    "he_StartAction0x9a is the only caller of he_HasNoActiveAction0x9a. gm_LookupEntityRecordById(f_b0) is not checked for null before he_HasNoActiveAction0x9a reads entity_id."
+  ],
+  "findings": [
+    "he_fn_Handlung.c (SIZE_MISMATCH): the C body never sets matched when only the kind filter is given, so a kind-only search would find nothing; native GOLDTL 0x00546342 sets bl = 1 on a kind match, so he_HasNoActiveAction0x9a does find kind 0x9a records, including the new one."
   ]
 }

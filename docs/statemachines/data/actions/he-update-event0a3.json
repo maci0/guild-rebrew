@@ -109,11 +109,14 @@
         "ticks++"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
+        "gm_RandomMod",
         "gm_ModifyHealth",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008.",
+      "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
       "src": "he_UpdateEvent0a3.c:28"
     },
     {
@@ -135,11 +138,14 @@
         "ticks++"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
+        "gm_RandomMod",
         "gm_ModifyHealth",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008.",
+      "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
       "src": "he_UpdateEvent0a3.c:28"
     },
     {
@@ -161,11 +167,14 @@
         "ticks++"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
+        "gm_RandomMod",
         "gm_ModifyHealth",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008.",
+      "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008.",
       "src": "he_UpdateEvent0a3.c:28"
     },
     {
@@ -187,11 +196,14 @@
         "ticks++"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
+        "gm_RandomMod",
         "gm_ModifyHealth",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "Next call after 3 to 5 hours. If owner field +0x194 is at least 1 the owner loses min(1..2, that value) action points; a player owner gets message 0x1008. The due time is then reset to now.",
+      "doc": "Next call after 3 to 5 hours. If owner field +0x194 (action points) is at least 1 the owner loses some: gm_RandomMod(2) is called twice, one roll + 1 is compared with the points and the other roll + 1 is taken when it is smaller, else all points; so 1 point is lost at 1 point, 1 or 2 otherwise. A player owner gets message 0x1008. When the owner had action points the due time is then reset to now; with none it stays 3 to 5 hours ahead, so the record is freed that much later.",
       "src": "he_UpdateEvent0a3.c:28"
     },
     {

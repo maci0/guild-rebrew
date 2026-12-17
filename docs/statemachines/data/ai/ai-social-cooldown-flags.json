@@ -5,7 +5,7 @@
   "parent": "ai-run-social-methods",
   "subsystem": "ai",
   "kind": "flags",
-  "summary": "Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight.",
+  "summary": "Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight; the bribe test applies only to characters inside a building (+0x170).",
   "stateVar": "entity +0x1e8",
   "sources": [
     {
@@ -78,6 +78,13 @@
       "doc": "gm_RandomMod(4) drawn by ai_StartPamphlete.",
       "min": 0,
       "max": 3
+    },
+    {
+      "name": "no_home",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity +0x170 (current building pointer) is 0, so the character is in no building, and kind byte +2 is not 3. ai_StartBestechung then goes straight to ai_SelectBestMethod(9) and never tests the bribe bit."
     },
     {
       "name": "allowed",
@@ -203,12 +210,12 @@
       "to": "*",
       "event": "plan-bribe",
       "actions": [
-        "allowed = (bits & 0x400) == 0 || roll8 == 0"
+        "allowed = no_home || (bits & 0x400) == 0 || roll8 == 0"
       ],
       "calls": [
         "gm_RandomMod"
       ],
-      "doc": "A briber tries again only when the roll is 0 (1 in 8).",
+      "doc": "A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead.",
       "src": "ai_StartBestechung.c:51"
     }
   ],

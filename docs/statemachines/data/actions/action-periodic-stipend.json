@@ -29,7 +29,6 @@
       "role": "internal",
       "type": "int",
       "init": 3,
-      "min": 0,
       "doc": "f_b0: remaining repetitions. Set by the creator of the action; 3 is a simulator default."
     },
     {
@@ -78,7 +77,7 @@
       "from": "s0",
       "to": "freed",
       "event": "tick",
-      "guard": "repeats_left <= 1",
+      "guard": "repeats_left == 1",
       "actions": [
         "repeats_left--",
         "payments++"
@@ -94,7 +93,7 @@
       "from": "s0",
       "to": "s0",
       "event": "tick",
-      "guard": "repeats_left > 1",
+      "guard": "repeats_left != 1",
       "actions": [
         "repeats_left--",
         "payments++"

@@ -187,13 +187,26 @@
       "from": "*",
       "to": "skipped",
       "event": "dispatch",
-      "guard": "(kind == 0x14 || kind == 0x15 || kind == 0x8c) && (free_workers == 0 || quota == 0 || !goods)",
+      "guard": "(kind == 0x14 || kind == 0x15 || kind == 0x8c) && (free_workers == 0 || quota == 0)",
       "actions": [
         "sent = 0",
         "calls++"
       ],
-      "doc": "A group job with nobody free or without goods is not sent.",
-      "src": "0x004882c6"
+      "doc": "A group job with nobody free is not sent.",
+      "src": "0x004882de"
+    },
+    {
+      "from": "*",
+      "to": "skipped",
+      "event": "dispatch",
+      "guard": "(kind == 0x14 || kind == 0x15 || kind == 0x8c) && !goods",
+      "actions": [
+        "sent = 0",
+        "assigned += min(free_workers, quota)",
+        "calls++"
+      ],
+      "doc": "A group job without goods is not sent, but the workers collected for it were already counted in ctx[8], so they count as assigned although no message went out.",
+      "src": "0x004882e6"
     },
     {
       "from": "*",
@@ -296,7 +309,7 @@
   ],
   "notes": [
     "ai_DispatchMeisterAction is SIZE_MISMATCH in all editions (GOLD 0x004889e0, GOLDTL 0x00487f90, GOLDDETL 0x00476e60). Confirmed in the GOLDTL disassembly: the kind tests (0x28, 0x14, 0x15, 0x8c, then 4, 8, 3), the callee order in each branch, the writes to ctx[7] (+0x1c) and ctx[8] (+0x20), and the he_AssignActionSlot loop at the end.",
-    "Read from the C body only: the quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0), the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) and the message field offsets.",
+    "Read from the C body only: the message field offsets. The quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0) and the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) were checked natively in the 0x14 and attach paths (0x00488272-0x004882c3, 0x004887ae-0x00488885). The attach path for kinds 3, 4 and 8 omits the location test (+0x184), so workers away from the building are attached too.",
     "In ai_CancelBlockedActions the C sets 'found' when the plan flag is NOT set (ai_CancelBlockedActions.c:38). The function is RELOC in GOLDTL and GOLDDETL. The in game meaning of plan bits 8 and 0x10 is described in the ai-master-production machines.",
     "The job names come from the handlers of the action kinds, documented in the actions slice.",
     "Callers by source search: ai_PlanMasterProduction, ai_RunResourceMaster, ai_RunWorkshopMaster, ai_StartMeisterProduction, ai_UpdateMeisterBuilding."

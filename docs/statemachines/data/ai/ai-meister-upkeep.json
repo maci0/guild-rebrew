@@ -75,7 +75,7 @@
     {
       "id": "stall",
       "label": "Buy stall goods",
-      "doc": "Upkeep goods for the building are bought once per hour slot.",
+      "doc": "At 07:00, 12:00 or 18:00 the master may pay for a repair of the building and buy one missing building extension; a finished purchase step blocks further ones until the next round.",
       "machine": "ai-buy-stall-goods"
     },
     {

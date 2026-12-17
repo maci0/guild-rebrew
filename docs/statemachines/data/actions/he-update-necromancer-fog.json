@@ -110,6 +110,9 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
+        "he_StartHandlungSearch",
+        "gm_StartFilteredEntitySearch",
+        "evt_FindScriptById",
         "he_FreeAction"
       ],
       "src": "he_UpdateNecromancerFog.c:38",
@@ -121,7 +124,11 @@
       "event": "step",
       "guard": "load_ok",
       "calls": [
+        "he_StartHandlungSearch",
+        "gm_StartFilteredEntitySearch",
+        "evt_FindScriptById",
         "evt_LoadGfxScript",
+        "d3_SelectSceneContext",
         "d3_TransformPoint",
         "evt_CallScriptFunction"
       ],
@@ -141,6 +148,10 @@
       "event": "step",
       "guard": "!valid",
       "calls": [
+        "he_StartHandlungSearch",
+        "gm_StartFilteredEntitySearch",
+        "evt_FindScriptById",
+        "d3_SelectSceneContext",
         "evt_RequestScriptExit",
         "he_FreeAction"
       ],
@@ -161,7 +172,12 @@
       "event": "step",
       "guard": "load_ok",
       "calls": [
+        "he_StartHandlungSearch",
+        "gm_StartFilteredEntitySearch",
+        "evt_FindScriptById",
         "evt_LoadGfxScript",
+        "d3_SelectSceneContext",
+        "d3_TransformPoint",
         "evt_CallScriptFunction"
       ],
       "doc": "Script lost: a new one is loaded in the same call.",

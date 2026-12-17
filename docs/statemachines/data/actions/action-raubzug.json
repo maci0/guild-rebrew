@@ -398,7 +398,7 @@
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "doc": "Actors walk home and are unbound, crime 0x17 is recorded. Loot: 35 percent of gm_EvalEntityInventoryValue(target) moved with cm_RequestMoveCredits and attribute 0x69 of the target changed by it; if the home has storage (object 0x116) each good in the target's store (object 0x2a) is taken with a gm_RandomMod(100) > 0x32 roll, quantity scaled by 0.1 per actor, minimum 1 (cm_SendSellObjekt); without storage the text \"Leider besitzt Ihr keinen Lagerraum...\" is used. Texts 0x1a85 (raider) and 0x1a86 (victim) go to player types 6 and 7.",
+      "doc": "Actors walk home and are unbound, crime 0x17 is recorded. Loot: 35 percent of gm_EvalEntityInventoryValue(target) moved with cm_RequestMoveCredits and attribute 0x69 of the target changed by it; if the home has storage (object 0x116) each good in the target's store (object 0x2a) is taken with a gm_RandomMod(100) > 0x32 roll, quantity scaled by 0.1 per actor, minimum 1 (cm_SendSellObjekt); without storage the text \"Leider besitzt Ihr keinen Lagerraum...\" is used. The money plus the season price of every taken good is added to field +0x14 of the raiding house's table entry (gm_GetEntityTableEntry). Texts 0x1a85 (raider) and 0x1a86 (victim) go to player types 6 and 7.",
       "src": "0x0056fa7f"
     },
     {

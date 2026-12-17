@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 2 of the effect object's byte +0x20 is set."
+      "doc": "Bit 0x02 (bit 1) of the effect object's byte +0x20 is set."
     }
   ],
   "events": [

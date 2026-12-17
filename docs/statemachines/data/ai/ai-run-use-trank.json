@@ -45,7 +45,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Req.effect_direction after gm_UseSpecialObject. The function does not initialise it."
+      "doc": "Request field +0xc after gm_UseSpecialObject. The function does not initialise it, but gm_UseSpecialObject writes it before any return of 1 (gm_UseSpecialObject.c:72): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1."
     },
     {
       "name": "effect_scale_x2",
@@ -159,7 +159,7 @@
       ],
       "returns": "0x24",
       "src": "ai_RunUseTrank.c:36",
-      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+      "doc": "The use succeeded with field +0xc at 1 (every object except 0x175 on a failed roll), and the full effect value times the object strength is recorded for the desire update."
     },
     {
       "from": "r-use",
@@ -171,7 +171,7 @@
       ],
       "returns": "0x24",
       "src": "ai_RunUseTrank.c:43",
-      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+      "doc": "Field +0xc reads -1 and minus half the effect value is recorded. No known writer produces -1, so this branch is not reached through recovered code."
     },
     {
       "from": "r-use",
@@ -182,7 +182,7 @@
       ],
       "returns": "0x24",
       "src": "ai_RunUseTrank.c:49",
-      "doc": "The object was used without a reported direction. The action still counts as executed."
+      "doc": "Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed."
     },
     {
       "from": "run-ok",

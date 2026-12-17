@@ -70,19 +70,19 @@
       "id": "c0",
       "label": "0 Not rolled",
       "value": "0",
-      "doc": "The journey is young and the cart has not been tested for wear yet."
+      "doc": "The journey is young and the transporter has not been tested for wear yet."
     },
     {
       "id": "c1",
       "label": "1 Roll passed",
       "value": "1",
-      "doc": "The cart passed its wear test and takes no road damage on this journey."
+      "doc": "The transporter passed its wear test and takes no road damage on this journey."
     },
     {
       "id": "c2",
       "label": "2 Damaged",
       "value": "2",
-      "doc": "The cart was worn by the road (worse in snow or rain) and lost condition."
+      "doc": "The transporter was worn by the road (worse in snow or rain) and lost condition."
     },
     {
       "id": "lost",
@@ -123,7 +123,7 @@
         "he_PostEntityMessage",
         "gm_ChangeObjektZustand"
       ],
-      "doc": "The cart fails its one wear test: it loses condition and a human owner is warned. Message 0x1c45 with code 0x608 only when the owner slot kind is 6 or 7 and bit 1 of transporter +0x20 is clear.",
+      "doc": "The transporter fails its one wear test: it loses condition and a human owner is warned. Message 0x1c45 with code 0x608 only when the owner slot kind is 6 or 7 and bit 0x01 of transporter +0x20 is clear.",
       "src": "0x0055ee68"
     },
     {
@@ -135,7 +135,7 @@
         "ticks++"
       ],
       "src": "0x0055ee7a",
-      "doc": "The cart passes its one wear test for this journey."
+      "doc": "The transporter passes its one wear test for this journey."
     },
     {
       "from": "c0",

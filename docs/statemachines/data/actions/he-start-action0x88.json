@@ -5,7 +5,7 @@
   "parent": "action-heimsuchung",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; the survivor pays action points and is armed. Create step of the parent machine action-heimsuchung.",
+  "summary": "Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; otherwise the acting house pays f_b8 action points and the action is armed. Create step of the parent machine action-heimsuchung.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -119,6 +119,8 @@
         "requested_state = -1"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -133,6 +135,8 @@
         "requested_state = 0"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "gm_AddTime",
         "cm_SendSetHE",
         "gm_ModifyHealth"

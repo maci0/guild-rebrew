@@ -73,7 +73,7 @@
       "role": "output",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends."
+      "doc": "Mask 4 of building attribute 0x5a. Set by he_StartGebaeudeReparieren, cleared when the action ends."
     },
     {
       "name": "message_id",

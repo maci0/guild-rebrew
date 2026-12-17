@@ -60,7 +60,7 @@
       "type": "int",
       "init": 1,
       "min": 0,
-      "doc": "Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a (at most 8 are kept)."
+      "doc": "Number of category 7 buildings with an owner other than the entity and without flag bit 1 at +0x5a. They are stored in an 8 entry stack array with no bound check (ai_StartAblassKaufen.c:47), so a ninth eligible church writes past it."
     },
     {
       "name": "x194",

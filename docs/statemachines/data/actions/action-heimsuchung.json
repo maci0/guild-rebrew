@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of action->flags (+0x78) is set, or pending_command_id is not -1 and its command has not completed."
+      "doc": "Bit 2 (value 4) of action->flags (+0x78) is set, or pending_command_id is not -1 and its command has not completed. Not checked in the ending state."
     },
     {
       "name": "target_found",
@@ -221,7 +221,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "doc": "Release the haunter from the action and free the record.",
+      "doc": "The record is freed, but the haunter is not released: he_AssignActionSlot(0, 0, haunter, action) gets this action pointer, not 0, and returns at once when the haunter is still assigned to this action (GOLDTL 0x00529193). A haunter that is no longer assigned to it (released in state 4 or taken off the action) is assigned to it again just before he_FreeAction zeroes the record.",
       "src": "he_RunHeimsuchung.c:36"
     },
     {

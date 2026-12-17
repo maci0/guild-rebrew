@@ -97,7 +97,7 @@
     {
       "id": "death-pact",
       "label": "Death pact sent",
-      "doc": "Action message 0x8a with actor, graveyard and the id from the second order."
+      "doc": "A death pact is sealed: action message 0x8a (byte +0x36 = 1) with the actor, the building named in field c of the first order (the same target as the other powers) and the id from field a of the second order."
     }
   ],
   "transitions": [

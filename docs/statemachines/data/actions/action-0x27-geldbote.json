@@ -67,7 +67,7 @@
       "id": "s0",
       "label": "0 In transit",
       "value": "0",
-      "doc": "The messenger is on the road with the money and arrives one day after leaving. due_time = creation + 24 hours."
+      "doc": "The messenger is on the road with the money and arrives one day after leaving. due_time = creation + 24 hours with the minute field +0x58 set to 0, so it is due at the start of that hour."
     },
     {
       "id": "sm2",

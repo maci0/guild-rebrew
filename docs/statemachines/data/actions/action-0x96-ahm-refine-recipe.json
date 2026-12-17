@@ -119,7 +119,11 @@
       "event": "create",
       "guard": "start_ok",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_FindRecipePrototypeByKey",
+        "ahm_CalcResearchStep",
         "gm_AddTime",
+        "gm_QueryEntities",
         "he_AssignActionSlot",
         "d3snd_PlayWorkerOrderVoice"
       ],
@@ -131,10 +135,13 @@
       "to": "freed",
       "event": "create",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_FindRecipePrototypeByKey",
+        "ahm_CalcResearchStep",
         "he_FreeAction"
       ],
       "src": "he_StartAhmRefineRecipe.c:43",
-      "doc": "The alchemist is missing or there is nothing to gain, so the research order is dropped at once."
+      "doc": "The alchemist is missing, the recipe key +0xb0 has no prototype, or the research step is not positive, so the research order is dropped at once."
     },
     {
       "from": "s0",
@@ -254,6 +261,6 @@
   ],
   "notes": [
     "These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.",
-    "Unlike 0x95 and 0x97 this handler tests only -2 at line 37, so a record in state -1 is not freed: inside opening hours it falls through lines 45 and 60 and returns without rescheduling."
+    "Unlike 0x95 and 0x97 this handler tests only -2 at line 37, so a record in state -1 is not freed: inside opening hours with the lab object free it falls through lines 45 and 60 and returns without rescheduling; otherwise it is rescheduled by 15 minutes (lab busy) or 1 hour (closed)."
   ]
 }

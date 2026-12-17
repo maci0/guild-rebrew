@@ -255,7 +255,7 @@
         "d3snd_QueueSound",
         "gm_AddTime"
       ],
-      "doc": "Template by +0xf0 bits: 2 quickjump (with 1: big), 1 big, 0x20 history, 4 cutscene, 0x40 help, else plain. Writes the text at +0x7c, plays NeueMessage_s_01 unless gm_InWorldHud is 2, bit 8 highlights the control, bit 0x10 queues the voice named after the text. Timeout: 24 hours for a cutscene, else 8 hours, doubled when the word at +0x56 is below 6.",
+      "doc": "Template by +0xf0 bits: 2 quickjump (with 1: big), 1 big, 0x20 history, 4 cutscene, 0x40 help, else plain. Writes the text at +0x7c, plays NeueMessage_s_01 unless gm_InWorldHud is 2, bit 8 highlights the control, bit 0x10 queues the voice whose name is the second string stored after the text at +0x7c. Timeout: 24 hours for a cutscene, else 8 hours, doubled when the word at +0x56 is below 6.",
       "src": "0x0055f909"
     },
     {
@@ -271,6 +271,9 @@
       "to": "end-tail",
       "event": "step",
       "guard": "f_cut && !cut_found",
+      "calls": [
+        "cut_FindCutsceneById"
+      ],
       "doc": "The event the player was invited to no longer exists, so the invitation ends. The cutscene record is gone: action_state = -1, then the answer check still runs.",
       "src": "0x0055f93b"
     },
@@ -279,6 +282,10 @@
       "to": "s1-tail",
       "event": "step",
       "guard": "f_cut && !cut_due",
+      "calls": [
+        "cut_FindCutsceneById",
+        "gm_CompareGameTime"
+      ],
       "src": "0x0055f956",
       "doc": "A cutscene invitation whose cutscene has not started yet. Only the buttons are checked."
     },
@@ -288,6 +295,8 @@
       "event": "step",
       "guard": "f_cut && cut_flag80",
       "calls": [
+        "cut_FindCutsceneById",
+        "gm_CompareGameTime",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
@@ -300,6 +309,8 @@
       "event": "step",
       "guard": "f_cut",
       "calls": [
+        "cut_FindCutsceneById",
+        "gm_CompareGameTime",
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant"
       ],
@@ -315,10 +326,11 @@
         "result = 3"
       ],
       "calls": [
+        "gm_CompareGameTime",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "Game time is past +0x52. A help box (bit 0x40) clears tb_TimerPaused unless gm_ClientModeFlags & 4.",
+      "doc": "Game time is past +0x52. The queued voice is not stopped on this path. A help box (bit 0x40) clears tb_TimerPaused unless gm_ClientModeFlags & 4.",
       "src": "0x0055fc85"
     },
     {
@@ -346,7 +358,7 @@
       "from": "s1-tail",
       "to": "s1",
       "guard": "button == 2 && f_qj && !bld_found",
-      "doc": "Quickjump building not found: return without closing.",
+      "doc": "Quickjump building not found: return without closing. A cutscene box has already set cutscene field +4 to 1, and d2_UiActionModalActive stays set.",
       "src": "0x0055fbec"
     },
     {
@@ -357,13 +369,15 @@
         "result = 2"
       ],
       "calls": [
+        "cut_FindCutsceneById",
+        "gm_StartFilteredEntitySearch",
         "d2_EnterBuildingObjekt",
         "sb_StopVoice",
         "io_ClearInputState",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "Button 2. A quickjump box enters the building +0xb0 at object +0xb4. A cutscene box sets cutscene field +4 to 1. Stops the voice, closes and frees.",
+      "doc": "Button 2. A cutscene box sets cutscene field +4 to 1 (skipped for a quickjump box with a building id when cutscene bit 0x10 is set). A quickjump box enters the building +0xb0 at object +0xb4. Stops the voice, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, closes and frees. d2_UiActionModalActive is not cleared on this path.",
       "src": "0x0055fc9d"
     },
     {
@@ -374,6 +388,7 @@
         "result = 1"
       ],
       "calls": [
+        "cut_FindCutsceneById",
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant",
         "sb_StopVoice",
@@ -381,7 +396,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup: a cutscene box leaves the cutscene as in the timeout path, the voice stops, the popup closes, d2_UiActionModalActive is cleared.",
+      "doc": "Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup. A cutscene box whose cutscene still exists is handled as when the cutscene starts: with cutscene flag 0x80 it sets cutscene field +4 to 1 (same quickjump exception), otherwise the local player leaves the cutscene. The voice stops, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, the popup closes, d2_UiActionModalActive is cleared.",
       "src": "0x0055fb7a"
     },
     {
@@ -408,7 +423,7 @@
       "from": "end-tail",
       "to": "end",
       "guard": "button == 2 && f_qj && !bld_found",
-      "doc": "Quickjump building not found: return without closing.",
+      "doc": "Quickjump building not found: return without closing. A cutscene box has already set cutscene field +4 to 1, and d2_UiActionModalActive stays set.",
       "src": "0x0055fbec"
     },
     {
@@ -419,13 +434,15 @@
         "result = 2"
       ],
       "calls": [
+        "cut_FindCutsceneById",
+        "gm_StartFilteredEntitySearch",
         "d2_EnterBuildingObjekt",
         "sb_StopVoice",
         "io_ClearInputState",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "Button 2. A quickjump box enters the building +0xb0 at object +0xb4. A cutscene box sets cutscene field +4 to 1. Stops the voice, closes and frees.",
+      "doc": "Button 2. A cutscene box sets cutscene field +4 to 1 (skipped for a quickjump box with a building id when cutscene bit 0x10 is set). A quickjump box enters the building +0xb0 at object +0xb4. Stops the voice, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, closes and frees. d2_UiActionModalActive is not cleared on this path.",
       "src": "0x0055fc9d"
     },
     {
@@ -436,6 +453,7 @@
         "result = 1"
       ],
       "calls": [
+        "cut_FindCutsceneById",
         "cut_RemoveParticipant",
         "cm_RequestRemoveCutsceneParticipant",
         "sb_StopVoice",
@@ -443,7 +461,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup: a cutscene box leaves the cutscene as in the timeout path, the voice stops, the popup closes, d2_UiActionModalActive is cleared.",
+      "doc": "Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup. A cutscene box whose cutscene still exists is handled as when the cutscene starts: with cutscene flag 0x80 it sets cutscene field +4 to 1 (same quickjump exception), otherwise the local player leaves the cutscene. The voice stops, a help box clears tb_TimerPaused unless gm_ClientModeFlags & 4, the popup closes, d2_UiActionModalActive is cleared.",
       "src": "0x0055fb7a"
     },
     {
@@ -486,5 +504,8 @@
     "Two modal tests exist in the native code and in he_event_messagebox.c:205-235, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.",
     "In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).",
     "he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers.c:122."
+  ],
+  "findings": [
+    "he_event_messagebox.c:295-301 (button 2 path) stops the voice when +0xec != 0x10 and writes 0x10 to +0xec and to tb_TimerPaused; native 0x0055fc09-0x0055fc42 stops it when +0xec != 0 and writes 0 to both, as the other exit paths do."
   ]
 }

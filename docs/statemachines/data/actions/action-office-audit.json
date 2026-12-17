@@ -152,8 +152,10 @@
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
         "amt_GetRoleTemplate",
+        "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -171,8 +173,10 @@
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
         "amt_GetRoleTemplate",
+        "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -190,8 +194,10 @@
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
         "amt_GetRoleTemplate",
+        "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -209,8 +215,10 @@
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
         "amt_GetRoleTemplate",
+        "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -228,8 +236,10 @@
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
         "amt_GetRoleTemplate",
+        "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -247,8 +257,10 @@
         "amt_FindOfficeSlotsByKind",
         "gm_LookupEntityRecordById",
         "amt_GetRoleTemplate",
+        "gm_RandomMod",
         "amt_SendOfficeCommand",
         "cm_RequestCopyEntityData",
+        "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "gm_AddTime"
       ],
@@ -326,7 +338,7 @@
     }
   ],
   "notes": [
-    "Per holder (not modeled as states): skipped when the holder's entity_state is 3; each entity whose +0x168 record points at the holder gets cm_RequestCopyEntityData(holder, entity, -(random(3 * rank) + 3 * rank), 1); a holder of kind 6 or 7 with at least one such entity gets message 0x10bd or 0x10bf.",
+    "Per holder (not modeled as states): skipped when the holder record or its role template is missing; the audit kind 1 removal roll runs before the entity_state check, so it also applies to a holder in entity_state 3; the rest is skipped when the holder's entity_state is 3; each entity whose +0x168 record points at the holder gets cm_RequestCopyEntityData(holder, entity, -(random(3 * rank) + 3 * rank), 1); a holder of kind 6 or 7 with at least one such entity gets message 0x10bd or 0x10bf.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLD 0x00551fc0 and GOLDDETL 0x005403f0 have the same size (715 bytes)."
   ]

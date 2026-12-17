@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything."
+      "doc": "Mask 4 (bit 2) of the flags byte at +0x78 is set. The function returns without doing anything."
     },
     {
       "name": "cmd_pending",
@@ -86,14 +86,14 @@
       "type": "int",
       "init": 3,
       "min": 0,
-      "doc": "f_ac: buildings still to visit. Set in he_RunPlagueSpread from ai_SmallCellSearchSteps[random(16)]; 3 is a simulator default."
+      "doc": "f_ac: buildings still to visit. Neither he_AllocPlagueEvent nor he_RunPlagueSpread writes it, so it comes from the record's creator (not traced); 3 is a simulator default."
     },
     {
       "name": "has_actors",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 2 of the flags byte: the record owns the four characters, so a cancelled event kills them."
+      "doc": "Mask 2 (bit 1) of the flags byte: the record owns the four characters, so a cancelled event kills them."
     },
     {
       "name": "visits",
@@ -262,7 +262,7 @@
         "cm_SendSetHE",
         "he_BroadcastPlagueOutbreak"
       ],
-      "doc": "The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot), f_b4 (step) and the number of stops (f_ac), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute.",
+      "doc": "The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot, gm_RandomMod(0x100)) and f_b4 (slot step, ai_SmallCellSearchSteps[gm_RandomMod(0x10)]), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute.",
       "src": "he_RunPlagueSpread.c:124"
     },
     {
@@ -422,7 +422,7 @@
         "cm_RequestKillSpieler",
         "he_FreeAction"
       ],
-      "doc": "With flag bit 2 the four characters are cancelled and killed first.",
+      "doc": "With flag mask 2 the four characters are cancelled and killed first.",
       "src": "he_RunPlagueEvent.c:69"
     },
     {

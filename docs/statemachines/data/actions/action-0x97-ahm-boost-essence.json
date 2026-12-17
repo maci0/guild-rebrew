@@ -119,7 +119,10 @@
       "event": "create",
       "guard": "start_ok",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_ConsumeEssenceCapacity",
         "gm_AddTime",
+        "gm_QueryEntities",
         "he_AssignActionSlot",
         "d3snd_PlayWorkerOrderVoice"
       ],
@@ -131,6 +134,8 @@
       "to": "freed",
       "event": "create",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_ConsumeEssenceCapacity",
         "he_FreeAction"
       ],
       "src": "he_StartAhmBoostEssence.c:40",

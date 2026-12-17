@@ -66,7 +66,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 1 of field +0x1cc of the owner's slot: the pact was paid before."
+      "doc": "Flag bit 0x1 of the byte at +0x1cc of the owner's slot: the pact was paid before."
     },
     {
       "name": "popup_ok",
@@ -87,7 +87,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0: the deadline set by the create handler (6 or 24 hours after creation) has passed."
+      "doc": "gm_CompareGameTime(gm_GameTime, +0x52) > 0: the deadline set by the create handler has passed (6 hours after creation, or 12:00 of the next day when created at hour 23)."
     },
     {
       "name": "prompt_active",
@@ -249,7 +249,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "doc": "The handler writes -2 and frees in the same call.",
+      "doc": "The collector no longer exists or the player has already paid a pact, so the question is withdrawn: the handler writes -2 and frees the record in the same call.",
       "src": "he_HandleDeathPactPrompt.c:43"
     },
     {
@@ -265,7 +265,7 @@
         "he_FreeAction"
       ],
       "src": "he_HandleDeathPactPrompt.c:59",
-      "doc": "The collector no longer exists or the player has already paid a pact, so the question is withdrawn."
+      "doc": "No popup slot could be created for the demand, so the record is freed without asking."
     },
     {
       "from": "s0",
@@ -341,7 +341,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "doc": "The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets bit 1 of the payer's +0x1cc, message 0x40fe is posted.",
+      "doc": "The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets flag bit 0x1 of the payer's byte +0x1cc, message 0x40fe is posted.",
       "src": "he_HandleDeathPactPrompt.c:83"
     },
     {

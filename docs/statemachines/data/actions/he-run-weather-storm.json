@@ -4,7 +4,7 @@
   "level": 3,
   "parent": "action-record-lifecycle",
   "kind": "sequence",
-  "summary": "Forces storm weather for the next three hours, then two hours later damages the condition of up to 16 Gebaeude around the storm center and frees the record. Kind 0x50 is HE_EVT_WIRBELSTURM (event: whirlwind) in he_ActionNames.",
+  "summary": "Forces storm weather for the next three hours (hourly slots hour + 1 to hour + 3), then at hour + 2, while that storm still lasts, damages the condition of up to 16 Gebaeude around the storm center and frees the record. Kind 0x50 is HE_EVT_WIRBELSTURM (event: whirlwind) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -79,7 +79,7 @@
       "id": "s1",
       "label": "1 Apply damage",
       "value": "1",
-      "doc": "The storm is raging; when it passes, the buildings in its path take damage."
+      "doc": "The storm is raging; at the full hour two hours after it broke, the buildings in its path take damage."
     },
     {
       "id": "neg",
@@ -148,7 +148,7 @@
         "gm_AdjustGebaeudeCondition",
         "he_FreeAction"
       ],
-      "doc": "The storm has passed and each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",
+      "doc": "In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",
       "src": "he_RunWeatherStorm.c:29"
     },
     {

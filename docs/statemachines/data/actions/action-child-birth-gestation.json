@@ -84,9 +84,11 @@
       "to": "born",
       "event": "step",
       "calls": [
-        "cm_RequestAllocSpieler"
+        "cm_EnqueueStagedPacket",
+        "cm_RequestAllocSpieler",
+        "gm_RandomMod"
       ],
-      "doc": "Comparison at 0x00551452 against the constant at 0x00662930.",
+      "doc": "The value is not below 3.0 (comparison at 0x00551452 against the double at 0x00662930): the child is requested, a birth packet is staged when the owner has entity state 6, and the parent machine returns to state 0 with the next try 1 to 8 days later.",
       "src": "0x005514e6"
     }
   ],

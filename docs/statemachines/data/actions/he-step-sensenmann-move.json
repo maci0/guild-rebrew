@@ -138,7 +138,7 @@
         "d3_NormalizeVector",
         "d3_SetNodePosition"
       ],
-      "doc": "Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The new position is kept at least 80 units above the terrain; the old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8.",
+      "doc": "Step length is (ticks since +0xec) * (game speed * 0.25 + 0.5). The step aims at a point 80 units above the terrain at the target. When the new point would be lower than the terrain under it plus 80 (0x005588f6 to 0x0055890a), the figure instead climbs by step * 0.978 and its horizontal move is cut to a tenth (constants [0x665ea8] and [0x662a3c] in native code), so it rises over obstacles rather than being held at 80 units. The old node position is saved in +0xe0..+0xe8 and the new one in +0xd0..+0xd8.",
       "src": "0x005589a7"
     }
   ],

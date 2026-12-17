@@ -90,7 +90,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_QueryEntities(home +0x5d, 1, 0, cand) returns an object."
+      "doc": "gm_QueryEntities(home +0x5d, 1, 0, cand) returns an object: the building still holds the placeholder item cand that the extension replaces."
     },
     {
       "name": "component_price",
@@ -183,7 +183,7 @@
       "id": "buy-check",
       "label": "Holder present and affordable?",
       "kind": "choice",
-      "doc": "A missing component was found. It is bought only when somebody holds one and the budget is above three times its price."
+      "doc": "A missing component was found. It is bought only when the building holds the placeholder item it replaces (cand) and the budget is above three times its price."
     },
     {
       "id": "buy-component",
@@ -320,13 +320,16 @@
         "eval_ObjektPreis2Credits"
       ],
       "src": "ai_BuyStallGoods.c:184",
-      "doc": "The component is for sale and affordable."
+      "doc": "The building holds the placeholder and the extension is affordable."
     },
     {
       "from": "buy-check",
       "to": "mark-done",
+      "calls": [
+        "eval_ObjektPreis2Credits"
+      ],
       "src": "ai_BuyStallGoods.c:217",
-      "doc": "The component is not available or too expensive; the master does not try again this round."
+      "doc": "The building holds no placeholder for the extension, or the extension costs a third of the budget or more; the master does not try again this round. The price is looked up whenever the placeholder exists."
     },
     {
       "from": "buy-component",

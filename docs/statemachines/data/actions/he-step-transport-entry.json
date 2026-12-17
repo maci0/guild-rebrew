@@ -80,6 +80,8 @@
       "event": "step",
       "guard": "transport_found",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "ch_StartMovement",
@@ -94,16 +96,24 @@
       "event": "step",
       "guard": "transport_found && near_door",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
+        "he_ApplyTransportSpeedModifiers",
+        "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
         "cm_RequestChrMoveToUniverse",
         "init_AllocateGebaeudeSceneSlot",
+        "d3_SelectSceneContext",
         "he_PickRandomTransporterDummy",
+        "d3sm_3D2SuperMap",
         "cm_RequestWalkOnPath",
         "cm_RequestChangeBits",
+        "gm_IsWarehouse",
+        "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],
-      "doc": "The transporter reached the door: it steps into the building interior and the owner gets an arrival message. Moves the object into the destination, sends the character into the building universe, optionally walks it to a path cell of the interior, clears bit 0x40 of +0x13, posts the arrival message (code 0x609) and calls cm_SendSetHE(3).",
+      "doc": "The transporter reached the door: it steps into the building interior and the owner gets an arrival message. Moves the object into the destination, sends the character into the building universe, optionally walks it to a path cell of the interior, clears bit 0x40 of +0x13, posts the arrival message (code 0x609; text 0x1c3b, 0x1c3d, 0x1c3f, 0x1c43 or 0x1c44 chosen as in the carrier stepper) unless the trade panel shows the destination, transporter +0x20 bit 1 is set or record byte +0xf2 is nonzero, and calls cm_SendSetHE(3).",
       "src": "he_StepTransportEntry.c:92"
     },
     {
@@ -119,6 +129,20 @@
       ],
       "doc": "The transporter stopped walking without reaching the door, so it is sent on its way again. Restarts the walk and sets +0xd4 = 0.",
       "src": "he_StepTransportEntry.c:222"
+    },
+    {
+      "from": "d1",
+      "to": "d1",
+      "event": "step",
+      "guard": "!(transport_found && (near_door || stalled))",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
+        "he_ApplyTransportSpeedModifiers",
+        "ch_IsEntityNearBuildingDoor"
+      ],
+      "doc": "The transporter is still walking (or is gone), so nothing changes on this call.",
+      "src": "he_StepTransportEntry.c:92"
     }
   ],
   "notes": [

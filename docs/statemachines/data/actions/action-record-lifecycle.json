@@ -100,6 +100,13 @@
   ],
   "variables": [
     {
+      "name": "command_rejects",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_ExCreateEvent drops the request before he_CreateEventFromRequest runs (the cases are listed on the transition)."
+    },
+    {
       "name": "kind_registered",
       "role": "input",
       "type": "bool",
@@ -238,12 +245,12 @@
     {
       "id": "actor-detached-cancel",
       "label": "he_AssignActionSlot() cancels",
-      "doc": "A character is taken off this action and he_AssignActionSlot writes the cancel value itself."
+      "doc": "A character is taken off a kind 40 action and he_AssignActionSlot writes the cancel value itself."
     },
     {
       "id": "actor-detached-free",
       "label": "he_AssignActionSlot() frees",
-      "doc": "A character is taken off this action and he_AssignActionSlot frees the record at once."
+      "doc": "A character is taken off an action of kind 22, 136, 137, 141 or 143 and he_AssignActionSlot frees the record at once."
     },
     {
       "id": "estate-transfer",
@@ -290,6 +297,18 @@
     }
   ],
   "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "create-request",
+      "guard": "command_rejects",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "d2_IsPrivilegeMessageEnabled"
+      ],
+      "doc": "The create command itself refuses the request and nothing is created: on a networked client a flag 1 request whose owner is missing or has entity_state 7, or is not entity_state 6 while the command came from the network; or a message box request (type 0x11) for which d2_IsPrivilegeMessageEnabled returns nonzero.",
+      "src": "cm_ExCreateEvent.c:33"
+    },
     {
       "from": "free",
       "to": "free",
@@ -467,7 +486,7 @@
       "calls": [
         "he_StartHandlungSearch"
       ],
-      "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 22, 136, 137, 141, 143 and 40 when the last participant leaves).",
+      "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 20, 21 and 140 and for kinds 72, 73, 117 and 161 when the last participant leaves).",
       "src": "command.c:5568"
     },
     {
@@ -512,7 +531,7 @@
       "actions": [
         "action_state = -1"
       ],
-      "doc": "A character is reassigned away from a gathering action (kinds 20 Kraeuter, 21 Getier, 140) that is still in an early phase (state below 3). The action is ended on the spot with -1 and made due now.",
+      "doc": "A character is taken off a harvest action (kind 40, Ernten) that is still in an early phase (state below 3). The action is ended on the spot with -1 and made due now.",
       "src": "0x005293ca"
     },
     {
@@ -526,7 +545,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "doc": "A character is taken off an action of kind 72 (Ueberfall), 73 (Angriff), 117 (Raubzug) or 161. These records are freed directly, without a cancel step.",
+      "doc": "A character is taken off an action of kind 22, 136, 137, 141 or 143. These records are freed directly, without a cancel step.",
       "src": "0x0052943f"
     },
     {

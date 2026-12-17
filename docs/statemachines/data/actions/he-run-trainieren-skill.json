@@ -203,7 +203,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunTrainierenSkill.c:135",
-      "doc": "The building is run by a manager (owner bit 1 at +0x1b4), so no message is shown; the trainee is released."
+      "doc": "The building is run by a manager (owner bit 0x01 at +0x1b4), so no message is shown; the trainee is released."
     },
     {
       "from": "s1",

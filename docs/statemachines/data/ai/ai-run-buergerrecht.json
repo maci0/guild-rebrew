@@ -99,7 +99,11 @@
       ],
       "returns": "0",
       "doc": "Without a town hall and treasury nobody can sell citizenship.",
-      "src": "ai_RunBuergerrecht.c:62"
+      "src": "ai_RunBuergerrecht.c:62",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities"
+      ]
     },
     {
       "from": "*",
@@ -110,9 +114,14 @@
         "notices = kind == 5 ? players : 0"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
         "cm_RequestTransferCurrencyNoKill",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "cm_RequestChangeBits",
+        "gm_RandomMod",
         "gm_AddTime",
         "cm_SendCopyEntityData"
       ],

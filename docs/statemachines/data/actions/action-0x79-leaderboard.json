@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "After one hour is added to the due time, its hour field at +0x56 is 21 or more. The hour is set to 7 at start."
+      "doc": "After the due time is set to the current game time plus one hour, its hour field at +0x56 is 21 or more."
     },
     {
       "name": "broadcasts",
@@ -77,7 +77,7 @@
       "from": "created",
       "to": "s0",
       "event": "create",
-      "doc": "The ranking event starts: due now, with due time field +0x56 set to 7 (7 o'clock).",
+      "doc": "The ranking event starts: the due time is today at 7:00 (hour field +0x56 set to 7, minute 0), so it runs at once when created later in the day.",
       "src": "he_InitAction0x79Report.c:7"
     },
     {
@@ -110,7 +110,7 @@
         "gm_AmountToUnits",
         "gm_AddTime"
       ],
-      "doc": "The ranking is sent as above and the next broadcast is scheduled one hour later.",
+      "doc": "The ranking is sent as above and the next broadcast is due one hour after the current game time.",
       "src": "he_BroadcastLeaderboard.c:49"
     },
     {

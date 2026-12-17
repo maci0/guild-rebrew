@@ -60,6 +60,13 @@
       "doc": "gm_LookupEntityRecordById(+0xb0) found the affected character."
     },
     {
+      "name": "b_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The affected character's entity_state is 6 or 7, the condition for posting message 0x1d64."
+    },
+    {
       "name": "announced",
       "role": "output",
       "type": "bool",
@@ -131,6 +138,8 @@
       "event": "create",
       "guard": "flag2 && !(a_found && b_found)",
       "calls": [
+        "gm_AddTime",
+        "gm_LookupEntityRecordById",
         "cm_SendSetHE"
       ],
       "doc": "One of the two characters does not exist, so the action is called off before anything is announced.",
@@ -142,10 +151,11 @@
       "event": "create",
       "guard": "flag2",
       "actions": [
-        "announced = 1"
+        "announced = b_player"
       ],
       "calls": [
         "gm_AddTime",
+        "gm_LookupEntityRecordById",
         "io_FormatTextBuffer",
         "he_PostEntityMessage",
         "cm_SendSetHE"

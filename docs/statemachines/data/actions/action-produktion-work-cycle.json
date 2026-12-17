@@ -176,7 +176,7 @@
       "guard": "cmd_id_set && cmd_status == 2 && (store_problem == 1 || store_problem == 2)",
       "actions": [
         "cmd_id_set = 0",
-        "message_id = store_problem == 1 ? 0x1bb3 : 0x1bb4"
+        "message_id = owner_is_player ? (store_problem == 1 ? 0x1bb3 : 0x1bb4) : message_id"
       ],
       "calls": [
         "gm_eval_SlotVoll",
@@ -185,7 +185,7 @@
         "cm_RequestUpdateBuildingSmoke",
         "gm_AddTime"
       ],
-      "doc": "The store has no room for the goods, so production stops and a human owner is told. The command failed: message box 0x5f1 (0x60d with the owner flag), building smoke update, +0xc8 = 1, +0xc4 = -1, due time + 5 minutes.",
+      "doc": "The store has no room for the goods, so production stops and a human owner is told. The command failed: message box 0x5f1 for a player house (0x60d is unreachable here because an owner with the flag already took the retry branch), building smoke update when the building has a smoke script, +0xc8 = 1, +0xc4 = -1, due time + 5 minutes.",
       "src": "0x00571d05"
     },
     {
@@ -206,7 +206,7 @@
       "guard": "cmd_id_set && cmd_status == 2 && fail_reason_8",
       "actions": [
         "cmd_id_set = 0",
-        "message_id = 0x1bb2"
+        "message_id = owner_is_player ? 0x1bb2 : message_id"
       ],
       "calls": [
         "io_FormatTextBuffer",

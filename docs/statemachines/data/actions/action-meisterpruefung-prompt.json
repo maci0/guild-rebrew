@@ -170,13 +170,14 @@
         "favor_delta = 8"
       ],
       "calls": [
+        "gm_CalcPersonWealth",
         "cm_RequestMoveCredits",
         "gm_AdjustOfficeHoldersFavor",
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
       "src": "he_RunMeisterpruefungPrompt.c:49",
-      "doc": "The player pays: the money goes to the city and the office holders think better of the house."
+      "doc": "The player pays: 3 percent of the house wealth, computed again at this moment (it can differ from the sum shown in the popup), goes to the city and the office holders think better of the house."
     },
     {
       "from": "s1",

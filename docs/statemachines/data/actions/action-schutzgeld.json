@@ -415,6 +415,8 @@
         "answer = 1"
       ],
       "calls": [
+        "gm_CalculateGebaeudeValue",
+        "gm_RandomMod",
         "gm_RandomFloat01",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -430,7 +432,9 @@
         "answer = coin"
       ],
       "calls": [
+        "gm_CalculateGebaeudeValue",
         "gm_RandomMod",
+        "gm_RandomFloat01",
         "gm_AddTime",
         "cm_SendSetHE"
       ],

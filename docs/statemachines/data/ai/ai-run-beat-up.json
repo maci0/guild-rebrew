@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a is sent with the victim, a randomly chosen henchman candidate and the price.",
+  "summary": "Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a (HE_PRUEGEL) is sent with the victim at +0x60, a building picked by gm_SelectRandomEntityCandidate at +0x58 (the victim's home or current building, or a random building of a fixed type list) and the order's value +0x10 at +0x84.",
   "sources": [
     {
       "function": "ai_RunBeatUp",
@@ -83,8 +83,11 @@
         "msg = 0x1a"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_SelectRandomEntityCandidate",
-        "cm_SendCopyEntityData"
+        "cm_SendLogAction",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x18",
       "doc": "The character sends thugs after the victim.",

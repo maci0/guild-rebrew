@@ -5,7 +5,7 @@
   "parent": "action-0x90-building-aura",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of action kind 0x90. Only one such action may exist per target building; the survivor spawns a kind 0x91 action, pays action points and is armed. Create step of the parent machine action-0x90-building-aura.",
+  "summary": "Create handler of action kind 0x90. Only one such action may exist per target building; otherwise the action spawns a kind 0x91 action, the acting house pays action points and the action is armed. Create step of the parent machine action-0x90-building-aura.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -109,6 +109,8 @@
         "requested_state = 0"
       ],
       "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "cm_SendCopyEntityData",
         "gm_ModifyHealth",
         "gm_AddTime",

@@ -138,9 +138,11 @@
       "event": "assign",
       "guard": "new_kind == 0",
       "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit",
         "he_AddActionActor"
       ],
-      "doc": "The record handed in has kind 0 (already freed). The character is added to its actor list but the slot is not changed and nothing is synced.",
+      "doc": "The record handed in has kind 0 (already freed). A running pause script is still asked to exit and the character is added to the record's actor list, but the slot is not changed and nothing is synced.",
       "src": "0x005294e7"
     },
     {
@@ -160,7 +162,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "doc": "An idle character starts an action. If the character is running an idle scene script (script name contains one of the two strings at s_6a2e70 and s_6a2e68), that script is asked to exit first. Worker kinds get their building's worker count refreshed.",
+      "doc": "An idle character starts an action. If the character is running an idle scene script (its script matches the string \"pause\" at 0x006a2e70 or \"Pause\" at 0x006a2e68), that script is asked to exit first. Worker kinds get their building's worker count refreshed.",
       "src": "0x0052949f"
     },
     {

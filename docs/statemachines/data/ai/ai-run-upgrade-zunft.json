@@ -39,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The amount in the second order is above 0."
+      "doc": "The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft.c:27), so a negative amount also passes."
     },
     {
       "name": "resolved",
@@ -132,8 +132,11 @@
         "msg = 0x1e"
       ],
       "calls": [
+        "gm_GetTypeProductValue",
+        "cm_SendLogAction",
         "cm_RequestMoveCredits",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x39",
       "doc": "The guild house is extended.",

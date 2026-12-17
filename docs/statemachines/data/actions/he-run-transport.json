@@ -276,6 +276,7 @@
       ],
       "calls": [
         "gm_QueryEntities",
+        "gm_RandomMod",
         "gm_ChangeObjektZustand",
         "d2_CloseWindow",
         "he_FreeAction"

@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call gm_UseSpecialObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when the use backfires.",
+  "summary": "Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call gm_UseSpecialObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when request field +0xc reads -1, a value no recovered code writes.",
   "sources": [
     {
       "function": "ai_RunEducationObject",
@@ -70,7 +70,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "effect_direction set by the use: 1 success, -1 backfire, 0 neither.",
+      "doc": "Request field +0xc after the use. gm_UseSpecialObject sets it to 1, except for object 0x175 where it is 1 only on a gm_RandomFloat01 roll of 0.66 or more and 0 otherwise (gm_UseSpecialObject.c:72); the same field decides whether the result text is shown. No recovered effect handler writes -1, so the -1 branch has no known writer.",
       "min": -1,
       "max": 1
     },
@@ -131,12 +131,12 @@
     {
       "id": "used",
       "label": "Object used",
-      "doc": "The object took effect. The player may see its result on the target."
+      "doc": "The object took effect and gm_UseSpecialObject reported success (1)."
     },
     {
       "id": "backfired",
-      "label": "Object backfired",
-      "doc": "The object was used up but harmed its user's aims."
+      "label": "Effect negated (field -1)",
+      "doc": "The use succeeded and field +0xc read -1, so the stored effect was made negative. No known writer sets -1 (see the direction variable), so this state is not reached through any recovered code path."
     },
     {
       "id": "rejected",
@@ -154,6 +154,10 @@
         "ret = 0",
         "scale = 0"
       ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
+      ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
       "src": "ai_RunEducationObject.c:27"
@@ -168,6 +172,7 @@
         "scale = 2"
       ],
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -185,10 +190,12 @@
         "scale = -1"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x1e",
-      "doc": "The use backfires. The stored effect is multiplied by -1, so the character's drives react the opposite way.",
+      "doc": "Field +0xc reads -1: the stored effect is set to minus the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
       "src": "ai_RunEducationObject.c:42"
     },
     {
@@ -201,10 +208,12 @@
         "scale = 0"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x1e",
-      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
       "src": "ai_RunEducationObject.c:45"
     },
     {
@@ -214,6 +223,11 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
       ],
       "returns": "0",
       "doc": "The character keeps its education object, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
@@ -227,6 +241,10 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
@@ -242,6 +260,7 @@
         "scale = 2"
       ],
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -259,10 +278,12 @@
         "scale = -1"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x22",
-      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
       "src": "ai_RunSecurityObject.c:42"
     },
     {
@@ -275,10 +296,12 @@
         "scale = 0"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x22",
-      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
       "src": "ai_RunSecurityObject.c:45"
     },
     {
@@ -288,6 +311,11 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
       ],
       "returns": "0",
       "doc": "The character gains no safety, because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
@@ -301,6 +329,10 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
@@ -316,12 +348,13 @@
         "scale = 2"
       ],
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x20",
       "doc": "The character uses a dynasty object, applied to a target and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunUseDynastyObject.c:38"
+      "src": "ai_RunUseDynastyObject.c:36"
     },
     {
       "from": "*",
@@ -333,11 +366,13 @@
         "scale = -1"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x20",
-      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
-      "src": "ai_RunUseDynastyObject.c:42"
+      "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
+      "src": "ai_RunUseDynastyObject.c:40"
     },
     {
       "from": "*",
@@ -349,11 +384,13 @@
         "scale = 0"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x20",
-      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
-      "src": "ai_RunUseDynastyObject.c:45"
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "src": "ai_RunUseDynastyObject.c:43"
     },
     {
       "from": "*",
@@ -363,9 +400,14 @@
         "ret = 0",
         "scale = 0"
       ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
       "returns": "0",
       "doc": "The dynasty object has no effect on the chosen person, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseDynastyObject.c:48"
+      "src": "ai_RunUseDynastyObject.c:46"
     },
     {
       "from": "*",
@@ -375,6 +417,10 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
@@ -390,6 +436,7 @@
         "scale = 2"
       ],
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -407,10 +454,12 @@
         "scale = -1"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x1c",
-      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
       "src": "ai_RunUseObjectAnsehen.c:42"
     },
     {
@@ -423,10 +472,12 @@
         "scale = 0"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x1c",
-      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
       "src": "ai_RunUseObjectAnsehen.c:45"
     },
     {
@@ -436,6 +487,11 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
       ],
       "returns": "0",
       "doc": "The character gains no reputation (Ansehen), because its object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
@@ -449,6 +505,10 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
@@ -464,12 +524,13 @@
         "scale = 2"
       ],
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x21",
       "doc": "The character uses a dirty trick object (Gemeinheit), applied to a victim and it works as intended. The method's stored effect is scaled by the object's strength.",
-      "src": "ai_RunUseObjectGemeinheit.c:37"
+      "src": "ai_RunUseObjectGemeinheit.c:35"
     },
     {
       "from": "*",
@@ -481,11 +542,13 @@
         "scale = -1"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x21",
-      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
-      "src": "ai_RunUseObjectGemeinheit.c:41"
+      "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
+      "src": "ai_RunUseObjectGemeinheit.c:42"
     },
     {
       "from": "*",
@@ -497,11 +560,13 @@
         "scale = 0"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x21",
-      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
-      "src": "ai_RunUseObjectGemeinheit.c:44"
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
+      "src": "ai_RunUseObjectGemeinheit.c:48"
     },
     {
       "from": "*",
@@ -511,9 +576,14 @@
         "ret = 0",
         "scale = 0"
       ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
       "returns": "0",
       "doc": "The victim is spared the mean trick (Gemeinheit), because the object cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
-      "src": "ai_RunUseObjectGemeinheit.c:47"
+      "src": "ai_RunUseObjectGemeinheit.c:51"
     },
     {
       "from": "*",
@@ -523,6 +593,10 @@
       "actions": [
         "ret = 0",
         "scale = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
       ],
       "returns": "0",
       "doc": "The character no longer owns the object, or it is not a special object.",
@@ -538,6 +612,7 @@
         "scale = 2"
       ],
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
@@ -555,10 +630,12 @@
         "scale = -1"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x1b",
-      "doc": "The use backfires. The stored effect is multiplied by -0.5, so the character's drives react the opposite way.",
+      "doc": "Field +0xc reads -1: the stored effect is set to minus half the object strength times the base value. No known writer produces -1, so this branch is not reached through recovered code.",
       "src": "ai_RunUseObjectMilitary.c:42"
     },
     {
@@ -571,10 +648,12 @@
         "scale = 0"
       ],
       "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
         "gm_UseSpecialObject"
       ],
       "returns": "0x1b",
-      "doc": "The object was used without a rated outcome; the stored effect stays as it is.",
+      "doc": "Object 0x175 was used but its 0.66 roll failed, so field +0xc is 0: the stored effect stays as it is and no result text is shown.",
       "src": "ai_RunUseObjectMilitary.c:45"
     },
     {
@@ -585,6 +664,11 @@
         "ret = 0",
         "scale = 0"
       ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
       "returns": "0",
       "doc": "The military object does not help the building, because it cannot be used now. gm_UseSpecialObject refused (wrong target or object not usable).",
       "src": "ai_RunUseObjectMilitary.c:48"
@@ -593,7 +677,7 @@
   "notes": [
     "Method ids: 0x1e education, 0x22 security, 0x20 dynasty, 0x1c Ansehen, 0x21 Gemeinheit, 0x1b military.",
     "Targets: education and security pass no target (-1, -1); dynasty and military pass the id from the second order; Ansehen and Gemeinheit pass two ids from the second order.",
-    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear effect_direction before the call (ai_RunUseDynastyObject.c:32, ai_RunUseObjectGemeinheit.c:31); the other four do.",
+    "ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject.c:32, ai_RunUseObjectGemeinheit.c:31); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject.c:61) and +0xc (gm_UseSpecialObject.c:72) on every path that can return 1.", "Effect handlers gm_LowerTargetStandingWithPeers (SIZE_MISMATCH), gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect (NEAR_MATCHING) were checked in C only, not in native code, for writes to request field +0xc.",
     "ai_RunUseObjectGemeinheit scales four effect slots, the others one.",
     "ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.",
     "ai_RunUseObjectGemeinheit has no GOLD address in the source header (functions.tsv: GOLD 0x0049bc40)."

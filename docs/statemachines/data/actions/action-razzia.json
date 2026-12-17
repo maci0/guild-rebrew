@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb0 march to the target building at +0xac, a roll decides whether they get in, a fight cutscene or an uncontested seizure follows, and the actors walk home. Only the instance with flag bit 2 at +0x78 drives the action; most state changes are sent as SetHE commands (cm_SendSetHE), whose execution (cm_ExSetHE) writes action_state on every client. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames.",
+  "summary": "Runs action kind 68 (0x44), Razzia: up to eight actors from the building at +0xb0 march to the target building at +0xac, a roll decides whether they get in, a fight cutscene or an uncontested seizure follows, and the actors walk home. Only the instance with flag mask 2 (bit 1) at +0x78 drives the action; most state changes are sent as SetHE commands (cm_SendSetHE), whose execution (cm_ExSetHE) writes action_state on every client. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames.",
   "stateVar": "((HE_ACTION_RECORD*) e)->action_state",
   "sources": [
     {
@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 2 of the flags byte at +0x78: this instance drives the action."
+      "doc": "Mask 2 (bit 1) of the flags byte at +0x78: this instance drives the action."
     },
     {
       "name": "cmd_pending",
@@ -92,7 +92,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "State 3: at least one entity record is flagged active and located in the target building (at most 6 are taken)."
+      "doc": "State 3: at least one entity record has a nonzero byte +0x08 (health) and its building pointer +0x16c is the target building (at most 6 are taken)."
     },
     {
       "name": "fight_cmd_done",

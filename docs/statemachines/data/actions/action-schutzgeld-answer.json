@@ -119,7 +119,7 @@
       "from": "created",
       "to": "unset",
       "event": "init",
-      "doc": "The start handler marks the demand as unanswered before the collector sets out.",
+      "doc": "The start handler marks the demand as unanswered before the collector sets out. Only the driving peer does this (record flag 4 clear); a follower copy gets the field through the SetHE payload.",
       "src": "he_InitSchutzgeld.c:14"
     },
     {
@@ -164,7 +164,7 @@
       "from": "b2",
       "to": "b1",
       "event": "dialog-pay",
-      "doc": "The human owner pressed the pay button in the Schutzgeld dialog.",
+      "doc": "The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld).",
       "src": "he_RunSchutzgeldDialog.c:87"
     },
     {

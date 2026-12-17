@@ -65,7 +65,7 @@
       "id": "seeded-0",
       "label": "0 Seeded, no decision",
       "kind": "final",
-      "doc": "This copy of the record is not the one that decides (flags & 2 clear), so it only gets its default timing and waits for the deciding side. flags & 2 clear: action_state 0 only.",
+      "doc": "This copy of the record is not the one that decides (flags & 2 clear), so the handler sets no timing and the record waits for the deciding side. flags & 2 clear: action_state 0 only.",
       "value": "0"
     },
     {
@@ -101,6 +101,7 @@
         "requested_state = -1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -116,6 +117,9 @@
         "requested_state = -1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "he_StartHandlungSearch",
         "he_fn_Handlung",
@@ -133,7 +137,12 @@
         "requested_state = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
         "gm_AddTime",
         "gm_CalcWerbungSteps",
         "he_RollTripletEventScores",

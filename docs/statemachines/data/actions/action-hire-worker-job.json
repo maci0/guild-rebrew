@@ -316,11 +316,14 @@
       ],
       "calls": [
         "gm_GetHireWage",
+        "gm_FindBuildingOwner",
+        "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
+        "gm_GetEntityTableEntry",
         "he_FreeAction"
       ],
-      "doc": "Last hire: pay and report, then free.",
+      "doc": "Last hire: the same payment, report and +0x4c bookkeeping as above, then free.",
       "src": "he_RunHireWorkerJob.c:210"
     },
     {

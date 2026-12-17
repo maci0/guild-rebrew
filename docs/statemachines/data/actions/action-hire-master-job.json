@@ -82,6 +82,13 @@
       "doc": "Characters hired and paid."
     },
     {
+      "name": "wage_notice",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x5f2 with text 0x1bb1 (wage, new character, building) was posted to the house for the last hire. Only houses of slot kind 6 or 7 get it; the wage is paid either way."
+    },
+    {
       "name": "error",
       "role": "output",
       "type": "int",
@@ -252,6 +259,7 @@
       "event": "tick",
       "guard": "cmd_done && worker_created && building_found && to_hire > 1",
       "actions": [
+        "wage_notice = house_is_player && to_hire > 0",
         "to_hire--",
         "hired++"
       ],
@@ -274,13 +282,16 @@
       "event": "tick",
       "guard": "cmd_done && worker_created && building_found && to_hire <= 1",
       "actions": [
+        "wage_notice = house_is_player && to_hire > 0",
         "hired += to_hire > 0",
         "to_hire = max(to_hire - 1, 0)"
       ],
       "calls": [
         "gm_GetHireWage",
+        "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",
         "cm_RequestTransferCurrencyNoKill",
+        "gm_QueryEntities",
         "cm_RequestChrMoveToUniverse",
         "he_FreeAction"
       ],

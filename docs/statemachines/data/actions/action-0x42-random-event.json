@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:59. The single dispatch delivers the entity message stored in the payload at +0xac with gm_DispatchEntityMessage, unless the owner became invalid, and frees the record.",
+  "summary": "Runs kind 0x42, HE_RANDOM_EVENT. The create handler schedules the record for today between 10:00 and 19:58. The single dispatch delivers the entity message stored in the payload at +0xac with gm_DispatchEntityMessage, unless the owner became invalid, and frees the record.",
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {

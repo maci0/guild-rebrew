@@ -6,7 +6,7 @@
   "subsystem": "actions",
   "kind": "dispatcher",
   "summary": "Called from he_RunAhmAction0x98 for a building of category 0x1e (alchemist domicile). Marks which of four outcomes are possible, picks one starting at a random index, runs it and stores the chosen number in the calling action's +0xac field.",
-  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "stateVar": "selected (local), stored in ((HE_ACTION_RECORD*) owner)->f_ac",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/he_TriggerAhmLabEvent.c",
@@ -131,6 +131,10 @@
       "from": "idle",
       "to": "pick",
       "event": "trigger",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_RandomMod"
+      ],
       "src": "he_TriggerAhmLabEvent.c:68",
       "doc": "The building is an alchemist laboratory, so one random laboratory incident is rolled."
     },
@@ -142,6 +146,8 @@
         "selected = 4"
       ],
       "calls": [
+        "gm_RandomMod",
+        "gm_RandomFloat01",
         "ahm_RequestSetMatchingSlotValue",
         "he_NotifyDomizilSkillGain"
       ],
@@ -156,6 +162,9 @@
         "selected = 1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "he_NotifyAlchemistDiscovery"
       ],
@@ -170,6 +179,9 @@
         "selected = 2"
       ],
       "calls": [
+        "gm_RandomMod",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
         "cm_RequestChangeAttribute",
         "he_NotifyDomizilAccident"
       ],
@@ -183,6 +195,7 @@
         "selected = 3"
       ],
       "calls": [
+        "gm_RandomMod",
         "gm_IncreaseEntityStat",
         "he_NotifyDomizilEvent"
       ],

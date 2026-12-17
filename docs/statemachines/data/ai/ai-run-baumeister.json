@@ -118,7 +118,8 @@
       "calls": [
         "cm_SendLogAction",
         "cm_RequestMoveCredits",
-        "cm_SendCopyEntityData"
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x2f",
       "doc": "The builder orders an upgrade of the named building.",
@@ -134,8 +135,10 @@
         "msg = 0"
       ],
       "calls": [
+        "cm_SendLogAction",
         "amt_ExecGebaeudeBauen",
-        "cm_RequestMoveCredits"
+        "cm_RequestMoveCredits",
+        "cm_SendTraceEnd"
       ],
       "returns": "0x2f",
       "doc": "The builder has a new public building erected on the chosen site.",
@@ -150,12 +153,17 @@
       ],
       "returns": "0",
       "doc": "No building site could be used.",
-      "src": "ai_RunBaumeister.c:77"
+      "src": "ai_RunBaumeister.c:77",
+      "calls": [
+        "cm_SendLogAction",
+        "amt_ExecGebaeudeBauen",
+        "cm_SendTraceEnd"
+      ]
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "When the first order's field +0x10 is 1..3 the method's stored effect for that slot is doubled (ai_RunBaumeister.c:55).",
+    "When the first order's field +0x10 is 1..3, saved effect number +0x10 of method 0x2f (am_Methods record, float at 0x100a0c0 + 8 * slot) is set to twice the method's first base effect (0x100a0a0), on both success paths (ai_RunBaumeister.c:55, :71).",
     "Source header lists only GOLDDETL; GOLD 0x0049ea90 and GOLDTL 0x0049e4d0 come from functions.tsv."
   ]
 }

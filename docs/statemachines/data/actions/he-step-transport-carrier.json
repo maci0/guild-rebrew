@@ -83,6 +83,8 @@
         "carry_started = !origin_warehouse"
       ],
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
         "he_ApplyTransportSpeedModifiers",
         "cm_SendCancelCharacterActions",
         "gm_IsWarehouse",
@@ -99,13 +101,31 @@
       "event": "step",
       "guard": "transport_found && near_door",
       "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
+        "he_ApplyTransportSpeedModifiers",
         "ch_IsEntityNearBuildingDoor",
         "cm_RequestMoveObjekt",
+        "gm_IsWarehouse",
         "io_FormatTextBuffer",
         "he_MessageBoxQuickjump",
         "cm_SendSetHE"
       ],
-      "doc": "The carrier stands at the destination door: the goods are booked in and the owner gets an arrival message that names the place. Moves the object from transit into the destination. Text 0x1c3b when the destination type is 0x47, 0x1c3d when the origin type is 0x47, else 0x1c3f (or 0x1c43 / 0x1c44 with code 0x608 for prototype categories 0x1d and 0x1f). Sound tags _NACHRICHTEN_HS_56 to _60 by destination type. Ends with cm_SendSetHE(3).",
+      "doc": "The carrier stands at the destination door: the goods are booked in and the owner gets an arrival message that names the place. Moves the object from transit into the destination. Text 0x1c3b when the destination type is 0x47, 0x1c3d when the origin type is 0x47, else 0x1c3f (or 0x1c43 / 0x1c44 with code 0x608 for prototype categories 0x1d and 0x1f). Sound tags: _NACHRICHTEN_HS_60 for destination type 0x47, _59 for origin type 0x47, else _58, _57 or _56 for destination types 0x1e, 0x1f and 0x20. The message box is shown only when the trade panel does not show the destination, transporter +0x20 bit 1 is clear and record byte +0xf2 is 0. Ends with cm_SendSetHE(3).",
+      "src": "he_StepTransportCarrier.c:88"
+    },
+    {
+      "from": "d1",
+      "to": "d1",
+      "event": "step",
+      "guard": "!(transport_found && near_door)",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindRecordById",
+        "he_ApplyTransportSpeedModifiers",
+        "ch_IsEntityNearBuildingDoor"
+      ],
+      "doc": "The carrier is still walking (or the transporter is gone), so nothing is booked yet; the speed modifiers are applied again when the transporter exists.",
       "src": "he_StepTransportCarrier.c:88"
     }
   ],

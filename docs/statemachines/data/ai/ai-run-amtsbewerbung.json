@@ -26,11 +26,17 @@
       "max": 32
     },
     {
-      "name": "accepted",
+      "name": "apply_result",
       "role": "input",
-      "type": "bool",
+      "type": "int",
       "init": 1,
-      "doc": "amt_ApplyForOffice accepted the application."
+      "min": -1,
+      "max": 32767,
+      "values": {
+        "-1": "refused, nothing sent",
+        "0": "command queued in status slot 0"
+      },
+      "doc": "Return value of amt_ApplyForOffice. It returns -1 when the character already holds an office (entity +0x168 nonzero), no office slot has this kind, or no slot of the kind has a free candidate place; otherwise it returns what cm_SendAssignOffice leaves in eax, the status slot from cm_EnqueueClientPacket (0 to 0x7fff, or -1 when the connection is closed or the queue slot is busy)."
     },
     {
       "name": "ret",
@@ -57,7 +63,12 @@
     {
       "id": "applied",
       "label": "Application filed",
-      "doc": "The character is now a candidate for the office and will appear in the next election."
+      "doc": "The character's application for the office was queued as an assign office command."
+    },
+    {
+      "id": "refused-counted",
+      "label": "Refused, still counted",
+      "doc": "The office refused the application and no command was sent, but the routine still reports method 0x0a as executed because the refusal code -1 is nonzero."
     },
     {
       "id": "rejected",
@@ -68,9 +79,9 @@
   "transitions": [
     {
       "from": "*",
-      "to": "applied",
+      "to": "refused-counted",
       "event": "run",
-      "guard": "o1_kind == 0x0a && accepted",
+      "guard": "o1_kind == 0x0a && apply_result == -1",
       "actions": [
         "ret = 0x0a"
       ],
@@ -78,7 +89,22 @@
         "amt_ApplyForOffice"
       ],
       "returns": "0x0a",
-      "doc": "The office accepts the application.",
+      "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as an executed application.",
+      "src": "ai_RunAmtsbewerbung.c:13"
+    },
+    {
+      "from": "*",
+      "to": "applied",
+      "event": "run",
+      "guard": "o1_kind == 0x0a && apply_result != 0",
+      "actions": [
+        "ret = 0x0a"
+      ],
+      "calls": [
+        "amt_ApplyForOffice"
+      ],
+      "returns": "0x0a",
+      "doc": "The assign office command is queued for the server.",
       "src": "ai_RunAmtsbewerbung.c:13"
     },
     {
@@ -89,7 +115,7 @@
         "ret = 0"
       ],
       "returns": "0",
-      "doc": "Not an application order, or the office refused (no free slot, not eligible).",
+      "doc": "Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure.",
       "src": "ai_RunAmtsbewerbung.c:10"
     }
   ],

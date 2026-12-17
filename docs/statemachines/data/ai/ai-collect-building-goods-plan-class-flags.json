@@ -192,13 +192,13 @@
       "from": "classified",
       "to": "classified",
       "event": "plan-ingredients",
-      "guard": "is_ingredient",
+      "guard": "is_ingredient && good_class == 0",
       "actions": [
         "bit2 = 1",
         "flags |= 2"
       ],
       "src": "0x00486a3a",
-      "doc": "A chosen product needs this locally made good, so the row is marked as wanted."
+      "doc": "A chosen product needs this locally made good, so the row is marked as wanted. Goods of the three special id lists take another branch (0x0048698b) that only sets bit 2 on the request, never on the plan row."
     }
   ],
   "notes": [

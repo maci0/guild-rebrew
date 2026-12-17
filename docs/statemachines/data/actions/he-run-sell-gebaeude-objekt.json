@@ -178,15 +178,32 @@
       "event": "step",
       "guard": "building_ok && object_present",
       "calls": [
+        "gm_QueryEntities",
         "io_FormatTextBuffer",
         "gm_FindBuildingOwner",
         "he_MessageBoxQuickjump",
         "gm_CheckEntityType",
+        "gm_AddTime",
         "cm_RequestSysMessage",
         "he_FreeAction"
       ],
-      "doc": "The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 1 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later.",
+      "doc": "The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 0x01 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later.",
       "src": "he_RunSellGebaeudeObjekt.c:102"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "building_ok",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_CheckEntityType",
+        "gm_AddTime",
+        "cm_RequestSysMessage",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSellGebaeudeObjekt.c:91",
+      "doc": "The new object is not in the building: the owner gets no message, but a building that passes gm_CheckEntityType still requests system message 4, due 1 second later."
     },
     {
       "from": "s1",
@@ -196,7 +213,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunSellGebaeudeObjekt.c:102",
-      "doc": "The building or the new object cannot be found: the action ends without a message to the owner."
+      "doc": "The building cannot be found: the action ends without a message to the owner."
     }
   ],
   "notes": [

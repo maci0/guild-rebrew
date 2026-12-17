@@ -140,7 +140,7 @@
       "id": "cancelled",
       "label": "-1 / -2 Cancelled",
       "value": "-1",
-      "doc": "Abort path. The next call cancels the henchmen's character actions, walks them to the staging building entrance when it still exists, releases their action slots and frees the record."
+      "doc": "Abort path. The next call cancels the henchmen's character actions. Only while the staging building still exists does it walk them to its entrance and release their action slots; if the building is gone the henchmen stay linked to the freed record. Then the record is freed."
     },
     {
       "id": "freed",
@@ -307,7 +307,7 @@
       "actions": [
         "result = 1"
       ],
-      "doc": "Moves the victim into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts texts 0x19bc (kidnapper), 0x19be (victim) and 0x19c0 (other players), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (line 315).",
+      "doc": "Moves the victim (if it has a character object) into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts text 0x19bc to the kidnapper and 0x19be to the victim when each is a human player (entity_state 6 or 7), and 0x19c0 to every other human player only when the victim's entity_state is 6 or 5 (line 244), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (line 315).",
       "calls": [
         "cm_RequestChrMoveToUniverse",
         "he_MessageBoxQuickjump",
@@ -351,7 +351,7 @@
         "he_FreeAction"
       ],
       "src": "he_RunEntfuehren.c:351",
-      "doc": "Abort cleanup: the henchmen drop what they do, walk back to the staging building when it still exists, lose their link to this action, and the record is released."
+      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren.c:333-346). The record is released."
     },
     {
       "from": "s0",

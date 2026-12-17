@@ -234,6 +234,7 @@
       ],
       "doc": "Crime 4 recorded. Sends a create request for action kind 0x46 (flags 9, owner = target, payload = this record's serial), then due_time = now + 24 hours, cm_SendSetHE(1) and bit 0x400 on both duelists.",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_TryRecordCrime",
         "gm_AdvanceGameTime",
         "cm_SendCopyEntityData",
@@ -253,6 +254,7 @@
       ],
       "doc": "AI target accepts: bit 0x400 on both, due_time = now + 24 hours, text 0x1d83 to a player challenger, cm_SendSetHE(2).",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_TryRecordCrime",
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01",
@@ -274,7 +276,12 @@
       ],
       "doc": "AI target declines: text 0x1d81 to a player challenger, office holders' favor for the target drops by 9 + skill(challenger, 4) * 8 + random(0..7), cm_RequestCopyEntityData(target, challenger, -0x14, 1), due_time = now + 2 minutes, cm_SendSetHE(-1).",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_TryRecordCrime",
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
         "srv_GetEntityOfficeSlot",
         "gm_RandomMod",
         "gm_GetEntitySkill",
@@ -346,6 +353,8 @@
         "he_PostEntityMessage",
         "cm_RequestChangeBits",
         "srv_GetEntityOfficeSlot",
+        "gm_RandomMod",
+        "gm_GetEntitySkill",
         "amt_AdjustOfficeHoldersFavor",
         "cm_RequestCopyEntityData",
         "cm_SendSetHE"
@@ -424,6 +433,7 @@
       ],
       "doc": "A duelist is gone: no cutscene. Bit 0x400 cleared on the one still found, cm_SendSetHE(-1).",
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
         "gm_AddTime",
         "cm_SendSetHE"
@@ -446,9 +456,11 @@
       "actions": [
         "marked = 0"
       ],
-      "doc": "With flags & 2: bit 0x400 cleared again and one more cm_SendSetHE(-1). Then he_FreeAction.",
+      "doc": "With flags & 2: bit 0x400 is cleared on each duelist found, whoever set it, due_time = now + 2 minutes and one more cm_SendSetHE(-1). Then he_FreeAction. After an AI decline this record never set the bit, so a mark from another pending duel of either character is removed too.",
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
+        "gm_AddTime",
         "cm_SendSetHE",
         "he_FreeAction"
       ],
@@ -471,7 +483,9 @@
         "marked = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_RequestChangeBits",
+        "gm_AddTime",
         "cm_SendSetHE",
         "he_FreeAction"
       ],

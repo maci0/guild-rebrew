@@ -122,7 +122,7 @@
       "id": "c-busy",
       "label": "busy == 0?",
       "kind": "choice",
-      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+      "doc": "Entry test: a nonzero request code (third argument) is refused. The first argument (parent method id) is not tested by this callback."
     },
     {
       "id": "c-title",

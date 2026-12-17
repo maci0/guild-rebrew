@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a homeless non-player character, or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.",
+  "summary": "Daily population balancing of the active town. Kind 0x6d, HE_SIM_EINWANDERUNG (simulate immigration) in he_ActionNames. Each cycle reads the city statistics, then either rolls hourly for a new inhabitant (immigration), rolls hourly for the death of a non-player character without a workplace (+0x16c), or goes straight to the evening rehousing pass. The record never finishes by itself: after the rehousing pass it returns to state 0.",
   "stateVar": "((HE_ACTION_RECORD*) p)->action_state",
   "sources": [
     {
@@ -403,11 +403,13 @@
         "gm_GetBuildingSlotLimits",
         "cm_RequestSetWohnsitz",
         "cm_RequestTransferCurrencyNoKill",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "Searches up to 0x100 buildings from a random index for a category 1 building with a free resident slot and assigns it as Wohnsitz. Gives the character (gm_RandomMod(50) + 51) * 32 money, paid by nobody (cm_RequestTransferCurrencyNoKill with -1 as payer), resets entity fields +2 and +0xc. Due in 1 hour. cm_SendSetHE(1) is pushed at 0x00556699.",
+      "doc": "Searches up to 0x100 buildings from a random index for a category 1 building with a free resident slot and assigns it as Wohnsitz. Gives the character (gm_RandomMod(50) + 51) * 32 money, paid by nobody (cm_RequestTransferCurrencyNoKill with -1 as payer), sets entity field +2 to 0 and +0xc to gm_RandomMod(2), 0 or 1 at random (0x00556500 to 0x00556648). Due in 1 hour. cm_SendSetHE(1) is pushed at 0x00556699.",
       "src": "0x00556347"
     },
     {
@@ -439,7 +441,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "doc": "The town has too many people, and one homeless non-player character dies. Scans up to 0x300 entity slots from a random index and applies -2000 health to the first eligible one. +0xb8 = -1. Due in 30 minutes, then the town is judged again.",
+      "doc": "Too many inhabitants sleep in the streets, and one character of kind 0 without a workplace (+0x16c = 0, checked at 0x00556732) dies; whether he has a Wohnsitz is not tested. Scans up to 0x300 entity slots from a random index and applies -2000 health to the first eligible one. +0xb8 = -1. Due in 30 minutes, then the town is judged again.",
       "src": "0x005561dc"
     },
     {

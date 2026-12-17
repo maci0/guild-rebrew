@@ -45,7 +45,7 @@
       "role": "input",
       "type": "int",
       "init": 10,
-      "doc": "Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x32 from the warehouse master.",
+      "doc": "Threshold passed by the caller: 10 from the guard, thief and robber masters, 0x19 from the workshop, resource and production masters (ai_UpdateMeisterBuilding, ai_StartMeisterProduction, ai_PlanMasterProduction, ai_RunWorkshopMaster, ai_RunResourceMaster), 0x32 from the warehouse master.",
       "min": 0,
       "max": 100
     },
@@ -154,8 +154,12 @@
         "spent = 1"
       ],
       "calls": [
+        "gm_RandomMod",
+        "he_StartHandlungSearch",
+        "cm_SendLogAction",
         "cm_SendCopyEntityData",
-        "cm_RequestMoveCredits"
+        "cm_RequestMoveCredits",
+        "cm_SendTraceEnd"
       ],
       "doc": "The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget.",
       "src": "ai_RequestAusbauUpgrade.c:42"

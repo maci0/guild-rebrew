@@ -43,7 +43,7 @@
       "id": "s0",
       "label": "0 First transfer pending",
       "value": "0",
-      "doc": "A Zigeuner (gypsy camp) effect links two characters. The first transfer of life from the source to the receiver is due."
+      "doc": "A Zigeuner (gypsy camp) effect links two characters. The first transfer of action points from the source to the receiver is due."
     },
     {
       "id": "s1",
@@ -71,6 +71,7 @@
       "event": "step",
       "guard": "!source_ok",
       "calls": [
+        "gm_LookupEntityRecordById",
         "he_FreeAction"
       ],
       "src": "he_UpdateEvent09e.c:38",
@@ -81,21 +82,35 @@
       "to": "s1",
       "event": "step",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_ModifyHealth",
         "gm_AddTime"
       ],
-      "doc": "Next call after 24 hours.",
+      "doc": "The victim loses all its current action points and the caster, if still there, gains half of them (at least 2); nothing moves when the victim has none. The due time is pushed 24 hours further.",
       "src": "he_UpdateEvent09e.c:52"
     },
     {
       "from": "s1",
       "to": "freed",
       "event": "step",
+      "guard": "!source_ok",
       "calls": [
+        "gm_LookupEntityRecordById",
+        "he_FreeAction"
+      ],
+      "doc": "The victim no longer exists, so the curse ends without the second transfer.",
+      "src": "he_UpdateEvent09e.c:38"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "gm_LookupEntityRecordById",
         "gm_ModifyHealth",
         "he_FreeAction"
       ],
-      "doc": "The source loses life to the receiver a second time and the effect ends. action_state becomes 2. The transfer runs once more if the source still exists.",
+      "doc": "The victim loses its action points to the caster a second time and the curse ends. action_state becomes 2 before the record is freed.",
       "src": "he_UpdateEvent09e.c:56"
     },
     {

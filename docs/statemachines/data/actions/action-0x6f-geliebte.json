@@ -476,6 +476,38 @@
       "doc": "The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day."
     },
     {
+      "from": "s3",
+      "to": "s1",
+      "event": "dismiss",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "d2_RunGeliebteDetailDialog.c:114",
+      "doc": "The dismiss button does not depend on the state, so the player can also end the affair on the day the lover was used. State 1 replaces state 3."
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "dismiss",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "d2_RunGeliebteDetailDialog.c:114",
+      "doc": "The player ends the affair before its start command has completed. State 1 replaces state 2, so the next dispatch handles the dismissal without waiting for that command."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "use-lover",
+      "calls": [
+        "cm_SendSetHE",
+        "gm_ModifyHealth",
+        "cm_RequestCopyEntityData"
+      ],
+      "src": "d2_RunGeliebteDetailDialog.c:139",
+      "doc": "The lover can be used at once because f_bc starts at -1. State 3 replaces state 2, so the next dispatch sets state 0 without waiting for the start command."
+    },
+    {
       "from": "*",
       "to": "sm1",
       "event": "clear-entity",

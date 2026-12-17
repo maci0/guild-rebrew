@@ -277,9 +277,16 @@
       "calls": [
         "gm_CalcWorkMinutesBetween",
         "gm_AdjustGebaeudeCondition",
-        "gm_AddTime"
+        "d3snd_QueueSound",
+        "gm_AddTime",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNearestBuildingByKind",
+        "gm_LookupEntityRecordById",
+        "d3_FindSceneObject",
+        "CompareVector3WithinTolerance",
+        "ch_StartMovement"
       ],
-      "doc": "Burn step, and because fewer than 3 stages are lit action_state goes back to 0.",
+      "doc": "The same burn step as with three stages lit (condition loss, warning sounds, helpers steered, next call in 4 minutes), but because fewer than 3 stages are lit action_state goes back to 0 and the next call lights another stage.",
       "src": "he_RunHausbrand.c:270"
     },
     {
@@ -314,10 +321,17 @@
         "damage += burn"
       ],
       "calls": [
+        "gm_CalcWorkMinutesBetween",
         "gm_AdjustGebaeudeCondition",
+        "d3snd_QueueSound",
+        "gm_AddTime",
+        "gm_LookupEntityRecordById",
+        "d3_FindSceneObject",
+        "CompareVector3WithinTolerance",
+        "ch_StartMovement",
         "cm_SendSetHE"
       ],
-      "doc": "Burn step, then cm_SendSetHE(-1): the budget is used up, or no helper id is set so the building pointer is not reloaded for the final test (see notes).",
+      "doc": "Burn step (helpers are still steered when any id is set), then cm_SendSetHE(-1): the budget is used up, or no helper id is set so the building pointer is not reloaded for the final test (see notes).",
       "src": "he_RunHausbrand.c:307"
     },
     {

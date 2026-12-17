@@ -201,7 +201,7 @@
     {
       "id": "c-scan",
       "label": "Random producible good?",
-      "doc": "The plan rows are visited in a shuffled order, first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Rows with flag 0x400 (special goods of this building type) are never chosen as product. Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock.",
+      "doc": "The 32 table indices 0..0x1f are shuffled and the first ai_ProductionGoodsCount entries of that order are visited, first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Rows with flag 0x400 (special goods of this building type) are never chosen as product. Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock. Because the indices come from all 32 slots, a pass can miss valid rows and can visit rows at or above ai_ProductionGoodsCount, which hold data left from an earlier plan build.",
       "kind": "choice"
     },
     {
@@ -250,20 +250,20 @@
         "gm_QueryEntities"
       ],
       "doc": "A new pass starts for this Meister.",
-      "src": "0x00483f20"
+      "src": "0x00483f47"
     },
     {
       "from": "c-stores",
       "to": "idle",
       "guard": "!has_stores",
       "doc": "The building has no production list or no craft store, so the pass ends at once.",
-      "src": "0x00483f20"
+      "src": "0x00483f53"
     },
     {
       "from": "c-stores",
       "to": "housekeeping",
       "doc": "Both records exist and the pass goes on.",
-      "src": "0x00483f20"
+      "src": "0x00483f7a"
     },
     {
       "from": "housekeeping",
@@ -276,7 +276,7 @@
         "ai_BuyStallGoods"
       ],
       "doc": "With the plan table built, the Meister turns to the product choice.",
-      "src": "0x00483f20"
+      "src": "0x00483f83"
     },
     {
       "from": "c-hour",
@@ -287,14 +287,14 @@
         "remembered = 0"
       ],
       "doc": "First pass in hour 8 or 13: the remembered product is dropped and the latch is set so that this happens once per hour.",
-      "src": "0x00483f20"
+      "src": "0x004840d0"
     },
     {
       "from": "c-hour",
       "to": "c-keep",
       "guard": "hour == 8 || hour == 0xd",
       "doc": "A later pass in the same hour: the product chosen earlier in this hour is tried again.",
-      "src": "0x00483f20"
+      "src": "0x004840e2"
     },
     {
       "from": "c-hour",
@@ -303,7 +303,7 @@
         "latch = 0"
       ],
       "doc": "Any other hour: the latch is cleared and the Meister tries to keep his product.",
-      "src": "0x00483f20"
+      "src": "0x00483fc3"
     },
     {
       "from": "c-keep",
@@ -318,13 +318,13 @@
         "ai_PlanGoodIngredients"
       ],
       "doc": "The remembered product can still be made, so the row is marked for production and its ingredients are planned.",
-      "src": "0x00483f20"
+      "src": "0x00484039"
     },
     {
       "from": "c-keep",
       "to": "c-owner",
       "doc": "There is no remembered product or it cannot be made now, so a new one is chosen.",
-      "src": "0x00483f20"
+      "src": "0x0048406b"
     },
     {
       "from": "c-owner",
@@ -343,7 +343,7 @@
         "ai_PlanGoodIngredients"
       ],
       "doc": "The player's preferred good can be made now. The debug text reads 'Produktion von %s starten, da Humanplayer es so will' (start production because the human player wants it).",
-      "src": "0x00483f20"
+      "src": "0x00484298"
     },
     {
       "from": "c-owner",
@@ -358,7 +358,7 @@
         "ai_PlanGoodIngredients"
       ],
       "doc": "The player's preferred good lacks ingredients. It is still chosen and its ingredients are planned, but the row is not marked for production in this pass.",
-      "src": "0x00483f20"
+      "src": "0x00484259"
     },
     {
       "from": "c-owner",
@@ -367,7 +367,7 @@
         "gm_RandomMod"
       ],
       "doc": "No player wish applies, so the Meister decides himself. The 32 table indices are shuffled.",
-      "src": "0x00483f20"
+      "src": "0x004842f6"
     },
     {
       "from": "c-scan",
@@ -385,7 +385,7 @@
         "ai_PlanGoodIngredients"
       ],
       "doc": "A good that sells and can be made right now is found and marked for production.",
-      "src": "0x00483f20"
+      "src": "0x00484426"
     },
     {
       "from": "c-scan",
@@ -400,7 +400,7 @@
         "ai_PlanGoodIngredients"
       ],
       "doc": "Only a good with missing ingredients is found ('obwohl Rohstoffe fehlen', although raw materials are missing). It becomes the product and its ingredients are ordered.",
-      "src": "0x00483f20"
+      "src": "0x0048469a"
     },
     {
       "from": "c-scan",
@@ -410,7 +410,7 @@
         "choice = 0"
       ],
       "doc": "Nothing can be produced. The remembered product is cleared.",
-      "src": "0x00483f20"
+      "src": "0x00484590"
     },
     {
       "from": "chosen",
@@ -420,7 +420,7 @@
         "ai_PlanResourceRestock"
       ],
       "doc": "Purchases for the missing ingredients are requested and restocking is planned.",
-      "src": "0x00484599"
+      "src": "0x0048459e"
     },
     {
       "from": "c-prune",
@@ -430,13 +430,13 @@
         "marked = 0"
       ],
       "doc": "An ingredient is short in the store, so the produce mark is removed and nothing is produced from this row in this pass.",
-      "src": "0x00484599"
+      "src": "0x004845f3"
     },
     {
       "from": "c-prune",
       "to": "c-gate",
       "doc": "The marks stand as they are.",
-      "src": "0x00484599"
+      "src": "0x004845c0"
     },
     {
       "from": "c-gate",
@@ -447,7 +447,7 @@
         "he_AssignActionSlot"
       ],
       "doc": "No free worker or no task: nothing is dispatched and only the trade pass runs.",
-      "src": "0x00484599"
+      "src": "0x0048486b"
     },
     {
       "from": "c-gate",
@@ -457,7 +457,7 @@
         "he_AssignActionSlot"
       ],
       "doc": "There are workers and tasks. The task count is clamped to the number of workers.",
-      "src": "0x00484599"
+      "src": "0x00484879"
     },
     {
       "from": "dispatch",
@@ -468,8 +468,8 @@
       "calls": [
         "ai_DispatchMeisterAction"
       ],
-      "doc": "A row with flags 0x10 and 0x400 is dispatched as action kind 0x8c (fetching special goods). Otherwise a row marked 8 is dispatched as production (action kind 4).",
-      "src": "0x00484599"
+      "doc": "A row with flags 0x10 and 0x400 is dispatched as action kind 0x8c (fetching special goods). A row with flag 0x10 but not 0x400 is skipped, even when it also carries flag 8. A row with flag 8 and no 0x10 is dispatched as production (action kind 4).",
+      "src": "0x004848a2"
     },
     {
       "from": "trade",
@@ -479,14 +479,14 @@
         "ai_MeisterTrade"
       ],
       "doc": "The pass ends with the trade pass and returns to ai_EvaluateMeister.",
-      "src": "0x00484599"
+      "src": "0x00484969"
     }
   ],
   "notes": [
     "Status is SIZE_MISMATCH in GOLD, GOLDTL and GOLDDETL. Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x00483f20 and agree with ai_RunWorkshopMaster.c.",
     "Checked in the GOLDTL native code of ai_RunWorkshopMaster, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x00484669..0x00484783); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0048479a..0x00484818); this variant counts a worker only when it has no current action or one of kind 4 (0x004847e1..0x004847ee), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x004848de..0x00484948). The snapshots do not change the planning.",
     "ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.",
-    "The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.",
+    "The owner wish search covers all 0x20 table rows. The scans visit ai_ProductionGoodsCount entries of a shuffle of all 32 slot indices (0x004842e6..0x00484319, loop bound 0x0048447b), so they may test stale rows beyond the current table and skip current ones. ai_CollectBuildingGoodsPlan writes only rows below the count (ai_CollectBuildingGoodsPlan.c:73).",
     "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
     "Action 0x8c is handled in ai_DispatchMeisterAction.c:206.",
     "The hour latch works as in ai-meister-building-update-hour-latch."

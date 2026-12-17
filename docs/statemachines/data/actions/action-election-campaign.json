@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of flags (+0x78). The handler does nothing while it is set."
+      "doc": "Mask 4 of flags (+0x78): the record is a copy on a peer that does not drive the action. The handler does nothing while it is set."
     },
     {
       "name": "cmd_pending",
@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 (set 24 hours ahead) lies in the future. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, gm_GetElapsedMinutes.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
+      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, gm_GetElapsedMinutes.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
     },
     {
       "name": "command",
@@ -194,7 +194,7 @@
       "actions": [
         "command = 1"
       ],
-      "doc": "Sends gm_HandleAllianceCommand('new ', building, room, -1), decrements +0xc0, sets +0x52 to now + 1 hour and +0xb0 to now + 24 hours, clears +0xb6, sets the short at +0xb4 to gm_RandomMod(4) + 0x13, cm_SendSetHE(0, action).",
+      "doc": "Sends gm_HandleAllianceCommand('new ', building, room, -1), decrements +0xc0, sets +0x52 to now + 1 hour and +0xb0 to now + 24 hours, then sets the deadline hour (+0xb4) to gm_RandomMod(4) + 0x13 and its minute (+0xb6) to 0, so the session runs until 19:00 to 22:00 of the next day, cm_SendSetHE(0, action).",
       "calls": [
         "gm_HandleAllianceCommand",
         "gm_AddTime",
@@ -247,6 +247,7 @@
         "cm_RequestJoinLeaveElection",
         "cm_SendTraceEnd",
         "gm_AddTime",
+        "gm_RandomMod",
         "cm_SendSetHE"
       ],
       "src": "0x0054a4a4"

@@ -89,7 +89,7 @@
       "values": {
         "1": "0x01 same branch, other group",
         "2": "0x02 rival applicant",
-        "4": "0x04 holder of the wanted office",
+        "4": "0x04 holder of the wanted office; with no application, every person without an office",
         "16": "0x10 colleague in own group",
         "64": "0x40 lower or neighbouring office",
         "128": "0x80 neighbouring level, flag 0x80"
@@ -128,12 +128,12 @@
     {
       "id": "branch-groups",
       "label": "Office holder: partner groups",
-      "doc": "Holders in two related groups derived from the own group (for groups 1..3: the other chamber pair; for groups 4..5: group 4 or 5). Flag 1."
+      "doc": "Holders in the related groups derived from the own group: for groups 1..3 the other two of groups 1..3, for group 4 group 5 and for group 5 group 4, otherwise group 0. Flag 1."
     },
     {
       "id": "level-36",
       "label": "Level 3 or 6: adjacent offices",
-      "doc": "For role level 3 or 6 the holders of up to two further groups whose level differs by at most 1. Flag 0x40."
+      "doc": "For role level 3 or 6 the holders of up to two further groups whose level differs by at most 1: groups 4 and 5 for a level 3 office of groups 1..3, group 6 for a level 6 office of groups 4..5. Flag 0x40."
     },
     {
       "id": "level-47",
@@ -148,7 +148,7 @@
     {
       "id": "scan-all",
       "label": "Scan all entities",
-      "doc": "All 768 slots are scanned. Player and dynasty characters (kinds 5, 6, 7) get flag 1 when the subject is a dynasty character; the current holder of the office the subject applies for gets flag 4."
+      "doc": "All 768 slots are scanned. Player and dynasty characters (kinds 5, 6, 7) get flag 1 when the subject is a dynasty character. Every person whose office byte +0x166 equals the subject's application byte +0x168 gets flag 4: the holder of the wanted office, or, when the subject applies for nothing (0), every person without an office."
     },
     {
       "id": "bonus",
@@ -268,7 +268,7 @@
       "actions": [
         "phase_flags = 1"
       ],
-      "doc": "No application is pending but a dynasty character still scans everyone.",
+      "doc": "No application is pending but a dynasty character still scans everyone. Because +0x168 is 0, the office test then gives flag 4 to every person without an office.",
       "src": "0x004a3ed9"
     },
     {
@@ -303,7 +303,7 @@
       "actions": [
         "phase_flags = 1"
       ],
-      "doc": "A dynasty character scans everyone.",
+      "doc": "A dynasty character without application scans everyone, and every person without an office gets flag 4.",
       "src": "0x004a3ed9"
     },
     {
@@ -338,7 +338,7 @@
       "actions": [
         "phase_flags = 1"
       ],
-      "doc": "A dynasty character scans everyone.",
+      "doc": "A dynasty character without application scans everyone, and every person without an office gets flag 4.",
       "src": "0x004a3ed9"
     },
     {
@@ -373,7 +373,7 @@
       "actions": [
         "phase_flags = 1"
       ],
-      "doc": "A dynasty character without application still scans everyone.",
+      "doc": "A dynasty character without application still scans everyone, and every person without an office gets flag 4.",
       "src": "0x004a3ed9"
     },
     {
@@ -416,9 +416,12 @@
   ],
   "notes": [
     "Status SIZE_MISMATCH in all editions (GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60). The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.",
-    "The exact group numbers used in the partner and neighbour blocks (arr[0..4], flag, grp in ai_BuildActionCandidates.c:112 to 142) were read from the C body only, not instruction by instruction.",
+    "The group numbers of the partner and neighbour blocks were checked in the GOLDTL disassembly (0x004a378f-0x004a381f); they match ai_BuildActionCandidates.c:112-142 except the level test listed in findings.",
     "In the applicant block the score of a new rival entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the rival's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the rival pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates.c:305) does the same, so this is original behaviour.",
     "The meaning of the flag bits is inferred from which block assigns them. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.",
     "In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table."
+  ],
+  "findings": [
+    "ai_BuildActionCandidates.c:123 sets the neighbour groups 4 and 5 when cls == grp, where grp is 2 for office group 3; native GOLDTL 0x004a37c1 compares cls with the constant 3, so a level 3 office of group 3 collects groups 4 and 5 in native and group 0 in the C."
   ]
 }

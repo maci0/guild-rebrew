@@ -79,7 +79,7 @@
       "id": "requested-2",
       "label": "2 Requested",
       "kind": "final",
-      "doc": "The target is now marked as someone's lover and likes the owner more; the action continues in state 2 of its per-step handler. Target gets bit 0x800000, relation value 0x32 is applied from owner to target, f_b4 = 0, f_b8 = 2, f_bc = -1.",
+      "doc": "The target is now marked as someone's lover and likes the owner more; the action continues in state 2 of its per-step handler. Target gets bit 0x800000, relation value 0x32 is applied from owner to target, f_b4 = 0, f_b8 = 2, f_bc = -1, due time now + 1 minute.",
       "value": "2"
     }
   ],
@@ -89,6 +89,9 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
       "src": "he_StartAllocGeliebte.c:22",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
@@ -101,6 +104,7 @@
         "requested_state = -1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -116,6 +120,7 @@
         "requested_state = -1"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_AddTime",
         "cm_SendSetHE"
       ],
@@ -130,6 +135,8 @@
         "requested_state = 2"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_AddTime",
         "cm_SendLogAction",
         "cm_RequestChangeBits",
         "cm_RequestCopyEntityData",

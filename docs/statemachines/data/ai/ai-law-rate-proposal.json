@@ -96,7 +96,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Random number 0..2 (law 9) or 0..1 (law 10).",
+      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:69, 72, 77).",
       "min": 0,
       "max": 2
     },
