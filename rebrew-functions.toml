@@ -635580,36 +635580,36 @@ updated_by = "test"
 size = 1136
 note = "Goal70 native-only role mapping: D3 scene-map height/entry rebuild. Checks the scene-map pointer, positive dimension, height storage and current camera; collects scene bounds, incorporates optional terrain data, derives map origin/scales, initializes height bytes and entry records, and rebuilds grid data. Gold has substantial additional lighting/shadow work, so no identical source body is claimed. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1136 bytes, inventory span 1136 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x45e610 (2184 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
 name = "d3sm_Rebuild"
-updated_by = "test"
-updated_at = "2026-12-03T01:34:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T08:02:10+00:00"
 file = "src/Develop/Units/d3/d3sm_Rebuild.c"
 symbol = "_d3sm_Rebuild"
 kind = "FUNCTION"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-similarity = 74.229691
+status = "SIZE_MISMATCH"
+blocker = "native compares each corner coordinate by reloading it and copies the minimum and maximum through the FPU (fld/fstp); the z maximum uses fld, fld st(1), fcompp. MSVC folds the reload into fcom and copies with mov, 4 bytes short. Ternary, temporary-local and polarity forms keep the short shape. pts[3] = side + pts[2] also loads its operands in the other order."
+similarity = 89.325842
 
 ["GOLDTL.0x0045b290".verification]
-source_hash = "127cbc8ec26ca9bd592915b68922fca8642b8d5211ca98bdef995331b0f7fe52"
+source_hash = "d2a0d7b0ecfd9e46c24d5fdf8b857b907147bdeafbde6ea9172add20ba29d400"
 reference_hash = "7e1ad2b5bee0bc768eec1e45a7c71f36ee0411ab38086d5ba6f73e0e42ee8f1b"
 reference_size = "1136"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
+compiler_hash = "a48b3a371f504ca7d755c74d901f40dc456ba10aaf4d1572db846cf54a5691fc"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x45b290"
 context_hash = ""
 defines = "(none)"
-input_hash = "d82d0682ef688d1fbd6d626c6bf42a862a3e796b22b4ec4c639d5d18cf89460e"
-aligned_pairs = 265
+input_hash = "e00826b8c3344ae976e54d0a48077e340e6dc41f67ad496c452bda51b9cbb0f8"
+aligned_pairs = 318
 target_instructions = 357
-candidate_instructions = 357
-hunks = 52
-similarity = 74.229691
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:55:24+00:00"
+candidate_instructions = 355
+hunks = 16
+similarity = 89.325842
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:01:59+00:00"
 
 [["GOLDTL.0x0045b290".status_history]]
 old_status = "STUB"
@@ -635621,6 +635621,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-03T01:34:27.938995+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0045b290".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:01:59.587633+00:00"
 updated_by = "test"
 ["GOLD.0x00554f00"]
 size = 1281
@@ -1083100,38 +1083106,44 @@ name = "d3sm_Rebuild"
 kind = "FUNCTION"
 symbol = "_d3sm_Rebuild"
 size = 1136
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-status = "STUB"
-similarity = 74.229691
-updated_by = "test"
-updated_at = "2026-12-03T01:34:31+00:00"
+blocker = "native compares each corner coordinate by reloading it and copies the minimum and maximum through the FPU (fld/fstp); the z maximum uses fld, fld st(1), fcompp. MSVC folds the reload into fcom and copies with mov, 4 bytes short. Ternary, temporary-local and polarity forms keep the short shape. pts[3] = side + pts[2] also loads its operands in the other order."
+status = "SIZE_MISMATCH"
+similarity = 89.325842
+updated_by = "blocker"
+updated_at = "2026-12-17T08:02:13+00:00"
 
 ["GOLDDETL.0x00450350".verification]
-source_hash = "127cbc8ec26ca9bd592915b68922fca8642b8d5211ca98bdef995331b0f7fe52"
+source_hash = "d2a0d7b0ecfd9e46c24d5fdf8b857b907147bdeafbde6ea9172add20ba29d400"
 reference_hash = "64bfa0e6ea5d690ec6faa48103fbcf7c7408a1af925364a6aa90990c3bb72428"
 reference_size = "1136"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
+compiler_hash = "a48b3a371f504ca7d755c74d901f40dc456ba10aaf4d1572db846cf54a5691fc"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x450350"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "1fe80934183c765967bd76b6021cf740daea5cc16f76cc0ae57d52b007a00688"
-aligned_pairs = 265
+input_hash = "af9063c5d469010cc46b5c35dc11cf39a20206604d6c15405c7da0cebbb0bca9"
+aligned_pairs = 318
 target_instructions = 357
-candidate_instructions = 357
-hunks = 52
-similarity = 74.229691
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-12T00:57:37+00:00"
+candidate_instructions = 355
+hunks = 16
+similarity = 89.325842
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T08:02:06+00:00"
 
 [["GOLDDETL.0x00450350".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-03T01:34:31.002643+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x00450350".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:02:06.569312+00:00"
 updated_by = "test"
 ["GOLDDETL.0x00417380"]
 file = "src/Develop/Units/d3/d3snd_AcquireAmbientVoice.c"

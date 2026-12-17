@@ -21,6 +21,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	float pts[8][4];
 	float* f;
 	int* cells;
+	int* cell;
 	unsigned char* bytes;
 	unsigned char* p;
 	int n;
@@ -36,7 +37,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	float side_x;
 	float side_y;
 	float side_z;
-	float range;
+	int range;
 	float maxz;
 
 	if (!m || m[8] <= 0) {
@@ -55,9 +56,9 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	box.mx[1] = -1e10f;
 	box.mx[2] = -1e10f;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3sm_AccumulateObjectBounds, &box);
-	cells = (int*) m[9];
-	if (cells) {
+	if (m[9]) {
 		fn = m[8] * m[8] * 0x1c;
+		cells = (int*) m[9];
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
 		__asm {
 			mov edi, cells
@@ -76,31 +77,33 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 			add ecx, ebx
 			rep stosb
 		}
-		for (i = 0; i < m[8] * m[8]; i++) cells[i * 7] = 1;
+		cell = (int*) m[9];
+		for (i = 0; i < m[8] * m[8]; i++, cell += 7) {
+			*cell = 1;
+		}
 	}
 	if (t) {
 		f = (float*) t;
 		maxb = 0;
 		minb = 0xff;
-		p = t + 0x28c;
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
+				p = t + 0x28c + (i * 8 + j) * 500;
 				if (maxb <= p[1]) {
 					maxb = p[1];
 				}
 				if (minb >= p[0]) {
 					minb = p[0];
 				}
-				p += 500;
 			}
 		}
+		range = maxb - minb;
 		base_x = (float) minb * f[0x20] + f[0x14];
 		org[1] = (float) minb * f[0x21] + f[0x15];
 		org[2] = (float) minb * f[0x22] + f[0x16];
 		pts[0][0] = base_x;
 		pts[0][1] = org[1];
 		pts[0][2] = org[2];
-		range = (maxb - minb);
 		n0 = *(int*) t;
 		side_x = n0 * f[0x18];
 		pts[1][0] = side_x + base_x;
