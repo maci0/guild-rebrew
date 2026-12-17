@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-wohnsitz-weinkeller-dialog.json`](../../data/ui/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Dialog locations\wohnsitz\weinkeller (wine cellar of the Wohnsitz, the player's residence). Confirming ends the life of the player character: gm_ApplyEntityHealthDelta takes 2000 health, more than anyone has, and the death action 0x72 follows. It is only offered when gm_CountChildren allows it, otherwise a message explains why not.
+Dialog locations\wohnsitz\weinkeller (wine cellar of the Wohnsitz, the player's residence). Confirming ends the life of the player character: gm_ApplyEntityHealthDelta takes 2000 health, more than anyone has, and the death action 0x72 follows. It is only offered when gm_CountChildren allows it, otherwise a message explains why not. The texts (_SELBSTMORD_*) present it as jumping out of the window to play on with a child.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-wohnsitz-weinkeller-dialog)
 
@@ -30,7 +30,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Dialog closed |  | initial | The wine cellar dialog is not shown. |  |
-| Offer shown |  | normal | Texts 0x42cf and 0x42d1 describe the offer and the two choices. |  |
+| Offer shown |  | normal | Texts 0x42cf (_SELBSTMORD_HEAD, "Jump out of the window") and 0x42d1 (_SELBSTMORD_MENUE: "Do you want to jump out of the window and play on with one of your children?" with the choices "Kingdom of heaven, I'm comiiiiiing..." and "No, I love life!") describe the offer. |  |
 
 ## Transitions
 
@@ -64,6 +64,6 @@ stateDiagram-v2
 
 ## Notes
 
-- gm_ApplyEntityHealthDelta changes the real health, not the action points. The texts 0x42cf and 0x42d1 were not read.
+- gm_ApplyEntityHealthDelta changes the real health, not the action points. The texts (Text_Neu.res, _SELBSTMORD_*) show that the dialog offers suicide to continue with a child: 0x42cf is the title, 0x42d1 the question and choices, and the refusals are 0x42d2 (no offspring) and 0x42d3 (no child of the right age to succeed).
 - GOLD uses button action 0 for confirm (272 bytes against 277).
 - ui-d2-weinkeller-dialog documents a different function, d2_RunWeinkellerDialog.

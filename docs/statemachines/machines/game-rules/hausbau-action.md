@@ -134,4 +134,4 @@ stateDiagram-v2
 - cm_SendSetHE(mode, action) sends packet 0x1d with the new state. The model applies it at once. In the game the tick returns until that command is processed (pending_busy).
 - In state 0 a tick before the due time or on the non authoritative side does nothing.
 - The stage period is prototype period * 0x3fc / stage count.
-- The Gold function at 0x0056c0d0 (4000 bytes, SIZE_MISMATCH) and GoldDETL 0x0055a440 were not compared instruction by instruction.
+- Compared with the GoldTL listing after masking absolute addresses: GoldDETL 0x0055a440 has the same 1215 instructions plus table padding. Gold 0x0056c0d0 differs only in two scene model details of the completion step and in register choice; every state test, command and jump target matches, so the machine holds for all three editions.

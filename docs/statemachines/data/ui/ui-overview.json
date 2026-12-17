@@ -63,11 +63,11 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
-      "function": "d2_ShowCombatEndCutscene",
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
+      "function": "d2_ShowCombatCommandForm",
       "module": "GOLDTL",
-      "va": "0x004d6170",
-      "basis": "native"
+      "va": "0x004cffe0",
+      "basis": "source"
     },
     {
       "function": "d2_OpenBook",
@@ -75,6 +75,13 @@
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_AddDisplayCounter.c",
+      "function": "d2_AddDisplayCounter",
+      "module": "GOLDTL",
+      "va": "0x00473690",
       "basis": "source"
     },
     {
@@ -141,6 +148,11 @@
       "doc": "The player opens a book or a list: Books and lists."
     },
     {
+      "id": "to-map-ui-goods",
+      "label": "Trade and inventory dialogs",
+      "doc": "The player opens a dialog about goods, money or staff: Trade and inventory dialogs."
+    },
+    {
       "id": "to-map-ui-widgets",
       "label": "Windows and controls",
       "doc": "The player uses the mouse or keyboard on a control: Windows and controls."
@@ -166,19 +178,19 @@
     {
       "id": "map-ui-hud",
       "label": "Town view and HUD",
-      "doc": "Town view and HUD: the 23 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.",
+      "doc": "Town view and HUD: the 25 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.",
       "machine": "map-ui-hud"
     },
     {
       "id": "map-ui-workshops",
       "label": "Workshop and guard rooms",
-      "doc": "Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.",
+      "doc": "Workshop and guard rooms: the 25 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.",
       "machine": "map-ui-workshops"
     },
     {
       "id": "map-ui-places",
       "label": "Public places and guild houses",
-      "doc": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
+      "doc": "Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
       "machine": "map-ui-places"
     },
     {
@@ -202,13 +214,13 @@
     {
       "id": "map-ui-session",
       "label": "New game, mission and network screens",
-      "doc": "New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.",
+      "doc": "New game, mission and network screens: the 11 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.",
       "machine": "map-ui-session"
     },
     {
       "id": "map-ui-combat",
       "label": "Fight and cannon screens",
-      "doc": "Fight and cannon screens: the 8 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
+      "doc": "Fight and cannon screens: the 9 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
       "machine": "map-ui-combat"
     },
     {
@@ -218,15 +230,21 @@
       "machine": "map-ui-books"
     },
     {
+      "id": "map-ui-goods",
+      "label": "Trade and inventory dialogs",
+      "doc": "Trade and inventory dialogs: the 2 machines of this part of the game and what activates them. The player opens a dialog about goods, money or staff, and the matching machine takes over.",
+      "machine": "map-ui-goods"
+    },
+    {
       "id": "map-ui-widgets",
       "label": "Windows and controls",
-      "doc": "Windows and controls: the 22 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
+      "doc": "Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
       "machine": "map-ui-widgets"
     },
     {
       "id": "map-ui-drawing",
       "label": "Surfaces, shapes and start-up",
-      "doc": "Surfaces, shapes and start-up: the 15 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.",
+      "doc": "Surfaces, shapes and start-up: the 20 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.",
       "machine": "map-ui-drawing"
     }
   ],
@@ -338,6 +356,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Books and lists has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-goods",
+      "event": "to-map-ui-goods",
+      "doc": "The player opens a dialog about goods, money or staff."
+    },
+    {
+      "from": "map-ui-goods",
+      "to": "idle",
+      "event": "done",
+      "doc": "Trade and inventory dialogs has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

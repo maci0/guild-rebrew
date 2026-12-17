@@ -1,0 +1,156 @@
+{
+  "id": "combat-gear-wear",
+  "title": "Combat gear wear",
+  "level": 4,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, gm_CheckCombatGearWear rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared.",
+  "stateVar": "entity + 0x1c8 & 0x20000000",
+  "sources": [
+    {
+      "function": "gm_CheckCombatGearWear",
+      "file": "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c",
+      "module": "GOLDTL",
+      "va": "0x004ce740",
+      "basis": "source"
+    },
+    {
+      "function": "cut_ExecuteCombatAttack",
+      "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c",
+      "module": "GOLDTL",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateTaskProgress",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
+      "module": "GOLDTL",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "wear",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Wear counter byte +0x1c5 of the fighter, saved with the game. Each battle survived without breakage adds one, so the chance of breaking is wear in 10 per battle."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "gm_RandomMod(10) drawn once per check."
+    },
+    {
+      "name": "owner_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The fighter's home building has an owner slot of kind 6 or 7 (a player dynasty)."
+    }
+  ],
+  "events": [
+    {
+      "id": "attack",
+      "label": "Fighter attacks",
+      "doc": "cut_ExecuteCombatAttack or the combat task step in gm_UpdateTaskProgress issues an attack for the fighter."
+    },
+    {
+      "id": "combat-end",
+      "label": "gm_CheckCombatGearWear(fighter)",
+      "doc": "Run for every participant when a combat cutscene ends (cut_RunCombatCutscene.c:239 and :244, d2_ShowCombatEndCutscene.c:127 and :135)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not fought",
+      "value": "0",
+      "doc": "The fighter has not attacked since the last check, so the end of a combat leaves the gear alone."
+    },
+    {
+      "id": "fought",
+      "label": "Fought",
+      "value": "0x20000000",
+      "doc": "The fighter attacked in this combat; the gear is checked when the combat ends."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "fought",
+      "event": "attack",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "Every attack order marks the fighter as having fought.",
+      "src": "cut_ExecuteCombatAttack.c:167"
+    },
+    {
+      "from": "fought",
+      "to": "fought",
+      "event": "attack",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The combat task step sets the same bit again for melee and ranged attacks.",
+      "src": "gm_UpdateTaskProgress.c:424"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "combat-end",
+      "returns": "0",
+      "doc": "A fighter who did not attack keeps his gear and his wear counter.",
+      "src": "gm_CheckCombatGearWear.c:39"
+    },
+    {
+      "from": "fought",
+      "to": "fought",
+      "event": "combat-end",
+      "guard": "roll < wear",
+      "actions": [
+        "wear = 0"
+      ],
+      "calls": [
+        "gm_RemoveSpecialTableItems",
+        "cm_RequestChangeAttribute",
+        "gm_GetEquippedCombatGear",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "returns": "1",
+      "doc": "The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set.",
+      "src": "gm_CheckCombatGearWear.c:43"
+    },
+    {
+      "from": "fought",
+      "to": "idle",
+      "event": "combat-end",
+      "guard": "roll >= wear",
+      "actions": [
+        "wear = wear + 1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0",
+      "doc": "The gear holds but wears a little more, and the fighter is marked as not having fought.",
+      "src": "gm_CheckCombatGearWear.c:73"
+    }
+  ],
+  "notes": [
+    "The counter update is a packet field delta: the break path adds -wear and the survive path adds 1.",
+    "On breakage the fought bit 0x20000000 is not cleared, so the next combat end checks the gear again even without a new attack, now with wear 0, which cannot break.",
+    "gm_RemoveSpecialTableItems sends every inventory item that has a weapon spec away with cm_SendSellObjekt(-1, entity, id, quantity).",
+    "The message is sent only when gm_GetEquippedCombatGear still returns a spec with a nonzero id at +0; text id is id * 2 + 0x9a8."
+  ]
+}

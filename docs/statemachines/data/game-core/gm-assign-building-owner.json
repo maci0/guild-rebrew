@@ -112,7 +112,7 @@
     {
       "id": "release-master",
       "label": "Release master figure",
-      "doc": "When the new slot's state byte is 6 or 7 and a figure working here is found (gm_FindEntityByOwner on the servers, gm_FindBuildingOwner on the clients): byte +0x165 = 0, flags +0x1b4 lose bit 0, and for categories 5 and 9 the workplace pointer +0x16c is zeroed."
+      "doc": "When the new slot's state byte is 6 or 7 and a figure working here is found (gm_FindEntityByOwner on the servers, gm_FindBuildingOwner on the clients): byte +0x165 = 0, flags +0x1b4 lose bit 0 (the master stops running the business, see character-script-flag), and for categories 5 and 9 the workplace pointer +0x16c is zeroed."
     },
     {
       "id": "retag-carts",

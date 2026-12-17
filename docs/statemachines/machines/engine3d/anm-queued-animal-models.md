@@ -4,7 +4,7 @@ Generated from [`data/engine3d/anm-queued-animal-models.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue when a scene is prepared and handed to gv_SpawnIfPending later. The queue count only grows.
+Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue and handed to gv_SpawnIfPending later. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/anm-queued-animal-models)
 
@@ -70,5 +70,5 @@ stateDiagram-v2
 
 ## Notes
 
-- No C file resets gm_QueuedAnimalModelCount (grep), so each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. The size of gm_QueuedAnimalModels was not checked.
+- The only store to gm_QueuedAnimalModelCount (0x007728f4) in GOLDTL is the increment at 0x004bcad3, so nothing resets the count and each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. gm_QueuedAnimalModels (0x01006920) is char *[32] (128 bytes), so a fifth call of anm_QueueDefaultAnimalModels would write past its end. No call or stored pointer to anm_QueueDefaultAnimalModels (0x004bcb20) exists in the GOLDTL image, and the other two functions are called only from it, so the queue is unreached code in GOLDTL.
 - The three functions have GOLDTL addresses only.

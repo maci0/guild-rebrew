@@ -65,6 +65,10 @@ stateDiagram-v2
 | `gm_FreeHeadIconTable` | C source | RELOC | GOLDTL `0x00500a20` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_LoadBmpShape` | C source | RELOC | GOLDTL `0x00500830` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
+## Sub-machines
+
+- [Head set portrait icon cache](gm-head-set-icon-cache.md): Each head set (a character model name such as handwerker_MANN) caches the indexes of up to four portrait icons in head[0..3]. The static tables start every slot at 255. The first lookup searches the head icon table for <base>_HEAD<i>_<kind>_ICON.bmp and stores the hits; a portrait then picks one of the found icons by the character's seed. A set whose first icon is missing stays at 255 and is searched again on every lookup.
+
 ## Notes
 
 - With a missing file the first pass leaves the count at 0 and m_alloc(0) is still called.

@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Frame and scene rendering: the 14 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.",
+  "summary": "Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.",
   "sources": [
     {
       "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
@@ -52,6 +52,13 @@
       "module": "GOLD",
       "va": "0x004554a0",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetFog",
+      "file": "src/Develop/Units/d3/d3_fog.c",
+      "module": "GOLDTL",
+      "va": "0x00438920",
       "basis": "source"
     },
     {
@@ -147,6 +154,11 @@
       "doc": "The frame loop draws the scene: Per-frame clip plane object (GOLD)."
     },
     {
+      "id": "to-d3-fog-enable",
+      "label": "Scene fog and far plane cutoff",
+      "doc": "The frame loop draws the scene: Scene fog and far plane cutoff."
+    },
+    {
       "id": "to-d3-render-scene-frame",
       "label": "Scene frame render pass order",
       "doc": "The frame loop draws the scene: Scene frame render pass order."
@@ -232,8 +244,14 @@
     {
       "id": "d3-gold-material-clip-plane",
       "label": "Per-frame clip plane object",
-      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
       "machine": "d3-gold-material-clip-plane"
+    },
+    {
+      "id": "d3-fog-enable",
+      "label": "Scene fog and far plane cutoff",
+      "doc": "d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end.",
+      "machine": "d3-fog-enable"
     },
     {
       "id": "d3-render-scene-frame",
@@ -356,6 +374,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Per-frame clip plane object has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-fog-enable",
+      "event": "to-d3-fog-enable",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-fog-enable",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene fog and far plane cutoff has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

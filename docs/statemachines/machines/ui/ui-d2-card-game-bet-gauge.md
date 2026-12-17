@@ -61,4 +61,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Who resets d2_CardGameBetGaugeId to -1 was not traced.
+- Only two places write d2_CardGameBetGaugeId (0x6ad580, 0 in the image data): this function and d2_OpenPokerDialog, which sets it to -1 right after it loads the card game form (0x005e6bd3, function EXACT). Each new card game dialog therefore starts in state none.

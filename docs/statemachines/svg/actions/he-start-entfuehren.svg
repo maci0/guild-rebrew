@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599 406" width="599" height="406" role="img" aria-labelledby="t d" data-machine="he-start-entfuehren" data-body="0 74 599 332">
-<title id="t">Entfuehren: create decision (kind 0x3c)</title><desc id="d">Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the building field +0x65 is occupied, or when the victim's byte +0x1b1 is set. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.</desc>
+<title id="t">Entfuehren: create decision (kind 0x3c)</title><desc id="d">Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

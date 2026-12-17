@@ -99,9 +99,13 @@ stateDiagram-v2
 | `d2_DestroyGuiElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyGuiElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyGuiElement.c) |
 | `d2_AssignElementFont` | C source | RELOC | GOLD `0x004760a0` | [`d2_AssignElementFont.c`](../../../../src/Develop/Units/d2.v1/d2_AssignElementFont.c) |
 
+## Sub-machines
+
+- [2D resource reference count](ui-d2-resource-refcount.md): Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button or form item raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
+
 ## Notes
 
-- d2_CreateElementCore is SIZE_MISMATCH in GOLDTL and GOLDDETL. The kind switch was read from the GOLDTL jump table at 0x00469bfc: kind 1 to 0x469ad0, 4 to 0x469af3, 5 and 8 to 0x469b7e, 17 to 0x469b45, all others to 0x469bf2. Field writes inside each case were taken from the C body.
-- GOLD twin of the create path is d2_CreateGuiElement (0x0046cb10, status STUB, 608 bytes). Its C body shows the same kind switch with 0x2ec byte controls; it was not checked against the GOLD binary.
+- d2_CreateElementCore is SIZE_MISMATCH in GOLDTL and GOLDDETL. The kind switch was read from the GOLDTL jump table at 0x00469bfc: kind 1 to 0x469ad0, 4 to 0x469af3, 5 and 8 to 0x469b7e, 17 to 0x469b45, all others to 0x469bf2. The field writes were checked in the GOLDTL listing and match the C body: the common part 0x00469a1e to 0x00469ab5 (+8, +0xc, kind +0x20, position, clip +0x28 to +0x34, +0x24 = 2, font +0x84, +0x5c = 1 for kind 8, +0x1e4 = -1, +0x1e8 = +0x1ec = 0), kind 1 and 4 size from header +6 and +8 (4 also gets d2_AllocAnimationSlot(x, y, data, 0) in +0x88), kind 17 size from signed +0xc and +0xe and +0x88 = 2, kind 5 and 8 +0x88 = d2_ResourceOffset, size from the bank entry +2 and +6, +0x1dc = +0x1e0 = -1, +0x1d4 and +0x1d8 from header +6 and +8, bytes +0x7c and +0x7d = 8.
+- GOLD twin of the create path is d2_CreateGuiElement (0x0046cb10, status STUB, 608 bytes). The GOLD listing has the same guards and kind switch (jump table 0x0046cd40, same kind map) with 0x2ec byte controls and a slot limit of 0x300. The fields differ in layout: 16 bit x, y, width and height at +0x10 to +0x16, clip words +0x1e to +0x24, kind at +0x18, mode +0x1c = 2, clickable +0x4c for kind 8, payload at +0x78; picture and animation sizes come from header +0x2c and +0x2e, the shape bank size from entry +6 and +0xa.
 - In d2_DestroyGuiElement every kind case continues into the common tail (lines 103 to 148). The model shows the tail only on the default row.
-- d2_DestroyGuiElement is the GOLD destructor (RELOC). The add-on editions call d2_DestroyElement, which was not read in this part.
+- d2_DestroyGuiElement is the GOLD destructor (RELOC). The add-on editions call d2_DestroyElement (GOLDTL 0x0046b2b0, RELOC), modelled in ui-element-destroy; it has the same kind switch except that it has no teardown for kind 0x45 and releases a surface at +0x8c for kind 0x47.

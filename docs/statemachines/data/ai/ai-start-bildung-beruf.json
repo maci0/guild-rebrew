@@ -381,8 +381,5 @@
     "The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.",
     "The point pool is the actor's action points at +0x194.",
     "The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights."
-  ],
-  "findings": [
-    "ai_StartBildungBeruf.c:195 tests the eligibility of the second talent where the native (0x00495fe0, selection after the pricing loop) tests the first. The machine follows the native: the second talent is used when the first is not eligible."
   ]
 }

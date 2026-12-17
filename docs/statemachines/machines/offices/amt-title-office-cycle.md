@@ -96,5 +96,5 @@ stateDiagram-v2
 - he_RunSpecialOffices (actions slice) drives the cycle: its steps 0 and 1 handle the historical rulers, steps 2, 3, 4 call the three functions modelled here, with timed waits between them.
 - amt_VacateSpecialOffice derives the title from the year again and does not read the selected index.
 - amt_ScoreOfficeCandidate adds relation to the ruler times 0.01 (doubled in the assign step), 0.2 times (byte +0xd + 1), and for the held and the highest city office the average relation to the other holders of that group weighted by the office level divided by the level of role 0x1b.
-- The initial value of amt_SelectedSpecialOfficeIdx before the first system message was not verified. The data is in BSS, which would give 0.
+- amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0) is 0 in the executable image, but every game sets it before use: gm_LoadHistoricalTable writes -1 (gm_historical_table.c:26, 0x004acbcc), gm_FreeHistoricalTable writes -1 (0x004acf56), and ls_LoadHighOfficeTargets reads the saved value or writes -1 on a read error (ls_LoadHighOfficeTargets.c:29-33, 0x004adc02 and 0x004adc2b). The model therefore starts with -1.
 - In the nominate step a missing ruler returns after the index was sent, so the index stays selected with no nominees until the assign step resets it.

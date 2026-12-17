@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 346" width="580" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-fire-input" data-body="0 74 580 272">
-<title id="t">Kanone (cannon) fire trigger</title><desc id="d">Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the cannon to be at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.</desc>
+<title id="t">Kanone (cannon) fire trigger</title><desc id="d">Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the view ramp at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -3,11 +3,11 @@ import { join } from "node:path";
 import type { FnInfo } from "./build";
 import { ROOT } from "./cli";
 import { nativeVerdicts, unboundFunctions } from "./native";
-import type { Candidate } from "./scan";
+import { type Candidate, sliceOf } from "./scan";
 import type { LedgerRow, Machine } from "./schema";
 import { THEME, esc } from "./svg";
 
-export type FileVerdict = { file: string; slice: string; verdict: LedgerRow["verdict"] | "twin" | "library" | "unruled"; machine?: string; reason?: string };
+export type FileVerdict = { file: string; slice: string; verdict: LedgerRow["verdict"] | "twin" | "library" | "unruled"; machine?: string; reason?: string; signals?: string[] };
 export type SliceCoverage = {
   slice: string;
   candidates: number;
@@ -80,11 +80,11 @@ export function computeCoverage(
     const prev = best.get(r.file);
     if (!prev || RANK[r.verdict] > RANK[prev.verdict]) best.set(r.file, r);
   }
-  const files: FileVerdict[] = scanned.candidates.map((c) => {
-    const r = best.get(c.file);
-    return r
-      ? { file: c.file, slice: c.slice, verdict: r.verdict, machine: r.machine, reason: r.reason }
-      : { file: c.file, slice: c.slice, verdict: "unruled" };
+  const signals = new Map(scanned.candidates.map((c) => [c.file, c.signals]));
+  const files: FileVerdict[] = scanned.all.map((file) => {
+    const r = best.get(file);
+    const base = { file, slice: sliceOf(file), signals: signals.get(file) };
+    return r ? { ...base, verdict: r.verdict, machine: r.machine, reason: r.reason } : { ...base, verdict: "unruled" };
   });
   const native = nativeVerdicts(unboundFunctions(), ids);
   files.push(...native.files);
@@ -152,10 +152,9 @@ export function coverageMarkdown(r: CoverageReport): string {
     "",
     "| Measure | Value |",
     "| --- | --- |",
-    `| Candidates ruled on | ${r.ruled} of ${r.candidates} (${pct(r.ruled, r.candidates)}) |`,
-    `| Candidate source files | ${r.candidates - r.unboundNative} |`,
+    `| Source files and native functions ruled on | ${r.ruled} of ${r.candidates} (${pct(r.ruled, r.candidates)}) |`,
+    `| Source files | ${r.sourceFiles} |`,
     `| Native functions without a source file | ${r.unboundNative} |`,
-    `| Source files scanned | ${r.sourceFiles} |`,
     `| Machines | ${r.machines} |`,
     `| States | ${r.states} |`,
     `| Transitions | ${r.transitions} |`,
@@ -164,11 +163,9 @@ export function coverageMarkdown(r: CoverageReport): string {
     `| Cited from byte-verified C (EXACT or RELOC) | ${r.verifiedFunctions} (${pct(r.verifiedFunctions, r.sourceFunctions)}) |`,
     `| Cited from native disassembly | ${r.nativeFunctions} (${pct(r.nativeFunctions, r.sourceFunctions)}) |`,
     "",
-    "A candidate is a file under `src/Develop/` with a `switch`, a write to a",
-    "state-like identifier, or a step-like function name",
-    "([scanner](../../tools/fsm-atlas/src/scan.ts)), or a function of a shipped",
+    "Counted are all C files under `src/Develop/` and every function of a shipped",
     "program that has no source file yet (slice `native`, 16 bytes or longer,",
-    "outside the linked libraries). A candidate is ruled on when the",
+    "outside the linked libraries). One is ruled on when the",
     "[ledger](coverage/) or the [native ledger](native.json) names its machine,",
     "its counterpart in another edition, or the reason why it has none. The",
     "percentage measures the ledger. It does not prove that each machine is",
@@ -176,7 +173,7 @@ export function coverageMarkdown(r: CoverageReport): string {
     "",
     "## Slices",
     "",
-    "| Slice | Machines | States | Transitions | Native evidence | Candidates | Ruled | Machine | Part of | Twin | Lookup | Stateless | Library |",
+    "| Slice | Machines | States | Transitions | Native evidence | Files | Ruled | Machine | Part of | Twin | Lookup | Stateless | Library |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ];
   for (const s of r.slices) {
@@ -186,7 +183,7 @@ export function coverageMarkdown(r: CoverageReport): string {
     );
   }
   if (unruled.length) {
-    lines.push("", "## Unruled candidates", "");
+    lines.push("", "## Not ruled on", "");
     for (const f of unruled) lines.push(`- \`${f.file}\``);
   }
   return `${lines.join("\n")}\n`;
@@ -229,7 +226,7 @@ export function coverageSvg(r: CoverageReport): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="State machine coverage map">`,
     `<style>.t{font:600 24px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:${T.ink}}.k{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;fill:${T.muted};letter-spacing:.12em;text-transform:uppercase}.big{font:600 44px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:${T.gold}}.s{font:500 12px 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;fill:${T.ink}}.n{font:400 11px ui-monospace,Menlo,Consolas,monospace;fill:${T.muted}}</style>`,
     `<rect width="${W}" height="${H}" rx="10" fill="${T.bg}"/>`,
-    `<text class="k" x="32" y="34">Coverage map · one cell per candidate</text>`,
+    `<text class="k" x="32" y="34">Coverage map · one cell per source file or native function</text>`,
     `<text class="t" x="32" y="66">${r.machines} machines, ${r.states} states, ${r.transitions} transitions</text>`,
     `<text class="big" x="${W - 32}" y="72" text-anchor="end">${r.pct.toFixed(1)}%</text>`,
     `<rect x="32" y="92" width="${barW}" height="10" rx="5" fill="${T.panelHi}"/>`,
@@ -248,6 +245,6 @@ export function coverageSvg(r: CoverageReport): string {
     lx += 132;
   }
   out.push(...body);
-  out.push(`<text class="k" x="32" y="${H - 22}">${r.ruled} of ${r.candidates} candidates ruled on · ${r.sourceFiles} source files scanned</text>`, "</svg>");
+  out.push(`<text class="k" x="32" y="${H - 22}">${r.ruled} of ${r.candidates} source files and native functions ruled on</text>`, "</svg>");
   return `${out.join("\n")}\n`;
 }

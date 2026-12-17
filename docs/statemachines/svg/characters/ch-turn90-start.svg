@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1272 470" width="1272" height="470" role="img" aria-labelledby="t d" data-machine="ch-turn90-start" data-body="0 74 1272 396">
-<title id="t">Turn 90 start (direction choice)</title><desc id="d">ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body because the C body is SIZE_MISMATCH and has the two clips swapped.</desc>
+<title id="t">Turn 90 start (direction choice)</title><desc id="d">ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body because the C body is SIZE_MISMATCH.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

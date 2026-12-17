@@ -5,7 +5,7 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
+  "summary": "Public places and guild houses: the 16 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
   "sources": [
     {
       "function": "d2_OpenContactEinkaufPanel",
@@ -44,6 +44,13 @@
       "function": "d2_StartZunftLevel2Action",
       "module": "GOLDTL",
       "va": "0x005aa390",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DrawMouseCursor.c",
+      "function": "d2_DrawMouseCursor",
+      "module": "GOLDTL",
+      "va": "0x00473a10",
       "basis": "source"
     },
     {
@@ -146,6 +153,11 @@
       "doc": "The player enters a public building: Guild level 2 action start."
     },
     {
+      "id": "to-ui-d2-cursor-shape-bank",
+      "label": "Mouse cursor shape bank",
+      "doc": "The player enters a public building: Mouse cursor shape bank."
+    },
+    {
       "id": "to-ui-d2-wirtshaus-dice-step",
       "label": "Tavern dice game display step",
       "doc": "The player enters a public building: Tavern dice game display step."
@@ -237,6 +249,12 @@
       "label": "Guild level 2 action start",
       "doc": "Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.",
       "machine": "ui-d2-zunft-level2-start"
+    },
+    {
+      "id": "ui-d2-cursor-shape-bank",
+      "label": "Mouse cursor shape bank",
+      "doc": "The mouse cursor is drawn from a shape bank that is fetched once and then kept in d2_CursorShapeBank (GOLD: 0x6ed9cc). d2_InitOverlayState clears the pointer when the display is set up or the client shuts down; the next d2_DrawMouseCursor looks the bank up by name, keeps its data pointer and draws the cursor frame at the mouse position, shifted by one pixel and with another frame while the left button is held.",
+      "machine": "ui-d2-cursor-shape-bank"
     },
     {
       "id": "ui-d2-wirtshaus-dice-step",
@@ -359,6 +377,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Guild level 2 action start has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-cursor-shape-bank",
+      "event": "to-ui-d2-cursor-shape-bank",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "ui-d2-cursor-shape-bank",
+      "to": "idle",
+      "event": "done",
+      "doc": "Mouse cursor shape bank has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

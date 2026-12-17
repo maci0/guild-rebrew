@@ -23,7 +23,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "An action of type 4 or 3 for the building has field +0xac equal to the row's good and a nonzero amount in +0x14 or +0x18."
+      "doc": "An action of type 4 or 3 for the building has field +0xac equal to the row's good and a nonzero amount in +0x14 or +0x18. The type 4 search runs first (0x005957a6); the type 3 search runs only when no type 4 action names the good (0x005957e2). A type 4 match with both amounts zero leads to no icon even if a type 3 action exists (0x005958ee)."
     },
     {
       "name": "action_kind",
@@ -130,7 +130,7 @@
       "to": "none",
       "event": "refresh",
       "doc": "No action with pending amounts is tied to this good. The row stays without icon.",
-      "src": "d2_RenderProduktionStockRows.c:264"
+      "src": "0x00595812"
     },
     {
       "from": "open-hours",
@@ -174,7 +174,7 @@
       "to": "none",
       "event": "refresh",
       "doc": "No action with pending amounts is tied to this good. The icon is removed and the progress value reset.",
-      "src": "d2_RenderProduktionStockRows.c:264"
+      "src": "0x00595812"
     },
     {
       "from": "type4-waiting",
@@ -218,7 +218,7 @@
       "to": "none",
       "event": "refresh",
       "doc": "No action with pending amounts is tied to this good. The icon is removed and the progress value reset.",
-      "src": "d2_RenderProduktionStockRows.c:264"
+      "src": "0x00595812"
     },
     {
       "from": "type3",
@@ -262,11 +262,11 @@
       "to": "none",
       "event": "refresh",
       "doc": "No action with pending amounts is tied to this good. The icon is removed and the progress value reset.",
-      "src": "d2_RenderProduktionStockRows.c:264"
+      "src": "0x00595812"
     }
   ],
   "notes": [
-    "Read from GOLDTL native code (status SIZE_MISMATCH). Verified 0x00595900 to 0x005959a0: icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, then the add. The rest of the function (row layout, slot icons, texts) was not read natively.",
+    "Read from GOLDTL native code (status SIZE_MISMATCH) and in agreement with the C body: the two action searches at 0x005957a6 to 0x00595810, the amount test at 0x005958e2, the opening hours test at 0x005958f4 to 0x00595933 (open hour <= hour < close hour), icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, the add at 0x005959ac, the progress writes at 0x005959c8 to 0x00595a2b and the no icon path at 0x00595812 to 0x00595856. Row layout, slot icons and texts of the same function belong to other machines.",
     "An action of another kind than 3 or 4 would add an icon with resource id 0 (C line 233). The two searches only return types 4 and 3, so this is not modeled.",
     "Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (C lines 255-261).",
     "The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot)."

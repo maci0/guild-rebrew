@@ -108,17 +108,17 @@
     {
       "id": "choose",
       "label": "Choosing an option",
-      "doc": "Text 0x41f5 with cost and option name 0x41fb + idx. Slider visible, gauge hidden, buttons enabled."
+      "doc": "Text 0x41f5 (\"You must procure %a to supervise the rehearsals for the play. Do you want to have the play >%s< performed in %D?\") with the cost and the play title 0x41fb + idx. Slider visible, gauge hidden, buttons enabled."
     },
     {
       "id": "pending",
       "label": "Action scheduled, not started",
-      "doc": "Text 0x41f8. Gauge shows elapsed minutes over the time to the planned end plus 2 hours. Buttons disabled."
+      "doc": "Text 0x41f8 (\"The rehearsals for the next play >%s< in %D have already begun...\"). Gauge shows elapsed minutes over the time to the planned end plus 2 hours. Buttons disabled."
     },
     {
       "id": "running",
       "label": "Action running",
-      "doc": "Text 0x41f9. Gauge visible, buttons disabled."
+      "doc": "Text 0x41f9 (\"There is a play being performed right now...\"). Gauge visible, buttons disabled."
     },
     {
       "id": "closed",
@@ -298,7 +298,7 @@
     }
   ],
   "notes": [
-    "The theatre HUD opens this dialog from contact_THEATERSTUECK, and the run handler of action 0xa0 announces and plays a performance at the Zirkuszelt (circus tent), see actions/he-update-event0a0. The texts 0x41f4 to 0x41fb were not read.",
+    "The theatre HUD opens this dialog from contact_THEATERSTUECK, and the run handler of action 0xa0 announces and plays a performance at the Zirkuszelt (circus tent), see actions/he-update-event0a0. Texts from the English text bank Text_Zigeuner.res: 0x41f4 title \"Prepare play\", 0x41f6 \"Yes, so shall it be!\", 0x41f7 \"No, I've changed my mind\", 0x41fb to 0x4204 the ten play titles (_MN_THEATERSTUECK_HEAD+0 to +9, from \"I Know of Six Terrible Execrations\" to \"We're Showpeople\").",
     "In the pending and running states the buttons are disabled through d2_SetElementEnabled, which the model expresses by having no button transitions there.",
     "GOLD reads the window width as a short at +8, the other editions as an int at +0xc."
   ]

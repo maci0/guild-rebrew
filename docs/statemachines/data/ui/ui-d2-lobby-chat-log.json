@@ -1,0 +1,236 @@
+{
+  "id": "ui-d2-lobby-chat-log",
+  "title": "Network lobby chat log ring",
+  "level": 4,
+  "parent": "ui-d2-net-lobby-setup",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (sender text, sender name, scene entry id and a target id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: d2_GetCurrentTextLogRecord puts it on the first line and d2_NextTextLogRecord walks forward until it reaches the write index. d2_ResetTextLog empties the ring when the lobby opens.",
+  "stateVar": "lb_ChatLogCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_GetCurrentTextLogRecord.c",
+      "function": "d2_GetCurrentTextLogRecord",
+      "module": "GOLDTL",
+      "va": "0x004ce000",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_NextTextLogRecord.c",
+      "function": "d2_NextTextLogRecord",
+      "module": "GOLDTL",
+      "va": "0x004ce040",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ResetTextLog.c",
+      "function": "d2_ResetTextLog",
+      "module": "GOLDTL",
+      "va": "0x004ce080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/lb_AppendChatLog.c",
+      "function": "lb_AppendChatLog",
+      "module": "GOLDTL",
+      "va": "0x004cdf40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c",
+      "function": "d2_RefreshNetLobbyChatLog",
+      "module": "GOLDTL",
+      "va": "0x005941e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 15,
+      "doc": "lb_ChatLogCount, the number of kept lines."
+    },
+    {
+      "name": "write",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 14,
+      "doc": "lb_ChatLogWriteIndex, the record the next line goes into."
+    },
+    {
+      "name": "cursor",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_ChatLogReadCursor, the record last returned to the reader."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "label": "d2_ResetTextLog()",
+      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:103)."
+    },
+    {
+      "id": "append",
+      "label": "lb_AppendChatLog(scene_id, target, text)",
+      "doc": "A chat line arrives through d3_ApplyLobbySceneUpdate. The sender's two name fields are formatted from the scene entry, or ??????? when it is missing."
+    },
+    {
+      "id": "first",
+      "label": "d2_GetCurrentTextLogRecord()",
+      "doc": "The lobby chat refresh starts reading."
+    },
+    {
+      "id": "next",
+      "label": "d2_NextTextLogRecord()",
+      "doc": "The lobby chat refresh asks for the following line."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "0",
+      "doc": "No line is kept; the reader gets 0 at once."
+    },
+    {
+      "id": "filling",
+      "label": "Filling",
+      "doc": "Between 1 and 14 lines are kept in records 0 to count - 1 and write equals count."
+    },
+    {
+      "id": "full",
+      "label": "Full",
+      "value": "15",
+      "doc": "15 lines are kept; each new line overwrites the oldest one, at the write index."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "empty",
+      "event": "reset",
+      "actions": [
+        "write = 0",
+        "count = 0"
+      ],
+      "src": "d2_ResetTextLog.c:7",
+      "doc": "The ring is emptied; the record contents stay in memory."
+    },
+    {
+      "from": "empty",
+      "to": "filling",
+      "event": "append",
+      "actions": [
+        "write = 1",
+        "count = 1"
+      ],
+      "src": "lb_AppendChatLog.c:28",
+      "doc": "The first line goes into record 0."
+    },
+    {
+      "from": "filling",
+      "to": "filling",
+      "event": "append",
+      "guard": "count < 14",
+      "actions": [
+        "write++",
+        "count++"
+      ],
+      "src": "lb_AppendChatLog.c:28",
+      "doc": "Another line is stored at the write index."
+    },
+    {
+      "from": "filling",
+      "to": "full",
+      "event": "append",
+      "guard": "count == 14",
+      "actions": [
+        "write = 0",
+        "count = 15"
+      ],
+      "src": "lb_AppendChatLog.c:29",
+      "doc": "The 15th line fills record 14 and the write index wraps to 0."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "append",
+      "actions": [
+        "write = write == 14 ? 0 : write + 1"
+      ],
+      "src": "lb_AppendChatLog.c:29",
+      "doc": "The oldest line is overwritten and the count stays at 15."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "first",
+      "src": "d2_GetCurrentTextLogRecord.c:18",
+      "doc": "Returns 0 and leaves the cursor alone."
+    },
+    {
+      "from": "filling",
+      "to": "filling",
+      "event": "first",
+      "actions": [
+        "cursor = 0"
+      ],
+      "src": "d2_GetCurrentTextLogRecord.c:12",
+      "doc": "write - count is 0, so reading starts at record 0, the oldest line."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "first",
+      "actions": [
+        "cursor = write + 1"
+      ],
+      "src": "d2_GetCurrentTextLogRecord.c:14",
+      "doc": "write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array."
+    },
+    {
+      "from": "filling",
+      "to": "filling",
+      "event": "next",
+      "guard": "cursor != write",
+      "actions": [
+        "cursor++"
+      ],
+      "src": "d2_NextTextLogRecord.c:19",
+      "doc": "Moves to the next record and returns it, or returns 0 when the cursor reached the write index."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "next",
+      "guard": "cursor != write",
+      "actions": [
+        "cursor = cursor + 1 == 15 ? 0 : cursor + 1"
+      ],
+      "src": "d2_NextTextLogRecord.c:19",
+      "doc": "Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "next",
+      "guard": "cursor == write",
+      "src": "d2_NextTextLogRecord.c:16",
+      "doc": "The reader has reached the write index and gets 0."
+    }
+  ],
+  "notes": [
+    "With a full ring the listing depends on the write index: with write 0 all 15 lines are listed, records 1 to 14 then record 0, so the oldest line comes last; with write 1 to 13 the oldest line (record write) is left out and 14 lines are listed.",
+    "With a full ring and write 14 the first record read is index 15, past the 1620 byte lb_ChatLogRecords object, and d2_NextTextLogRecord never wraps from there because it only resets the cursor when it equals 15 after the increment. d2_RefreshNetLobbyChatLog loops until a 0 return, so it keeps reading memory past the ring. This follows from the C bodies, which are RELOC matches in all three editions; the behaviour was not observed in the running game.",
+    "The record layout: text at +0, name at +0x40, scene entry id at +0x60 and a target id at +0x64. The refresh prints a whisper form with the local player's name when the target id is set and matches the local player."
+  ]
+}

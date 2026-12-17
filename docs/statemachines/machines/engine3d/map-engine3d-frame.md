@@ -4,13 +4,13 @@ Generated from [`data/engine3d/map-engine3d-frame.json`](../../data/engine3d/map
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md)
 
-Frame and scene rendering: the 14 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.
+Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-engine3d-frame)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 2 (Feature) | 15 | 28 |  |
+| dispatcher | 2 (Feature) | 16 | 30 |  |
 
 ![Frame and scene rendering](../../svg/engine3d/map-engine3d-frame.svg)
 
@@ -24,14 +24,15 @@ stateDiagram-v2
     state "Frame clear and present cycle" as s4
     state "Frame start render switches" as s5
     state "Per-frame clip plane object" as s6
-    state "Scene frame render pass order" as s7
-    state "Scene relight request" as s8
-    state "Scene scan for an active light slot" as s9
-    state "Scene update cycle" as s10
-    state "Selection box character flag" as s11
-    state "Shadow system start and stop" as s12
-    state "Software height viewport∶ mesh and" as s13
-    state "Textured face batches" as s14
+    state "Scene fog and far plane cutoff" as s7
+    state "Scene frame render pass order" as s8
+    state "Scene relight request" as s9
+    state "Scene scan for an active light slot" as s10
+    state "Scene update cycle" as s11
+    state "Selection box character flag" as s12
+    state "Shadow system start and stop" as s13
+    state "Software height viewport∶ mesh and" as s14
+    state "Textured face batches" as s15
     [*] --> s0
     s0 --> s1: to-d3-scene-pass
     s1 --> s0: done
@@ -45,22 +46,24 @@ stateDiagram-v2
     s5 --> s0: done
     s0 --> s6: to-d3-gold-material-clip-plane
     s6 --> s0: done
-    s0 --> s7: to-d3-render-scene-frame
+    s0 --> s7: to-d3-fog-enable
     s7 --> s0: done
-    s0 --> s8: to-d3-gold-scene-lighting-update
+    s0 --> s8: to-d3-render-scene-frame
     s8 --> s0: done
-    s0 --> s9: to-d3-scene-slot-scan
+    s0 --> s9: to-d3-gold-scene-lighting-update
     s9 --> s0: done
-    s0 --> s10: to-d3-scene-update-cycle
+    s0 --> s10: to-d3-scene-slot-scan
     s10 --> s0: done
-    s0 --> s11: to-d3-selection-box-character-flag
+    s0 --> s11: to-d3-scene-update-cycle
     s11 --> s0: done
-    s0 --> s12: to-d3-shadow-system-lifecycle
+    s0 --> s12: to-d3-selection-box-character-flag
     s12 --> s0: done
-    s0 --> s13: to-d3sm-mesh-draw-gate
+    s0 --> s13: to-d3-shadow-system-lifecycle
     s13 --> s0: done
-    s0 --> s14: to-d3-gold-face-batch-render
+    s0 --> s14: to-d3sm-mesh-draw-gate
     s14 --> s0: done
+    s0 --> s15: to-d3-gold-face-batch-render
+    s15 --> s0: done
 ```
 
 ## States
@@ -73,7 +76,8 @@ stateDiagram-v2
 | Drawing buffer lock |  | normal | The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface. | [Drawing buffer lock (GOLD)](dd-gold-drawing-buffer.md) |
 | Frame clear and present cycle |  | normal | A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag. | [Frame clear and present cycle (GOLD)](dd-gold-frame-present.md) |
 | Frame start render switches |  | normal | Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in g_633432 and g_5f9448 for later draw code. | [Frame start render switches (Gold)](d3d-begin-scene-flags.md) |
-| Per-frame clip plane object |  | normal | GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it. | [Per-frame clip plane object (GOLD)](d3-gold-material-clip-plane.md) |
+| Per-frame clip plane object |  | normal | GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it. | [Per-frame clip plane object (GOLD)](d3-gold-material-clip-plane.md) |
+| Scene fog and far plane cutoff |  | normal | d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. | [Scene fog and far plane cutoff](d3-fog-enable.md) |
 | Scene frame render pass order |  | normal | Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. | [Scene frame render pass order](d3-render-scene-frame.md) |
 | Scene relight request |  | normal | GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. | [Scene relight request (GOLD)](d3-gold-scene-lighting-update.md) |
 | Scene scan for an active light slot |  | normal | d3_HasAnySceneObjectSlot(n) answers whether any object of kind 5 to 7 in the active scene has a live entry in slot n of its seven slot table. It clears a global found flag, walks the scene with a callback and stops at the first hit. | [Scene scan for an active light slot](d3-scene-slot-scan.md) |
@@ -99,22 +103,24 @@ stateDiagram-v2
 | 9 | Frame start render switches | done |  | Between frames | Frame start render switches has finished its step and control returns to the caller. |  |  |  |
 | 10 | Between frames | to-d3-gold-material-clip-plane |  | Per-frame clip plane object | The frame loop draws the scene. |  |  |  |
 | 11 | Per-frame clip plane object | done |  | Between frames | Per-frame clip plane object has finished its step and control returns to the caller. |  |  |  |
-| 12 | Between frames | to-d3-render-scene-frame |  | Scene frame render pass order | The frame loop draws the scene. |  |  |  |
-| 13 | Scene frame render pass order | done |  | Between frames | Scene frame render pass order has finished its step and control returns to the caller. |  |  |  |
-| 14 | Between frames | to-d3-gold-scene-lighting-update |  | Scene relight request | The frame loop draws the scene. |  |  |  |
-| 15 | Scene relight request | done |  | Between frames | Scene relight request has finished its step and control returns to the caller. |  |  |  |
-| 16 | Between frames | to-d3-scene-slot-scan |  | Scene scan for an active light slot | The frame loop draws the scene. |  |  |  |
-| 17 | Scene scan for an active light slot | done |  | Between frames | Scene scan for an active light slot has finished its step and control returns to the caller. |  |  |  |
-| 18 | Between frames | to-d3-scene-update-cycle |  | Scene update cycle | The frame loop draws the scene. |  |  |  |
-| 19 | Scene update cycle | done |  | Between frames | Scene update cycle has finished its step and control returns to the caller. |  |  |  |
-| 20 | Between frames | to-d3-selection-box-character-flag |  | Selection box character flag | The frame loop draws the scene. |  |  |  |
-| 21 | Selection box character flag | done |  | Between frames | Selection box character flag has finished its step and control returns to the caller. |  |  |  |
-| 22 | Between frames | to-d3-shadow-system-lifecycle |  | Shadow system start and stop | The frame loop draws the scene. |  |  |  |
-| 23 | Shadow system start and stop | done |  | Between frames | Shadow system start and stop has finished its step and control returns to the caller. |  |  |  |
-| 24 | Between frames | to-d3sm-mesh-draw-gate |  | Software height viewport: mesh and | The frame loop draws the scene. |  |  |  |
-| 25 | Software height viewport: mesh and | done |  | Between frames | Software height viewport: mesh and has finished its step and control returns to the caller. |  |  |  |
-| 26 | Between frames | to-d3-gold-face-batch-render |  | Textured face batches | The frame loop draws the scene. |  |  |  |
-| 27 | Textured face batches | done |  | Between frames | Textured face batches has finished its step and control returns to the caller. |  |  |  |
+| 12 | Between frames | to-d3-fog-enable |  | Scene fog and far plane cutoff | The frame loop draws the scene. |  |  |  |
+| 13 | Scene fog and far plane cutoff | done |  | Between frames | Scene fog and far plane cutoff has finished its step and control returns to the caller. |  |  |  |
+| 14 | Between frames | to-d3-render-scene-frame |  | Scene frame render pass order | The frame loop draws the scene. |  |  |  |
+| 15 | Scene frame render pass order | done |  | Between frames | Scene frame render pass order has finished its step and control returns to the caller. |  |  |  |
+| 16 | Between frames | to-d3-gold-scene-lighting-update |  | Scene relight request | The frame loop draws the scene. |  |  |  |
+| 17 | Scene relight request | done |  | Between frames | Scene relight request has finished its step and control returns to the caller. |  |  |  |
+| 18 | Between frames | to-d3-scene-slot-scan |  | Scene scan for an active light slot | The frame loop draws the scene. |  |  |  |
+| 19 | Scene scan for an active light slot | done |  | Between frames | Scene scan for an active light slot has finished its step and control returns to the caller. |  |  |  |
+| 20 | Between frames | to-d3-scene-update-cycle |  | Scene update cycle | The frame loop draws the scene. |  |  |  |
+| 21 | Scene update cycle | done |  | Between frames | Scene update cycle has finished its step and control returns to the caller. |  |  |  |
+| 22 | Between frames | to-d3-selection-box-character-flag |  | Selection box character flag | The frame loop draws the scene. |  |  |  |
+| 23 | Selection box character flag | done |  | Between frames | Selection box character flag has finished its step and control returns to the caller. |  |  |  |
+| 24 | Between frames | to-d3-shadow-system-lifecycle |  | Shadow system start and stop | The frame loop draws the scene. |  |  |  |
+| 25 | Shadow system start and stop | done |  | Between frames | Shadow system start and stop has finished its step and control returns to the caller. |  |  |  |
+| 26 | Between frames | to-d3sm-mesh-draw-gate |  | Software height viewport: mesh and | The frame loop draws the scene. |  |  |  |
+| 27 | Software height viewport: mesh and | done |  | Between frames | Software height viewport: mesh and has finished its step and control returns to the caller. |  |  |  |
+| 28 | Between frames | to-d3-gold-face-batch-render |  | Textured face batches | The frame loop draws the scene. |  |  |  |
+| 29 | Textured face batches | done |  | Between frames | Textured face batches has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -126,6 +132,7 @@ stateDiagram-v2
 | `to-dd-gold-frame-present` | Frame clear and present cycle | The frame loop draws the scene: Frame clear and present cycle (GOLD). |
 | `to-d3d-begin-scene-flags` | Frame start render switches | The frame loop draws the scene: Frame start render switches (Gold). |
 | `to-d3-gold-material-clip-plane` | Per-frame clip plane object | The frame loop draws the scene: Per-frame clip plane object (GOLD). |
+| `to-d3-fog-enable` | Scene fog and far plane cutoff | The frame loop draws the scene: Scene fog and far plane cutoff. |
 | `to-d3-render-scene-frame` | Scene frame render pass order | The frame loop draws the scene: Scene frame render pass order. |
 | `to-d3-gold-scene-lighting-update` | Scene relight request | The frame loop draws the scene: Scene relight request (GOLD). |
 | `to-d3-scene-slot-scan` | Scene scan for an active light slot | The frame loop draws the scene: Scene scan for an active light slot. |
@@ -146,6 +153,7 @@ stateDiagram-v2
 | `d3_ClearSoftwareViewport` | native disassembly | STUB | GOLD `0x0041e100` | [`d3_ClearSoftwareViewport.c`](../../../../src/Develop/Units/d3/d3_ClearSoftwareViewport.c) |
 | `d3d_BeginScene` | C source | RELOC | GOLD `0x004385a0` | [`d3d_BeginScene.c`](../../../../src/Develop/Units/d3/d3d_BeginScene.c) |
 | `d3_PrepareObjectMaterialClipPlane` | C source | RELOC | GOLD `0x004554a0` | [`d3_PrepareObjectMaterialClipPlane.c`](../../../../src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c) |
+| `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
 | `d3_RenderScene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0043ad20` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
 | `d3_UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`GOLD.d3_UpdateSceneLighting.c`](../../../../src/Develop/Unassigned/GOLD.d3_UpdateSceneLighting.c) |
 | `d3_HasAnySceneObjectSlot` | C source | RELOC | GOLDTL `0x004463b0` | [`d3_scene_slot_scan.c`](../../../../src/Develop/Units/d3/d3_scene_slot_scan.c) |
@@ -162,7 +170,8 @@ stateDiagram-v2
 - [Drawing buffer lock (GOLD)](dd-gold-drawing-buffer.md): The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.
 - [Frame clear and present cycle (GOLD)](dd-gold-frame-present.md): A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag.
 - [Frame start render switches (Gold)](d3d-begin-scene-flags.md): Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in g_633432 and g_5f9448 for later draw code.
-- [Per-frame clip plane object (GOLD)](d3-gold-material-clip-plane.md): GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.
+- [Per-frame clip plane object (GOLD)](d3-gold-material-clip-plane.md): GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.
+- [Scene fog and far plane cutoff](d3-fog-enable.md): d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. An empty range turns fog off and puts the far plane back to the saved cutoff. Each call also stores the fog colour.
 - [Scene frame render pass order](d3-render-scene-frame.md): Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.
 - [Scene relight request (GOLD)](d3-gold-scene-lighting-update.md): GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. The floor light mask is rebuilt in every case.
 - [Scene scan for an active light slot](d3-scene-slot-scan.md): d3_HasAnySceneObjectSlot(n) answers whether any object of kind 5 to 7 in the active scene has a live entry in slot n of its seven slot table. It clears a global found flag, walks the scene with a callback and stops at the first hit. The slot counts as live when it has a size or direction and a positive strength.

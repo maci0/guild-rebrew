@@ -66,7 +66,7 @@ stateDiagram-v2
 | `lookups_ok` | input | bool | 1 |  | Victim entity (+0xac) and hideout building (+0xb0) were both found. |
 | `held_level` | input | int | 1 | 0..4 | Victim byte +0x1b1. 0 means released. Selects the ransom share: 1 = 0.02, 2 = 0.04, 3 = 0.06, 4 or more = 0.1. |
 | `flag2` | input | bool | 1 |  | Bit 2 (mask 2) of flags (+0x78). |
-| `owner_flag` | input | bool | 1 |  | gm_FindBuildingOwner(building) is not 0 and bit 0 of its byte +0x1b4 is set. |
+| `owner_flag` | input | bool | 1 |  | gm_FindBuildingOwner(building) is not 0 and bit 0 of its byte +0x1b4 is set (see character-script-flag). |
 | `ransom_demands` | output | int | 0 |  | Number of kind 0x3e actions queued through cm_SendCopyEntityData. |
 | `released` | output | bool | 0 |  | The release branch ran: message 0x19da, walk home, building +0x65 = -1. |
 

@@ -71,7 +71,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No text being laid out |  | initial | No markup string is being processed. |  |
 | Plain text |  | normal | Characters are added to the current line in the current font, color and alignment. Lines wrap at the window width. |  |
-| Which command? |  | choice | A $ was read. The next character selects the command through a jump table. |  |
+| Which command? |  | choice | A $ or % was read (0x0046c700). An optional digit after it is the numeric argument; the next character selects the command through a jump table. |  |
 | Line break ($A, $N, $Y) |  | normal | The pen moves to the start of a new line. $A advances a whole number of font heights, $N one and a half lines (0x0046c80f), $Y half a line (0x0046c88d). |  |
 | Inline picture or button ($i) |  | normal | A picture or button is placed in the text flow. The second letter picks the variant (ia, in, ic, ii, ib, it). What each variant looks like was not decoded. |  |
 | Clear and restart ($C) |  | normal | The text collected so far in the window is thrown away and layout starts again at the top. |  |
@@ -91,7 +91,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No text being laid out | begin |  | Plain text | A form or dialog writes a text into the current window. |  |  | `0x0046c5a0` |
-| 1 | Plain text | char |  | Plain text | An ordinary character is added to the line. |  |  | `0x0046c5a0` |
+| 1 | Plain text | char |  | Plain text | An ordinary word is measured and added to the line; it wraps at the window width. |  |  | `0x0046d53e` |
 | 2 | Plain text | dollar |  | Which command? | A $ starts a layout command. The following letter is looked up. |  |  | `0x0046c785` |
 | 3 | Which command? | automatic | `cmd == 65 \|\| cmd == 78 \|\| cmd == 89` | Line break ($A, $N, $Y) | The command letter selects this handler. Line break ($A, $N, $Y). |  |  | `0x0046c785` |
 | 4 | Line break ($A, $N, $Y) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046c785` |
@@ -117,7 +117,7 @@ stateDiagram-v2
 | 24 | Percent ($%) | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d50a` |
 | 25 | Which command? | automatic |  | Unknown command | No other command matches. Unknown command. |  | `ReportClientMessage` | `0x0046d516` |
 | 26 | Unknown command | automatic |  | Plain text | The command is done and the following characters are plain text again. |  |  | `0x0046d516` |
-| 27 | Plain text | end |  | Text laid out | The end of the string is reached. |  |  | `0x0046c5a0` |
+| 27 | Plain text | end |  | Text laid out | The end of the string is reached. |  |  | `0x0046c6d8` |
 
 ## Events
 
@@ -149,4 +149,4 @@ stateDiagram-v2
 
 - Read from GOLDTL native code (status SIZE_MISMATCH). The command switch uses the byte table at 0x0046dd04 and the jump table at 0x0046dcb0 with base character 0x25. All case targets were decoded from the tables. The handler bodies were only skimmed, so the descriptions of $i variants, $M and $% are incomplete as marked.
 - Handler addresses: A 0x0046c785, N 0x0046c80f, Y 0x0046c88d, i 0x0046c8e5, C 0x0046cd56, m 0x0046cd99, l 0x0046cf4c, M 0x0046cff3, t 0x0046d066, T 0x0046d17b, > 0x0046d240, < 0x0046d2a2, [ 0x0046d308, ] 0x0046d379, Z 0x0046d3a8, R 0x0046d3bb, B 0x0046d3fa, L 0x0046d40d, F 0x0046d429, % 0x0046d50a, default 0x0046d516.
-- The plain text path (measuring, wrapping, the address of the $ test) was not read instruction by instruction. The transitions for it cite the function start.
+- The plain text path was read natively and matches d2_RenderMarkupText.c:977-1090: command test at 0x0046c700 ('%' or '$' starts a command; an optional digit after it becomes the numeric argument, 0x0046c736..0x0046c760), end of string at 0x0046c6d8 and 0x0046d546, plain text from 0x0046d53e: runs of spaces are skipped (0x0046d54c..0x0046d55c), the word ends at the next space, at a single '%' unless the $% flag [ebp-0x60] is set (0x0046d587..0x0046d5a0), or at the next '$' (0x0046d5a2..0x0046d5bc); it is measured with d2_MeasureTextWidth (0x0046d613). When it overflows the line, a window with flag 0x2000 is resized with d2_ResizeWindow (0x0046d632..0x0046d676), otherwise the word is split after a '~' or '-' and the line is drawn and advanced (from 0x0046d6de).

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2936 535" width="2936" height="535" role="img" aria-labelledby="t d" data-machine="ai-start-use-dynasty-object" data-body="0 74 2936 461">
-<title id="t">AI method 0x20 UseObject (Dynastie) (pick)</title><desc id="d">Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 on the child, an unmarried actor uses 0x167 on the person it is courting or 0x170 to find a partner. Missing objects are bought through a sub-method.</desc>
+<title id="t">AI method 0x20 UseObject (Dynastie) (pick)</title><desc id="d">Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 (Spinning Top, Stone Soldier, Slate Board) on the child, an unmarried actor uses 0x167 (Poem) on the person it is courting or 0x170 (Musk Scent) to find a partner. Missing objects are bought through a sub-method.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

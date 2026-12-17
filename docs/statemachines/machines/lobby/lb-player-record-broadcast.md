@@ -50,8 +50,8 @@ stateDiagram-v2
 | 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:314` |
 | 2 | Validate | automatic | `!own_id` | Refused | A player tried to change somebody else's entry. | `reply = 2` |  | `lobbycommands.c:322` |
 | 3 | Validate | automatic | `slot_taken` | Slot change dropped | The wanted slot is in use by another lobby player (search at lobbycommands.c:338-353). | `slot_kept = 1` |  | `lobbycommands.c:350` |
-| 4 | Validate | automatic |  | Stored and broadcast | The wanted slot is free or unchanged. | `slot_kept = 0`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:355` |
-| 5 | Slot change dropped | return |  | Stored and broadcast | The record with the old slot is stored and announced. The sender sees its colour jump back. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:355` |
+| 4 | Validate | automatic |  | Stored and broadcast | The wanted slot is free or unchanged. | `slot_kept = 0`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:356` |
+| 5 | Slot change dropped | return |  | Stored and broadcast | The record with the old slot is stored and announced. The sender sees its colour jump back. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:356` |
 | 6 | Stored and broadcast | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:375` |
 | 7 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:319` |
 

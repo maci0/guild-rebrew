@@ -135,13 +135,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_MeisterTradeAllgemein` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0048b220` | [`ai_MeisterTradeAllgemein.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_MeisterTradeAllgemein.c clears the sent flag before the purchase list. Native code does not: the flag at [esp+0x24] is set by cart loads (0x48bfb3, 0x48c12c, 0x48c336) and by purchase lines (0x48c3de), so a cart with sale lines only is still sent.
-- ai_MeisterTradeAllgemein.c:327 compares with a quarter of the storage slot capacity before the emergency sale. The native threshold is capacity * 3 / 4 (0x48b541).
-
 ## Notes
 
 - The control skeleton was read from GOLDTL 0x48b220 to 0x48c5a0: branches, call targets, global references and constant stores. Arithmetic between the branches was read only where a threshold is quoted.

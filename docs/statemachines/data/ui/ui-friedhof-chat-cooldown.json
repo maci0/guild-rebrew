@@ -1,0 +1,119 @@
+{
+  "id": "ui-friedhof-chat-cooldown",
+  "title": "Friedhof bystander chat cooldown",
+  "level": 4,
+  "parent": "ui-d2-friedhof-actions",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "While the Friedhof action menu or the Friedhof Kapelle menu is open, every frame calls d3_TriggerFriedhofChatScript. At most once per 4500 game ticks it may start a short chat: unless gm_AllEntitiesControllable is set it gives up in 90 percent of the attempts, then it picks one or two characters of type 0x14 standing in the active scene and calls function 3 of a gfx script with the first character's scene object and a voice code for each speaker.",
+  "stateVar": "d3_FriedhofChatLastTick",
+  "sources": [
+    {
+      "function": "d3_TriggerFriedhofChatScript",
+      "file": "src/Develop/Units/d3/d3_TriggerFriedhofChatScript.c",
+      "module": "GOLDDETL",
+      "va": "0x005761b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "gm_GameTicks minus d3_FriedhofChatLastTick, in game ticks."
+    },
+    {
+      "name": "all_controllable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable: the debug mode where every entity can be controlled. It skips the random roll."
+    },
+    {
+      "name": "roll_skip",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() returned less than 0.9, which happens in 90 percent of the attempts."
+    },
+    {
+      "name": "speakers",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 32,
+      "doc": "Number of context characters (ch_ContextCharacters) of type 0x14 whose scene object is in the active scene."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_TriggerFriedhofChatScript()",
+      "doc": "One frame of d2_RunFriedhofActions or d2_RunFriedhofKapelleMenu."
+    }
+  ],
+  "initial": "cooldown",
+  "states": [
+    {
+      "id": "cooldown",
+      "label": "Waiting",
+      "doc": "Less than 4500 ticks passed since the last attempt, or an attempt just ended; nobody starts talking."
+    },
+    {
+      "id": "attempt",
+      "label": "Attempt",
+      "kind": "choice",
+      "doc": "The cooldown ran out and the attempt time was stored. The roll and the speaker search decide whether a chat starts."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "cooldown",
+      "to": "cooldown",
+      "event": "frame",
+      "guard": "elapsed < 4500",
+      "doc": "The cooldown is still running.",
+      "src": "d3_TriggerFriedhofChatScript.c:35"
+    },
+    {
+      "from": "cooldown",
+      "to": "attempt",
+      "event": "frame",
+      "guard": "elapsed >= 4500",
+      "actions": ["elapsed = 0"],
+      "doc": "The cooldown is over; the current tick is stored so the next attempt is 4500 ticks away whatever happens now.",
+      "src": "d3_TriggerFriedhofChatScript.c:38"
+    },
+    {
+      "from": "attempt",
+      "to": "cooldown",
+      "guard": "!all_controllable && roll_skip",
+      "doc": "The random roll skips this attempt.",
+      "src": "d3_TriggerFriedhofChatScript.c:39"
+    },
+    {
+      "from": "attempt",
+      "to": "cooldown",
+      "guard": "speakers == 0",
+      "doc": "No suitable character stands in the scene, so nobody talks.",
+      "src": "d3_TriggerFriedhofChatScript.c:49"
+    },
+    {
+      "from": "attempt",
+      "to": "cooldown",
+      "calls": ["gm_RandomMod", "evt_LoadGfxScript", "evt_CallScriptFunction(s, 3, object, va, vb)"],
+      "doc": "One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists.",
+      "src": "d3_TriggerFriedhofChatScript.c:78"
+    }
+  ],
+  "notes": [
+    "The script is locations\\friedhof\\gespraeche.esc (push 0x00653b68 at 0x005762ca in GOLDDETL). Counterparts (RELOC): GOLD 0x00587f60, GOLDTL 0x00590500.",
+    "The 4500 tick compare is unsigned (d3_TriggerFriedhofChatScript.c:35).",
+    "Both menu loops pass an argument that the function does not take; the C body has no parameters. The function is cdecl and ends with a plain ret (GOLDDETL 0x005762f9), so the caller removes the extra argument and it is ignored."
+  ],
+  "findings": []
+}

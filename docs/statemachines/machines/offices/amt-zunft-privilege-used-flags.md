@@ -10,7 +10,7 @@ Three bits in the character dword at +0x1c8 record that a guild privilege was us
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| flags | 4 (Micro) | 2 | 3 | `entity dword +0x1c8, bits 0x4000000, 0x8000000, 0x10000000` |
+| flags | 4 (Micro) | 2 | 4 | `entity dword +0x1c8, bits 0x4000000, 0x8000000, 0x10000000` |
 
 ![Used marks of the guild privileges](../../svg/offices/amt-zunft-privilege-used-flags.svg)
 
@@ -23,6 +23,7 @@ stateDiagram-v2
     any_state --> s1: use-tier1
     any_state --> s1: use-tier2
     any_state --> s1: use-tier3
+    any_state --> s0: round-change
 ```
 
 ## States
@@ -39,6 +40,7 @@ stateDiagram-v2
 | 0 | any state | use-tier1 |  | At least one privilege used | Price manipulation is marked as used for this character. | `bits \|= 0x4000000` | `cm_RequestChangeBits` | `aemter.c:4605` |
 | 1 | any state | use-tier2 |  | At least one privilege used | The unrest privilege is marked as used for this character. | `bits \|= 0x8000000` | `cm_RequestChangeBits` | `aemter.c:4683` |
 | 2 | any state | use-tier3 |  | At least one privilege used | The office intrigue is marked as used, even when the attempt failed. | `bits \|= 0x10000000` | `cm_RequestChangeBits` | `aemter.c:4764` |
+| 3 | any state | round-change |  | No privilege used | The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset). | `bits = 0` |  | `gm_RunRoundUpdate.c:110` |
 
 ## Events
 
@@ -47,6 +49,7 @@ stateDiagram-v2
 | `use-tier1` | gm_ExecZunftPreismanipulation() succeeds | Price manipulation changed at least one market price. |
 | `use-tier2` | gm_ExecZunftAufruhr() succeeds | The unrest was paid and carried out. |
 | `use-tier3` | amt_HandleOfficeAction() runs | The office intrigue was attempted, with or without success. |
+| `round-change` | gm_RunRoundUpdate() | The round change masks the flag words of all 768 characters. |
 
 ## Variables
 
@@ -62,8 +65,9 @@ stateDiagram-v2
 | `gm_ExecZunftAufruhr` | C source | RELOC | GOLDTL `0x004eb780` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_HandleOfficeAction` | C source | RELOC | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
 
 ## Notes
 
-- The code that clears these bits was not found. A search of the sources for a change bits command or mask with these values on +0x1c8 found only the three setters. The reset period is unknown.
+- The bits are cleared at every round change: gm_RunRoundUpdate ANDs +0x1c8 of all characters with 0xe0874703 (gm_RunRoundUpdate.c:110, GoldTL 0x005430c3), a mask without 0x4000000, 0x8000000 and 0x10000000. The source search missed it because the mask is written as the kept bits.
 - Other bits of +0x1c8 belong to other features (0x40000 marriage, 0x400 duel, 0x4000 citizenship) and are not part of this machine.

@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "kidnap_running",

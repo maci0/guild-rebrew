@@ -1,0 +1,184 @@
+{
+  "id": "ui-d2-hud-rect-slots",
+  "title": "HUD click rectangle slots",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Counter-based allocator for d2_HudRectSlots, screen rectangles that d2_ProcessMouseInput hit-tests each frame to report a hovered or pressed HUD area. The only allocation in the reconstruction is the 48x48 clock rectangle created with the HUD panels and freed when they are destroyed. Allocation always uses the slot numbered count + 1; freeing clears the given slot and decrements the count without checking that it was the last one.",
+  "stateVar": "d2_HudRectSlotCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_hud_rect_slots.c",
+      "function": "d2_AllocHudRectSlot",
+      "module": "GOLDTL",
+      "va": "0x00475290",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_hud_rect_slots.c",
+      "function": "d2_FreeHudRectSlot",
+      "module": "GOLDTL",
+      "va": "0x004752e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "d2_HudRectSlotCount, the number of allocations not yet freed. It is also the index of the most recently allocated slot."
+    },
+    {
+      "name": "index",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Slot index passed to d2_FreeHudRectSlot."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot index returned by d2_AllocHudRectSlot, 0 when the table is full."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "d2_AllocHudRectSlot(x, y, w, h, flag)",
+      "doc": "Registers a clickable HUD rectangle, called from d2_InitHudPanels (GOLD: d2_InitScreenControls) for the clock."
+    },
+    {
+      "id": "free",
+      "label": "d2_FreeHudRectSlot(index)",
+      "doc": "Removes a rectangle, called from d2_DestroyAllHudPanels when the clock slot is not -1."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "0",
+      "doc": "No HUD rectangle is registered."
+    },
+    {
+      "id": "in-use",
+      "label": "In use",
+      "doc": "Between 1 and 0x40 rectangles are registered and the mouse hit test can report them."
+    },
+    {
+      "id": "overflow",
+      "label": "Over capacity",
+      "doc": "The count passed 0x40. Further allocations still raise the count but write no slot and return 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "in-use",
+      "event": "alloc",
+      "actions": [
+        "count++",
+        "ret = count"
+      ],
+      "src": "d2_hud_rect_slots.c:41",
+      "doc": "The rectangle goes into slot 1 with its used flag set, and the slot number is returned. The count is also copied into sv_ActiveSceneDialogId."
+    },
+    {
+      "from": "in-use",
+      "to": "overflow",
+      "event": "alloc",
+      "guard": "count + 1 > 0x40",
+      "actions": [
+        "count++",
+        "ret = 0"
+      ],
+      "src": "d2_hud_rect_slots.c:44",
+      "doc": "The table is full. The count still grows and is copied into sv_ActiveSceneDialogId, but no rectangle is stored."
+    },
+    {
+      "from": "in-use",
+      "to": "in-use",
+      "event": "alloc",
+      "actions": [
+        "count++",
+        "ret = count"
+      ],
+      "src": "d2_hud_rect_slots.c:47",
+      "doc": "The rectangle goes into the next numbered slot, which may still hold a live rectangle if an earlier slot was freed out of order."
+    },
+    {
+      "from": "overflow",
+      "to": "overflow",
+      "event": "alloc",
+      "actions": [
+        "count++",
+        "ret = 0"
+      ],
+      "src": "d2_hud_rect_slots.c:44",
+      "doc": "Still full; only the count grows."
+    },
+    {
+      "from": "in-use",
+      "to": "empty",
+      "event": "free",
+      "guard": "index >= 0 && count == 1",
+      "actions": [
+        "count--"
+      ],
+      "src": "d2_hud_rect_slots.c:63",
+      "doc": "The last rectangle is cleared, which happens when the HUD panels are destroyed."
+    },
+    {
+      "from": "in-use",
+      "to": "in-use",
+      "event": "free",
+      "guard": "index >= 0",
+      "actions": [
+        "count--"
+      ],
+      "src": "d2_hud_rect_slots.c:63",
+      "doc": "The given slot is zeroed and the count drops by one."
+    },
+    {
+      "from": "overflow",
+      "to": "in-use",
+      "event": "free",
+      "guard": "index >= 0 && count - 1 <= 0x40",
+      "actions": [
+        "count--"
+      ],
+      "src": "d2_hud_rect_slots.c:63",
+      "doc": "Freeing brings the count back within the table."
+    },
+    {
+      "from": "overflow",
+      "to": "overflow",
+      "event": "free",
+      "guard": "index >= 0",
+      "actions": [
+        "count--"
+      ],
+      "src": "d2_hud_rect_slots.c:63",
+      "doc": "The given slot is zeroed; the count stays above the table size."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "free",
+      "src": "d2_hud_rect_slots.c:62",
+      "doc": "Nothing is registered, so the call does nothing."
+    }
+  ],
+  "notes": [
+    "Slot 0 is never handed out: the first allocation returns 1.",
+    "d2_ProcessMouseInput.c:247 hit-tests only slots 0..31, so slots 32..0x40 accepted by the allocator are never reported as hovered or pressed.",
+    "The allocator writes the new count into sv_ActiveSceneDialogId (d2_hud_rect_slots.c:43). What that global means at this point is not established."
+  ]
+}

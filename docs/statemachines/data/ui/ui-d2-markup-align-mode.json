@@ -183,6 +183,6 @@
   ],
   "notes": [
     "Native: $Z loads 0x100 at 0x0046d3a8, $R 0x40 at 0x0046d3bb, $B 0x80 at 0x0046d3fa, $L 0 at 0x0046d40d. The shared store is at 0x0046d3eb.",
-    "The start value left is taken from the C body. The native initialisation was not located."
+    "The start value left is native: the mode slot [ebp-0x1c] is set to 0 at 0x0046c5c2 in the prologue. The only other stores to it are the four commands ($Z 0x0046d3ab, $R 0x0046d3eb, $B 0x0046d3fd, $L 0x0046d414); all other accesses are reads."
   ]
 }

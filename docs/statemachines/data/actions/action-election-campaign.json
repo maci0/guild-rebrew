@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0. The session deadline at +0xb0 (set 24 hours ahead) is not reached."
+      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 (set 24 hours ahead) lies in the future. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, gm_GetElapsedMinutes.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
     },
     {
       "name": "command",
@@ -293,7 +293,6 @@
     "Status of he_RunElectionCampaign is SIZE_MISMATCH in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.",
     "This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.",
     "With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. Only 0 and 1 are written by this function and he_StartElectionCampaign.",
-    "he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign.c:15). Otherwise it sets +0xc0 = 1 (line 24), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id.",
-    "The sign convention of gm_GetElapsedMinutes was not checked; deadline_open is the raw test result > 0."
+    "he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign.c:15). Otherwise it sets +0xc0 = 1 (line 24), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id."
   ]
 }

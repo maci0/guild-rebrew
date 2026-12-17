@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The house slot has state 6 or 7 and the building owner is absent or has bit 0 of +0x1b4 clear."
+      "doc": "The house slot has state 6 or 7 and the building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag)."
     },
     {
       "name": "roll",
@@ -159,7 +159,7 @@
         "gm_FindBuildingPrimarySlot"
       ],
       "doc": "The building has no storage object for the catch, so nothing is delivered and the action ends.",
-      "src": "he_RunGetier.c:151"
+      "src": "he_RunGetier.c:103"
     },
     {
       "from": "s1",

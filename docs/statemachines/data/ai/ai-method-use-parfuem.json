@@ -239,7 +239,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem.c:28",
+      "src": "ai_RunUseParfuem.c:27",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -250,7 +250,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem.c:52",
+      "src": "ai_RunUseParfuem.c:31",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -267,7 +267,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseParfuem.c:52",
+      "src": "ai_RunUseParfuem.c:35",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -279,7 +279,7 @@
         "effect_scale_x2 = 2"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem.c:37",
+      "src": "ai_RunUseParfuem.c:36",
       "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
     },
     {
@@ -291,7 +291,7 @@
         "effect_scale_x2 = -1"
       ],
       "returns": "0x23",
-      "src": "ai_RunUseParfuem.c:44",
+      "src": "ai_RunUseParfuem.c:43",
       "doc": "The object backfired and a negative effect value is recorded for the desire update."
     },
     {

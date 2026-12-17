@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 901 460" width="901" height="460" role="img" aria-labelledby="t d" data-machine="map-engine3d-sound" data-body="0 74 901 386">
-<title id="t">Sounds in the 3D world</title><desc id="d">Sounds in the 3D world: the 4 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 391" width="1390" height="391" role="img" aria-labelledby="t d" data-machine="map-engine3d-sound" data-body="0 74 1390 317">
+<title id="t">Sounds in the 3D world</title><desc id="d">Sounds in the 3D world: the 5 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,77 +25,92 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="901" height="460" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · engine3d · 5 states · 8 transitions</text>
+<rect class="fa-bg" width="1390" height="391" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · engine3d · 6 states · 10 transitions</text>
 <text class="fa-title" x="24" y="53">Sounds in the 3D world</text>
-<line class="fa-rule" x1="24" y1="66" x2="434.5" y2="66"/><line class="fa-rule" x1="466.5" y1="66" x2="877" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="450.5" cy="66.0" r="7"/><circle cx="450.5" cy="66.0" r="2.4"/><line x1="457.5" y1="66.0" x2="460.5" y2="66.0"/><line x1="455.4" y1="70.9" x2="457.6" y2="73.1"/><line x1="450.5" y1="73.0" x2="450.5" y2="76.0"/><line x1="445.6" y1="70.9" x2="443.4" y2="73.1"/><line x1="443.5" y1="66.0" x2="440.5" y2="66.0"/><line x1="445.6" y1="61.1" x2="443.4" y2="58.9"/><line x1="450.5" y1="59.0" x2="450.5" y2="56.0"/><line x1="455.4" y1="61.1" x2="457.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="679" y2="66"/><line class="fa-rule" x1="711" y1="66" x2="1366" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="695.0" cy="66.0" r="7"/><circle cx="695.0" cy="66.0" r="2.4"/><line x1="702.0" y1="66.0" x2="705.0" y2="66.0"/><line x1="699.9" y1="70.9" x2="702.1" y2="73.1"/><line x1="695.0" y1="73.0" x2="695.0" y2="76.0"/><line x1="690.1" y1="70.9" x2="687.9" y2="73.1"/><line x1="688.0" y1="66.0" x2="685.0" y2="66.0"/><line x1="690.1" y1="61.1" x2="687.9" y2="58.9"/><line x1="695.0" y1="59.0" x2="695.0" y2="56.0"/><line x1="699.9" y1="61.1" x2="702.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M40.0,174.0 C40.0,174.0 62.0,174.0 84.0,174.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,174.0 C40.0,174.0 62.0,174.0 84.0,174.0"/>
+<path class="fa-line" d="M559.0,83.0 C559.0,83.0 595.0,90.3 631.0,156.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M559.0,83.0 C559.0,83.0 595.0,90.3 631.0,156.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M242.0,162.0 C285.0,102.0 306.5,102.0 335.2,102.0 C363.8,102.0 399.7,102.0 435.5,102.0 C471.3,102.0 507.2,102.0 532.3,102.0 C557.5,102.0 572.0,102.0 601.0,65.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M242.0,162.0 C285.0,102.0 306.5,102.0 335.2,102.0 C363.8,102.0 399.7,102.0 435.5,102.0 C471.3,102.0 507.2,102.0 532.3,102.0 C557.5,102.0 572.0,102.0 601.0,65.0"/>
-<rect class="fa-lbg" x="328.0" y="91.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="105.0" text-anchor="middle">to-d3snd-ambient-water-sources</text>
+<path class="fa-line" d="M631.0,151.0 C595.0,35.0 577.0,35.0 550.1,35.0 C523.2,35.0 487.3,35.0 451.5,35.0 C415.7,35.0 379.8,35.0 356.4,35.0 C333.0,35.0 322.0,35.0 300.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M631.0,151.0 C595.0,35.0 577.0,35.0 550.1,35.0 C523.2,35.0 487.3,35.0 451.5,35.0 C415.7,35.0 379.8,35.0 356.4,35.0 C333.0,35.0 322.0,35.0 300.0,68.0"/>
+<rect class="fa-lbg" x="344.0" y="24.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="451.5" y="38.0" text-anchor="middle">to-d3snd-ambient-water-sources</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M601.0,45.0 C572.0,67.0 557.5,67.0 532.3,67.0 C507.2,67.0 471.3,67.0 435.5,67.0 C399.7,67.0 363.8,67.0 335.2,67.0 C306.5,67.0 285.0,67.0 242.0,157.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M601.0,45.0 C572.0,67.0 557.5,67.0 532.3,67.0 C507.2,67.0 471.3,67.0 435.5,67.0 C399.7,67.0 363.8,67.0 335.2,67.0 C306.5,67.0 285.0,67.0 242.0,157.0"/>
-<rect class="fa-lbg" x="415.0" y="56.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="70.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M300.0,88.0 C322.0,132.0 333.0,132.0 356.4,132.0 C379.8,132.0 415.7,132.0 451.5,132.0 C487.3,132.0 523.2,132.0 550.1,132.0 C577.0,132.0 595.0,132.0 631.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,88.0 C322.0,132.0 333.0,132.0 356.4,132.0 C379.8,132.0 415.7,132.0 451.5,132.0 C487.3,132.0 523.2,132.0 550.1,132.0 C577.0,132.0 595.0,132.0 631.0,162.0"/>
+<rect class="fa-lbg" x="431.0" y="121.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="451.5" y="135.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M242.0,172.0 C285.0,172.0 349.5,172.0 403.3,172.0 C457.0,172.0 500.0,172.0 528.8,172.0 C557.5,172.0 572.0,172.0 601.0,157.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M242.0,172.0 C285.0,172.0 349.5,172.0 403.3,172.0 C457.0,172.0 500.0,172.0 528.8,172.0 C557.5,172.0 572.0,172.0 601.0,157.0"/>
-<rect class="fa-lbg" x="328.0" y="161.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="175.0" text-anchor="middle">to-d3snd-positional-source-vo…</text>
+<path class="fa-line" d="M789.0,163.0 C818.0,163.0 879.0,163.0 929.8,163.0 C980.7,163.0 1021.3,163.0 1047.2,163.0 C1073.0,163.0 1084.0,163.0 1106.0,148.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M789.0,163.0 C818.0,163.0 879.0,163.0 929.8,163.0 C980.7,163.0 1021.3,163.0 1047.2,163.0 C1073.0,163.0 1084.0,163.0 1106.0,148.0"/>
+<rect class="fa-lbg" x="847.0" y="152.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="954.5" y="166.0" text-anchor="middle">to-d3snd-interior-ambient-voi…</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M601.0,137.0 C572.0,137.0 511.0,137.0 460.2,137.0 C409.3,137.0 368.7,137.0 337.6,137.0 C306.5,137.0 285.0,137.0 242.0,167.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M601.0,137.0 C572.0,137.0 511.0,137.0 460.2,137.0 C409.3,137.0 368.7,137.0 337.6,137.0 C306.5,137.0 285.0,137.0 242.0,167.0"/>
-<rect class="fa-lbg" x="415.0" y="126.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="140.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M1106.0,128.0 C1084.0,128.0 1024.8,128.0 975.4,128.0 C926.0,128.0 886.5,128.0 859.5,128.0 C832.5,128.0 818.0,128.0 789.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1106.0,128.0 C1084.0,128.0 1024.8,128.0 975.4,128.0 C926.0,128.0 886.5,128.0 859.5,128.0 C832.5,128.0 818.0,128.0 789.0,154.0"/>
+<rect class="fa-lbg" x="934.0" y="117.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="954.5" y="131.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="4">
-<path class="fa-line" d="M242.0,191.0 C285.0,312.0 306.5,312.0 335.2,312.0 C363.8,312.0 399.7,312.0 435.5,312.0 C471.3,312.0 507.2,312.0 532.3,312.0 C557.5,312.0 572.0,312.0 601.0,341.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M242.0,191.0 C285.0,312.0 306.5,312.0 335.2,312.0 C363.8,312.0 399.7,312.0 435.5,312.0 C471.3,312.0 507.2,312.0 532.3,312.0 C557.5,312.0 572.0,312.0 601.0,341.0"/>
-<rect class="fa-lbg" x="361.5" y="301.0" width="148" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="315.0" text-anchor="middle">to-d3snd-voice-queue</text>
+<path class="fa-line" d="M631.0,178.0 C595.0,237.0 577.0,237.0 550.1,237.0 C523.2,237.0 487.3,237.0 451.5,237.0 C415.7,237.0 379.8,237.0 356.4,237.0 C333.0,237.0 322.0,237.0 300.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M631.0,178.0 C595.0,237.0 577.0,237.0 550.1,237.0 C523.2,237.0 487.3,237.0 451.5,237.0 C415.7,237.0 379.8,237.0 356.4,237.0 C333.0,237.0 322.0,237.0 300.0,252.0"/>
+<rect class="fa-lbg" x="344.0" y="226.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="451.5" y="240.0" text-anchor="middle">to-d3snd-positional-source-vo…</text>
 </g>
 <g class="fa-edge" data-i="5">
-<path class="fa-line" d="M601.0,321.0 C572.0,277.0 557.5,277.0 532.3,277.0 C507.2,277.0 471.3,277.0 435.5,277.0 C399.7,277.0 363.8,277.0 335.2,277.0 C306.5,277.0 285.0,277.0 242.0,186.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M601.0,321.0 C572.0,277.0 557.5,277.0 532.3,277.0 C507.2,277.0 471.3,277.0 435.5,277.0 C399.7,277.0 363.8,277.0 335.2,277.0 C306.5,277.0 285.0,277.0 242.0,186.0"/>
-<rect class="fa-lbg" x="415.0" y="266.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="280.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M300.0,272.0 C322.0,272.0 381.2,272.0 430.6,272.0 C480.0,272.0 519.5,272.0 548.2,272.0 C577.0,272.0 595.0,272.0 631.0,184.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,272.0 C322.0,272.0 381.2,272.0 430.6,272.0 C480.0,272.0 519.5,272.0 548.2,272.0 C577.0,272.0 595.0,272.0 631.0,184.0"/>
+<rect class="fa-lbg" x="431.0" y="261.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="451.5" y="275.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="6">
-<path class="fa-line" d="M242.0,181.0 C285.0,242.0 306.5,242.0 335.2,242.0 C363.8,242.0 399.7,242.0 435.5,242.0 C471.3,242.0 507.2,242.0 532.3,242.0 C557.5,242.0 572.0,242.0 601.0,249.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M242.0,181.0 C285.0,242.0 306.5,242.0 335.2,242.0 C363.8,242.0 399.7,242.0 435.5,242.0 C471.3,242.0 507.2,242.0 532.3,242.0 C557.5,242.0 572.0,242.0 601.0,249.0"/>
-<rect class="fa-lbg" x="348.0" y="231.0" width="175" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="245.0" text-anchor="middle">to-d3snd-rain-sound-tier</text>
+<path class="fa-line" d="M631.0,173.0 C595.0,202.0 577.0,202.0 550.1,202.0 C523.2,202.0 487.3,202.0 451.5,202.0 C415.7,202.0 379.8,202.0 356.4,202.0 C333.0,202.0 322.0,202.0 300.0,180.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M631.0,173.0 C595.0,202.0 577.0,202.0 550.1,202.0 C523.2,202.0 487.3,202.0 451.5,202.0 C415.7,202.0 379.8,202.0 356.4,202.0 C333.0,202.0 322.0,202.0 300.0,180.0"/>
+<rect class="fa-lbg" x="377.5" y="191.0" width="148" height="20" rx="4"/>
+<text class="fa-ev" x="451.5" y="205.0" text-anchor="middle">to-d3snd-voice-queue</text>
 </g>
 <g class="fa-edge" data-i="7">
-<path class="fa-line" d="M601.0,229.0 C572.0,207.0 557.5,207.0 532.3,207.0 C507.2,207.0 471.3,207.0 435.5,207.0 C399.7,207.0 363.8,207.0 335.2,207.0 C306.5,207.0 285.0,207.0 242.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M601.0,229.0 C572.0,207.0 557.5,207.0 532.3,207.0 C507.2,207.0 471.3,207.0 435.5,207.0 C399.7,207.0 363.8,207.0 335.2,207.0 C306.5,207.0 285.0,207.0 242.0,176.0"/>
-<rect class="fa-lbg" x="415.0" y="196.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="435.5" y="210.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M300.0,160.0 C322.0,167.0 333.0,167.0 359.4,167.0 C385.8,167.0 427.7,167.0 480.0,167.0 C532.3,167.0 595.0,167.0 631.0,167.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,160.0 C322.0,167.0 333.0,167.0 359.4,167.0 C385.8,167.0 427.7,167.0 480.0,167.0 C532.3,167.0 595.0,167.0 631.0,167.0"/>
+<rect class="fa-lbg" x="431.0" y="156.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="451.5" y="170.0" text-anchor="middle">done</text>
 </g>
-<circle class="fa-dot" cx="32" cy="174" r="6"/>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M789.0,180.0 C818.0,233.0 832.5,233.0 857.7,233.0 C882.8,233.0 918.7,233.0 954.5,233.0 C990.3,233.0 1026.2,233.0 1049.6,233.0 C1073.0,233.0 1084.0,233.0 1106.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M789.0,180.0 C818.0,233.0 832.5,233.0 857.7,233.0 C882.8,233.0 918.7,233.0 954.5,233.0 C990.3,233.0 1026.2,233.0 1049.6,233.0 C1073.0,233.0 1084.0,233.0 1106.0,240.0"/>
+<rect class="fa-lbg" x="867.0" y="222.0" width="175" height="20" rx="4"/>
+<text class="fa-ev" x="954.5" y="236.0" text-anchor="middle">to-d3snd-rain-sound-tier</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1106.0,220.0 C1084.0,198.0 1073.0,198.0 1049.6,198.0 C1026.2,198.0 990.3,198.0 954.5,198.0 C918.7,198.0 882.8,198.0 857.7,198.0 C832.5,198.0 818.0,198.0 789.0,171.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1106.0,220.0 C1084.0,198.0 1073.0,198.0 1049.6,198.0 C1026.2,198.0 990.3,198.0 954.5,198.0 C918.7,198.0 882.8,198.0 857.7,198.0 C832.5,198.0 818.0,198.0 789.0,171.0"/>
+<rect class="fa-lbg" x="934.0" y="187.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="954.5" y="201.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="551" cy="83" r="6"/>
 <g class="fa-state fa-initial" data-id="idle">
-<rect x="84" y="152" width="158" height="44" rx="22"/>
-<text x="163" y="179" text-anchor="middle">Between frames</text>
+<rect x="631" y="145" width="158" height="44" rx="22"/>
+<text x="710" y="172" text-anchor="middle">Between frames</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3snd-ambient-water-sources" data-child="d3snd-ambient-water-sources">
-<rect x="601" y="24" width="260" height="62" rx="31"/>
-<text x="731" y="51" text-anchor="middle">Ambient water sound sources</text>
-<text class="fa-child" x="731" y="69" text-anchor="middle">▸ sub-machine</text>
+<rect x="40" y="47" width="260" height="62" rx="31"/>
+<text x="170" y="74" text-anchor="middle">Ambient water sound sources</text>
+<text class="fa-child" x="170" y="92" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3snd-interior-ambient-voices" data-child="d3snd-interior-ambient-voices">
+<rect x="1106" y="107" width="260" height="62" rx="31"/>
+<text x="1236" y="134" text-anchor="middle">Interior ambient voice list</text>
+<text class="fa-child" x="1236" y="152" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3snd-positional-source-voice" data-child="d3snd-positional-source-voice">
-<rect x="601" y="116" width="276" height="62" rx="31"/>
-<text x="739" y="143" text-anchor="middle">Positional sound source voice</text>
-<text class="fa-child" x="739" y="161" text-anchor="middle">▸ sub-machine</text>
+<rect x="24" y="231" width="276" height="62" rx="31"/>
+<text x="162" y="258" text-anchor="middle">Positional sound source voice</text>
+<text class="fa-child" x="162" y="276" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3snd-voice-queue" data-child="d3snd-voice-queue">
-<rect x="601" y="300" width="213" height="62" rx="31"/>
-<text x="707.5" y="327" text-anchor="middle">Queued voice playback</text>
-<text class="fa-child" x="707.5" y="345" text-anchor="middle">▸ sub-machine</text>
+<rect x="87" y="139" width="213" height="62" rx="31"/>
+<text x="193.5" y="166" text-anchor="middle">Queued voice playback</text>
+<text class="fa-child" x="193.5" y="184" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="d3snd-rain-sound-tier" data-child="d3snd-rain-sound-tier">
-<rect x="601" y="208" width="252" height="62" rx="31"/>
-<text x="727" y="235" text-anchor="middle">Rain sound intensity tiers</text>
-<text class="fa-child" x="727" y="253" text-anchor="middle">▸ sub-machine</text>
+<rect x="1106" y="199" width="252" height="62" rx="31"/>
+<text x="1232" y="226" text-anchor="middle">Rain sound intensity tiers</text>
+<text class="fa-child" x="1232" y="244" text-anchor="middle">▸ sub-machine</text>
 </g>
 </g></svg>

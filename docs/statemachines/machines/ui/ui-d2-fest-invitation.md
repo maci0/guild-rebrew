@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-fest-invitation.json`](../../data/ui/ui-d2-fest-i
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-Plans a feast at the player's residence in three steps: pick the first feast option, pick the second option if the residence has object 0x18, then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.
+Plans a feast at the player's residence in three steps: pick the menu, pick a musician if the residence has object 0x18 (Music Room), then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-fest-invitation)
 
@@ -47,8 +47,8 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Look for a planned feast |  | initial | The player opens the feast table in the residence; the game checks whether a feast is already scheduled. |  |
-| Choose first feast option |  | normal | Form locations\wohnsitz\fest2 with header 0x1772 and six choices (texts 0x1773 to 0x1778). What the choices stand for (probably the food) was not read from the text file. |  |
-| Choose second feast option |  | normal | Header 0x1779 and six choices (texts 0x177a to 0x177f). Only offered when the residence has object 0x18; the meaning of the choices was not read. |  |
+| Choose first feast option |  | normal | Form locations\wohnsitz\fest2 with header 0x1772 'Choose the menu' and six choices (texts 0x1773 to 0x1778): Game and the most exquisite wines, Rack of veal and good wine, Roast and beer, Cabbage soup, bread and weak beer, Bread and water, Nothing (read from the game's text data). |  |
+| Choose second feast option |  | normal | Header 0x1779 'Choose a musician' and six choices (texts 0x177a to 0x177f): A congenial composer, A brilliant harpist, A good flutist, A distracted abbot, A down-and-out street musician, No-one. Only offered when the residence has object 0x18 (Music Room). |  |
 | Guest list |  | normal | Form locations\wohnsitz\fest. Shows the date (the next day at hour 0x14), the chosen guests and a party summary computed by gm_ResolveDinnerParty. |  |
 | In d2_OpenTargetPicker |  | normal | The player picks a person to invite; already chosen guests are excluded. |  |
 | Feast summary |  | normal | Form fest2 with text 0x1780: date, guests, the chosen options and the expected result of the party. Only a right click closes it. |  |
@@ -92,11 +92,11 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `planned` | input | bool | 0 |  | An action 0x37 already exists for this residence. |
-| `hasExtra` | input | bool | 1 |  | gm_QueryEntities(residence, 1, 0, 0x18) found the object that unlocks the second option list. |
+| `hasExtra` | input | bool | 1 |  | gm_QueryEntities(residence, 1, 0, 0x18) found the Music Room, which unlocks the musician list. |
 | `guests` | internal | int | 0 | 0..4 | Number of chosen guests. |
 | `pickOk` | input | bool | 1 |  | d2_OpenTargetPicker returned a person. |
-| `opt1` | output | int | 6 |  | First option, stored in invitation field 0x2c. Option names are texts 0x1773 to 0x1778. |
-| `opt2` | output | int | 5 |  | Second option, stored in field 0x2d. Option names are texts 0x177a to 0x177f. |
+| `opt1` | output | int | 6 |  | Menu, stored in invitation field 0x2c. Option names are texts 0x1773 to 0x1778, from 'Game and the most exquisite wines' (0) down to 'Nothing' (5). |
+| `opt2` | output | int | 5 |  | Musician, stored in field 0x2d. Option names are texts 0x177a to 0x177f, from 'A congenial composer' (0) down to 'No-one' (5). |
 | `choice` | input | int | 0 | 0..5 | Index of the clicked option line. |
 | `invited` | output | bool | 0 |  | The feast action and the invitations were sent. |
 
@@ -111,4 +111,4 @@ stateDiagram-v2
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
 - In the guest list loop the right button test sits inside the branch that runs only when a dialog button action is pending (0x005c1f2c to 0x005c1f49), so a right click alone may not close that form; this reading follows the C body and the jump at 0x005c1f2e and was not confirmed by running the game.
 - All frame loops use flags 0x677c7.
-- GOLD (0x005b5fd0) and GOLDDETL (0x005a3d20) have the same size, 2753 bytes; not compared.
+- GOLD (0x005b5fd0), GOLDDETL (0x005a3d20) and GOLDTL have the same size, 2753 bytes. Their listings were compared instruction by instruction with absolute addresses (0x400000 and above) masked: all 739 instructions are equal, so the machine holds for all three editions.

@@ -48,6 +48,13 @@
       "module": "GOLDTL",
       "va": "0x004229b0",
       "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/sb_LoadSampleBank.c",
+      "function": "sb_LoadSampleBank",
+      "module": "GOLDTL",
+      "va": "0x00422dc0",
+      "basis": "source"
     }
   ],
   "variables": [],
@@ -81,6 +88,11 @@
       "id": "to-voice-playback",
       "label": "Sample voice playback",
       "doc": "A sound effect or a spoken line is played: Sample voice playback."
+    },
+    {
+      "id": "to-sb-sample-bank",
+      "label": "Sound effect sample bank",
+      "doc": "A voice or sound bank is loaded, used or released: Sound effect sample bank."
     },
     {
       "id": "done",
@@ -130,6 +142,12 @@
       "label": "Sample voice playback",
       "doc": "One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices).",
       "machine": "voice-playback"
+    },
+    {
+      "id": "sb-sample-bank",
+      "label": "Sound effect sample bank",
+      "doc": "One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one.",
+      "machine": "sb-sample-bank"
     }
   ],
   "transitions": [
@@ -204,6 +222,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Sample voice playback has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "sb-sample-bank",
+      "event": "to-sb-sample-bank",
+      "doc": "A voice or sound bank is loaded, used or released."
+    },
+    {
+      "from": "sb-sample-bank",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sound effect sample bank has finished its step and control returns to the caller."
     }
   ],
   "notes": [

@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Playing | tick | `next_is_end` | 1 Script finished | The last help text of the script was shown (when help is on), so the queue stops and the record idles. | `posted += (help_on && msg_valid)`<br>`step++` | `he_PostEntityMessage` | `he_RunEvent0x83TextQueue.c:48` |
-| 1 | 0 Playing | tick | `!next_is_end` | 0 Playing | The player gets the current help text, if help is on, and the next one is planned. Copies gm_GameTime to +0x52, then overwrites +0x52, +0x56 and +0x58 with when, dur and arg of the next step. | `posted += (help_on && msg_valid)`<br>`step++` | `he_PostEntityMessage` | `he_RunEvent0x83TextQueue.c:51` |
+| 1 | 0 Playing | tick | `!next_is_end` | 0 Playing | The player gets the current help text, if help is on, and the next one is planned. Copies gm_GameTime to +0x52, then overwrites +0x52, +0x56 and +0x58 with when, dur and arg of the next step. | `posted += (help_on && msg_valid)`<br>`step++` | `he_PostEntityMessage` | `he_RunEvent0x83TextQueue.c:47` |
 | 2 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEvent0x83TextQueue.c:32` |
 | 3 | 0 Playing | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x83TextQueue.c:30` |
 | 4 | 1 Script finished | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x83TextQueue.c:30` |

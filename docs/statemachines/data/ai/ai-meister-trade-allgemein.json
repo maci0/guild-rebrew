@@ -451,9 +451,5 @@
     "The control skeleton was read from GOLDTL 0x48b220 to 0x48c5a0: branches, call targets, global references and constant stores. Arithmetic between the branches was read only where a threshold is quoted.",
     "Differences from ai_MeisterTrade seen in the native code: the surplus step has no halving for building category 0x16 (plain store at 0x48b276), there is no store lane marking step, gm_CollectBuildingStock is called once, and the route step runs over one lane set.",
     "GOLD holds the function at 0x0048bc70 and GOLDDETL at 0x0047a0f0. Only the GOLDTL body was read."
-  ],
-  "findings": [
-    "ai_MeisterTradeAllgemein.c clears the sent flag before the purchase list. Native code does not: the flag at [esp+0x24] is set by cart loads (0x48bfb3, 0x48c12c, 0x48c336) and by purchase lines (0x48c3de), so a cart with sale lines only is still sent.",
-    "ai_MeisterTradeAllgemein.c:327 compares with a quarter of the storage slot capacity before the emergency sale. The native threshold is capacity * 3 / 4 (0x48b541)."
   ]
 }

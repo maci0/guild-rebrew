@@ -30,7 +30,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Byte +0x165 of the row's entity equals byte +0x230 of the building prototype. Adds the promote button (text 0x1a25)."
+      "doc": "Byte +0x165 of the row's entity equals byte +0x230 of the building prototype, the building's apprentice job (Town Bailiff 0x14 for the town watch buildings in A_Geb.dat). Adds the promote button (text 0x1a25)."
     },
     {
       "name": "level_174",
@@ -39,7 +39,7 @@
       "init": 0,
       "min": 0,
       "max": 8,
-      "doc": "Dword +0x174 of the selected entity. Promotion needs at least 4; which property this is, is unknown."
+      "doc": "Dword +0x174 of the selected entity. Promotion needs at least 4. Text 0x1a27 and ui-relation-gauge show it as years of apprenticeship."
     },
     {
       "name": "staff_count",
@@ -132,7 +132,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Message text 0x1a27 (needs 4) was shown."
+      "doc": "Message text 0x1a27 'The promotion requires %i years of apprenticeship!' with 4 was shown."
     }
   ],
   "events": [
@@ -149,22 +149,22 @@
     {
       "id": "click-hire",
       "label": "Hire button pressed",
-      "doc": "Button created with text 0x1a22 and the wage from gm_GetHireWage."
+      "doc": "Button created with text 0x1a22 ('Spend %T to look for ...') and the wage from gm_GetHireWage."
     },
     {
       "id": "click-dismiss",
       "label": "Dismiss button pressed",
-      "doc": "Button created with text 0x1a21."
+      "doc": "Button created with text 0x1a21 ('Dismiss ...!')."
     },
     {
       "id": "click-special",
       "label": "Promote button (text 0x1a25) pressed",
-      "doc": "The player presses the third button of a staff row to promote the person. The wording of text 0x1a25 was not read."
+      "doc": "The player presses the third button of a staff row to promote the person. Text 0x1a25 reads 'Promote ...!'."
     },
     {
       "id": "click-bonus",
       "label": "Bonus button pressed",
-      "doc": "Button created with text 0x1a20 on page 1."
+      "doc": "Button created with text 0x1a20 ('Pay every worker a bonus.') on page 1."
     },
     {
       "id": "row-vacated",
@@ -180,6 +180,16 @@
       "id": "key-left",
       "label": "Key scancode 0xcb",
       "doc": "The player presses the left arrow key to turn the page back."
+    },
+    {
+      "id": "click-page-forward",
+      "label": "Page button, action 0x767",
+      "doc": "The player clicks the book's page forward button; d2_HandleBookPageButton sees d2_DialogButtonAction 0x767."
+    },
+    {
+      "id": "click-page-back",
+      "label": "Page button, action 0x768",
+      "doc": "The player clicks the book's page back button; d2_HandleBookPageButton sees d2_DialogButtonAction 0x768."
     },
     {
       "id": "right-click",
@@ -411,7 +421,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The mercenary does not meet the requirement of 4 for a promotion and the player is told so. Which property is meant is unknown. Text 0x1a27 with the value 4."
+      "doc": "The mercenary does not meet the requirement of 4 for a promotion and the player is told so. Text 0x1a27 with the value 4: 'The promotion requires %i years of apprenticeship!'."
     },
     {
       "from": "sel-staff",
@@ -483,24 +493,46 @@
       "doc": "The book closes after a right click."
     },
     {
-      "from": "none",
-      "to": "none",
+      "from": "*",
+      "to": "*",
       "event": "key-right",
       "src": "0x005b7cb9",
       "calls": [
         "d2_TurnBookPagesForward"
       ],
-      "doc": "The book turns one page forward."
+      "doc": "The book turns one page forward. The row selection stays as it is."
     },
     {
-      "from": "none",
-      "to": "none",
+      "from": "*",
+      "to": "*",
       "event": "key-left",
       "src": "0x005b7cc6",
       "calls": [
         "d2_TurnBookPagesBack"
       ],
-      "doc": "The book turns one page back."
+      "doc": "The book turns one page back. The row selection stays as it is."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "click-page-forward",
+      "src": "0x005b7cac",
+      "calls": [
+        "d2_HandleBookPageButton",
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The book turns one page forward. The row selection stays as it is."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "click-page-back",
+      "src": "0x005b7cac",
+      "calls": [
+        "d2_HandleBookPageButton",
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The book turns one page back. The row selection stays as it is."
     },
     {
       "from": "none",
@@ -547,12 +579,9 @@
   ],
   "notes": [
     "GOLDTL 0x005b7880 and GOLDDETL 0x0059a080 are SIZE_MISMATCH, so this machine was read from the GOLDTL listing. The C body was used for names only.",
-    "The arrow keys and the page buttons work in every state. They are modeled on the state none only, because the page number lives inside the book helpers (d2_HandleBookPageButton, d2_TurnBookPagesForward, d2_TurnBookPagesBack), which were not read here.",
+    "The arrow keys and the page buttons are handled on every frame before the row logic (0x005b7ca6 to 0x005b7cd5) and work in every state. The helpers are RELOC: d2_HandleBookPageButton (0x00534c20) turns forward on action 0x767 and back on 0x768, d2_TurnBookPagesForward and d2_TurnBookPagesBack call d2_TurnBookPages(book, 2) and d2_TurnBookPages(book, -2). They change only the book record, not the selected row, which is a local of this function, so they are modeled as self transitions on every state.",
     "Verified instruction by instruction: 0x005b7c74 to 0x005b7e7f and 0x005b8252 to 0x005b8752. Read from the decompile and the call and branch list only: the setup 0x005b7880 to 0x005b7c74 and the row refill and repaint 0x005b7e7f to 0x005b8252.",
-    "Action 0x32 is HE_BEFOERDERN (promote) in he_ActionNames. The meaning of entity field +0x174 and of byte +0x165 is not named in the source, so the labels use the offsets.",
+    "Action 0x32 is HE_BEFOERDERN (promote) in he_ActionNames. Entity field +0x174 is the years of apprenticeship (text 0x1a27) and byte +0x165 the job; button texts were read from the game's text data (key _MN_PERSONALBUCH_OPTIONEN).",
     "A hire click on a row that already shows the pending label sets the same flag again or sends another type 6 packet when the action no longer exists."
-  ],
-  "findings": [
-    "Native differs from the C body in the bonus path: when gm_CheckEntityStock fails, the jump at 0x005b7d6a goes to 0x005b7e3d and skips the final cm_RequestMoveCredits too. The C body runs that final call in both cases."
   ]
 }

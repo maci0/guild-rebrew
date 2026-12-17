@@ -4,7 +4,7 @@ Generated from [`data/offices/amt-office-npc-candidate.json`](../../data/offices
 
 [Atlas](../../README.md) / [offices](README.md) / [All systems of the game](../app/game-systems.md) / [Offices and court overview](offices-overview.md)
 
-Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each pays an application fee and applies for the office, so that elections do not run dry.
+Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each is given a starting sum and applies for the office, so that elections do not run dry.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/amt-office-npc-candidate)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | 4 | Candidate profile by office level | automatic |  | Candidate requested | The candidate gets a random age inside the level's range (16 to 20, 20 to 24, 24 to 28 or 28 to 32), a random profession of one of 12 classes at a rank inside the level's range, and the alternating last argument. | `age_lo = level <= 2 ? 0x10 : (level <= 4 ? 0x14 : (level <= 6 ? 0x18 : 0x1c))`<br>`fee_lo = level <= 2 ? 0x9c400 : (level <= 4 ? 0x138800 : (level == 5 ? 0x1d4c00 : (level == 6 ? 0x222e00 : 0x30d400)))` | `gm_RandomMod` `gm_GetRangeStatId` `cm_RequestAllocSpieler` | `aemter.c:2821` |
 | 5 | Candidate requested | created |  | Candidate equipped | The candidate exists and is prepared for the application. |  |  | `aemter.c:2856` |
 | 6 | Candidate equipped | automatic | `!is_candidate_type` | Finished | Only characters of type 0x13 may buy an application. |  |  | `aemter.c:2857` |
-| 7 | Candidate equipped | automatic |  | Finished | The candidate gets a random sum between the level's fee bounds, a random value in attribute byte 0xd, his type is set to 3, his highest office byte takes the role, and he applies for the office. | `applied = 1` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `amt_ApplyForOffice` | `aemter.c:2875` |
+| 7 | Candidate equipped | automatic |  | Finished | The candidate is credited a random sum between the level's money bounds, paid by nobody (source -1), a random value in attribute byte 0xd, his type is set to 3, his highest office byte takes the role, and he applies for the office. | `applied = 1` | `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeAttribute` `amt_ApplyForOffice` | `aemter.c:2875` |
 
 ## Events
 
@@ -90,12 +90,12 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Alternating spawn argument of office candidates](amt-office-candidate-spawn-toggle.md): A static value that alternates between 0 and 1 on every outside candidate spawned, so that consecutive candidates differ. It starts at 2, which means not yet seeded, and is seeded with a random 0 or 1 on first use.
+- [Alternating spawn argument of office candidates](amt-office-candidate-spawn-toggle.md): A static value that alternates between 0 and 1 on every outside candidate spawned, so that consecutive candidates alternate in gender. It starts at 2, which means not yet seeded, and is seeded with a random 0 or 1 on first use.
 
 ## Notes
 
 - amt_GetRankLimits is a pure table keyed by office level: levels 1 and 2 give age 16 to 20, money 0x9c400 to 0x138800, attribute 3 to 4, rank 2 to 3. Levels 3 and 4: 20 to 24, 0x138800 to 0x1d4c00, 4 to 5, 3 to 4. Level 5: 24 to 28, 0x1d4c00 to 0x271000, 5 to 6, 3 to 4. Level 6: 24 to 28, 0x222e00 to 0x30d400, 6 to 7, 3 to 5. Levels 7 to 9: 28 to 32, 0x30d400 to 0x493e00, 7 to 8, 5 to 6. Other levels return 0.
-- The money transfer is cm_RequestTransferCurrencyNoKill(candidate, -1, town, amount). The direction (grant or fee) is not established here. The summary calls it a fee after the function name.
+- The money transfer is cm_RequestTransferCurrencyNoKill(candidate, -1, town, amount) in amt_PurchaseOfficeApplication (GoldTL 0x004e97f0, RELOC). The first argument is the receiver: cm_ExTransferCurrencyNoKill (command.c:3508) subtracts from the field at +0x14 (second argument) and calls gm_AddObjekt for +0x10 (first argument). The candidate therefore receives the sum from nobody; it is a grant, not a fee, despite the function name. The variable fee_lo keeps its name; it is the lower bound of that sum (cost_lo in the source).
 - he_RunDailyCouncilEvent (actions slice) owns the timing: it runs daily at hour 17, spawns the first candidate always and a second with gm_RandomMod(3) nonzero, then waits for both spawn commands.
 - In Gold the application call goes to amt_SubmitOfficeApplication.
-- The server twin of the search is amt_FindVacantRoleBelow (aemter.c:2681). It carries no address in the source and was not compared with the server binary. No transition here cites it.
+- The source has a server-only twin of the search, amt_FindVacantRoleBelow (aemter.c:2681), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it.

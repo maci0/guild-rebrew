@@ -73,10 +73,10 @@ stateDiagram-v2
 | 8 | Keyboard device created | step | `ok` | Keyboard configured | The keyboard is set up for the game: data format, cooperative level and event buffer were accepted. |  |  | `io_InitDirectInputMouse.c:171` |
 | 9 | Keyboard device created | step |  | Setup failed | Data format, cooperative level or buffer size failed. The last two fail without a message. | `result = 0` |  | `io_InitDirectInputMouse.c:182` |
 | 10 | Keyboard configured | step |  | Devices acquired | Mouse and keyboard now belong to the game and the player's input is read. | `result = 1` | `io_AcquireMouse` `io_BuildKeyTranslateTable` | `io_InitDirectInputMouse.c:193` |
-| 11 | Devices acquired | focus-lost |  | Devices released | The player switched to another program, so the game stops reading input. |  | `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:454` |
-| 12 | Devices released | focus-gained |  | Devices acquired | The player came back and input is read again. |  | `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:442` |
-| 13 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc.c:407` |
-| 14 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc.c:448` |
+| 11 | Devices acquired | focus-lost |  | Devices released | The player switched to another program, so the game stops reading input. |  | `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:102` |
+| 12 | Devices released | focus-gained |  | Devices acquired | The player came back and input is read again. |  | `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:90` |
+| 13 | Devices acquired | focus-gained |  | Devices acquired | Activation while the devices are already held changes nothing. |  |  | `main_WindowProc.c:55` |
+| 14 | Devices released | focus-lost |  | Devices released | A repeated deactivation changes nothing. |  |  | `main_WindowProc.c:96` |
 
 ## Events
 

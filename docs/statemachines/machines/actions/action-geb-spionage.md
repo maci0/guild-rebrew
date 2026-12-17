@@ -91,7 +91,7 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x0056aef0 and GOLDDETL 0x00550ef0 are NEAR_MATCHING (1932 bytes). There is no GOLD row in functions.tsv. Control flow, state writes and call order were checked in the GOLDTL disassembly and agree with the C body; the floating point formulas in the transition docs are taken from the C body and were not re-derived instruction by instruction.
+- GOLDTL 0x0056aef0 and GOLDDETL 0x00550ef0 are NEAR_MATCHING (1932 bytes). There is no GOLD row in functions.tsv. Control flow, state writes and call order were checked in the GOLDTL disassembly and agree with the C body. The float formulas were re-derived from the instructions: the duration at 0x0056b14a-0x0056b182 is protection level * 120.0 (double 0x665ee0) * (252.0f 0x66413c / (int) max(1.0, average skill)) / spy count, capped at 2880.0f (0x665ed8); the wealth share at 0x0056b3f3 uses 0.1 (double 0x6629f8); the stock value at 0x0056b42a-0x0056b457 sums field * season price; the percentage at 0x0056b472-0x0056b4c1 is spy count * max(42.0f, average skill) * 0.25f (0x6628bc) / protection level + gm_RandomMod(4) - 2, clamped to 2..100.
 - The dispatch is a 5-entry jump table at 0x56b668 indexed by action_state + 2.
 - he_InitGebSpionage sets +0x52 to now + 1 second (he_InitGebSpionage.c:9).
 - -2 is never written by this function; the cancel event covers external writers.

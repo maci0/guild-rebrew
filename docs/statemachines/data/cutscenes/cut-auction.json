@@ -341,10 +341,5 @@
   "notes": [
     "The reduced price is 90 percent of the full one (constant 0.9 at 0x00664090). The other tenth goes to the office holder.",
     "If nobody bids in a later round, the stored bid of the former leader becomes -1 while he stays the winner (0x004e3a19, 0x004e3b24). He would then be charged -1. This follows from reading the code and was not tested in the game."
-  ],
-  "findings": [
-    "cut_RunAuction.c:276 and :279 delay the voice by 500, native 0x004e3a4d by 250.",
-    "cut_RunAuction.c:312 writes the end-of-auction flag into building field 0x69, native 0x004e3bc9 writes the winning bid.",
-    "cut_RunAuction.c:302 announces the stored bid of the winner, native 0x004e3b4e the running price, which is normally the same."
   ]
 }

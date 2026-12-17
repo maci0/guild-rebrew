@@ -5,7 +5,7 @@
   "parent": "action-entfuehren",
   "subsystem": "actions",
   "kind": "lifecycle",
-  "summary": "Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the building field +0x65 is occupied, or when the victim's byte +0x1b1 is set. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.",
+  "summary": "Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the hideout already holds a captive (building field +0x65 not -1), or when the victim is already held or jailed (hours-blocked byte +0x1b1 nonzero). Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -30,14 +30,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The f_b4 building exists and its field +0x65 is not -1."
+      "doc": "The f_b4 building exists and its captive slot +0x65 holds an entity id (not -1): it already holds a hostage."
     },
     {
       "name": "victim_flag_1b1",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The f_ac entity exists and its byte +0x1b1 is nonzero."
+      "doc": "The f_ac entity exists and its hours-blocked counter (byte +0x1b1) is nonzero: the victim is already held captive or serving a sentence."
     },
     {
       "name": "requested_state",
@@ -107,7 +107,7 @@
         "gm_AddTime"
       ],
       "src": "he_StartEntfuehren.c:35",
-      "doc": "The victim carries a flag (entity byte +0x1b1, meaning unknown) that rules out kidnapping."
+      "doc": "The victim is already blocked (held captive or jailed; entity byte +0x1b1 counts the blocked hours) and cannot be kidnapped."
     },
     {
       "from": "created",
@@ -125,6 +125,6 @@
   ],
   "notes": [
     "Create handler registered for action kind 0x3c; the per-step handler is he_RunEntfuehren, which owns the states after this decision.",
-    "The due time is now + 1 second on every path (lines 38 and 39). The meaning of entity byte +0x1b1 and building field +0x65 is not established in this file."
+    "The due time is now + 1 second on every path (lines 38 and 39). Building field +0x65 is the hideout's captive slot: gm_CreateBuildingEntity.c:245 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren.c:257 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld.c:100 and :191 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter.c:35 adds the requested delta (kidnapping 5 at he_RunEntfuehren.c:259, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment.c:101-119), gm_ApplyHourlyEntityUpdates.c:47 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed."
   ]
 }

@@ -64,7 +64,7 @@ stateDiagram-v2
 | 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: drop the current order. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder.c:96` |
 | 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods or no conquest point within reach. |  |  | `cut_AssignCombatUnitOrder.c:77` |
 | 9 | Looking for a target | automatic | `weapon != 0 && ammo <= 0` | No new order | The weapon is empty. |  |  | `cut_AssignCombatUnitOrder.c:36` |
-| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the place where it hits the most enemies. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:58` |
+| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:58` |
 | 11 | Looking for a target | automatic | `weapon != 2 && found` | Order sent | The fighter goes for a chosen enemy. | `order = 2` | `cut_FindCombatTarget` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:66` |
 | 12 | Looking for a target | automatic |  | No new order | No worthwhile target was found. |  |  | `cut_AssignCombatUnitOrder.c:70` |
 
@@ -95,5 +95,5 @@ stateDiagram-v2
 ## Notes
 
 - The meaning of task 3 and order 8 is not certain. The function name says that the fighter leaves his order slot.
-- That gm_FindBestCombatCell prefers places with many enemies is inferred from its name; the function was not read.
+- gm_FindBestCombatCell (RELOC, gm_FindBestCombatCell.c:42) walks the grid cells in a diamond around the thrower, skips empty cells (0) and border cells (0xd), and scores each with gm_ScorePositionBalance (RELOC): plus 70/d for every living enemy and minus 70/d for every living comrade other than the thrower within twice the search radius (d = distance to the cell). It returns the best cell, and reports success only when its score exceeds 5, so a throw that would hit friends as much as foes is not made.
 - The test at line 30 is wide: a fighter without a character object also passes it and would be read through a null pointer at line 40.

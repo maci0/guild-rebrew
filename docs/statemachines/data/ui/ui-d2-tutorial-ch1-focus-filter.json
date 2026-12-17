@@ -36,17 +36,17 @@
     {
       "id": "ev10-open",
       "label": "event 0xa, arg 0",
-      "doc": "Tutorial event 0xa with third value 0. The exact game action is not named in the code; it pairs with the close event."
+      "doc": "Tutorial event 0xa with third value 0: the player ranking dialog (d2_RunPlayerRankingDialog, forms panel\\pcompare8 and panel\\pcompare4plus6) opens (GOLDTL 0x005d4753)."
     },
     {
       "id": "ev10-close",
       "label": "event 0xa, arg 1",
-      "doc": "Tutorial event 0xa with third value 1."
+      "doc": "Tutorial event 0xa with third value 1: the player ranking dialog closes (GOLDTL 0x005d4a01)."
     },
     {
       "id": "ev7",
       "label": "event 7",
-      "doc": "Tutorial event 7 with a record pointer. Fired while the opened view is active."
+      "doc": "Tutorial event 7 with the entity slot of a person: d2_ShowPersonTooltip raises it after drawing the person's skill bars (GOLDTL 0x0059189f)."
     }
   ],
   "initial": "waiting",
@@ -121,6 +121,6 @@
   ],
   "notes": [
     "The filter compares d2_TutorialState[1] (the resume state) and writes both state words plus the timer state[3].",
-    "Event ids 0xa and 7 are raised by callers that were not traced, so their game meaning is unknown."
+    "All 60 GOLDTL calls to d2_DispatchTutorialInput (0x0057e880) were listed. Event 0xa is raised only by d2_RunPlayerRankingDialog (RELOC): (0xa, 0, 0, 0) at 0x005d4753 when it opens and (0xa, 0, 1, 0) at 0x005d4a01 when it closes. Event 7 is raised only by d2_ShowPersonTooltip (RELOC) at 0x0059189f with the person's entity slot. In GOLD the same events come from d2_RunCompareDialog and d2_CreatePersonTooltip."
   ]
 }

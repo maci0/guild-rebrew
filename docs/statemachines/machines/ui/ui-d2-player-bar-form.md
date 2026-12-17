@@ -69,5 +69,5 @@ stateDiagram-v2
 ## Notes
 
 - Both functions are RELOC in GOLDTL and GOLDDETL. d2_RestoreHudAfterDialog is also RELOC in GOLD (0x00525480). d2_InitPlayerBar has no GOLD row.
-- The meaning of the filter mode argument (0 or 1, stored in d2_PlayerBarEntityFilterMode) was not traced. d2_ShowTrainingDialog passes 1, the other callers pass 0.
+- d2_PlayerBarEntityFilterMode selects which workers of the building d2_UpdateBuildingWorkerSlots lists (GOLDTL 0x005299b7..0x00529a17, read natively). Mode 0 lists workers whose kind byte (entity +0x165) equals one of the two worker kinds of the building prototype (+0x22f, +0x230). Mode 1, passed only by d2_ShowTrainingDialog, lists workers whose kind gm_MapEntityToCategorySlot maps to slot 10, 11 or 12 (kinds 19-20, 1-2, 15-16). Both modes skip workers whose byte +0x164 is set; the other callers pass 0.
 - The slots are filled by other code after the form exists; that code is not covered by this machine.

@@ -4,7 +4,7 @@ Generated from [`data/cutscenes/cut-toby-cutscene.json`](../../data/cutscenes/cu
 
 [Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md)
 
-Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. It looks like a developer test scene.
+Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. No code path creates a type 0 entry, so it is a leftover developer test scene.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-toby-cutscene)
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 ## Notes
 
 - The registration in he_consolidated.c:58 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.
-- Who Toby is and whether the scene is reachable in a normal game is unknown.
+- The scene is not reachable in GOLDTL. Cutscene entries are created only from packets sent through cm_EnqueueStagedPacket (0x004c5980; cm_RequestCreateCutscene 0x004c59b0 has no caller). All 21 call sites were read and every one sets a nonzero type at +8: 1 (main_RunGameLoop), 2 (he_RunAction0x2c), 3 (raids, attacks, patrols, d2_BroadcastCutscene0xa2), 4 (duel, debug hotkey 0x00535f02), 5 (executions, Prozess punishment), 6 (courtship 0x0054d5ed, debug hotkey 0x00536416), 7 (births), 8 (character death), 0xa (Pacht), and 4 to 0xa from d2_RunTheatreCutscenePicker. Type 0 could only come back from a savegame entry. Who Toby is cannot be read from the code: the only trace is the scene file name cutscene_toby.ed3.

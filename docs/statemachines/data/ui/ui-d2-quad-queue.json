@@ -1,0 +1,228 @@
+{
+  "id": "ui-d2-quad-queue",
+  "title": "2D textured quad queue",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "In hardware drawing mode the 2D interface queues clipped textured quads in d2_QueuedQuads (at most 0x400) and draws them in one batch. d2_QueueClippedTexturedQuad appends a quad with a depth taken from d2_DrawDepthIndex, so later quads lie in front; d2_FlushQueuedQuads copies the queue from a start index into the vertex buffer, draws runs that share a texture and cuts the queue back to that index. d2_ResetDrawState sets the depth counter back to 0.",
+  "stateVar": "d2_QueuedQuadCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_BuildQuadVertices.c",
+      "function": "d2_QueueClippedTexturedQuad",
+      "module": "GOLDTL",
+      "va": "0x0047c1f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c",
+      "function": "d2_FlushQueuedQuads",
+      "module": "GOLDTL",
+      "va": "0x0047c560",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ResetDrawState.c",
+      "function": "d2_ResetDrawState",
+      "module": "GOLDTL",
+      "va": "0x0047cdf0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1024,
+      "doc": "d2_QueuedQuadCount: quads waiting to be drawn."
+    },
+    {
+      "name": "depth",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_DrawDepthIndex: draw order counter; quad z is 1.0 - depth * 0.001."
+    },
+    {
+      "name": "visible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The quad overlaps the current clip rectangle."
+    },
+    {
+      "name": "lock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The vertex buffer Lock call succeeds."
+    },
+    {
+      "name": "idx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Start index passed to d2_FlushQueuedQuads; quads before it stay queued."
+    }
+  ],
+  "events": [
+    {
+      "id": "queue",
+      "label": "d2_QueueClippedTexturedQuad()",
+      "doc": "An interface image is drawn in hardware mode."
+    },
+    {
+      "id": "flush",
+      "label": "d2_FlushQueuedQuads(idx, target, surface)",
+      "doc": "The queued images are drawn, to the screen or to a render target surface."
+    },
+    {
+      "id": "reset",
+      "label": "d2_ResetDrawState()",
+      "doc": "Start of a new 2D frame."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "0 empty",
+      "value": "0",
+      "doc": "No quad waits."
+    },
+    {
+      "id": "queued",
+      "label": "quads queued",
+      "doc": "Some interface images wait to be drawn."
+    },
+    {
+      "id": "full",
+      "label": "0x400 full",
+      "value": "1024",
+      "doc": "The queue is full; further images of this frame are dropped until a flush."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "queued",
+      "event": "queue",
+      "guard": "visible",
+      "actions": [
+        "count++",
+        "depth++"
+      ],
+      "calls": [
+        "d2_BuildQuadVertices",
+        "d2_SetQuadVertexColor"
+      ],
+      "src": "d2_BuildQuadVertices.c:141",
+      "doc": "The clipped image becomes the first queued quad, tinted 200,200,200."
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "queue",
+      "guard": "visible && count < 1023",
+      "actions": [
+        "count++",
+        "depth++"
+      ],
+      "src": "d2_BuildQuadVertices.c:141",
+      "doc": "Another image is queued in front of the earlier ones."
+    },
+    {
+      "from": "queued",
+      "to": "full",
+      "event": "queue",
+      "guard": "visible && count == 1023",
+      "actions": [
+        "count++",
+        "depth++"
+      ],
+      "src": "d2_BuildQuadVertices.c:141",
+      "doc": "The 1024th image fills the queue."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "queue",
+      "guard": "!visible",
+      "src": "d2_BuildQuadVertices.c:98",
+      "doc": "An image outside the clip rectangle is not queued."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "queue",
+      "src": "d2_BuildQuadVertices.c:94",
+      "doc": "The image is dropped because the queue is full."
+    },
+    {
+      "from": "queued",
+      "to": "empty",
+      "event": "flush",
+      "guard": "lock_ok && idx == 0",
+      "actions": [
+        "count = 0"
+      ],
+      "calls": [
+        "d2_BindQuadVertexBuffer",
+        "IDirect3DDevice8::DrawPrimitive",
+        "d2_ResetQuadDeviceState"
+      ],
+      "src": "0x0047c76c",
+      "doc": "All queued images are drawn in runs that share a texture and the queue is emptied."
+    },
+    {
+      "from": "full",
+      "to": "empty",
+      "event": "flush",
+      "guard": "lock_ok && idx == 0",
+      "actions": [
+        "count = 0"
+      ],
+      "src": "0x0047c76c",
+      "doc": "A full queue is drawn and emptied."
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "flush",
+      "guard": "lock_ok && idx > 0",
+      "actions": [
+        "count = idx"
+      ],
+      "src": "0x0047c76c",
+      "doc": "Only the quads from idx on are drawn and removed; the earlier ones stay queued."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "flush",
+      "guard": "!lock_ok",
+      "src": "0x0047c5a1",
+      "doc": "The vertex buffer cannot be locked, so nothing is drawn and the queue keeps its quads."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "reset",
+      "actions": [
+        "depth = 0"
+      ],
+      "calls": [
+        "d2_ResetQuadDeviceState"
+      ],
+      "src": "d2_ResetDrawState.c:10",
+      "doc": "A new frame starts its draw order at the back again."
+    }
+  ],
+  "notes": [
+    "d2_FlushQueuedQuads is NEAR_MATCHING. Native code was checked for the count read at 0x0047c579, the early return without reset when Lock fails (0x0047c5a1), the store of idx into d2_QueuedQuadCount (0x00772604) at 0x0047c76c and the d2_ResetQuadDeviceState call at 0x0047c794."
+  ]
+}

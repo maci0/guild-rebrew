@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](action-zigeuner-event-dispatch.md): Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly.
+- [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](action-zigeuner-event-dispatch.md): Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc "You have been cursed!" to the target, or 0x41dd "A curse falls back on you! The spirits are enraged because you cannot pay the tribute ..." when actor and target are the same (he_ChargeOrCurseZigeuner.c:40 passes the payer as both).
 
 ## Notes
 

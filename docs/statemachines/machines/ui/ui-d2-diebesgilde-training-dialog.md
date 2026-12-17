@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 
 ## Sources
 

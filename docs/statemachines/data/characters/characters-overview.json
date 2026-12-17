@@ -29,6 +29,13 @@
       "basis": "source"
     },
     {
+      "function": "ch_Create",
+      "file": "src/Develop/Units/m_alloc/ch_Create.c",
+      "module": "GOLDTL",
+      "va": "0x00403200",
+      "basis": "source"
+    },
+    {
       "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
       "function": "rd_ConnectBuildingToSupermap",
       "module": "GOLDTL",
@@ -48,6 +55,13 @@
       "module": "GOLDTL",
       "va": "0x0053b090",
       "basis": "source"
+    },
+    {
+      "function": "gm_SelectEntityHeadSet",
+      "file": "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c",
+      "module": "GOLDTL",
+      "va": "0x004fda30",
+      "basis": "native"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c",
@@ -96,6 +110,11 @@
       "doc": "A flag of a character is set or cleared: Character flag word (+0x8c)."
     },
     {
+      "id": "to-ch-character-slot-lifecycle",
+      "label": "Character slot table",
+      "doc": "A figure is created, loaded from a savegame or removed: Character slot table (ch_CharacterSlots)."
+    },
+    {
       "id": "to-ch-update-frame",
       "label": "Character update pass",
       "doc": "The frame loop updates all characters: Character update pass (ch_Update)."
@@ -114,6 +133,11 @@
       "id": "to-ch-create-at-scene-object",
       "label": "Create character at scene object",
       "doc": "A scene places a person at a named spot: Create character at scene object."
+    },
+    {
+      "id": "to-gm-portrait-scratch-ring",
+      "label": "Custom portrait head set ring",
+      "doc": "A character with a portrait of its own is shown: Custom portrait head set ring."
     },
     {
       "id": "to-ch-held-object-attachment",
@@ -167,6 +191,12 @@
       "machine": "ch-character-flags"
     },
     {
+      "id": "ch-character-slot-lifecycle",
+      "label": "Character slot table",
+      "doc": "ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects.",
+      "machine": "ch-character-slot-lifecycle"
+    },
+    {
       "id": "ch-update-frame",
       "label": "Character update pass",
       "doc": "One ch_Update call per game frame. It stamps the update time, refreshes the path grid backups when the active scene changed, then walks all 768 character slots and runs the animation, action, attachment, low poly and idle steps for each used slot.",
@@ -189,6 +219,12 @@
       "label": "Create character at scene object",
       "doc": "ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turns it to the object's heading, places it on the ground and initializes its walk fields.",
       "machine": "ch-create-at-scene-object"
+    },
+    {
+      "id": "gm-portrait-scratch-ring",
+      "label": "Custom portrait head set ring",
+      "doc": "Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) get a head set built on the fly. gm_SelectEntityHeadSet keeps eight scratch head sets and a cursor; each request advances the cursor modulo 8 and overwrites that entry with the name and four copies of the portrait id minus 0x639, so up to eight such head sets are valid at the same time.",
+      "machine": "gm-portrait-scratch-ring"
     },
     {
       "id": "ch-held-object-attachment",
@@ -254,6 +290,18 @@
     },
     {
       "from": "idle",
+      "to": "ch-character-slot-lifecycle",
+      "event": "to-ch-character-slot-lifecycle",
+      "doc": "A figure is created, loaded from a savegame or removed."
+    },
+    {
+      "from": "ch-character-slot-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Character slot table has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "ch-update-frame",
       "event": "to-ch-update-frame",
       "doc": "The frame loop updates all characters."
@@ -299,6 +347,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Create character at scene object has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "gm-portrait-scratch-ring",
+      "event": "to-gm-portrait-scratch-ring",
+      "doc": "A character with a portrait of its own is shown."
+    },
+    {
+      "from": "gm-portrait-scratch-ring",
+      "to": "idle",
+      "event": "done",
+      "doc": "Custom portrait head set ring has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

@@ -105,26 +105,27 @@ game logic as state diagrams you can run. To find a machine:
 
 On a machine page, set inputs and fire events under Simulate. Copy link shares
 the current state. Check the notes before relying on a machine: the
-[coverage](docs/statemachines/coverage.md) percentage counts ruled candidates,
-not verified steps. [Open questions](docs/statemachines/open-questions.md) lists
+[coverage](docs/statemachines/coverage.md) percentage counts files with a
+ruling, not verified steps. [Open questions](docs/statemachines/open-questions.md) lists
 unverified parts and places where the C source differs from the native code.
 
 When a source change alters game logic, update the machine in
-`docs/statemachines/data/` and, for a new candidate file, its ruling in
+`docs/statemachines/data/` and, for a new C file, add its ruling in
 `docs/statemachines/coverage/` ([authoring guide](docs/statemachines/AUTHORING.md)).
 Then, with [Bun](https://bun.sh/) installed:
 
 ```sh
 cd tools/fsm-atlas
 bun install --frozen-lockfile
-bun run check    # validate definitions and list unruled candidates
+bun run check    # validate definitions and list files without a ruling
 bun run build    # regenerate Markdown, SVGs, coverage and dist/
 python3 -m http.server -d dist    # preview the site
 ```
 
 Commit the changed definitions with the regenerated files. A push to `main`
 publishes the site. The workflow fails, and the live site stays unchanged, while
-a definition is invalid or a candidate has no ruling.
+a definition is invalid or a likely state machine file (one with a `switch`, a
+state-like write or a step-like name) has no ruling.
 
 <a id="project-map"></a>
 

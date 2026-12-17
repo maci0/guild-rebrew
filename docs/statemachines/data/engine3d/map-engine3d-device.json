@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Display device and options: the 8 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.",
+  "summary": "Display device and options: the 11 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.",
   "sources": [
     {
       "file": "src/Develop/Units/d3/d3_Init.c",
@@ -60,11 +60,32 @@
       "basis": "source"
     },
     {
+      "function": "d3_SetHardwareRendering",
+      "file": "src/Develop/Units/d3/d3_SetHardwareRendering.c",
+      "module": "GOLD",
+      "va": "0x0043bb70",
+      "basis": "source"
+    },
+    {
+      "function": "d3d_ApplyRenderOptions",
+      "file": "src/Develop/Units/d3/d3d_DrawTriangleList.c",
+      "module": "GOLD",
+      "va": "0x00436560",
+      "basis": "native"
+    },
+    {
       "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
       "function": "d3_ApplyLobbySceneUpdate",
       "module": "GOLDTL",
       "va": "0x004ce430",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetFogEnabled",
+      "file": "src/Develop/Units/d3/d3_viewport_fog.c",
+      "module": "GOLDTL",
+      "va": "0x00436f70",
       "basis": "source"
     }
   ],
@@ -106,9 +127,24 @@
       "doc": "The display device or a graphics option changes: Display mode teardown (Gold)."
     },
     {
+      "id": "to-d3-gold-hardware-rendering",
+      "label": "Gold hardware rendering switch",
+      "doc": "The display device or a graphics option changes: Gold hardware rendering switch."
+    },
+    {
+      "id": "to-d3d-gold-render-options",
+      "label": "Gold render option cache",
+      "doc": "The display device or a graphics option changes: Gold render option cache."
+    },
+    {
       "id": "to-d3-lobby-scene-update",
       "label": "Lobby scene table updates",
       "doc": "The display device or a graphics option changes: Lobby scene table updates."
+    },
+    {
+      "id": "to-d3-wbuffer-mode",
+      "label": "W-buffer depth mode switch",
+      "doc": "The display device or a graphics option changes: W-buffer depth mode switch."
     },
     {
       "id": "done",
@@ -166,10 +202,28 @@
       "machine": "dd-display-mode-release"
     },
     {
+      "id": "d3-gold-hardware-rendering",
+      "label": "Gold hardware rendering switch",
+      "doc": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (g_63345c) and the caller asks for it.",
+      "machine": "d3-gold-hardware-rendering"
+    },
+    {
+      "id": "d3d-gold-render-options",
+      "label": "Gold render option cache",
+      "doc": "Gold only. d3d_ApplyRenderOptions sends a 12 byte render option block (option bits, filter or blend word at +4, mip level at +8) to the Direct3D device.",
+      "machine": "d3d-gold-render-options"
+    },
+    {
       "id": "d3-lobby-scene-update",
       "label": "Lobby scene table updates",
       "doc": "Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.",
       "machine": "d3-lobby-scene-update"
+    },
+    {
+      "id": "d3-wbuffer-mode",
+      "label": "W-buffer depth mode switch",
+      "doc": "Remembers whether render state 7 (depth buffering) is set to W-buffer (2) or plain Z-buffer (1). The setter only talks to the device when one exists, the rasteriser reports W-buffer support and the requested value differs from the remembered one.",
+      "machine": "d3-wbuffer-mode"
     }
   ],
   "transitions": [
@@ -259,6 +313,30 @@
     },
     {
       "from": "idle",
+      "to": "d3-gold-hardware-rendering",
+      "event": "to-d3-gold-hardware-rendering",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-gold-hardware-rendering",
+      "to": "idle",
+      "event": "done",
+      "doc": "Gold hardware rendering switch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3d-gold-render-options",
+      "event": "to-d3d-gold-render-options",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3d-gold-render-options",
+      "to": "idle",
+      "event": "done",
+      "doc": "Gold render option cache has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "d3-lobby-scene-update",
       "event": "to-d3-lobby-scene-update",
       "doc": "The display device or a graphics option changes."
@@ -268,6 +346,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Lobby scene table updates has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-wbuffer-mode",
+      "event": "to-d3-wbuffer-mode",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-wbuffer-mode",
+      "to": "idle",
+      "event": "done",
+      "doc": "W-buffer depth mode switch has finished its step and control returns to the caller."
     }
   ],
   "notes": [

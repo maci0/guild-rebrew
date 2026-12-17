@@ -60,12 +60,12 @@ stateDiagram-v2
 | Auto resolved |  | final | Spoils are applied: a winning aggressor takes over and sells the building's assets (building attack) or plunders the carts in full (cart raid). An ambush (flag 4) has no spoils. |  |
 | Load arena |  | normal | The battle scenario, sounds, fighters and carts are loaded. | [Battle arena setup](cut-battle-arena-setup.md) |
 | Intro flight |  | normal | Battle music starts and the camera flies over the arena. | [Combat intro flight and battle music](cut-gfx-combat-intro.md) |
-| Start dialog |  | normal | The players are asked whether they really fight; a raided cart owner may offer goods instead. | [Combat start dialog and ransom offer](cut-combat-start-dialog.md) |
+| Start dialog |  | normal | The players are asked whether they really fight; a raided cart owner may offer goods instead. | [Combat start dialog and escape offer](cut-combat-start-dialog.md) |
 | Turn round 1 (handshake) |  | normal | First pass over all participants. With turn counter 0 the per-player handler only records whether the fight is still on. | [Turn round of a cutscene](cut-combat-turn-round.md) |
 | Turn round 2 (battle) |  | normal | Second pass. The per-player handler now runs the real-time tactical battle. | [Battle screen loop](cut-combat-tactical-loop.md) |
 | Pick ending |  | choice | Decides which ending the players see. |  |
 | End cutscene and outro |  | normal | Floating damage texts are removed, the result screen is shown and the camera flies out. |  |
-| Plunder message |  | normal | A human aggressor reads how much the bought-off raid brought in. |  |
+| Plunder message |  | normal | A human aggressor reads that the carts escaped but left goods behind, and what those goods were worth. |  |
 | Clean up |  | final | The arena, units and sound banks are released. |  |
 
 ## Transitions
@@ -83,7 +83,7 @@ stateDiagram-v2
 | 8 | Turn round 1 (handshake) | advance |  | Pick ending | The fight was already ended; the battle round is skipped. |  |  | `cut_RunCombatCutscene.c:170` |
 | 9 | Turn round 2 (battle) | advance |  | Pick ending | The battle is over. |  |  | `cut_RunCombatCutscene.c:173` |
 | 10 | Pick ending | automatic | `!resolved` | End cutscene and outro | A battle was fought to the end. |  | `d2_DestroyElement` `d2_ShowCombatEndCutscene` `cut_RunCombatFlightOutro` | `cut_RunCombatCutscene.c:173` |
-| 11 | Pick ending | automatic | `plundered != 0 && raider_is_human` | Plunder message | The victim paid off a human aggressor. Text 0x1144 or 0x1145 names the amount (0x1145 when a query for object type 0x116 in the victim's building succeeds), 0x1146 is used when nothing was gained. |  | `d2_ShowMessageBox` | `cut_RunCombatCutscene.c:185` |
+| 11 | Pick ending | automatic | `plundered != 0 && raider_is_human` | Plunder message | The raided carts dropped goods and escaped. Text 0x1144 "The transport has escaped!" says the robbers sold the dropped goods at the market for 50% of their value, because the robbers' home building (cutscene +0x10c, named in the start dialog as where they come from) has no Storage Area (object 0x116); 0x1145 says the goods went to the storeroom. Both show the amount. A negative amount shows 0x1146 "The transport is yours!", which says the drivers failed to escape and a fight follows. |  | `d2_ShowMessageBox` | `cut_RunCombatCutscene.c:185` |
 | 12 | Pick ending | automatic |  | Clean up | Ended in the dialog with nothing to report. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene.c:204` |
 | 13 | End cutscene and outro | advance |  | Clean up | The ambient battle track is stopped, the outro script cutscenes\kampf\Kampf_outro_flug.esc is played and the scene is torn down. | `outcome = 3` | `msx_StopAmbientTrack` `evt_RunScript` `cut_CleanupCombatScene` | `cut_RunCombatFlightOutro.c:18` |
 | 14 | Plunder message | advance |  | Clean up | The message box is closed. | `outcome = 4` | `cut_CleanupCombatScene` | `cut_RunCombatCutscene.c:204` |
@@ -120,8 +120,9 @@ stateDiagram-v2
 
 - [Battle arena setup](cut-battle-arena-setup.md): Builds the battlefield for a shown fight: picks the scenario scene from the fight type and the target building, clears all per-battle tables, loads weapon sounds and the voice sets of both sides, spawns the fighters, puts the raided carts and their goods on the map and blocks the map border.
 - [Battle screen loop](cut-combat-tactical-loop.md): Runs the real-time part of a fight on the battle map. Every frame it updates the battle picture, lets computer-led parties give new orders about every 420 timer ticks, and on the hosting machine moves the fighters and looks for a winner. In single player games the space bar stops the fight.
+- [Combat gear wear](combat-gear-wear.md): A fighter's weapons wear out over battles. Attacking sets the fought bit 0x20000000 in +0x1c8. When the combat ends, gm_CheckCombatGearWear rolls 0..9 against the wear counter byte +0x1c5: below it the weapons break and are removed and the counter returns to 0; otherwise the counter rises by one and the fought bit is cleared.
 - [Combat intro flight and battle music](cut-gfx-combat-intro.md): Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.
-- [Combat start dialog and ransom offer](cut-combat-start-dialog.md): The form cutscenes\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then hand over 10, 50 or 90 percent of the goods instead of fighting; the aggressor accepts by a dice roll. A computer victim decides by dice.
+- [Combat start dialog and escape offer](cut-combat-start-dialog.md): The form cutscenes\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then leave 10, 50 or 90 percent of the goods behind to escape instead of fighting; a dice roll decides whether the escape works. A computer victim decides by dice.
 - [Give up, attack or flee (turn-based party AI)](cut-combat-team-ai.md): Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit.
 - [Waiting for battle effects](cut-combat-busy-loops.md): Two small waiting loops for a battle. One runs until all movements, bombs and mines have finished. The other runs for a fixed time and can be ended with a right click.
 
@@ -130,5 +131,5 @@ stateDiagram-v2
 - Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).
 - GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.
 - In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene.c:243). The function is RELOC in GOLDTL, so this is the shipped behavior.
-- The outro script name and the exact text of ids 0x1144 to 0x1146 were not read from the string tables.
+- The outro script name cutscenes\kampf\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog.c:349) leaves cut_CombatResolved clear, so no path to 0x1146 was found.
 - cut_NotifyCombatCutscene (the type 3 check callback that mails both parties, NEAR_MATCHING in GOLDTL) is not modelled here.

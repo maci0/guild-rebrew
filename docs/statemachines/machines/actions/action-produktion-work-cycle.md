@@ -69,7 +69,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `cmd_status` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus(+0xc4) when +0xc4 is not -1. |
 | `household_found` | input | bool | 1 |  | Failed-command path: some entity slot has this record as assigned action (+0x17c). |
-| `owner_flag` | input | bool | 0 |  | Failed-command path: the building owner exists and bit 0 of its +0x1b4 byte is set. |
+| `owner_flag` | input | bool | 0 |  | Failed-command path: the building owner exists and bit 0 of its +0x1b4 byte is set (see character-script-flag). |
 | `fail_reason_8` | input | bool | 1 |  | Failed-command path: byte f1 of cm_CommandStatusQueue[+0xc4] equals 8. |
 | `store_problem` | input | int | 0 | 0 = none, 1 = 0x1bb3 slot check failed, entry exists, 2 = 0x1bb4 slot check failed, no entry, 3 = 0x1bb2 ingredient shortage | Store check for the product +0xac. 1: a product entry exists and gm_eval_SlotVoll(store, product, 1) returns 0 (text 0x1bb3, picture _NACHRICHTEN_HS_04). 2: no product entry and gm_eval_SlotVoll returns 0 (text 0x1bb4, _NACHRICHTEN_HS_05). 3: one of the up to 4 recipe ingredients is missing or below the needed amount (text 0x1bb2, a ROHSTOFFMANGEL picture chosen by building type). |
 | `owner_is_player` | input | bool | 1 |  | The building's house entity has type 6 or 7; only then is the message box shown. |
@@ -90,5 +90,5 @@ stateDiagram-v2
 
 - he_RunProduktion is NEAR_MATCHING in all three client editions (3816 bytes), so states, state writes and guards were confirmed in the GOLDTL native code: dispatch at 0x5718d3 (action_state + 2, jump table at 0x572744 with 5 entries for -2..2). The C body in he_RunProduktion.c agrees with the control flow that was checked.
 - A finished command (status 1) leaves its id in +0xc4. The id is replaced by the next ProdObjekt command; until then it suppresses the SellObjekt call at 0x572581.
-- gm_eval_SlotVoll's return convention is taken from use only: 0 leads to the two storage messages. The German texts 0x1bb2 to 0x1bb4 were not read.
+- gm_eval_SlotVoll(store, item, requested) (RELOC, GOLDTL 0x0050e000, spiel.c) returns how many of the requested units fit: with an existing entry min(requested, slot capacity - held), without one 0 when the store already holds as many stacks as its slot limit (+0x1c, or +0x1d for the other goods class of store type 0x2a), else min(capacity, requested); 0 also when the store is in no building. With requested 1, 0 therefore means a full entry (text 0x1bb3, English: "Your storeroom is full! ... the storage slot for the following goods is exhausted") or no free slot (0x1bb4: "Your storeroom is full! ... there is no room for storing the following goods"). 0x1bb2 reads "Raw materials lacking! There are not enough raw materials ... for the production of the following goods".
 - The failed-command path checks only the two slot conditions, not the ingredients; a failure with store_problem 3 reaches the reason-8 branch.

@@ -49,7 +49,7 @@ stateDiagram-v2
 | 1 | 1 Open | claim | `linked` | Claimed by a trial | A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it. | `ret = 1` |  | `cm_UpdateStraftatState.c:33` |
 | 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState.c:32` |
 | 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState.c:45` |
-| 4 | 1 Open | remove | `count > 1 && !force` | 1 Open | The same crime was recorded several times. One instance is forgiven and the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat.c:37` |
+| 4 | 1 Open | remove | `count > 1 && !force` | 1 Open | A round has ended and the crime is not yet old enough to expire. Its remaining lifetime drops by one and the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat.c:37` |
 | 5 | 1 Open | remove |  | 0 Free slot | The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` `he_NotifyStraftatExpired` | `gs_RemoveStraftat.c:59` |
 | 6 | Claimed by a trial | remove | `!force` | Claimed by a trial | A crime that is being tried cannot be removed in the normal way. | `ret = 1` |  | `gs_RemoveStraftat.c:40` |
 | 7 | Claimed by a trial | remove |  | 0 Free slot | The crime is removed by force although a trial claimed it, because the trial no longer exists. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` | `gs_RemoveStraftat.c:59` |
@@ -73,7 +73,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `force` | input | bool | 0 |  | Second argument of the remove command. |
 | `linked` | input | bool | 1 |  | An evidence link owned by the claiming actor names this record and the record's target matches. |
-| `count` | internal | int | 1 | 0.. | Record field 'count' at +0x1a. |
+| `count` | internal | int | 12 | 0.. | Record field 'count' at +0x1a: the number of round end prunes an open crime survives. A new record takes initial_count of its law entry: 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3, 0 for the rest. |
 | `ret` | output | int | 0 |  | Result of gs_RemoveStraftat, or the number of records changed. |
 
 ## Sources
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 - cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat.c:8-19).
 - cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState.c:11-13).
-- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count of a new record comes from the packet and was not traced; the simulator starts it at 1.
+- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_SubmitCrimeReport) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate.c:197 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
 - cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
 - On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:5934-5938).
 - Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:44-58).

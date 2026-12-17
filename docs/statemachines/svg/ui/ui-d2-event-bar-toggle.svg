@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1002 368" width="1002" height="368" role="img" aria-labelledby="t d" data-machine="ui-d2-event-bar-toggle" data-body="0 74 1002 294">
+<title id="t">Event bar expand toggle</title><desc id="d">The town HUD shows the action popup icons in a bar at the bottom right. With more than three icons a toggle button appears that expands the bar to the left so every icon is visible. d2_RefreshTownView keeps the expanded flag, relays the bar out when the icon count changes or the toggle is clicked, and draws an arrow sprite while expanded.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1002" height="368" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · ui · 2 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Event bar expand toggle</text>
+<line class="fa-rule" x1="24" y1="66" x2="485" y2="66"/><line class="fa-rule" x1="517" y1="66" x2="978" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="501.0" cy="66.0" r="7"/><circle cx="501.0" cy="66.0" r="2.4"/><line x1="508.0" y1="66.0" x2="511.0" y2="66.0"/><line x1="505.9" y1="70.9" x2="508.1" y2="73.1"/><line x1="501.0" y1="73.0" x2="501.0" y2="76.0"/><line x1="496.1" y1="70.9" x2="493.9" y2="73.1"/><line x1="494.0" y1="66.0" x2="491.0" y2="66.0"/><line x1="496.1" y1="61.1" x2="493.9" y2="58.9"/><line x1="501.0" y1="59.0" x2="501.0" y2="56.0"/><line x1="505.9" y1="61.1" x2="508.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M455.0,164.0 C455.0,164.0 467.8,193.0 583.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.0,164.0 C455.0,164.0 467.8,193.0 583.0,224.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M606.0,224.0 C606.0,193.0 606.0,168.3 606.0,143.5 C606.0,118.8 606.0,94.0 606.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M606.0,224.0 C606.0,193.0 606.0,168.3 606.0,143.5 C606.0,118.8 606.0,94.0 606.0,70.0"/>
+<rect class="fa-lbg" x="493.0" y="116.0" width="226" height="48" rx="4"/>
+<text class="fa-ev" x="606.0" y="130.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="606.0" y="144.0" text-anchor="middle">[selected &gt;= 0 &amp;&amp; toggle_clicked]</text>
+<text class="fa-ac" x="606.0" y="158.0" text-anchor="middle">/ last_count = count</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M633.0,70.0 C856.0,94.0 856.0,105.0 856.0,114.5 C856.0,124.0 856.0,132.0 856.0,140.0 C856.0,148.0 856.0,156.0 856.0,167.3 C856.0,178.5 856.0,193.0 630.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M633.0,70.0 C856.0,94.0 856.0,105.0 856.0,114.5 C856.0,124.0 856.0,132.0 856.0,140.0 C856.0,148.0 856.0,156.0 856.0,167.3 C856.0,178.5 856.0,193.0 630.0,224.0"/>
+<rect class="fa-lbg" x="733.0" y="116.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="855.5" y="130.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="855.5" y="144.0" text-anchor="middle">[selected &gt;= 0 &amp;&amp; count &gt; 3 &amp;&amp; tog…]</text>
+<text class="fa-ac" x="855.5" y="158.0" text-anchor="middle">/ last_count = count</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M578.0,70.0 C295.0,94.0 295.0,105.0 295.0,114.5 C295.0,124.0 295.0,132.0 295.0,140.0 C295.0,148.0 295.0,156.0 295.0,167.3 C295.0,178.5 295.0,193.0 559.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,70.0 C295.0,94.0 295.0,105.0 295.0,114.5 C295.0,124.0 295.0,132.0 295.0,140.0 C295.0,148.0 295.0,156.0 295.0,167.3 C295.0,178.5 295.0,193.0 559.0,224.0"/>
+<rect class="fa-lbg" x="172.0" y="116.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="294.5" y="130.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="294.5" y="144.0" text-anchor="middle">[selected &gt;= 0 &amp;&amp; count &lt;= 3 &amp;&amp; !t…]</text>
+<text class="fa-ac" x="294.5" y="158.0" text-anchor="middle">/ last_count = count</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M550.0,43.6 C540.0,43.6 537.0,45.8 537.0,48.0 C537.0,50.2 540.0,52.4 550.0,52.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M550.0,43.6 C540.0,43.6 537.0,45.8 537.0,48.0 C537.0,50.2 540.0,52.4 550.0,52.4"/>
+<rect class="fa-lbg" x="289.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="411.5" y="38.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="411.5" y="52.0" text-anchor="middle">[selected &gt;= 0 &amp;&amp; count &lt;= 3 &amp;&amp; to…]</text>
+<text class="fa-ac" x="411.5" y="66.0" text-anchor="middle">/ last_count = count</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M550.0,34.8 C275.0,34.8 272.0,41.4 272.0,48.0 C272.0,54.6 275.0,61.2 550.0,61.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M550.0,34.8 C275.0,34.8 272.0,41.4 272.0,48.0 C272.0,54.6 275.0,61.2 550.0,61.2"/>
+<rect class="fa-lbg" x="24.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="146.5" y="38.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="146.5" y="52.0" text-anchor="middle">[selected &gt;= 0 &amp;&amp; count &gt; 3 &amp;&amp; !to…]</text>
+<text class="fa-ac" x="146.5" y="66.0" text-anchor="middle">/ last_count = count</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M535.0,238.7 C525.0,238.7 522.0,242.3 522.0,246.0 C522.0,249.7 525.0,253.3 535.0,253.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M535.0,238.7 C525.0,238.7 522.0,242.3 522.0,246.0 C522.0,249.7 525.0,253.3 535.0,253.3"/>
+<rect class="fa-lbg" x="287.0" y="222.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="403.0" y="236.0" text-anchor="middle">refresh</text>
+<text class="fa-gd" x="403.0" y="250.0" text-anchor="middle">[selected &gt;= 0 &amp;&amp; !toggle_clicked]</text>
+<text class="fa-ac" x="403.0" y="264.0" text-anchor="middle">/ last_count = count</text>
+</g>
+<circle class="fa-dot" cx="455" cy="156" r="6"/>
+<g class="fa-state fa-initial" data-id="collapsed">
+<rect x="535" y="224" width="119" height="44" rx="22"/>
+<text x="594.5" y="251" text-anchor="middle">Collapsed</text>
+</g>
+<g class="fa-state" data-id="expanded">
+<rect x="550" y="26" width="111" height="44" rx="22"/>
+<text x="605.5" y="53" text-anchor="middle">Expanded</text>
+</g>
+</g></svg>

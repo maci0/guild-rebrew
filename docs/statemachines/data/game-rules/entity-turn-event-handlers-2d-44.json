@@ -191,7 +191,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(entity, 0x290) is nonzero. Only some handlers test it."
+      "doc": "gm_HasActiveSpecialObject(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it."
     },
     {
       "name": "cond",
@@ -242,147 +242,147 @@
     },
     {
       "id": "op-1c",
-      "label": "0x1c StenchFavorLoss",
+      "label": "0x1c Toilet water",
       "value": "0x1c",
       "kind": "choice",
       "doc": "Random event that needs: gm_FindEntityCandidatesInRange finds a person within range 0 to 100. Effect: Favor of the found person toward the entity drops by 2 * rand(8) + 4."
     },
     {
       "id": "op-2e",
-      "label": "0x2e Msg2eSendAction4a",
+      "label": "0x2e Journeyman applies",
       "value": "0x2e",
       "kind": "choice",
-      "doc": "Random event that needs: The entity owns a building of category 1 or 2, and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25. Effect: Sends action 0x4a (HE_RANDOM_GESELLE) for the chosen building with text id request.f4 + 0x12e7."
+      "doc": "Random event that needs: The entity owns a workshop or raw material site (category 1 or 2), and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25. Effect: Sends action 0x4a (HE_RANDOM_GESELLE) for the chosen building with text id request.f4 + 0x12e7."
     },
     {
       "id": "op-2f",
-      "label": "0x2f gm_BoostRandomBuildingLevel",
+      "label": "0x2f Master's talent improves",
       "value": "0x2f",
       "kind": "choice",
-      "doc": "Random event that needs: The entity owns a category 1 building, a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc. Effect: Raises skill 1 of that worker by rand(10) + 5, limited to 0xfc, and posts message 0x603."
+      "doc": "Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc. Effect: Raises skill 1 of that worker by rand(10) + 5, limited to 0xfc, and posts message 0x603."
     },
     {
       "id": "op-30",
-      "label": "0x30 Msg30DamageWorker",
+      "label": "0x30 Master's talent drops",
       "value": "0x30",
       "kind": "choice",
-      "doc": "Random event that needs: The entity owns a category 1 building, a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. Effect: Lowers skill 1 of that worker by min(value, rand(10) + 5) and posts message 0x603."
+      "doc": "Random event that needs: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0. Effect: Lowers skill 1 of that worker by min(value, rand(10) + 5) and posts message 0x603."
     },
     {
       "id": "op-32",
-      "label": "0x32 Msg32DeductGood",
+      "label": "0x32 Imperial patrol confiscates goods",
       "value": "0x32",
       "kind": "choice",
       "doc": "Random event that needs: gm_DeductRandomBuildingGood removes (rand(13) + 13) percent of a good and the building is found. Effect: Posts message 0x603 naming the building and the percentage."
     },
     {
       "id": "op-33",
-      "label": "0x33 Msg33DeductBuildingGood",
+      "label": "0x33 Goods spoiled",
       "value": "0x33",
       "kind": "choice",
       "doc": "Random event that needs: gm_DeductRandomBuildingGood removes (rand(15) + 5) percent of a good and the building is found. Effect: Shows a quick jump message box (0x603) that points at the building."
     },
     {
       "id": "op-34",
-      "label": "0x34 gm_NotifyEntityEventTarget",
+      "label": "0x34 Goods stolen",
       "value": "0x34",
       "kind": "choice",
       "doc": "Random event that needs: gm_DeductRandomBuildingGood removes (rand(0x14) + dbl_5_0) percent of a good and the building is found. Effect: Shows a quick jump message box (0x603) that points at the building."
     },
     {
       "id": "op-39",
-      "label": "0x39 Msg39DebitWealth",
+      "label": "0x39 Pickpocket caught",
       "value": "0x39",
       "kind": "choice",
       "doc": "Random event that needs: rand(0x100) is not above entity byte +0x82. Effect: Debits (rand(3) + dbl_1_0_alt) percent of gm_CalcPersonWealth from the entity."
     },
     {
       "id": "op-3a",
-      "label": "0x3a Msg3aBoostSkill",
+      "label": "0x3a Talent improves",
       "value": "0x3a",
       "kind": "choice",
       "doc": "Random event that needs: Skill byte +0x80 + rand(5) is below 0xfc. Effect: Raises that skill by min(0xfc - skill, rand(17) + 8)."
     },
     {
       "id": "op-3b",
-      "label": "0x3b Msg3bReduceSkill",
+      "label": "0x3b Talent drops",
       "value": "0x3b",
       "kind": "choice",
       "doc": "Random event that needs: Skill byte +0x80 + rand(5) is above 0. Effect: Lowers that skill by min(skill, rand(12) + 6)."
     },
     {
       "id": "op-3c",
-      "label": "0x3c MsgGrantPercentWealth",
+      "label": "0x3c Quack doctor's potion",
       "value": "0x3c",
       "kind": "choice",
-      "doc": "Random event that needs: affliction_flags is nonzero. Effect: Credits (rand(4) + 1) percent of gm_CalcPersonWealth to the entity."
+      "doc": "A quack doctor sells the entity a potion: it pays (rand(4) + 1) percent of gm_CalcPersonWealth. Needs affliction_flags nonzero."
     },
     {
       "id": "op-3d",
-      "label": "0x3d PostSpouseSeasonMsg",
+      "label": "0x3d Relaxing walk",
       "value": "0x3d",
       "kind": "choice",
       "doc": "Random event that needs: affliction_flags is nonzero. Effect: Posts message 0x603 with the season text id gm_GetSeasonFromDate + 0x4c."
     },
     {
       "id": "op-3e",
-      "label": "0x3e Msg3eGrantBonus",
+      "label": "0x3e Infected by a sick girl",
       "value": "0x3e",
       "kind": "choice",
-      "doc": "Random event that needs: gm_ApplyRandomEntityDefect succeeds. Effect: Credits gm_ConvertUnitsToAmount(rand(5) + 1) to the entity."
+      "doc": "The entity gives money to a sick girl and catches a disease (gm_ApplyRandomEntityDefect); it pays gm_ConvertUnitsToAmount(rand(5) + 1)."
     },
     {
       "id": "op-3f",
-      "label": "0x3f Msg3fCheckState",
+      "label": "0x3f Coming down with a disease",
       "value": "0x3f",
       "kind": "choice",
       "doc": "Random event that needs: gm_ApplyRandomAffliction succeeds. Effect: Posts message 0x603."
     },
     {
       "id": "op-40",
-      "label": "0x40 Msg40ConsumeSlotBit",
+      "label": "0x40 Healed by faith",
       "value": "0x40",
       "kind": "choice",
       "doc": "Random event that needs: gm_ConsumeRandomEntitySlotBit succeeds. Effect: Posts message 0x603."
     },
     {
       "id": "op-41",
-      "label": "0x41 Msg41ClearSickness",
+      "label": "0x41 Healed by an old lady",
       "value": "0x41",
       "kind": "choice",
       "doc": "Random event that needs: gm_ClearRandomSicknessBit succeeds. Effect: Posts message 0x603."
     },
     {
       "id": "op-42",
-      "label": "0x42 Msg42PostNews",
+      "label": "0x42 Socks instead of stockings",
       "value": "0x42",
       "kind": "choice",
       "doc": "Random event: Posts message 0x603 with text id request.f4 + 0x12e7."
     },
     {
       "id": "op-43",
-      "label": "0x43 Msg43PostNews",
+      "label": "0x43 Ribbons on the hat",
       "value": "0x43",
       "kind": "choice",
       "doc": "Random event: Posts message 0x603 with text id request.f4 + 0x12e7."
     },
     {
       "id": "op-44",
-      "label": "0x44 Msg44PostNews",
+      "label": "0x44 Cheese on toast",
       "value": "0x44",
       "kind": "choice",
       "doc": "Random event: Posts message 0x603 with text id request.f4 + 0x12e7."
     },
     {
       "id": "op-2d",
-      "label": "0x2d StaffRiot",
+      "label": "0x2d Staff riot",
       "value": "0x2d",
       "kind": "choice",
       "doc": "Staff riot event. The handler is empty, so the event has no effect and reports success."
     },
     {
       "id": "op-35",
-      "label": "0x35 ReturnUnsupported",
+      "label": "0x35 Employees add storage slots",
       "value": "0x35",
       "kind": "choice",
       "doc": "Unused event slot. The handler always declines with 0x400."
@@ -495,7 +495,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: The entity owns a building of category 1 or 2, and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25.",
+      "doc": "The event does not fit the situation and is declined. Required: The entity owns a workshop or raw material site (category 1 or 2), and in one randomly chosen such building at least 2 and fewer than slots_a + slots_b workers (entity type 0) live there, each with favor of at least rand(20) + 25.",
       "src": "gm_HandleMsg2eSendAction4a.c:63"
     },
     {
@@ -540,7 +540,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: The entity owns a category 1 building, a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc.",
+      "doc": "The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and slot_name byte 1 of that entity is below 0xfc.",
       "src": "gm_BoostRandomBuildingLevel.c:58"
     },
     {
@@ -595,7 +595,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit the situation and is declined. Required: The entity owns a category 1 building, a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0.",
+      "doc": "The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0.",
       "src": "gm_HandleMsg30DamageWorker.c:96"
     },
     {
@@ -819,7 +819,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Debits (rand(3) + dbl_1_0_alt) percent of gm_CalcPersonWealth from the entity.",
+      "doc": "The event takes effect and the player is told. The entity receives (rand(3) + 1) percent of its wealth, 1 to 3 percent, from nowhere: it is the destination and -1 the source of cm_RequestTransferCurrencyNoKill, and the handler has no test for the protective object 0x290.",
       "src": "gm_HandleMsg39DebitWealth.c:44"
     },
     {
@@ -960,7 +960,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Credits (rand(4) + 1) percent of gm_CalcPersonWealth to the entity.",
+      "doc": "The event takes effect and the player is told. The entity pays (rand(4) + 1) percent of gm_CalcPersonWealth for the potion: -1 is the destination and the entity the source of cm_RequestTransferCurrencyNoKill.",
       "src": "gm_HandleMsgGrantPercentWealth.c:10"
     },
     {
@@ -1059,7 +1059,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "returns": "0",
-      "doc": "The event takes effect and the player is told. Credits gm_ConvertUnitsToAmount(rand(5) + 1) to the entity.",
+      "doc": "The event takes effect and the player is told. The entity pays gm_ConvertUnitsToAmount(rand(5) + 1) to the sick girl: -1 is the destination and the entity the source of cm_RequestTransferCurrencyNoKill.",
       "src": "gm_HandleMsg3eGrantBonus.c:14"
     },
     {
@@ -1347,9 +1347,10 @@
   ],
   "notes": [
     "Routing transitions cite the handler table at GoldTL 0x006811b8. Every handler body is byte matched (RELOC or EXACT) in GoldTL.",
-    "All handlers format their text with id request.f4 + 0x12e7 and post it with message kind 0x603.",
+    "All handlers format their text with id request.f4 + 0x12e7, where f4 is the event number. The message kind is 0x603 unless a transition names another. The event names in the state labels were read from the game's text data (keys _ZF_PERS_*, 0x12e7 + event number).",
     "In handler 0x2e a worker with favor below the limit or a full building aborts with 0x400 before the count test; the machine folds these into cond.",
-    "In handler 0x39 the percentage base is the double dbl_1_0_alt, whose value was not read here.",
-    "gm_HandleMsg30DamageWorker, gm_HandleMsg33DeductBuildingGood, gm_HandleMsg39DebitWealth, gm_HandleMsg3eGrantBonus and gm_HandleMsg43PostNews, gm_HandleMsg44PostNews carry no GOLD address comment in their source file."
+    "In handler 0x39 the percentage base dbl_1_0_alt is the double 1.0 at GoldTL 0x006629c8 (fadd at 0x004bb281), so the amount is (rand(3) + 1) percent of gm_CalcPersonWealth.",
+    "gm_HandleMsg30DamageWorker, gm_HandleMsg33DeductBuildingGood, gm_HandleMsg39DebitWealth, gm_HandleMsg3eGrantBonus and gm_HandleMsg43PostNews, gm_HandleMsg44PostNews carry no GOLD address comment in their source file.",
+    "Building categories come from gm_GetBuildingTypeCategory (spiel.c:3352), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt)."
   ]
 }

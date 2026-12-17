@@ -222,6 +222,6 @@
   "notes": [
     "vfs_ReadStreamToken returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (vfs_ReadStreamToken.c:9 to vfs_ReadStreamToken.c:15).",
     "The same loop is in vfs_SeekFastChunkOffset.c:24 to vfs_SeekFastChunkOffset.c:43, with failure value -1.",
-    "The only caller found for vfs_OpenFastChunk is d3_LoadFastChunk (Units/m_alloc/d3_LoadFastChunk.c:57). The names of the other tags were not established."
+    "vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (Units/m_alloc/d3_LoadFastChunk.c:57). The tag bytes are the token ids of the binary chunk format; the generic reader d3_DispatchBinaryChunks (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown."
   ]
 }

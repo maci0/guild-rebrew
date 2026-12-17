@@ -98,7 +98,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "+0xac as float: progress collected by this action. he_StartGrabpflege sets 0. The 0.25 factor for roles 0x1b and 0x1c with bit 0 of +0x1b4 is not simulated."
+      "doc": "+0xac as float: progress collected by this action. he_StartGrabpflege sets 0. The 0.25 factor for roles 0x1b and 0x1c with bit 0 of +0x1b4 is not simulated (see character-script-flag)."
     },
     {
       "name": "booked",
@@ -112,7 +112,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Text 0x4126 was formatted for the house (quickjump message 0x5ec, sound _NACHRICHTEN_FRIEDHOF_02, shown when the house is a player and the building owner is absent or has bit 0 of +0x1b4 clear)."
+      "doc": "Text 0x4126 was formatted for the house (quickjump message 0x5ec, sound _NACHRICHTEN_FRIEDHOF_02, shown when the house is a player and the building owner is absent or has bit 0 of +0x1b4 clear) (see character-script-flag)."
     }
   ],
   "events": [

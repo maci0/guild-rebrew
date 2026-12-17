@@ -149,7 +149,7 @@
         "gs_ClearTargetStraftaten",
         "cm_RequestModifyHealth"
       ],
-      "doc": "The AI person apologises: crimes recorded against the person are cleared according to the points spent.",
+      "doc": "The AI person apologises: one active crime record (state 1) naming the person as target is removed per point spent, oldest slot first, and witnesses linked to a removed record are told it expired.",
       "src": "gm_HandleAbbitte.c:42"
     },
     {
@@ -176,7 +176,7 @@
         "gs_ClearTargetStraftaten",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The player confirms: the chosen points are spent, crimes recorded against the player are cleared and a message box reports the result.",
+      "doc": "The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed.",
       "src": "gm_HandleAbbitte.c:59"
     },
     {
@@ -208,6 +208,6 @@
   ],
   "notes": [
     "OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte.c:61).",
-    "How many Straftaten one point clears is decided inside gs_ClearTargetStraftaten, which was not read."
+    "gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten.c:40-66). It returns the count, which the player's message shows."
   ]
 }

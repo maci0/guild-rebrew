@@ -130,19 +130,19 @@
     {
       "id": "wait-role",
       "label": "Wait for role",
-      "doc": "The loading screen shows text 7352 with the player count. The client waits until the server's first start command sets a bit in nt_NetSyncFlags.",
+      "doc": "The loading screen shows text 7352 \"Waiting for the other players to connect...\" (formatted with the player count, which the English text does not print). The client waits until the server's first start command sets a bit in nt_NetSyncFlags.",
       "machine": "ls-net-sync-flags"
     },
     {
       "id": "upload",
       "label": "Upload savegame",
-      "doc": "Host only. Status text 7348. The start savegame (default <cities>/AUGSBURG.NET) is sent to the server.",
+      "doc": "Host only. Status text 7348 \"Sending town data...\". The start savegame (default <cities>/AUGSBURG.NET) is sent to the server.",
       "machine": "ls-send-game"
     },
     {
       "id": "download",
       "label": "Download and load",
-      "doc": "Status text 7349. ls_WaitAndLoadNetSave waits for the complete savegame from the server and loads the world from it."
+      "doc": "Status text 7349 \"Receiving town data...\". ls_WaitAndLoadNetSave waits for the complete savegame from the server and loads the world from it."
     },
     {
       "id": "screen",
@@ -177,12 +177,12 @@
     {
       "id": "sync-1",
       "label": "First sync",
-      "doc": "The host initializes city and trade state (status text 7350). Then all clients meet at a sync point."
+      "doc": "The host initializes city and trade state (status text 7350 \"Initialising town...\"). Then all clients meet at a sync point."
     },
     {
       "id": "sync-2",
       "label": "Local data and second sync",
-      "doc": "Status text 7351. Each client builds its local data (init_LocalData) and all clients meet at a second sync point."
+      "doc": "Status text 7351 \"Initialising local data...\". Each client builds its local data (init_LocalData) and all clients meet at a second sync point."
     },
     {
       "id": "host-market",
@@ -478,9 +478,9 @@
     }
   ],
   "notes": [
-    "Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). For GOLDTL (0x005145a0, SIZE_MISMATCH) the order of all calls and the sequence of conditional branches were compared in the disassembly and agree with the C body. Operand level details of GOLDTL (argument values of the calls) were not compared. GOLDDETL 0x004ff040 (SIZE_MISMATCH) was not disassembled.",
+    "Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both SIZE_MISMATCH with the same 1149 byte length, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.",
     "The server side of these waits: command 4 with payload 9 or 2 (server.c:418) sets the role bits, command 4 with payload 4 (server.c:646) sets the go bit. See server-main-thread-phases.",
     "System message meanings read in the client handler: 6 stores one byte in a global (command.c:5728), 9 stores the mission index byte and a dword (command.c:5741). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame.c:124).",
-    "Status text ids 7348 to 7352 index txt_TextEntries. Their wording was not read."
+    "Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown."
   ]
 }

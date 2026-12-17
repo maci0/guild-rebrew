@@ -105,7 +105,7 @@
     {
       "id": "visit",
       "label": "Visit slots",
-      "doc": "The scheduler walks the slots from the cursor. Each used slot gets its Meister objects repaired, possibly a decision turn, and possibly a money correction.",
+      "doc": "The scheduler walks the slots from the cursor. Each used slot gets its Meister objects repaired, possibly a decision turn, and possibly a step of wound healing.",
       "kind": "choice",
       "machine": "ai-entity-turn"
     }
@@ -122,27 +122,27 @@
         "gm_GetElapsedMinutes"
       ],
       "doc": "A game tick arrives. The difficulty factors are refreshed from gm_DifficultyLevel on every call.",
-      "src": "ai_StepEntityTurns.c:165"
+      "src": "ai_StepEntityTurns.c:60"
     },
     {
       "from": "gate",
       "to": "waiting",
       "guard": "minutes <= 0 || hour > 0x16 || hour < 6",
       "doc": "No game time has passed, or it is night: nobody takes a turn.",
-      "src": "ai_StepEntityTurns.c:182"
+      "src": "ai_StepEntityTurns.c:65"
     },
     {
       "from": "gate",
       "to": "waiting",
       "guard": "new_day",
       "doc": "The saved timestamp is from an earlier day. It is set to now and the turns resume with the next tick.",
-      "src": "ai_StepEntityTurns.c:185"
+      "src": "ai_StepEntityTurns.c:68"
     },
     {
       "from": "gate",
       "to": "budget",
       "doc": "Daytime and time has passed, so slots are scheduled.",
-      "src": "ai_StepEntityTurns.c:189"
+      "src": "ai_StepEntityTurns.c:72"
     },
     {
       "from": "budget",
@@ -152,7 +152,7 @@
         "visited = 0x300"
       ],
       "doc": "More than an hour has passed. One full round of 768 slots is run and the saved timestamp advances by only one hour, so the backlog is worked off over the following ticks.",
-      "src": "ai_StepEntityTurns.c:190"
+      "src": "ai_StepEntityTurns.c:72"
     },
     {
       "from": "budget",
@@ -163,7 +163,7 @@
         "carry5 = carry5 + (minutes * 64) % 5 - 5"
       ],
       "doc": "12.8 slots per minute. The fractional rest has added up to a whole slot, which is visited now.",
-      "src": "ai_StepEntityTurns.c:194"
+      "src": "ai_StepEntityTurns.c:79"
     },
     {
       "from": "budget",
@@ -173,7 +173,7 @@
         "carry5 = carry5 + (minutes * 64) % 5"
       ],
       "doc": "12.8 slots per minute. The fractional rest is carried to the next tick.",
-      "src": "ai_StepEntityTurns.c:194"
+      "src": "ai_StepEntityTurns.c:78"
     },
     {
       "from": "visit",
@@ -188,12 +188,12 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour.",
-      "src": "ai_StepEntityTurns.c:203"
+      "src": "ai_StepEntityTurns.c:86"
     }
   ],
   "notes": [
-    "The wrap test at ai_StepEntityTurns.c:224 (cursor == 0x300) can never be true because the cursor is reduced modulo 0x300 in the loop. The hour increment and carry reset behind it are dead code.",
-    "After each visit a local entity with money, or any entity with flag bits 0x3000 at +0x1cc, gets a change request of -11% (v = -x + 0.89 x) on its field +0x24 (lines 212..218). The field is named gold in the C struct; what this deduction represents in the game is not established.",
+    "The wrap test at ai_StepEntityTurns.c:107 (cursor == 0x300) can never be true because the cursor is reduced modulo 0x300 in the loop. The hour increment and carry reset behind it are dead code.",
+    "After each visit an entity simulated here whose field +0x24 is not 0, or any entity with flag bits 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns.c:95..101), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity.c:242) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_unit_defeat_and_pickup.c:67, 71), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect.c:100, NEAR_MATCHING C body). The step is the slow healing of wounds.",
     "The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.",
     "ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night."
   ]

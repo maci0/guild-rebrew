@@ -72,7 +72,7 @@ stateDiagram-v2
 | `building_ok` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, f_10) finds the building. |
 | `skill_full` | input | bool | 0 |  | The talent byte (slot +0x80 + byte at +0xac) is 252 or more. |
 | `end_reached` | input | bool | 0 |  | The game time is not earlier than the end time at +0xb8. |
-| `ai_managed` | input | bool | 0 |  | The building owner has bit 1 at +0x1b4. |
+| `ai_managed` | input | bool | 0 |  | The building owner has bit 0 of +0x1b4 set: the master runs the business (see character-script-flag). |
 | `ticks` | output | int | 0 | 0.. | Training ticks applied. |
 | `notified` | output | bool | 0 |  | Message 0x1bc8 was posted. |
 

@@ -20,7 +20,7 @@ stateDiagram-v2
     state "Scene state check" as s1
     state "Load profile and register" as s2
     state "Clear scene entries" as s3
-    state "Message box 0x87" as s4
+    state "Message box 0x87 network error" as s4
     state "Lobby loop" as s5
     state "Save profile" as s6
     state "Returned 0 from message box" as s7
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Scene state check |  | choice | The game checks that a network session exists before showing the lobby. d2_ResetTextLog, zero 0x57 bytes at 0x779c60, lb_LobbyPlayerList = 0, d2_NetLobbySelectedPlayerId = -1. |  |
 | Load profile and register |  | choice | The player's saved name, family name, coat of arms values and profession are loaded and sent to the host to join the lobby. Reads name, family name, three numeric keys and the profession key from the INI file (0x7e22c0) into the block at 0x779c60. When 0x9baadc is 0x7f the values at 0x9bada0 to 0x9badcc replace them. Then sends the sync stamp and steps the command queue until it has a status. |  |
 | Clear scene entries |  | choice | The game asks the host for a fresh player list and looks up the local player's own lobby entry. cm_RequestClearSceneEntries and wait, d2_SetBackdropResource(0x7d6), d3_GetLocalSceneEntry. |  |
-| Message box 0x87 |  | normal | The player sees a plain message box with text 0x87 because the lobby cannot be entered. The wording of the text is unknown. Form misc\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing. |  |
+| Message box 0x87 network error |  | normal | The player sees a plain message box with text 0x87, 'A network error occured!' (key _NET_ERROR in the game's text data), because the lobby cannot be entered. Form misc\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing. |  |
 | Lobby loop |  | normal | The player is in the multiplayer lobby: the player list, the chat and the ready, edit and leave buttons are on screen. Form at 0x6a9ba0, frame mask 0x24087. d2_DialogButtonAction (0x100f1dc) is reset to -1 every frame. | [Lobby chat input toggle](ui-d2-net-lobby-setup-chat-input.md) |
 | Save profile |  | final | The lobby is over. The local player's final name, family and profession are written back to the settings file for next time. d2_DestroyForm, copy the local entry fields to 0x7e23e2 to 0x7e240a (0x7e23e2 = 0x12), six WritePrivateProfileStringA calls, d2_ClearBackdropResource, return ret. |  |
 | Returned 0 from message box |  | final | The message box was dismissed and the lobby was never shown. |  |
@@ -75,17 +75,17 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Scene state check | The player enters the multiplayer lobby. Old chat text and the previous lobby data are cleared. | `ret = 0`<br>`ready = 0`<br>`close_requested = 0`<br>`updates_sent = 0` | `d2_ResetTextLog` `d3_GetSceneState` | `0x00592703` |
-| 1 | Scene state check | automatic | `!scene_state` | Message box 0x87 | There is no network scene state, so the lobby cannot be shown and a message box appears instead. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `0x00592750` |
+| 1 | Scene state check | automatic | `!scene_state` | Message box 0x87 network error | There is no network scene state, so the lobby cannot be shown and a message box appears instead. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `0x00592750` |
 | 2 | Scene state check | automatic |  | Load profile and register | A session exists, so the player's saved profile is read from the settings file. |  | `GetPrivateProfileStringA` `GetPrivateProfileIntA` `gm_MapEntityStatRange` `gm_GetRangeStatId` | `0x005927e0` |
 | 3 | Load profile and register | automatic | `!sync_handle_ok` | Returned -1 before the lobby | The join request could not even be sent. | `ret = -1` | `cm_SendSyncStamp0x5f` | `0x00592923` |
-| 4 | Load profile and register | automatic | `sync_status == 2` | Returned -1 before the lobby | The host refused the join request, and the player is told so. Shows text 0x88 in a modal message box with flags 0x100. | `ret = -1` | `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00592956` |
+| 4 | Load profile and register | automatic | `sync_status == 2` | Returned -1 before the lobby | The host refused the join request, and the player is told so. Shows text 0x88, 'Server does not accept connection' (key _NET_SERVER_NO_ACCEPT), in a modal message box with flags 0x100. | `ret = -1` | `cm_GetCommandStatus` `cm_StepCommandQueue` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00592956` |
 | 5 | Load profile and register | automatic |  | Clear scene entries | The host accepted the player, so the game goes on to fetch the lobby contents. |  | `cm_RequestClearSceneEntries` | `0x00592989` |
 | 6 | Clear scene entries | automatic | `!clear_handle_ok` | Returned -1 before the lobby | The request for the lobby's player entries could not be sent. | `ret = -1` |  | `0x00592992` |
-| 7 | Clear scene entries | automatic | `!local_entry` | Message box 0x87 | The local player has no entry in the lobby, so a message box appears instead of the lobby. |  | `d2_SetBackdropResource` `d3_GetLocalSceneEntry` `d2_LoadForm` `io_AppendText` | `0x005929d5` |
+| 7 | Clear scene entries | automatic | `!local_entry` | Message box 0x87 network error | The local player has no entry in the lobby, so a message box appears instead of the lobby. |  | `d2_SetBackdropResource` `d3_GetLocalSceneEntry` `d2_LoadForm` `io_AppendText` | `0x005929d5` |
 | 8 | Clear scene entries | automatic |  | Lobby loop | The lobby screen is built: buttons, the town's coat of arms, the player details and the player list. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_InitNetLobbyScrollbar` `d2_InitNetLobbyButtons` `d2_DrawCityCoatOfArms` `d3_FlushLoadAndPreloadQueue` `d2_DrawNetLobbyPlayerInfo` `d2_PopulateNetLobbyPlayerList` `d2_SetBildArgument` `d2_SetElementValue` | `0x00592a66` |
-| 9 | Message box 0x87 | right-click-or-esc |  | Returned 0 from message box | The player dismisses the message box with a right click or the Escape key (scancode 1). | `close_requested = 1`<br>`ret = 0` | `d2_DestroyForm` | `0x00592a43` |
-| 10 | Message box 0x87 | frame | `close_requested` | Returned 0 from message box | The message box was closed by the frame loop. Second box loop: 0x00592a24. | `ret = 0` | `d2_DestroyForm` | `0x005927a1` |
-| 11 | Message box 0x87 | frame |  | Message box 0x87 | The message box stays on screen. |  |  | `0x005927a1` |
+| 9 | Message box 0x87 network error | right-click-or-esc |  | Returned 0 from message box | The player dismisses the message box with a right click or the Escape key (scancode 1). | `close_requested = 1`<br>`ret = 0` | `d2_DestroyForm` | `0x00592a43` |
+| 10 | Message box 0x87 network error | frame | `close_requested` | Returned 0 from message box | The message box was closed by the frame loop. Second box loop: 0x00592a24. | `ret = 0` | `d2_DestroyForm` | `0x005927a1` |
+| 11 | Message box 0x87 network error | frame |  | Message box 0x87 network error | The message box stays on screen. |  |  | `0x005927a1` |
 | 12 | Lobby loop | connection-lost |  | Lobby loop | The network connection is gone, so the lobby closes and reports failure. | `ret = -1`<br>`close_requested = 1` |  | `0x00592be7` |
 | 13 | Lobby loop | ready-check | `all_ready` | Lobby loop | Every player is ready, so the lobby closes and the game can start. | `close_requested = 1` | `gm_AreAllMultiplayerReady` | `0x00592bf7` |
 | 14 | Lobby loop | press-leave |  | Lobby loop | The player leaves the lobby. The host is told and the lobby closes with a failure result. | `ret = -1`<br>`close_requested = 1` | `lb_RequestLeaveLobby` `cm_GetCommandStatus` `cm_StepCommandQueue` | `0x00592c26` |
@@ -143,18 +143,13 @@ stateDiagram-v2
 
 - [Lobby chat input toggle](ui-d2-net-lobby-setup-chat-input.md): Flag in the lobby loop that tracks whether the chat edit control is active. Selecting the control or pressing Enter starts typing. Deselecting it or pressing Enter again reads the text, clears the control and sends a non-empty line to the selected player or to everyone.
 - [Lobby chat target selection](ui-d2-net-lobby-setup-chat-target.md): Selection of the player who receives private chat lines (d2_NetLobbySelectedPlayerId). Clicking a player row toggles its control. A set control selects that player, a cleared control selects nobody. All other row controls are cleared.
-
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The C body jumps past the scene refresh after the leave button (goto last). The native code at 0x00592c5d jumps to 0x00592ef9 and still runs the scene-changed check in that frame.
+- [Network lobby chat log ring](ui-d2-lobby-chat-log.md): The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (sender text, sender name, scene entry id and a target id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: d2_GetCurrentTextLogRecord puts it on the first line and d2_NextTextLogRecord walks forward until it reaches the write index. d2_ResetTextLog empties the ring when the lobby opens.
 
 ## Notes
 
 - GOLDTL 0x005926f0 is SIZE_MISMATCH. Every transition was read from the GOLDTL listing.
 - Within one frame the order is: chat input, connection-lost test, ready poll, button dispatch, reset of d2_DialogButtonAction, scene-changed check. A lost connection or an all ready poll skips the button dispatch.
-- The ready variable assumes the host applies each toggle request. The code copies entry field +4 after the command finished and does not check the command status.
+- The host handler lb_ExPlayerReadyStatus (SERVER 0x100146c0, EXACT; lobby command 0x5f subcommand 1 through lb_ExLobbyServerCommand) stores the requested value and sets or clears connection bit 0x800, then forwards the message to every lobby connection. It refuses with status 2 and changes nothing when the connection state has bit 0x2000 or 0x4000, when the client id does not match, or when the value is above 1. The client copies entry field +4 after the command finished without checking the status, so ready = !ready holds for an accepted request; after a refusal the field and the button keep the old value.
 - The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.
-- GOLD (0x0058a1e0) and GOLDDETL (0x005783a0) are also SIZE_MISMATCH and were not read. The C file lists different data addresses for them through ADDR_ macros.
+- GOLDDETL 0x005783a0 was read: equal to GOLDTL after masking addresses (only trailing padding differs). GOLD 0x0058a1e0 was read: the same calls in the same order with GOLD names (d2_CenterTopLevelWindows, d2_FreeWindowSlot, d2_DrawSpritesWithSurfaceRestore), the same branches and constants; the remaining differences are the GOLD control record layout (32 byte stride shift, +0x78 instead of +0x88, button state +0x28 instead of +0x38) and register choice. The machine holds for all three editions.

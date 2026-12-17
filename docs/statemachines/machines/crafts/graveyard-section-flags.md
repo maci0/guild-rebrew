@@ -93,5 +93,5 @@ stateDiagram-v2
 
 - The handler never clears a flag. Repeated activation of an open section writes the same bytes again; those self loops are omitted.
 - A type other than 1, 2 or 3 returns -8. The other error codes are those of graveyard-plot-lifecycle.
-- Who sets the section 0 byte (+0x18) was not read (gv_AllocGraveyardField is the likely place).
+- gv_AllocGraveyardField (friedhof_logic.c:561, GOLDTL 0x004f1d20, RELOC; SERVER EXACT) sets the section 0 byte (+0x18) to 1 and +0x19..+0x1b to 0 when the graveyard record is allocated, so section 0 is always open. gv_UpgradeField (both copies, friedhof_logic.c:837 and 984) copies the four bytes into the new record when the graveyard is enlarged.
 - Line references point to the client copy of gv_ActivateSection (GOLDTL 0x004f2c00); the SERVER copy precedes it in the file.

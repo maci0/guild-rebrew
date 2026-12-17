@@ -1,0 +1,220 @@
+{
+  "id": "ui-d2-rent-grave-dialog",
+  "title": "Grave choice dialog",
+  "level": 4,
+  "parent": "ui-d2-rent-a-grave-menu",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Form Locations\\Friedhof\\RentAGrave with four grave options and one action button. Option 0 is always offered; options 1 to 3 are enabled by the graveyard's flags at +0x19, +0x1a and +0x1b. Clicking another option rebuilds the row with that option selected; an option that is not enabled falls back to option 0. d2_OpenRentAGraveDialog (no grave rented yet) confirms the choice through d2_ConfirmRentAGrave. d2_RunRentGraveDialog (from the rent a grave menu) also disables the options up to the current one and those the server reports inactive, and passes the choice to d2_RunFriedhofDialog. A right click closes either variant.",
+  "stateVar": "sel",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
+      "function": "d2_OpenRentAGraveDialog",
+      "module": "GOLDTL",
+      "va": "0x0058d020",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
+      "function": "d2_RunRentGraveDialog",
+      "module": "GOLDTL",
+      "va": "0x0058cae0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
+      "function": "d2_RefreshRentAGraveOptions",
+      "module": "GOLDTL",
+      "va": "0x0058c4f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
+      "function": "d2_UpdateRentGraveOptions",
+      "module": "GOLDTL",
+      "va": "0x0058c780",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sel",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "The selected grave option."
+    },
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 3,
+      "doc": "Option index of the clicked option control, -1 when no option was clicked."
+    },
+    {
+      "name": "available",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The graveyard flag of the clicked option (+0x18 + option) is 1; option 0 counts as available."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The action button (list item with text 0x4117 or 0x4119) was clicked."
+    },
+    {
+      "name": "right_click",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_RightButtonReleased."
+    },
+    {
+      "name": "confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sub dialog (d2_ConfirmRentAGrave or d2_RunFriedhofDialog) returned 1."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of d2_RunRentGraveDialog: 1 when the Friedhof dialog succeeded."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns nonzero",
+      "doc": "One frame of the modal loop."
+    },
+    {
+      "id": "closed",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "d2_DialogCloseRequested ended the loop."
+    }
+  ],
+  "initial": "choosing",
+  "states": [
+    {
+      "id": "choosing",
+      "label": "Choosing",
+      "doc": "The four options are shown with sel highlighted. In d2_RunRentGraveDialog the action button is enabled only when d2_UpdateRentGraveOptions found an enabled option above the current one."
+    },
+    {
+      "id": "confirming",
+      "label": "Sub dialog open",
+      "doc": "The form is hidden while d2_ConfirmRentAGrave (rent variant) or d2_RunFriedhofDialog (menu variant) runs for sel."
+    },
+    {
+      "id": "closing",
+      "label": "Close requested",
+      "doc": "d2_DialogCloseRequested is set."
+    },
+    {
+      "id": "done",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The form is destroyed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "choosing",
+      "to": "closing",
+      "event": "frame",
+      "guard": "right_click",
+      "src": "d2_RefreshRentAGraveOptions.c:162",
+      "doc": "Right click closes without a choice."
+    },
+    {
+      "from": "choosing",
+      "to": "choosing",
+      "event": "frame",
+      "guard": "!right_click && clicked >= 0 && clicked != sel && available",
+      "actions": [
+        "sel = clicked"
+      ],
+      "calls": [
+        "d2_RefreshRentAGraveOptions",
+        "d2_UpdateRentGraveOptions"
+      ],
+      "src": "d2_RefreshRentAGraveOptions.c:182",
+      "doc": "The option row is rebuilt with the clicked option selected; the menu variant recomputes the enabled options and the button."
+    },
+    {
+      "from": "choosing",
+      "to": "choosing",
+      "event": "frame",
+      "guard": "!right_click && clicked >= 0 && clicked != sel && !available",
+      "actions": [
+        "sel = 0"
+      ],
+      "calls": [
+        "d2_RefreshRentAGraveOptions",
+        "d2_UpdateRentGraveOptions"
+      ],
+      "src": "d2_RefreshRentAGraveOptions.c:83",
+      "doc": "The clicked option is not offered by the graveyard, so option 0 is selected instead. In the menu variant d2_UpdateRentGraveOptions then moves the selection to the first enabled option above the current one when option 0 is disabled."
+    },
+    {
+      "from": "choosing",
+      "to": "confirming",
+      "event": "frame",
+      "guard": "!right_click && button",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "src": "d2_RefreshRentAGraveOptions.c:166",
+      "doc": "The form is hidden and the sub dialog runs with sel."
+    },
+    {
+      "from": "confirming",
+      "to": "closing",
+      "guard": "confirmed",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "src": "d2_RefreshRentAGraveOptions.c:168",
+      "doc": "The sub dialog succeeded; the form is shown again and closes on the next frame."
+    },
+    {
+      "from": "confirming",
+      "to": "choosing",
+      "guard": "!confirmed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "src": "d2_RefreshRentAGraveOptions.c:172",
+      "doc": "The sub dialog was cancelled or failed; the form is shown again."
+    },
+    {
+      "from": "closing",
+      "to": "done",
+      "event": "closed",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RefreshRentAGraveOptions.c:188",
+      "doc": "The form is destroyed and d2_RunRentGraveDialog returns result."
+    }
+  ],
+  "notes": [
+    "d2_OpenRentAGraveDialog keeps a second copy of the selection (selected) that it passes to d2_ConfirmRentAGrave; it is updated from sel after each rebuild, so both stay equal.",
+    "d2_UpdateRentGraveOptions takes the current option count a1 and disables options 0 to a1; options above it are enabled when gv_CheckSlotActive reports them active for the graveyard. It returns whether any option was enabled, which enables the action button.",
+    "The option controls are recreated on every rebuild: the window is cleared with $C and four new elements (images from d2_GraveSlotIconIds, objects from d2_GraveSlotObjektIds) are added."
+  ]
+}

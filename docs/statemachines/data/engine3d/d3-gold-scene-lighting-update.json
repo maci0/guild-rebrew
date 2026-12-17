@@ -23,6 +23,14 @@
       "va": "0x00441860",
       "status": "SIZE_MISMATCH",
       "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ResetSceneState.c",
+      "function": "d3_ResetSceneState",
+      "module": "GOLD",
+      "va": "0x0043e1b0",
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -65,6 +73,11 @@
       "id": "update",
       "label": "d3_UpdateSceneLighting(mode)",
       "doc": "Game code reports that scene lights changed, for example at a change of daytime or when a light is created."
+    },
+    {
+      "id": "scene-update-end",
+      "label": "d3_UpdateScene end: d3_ResetSceneState",
+      "doc": "GOLD d3_UpdateScene (0x0043e4d0) calls d3_ResetSceneState as its last step (0x0043e662), once per scene update."
     }
   ],
   "initial": "clean",
@@ -155,10 +168,17 @@
       ],
       "doc": "The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
       "src": "GOLD.d3_UpdateSceneLighting.c:40"
+    },
+    {
+      "from": "*",
+      "to": "clean",
+      "event": "scene-update-end",
+      "doc": "The scene update has run; the per-frame state is reset, which ends the deferred relight.",
+      "src": "d3_ResetSceneState.c:31"
     }
   ],
   "notes": [
-    "No C file that clears d3_LightingUpdatePending was found by grep, so the machine has no way back to clean. Where the flag is reset is unknown.",
+    "d3_LightingUpdatePending (GOLD 0x00633b14, named g_633b14 in d3_ResetSceneState.c) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_UpdateScene (0x0043e662). It is read by d3_SelectObjectLod (0x0043a130) and by d3_RenderSceneObject (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.",
     "The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).",
     "d3_RebuildFloorLightMask (GOLD 0x00441860, SIZE_MISMATCH) was read in C only: it returns early when bit 2 of the floor render flags is set or the floor has no light mask, otherwise it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.",
     "The Direct3D 8 editions have a separate UpdateSceneLighting (DieGildeAddOn/game/UpdateSceneLighting.c) not covered by this machine."

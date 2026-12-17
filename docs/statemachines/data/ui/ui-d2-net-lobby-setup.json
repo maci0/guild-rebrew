@@ -198,8 +198,8 @@
     },
     {
       "id": "error-box",
-      "label": "Message box 0x87",
-      "doc": "The player sees a plain message box with text 0x87 because the lobby cannot be entered. The wording of the text is unknown. Form misc\\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing."
+      "label": "Message box 0x87 network error",
+      "doc": "The player sees a plain message box with text 0x87, 'A network error occured!' (key _NET_ERROR in the game's text data), because the lobby cannot be entered. Form misc\\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing."
     },
     {
       "id": "lobby",
@@ -295,7 +295,7 @@
         "io_FormatTextBuffer",
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The host refused the join request, and the player is told so. Shows text 0x88 in a modal message box with flags 0x100."
+      "doc": "The host refused the join request, and the player is told so. Shows text 0x88, 'Server does not accept connection' (key _NET_SERVER_NO_ACCEPT), in a modal message box with flags 0x100."
     },
     {
       "from": "profile",
@@ -562,12 +562,9 @@
   "notes": [
     "GOLDTL 0x005926f0 is SIZE_MISMATCH. Every transition was read from the GOLDTL listing.",
     "Within one frame the order is: chat input, connection-lost test, ready poll, button dispatch, reset of d2_DialogButtonAction, scene-changed check. A lost connection or an all ready poll skips the button dispatch.",
-    "The ready variable assumes the host applies each toggle request. The code copies entry field +4 after the command finished and does not check the command status.",
+    "The host handler lb_ExPlayerReadyStatus (SERVER 0x100146c0, EXACT; lobby command 0x5f subcommand 1 through lb_ExLobbyServerCommand) stores the requested value and sets or clears connection bit 0x800, then forwards the message to every lobby connection. It refuses with status 2 and changes nothing when the connection state has bit 0x2000 or 0x4000, when the client id does not match, or when the value is above 1. The client copies entry field +4 after the command finished without checking the status, so ready = !ready holds for an accepted request; after a refusal the field and the button keep the old value.",
     "The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.",
     "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.",
-    "GOLD (0x0058a1e0) and GOLDDETL (0x005783a0) are also SIZE_MISMATCH and were not read. The C file lists different data addresses for them through ADDR_ macros."
-  ],
-  "findings": [
-    "The C body jumps past the scene refresh after the leave button (goto last). The native code at 0x00592c5d jumps to 0x00592ef9 and still runs the scene-changed check in that frame."
+    "GOLDDETL 0x005783a0 was read: equal to GOLDTL after masking addresses (only trailing padding differs). GOLD 0x0058a1e0 was read: the same calls in the same order with GOLD names (d2_CenterTopLevelWindows, d2_FreeWindowSlot, d2_DrawSpritesWithSurfaceRestore), the same branches and constants; the remaining differences are the GOLD control record layout (32 byte stride shift, +0x78 instead of +0x88, button state +0x28 instead of +0x38) and register choice. The machine holds for all three editions."
   ]
 }

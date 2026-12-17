@@ -72,8 +72,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked returned nonzero. |
-| `marked` | input | int | 1 | 0..6 | Entity slots with a nonzero byte at offset 0x184, counted up to 6. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked returned nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
+| `marked` | input | int | 1 | 0..6 | Selected entities (selection mark at entity byte +0x188), counted up to 6. |
 | `sent` | output | int | 0 |  | Search orders sent. |
 
 ## Sources
@@ -86,6 +86,6 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Status SIZE_MISMATCH in GoldTL and GoldDETL (GOLD is RELOC with its own body). The native control flow of GoldTL 0x0059ecc0..0x0059f187 was compared with the C body and agrees in call order, constants and branches.
-- The meaning of the entity byte at offset 0x184 (scan from 0x7f4ca4 to 0x85a0a4 in steps of 0x21c) is not established; the worker voice call suggests the currently selected employees. The wording of the message at 0x14ab324 was not read.
+- The byte at offset 0x184 from 0x7f4ca4 is entity byte +0x188 (slot table base 0x7f4ca0), the selection mark: sv_ClearObjectSelection (GOLDTL 0x005305a0, EXACT) clears the same bytes 0x7f4e28..0x85a228, and this dialog calls it right after collecting the ids (0x0059f0dd). So the order goes to the selected units, at most 6 (scan 0x0059f091..0x0059f0b6). With none selected it shows txt_TextEntries[0x1801] (global 0x14ab324, 0x0059f11f), 'You must select a worker first...' in the game's text data (key _MN_KRAEUTER_KEIN_ARBEITER).
 - The running searches are counted per good from Handlung field 0xae (good id) and byte 0xac (count).
 - Loop flags 0x677c7.

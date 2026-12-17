@@ -73,5 +73,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Push writes gm_ObjectQueryTraversalStack[depth] and then increments. Pop reads gm_ObjectQueryTraversalStackPopBase[depth] and then decrements. The two symbols are declared separately (spiel.c:161, 164). Their relative placement was not checked, so whether the pop reads the slot pushed last is taken from the code's intent, not proven here.
+- Push writes gm_ObjectQueryTraversalStack[depth] and then increments. Pop reads gm_ObjectQueryTraversalStackPopBase[depth] and then decrements. In the server binary the stack is at 0x101398a0 and the pop base at 0x1013989c, four bytes lower (push at 0x100162cb, pop at 0x1001641d, depth in 0x100a8c38), so the pop reads stack[depth - 1], the slot pushed last.
 - No bound check on the depth is present in the code.

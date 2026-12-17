@@ -95,7 +95,7 @@ stateDiagram-v2
 | `arg_trigger_once` | input | bool | 0 |  | Argument for the trigger-once bit. |
 | `scale_percent` | output | int | 100 |  | Scale stored at +0xb4 as percent times 0.01. |
 | `texture_mode` | output | int | 0 |  | Bits 0 to 4 of the byte at +0xd4. |
-| `flag5` | output | bool | 0 |  | Bit 5 of the byte at +0xd4. |
+| `flag5` | output | bool | 1 |  | Bit 5 of the byte at +0xd4. |
 | `flag6` | output | bool | 0 |  | Bit 6 of the byte at +0xd4. |
 | `trigger_once` | output | bool | 0 |  | Bit 0 of the byte at +0xd5. |
 | `script_error` | output | bool | 0 |  | The command logged a script error. |
@@ -113,5 +113,5 @@ stateDiagram-v2
 
 - m_is_tracked(0) returns 1, so a null handle passes the check and the write goes to a small address.
 - All four commands return 0 in every case.
-- GOLD: SetEmitterTextureMode (0x0040f750) writes at +0xcc instead of +0xd4 (SetEmitterTextureMode.c:15). The GOLD versions of the other three commands live in evt_SetEmitterFlags.c and d3_TriggerEmitter.c, which were not read.
-- The initial bit values of a new emitter were not established. The model starts with all bits clear.
+- GOLD keeps the same bits 8 bytes lower. evt_SetEmitterFlags (0x0040f5d0, RELOC) writes the scale at +0xac and the five fields at +0xcc, SetEmitterTextureMode (0x0040f750) the texture mode at +0xcc, evt_SetEmitterTriggerOnce (0x0040f800, RELOC) bit 0 of +0xcd and d3_TriggerEmitter (0x0040f8a0, RELOC) bit 1 of +0xcd. SetEmitterIsTrigger has no C body in GOLD; read natively at 0x0040f7a0 it checks the handle and writes bit 7 of +0xcc (0x0040f7ea).
+- A new emitter gets its bits from the settings block that CreateEmitter (GOLDTL 0x0040fea0, RELOC) builds and d3_CreateParticleEmitter copies to the system at +0x34: the block is zeroed and only its flag byte (block +0xa0, system +0xd4) gets 0x20. So a script emitter starts with flag5 set (the bit that d3-particle-emitter-lifecycle calls prewarm), texture mode 0, flag6, is-trigger, trigger-once and the trigger bit clear.

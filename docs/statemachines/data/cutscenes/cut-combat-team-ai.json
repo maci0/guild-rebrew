@@ -251,9 +251,5 @@
     "The escape order is skipped when d3sm_3D2SuperMap succeeds (0x004d81a7, and 0x004d4579 in cut_UpdateCombatTeamOrders). Success is the normal case, so wounded fighters practically never flee through this code. Native code and C agree here.",
     "No caller of cut_UpdateCombatTeamAI or cut_UpdateCombatTeamOrders exists in the recovered C; native callers were not searched. The battle screen uses cut-combat-team-mode-assignment instead, so this AI may be unused.",
     "cut_UpdateCombatTeamOrders (0x004d4430) applies the same attack or flee rule directly to the order slots. After the first round it keeps running escape and conquest orders and attacks on living targets (0x004d4458 to 0x004d4482)."
-  ],
-  "findings": [
-    "cut_UpdateCombatTeamAI.c:107 sends healthy fighters to the exit and wounded ones into the attack, while native 0x004d8122 to 0x004d81d2 does the opposite.",
-    "cut_UpdateCombatTeamAI.c:131 stores the attack target in word 5 of the order, native 0x004d8162 stores it in word 4 (slot +0x10), where the battle code reads it."
   ]
 }

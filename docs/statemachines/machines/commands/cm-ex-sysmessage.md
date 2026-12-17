@@ -217,4 +217,4 @@ stateDiagram-v2
 - Global addresses are GOLDTL addresses. Most have no name in the inventory; state labels use the address.
 - The handler copies the 0x99 byte packet to the stack first and formats 'cm_ExSysMessage() type: %i' into that copy before writing the result.
 - The client always returns 0. The result record gets kind 0 and a null pointer.
-- GOLD and GOLDDETL twins (0x004c89b0, 0x004b6d30) were not disassembled. The C body gives them the same switch with other global addresses.
+- GOLD and GOLDDETL twins (0x004c89b0, 0x004b6d30) were disassembled and compared with GOLDTL: the instruction sequence is the same apart from absolute addresses (GOLD and GOLDDETL add 12 bytes of trailing nop padding), the 21 entry jump tables send every case to the same offset from the function start, and the calls come in the same order. GOLD names the scene rebuild callee d3sm_Build where GOLDTL has d3sm_Rebuild.

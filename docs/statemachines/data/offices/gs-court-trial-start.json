@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Some character holds city office 13 (0xd)."
+      "doc": "Some character holds city office 13 (0xd), the Judge."
     },
     {
       "name": "party_holds_0x11",
@@ -82,7 +82,7 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "holder of office 13",
+        "1": "holder of office 13 (Judge)",
         "2": "random church judge",
         "3": "church judge by accuser byte +0xc"
       },
@@ -200,7 +200,7 @@
       "actions": [
         "judge = 1"
       ],
-      "doc": "The holder of city office 13 presides.",
+      "doc": "The holder of city office 13, the Judge, presides.",
       "src": "gs_StartCourtTrial.c:83"
     },
     {
@@ -272,7 +272,7 @@
   ],
   "notes": [
     "Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.",
-    "The names of city offices 13 and 0x11 are not in this file. Office 13 is used as judge here. The role of office 0x11 in the trial (for example prosecutor or bailiff) is unknown.",
+    "Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog.c:70-100), and gm_HandleKerkermeisterPrivilege requires office 0x11 (line 18). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).",
     "The second participant search runs with the exclusion list updated by the first result only when the holder of office 0x11 was absent: the first result goes to list entry 2 if that is empty, otherwise to entry 3.",
     "The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice."
   ]

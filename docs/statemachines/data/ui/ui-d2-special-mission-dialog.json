@@ -5,7 +5,7 @@
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Modal text dialog for a special mission. It shows text 0x1b99 and one button (text 0x7d) and closes on a right click or when d2_DialogButtonAction is 2.",
+  "summary": "Modal text dialog for a special mission. It shows text 0x1b99 'Continue without assignment' and one button, text 0x7d 'Continue' (both read from the game's text data) and closes on a right click or when d2_DialogButtonAction is 2.",
   "sources": [
     {
       "function": "d2_RunSpecialMissionDialog",
@@ -39,7 +39,7 @@
     {
       "id": "button-2",
       "label": "d2_DialogButtonAction == 2",
-      "doc": "The player presses the single button of the notice (text 0x7d, wording not read)."
+      "doc": "The player presses the single button of the notice (text 0x7d, 'Continue')."
     },
     {
       "id": "frame",
@@ -57,7 +57,7 @@
     {
       "id": "open",
       "label": "Dialog loop",
-      "doc": "The player reads the special mission text 0x1b99 and can only dismiss it. Form special_mission. The frame mask is the caller's flags with bit 0x80 added."
+      "doc": "The player reads text 0x1b99, 'Continue without assignment', the same text as the second button of ui-d2-mission-dialog, and can only dismiss it. Form special_mission. The frame mask is the caller's flags with bit 0x80 added."
     },
     {
       "id": "closed",

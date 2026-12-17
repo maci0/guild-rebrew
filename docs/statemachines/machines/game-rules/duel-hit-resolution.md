@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a hit frame | hit-frame |  | Range check | The gear of both fighters is looked up and the distance is measured. |  | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` | `gm_ResolveDuelHit.c:29` |
-| 1 | Resolved | hit-frame |  | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. |  | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` | `gm_ResolveDuelHit.c:29` |
+| 0 | Waiting for a hit frame | hit-frame |  | Range check | The gear of both fighters is looked up and the distance is measured. |  | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` | `gm_ResolveDuelHit.c:47` |
+| 1 | Resolved | hit-frame |  | Range check | A fighter strikes or shoots again, and the new blow is judged from the start. |  | `gm_GetEquippedCombatGear` `gm_CalcEntityFlatDistance` | `gm_ResolveDuelHit.c:47` |
 | 2 | Range check | automatic | `in_range && damage > 0` | Damage and pain | In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2). A ranged attacker in the active battle also uses up its item. | `hit = 1` | `gm_FindEntityActiveItem` `d3_ScheduleActionTimer` | `gm_ResolveDuelHit.c:70` |
 | 3 | Range check | automatic |  | Weapon sound | Out of range or no damage rolled: the blow is a miss. | `hit = 0` |  | `gm_ResolveDuelHit.c:54` |
 | 4 | Damage and pain | automatic |  | Weapon sound | One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays. |  | `cut_RandMod` `d3snd_QueueSound` `sb_PlayVoice` | `gm_ResolveDuelHit.c:75` |
@@ -63,8 +63,8 @@ stateDiagram-v2
 | 7 | Target reaction | automatic | `defeated` | Resolved | The target is beaten; the defeat handler takes over. | `reaction = 5` | `cut_HandleUnitDefeat` | `gm_ResolveDuelHit.c:127` |
 | 8 | Target reaction | automatic | `hit && weapon == 0x16e` | Resolved | Weapon 0x16e knocks the target out: its alive byte becomes 4 and a status banner (text 0x1188) names the victim. | `reaction = 4` | `d3_SpawnBlutEffect` `d2_ShowStatusBanner` | `gm_ResolveDuelHit.c:145` |
 | 9 | Target reaction | automatic | `hit` | Resolved | Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen). | `reaction = target_free ? 1 : 0` | `d3_SpawnBlutEffect` `ch_NewAnimationAction` | `gm_ResolveDuelHit.c:142` |
-| 10 | Target reaction | automatic | `target_free && weapon != 0x15e && weapon != 0x160` | Resolved | A missed melee blow is parried (kampf_stich_abwehr). | `reaction = 2` | `ch_NewAnimationAction` | `gm_ResolveDuelHit.c:22` |
-| 11 | Target reaction | automatic | `target_free` | Resolved | A missed shot makes the target dodge sideways (kampf_ausweichen_seite). | `reaction = 3` | `ch_NewAnimationAction` | `gm_ResolveDuelHit.c:21` |
+| 10 | Target reaction | automatic | `target_free && weapon != 0x15e && weapon != 0x160` | Resolved | A missed melee blow is parried (kampf_stich_abwehr). | `reaction = 2` | `ch_NewAnimationAction` | `gm_ResolveDuelHit.c:155` |
+| 11 | Target reaction | automatic | `target_free` | Resolved | A missed shot makes the target dodge sideways (kampf_ausweichen_seite). | `reaction = 3` | `ch_NewAnimationAction` | `gm_ResolveDuelHit.c:159` |
 | 12 | Target reaction | automatic |  | Resolved | The target is busy with another action and shows no reaction. | `reaction = 0` |  | `gm_ResolveDuelHit.c:153` |
 
 ## Events

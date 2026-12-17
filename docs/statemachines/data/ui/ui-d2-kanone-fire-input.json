@@ -5,7 +5,7 @@
   "parent": "map-ui-combat",
   "subsystem": "ui",
   "kind": "fsm",
-  "summary": "Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the cannon to be at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.",
+  "summary": "Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the view ramp at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.",
   "stateVar": "cannon->f_7c",
   "sources": [
     {
@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Cannon field +0x20 is above 0.01. The barrel is still moving."
+      "doc": "Cannon field +0x20, the view ramp of ui-d2-kanone-shift-ramp, is above 0.01."
     },
     {
       "name": "fire_clicked",
@@ -43,14 +43,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_KanoneFireKeyPending."
+      "doc": "d2_KanoneFireKeyPending: the key with DirectInput scan code 0x32 (M) was pressed."
     },
     {
       "name": "recoil_over",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Shot time (+0x78) plus 0x54 is not above the cannon clock (+0x6c)."
+      "doc": "Shot time (+0x78) plus 0x54 game ticks is not above the frame tick (+0x6c)."
     },
     {
       "name": "shots",
@@ -78,7 +78,7 @@
       "id": "ready",
       "label": "0 Ready to fire",
       "value": "0",
-      "doc": "The cannon is loaded. A fire command is accepted once the barrel stands still."
+      "doc": "The cannon is loaded. A fire command is accepted while the view ramp is at rest (at most 0.01)."
     },
     {
       "id": "fired",
@@ -93,7 +93,7 @@
       "to": "ready",
       "event": "check",
       "guard": "moving",
-      "doc": "The barrel is still turning or tilting, so the cannon may not fire. A pending key stays pending.",
+      "doc": "The view ramp is raised, so the cannon may not fire. A pending key stays pending.",
       "src": "d2_CheckKanoneFireInput.c:11"
     },
     {
@@ -126,7 +126,7 @@
       "to": "ready",
       "event": "aim-update",
       "guard": "recoil_over",
-      "doc": "0x54 clock units after the shot the cannon is ready again and the barrel returns to its rest position.",
+      "doc": "0x54 game ticks after the shot the cannon is ready again; the scene object +0x9c is put back to the position stored at 0x665f28.",
       "src": "0x00587db4"
     },
     {
@@ -146,8 +146,8 @@
   ],
   "notes": [
     "d2_CheckKanoneFireInput is RELOC in GOLD (0x0057f8e0), GOLDDETL (0x0056dc50) and GOLDTL.",
-    "The reset of field +0x7c is in d3_UpdateCannonAimCamera (SIZE_MISMATCH in all editions, GOLDTL 0x00587a50). The GOLDTL listing was read for that part only: flag test at 0x00587d87, compare of +0x78 plus 0x54 with +0x6c at 0x00587da4, flag and shot time cleared at 0x00587db4 and 0x00587db7. The rest of that function was not read.",
-    "No writer that sets d2_KanoneFireKeyPending was found in the C sources. The key that sets it is unknown.",
-    "The unit of the cannon clock (+0x6c) was not established."
+    "The reset of field +0x7c is in d3_UpdateCannonAimCamera (SIZE_MISMATCH in all editions, GOLDTL 0x00587a50): flag test at 0x00587d87, compare of +0x78 plus 0x54 with +0x6c at 0x00587da4, flag and shot time cleared at 0x00587db4 and 0x00587db7. The whole GOLDTL listing was searched for +0x78 and +0x7c: the only other accesses are reads of +0x7c at 0x00587b2c, 0x00587d81 and 0x00587d91; the remaining code places the aim camera and does not touch the shot state.",
+    "d2_KanoneFireKeyPending (GOLDTL 0x14cf732) is entry 0x32 of the key down array at 0x14cf700, which io_PollKeyboardInput (GOLDTL 0x004124b0, RELOC) indexes with the DirectInput scan code: set to 1 on key down (0x00412508), 0 on key up (0x00412518). Scan code 0x32 is DIK_M, the M key position. GOLDDETL uses 0x1474632 = 0x1474600 + 0x32. The only other references are in d2_CheckKanoneFireInput (0x00587fc9, 0x00587fde, 0x00587fe6), which clears it when it fires, so a held key fires once per press.",
+    "The cannon clock +0x6c is gm_GameTicks, copied at the start of each frame (d2_RunKanoneUI.c:323, RELOC); gm_GameTicks advances once per 14 ms timer callback, so the 0x54 tick lock lasts about 1.2 s."
   ]
 }

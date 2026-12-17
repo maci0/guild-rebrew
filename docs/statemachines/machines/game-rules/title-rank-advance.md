@@ -82,7 +82,7 @@ stateDiagram-v2
 ## Notes
 
 - After a promotion of a dynasty member (kinds 5, 6, 7) every other human player also gets an action 0x69 naming the promoted person (lines 140 to 192). For kind 5 its time is delayed by a random amount.
-- How a person of title 1 moves to title 2 after the invitation is outside this function and was not read.
-- The threshold values in gm_TitleWealthThresholds were not read.
+- Title 1 becomes title 2 through the Buergerrecht (citizenship) purchase, which needs bit 0x4000 (PrepareBuergerrecht.c:24). An AI person runs ai_RunBuergerrecht (GoldTL 0x00499ad0, RELOC): it pays 0x3e80 (16000) to the object of kind 0x115 in the category 0x0f building, writes title 2 to +0x0d and clears bit 0x4000 (ai_RunBuergerrecht.c:68-73). A human player accepts in d2_RunBuergerrechtDialog (GoldTL 0x005a92c0, RELOC), which pays the same amount, clears bit 0x4000 and sends action 0x69 with title 2 to the other players (d2_RunBuergerrechtDialog.c:160-175).
+- gm_TitleWealthThresholds (GoldTL 0x006653a0, read from the executable; game_float_constants.c:58) holds 0, 160000, 320000, 640000, 1600000, 3200000, 6400000, 8000000, 16000000, 32000000 for titles 1 to 10. A person needs more wealth than the entry of the next title.
 - The comment above the function in the C file (theft counter) does not match the code.
 - The caller gm_UpdateAllTitles lives in gm_UpdateAllBuildingLevels.c.

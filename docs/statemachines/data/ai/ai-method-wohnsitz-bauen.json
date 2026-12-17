@@ -78,7 +78,7 @@
       "init": 4,
       "min": 0,
       "max": 255,
-      "doc": "Building type id of the home (4, 5, 6 or 7 for houses)."
+      "doc": "Building type id of the home (houses: 4 House, 5 Townhouse, 6 Villa, 7 Palace)."
     },
     {
       "name": "home_is_house",
@@ -101,7 +101,7 @@
       "init": 1,
       "min": 0,
       "max": 5,
-      "doc": "Prototype byte +0x247 of the home type."
+      "doc": "Prototype byte +0x247 of the home type (1 House, 2 Townhouse, 3 Villa, 4 Palace)."
     },
     {
       "name": "req_building",
@@ -750,13 +750,10 @@
     }
   ],
   "notes": [
-    "ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:104..111, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.",
+    "ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:104..109, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.",
     "ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.",
     "When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.",
     "The upgrade branch for the actor's own decision prices the enlargement with gm_CalcBuildingCost, the requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.",
-    "House types 4 to 7 and the level byte at prototype +0x247 are ids from the building prototype table; their display names were not looked up."
-  ],
-  "findings": [
-    "ai_StartWohnsitzBauen.c:104..111 computes the successor types differently from the GOLDTL code at 0x00497ec0, where the successors are 4 to 5, 5 to 6 and 6 to 7. The machine follows the native code."
+    "House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by gm_InitGameData.c:60) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus \"House\" (0x4c6), 5 Buergerhaus \"Townhouse\" (0x4d4), 6 Villa \"Villa\" (0x4e2), 7 Palazzo \"Palace\" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types."
   ]
 }

@@ -75,6 +75,11 @@ stateDiagram-v2
 | `d3_ReloadAllTextures` | C source | RELOC | GOLD `0x00461080` | [`d3_ReloadAllTextures.c`](../../../../src/Develop/Units/d3/d3_ReloadAllTextures.c) |
 | `d3_ShutdownTextures` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0045c110` | [`d3_ShutdownTextures.c`](../../../../src/Develop/Units/d3/d3_ShutdownTextures.c) |
 
+## Sub-machines
+
+- [GOLD hicolor palette pool](d3-gold-hicolor-palette-pool.md): GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. d3_AllocateTexturePalette puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. d3_InitTextureStorage sets the capacity; d3_ReleaseAllRenderTextures frees all entries.
+- [GOLD render surface cache](d3-gold-surface-cache.md): GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextureStorage and emptied by d3_ReleaseAllRenderTextures.
+
 ## Notes
 
 - d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.

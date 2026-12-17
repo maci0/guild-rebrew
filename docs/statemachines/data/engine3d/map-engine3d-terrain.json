@@ -5,7 +5,7 @@
   "parent": "engine3d-overview",
   "subsystem": "engine3d",
   "kind": "dispatcher",
-  "summary": "Terrain, sky and light: the 9 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.",
+  "summary": "Terrain, sky and light: the 11 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.",
   "sources": [
     {
       "function": "d3_UpdateDaylightPhase",
@@ -43,6 +43,13 @@
       "basis": "source"
     },
     {
+      "function": "d3sm_GetSceneSuperMap",
+      "file": "src/Develop/Units/d3/d3sm_supermaps.c",
+      "module": "GOLDTL",
+      "va": "0x004026f0",
+      "basis": "source"
+    },
+    {
       "function": "d3_UpdateAndRenderSky",
       "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
       "module": "GOLDTL",
@@ -62,6 +69,14 @@
       "file": "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c",
       "module": "GOLDTL",
       "va": "0x00516de0",
+      "basis": "source"
+    },
+    {
+      "function": "d3sm_GetCellMaterial",
+      "file": "src/Develop/Units/d3/d3sm_GetCellMaterial.c",
+      "module": "GOLDTL",
+      "va": "0x0045a2e0",
+      "status": "RELOC",
       "basis": "source"
     },
     {
@@ -100,6 +115,11 @@
       "doc": "Time, season or the camera position changes: Hourly weather and sky blend."
     },
     {
+      "id": "to-d3sm-scene-supermap",
+      "label": "Scene path supermap on demand",
+      "doc": "Time, season or the camera position changes: Scene path supermap on demand."
+    },
+    {
       "id": "to-d3-sky-dome-update",
       "label": "Sky dome update and draw",
       "doc": "Time, season or the camera position changes: Sky dome update and draw."
@@ -113,6 +133,11 @@
       "id": "to-d3-floor-detail-level",
       "label": "Terrain mesh detail step",
       "doc": "Time, season or the camera position changes: Terrain mesh detail step."
+    },
+    {
+      "id": "to-d3-terrain-surface-type-cache",
+      "label": "Terrain surface type cache",
+      "doc": "Time, season or the camera position changes: Terrain surface type cache."
     },
     {
       "id": "to-d3-terrain-season-textures",
@@ -163,6 +188,12 @@
       "machine": "d3-weather-sky-blend"
     },
     {
+      "id": "d3sm-scene-supermap",
+      "label": "Scene path supermap on demand",
+      "doc": "Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneSuperMap (or d3sm_GetObjectSuperMap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4.",
+      "machine": "d3sm-scene-supermap"
+    },
+    {
       "id": "d3-sky-dome-update",
       "label": "Sky dome update and draw",
       "doc": "Per frame sky work: rebuild the dome mesh when it was invalidated, advance the alpha fade and texture scroll of every layer, find the last fully opaque layer and draw from it to the end of the list.",
@@ -179,6 +210,12 @@
       "label": "Terrain mesh detail step",
       "doc": "Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4.",
       "machine": "d3-floor-detail-level"
+    },
+    {
+      "id": "d3-terrain-surface-type-cache",
+      "label": "Terrain surface type cache",
+      "doc": "The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell.",
+      "machine": "d3-terrain-surface-type-cache"
     },
     {
       "id": "d3-terrain-season-textures",
@@ -250,6 +287,18 @@
     },
     {
       "from": "idle",
+      "to": "d3sm-scene-supermap",
+      "event": "to-d3sm-scene-supermap",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3sm-scene-supermap",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene path supermap on demand has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "d3-sky-dome-update",
       "event": "to-d3-sky-dome-update",
       "doc": "Time, season or the camera position changes."
@@ -283,6 +332,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Terrain mesh detail step has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-terrain-surface-type-cache",
+      "event": "to-d3-terrain-surface-type-cache",
+      "doc": "Time, season or the camera position changes."
+    },
+    {
+      "from": "d3-terrain-surface-type-cache",
+      "to": "idle",
+      "event": "done",
+      "doc": "Terrain surface type cache has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

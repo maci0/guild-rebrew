@@ -108,7 +108,7 @@
       "calls": [
         "cm_FlushCommandQueue",
         "cm_PollCommandQueue",
-        "ls_ID2Ptr"
+        "cm_ExecCommand"
       ],
       "src": "cm_DistributeStartingWares.c:89",
       "doc": "Not all characters have been confirmed yet. Keep pumping the network."
@@ -143,7 +143,7 @@
       "calls": [
         "cm_FlushCommandQueue",
         "cm_PollCommandQueue",
-        "ls_ID2Ptr"
+        "cm_ExecCommand"
       ],
       "src": "cm_DistributeStartingWares.c:111",
       "doc": "Not all skill changes have been confirmed yet."
@@ -157,7 +157,7 @@
     }
   ],
   "notes": [
-    "The wait loops call cm_FlushCommandQueue, cm_PollCommandQueue and ls_ID2Ptr but not cm_ExecCommand. ls_ID2Ptr was not read for this slice, so which call runs the handlers during the wait is open.",
+    "The wait loops call cm_FlushCommandQueue, cm_PollCommandQueue and cm_ExecCommand (0x004c4b00, call sites 0x00511a6e and 0x00511b55). cm_ExecCommand runs the handlers of the received commands during the wait.",
     "The loop treats -1 (a failed command) the same as 1 and moves on."
   ]
 }

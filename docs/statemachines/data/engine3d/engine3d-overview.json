@@ -16,10 +16,10 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/PreloadAnim.c",
-      "function": "PreloadAnim",
+      "function": "d3_ReleaseAnim",
+      "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
       "module": "GOLDTL",
-      "va": "0x0040eed0",
+      "va": "0x00434760",
       "status": "RELOC",
       "basis": "source"
     },
@@ -128,31 +128,31 @@
     {
       "id": "map-engine3d-frame",
       "label": "Frame and scene rendering",
-      "doc": "Frame and scene rendering: the 14 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.",
+      "doc": "Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.",
       "machine": "map-engine3d-frame"
     },
     {
       "id": "map-engine3d-objects",
       "label": "Scene objects",
-      "doc": "Scene objects: the 10 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
+      "doc": "Scene objects: the 16 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
       "machine": "map-engine3d-objects"
     },
     {
       "id": "map-engine3d-terrain",
       "label": "Terrain, sky and light",
-      "doc": "Terrain, sky and light: the 9 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.",
+      "doc": "Terrain, sky and light: the 11 machines of this part of the game and what activates them. Time, season or the camera position changes, and the matching machine takes over.",
       "machine": "map-engine3d-terrain"
     },
     {
       "id": "map-engine3d-effects",
       "label": "Effects and battle objects",
-      "doc": "Effects and battle objects: the 9 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
+      "doc": "Effects and battle objects: the 10 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.",
       "machine": "map-engine3d-effects"
     },
     {
       "id": "map-engine3d-sound",
       "label": "Sounds in the 3D world",
-      "doc": "Sounds in the 3D world: the 4 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.",
+      "doc": "Sounds in the 3D world: the 5 machines of this part of the game and what activates them. The listener or a sound source moves, and the matching machine takes over.",
       "machine": "map-engine3d-sound"
     },
     {
@@ -164,13 +164,13 @@
     {
       "id": "map-engine3d-loading",
       "label": "Model, scene and texture files",
-      "doc": "Model, scene and texture files: the 5 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
+      "doc": "Model, scene and texture files: the 8 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
       "machine": "map-engine3d-loading"
     },
     {
       "id": "map-engine3d-device",
       "label": "Display device and options",
-      "doc": "Display device and options: the 8 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.",
+      "doc": "Display device and options: the 11 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.",
       "machine": "map-engine3d-device"
     }
   ],

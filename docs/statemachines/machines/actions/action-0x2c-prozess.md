@@ -4,7 +4,7 @@ Generated from [`data/actions/action-0x2c-prozess.json`](../../data/actions/acti
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at least 24 hours ahead and files the charge with cm_RequestUpdateStraftatState. The handler waits for that command, announces the trial date to accuser, accused, judges and witnesses, then stages the request for the court session action (kind 0xa2 packet) and ends.
+Runs kind 0x2c, HE_PROZESS (lawsuit). The create handler picks a trial date at least 24 hours ahead and files the charge with cm_RequestUpdateStraftatState. The handler waits for that command, announces the trial date to accuser, accused, judges and witnesses, then stages a court trial cutscene (cutscene type 2) and ends.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/action-0x2c-prozess)
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 | 4 | 0 Charge filed | tick | `charge_status == 1` | 1 Trial announced | The court accepts the charge and sets the trial date (due_time). Each party that is a player (entity_state 6 or 7) gets a message with the date. | `announced = 1` | `gm_LookupEntityRecordById` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunAction0x2c.c:118` |
 | 5 | 0 Charge filed | tick | `charge_status == 2` | -1 Finished or cancelled | The court does not accept the charge. The accuser is told and the lawsuit is dropped. | `rejected_msg = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_RunAction0x2c.c:130` |
 | 6 | 1 Trial announced | tick | `replica \|\| !cmd_done` | 1 Trial announced | The trial date has not come yet, or this peer is not in charge. |  |  | `he_RunAction0x2c.c:42` |
-| 7 | 1 Trial announced | tick |  | -1 Finished or cancelled | Stages a request with byte 0xa2 at +0x26, the six party ids and the court at +0x74, due in 45 minutes, then schedules its own removal 2 minutes later. | `session_requested = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x2c.c:153` |
+| 7 | 1 Trial announced | tick |  | -1 Finished or cancelled | The trial day has come. The lawsuit books the court trial cutscene (type 2, flags 0xa2) with the parties, due in 45 minutes, and schedules its own removal 2 minutes later. cm_EnqueueStagedPacket sends the 0x114 byte entry as command 0x27 (cmdt_ALLOC_CUTSCENE) and cut_AllocCutscene copies it into the cutscene table. | `session_requested = 1` | `cm_EnqueueStagedPacket` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x2c.c:153` |
 | 8 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x2c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
 | 9 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x2c.c:39` |
 | 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x2c.c:39` |
@@ -100,4 +100,4 @@ stateDiagram-v2
 ## Notes
 
 - Lines 77 and 124 test b->entity_state == 6 || a->entity_state == 7 (accuser and accused mixed). This is the matched code, not a transcription error.
-- The staged packet layout at he_RunAction0x2c.c:134-151 was not traced to its consumer; the value 0xa2 at +0x26 matches the kind registered by he_RegisterAction0xa2Handler (he_InitSpecialOffices, he_RunSpecialOffices).
+- The staged packet at he_RunAction0x2c.c:134-151 is a cutscene entry: cm_EnqueueStagedPacket.c:10 sends it as cmdt_ALLOC_CUTSCENE (0x27) and cut_AllocCutscene.c:22 copies its 0x114 bytes into the cutscene table. Byte +8 = 2 is the cutscene type court trial (cut_ExecuteCutscene, see cut-prozess-trial), +0x26 = 0xa2 is the cutscene flag byte (0x80 human participants may not be struck off, cut_CutsceneReady.c:37; 0x20 widescreen; 0x02 run even when nobody watches), +0x30 is the participant count (5, or 6 when a torturer +0xc0 is named), +0x34 to +0x48 the participant ids from +0xac to +0xc0, +0x74 the court and +0x7c the serial of this lawsuit. The value 0xa2 is not an action kind. cut_ExecuteProzessPunishment.c:149 builds the same flags for a follow-up scene.

@@ -50,7 +50,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not initialized | init |  | Pool linked, slots cleared | Program start prepares the command memory once. |  |  | `cm_InitCommandQueue.c:14` |
-| 1 | Not initialized | reset |  | Init packet queued | A session starts without the separate init call. Reset repeats the pool setup itself. |  | `cm_SendCommandQueueInit` | `cm_ResetCommandQueue.c:33` |
+| 1 | Not initialized | reset |  | Init packet queued | A session starts without the separate init call. Reset repeats the pool setup itself. |  | `cm_SendCommandQueueInit` | `cm_ResetCommandQueue.c:59` |
 | 2 | Pool linked, slots cleared | reset |  | Init packet queued | A session starts: the client introduces itself to the server. |  | `cm_SendCommandQueueInit` | `cm_ResetCommandQueue.c:59` |
 | 3 | Init packet queued | wait |  | Waiting for type 3 reply | The scene setup asks for the server's answer and waits for it. |  | `cm_WaitForQueuedCommand` | `cm_RecvSceneInitPacket.c:15` |
 | 4 | Waiting for type 3 reply | automatic | `reply == 1` | Running | The server answered with the right magic number. The scene state is initialised from the reply and play can begin. |  | `d3_InitSceneState` `cm_RecycleCommandQueueNode` | `cm_RecvSceneInitPacket.c:22` |

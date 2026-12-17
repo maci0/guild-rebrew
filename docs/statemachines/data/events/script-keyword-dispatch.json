@@ -85,7 +85,7 @@
       "id": "if",
       "label": "If",
       "value": "2",
-      "doc": "An if statement. evt_ParseIfHead evaluates the condition; its body was not read for this slice.",
+      "doc": "An if statement. evt_ParseIfHead requires '(' after the keyword, evaluates the condition and pushes a block level of kind 2 with the keyword position and the result (at most 8 levels, else Too many looplevel... is logged). If the condition is false it skips the block after an opening brace, or everything up to the next semicolon for a single statement.",
       "kind": "final"
     },
     {
@@ -232,10 +232,6 @@
   "notes": [
     "The keyword order comes from the table slots written by evt_AllocScriptEngineBuffers: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The function is SIZE_MISMATCH in C; its native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.",
     "The keyword spellings were read from the binary (0x006796e8 to 0x00679735).",
-    "evt_ParseIfHead lives in evt_ReadToken.c and was not read."
-  ],
-  "findings": [
-    "evt_AllocScriptEngineBuffers.c:406-408 sets la to 0 before it stores the middle four bytes of #normalstep, so the C body writes zeros there and the keyword would be cut to #nor. Native 0x00429c3b and 0x00429c58 load the bytes from 0x006796f8 and store them unchanged.",
-    "evt_AllocScriptEngineBuffers.c:419-425 stores la (bytes 4 to 7 of #multistep) into evt_GlobalVariables, evt_GlobalVariableCount and the global variable capacity. Native clears eax at 0x00429c7f and stores 0 in all three (0x00429c99, 0x00429cb7, 0x00429cbc)."
+    "evt_ParseIfHead (evt_ReadToken.c:228, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0."
   ]
 }

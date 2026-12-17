@@ -24,13 +24,13 @@
       "doc": "Model index of sv_ClickedObjekt.",
       "values": {
         "0": "0 nothing",
-        "1": "stall 0x92",
-        "2": "stall 0x93",
-        "3": "stall 0x94",
-        "4": "stall 0x95",
-        "5": "stall 0x96",
-        "6": "stall 0x97",
-        "7": "stall 0x2db",
+        "1": "stall 0x92 Wood & Iron",
+        "2": "stall 0x93 Heavy Stone + Full Tankard",
+        "3": "stall 0x94 Aromatic Herbs + Phials",
+        "4": "stall 0x95 Rob's Raw Materials",
+        "5": "stall 0x96 Ian's Imports",
+        "6": "stall 0x97 Brian's Bookshelf",
+        "7": "stall 0x2db Mystical Paraphernalia + Wizardry",
         "8": "notice board",
         "9": "stage",
         "10": "Nuernberg contact",
@@ -72,45 +72,45 @@
     },
     {
       "id": "s92",
-      "label": "Marktstand panel 0x92",
+      "label": "Marktstand 0x92 Wood & Iron",
       "value": "0x92",
-      "doc": "The trade panel of the market stall (Marktstand) for joiner and smith goods is open. Object name ob_MARKTSTAND_TISCHLER_SCHMIEDE."
+      "doc": "The trade panel of the market stall (Marktstand) \"Wood & Iron\" (joiner and smith goods) is open. It sells, among others: Silver Ring, Rapier, Long Sword, Pistol, Crossbow, Walking Stick, Protective Cross. Object name ob_MARKTSTAND_TISCHLER_SCHMIEDE."
     },
     {
       "id": "s93",
-      "label": "Marktstand panel 0x93",
+      "label": "Marktstand 0x93 Heavy Stone + Full Tankard",
       "value": "0x93",
-      "doc": "The trade panel of the market stall (Marktstand) for stonemason and innkeeper goods is open. Object name ob_MARKTSTAND_STEINMETZ_WIRT."
+      "doc": "The trade panel of the market stall (Marktstand) \"Heavy Stone + Full Tankard\" (stonemason and innkeeper goods) is open. It sells, among others: Grindstone, Diamond, Lucky stone, Weak Beer, Strong Beer, Herbal Liqueur. Object name ob_MARKTSTAND_STEINMETZ_WIRT."
     },
     {
       "id": "s94",
-      "label": "Marktstand panel 0x94",
+      "label": "Marktstand 0x94 Aromatic Herbs + Phials",
       "value": "0x94",
-      "doc": "The trade panel of the market stall (Marktstand) for perfume and herbs is open. Object name ob_MARKTSTAND_PARFUM_KRAEUTER."
+      "doc": "The trade panel of the market stall (Marktstand) \"Aromatic Herbs + Phials\" (perfume and herbs) is open. It sells, among others: scents, Poison Dagger, Bomb, Toad Slime, Stink Bomb. Object name ob_MARKTSTAND_PARFUM_KRAEUTER."
     },
     {
       "id": "s95",
-      "label": "Marktstand panel 0x95",
+      "label": "Marktstand 0x95 Rob's Raw Materials",
       "value": "0x95",
-      "doc": "The trade panel of the market stall (Marktstand) for raw materials is open. Object name ob_MARKTSTAND_ROHSTOFFE."
+      "doc": "The trade panel of the market stall (Marktstand) \"Rob's Raw Materials\" (raw materials) is open. It sells, among others: Iron, Silver, Gold, Precious Stone, wood boards, Brick, Granite Block, Slate Tile. Object name ob_MARKTSTAND_ROHSTOFFE."
     },
     {
       "id": "s96",
-      "label": "Marktstand panel 0x96",
+      "label": "Marktstand 0x96 Ian's Imports",
       "value": "0x96",
-      "doc": "The trade panel of the market stall (Marktstand) for imported goods is open. Object name ob_MARKTSTAND_IMPORTEUR."
+      "doc": "The trade panel of the market stall (Marktstand) \"Ian's Imports\" (imported goods) is open. It sells, among others: Musk, Barley, Rye, Wool, Fabric and clothing such as Woollen Cloak and Magic Hat. Object name ob_MARKTSTAND_IMPORTEUR."
     },
     {
       "id": "s97",
-      "label": "Marktstand panel 0x97",
+      "label": "Marktstand 0x97 Brian's Bookshelf",
       "value": "0x97",
-      "doc": "The trade panel of the market stall (Marktstand) for church goods is open. Object name ob_MARKTSTAND_KIRCHE."
+      "doc": "The trade panel of the market stall (Marktstand) \"Brian's Bookshelf\" (church goods) is open. It sells, among others: Paper, Poem, On Talents I and II, Tirade of Hatred, Letter from Rome, Handicraft Certificate. Object name ob_MARKTSTAND_KIRCHE."
     },
     {
       "id": "s2db",
-      "label": "Marktstand panel 0x2db",
+      "label": "Marktstand 0x2db Mystical Paraphernalia + Wizardry",
       "value": "0x2db",
-      "doc": "The trade panel of the market stall (Marktstand) for occult goods is open. Object name ob_MARKTSTAND_OKKULT."
+      "doc": "The trade panel of the market stall (Marktstand) \"Mystical Paraphernalia + Wizardry\" (occult goods) is open. It sells, among others: Skull Candle, Necromancer's Robe, Sorcerer's Documents, Crystal Ball, Voodoo Doll. Object name ob_MARKTSTAND_OKKULT."
     },
     {
       "id": "brett",
@@ -325,6 +325,6 @@
   "notes": [
     "RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.",
     "The opened panels run inside the call. The states for them stand for the time the callee is on screen.",
-    "The glosses of the stall names are translations of the object names. The goods actually offered by panels 0x92 to 0x97 and 0x2db were not read."
+    "The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_MarketDefaults (spiel_data.c:92-178) names its stall in the target field, and gm_UpdateMarketStockSlots.c:97-109 puts the good into that stall object (SIZE_MISMATCH in GOLDTL, so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock."
   ]
 }

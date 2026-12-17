@@ -336,7 +336,7 @@
         "FindSlotEntryFiltered"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:124",
+      "src": "ai_StartHandleGrave.c:92",
       "doc": "No free grave of a higher grade exists there."
     },
     {
@@ -374,7 +374,7 @@
         "FindSlotEntryFiltered"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:124",
+      "src": "ai_StartHandleGrave.c:110",
       "doc": "The graveyard has no free grave."
     },
     {

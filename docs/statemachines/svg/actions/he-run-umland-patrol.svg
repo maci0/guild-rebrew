@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 773 1402" width="773" height="1402" role="img" aria-labelledby="t d" data-machine="he-run-umland-patrol" data-body="0 74 773 1328">
-<title id="t">Umland (countryside) patrol action (kind 101)</title><desc id="d">Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 24 hours and then return. During the patrol a rival patrol action of another house at the same point can trigger a fight cutscene. Kind 0x65 is HE_UMLAND_PATROL (countryside patrol) in he_ActionNames.</desc>
+<title id="t">Umland (countryside) patrol action (kind 101)</title><desc id="d">Up to 6 patrol members walk to a patrol point named at +0xac, patrol there for 24 hours and then return. During the patrol an ambush action (kind 0x48, HE_UEBERFALL) of another house at the same point can trigger a fight cutscene. Kind 0x65 is HE_UMLAND_PATROL (countryside patrol) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

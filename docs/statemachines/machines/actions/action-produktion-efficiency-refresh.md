@@ -63,5 +63,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Native evidence: test `cmp byte ptr [ebp + 0xd0], 0x3c; jb` at 0x571e44, reset at 0x571ff0, add at 0x57201e. The per-worker factors are taken from the C body, whose calls match the native call sequence between 0x571e51 and 0x571fe2; the floating point constants were not checked one by one.
+- Native evidence: test `cmp byte ptr [ebp + 0xd0], 0x3c; jb` at 0x571e44, reset at 0x571ff0, add at 0x57201e. The per-worker factors were read instruction by instruction between 0x571e51 and 0x571ffd and agree with the C body: skill + 0.5 (double 0x662908), 0.01 stored directly (0x3c23d70a at 0x571efc), 1.25 (float 0x664144), 0.9 (float 0x664090), (favor - 0.5) * 0.25 (doubles 0x662908, 0x662ad8). The divisor counts every worker id that is not -1, also those that no longer resolve (0x571eb8 jumps to the increment).
 - This counter runs inside state 1 of action-produktion. That state's `machine` link points to action-produktion-work-cycle, so this machine is linked through its parent only.

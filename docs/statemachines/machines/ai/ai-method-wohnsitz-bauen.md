@@ -165,10 +165,10 @@ stateDiagram-v2
 | `build_active` | input | bool | 0 |  | An active action 0xd (building in progress) of the actor exists. |
 | `owns_residence` | input | bool | 1 |  | One of the 256 building records belongs to the actor and has a class inside gm_ResidenceBuildingMask. |
 | `has_home` | input | bool | 1 |  | The home building pointer at actor+0x170 is set. |
-| `home_type` | input | int | 4 | 0..255 | Building type id of the home (4, 5, 6 or 7 for houses). |
+| `home_type` | input | int | 4 | 0..255 | Building type id of the home (houses: 4 House, 5 Townhouse, 6 Villa, 7 Palace). |
 | `home_is_house` | input | bool | 1 |  | The home's prototype class byte is 2. |
 | `home_busy` | input | bool | 0 |  | Flag bits 0x41 at home+0x5a are set (burning or under construction). |
-| `home_level` | input | int | 1 | 0..5 | Prototype byte +0x247 of the home type. |
+| `home_level` | input | int | 1 | 0..5 | Prototype byte +0x247 of the home type (1 House, 2 Townhouse, 3 Villa, 4 Palace). |
 | `req_building` | input | int | 5 | 0..255 | Building type id in the incoming request (request+4). |
 | `req_is_house` | input | bool | 1 |  | The requested type's prototype class byte is 2. |
 | `kind5` | input | bool | 1 |  | Entity kind byte (+2) is 5. |
@@ -192,16 +192,10 @@ stateDiagram-v2
 | `ai_StartWohnsitzBauen` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00497ec0` | [`ai_StartWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c) |
 | `ai_RunWohnsitzBauen` | C source | RELOC | GOLDTL `0x00498470` | [`ai_RunWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWohnsitzBauen.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_StartWohnsitzBauen.c:104..111 computes the successor types differently from the GOLDTL code at 0x00497ec0, where the successors are 4 to 5, 5 to 6 and 6 to 7. The machine follows the native code.
-
 ## Notes
 
-- ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:104..111, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.
+- ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:104..109, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.
 - ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
 - When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.
 - The upgrade branch for the actor's own decision prices the enlargement with gm_CalcBuildingCost, the requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.
-- House types 4 to 7 and the level byte at prototype +0x247 are ids from the building prototype table; their display names were not looked up.
+- House types in A_Geb.dat (lpGebaeudePROT, 0x24d bytes per type, read by gm_InitGameData.c:60) with name text id*14+0x48e from Text_D_Gebaeude.res: 4 Haus "House" (0x4c6), 5 Buergerhaus "Townhouse" (0x4d4), 6 Villa "Villa" (0x4e2), 7 Palazzo "Palace" (0x4f0). The level byte at prototype +0x247 is 1, 2, 3 and 4 for these types.

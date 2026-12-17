@@ -93,4 +93,4 @@ stateDiagram-v2
 - GOLDTL (0x0058a250) and GOLDDETL are NEAR_MATCHING. The GOLDTL listing was read in full and agrees with the C body: the C prices n + 3, n + 5, n + 8 with n = level / 3 + 2 equal the native level / 3 + 5, + 7, + 10.
 - A right click in the same frame wins over the buttons: the button tests are skipped (jne at 0x0058a469).
 - The value passed to gm_ModifyHealth is a price in action points: the command lowers field +0x194.
-- GOLD 0x00581c10 is SIZE_MISMATCH with 2176 bytes against 1110 here. The GOLD body was not read.
+- GOLD 0x00581c10 is SIZE_MISMATCH. functions.tsv lists 2176 bytes, but the body ends with the tail jump at 0x00582068 (1120 bytes). Its listing has the same calls, compares, pushed constants and branches in the same order as GOLDTL; only helper names and absolute addresses differ.

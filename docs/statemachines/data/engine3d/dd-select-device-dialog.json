@@ -226,7 +226,7 @@
     }
   ],
   "notes": [
-    "The device preselection picks the last listed device whose flag byte has bit 4 clear (line 161). What the bit means comes from dd_ExtractDeviceCaps and was not traced.",
+    "The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (line 161). dd_EnumDevicesCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); dd_ExtractDeviceCaps keeps it. So the dialog preselects the last hardware accelerated device.",
     "A driver change to the already listed driver returns at once (line 106).",
     "Error strings name the original file D:\\develop\\Units\\dd_vesa\\Dd_vesa.c, lines 889 to 947.",
     "The TL builds use Direct3D 8 and have no such dialog. See d3-display-adapter-enumeration.",

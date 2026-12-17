@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
     },
     {
       "name": "category_1f",
@@ -342,9 +342,6 @@
     "GOLDTL and GOLDDETL are SIZE_MISMATCH. All transitions were read from the GOLDTL listing of 0x0058d5f0 (0x0058d5f0 to 0x0058dbcb). The C body was used for names only.",
     "The status poll is tested before the first inner frame, so a command that is already done costs no frame. The model needs one frame event for it.",
     "The per frame label refresh (0x0058d92a to 0x0058da2d) changes no control flow. A button stays enabled while searches for its good are running.",
-    "functions.tsv has no GOLD entry for this function. GOLDDETL 0x005732b0 was not read."
-  ],
-  "findings": [
-    "Native differences from the C body: the first he_StartHandlungSearch call passes 2 as its first argument (the C passes the button count), and the third good for a building that is not category 0x1f is the constant 0x227."
+    "GOLDDETL 0x005732b0 (1510 bytes) has the same instruction sequence as GOLDTL apart from absolute addresses. In GOLD the same dialog (form HANDEL\\HANDEL_SUCHEN, string 0x62a634) is d2_OpenTradeSearch at 0x00585030 (RELOC, src/Develop/Units/d2.v1/d2_OpenTradeSearch.c). Its listing has the same calls and conditional branches in the same order; only the GOLD names of the helpers and the control record offsets differ."
   ]
 }

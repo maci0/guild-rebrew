@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-turn90-start.json`](../../data/characters/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body because the C body is SIZE_MISMATCH and has the two clips swapped.
+ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body because the C body is SIZE_MISMATCH.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-turn90-start)
 
@@ -70,12 +70,6 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ch_StartTurn90Animation` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004092d0` | [`ch_StartTurn90Animation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c) |
-
-## Findings
-
-Native code differs from the recovered C source here.
-
-- src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c:28 and :32 attach dreh_90_links for angles below -0.2 and dreh_90_rechts for angles of 0.2 and above, while native GOLDTL 0x004092d0 pushes dreh_90_links at 0x00409311 for angles of 0.2 and above and dreh_90_rechts at 0x00409308 for angles below -0.2.
 
 ## Notes
 

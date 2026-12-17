@@ -99,7 +99,7 @@ stateDiagram-v2
 | `has_0x256` | input | bool | 1 |  | The building contains object 0x256. |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod(0x42, entity, 1, ...). |
 | `slot_exists` | input | bool | 0 |  | gm_LookupSlot170ByKey(building id) != 0. |
-| `flag_31` | input | bool | 0 |  | Bit 0x80000000 of entity+0x1cc. |
+| `flag_31` | input | bool | 0 |  | Bit 0x80000000 of entity+0x1cc. Nothing sets it (the request goes to +0x1e8), so it is always 0. |
 | `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 6, filter 0xe07c43b4/1, 0..gm_RandomMod(0x20)+0x20) finds a target that resolves. |
 | `shot_ok` | input | bool | 1 |  | gm_ComputeCannonShot(entity, tower, target) != 0. |
 | `slot_requested` | output | bool | 0 |  | The call sent the slot request (cm_RequestChangeBits and cm_SendSlotAddNCta). |
@@ -113,5 +113,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The guard reads bit 0x80000000 at +0x1cc while the request names offset 0x1e8 (line 79 against line 80). Which field the server changes was not verified, so flag_31 stays an input.
+- The guard reads bit 0x80000000 at +0x1cc but the request sets it at +0x1e8 (ai_StartCannonTower.c:79, 80). The native code has the same offsets (GOLDTL 0x0048e69e reads [edi+0x1cc], 0x0048e6b4 pushes 0x1e8; RELOC), so this is original behaviour. No C source sets bit 31 of +0x1cc (all cm_RequestChangeBits on 0x1cc and direct writes were checked), and gm_RunRoundUpdate.c:111 clears it every round (mask 0x3d31ffc7). +0x1e8 is the NPC action flags word (ai_RollNpcActionFlags.c:33, bits 0x100, 0x200, 0x400 from ai_RunPamphlete, ai_RunAnschwaerzen, ai_RunBestechung) and no C source reads its bit 31. flag_31 is therefore always 0: whenever the building has no slot the routine sends the request again.
 - The third argument is not tested in this callback.

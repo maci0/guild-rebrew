@@ -4,13 +4,13 @@ Generated from [`data/ui/map-ui-workshops.json`](../../data/ui/map-ui-workshops.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md)
 
-Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.
+Workshop and guard rooms: the 25 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/map-ui-workshops)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 2 (Feature) | 25 | 48 |  |
+| dispatcher | 2 (Feature) | 26 | 50 |  |
 
 ![Workshop and guard rooms](../../svg/ui/map-ui-workshops.svg)
 
@@ -41,7 +41,8 @@ stateDiagram-v2
     state "Wachhof regeneration menu" as s21
     state "Wachstube menu" as s22
     state "Wachstube regeneration menu" as s23
-    state "Workshop book HUD" as s24
+    state "Ware lane header of the stock grid" as s24
+    state "Workshop book HUD" as s25
     [*] --> s0
     s0 --> s1: to-ui-d2-brauen-menu
     s1 --> s0: done
@@ -89,8 +90,10 @@ stateDiagram-v2
     s22 --> s0: done
     s0 --> s23: to-ui-d2-wachstube-regen-menu
     s23 --> s0: done
-    s0 --> s24: to-ui-d2-workshop-book-hud
+    s0 --> s24: to-ui-d2-produktion-ware-lane-header
     s24 --> s0: done
+    s0 --> s25: to-ui-d2-workshop-book-hud
+    s25 --> s0: done
 ```
 
 ## States
@@ -121,6 +124,7 @@ stateDiagram-v2
 | Wachhof regeneration menu |  | normal | Frame loop of the guard yard. Three hotspots (target, night, regeneration) all open the worker training dialog. Registration and the click test both need UI flag 0x200. | [Wachhof (guard yard) regeneration menu](ui-d2-wachhof-regen-menu.md) |
 | Wachstube menu |  | normal | Frame loop of the guard room. Flag 0x200 gives equipment and regeneration, flag 0x400 gives storage and transport. | [Wachstube (guard room) menu](ui-d2-wachstube-menu.md) |
 | Wachstube regeneration menu |  | normal | Frame loop with two hotspots (strings at 0x6aa3b0 and 0x6ab2a0) that both open the worker training dialog. Registration and the click test both need UI flag 0x200. | [Wachstube (guard room) regeneration menu](ui-d2-wachstube-regen-menu.md) |
+| Ware lane header of the stock grid |  | normal | The stock grid of the Produktion, trade and equipment panels is split into lanes: four input lanes (d2_WareInputLanes) and two output lanes (d2_WareOutputLanes). | [Ware lane header of the stock grid](ui-d2-produktion-ware-lane-header.md) |
 | Workshop book HUD |  | normal | Frame loop that offers only the master certificate and the staff book, both registered every frame without a flag test. | [Workshop book HUD](ui-d2-workshop-book-hud.md) |
 
 ## Transitions
@@ -173,8 +177,10 @@ stateDiagram-v2
 | 43 | Wachstube menu | done |  | View shown | Wachstube menu has finished its step and control returns to the caller. |  |  |  |
 | 44 | View shown | to-ui-d2-wachstube-regen-menu |  | Wachstube regeneration menu | The player enters a workshop, a guard house or a farm. |  |  |  |
 | 45 | Wachstube regeneration menu | done |  | View shown | Wachstube regeneration menu has finished its step and control returns to the caller. |  |  |  |
-| 46 | View shown | to-ui-d2-workshop-book-hud |  | Workshop book HUD | The player enters a workshop, a guard house or a farm. |  |  |  |
-| 47 | Workshop book HUD | done |  | View shown | Workshop book HUD has finished its step and control returns to the caller. |  |  |  |
+| 46 | View shown | to-ui-d2-produktion-ware-lane-header |  | Ware lane header of the stock grid | The player enters a workshop, a guard house or a farm. |  |  |  |
+| 47 | Ware lane header of the stock grid | done |  | View shown | Ware lane header of the stock grid has finished its step and control returns to the caller. |  |  |  |
+| 48 | View shown | to-ui-d2-workshop-book-hud |  | Workshop book HUD | The player enters a workshop, a guard house or a farm. |  |  |  |
+| 49 | Workshop book HUD | done |  | View shown | Workshop book HUD has finished its step and control returns to the caller. |  |  |  |
 
 ## Events
 
@@ -203,6 +209,7 @@ stateDiagram-v2
 | `to-ui-d2-wachhof-regen-menu` | Wachhof regeneration menu | The player enters a workshop, a guard house or a farm: Wachhof (guard yard) regeneration menu. |
 | `to-ui-d2-wachstube-menu` | Wachstube menu | The player enters a workshop, a guard house or a farm: Wachstube (guard room) menu. |
 | `to-ui-d2-wachstube-regen-menu` | Wachstube regeneration menu | The player enters a workshop, a guard house or a farm: Wachstube (guard room) regeneration menu. |
+| `to-ui-d2-produktion-ware-lane-header` | Ware lane header of the stock grid | The player enters a workshop, a guard house or a farm: Ware lane header of the stock grid. |
 | `to-ui-d2-workshop-book-hud` | Workshop book HUD | The player enters a workshop, a guard house or a farm: Workshop book HUD. |
 | `done` | part finished | The active part has done its work and returns to the code that called it. |
 
@@ -233,6 +240,7 @@ stateDiagram-v2
 | `d2_RunWachhofRegenMenu` | C source | RELOC | GOLDTL `0x005b0010` | [`d2_RunWachhofRegenMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunWachhofRegenMenu.c) |
 | `d2_RunWachstubeMenu` | C source | RELOC | GOLDTL `0x005ae3e0` | [`d2_RunWachstubeMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunWachstubeMenu.c) |
 | `d2_RunWachstubeRegenMenu` | C source | RELOC | GOLDTL `0x005ae600` | [`d2_RunWachstubeRegenMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunWachstubeRegenMenu.c) |
+| `d2_DrawProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597940` | [`d2_DrawProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c) |
 | `d2_RunWorkshopBookHud` | C source | RELOC | GOLDTL `0x0059b0b0` | [`d2_RunWorkshopBookHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c) |
 
 ## Sub-machines
@@ -260,6 +268,7 @@ stateDiagram-v2
 - [Wachhof (guard yard) regeneration menu](ui-d2-wachhof-regen-menu.md): Frame loop of the guard yard. Three hotspots (target, night, regeneration) all open the worker training dialog. Registration and the click test both need UI flag 0x200.
 - [Wachstube (guard room) menu](ui-d2-wachstube-menu.md): Frame loop of the guard room. Flag 0x200 gives equipment and regeneration, flag 0x400 gives storage and transport.
 - [Wachstube (guard room) regeneration menu](ui-d2-wachstube-regen-menu.md): Frame loop with two hotspots (strings at 0x6aa3b0 and 0x6ab2a0) that both open the worker training dialog. Registration and the click test both need UI flag 0x200.
+- [Ware lane header of the stock grid](ui-d2-produktion-ware-lane-header.md): The stock grid of the Produktion, trade and equipment panels is split into lanes: four input lanes (d2_WareInputLanes) and two output lanes (d2_WareOutputLanes). Each lane record of 0x14 bytes keeps its position (+0, +4), the slot count last shown (+8), the slot count wanted (+0xc) and the id of its header element (+0x10). d2_SyncWareProduktionSlotGrid sets the wanted count from the building's lane layout; every grid pass creates a missing header with image 0x743, re-images it to 0x741 + count when the count changed, and shows it only while the lane has at least two slots.
 - [Workshop book HUD](ui-d2-workshop-book-hud.md): Frame loop that offers only the master certificate and the staff book, both registered every frame without a flag test.
 
 ## Notes

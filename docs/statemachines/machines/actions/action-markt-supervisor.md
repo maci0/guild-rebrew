@@ -55,9 +55,9 @@ stateDiagram-v2
 | 4 | Other value: idle | tick |  | Other value: idle | The state holds a value this function has no work for, so the market stands still. Purpose of such values is not clear from the code. |  |  | `0x00568107` |
 | 5 | 0 Hourly market pass | tick |  | 0 Hourly market pass | The market restocks, sells surplus and reprices its goods, then rests for an hour. Due time = now + 1 hour and action_state = 0 (0x00568db0). The exit test 'hour >= 0x16 frees the action' at 0x00568d61 cannot fire in the call that passed the hour <= 0x14 gate unless the clock moved. | `passes++` | `gm_GetSeasonTreasury` `cm_RequestMoveCredits` `gm_FindCityItemHolder` `cm_SendSellObjekt` `gm_CalcMarketSlotPrice` `cm_SendMarktSlotDelta` `gm_FindKind47ByOwner` `gm_AddTime` | `0x00568db0` |
 | 6 | -1 / -2 Rebind to city | tick |  | 0 Hourly market pass | The supervisor is tied to the city again and market work resumes. he_SetActionSubject(action, city entity index), action_state = 0. |  | `he_SetActionSubject` | `0x00568dc1` |
-| 7 | 0 Hourly market pass | set-negative |  | -1 / -2 Rebind to city | The market's supervisor has to be tied to the city again before the next pass. Code outside this function writes -1 or -2; the writer was not traced. |  |  | `0x005680ff` |
+| 7 | 0 Hourly market pass | set-negative |  | -1 / -2 Rebind to city | The market's supervisor has to be tied to the city again before the next pass. he_CancelInvalidBuildingAction writes -2 before the dispatch when the owning player entity is gone from its slot or has type 0xf. |  |  | `0x005680ff` |
 | 8 | 0 Hourly market pass | set-other |  | Other value: idle | The market stops working. Code outside this function writes a state above 0 or below -2; who does this and why is unknown. |  |  | `0x00568107` |
-| 9 | Other value: idle | set-negative |  | -1 / -2 Rebind to city | A stopped market can start again by being tied to the city first. Code outside this function writes -1 or -2; the writer was not traced. |  |  | `0x005680ff` |
+| 9 | Other value: idle | set-negative |  | -1 / -2 Rebind to city | A stopped market can start again by being tied to the city first. he_CancelInvalidBuildingAction writes -2 before the dispatch when the owning player entity is gone from its slot or has type 0xf. |  |  | `0x005680ff` |
 
 ## Events
 
@@ -90,5 +90,5 @@ stateDiagram-v2
 ## Notes
 
 - he_RunMarktSupervisor is SIZE_MISMATCH in all three editions (3459 bytes each). Gates, state tests and state writes were read from GOLDTL 0x00568060.
-- he_StartMarktSupervisor does not write action_state; the machine assumes the record starts at 0. It sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60.
-- Who writes a negative state for this action was not traced.
+- he_StartMarktSupervisor does not write action_state; he_CreateEventFromRequest.c:62 (RELOC, GOLDTL 0x00545fe0) sets it to 0 before calling the create handler, so the record starts at 0. The create handler sets the due time through sim_SetSyncParams(t, 5, 0, 0) plus one hour and copies it to +0x60. The only creator is he_RestartMarktSupervisor (GOLDTL 0x00549130), which frees an existing kind 0x3b record and requests a new one with flags 1 and the local player's entity as owner.
+- The negative state comes from he_CancelInvalidBuildingAction (RELOC, GOLDTL 0x00546be0), which runs before every dispatch: it writes -2 when the owner slot no longer holds the owning entity (the local player who created the record) or that entity has type 0xf. Kind 0x3b is not in its list for a dead owner. he_RunMarktSupervisor then binds the record to the city entity. No writer of -1 for kind 0x3b was found: he_RestartMarktSupervisor is the only code that searches for kind 0x3b.

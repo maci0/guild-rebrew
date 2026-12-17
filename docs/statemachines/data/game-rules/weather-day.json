@@ -195,7 +195,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt.",
-      "src": "gm_UpdateWeatherAndSky.c:80"
+      "src": "gm_UpdateWeatherAndSky.c:176"
     },
     {
       "from": "snow",
@@ -211,7 +211,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored snow day is applied again.",
-      "src": "gm_UpdateWeatherAndSky.c:79"
+      "src": "gm_UpdateWeatherAndSky.c:161"
     },
     {
       "from": "snow-rain",
@@ -228,7 +228,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored mixed day is applied again.",
-      "src": "gm_UpdateWeatherAndSky.c:79"
+      "src": "gm_UpdateWeatherAndSky.c:167"
     }
   ],
   "notes": [

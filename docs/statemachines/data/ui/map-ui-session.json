@@ -5,7 +5,7 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.",
+  "summary": "New game, mission and network screens: the 11 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.",
   "sources": [
     {
       "function": "d2_RunCreatePlayerWizard",
@@ -13,6 +13,13 @@
       "module": "GOLDTL",
       "va": "0x005144a0",
       "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+      "function": "d2_RefreshTownView",
+      "module": "GOLDTL",
+      "va": "0x00527f60",
       "basis": "source"
     },
     {
@@ -29,6 +36,20 @@
       "module": "GOLDTL",
       "va": "0x00539930",
       "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c",
+      "function": "d2_ShowLoadingScreen",
+      "module": "GOLDTL",
+      "va": "0x0053f4c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_mission_dialogs.c",
+      "function": "d2_HandleMissionTurnEnd",
+      "module": "GOLDTL",
+      "va": "0x004b6470",
+      "basis": "source"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
@@ -75,6 +96,11 @@
       "doc": "The player sets up or ends a game: Create player wizard."
     },
     {
+      "id": "to-ui-d2-hud-city-arms-button",
+      "label": "HUD city coat of arms button",
+      "doc": "The player sets up or ends a game: HUD city coat of arms button."
+    },
+    {
       "id": "to-ui-d2-active-history-mission-dialog",
       "label": "History mission end dialog",
       "doc": "The player sets up or ends a game: History mission end dialog."
@@ -83,6 +109,16 @@
       "id": "to-ui-d2-server-browser",
       "label": "LAN server browser",
       "doc": "The player sets up or ends a game: LAN server browser (multiplayer join)."
+    },
+    {
+      "id": "to-ui-d2-loading-screen",
+      "label": "Loading screen form",
+      "doc": "The player sets up or ends a game: Loading screen form."
+    },
+    {
+      "id": "to-ui-d2-mission-turn-end-dialogs",
+      "label": "Mission turn end dialog routing",
+      "doc": "The player sets up or ends a game: Mission turn end dialog routing."
     },
     {
       "id": "to-ui-d2-new-game-city-entry",
@@ -129,6 +165,12 @@
       "machine": "ui-d2-create-player-wizard"
     },
     {
+      "id": "ui-d2-hud-city-arms-button",
+      "label": "HUD city coat of arms button",
+      "doc": "The town HUD shows the coat of arms of the active town as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest of the HUD.",
+      "machine": "ui-d2-hud-city-arms-button"
+    },
+    {
       "id": "ui-d2-active-history-mission-dialog",
       "label": "History mission end dialog",
       "doc": "Shown after a history mission briefing. Three list entries: take a random follow up mission, continue without one, or leave to the game loop. Each choice sends system message 10 and waits for the command.",
@@ -139,6 +181,18 @@
       "label": "LAN server browser",
       "doc": "Multiplayer screen that lists games announced on the local network. The list is refreshed at entry, every 1500 game ticks and on demand. Join stores the chosen host in the ini file and returns 1; the third button asks for a host address by hand.",
       "machine": "ui-d2-server-browser"
+    },
+    {
+      "id": "ui-d2-loading-screen",
+      "label": "Loading screen form",
+      "doc": "The loading screen shown while a game session is set up: a random backdrop, the Loading form (network or single player variant) with a 0x246 wide progress bar, and a status line for network loads. d2_LoadingScreenFormId holds the form; progress updates skip only the value -1, and the fade to black at the end destroys the form without resetting the handle.",
+      "machine": "ui-d2-loading-screen"
+    },
+    {
+      "id": "ui-d2-mission-turn-end-dialogs",
+      "label": "Mission turn end dialog routing",
+      "doc": "Picks the dialog shown when a mission ends its turn. main_RunFrameLoop calls d2_HandleMissionTurnEnd once per frame while gm_ActiveMissionEntityId is set in the world HUD. Single player goes to d2_FinishHistoryMissionDialog.",
+      "machine": "ui-d2-mission-turn-end-dialogs"
     },
     {
       "id": "ui-d2-new-game-city-entry",
@@ -186,6 +240,18 @@
     },
     {
       "from": "idle",
+      "to": "ui-d2-hud-city-arms-button",
+      "event": "to-ui-d2-hud-city-arms-button",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-hud-city-arms-button",
+      "to": "idle",
+      "event": "done",
+      "doc": "HUD city coat of arms button has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "ui-d2-active-history-mission-dialog",
       "event": "to-ui-d2-active-history-mission-dialog",
       "doc": "The player sets up or ends a game."
@@ -207,6 +273,30 @@
       "to": "idle",
       "event": "done",
       "doc": "LAN server browser has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-loading-screen",
+      "event": "to-ui-d2-loading-screen",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-loading-screen",
+      "to": "idle",
+      "event": "done",
+      "doc": "Loading screen form has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-mission-turn-end-dialogs",
+      "event": "to-ui-d2-mission-turn-end-dialogs",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "ui-d2-mission-turn-end-dialogs",
+      "to": "idle",
+      "event": "done",
+      "doc": "Mission turn end dialog routing has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

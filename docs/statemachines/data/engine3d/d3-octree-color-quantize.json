@@ -1,0 +1,230 @@
+{
+  "id": "d3-octree-color-quantize",
+  "title": "Octree color quantization",
+  "level": 3,
+  "parent": "map-engine3d-loading",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "Reduces a true color image to a palette when the file loader (vfs_low.c:543, 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
+  "stateVar": "d3_OctreeTablesInitialized (one-time latch); the steps run within one call",
+  "sources": [
+    {
+      "function": "d3_QuantizeImageOctree",
+      "file": "src/Develop/Units/d3/d3_QuantizeImageOctree.c",
+      "module": "GOLDTL",
+      "va": "0x0041bcd0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ReduceOctreeColors",
+      "file": "src/Develop/Units/d3/d3_ReduceOctreeColors.c",
+      "module": "GOLDTL",
+      "va": "0x0041c290",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tables_ready",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_OctreeTablesInitialized: the octree lookup tables were built in an earlier call."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_AllocOctreeNodes got the node memory."
+    },
+    {
+      "name": "histogram_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_BuildOctreeHistogram inserted every pixel color."
+    },
+    {
+      "name": "pixels_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_QuantizeImagePixels mapped every pixel to a palette index."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "failed",
+        "1": "image quantized"
+      },
+      "doc": "Return value of d3_QuantizeImageOctree."
+    }
+  ],
+  "events": [
+    {
+      "id": "quantize",
+      "label": "d3_QuantizeImageOctree(dst, src, w, h, colors, pitch, palette)",
+      "doc": "The image loader asks for a palette version of a true color image."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No quantization runs."
+    },
+    {
+      "id": "tables",
+      "label": "Tables checked",
+      "kind": "choice",
+      "doc": "The one-time table setup is done or was done before."
+    },
+    {
+      "id": "allocated",
+      "label": "Tree allocated",
+      "kind": "choice",
+      "doc": "The octree node memory exists."
+    },
+    {
+      "id": "histogram",
+      "label": "Histogram built",
+      "kind": "choice",
+      "doc": "Every image color is counted in the octree leaves."
+    },
+    {
+      "id": "mapped",
+      "label": "Pixels mapped",
+      "kind": "choice",
+      "doc": "The tree is reduced, the palette assigned and the pixels converted."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "doc": "The call returned; result tells success or failure."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "tables",
+      "event": "quantize",
+      "guard": "!tables_ready",
+      "actions": [
+        "tables_ready = 1"
+      ],
+      "calls": [
+        "d3_InitOctreeTables"
+      ],
+      "doc": "The first call of the run builds the lookup tables and sets the latch.",
+      "src": "d3_QuantizeImageOctree.c:11"
+    },
+    {
+      "from": "idle",
+      "to": "tables",
+      "event": "quantize",
+      "doc": "Later calls reuse the tables.",
+      "src": "d3_QuantizeImageOctree.c:11"
+    },
+    {
+      "from": "done",
+      "to": "tables",
+      "event": "quantize",
+      "doc": "Another image is quantized with the existing tables.",
+      "src": "d3_QuantizeImageOctree.c:11"
+    },
+    {
+      "from": "tables",
+      "to": "allocated",
+      "guard": "alloc_ok",
+      "calls": [
+        "d3_AllocOctreeNodes"
+      ],
+      "doc": "Node memory for the octree is allocated.",
+      "src": "d3_QuantizeImageOctree.c:15"
+    },
+    {
+      "from": "tables",
+      "to": "done",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "d3_FreeOctreeNodes"
+      ],
+      "doc": "Allocation failed; partial memory is freed and the image stays unconverted.",
+      "src": "d3_QuantizeImageOctree.c:16"
+    },
+    {
+      "from": "allocated",
+      "to": "histogram",
+      "guard": "histogram_ok",
+      "calls": [
+        "d3_BuildOctreeHistogram"
+      ],
+      "doc": "Every pixel's color is counted in the tree.",
+      "src": "d3_QuantizeImageOctree.c:19"
+    },
+    {
+      "from": "allocated",
+      "to": "done",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "d3_FreeOctreeNodes"
+      ],
+      "doc": "Building the histogram failed; the tree is freed.",
+      "src": "d3_QuantizeImageOctree.c:20"
+    },
+    {
+      "from": "histogram",
+      "to": "mapped",
+      "guard": "pixels_ok",
+      "calls": [
+        "d3_ReduceOctreeColors",
+        "d3_AssignOctreePalette",
+        "d3_QuantizeImagePixels"
+      ],
+      "doc": "Heap nodes are merged into their parents until at most the requested number of colors remain, palette indexes are assigned and the pixels mapped.",
+      "src": "d3_QuantizeImageOctree.c:23"
+    },
+    {
+      "from": "histogram",
+      "to": "done",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "d3_ReduceOctreeColors",
+        "d3_AssignOctreePalette",
+        "d3_FreeOctreeNodes"
+      ],
+      "doc": "Mapping the pixels failed; the tree is freed.",
+      "src": "d3_QuantizeImageOctree.c:26"
+    },
+    {
+      "from": "mapped",
+      "to": "done",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d3_FreeOctreeNodes",
+        "d3_CopyOctreePalette"
+      ],
+      "doc": "The tree is freed and the palette copied to the caller.",
+      "src": "d3_QuantizeImageOctree.c:29"
+    }
+  ],
+  "notes": [
+    "d3_ReduceOctreeColors works on a heap of octree nodes kept in order by d3_SiftDownOctreeHeap; each step folds the top node's count and color sums into its parent one level up, clears the child's bit in the parent mask and either replaces the heap top with the parent or, when the parent already had a count, removes the top. It stops when the heap holds no more than the limit.",
+    "The same body is at GOLD 0x004206d0 and GOLDDETL 0x00419970 (RELOC in all editions)."
+  ]
+}

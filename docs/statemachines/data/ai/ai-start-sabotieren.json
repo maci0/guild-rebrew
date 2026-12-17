@@ -398,7 +398,7 @@
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren.c:186",
+      "src": "ai_StartSabotieren.c:156",
       "doc": "Another event or action already affects the target, so sabotage is pointless now."
     },
     {

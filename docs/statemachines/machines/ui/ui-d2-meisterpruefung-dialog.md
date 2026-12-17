@@ -96,4 +96,4 @@ stateDiagram-v2
 ## Notes
 
 - The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26.
-- GOLD (0x005970d0, 1296 bytes) is SIZE_MISMATCH against this C body and was not read. The C macros say GOLD confirms on button action 0 and uses d2_AddWindowSlider. The machine describes GOLDTL and GOLDDETL (RELOC).
+- GOLD 0x005970d0 was read (the function ends at 0x0059745f, 912 bytes; the 1296 byte inventory extent runs past it). Its 36 calls come in the same order as GOLDTL 0x005a02b0, with the GOLD counterparts d2_CenterTopLevelWindows, d2_UpdateWindowSpriteBounds, d2_ResetScreenInputState, gm_EstimateActionCompletion, d2_AddWindowSlider and d2_FreeWindowSlot. The confirm test is action 0 in GOLD (test ecx, ecx at 0x0059734d) and 2 in GOLDTL (0x005a052b), as MEISTER_CONFIRM_ACTION says. The machine holds for all three editions.

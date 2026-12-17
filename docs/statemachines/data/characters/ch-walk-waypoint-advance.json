@@ -115,6 +115,35 @@
       "type": "bool",
       "init": 0,
       "doc": "The block time stamp (+0x154) was set."
+    },
+    {
+      "name": "follow",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x8 of +0x160: the walk follows a named character (+0x110)."
+    },
+    {
+      "name": "target_moved",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The followed character is more than 70 units from the position stored at +0x134."
+    },
+    {
+      "name": "rebuild_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_BuildWalkPathBuffer found a path and returned 1."
+    },
+    {
+      "name": "new_count",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "doc": "Waypoint count ch_BuildWalkPathBuffer writes to +0xf0 (ch_DownsamplePath result)."
     }
   ],
   "events": [
@@ -216,6 +245,27 @@
     },
     {
       "from": "en-route",
+      "to": "en-route",
+      "event": "step",
+      "guard": "follow && index % 4 == 0 && target_moved && rebuild_ok && new_count > 1",
+      "actions": [
+        "count = new_count",
+        "index = 1",
+        "cooldown = max(cooldown - 1, 0)",
+        "ret = 1",
+        "blocked = 0"
+      ],
+      "calls": [
+        "CompareVector3WithinTolerance",
+        "ch_BuildWalkPathBuffer",
+        "d3_GridPointToWorld",
+        "d3_ComputeYawToTarget"
+      ],
+      "doc": "The followed character moved, so the path to it is rebuilt: a new waypoint buffer, count from ch_DownsamplePath, index 0 then advanced to 1, and its position stored at +0x134..+0x13c.",
+      "src": "ch_UpdateWalkOnPath.c:135"
+    },
+    {
+      "from": "en-route",
       "to": "final-approach",
       "event": "step",
       "guard": "index + 1 >= count && exact_end && !(in_city && retargets > 4) && !near_end",
@@ -268,7 +318,7 @@
     }
   ],
   "notes": [
-    "With flag 0x8 of +0x160 (follow a named character) the path is rebuilt by ch_BuildWalkPathBuffer every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath.c:135). ch_BuildWalkPathBuffer is SIZE_MISMATCH and was not traced.",
+    "With flag 0x8 of +0x160 (follow a named character) the path is rebuilt every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath.c:135). ch_BuildWalkPathBuffer is SIZE_MISMATCH; its native code (GOLDTL 0x004090d0..0x004092ce) was read: it returns 0 and changes nothing when either position does not project onto the supermap (0x00409113, 0x00409145) or FindPath returns -1 (0x0040921f); otherwise it replaces the buffer at +0xf4 (0x0040925e), writes the ch_DownsamplePath count to +0xf0 (0x0040927c), sets +0xf8 to 0 and +0xfc to -1 (0x00409288, 0x00409292) and stores the followed character's position at +0x134..+0x13c. This matches ch_BuildWalkPathBuffer.c:120..140. The caller then advances the index to 1. The model leaves out a rebuilt path of 1 waypoint or fewer, which ends the walk in the same step.",
     "When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_UpdateWalkOnPath.c:149).",
     "In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_UpdateWalkOnPath.c:159).",
     "Target speed (+0x5c) per waypoint: 45 or 75 or 15 by walker class, and for the last waypoint 24 or 64 or g_662924; tripled when the scene has a floor object (+0xac).",

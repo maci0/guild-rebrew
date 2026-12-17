@@ -113,12 +113,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_StartBildungBeruf` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00495fe0` | [`ai_StartBildungBeruf.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_StartBildungBeruf.c:195 tests the eligibility of the second talent where the native (0x00495fe0, selection after the pricing loop) tests the first. The machine follows the native: the second talent is used when the first is not eligible.
-
 ## Notes
 
 - Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL decompile at 0x00495fe0.

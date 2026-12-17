@@ -56,7 +56,7 @@ stateDiagram-v2
 | 2 | Create room object | step |  | Create following components | The room object now hangs in the building. |  | `gm_AllocObjekt` | `spiel.c:3797` |
 | 3 | Create following components | step |  | Set storage limits | Everything the prototype lists after this room, up to the next room, has been placed inside it. |  | `gm_AllocObjekt` | `spiel.c:3818` |
 | 4 | Set storage limits | step | `is_stall` | Fill market stall | The room is a market stall (Marktstand), which needs goods to sell. |  | `gm_ff_Objekt` | `spiel.c:3864` |
-| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_ff_Objekt` | `spiel.c:3906` |
+| 5 | Set storage limits | step | `!is_stall` | Room returned | An ordinary room is complete once its production store and general storage have their slot limits. | `ret = 1` | `gm_ff_Objekt` | `spiel.c:3864` |
 | 6 | Fill market stall | step |  | Room returned | The stall offers every product of its kind that is currently available in the town. | `ret = 1` | `gm_ff_Objekt` `gm_AllocObjekt` `ReportMessage` | `spiel.c:3884` |
 
 ## Events

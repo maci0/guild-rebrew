@@ -67,12 +67,12 @@ stateDiagram-v2
 | 5 | Selected (returns 0x23) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseParfuem.c:20` |
 | 6 | Request is type 1 with code 3? | automatic | `req_type == 1 && req_code == 3` | Selected (returns 0x23) | Another method asked for exactly this kind of use, so the perfume method offers itself. | `ret = 35`<br>returns `35` |  | `ai_StartUseParfuem.c:7` |
 | 7 | Request is type 1 with code 3? | automatic |  | Rejected (returns 0) | Any other call, including the top-level decision loop, is refused. | returns `0` |  | `ai_StartUseParfuem.c:9` |
-| 8 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseParfuem.c:28` |
-| 9 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_RunUseParfuem.c:52` |
+| 8 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseParfuem.c:27` |
+| 9 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_RunUseParfuem.c:31` |
 | 10 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  |  | `ai_RunUseParfuem.c:32` |
-| 11 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseParfuem.c:52` |
-| 12 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = 2`<br>returns `0x23` |  | `ai_RunUseParfuem.c:37` |
-| 13 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = -1`<br>returns `0x23` |  | `ai_RunUseParfuem.c:44` |
+| 11 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseParfuem.c:35` |
+| 12 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = 2`<br>returns `0x23` |  | `ai_RunUseParfuem.c:36` |
+| 13 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = -1`<br>returns `0x23` |  | `ai_RunUseParfuem.c:43` |
 | 14 | gm_UseSpecialObject | automatic |  | Executed | The object was used without a reported direction. The action still counts as executed. | `run_ret = 0x23`<br>`effect_scale_x2 = 0`<br>returns `0x23` |  | `ai_RunUseParfuem.c:49` |
 
 ## Events

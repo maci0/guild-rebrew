@@ -184,7 +184,7 @@
   ],
   "notes": [
     "d3_UpdateBuildingView also sets ch_RenderSceneId and evt_ActiveContextId to the building (lines 86 to 92), limits lighting updates to 0x800 vertices (line 107), shows the Pflanzen (plant) map entries for building type 0x1e (line 113) and updates the owner decoration of residences (line 119).",
-    "The scene object named by s_6a1fdc is shown or hidden by the d3_GfxDetails option (line 77); its name string was not read.",
+    "The scene node named ordner_DETAILS (German for details folder; string s_6a1fdc at 0x006a1fdc) is found with d3_FindSceneObject and its whole subtree is shown or hidden by the d3_GfxDetails option (line 77).",
     "d3_ResetWorldSceneState notifies the scene hook with code 4 (line 139) and precaches textures in mode 0 after a context switch, otherwise mode 1 (line 147).",
     "GOLD (0x00513770, 0x00513080) and GOLDDETL (0x005019d0, 0x00501230) are RELOC twins. GOLD does not call d3_SetExteriorLightingDefaults in the world reset (line 133)."
   ]

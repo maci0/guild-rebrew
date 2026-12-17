@@ -96,8 +96,11 @@ stateDiagram-v2
 
 ## Sub-machines
 
+- [Birth event and cutscene (Geburt)](cut-birth-cutscene.md): gm_NotifyGeburt checks a birth event: without a living spouse the child is killed again, otherwise players of kind 6 or 7 get message 0x11c1. cut_PlayBirthCutscene sets the child's kind byte to 8, plays the Geburt scene with a parent and child dependent birth sound and two to five cries, then shows a naming form until the player confirms a non-empty name, and writes the name into the child record. cut_CheckDeathCutscene reports whether the entity of a death event has no health left.
+- [Cutscene random seed](cut-random-seed.md): Cutscenes draw their random numbers from a private linear congruential generator, cut_RandomSeed, so that every machine in a network game computes the same fight, duel or trial. cut_ExecuteCutscene seeds it from the cutscene record, each draw advances it once, and the turn round and the fight save and restore it around player decisions.
 - [Ending waiting gfx scripts](cut-evt-script-exit.md): When a cutscene is cleaned up, all gfx scripts (scripted camera moves and actor animations) that are still waiting are told to finish. The view shows one of the 128 script slots.
 - [Turn round of a cutscene](cut-combat-turn-round.md): Asks every participant of a cutscene for a decision, once each. It serves trials, duels, auctions, office sessions and combat. Human players get the dialog of the event type, computer characters get its AI function. In network games the answers are exchanged and everybody waits until all are in.
+- [Wedding cutscene (KIRCHE_HOCHZEIT)](cut-hochzeit-cutscene.md): cut_PlayHochzeitCutscene plays the church wedding of two entities: it loads the HOCHZEIT_NEU sample bank, the KIRCHE_HOCHZEIT scene, the wedding music and a subtitle form, then runs the scripts hochzeit-create, intro and reden1 to reden4 with five spoken parts, each shown as a subtitle. Every wait ends the cutscene early on a right mouse click; the normal end and the abort both go through cut_ReleaseSceneContexts, which plays hochzeit-exit.esc and cleans up.
 
 ## Notes
 

@@ -118,7 +118,7 @@
       "actions": [
         "deadline = tick + turn_ticks"
       ],
-      "src": "cut_RunTurnRound.c:130",
+      "src": "cut_RunTurnRound.c:129",
       "doc": "The next decision gets a fresh time limit."
     },
     {
@@ -128,7 +128,7 @@
       "actions": [
         "deadline = tick + turn_ticks"
       ],
-      "src": "cut_RunTurnRound.c:130",
+      "src": "cut_RunTurnRound.c:129",
       "doc": "The next decision gets a fresh time limit before the old one ran out."
     }
   ]

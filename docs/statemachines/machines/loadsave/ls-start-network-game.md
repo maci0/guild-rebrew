@@ -62,17 +62,17 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Wait for role |  | initial | The loading screen shows text 7352 with the player count. The client waits until the server's first start command sets a bit in nt_NetSyncFlags. | [Client network sync flags (nt_NetSyncFlags)](ls-net-sync-flags.md) |
-| Upload savegame |  | normal | Host only. Status text 7348. The start savegame (default <cities>/AUGSBURG.NET) is sent to the server. | [ls_SendGame: host uploads the savegame](ls-send-game.md) |
-| Download and load |  | normal | Status text 7349. ls_WaitAndLoadNetSave waits for the complete savegame from the server and loads the world from it. |  |
+| Wait for role |  | initial | The loading screen shows text 7352 "Waiting for the other players to connect..." (formatted with the player count, which the English text does not print). The client waits until the server's first start command sets a bit in nt_NetSyncFlags. | [Client network sync flags (nt_NetSyncFlags)](ls-net-sync-flags.md) |
+| Upload savegame |  | normal | Host only. Status text 7348 "Sending town data...". The start savegame (default <cities>/AUGSBURG.NET) is sent to the server. | [ls_SendGame: host uploads the savegame](ls-send-game.md) |
+| Download and load |  | normal | Status text 7349 "Receiving town data...". ls_WaitAndLoadNetSave waits for the complete savegame from the server and loads the world from it. |  |
 | Loading screen |  | normal | The network backdrop scene is loaded once, the player's name and family name are stored in game.ini and one of two backdrop pictures is shown at random. |  |
 | Request player character |  | normal | The host first tells everyone the player count (system message 6). Then the client asks the server to create its player character from the menu choices. The request is repeated until it can be queued. |  |
 | Wait for player character |  | normal | The client waits until the server executed the allocation. |  |
 | Wait for mission |  | normal | The host draws a random seed and announces that no fixed mission is set (system message 9 with -1). Clients wait while the mission index is still 0xfe. |  |
 | Mission job and start money |  | normal | A mission index other than 0xff gives the player a mission job. The dynasty then receives its start money: 2000 units, or 500000 when main_PostInitMenuFlag is set. |  |
 | Wait for go |  | normal | The client waits for bit 4 of nt_NetSyncFlags, which the server sets with its go command once every player is allocated. |  |
-| First sync |  | normal | The host initializes city and trade state (status text 7350). Then all clients meet at a sync point. |  |
-| Local data and second sync |  | normal | Status text 7351. Each client builds its local data (init_LocalData) and all clients meet at a second sync point. |  |
+| First sync |  | normal | The host initializes city and trade state (status text 7350 "Initialising town..."). Then all clients meet at a sync point. |  |
+| Local data and second sync |  | normal | Status text 7351 "Initialising local data...". Each client builds its local data (init_LocalData) and all clients meet at a second sync point. |  |
 | Host stocks the markets |  | choice | Host only: the town market is restocked, every town's stock slots are updated and sent, and the game speed is set to 2. |  |
 | Game started |  | final | The overlay is shown again. For a mission index 0 to 5 the mission briefing is displayed first. The player is in the game. |  |
 | Start failed |  | final | The caller gets 1 or 2 and the network game does not start. |  |
@@ -141,7 +141,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). For GOLDTL (0x005145a0, SIZE_MISMATCH) the order of all calls and the sequence of conditional branches were compared in the disassembly and agree with the C body. Operand level details of GOLDTL (argument values of the calls) were not compared. GOLDDETL 0x004ff040 (SIZE_MISMATCH) was not disassembled.
+- Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both SIZE_MISMATCH with the same 1149 byte length, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.
 - The server side of these waits: command 4 with payload 9 or 2 (server.c:418) sets the role bits, command 4 with payload 4 (server.c:646) sets the go bit. See server-main-thread-phases.
 - System message meanings read in the client handler: 6 stores one byte in a global (command.c:5728), 9 stores the mission index byte and a dword (command.c:5741). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame.c:124).
-- Status text ids 7348 to 7352 index txt_TextEntries. Their wording was not read.
+- Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.

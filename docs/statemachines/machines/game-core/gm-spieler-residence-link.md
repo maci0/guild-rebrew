@@ -84,4 +84,4 @@ stateDiagram-v2
 ## Notes
 
 - gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:5329).
-- gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:2965). That this is the same field is inferred from the stride and use, not checked against the binary.
+- gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:2965). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here.

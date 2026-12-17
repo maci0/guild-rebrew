@@ -1,0 +1,159 @@
+{
+  "id": "d3-fog-enable",
+  "title": "Scene fog and far plane cutoff",
+  "level": 4,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_FogEnabled says whether distance fog is on. A fog range with start below end turns it on: when fog was off the current far plane is saved in d3_FogCutoffZ, and a fog end nearer than the cutoff pulls the far plane in to the fog end. An empty range turns fog off and puts the far plane back to the saved cutoff. Each call also stores the fog colour.",
+  "stateVar": "d3_FogEnabled",
+  "sources": [
+    {
+      "function": "d3_SetFog",
+      "file": "src/Develop/Units/d3/d3_fog.c",
+      "module": "GOLDTL",
+      "va": "0x00438920",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetFogRange",
+      "file": "src/Develop/Units/d3/d3_fog.c",
+      "module": "GOLDTL",
+      "va": "0x00438840",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetFogParameters",
+      "file": "src/Develop/Units/d3/d3_fog.c",
+      "module": "GOLD",
+      "va": "0x0043a6f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "start_lt_end",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The requested fog start is below the fog end, so the range is not empty."
+    },
+    {
+      "name": "range_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The requested start or end differs from d3_FogStart or d3_FogEnd. d3_SetFogRange returns at once when both are equal."
+    },
+    {
+      "name": "end_before_cutoff",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The fog end is nearer than the far plane limit (d3_FogCutoffZ while fog is on, the current far plane while it is off)."
+    },
+    {
+      "name": "gold_hw",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFogParameters does nothing otherwise. Always 1 in TL."
+    },
+    {
+      "name": "fog",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_FogEnabled. Read by the scene frame renderer to fog the floor and objects."
+    }
+  ],
+  "events": [
+    {
+      "id": "set-fog",
+      "label": "d3_SetFog(start, end, colour)",
+      "doc": "Scene setup or a script sets the fog range and colour (Gold: d3_SetFogParameters)."
+    }
+  ],
+  "initial": "off",
+  "states": [
+    {
+      "id": "off",
+      "label": "Fog off",
+      "value": "0",
+      "doc": "No distance fog; the far plane is the viewport's own far plane."
+    },
+    {
+      "id": "on",
+      "label": "Fog on",
+      "value": "1",
+      "doc": "Distance fog fades objects between d3_FogStart and d3_FogEnd, and nothing is drawn beyond the fog end when it is nearer than the saved cutoff."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "off",
+      "to": "on",
+      "event": "set-fog",
+      "guard": "gold_hw && start_lt_end",
+      "actions": [
+        "fog = 1"
+      ],
+      "calls": [
+        "d3_SetFogRange",
+        "d3_SetViewport",
+        "d3_InvalidateSceneRenderCache"
+      ],
+      "doc": "Fog is switched on. The current far plane is saved as the cutoff, the far plane is moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end.",
+      "src": "d3_fog.c:113"
+    },
+    {
+      "from": "on",
+      "to": "on",
+      "event": "set-fog",
+      "guard": "gold_hw && start_lt_end",
+      "calls": [
+        "d3_SetFogRange",
+        "d3_SetViewport",
+        "d3_InvalidateSceneRenderCache"
+      ],
+      "doc": "A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer.",
+      "src": "d3_fog.c:43"
+    },
+    {
+      "from": "on",
+      "to": "off",
+      "event": "set-fog",
+      "guard": "gold_hw && !start_lt_end",
+      "actions": [
+        "fog = 0"
+      ],
+      "calls": [
+        "d3_SetViewport"
+      ],
+      "doc": "Fog is switched off and the far plane is restored to the saved cutoff.",
+      "src": "d3_fog.c:125"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "set-fog",
+      "guard": "gold_hw && !start_lt_end",
+      "doc": "An empty range while fog is off only records the scene fog values and colour.",
+      "src": "d3_fog.c:138"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "set-fog",
+      "guard": "!gold_hw",
+      "doc": "Gold without hardware rendering or fog caps ignores the request.",
+      "src": "d3_fog.c:75"
+    }
+  ],
+  "notes": [
+    "The far plane change in d3_SetFogRange (d3_fog.c:50) and the scene cache invalidation (line 63) are skipped when the range equals the stored one (line 36).",
+    "The Gold d3_SetFogParameters does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:118 to 121).",
+    "d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call."
+  ],
+  "findings": []
+}

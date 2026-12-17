@@ -138,7 +138,7 @@
         "cm_SendCommandQueueInit"
       ],
       "doc": "A session starts without the separate init call. Reset repeats the pool setup itself.",
-      "src": "cm_ResetCommandQueue.c:33"
+      "src": "cm_ResetCommandQueue.c:59"
     },
     {
       "from": "pooled",

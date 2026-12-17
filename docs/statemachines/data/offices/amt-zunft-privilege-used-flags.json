@@ -39,6 +39,13 @@
       "module": "GOLDTL",
       "va": "0x004eb220",
       "status": "EXACT"
+    },
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00543080"
     }
   ],
   "variables": [
@@ -65,6 +72,11 @@
       "id": "use-tier3",
       "label": "amt_HandleOfficeAction() runs",
       "doc": "The office intrigue was attempted, with or without success."
+    },
+    {
+      "id": "round-change",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "The round change masks the flag words of all 768 characters."
     }
   ],
   "initial": "clear",
@@ -120,10 +132,20 @@
       ],
       "doc": "The office intrigue is marked as used, even when the attempt failed.",
       "src": "aemter.c:4764"
+    },
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "round-change",
+      "actions": [
+        "bits = 0"
+      ],
+      "doc": "The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset).",
+      "src": "gm_RunRoundUpdate.c:110"
     }
   ],
   "notes": [
-    "The code that clears these bits was not found. A search of the sources for a change bits command or mask with these values on +0x1c8 found only the three setters. The reset period is unknown.",
+    "The bits are cleared at every round change: gm_RunRoundUpdate ANDs +0x1c8 of all characters with 0xe0874703 (gm_RunRoundUpdate.c:110, GoldTL 0x005430c3), a mask without 0x4000000, 0x8000000 and 0x10000000. The source search missed it because the mask is written as the kept bits.",
     "Other bits of +0x1c8 belong to other features (0x40000 marriage, 0x400 duel, 0x4000 citizenship) and are not part of this machine."
   ]
 }

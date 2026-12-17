@@ -5,7 +5,7 @@
   "parent": "cm-command-dispatch",
   "subsystem": "commands",
   "kind": "lifecycle",
-  "summary": "Command 0x5e keeps one object of prototype 0xca per attacker in the target building's object list. The handler reuses the object that already names the attacker or allocates a new one, copies the event data and adds to a level byte capped at 100.",
+  "summary": "Command 0x5e files a spy report (Gebaeude-Spionage). The spies' home building keeps one object of prototype 0xca per spied building. The handler reuses the report that already names the spied building or allocates a new one, copies the date and findings and adds the new knowledge to a level byte capped at 100 percent.",
   "sources": [
     {
       "function": "cm_ExUpdateWarEvent",
@@ -28,21 +28,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_SearchTable67 finds the id at +0x26."
+      "doc": "The spied building at +0x26 still exists (gm_SearchTable67)."
     },
     {
       "name": "target_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_SearchTable67 finds the id at +0x14."
+      "doc": "The spies' home building at +0x14, which keeps the reports, still exists (gm_SearchTable67)."
     },
     {
       "name": "exists",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "An object 0xca with this attacker id is already in the list."
+      "doc": "A report 0xca on this spied building is already in the home building's object list."
     },
     {
       "name": "alloc_ok",
@@ -58,7 +58,7 @@
       "init": 30,
       "min": 0,
       "max": 255,
-      "doc": "Byte at +0x33."
+      "doc": "Byte at +0x33: knowledge gained by this spying run: number of spies * their average skill 2 (at least 42) * 0.25 / the spied building's protection level, plus a random -2..1, kept within 2..100 (he_RunGebSpionage)."
     },
     {
       "name": "level",
@@ -67,7 +67,7 @@
       "init": 0,
       "min": 0,
       "max": 100,
-      "doc": "Object byte +0x37."
+      "doc": "Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff.c:245), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog.c:136)."
     },
     {
       "name": "ret",
@@ -94,33 +94,33 @@
     {
       "id": "idle",
       "label": "Idle",
-      "doc": "No attack record is being handled."
+      "doc": "No spy report is being filed."
     },
     {
       "id": "lookup",
       "label": "Look up attacker, target and record",
       "kind": "choice",
-      "doc": "Finds the attacker, the attacked building and any record of an earlier attack by the same attacker."
+      "doc": "Finds the spied building, the spies' home building and any earlier report on the same building."
     },
     {
       "id": "rejected",
       "label": "Rejected, returns 1",
-      "doc": "Attacker or target is unknown, or no new record could be created. Nothing changes."
+      "doc": "One of the two buildings is gone, or no new report could be created. Nothing changes."
     },
     {
       "id": "created",
       "label": "New record allocated",
-      "doc": "This attacker had no record at this building yet, so one is created. Its id becomes the last created object id."
+      "doc": "The building was not spied on before, so a new report is created. Its id becomes the last created object id."
     },
     {
       "id": "reused",
       "label": "Existing record reused",
-      "doc": "This attacker already has a record at this building. It is continued."
+      "doc": "An earlier report on this building exists and is continued."
     },
     {
       "id": "updated",
       "label": "Record updated",
-      "doc": "The record now holds the latest attack time and data, and its level has grown. Time stamp (14 bytes), attacker id, value +0x2e and byte +0x32 copied."
+      "doc": "The report now holds the date of the last spying run (14 bytes at +0x1c), the spied building id (+0x2a), the value of the goods found in its store at season prices (+0x32) and its technology effect 7 (+0x36), and its knowledge level has grown."
     }
   ],
   "transitions": [
@@ -132,7 +132,7 @@
         "gm_SearchTable67"
       ],
       "src": "cm_graveyard_war_commands.c:41",
-      "doc": "An attack on a building is reported."
+      "doc": "Spies have come back from a building and their findings arrive."
     },
     {
       "from": "lookup",
@@ -142,14 +142,14 @@
         "ret = 1"
       ],
       "src": "cm_graveyard_war_commands.c:43",
-      "doc": "The attacker or the building does not exist."
+      "doc": "The spied building or the spies' home building no longer exists."
     },
     {
       "from": "lookup",
       "to": "reused",
       "guard": "exists",
       "src": "cm_graveyard_war_commands.c:51",
-      "doc": "An earlier attack by the same attacker is on file."
+      "doc": "The building was spied on before."
     },
     {
       "from": "lookup",
@@ -171,7 +171,7 @@
         "gm_AllocObjekt"
       ],
       "src": "cm_graveyard_war_commands.c:54",
-      "doc": "First attack by this attacker on this building."
+      "doc": "First spying run against this building."
     },
     {
       "from": "created",
@@ -182,7 +182,7 @@
         "ret = 0"
       ],
       "src": "cm_graveyard_war_commands.c:60",
-      "doc": "The attack strength is added to the record's level, at most 100."
+      "doc": "The knowledge of this run is added to the report's level, at most 100."
     },
     {
       "from": "reused",
@@ -193,7 +193,7 @@
         "ret = 0"
       ],
       "src": "cm_graveyard_war_commands.c:60",
-      "doc": "The attack strength is added to the existing level, at most 100."
+      "doc": "The knowledge of this run is added to the existing level, at most 100."
     },
     {
       "from": "updated",
@@ -213,6 +213,6 @@
   "notes": [
     "Server twin cm_ExAllocWarEvent: command.c:7576-7629, same steps. It also writes gm_NextObjectId into the packet at +0x10 so that clients allocate the same id.",
     "The level byte is added as an unsigned 8 bit value and then capped, so a sum above 255 wraps before the cap.",
-    "What the level byte and the other fields mean in game terms was not traced."
+    "The only sender is he_RunGebSpionage (GOLDTL 0x0056aef0, NEAR_MATCHING; C read, not compared with native) through cm_RequestAllocWarEvent, after spies return from a building: +0x14 is the spies' home building, +0x18 the date, +0x26 the spied building, +0x2a a tenth of its owner's wealth (capped at 160000), +0x2e the goods value of its store, +0x32 its technology effect 7 and +0x33 the knowledge gained. The handler never stores the wealth figure at +0x2a: object +0x2e stays unwritten on both server and client. The names war event, attacker and target are inherited."
   ]
 }

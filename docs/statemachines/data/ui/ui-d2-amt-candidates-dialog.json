@@ -5,7 +5,7 @@
   "parent": "ui-d2-amt-chamber-menu",
   "subsystem": "ui",
   "kind": "sequence",
-  "summary": "Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the middle button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.",
+  "summary": "Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the right button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.",
   "sources": [
     {
       "function": "d2_RunAmtCandidatesDialog",
@@ -76,14 +76,14 @@
       "doc": "io_RightButtonReleased is nonzero."
     },
     {
-      "id": "middle-hold",
-      "label": "Middle button held over a card",
-      "doc": "io_MiddleButtonHeld and d2_CurrentElementId is a card's selection element."
+      "id": "right-hold",
+      "label": "Right button held over a card",
+      "doc": "io_MiddleButtonHeld (0x14ce8e8, set by a right button hold longer than 0x0f ticks or a drag of more than 3 pixels) and d2_CurrentElementId is a card's selection element."
     },
     {
-      "id": "middle-release",
-      "label": "Middle button not held",
-      "doc": "Player input: middle button not held."
+      "id": "right-release",
+      "label": "Right button not held",
+      "doc": "Player input: right button not held."
     },
     {
       "id": "info-click",
@@ -178,25 +178,25 @@
     {
       "from": "shown",
       "to": "rebuild",
-      "event": "middle-hold",
+      "event": "right-hold",
       "guard": "!has_selection && candidate_valid",
       "actions": [
         "has_selection = 1",
         "refresh = 1"
       ],
-      "doc": "The player holds the middle button on a card. The grid is redrawn to show how that person stands towards the others.",
+      "doc": "The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others.",
       "src": "d2_RunAmtCandidatesDialog.c:238"
     },
     {
       "from": "shown",
       "to": "rebuild",
-      "event": "middle-release",
+      "event": "right-release",
       "guard": "has_selection",
       "actions": [
         "has_selection = 0",
         "refresh = 1"
       ],
-      "doc": "The player lets go of the middle button. The grid switches back to the player's own point of view.",
+      "doc": "The player lets go of the right button. The grid switches back to the player's own point of view.",
       "src": "d2_RunAmtCandidatesDialog.c:252"
     },
     {
@@ -256,7 +256,7 @@
   ],
   "notes": [
     "Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (lines 129-185).",
-    "A middle hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (lines 241-246).",
+    "A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (lines 241-246).",
     "GOLD (0x005c1650) centers with d2_CenterTopLevelWindows and frees the form with d2_FreeWindowSlot.",
     "The two early returns in the rebuild step leave the loaded form alive."
   ]

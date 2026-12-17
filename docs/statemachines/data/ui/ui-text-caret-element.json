@@ -23,6 +23,13 @@
    "type": "int",
    "init": 0,
    "doc": "Number of d2_PositionControl calls on the existing caret."
+  },
+  {
+   "name": "next_is_text",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "The field Tab moves to has bit 1 of +0x28 (text flag) set."
   }
  ],
  "events": [
@@ -40,6 +47,21 @@
    "id": "deselect",
    "label": "Selection ends",
    "doc": "Right button release with a field selected, or a frame that finds tp_d2_SelectedControl 0."
+  },
+  {
+   "id": "text-key",
+   "label": "Key typed into the field",
+   "doc": "d2_HandleTextInput (0x00474300) handles a key other than Enter and Tab while a field is selected and reaches its common tail at 0x004743b7."
+  },
+  {
+   "id": "enter-key",
+   "label": "Enter in the field",
+   "doc": "Scancode 28 in d2_HandleTextInput: the selection is cleared (0x00474386)."
+  },
+  {
+   "id": "tab-key",
+   "label": "Tab in the field",
+   "doc": "Scancode 15 in d2_HandleTextInput: the selection moves to the next or previous input field of the window (0x00474537)."
   }
  ],
  "initial": "absent",
@@ -101,10 +123,62 @@
    ],
    "doc": "Two sites: the cleanup at function entry when nothing is selected (0x0047492d) and the right button release (0x00474bef).",
    "src": "0x00474bef"
+  },
+  {
+   "from": "shown",
+   "to": "shown",
+   "event": "text-key",
+   "actions": [
+    "moves++"
+   ],
+   "calls": [
+    "d2_MeasureTextWidth",
+    "d2_PositionControl"
+   ],
+   "doc": "After each key the caret is moved to the new text end: x = field x + text width, y = d2_EditCursorPosY - 7.",
+   "src": "0x00474419"
+  },
+  {
+   "from": "shown",
+   "to": "absent",
+   "event": "enter-key",
+   "calls": [
+    "d2_DestroyElement"
+   ],
+   "doc": "Enter ends the input: the caret is destroyed and d2_TextCaretElementId set to -1.",
+   "src": "0x0047439f"
+  },
+  {
+   "from": "shown",
+   "to": "shown",
+   "event": "tab-key",
+   "guard": "next_is_text",
+   "actions": [
+    "moves++"
+   ],
+   "calls": [
+    "d2_DestroyElement",
+    "d2_MeasureTextWidth",
+    "d2_CreateElement",
+    "d2_PositionControl"
+   ],
+   "doc": "The old caret is destroyed and a new one is created at the next field's text end, then moved again by the common tail.",
+   "src": "0x004745f5"
+  },
+  {
+   "from": "shown",
+   "to": "absent",
+   "event": "tab-key",
+   "calls": [
+    "d2_DestroyElement"
+   ],
+   "doc": "The next field has no text flag (+0x28 bit 1): the caret is destroyed and not recreated.",
+   "src": "0x0047458d",
+   "guard": "!next_is_text"
   }
  ],
  "notes": [
-  "Read from the GOLDTL bytes of d2_UpdateSelectedControl (SIZE_MISMATCH C). The caret is not moved here while the user types. d2_HandleTextInput (0x00474300, SIZE_MISMATCH) also references the caret globals and was not read for this machine.",
+  "Read from the GOLDTL bytes of d2_UpdateSelectedControl (SIZE_MISMATCH C) and of d2_HandleTextInput (0x00474300, SIZE_MISMATCH). d2_UpdateSelectedControl does not move the caret while the user types; d2_HandleTextInput does, in its common tail (0x004743df to 0x00474419), and destroys or recreates it on Enter and Tab.",
   "GOLD uses the Y offset global 0x5febac and the image global 0x5fe758 instead of the constants 7 and d2_ExtraSymbolsResourceId + 8 (C text only)."
  ]
 }

@@ -1,0 +1,191 @@
+{
+  "id": "cut-random-seed",
+  "title": "Cutscene random seed",
+  "level": 4,
+  "parent": "cut-execute-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "Cutscenes draw their random numbers from a private linear congruential generator, cut_RandomSeed, so that every machine in a network game computes the same fight, duel or trial. cut_ExecuteCutscene seeds it from the cutscene record, each draw advances it once, and the turn round and the fight save and restore it around player decisions.",
+  "stateVar": "cut_RandomSeed",
+  "sources": [
+    {
+      "function": "cut_SetRandSeed",
+      "file": "src/Develop/DieGildeAddOn/game/cut_SetRandSeed.c",
+      "module": "GOLDTL",
+      "va": "0x004e6c60",
+      "basis": "source"
+    },
+    {
+      "function": "cut_RandMod",
+      "file": "src/Develop/DieGildeAddOn/game/cut_RandMod.c",
+      "module": "GOLDTL",
+      "va": "0x004e6cb0",
+      "basis": "source"
+    },
+    {
+      "function": "cut_RandFloat",
+      "file": "src/Develop/DieGildeAddOn/game/cut_RandFloat.c",
+      "module": "GOLDTL",
+      "va": "0x004e6d20",
+      "basis": "source"
+    },
+    {
+      "function": "cut_GetRandSeed",
+      "file": "src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c",
+      "module": "GOLDTL",
+      "va": "0x004e6c80",
+      "basis": "source"
+    },
+    {
+      "function": "cut_SetCutsceneRandSeed",
+      "file": "src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c",
+      "module": "GOLD",
+      "va": "0x004e52a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "seed",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cut_RandomSeed, the 32 bit generator state. Each draw replaces it with seed * 0x41c64e6d + 0x3039."
+    },
+    {
+      "name": "new_seed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Value passed to cut_SetRandSeed: the seed field +0x78 of the cutscene record when a cutscene starts, or a value saved earlier with cut_GetRandSeed."
+    },
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "doc": "Range of a cut_RandMod draw. The result lies in 0..n-1; n = 0 returns 0 without advancing the seed."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Last integer result: cut_RandMod returns the high 16 bits of the new seed modulo 0x7fff, then modulo n; cut_GetRandSeed returns the seed itself."
+    },
+    {
+      "name": "raw15",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "High 16 bits of the seed after the last draw, modulo 0x7fff. cut_RandFloat returns raw15 / 32767 as a fraction between 0 and 1."
+    }
+  ],
+  "events": [
+    {
+      "id": "seed",
+      "label": "cut_SetRandSeed(new_seed)",
+      "doc": "A cutscene starts with the seed stored in its record, or a caller puts back a saved seed after a decision so that thinking time does not change the outcome."
+    },
+    {
+      "id": "rand-mod",
+      "label": "cut_RandMod(n)",
+      "doc": "A cutscene step draws a whole number below n, for example a duel move or a fight's damage spread."
+    },
+    {
+      "id": "rand-float",
+      "label": "cut_RandFloat()",
+      "doc": "A cutscene step draws a fraction between 0 and 1."
+    },
+    {
+      "id": "get",
+      "label": "cut_GetRandSeed()",
+      "doc": "A caller reads the seed to save it before a player decision."
+    }
+  ],
+  "initial": "unseeded",
+  "states": [
+    {
+      "id": "unseeded",
+      "label": "Startup value",
+      "doc": "No cutscene has set a seed yet; draws use whatever value the global held at program start."
+    },
+    {
+      "id": "active",
+      "label": "Seeded",
+      "doc": "A cutscene has set the seed; every cutscene step reads and advances the same global value."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unseeded",
+      "to": "active",
+      "event": "seed",
+      "actions": [
+        "seed = new_seed"
+      ],
+      "src": "cut_SetRandSeed.c:10",
+      "doc": "The first cutscene sets its fixed starting seed."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "seed",
+      "actions": [
+        "seed = new_seed"
+      ],
+      "src": "cut_SetRandSeed.c:10",
+      "doc": "The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "rand-mod",
+      "guard": "n == 0",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "cut_RandMod.c:13",
+      "doc": "A draw over an empty range returns 0 and leaves the seed alone."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "rand-mod",
+      "actions": [
+        "seed = seed * 0x41c64e6d + 0x3039",
+        "raw15 = ((seed >> 16) & 0xffff) % 0x7fff",
+        "result = raw15 % n"
+      ],
+      "src": "cut_RandMod.c:16",
+      "doc": "The seed advances one step and the caller gets a number below n taken from its high half."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "rand-float",
+      "actions": [
+        "seed = seed * 0x41c64e6d + 0x3039",
+        "raw15 = ((seed >> 16) & 0xffff) % 0x7fff"
+      ],
+      "src": "cut_RandFloat.c:14",
+      "doc": "The seed advances one step and the caller gets raw15 / 32767 as a fraction."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "get",
+      "actions": [
+        "result = seed"
+      ],
+      "src": "cut_GetRandSeed.c:18",
+      "doc": "The current seed is handed out unchanged so it can be restored later."
+    }
+  ],
+  "notes": [
+    "Callers that seed: cut_ExecuteCutscene.c:384 (from cutscene record +0x78); cut_RunTurnRound.c:261 and cut_RunCombatCutscene.c:166 restore a saved seed.",
+    "Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.",
+    "cut_SetCutsceneRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed."
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "id": "d3-gold-surface-cache",
+  "title": "GOLD render surface cache",
+  "level": 3,
+  "parent": "d3-texture-bank-reload",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextureStorage and emptied by d3_ReleaseAllRenderTextures.",
+  "stateVar": "g_fb907c (slots in use) against g_fb9080 (capacity)",
+  "sources": [
+    {
+      "function": "d3_InitSurfaceCache",
+      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "module": "GOLD",
+      "va": "0x0045f600",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ShutdownSurfaceCache",
+      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "module": "GOLD",
+      "va": "0x0045f640",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_StoreSurfaceCacheSlot",
+      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "module": "GOLD",
+      "va": "0x0045f6c0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_EvictOrCacheSurface",
+      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "module": "GOLD",
+      "va": "0x0045f780",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "d3_AcquireCachedSurface",
+      "file": "src/Develop/Units/d3/d3_InitSurfaceCache.c",
+      "module": "GOLD",
+      "va": "0x0045f8c0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_ReleaseSceneResourceData",
+      "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c",
+      "module": "GOLD",
+      "va": "0x0045fb40",
+      "basis": "source"
+    },
+    {
+      "function": "d3_EnsureTextureSurface",
+      "file": "src/Develop/Units/d3/d3_EnsureTextureSurface.c",
+      "module": "GOLD",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Slots holding a cached surface (g_fb907c)."
+    },
+    {
+      "name": "capacity",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "doc": "Number of slots, the mode argument passed by d3_InitTextureStorage (g_fb9080)."
+    },
+    {
+      "name": "older_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A filled slot was stored before the current tick, so it can be replaced."
+    },
+    {
+      "name": "match",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A filled slot has the requested width and the same format bits (bit 2 of texture+0x68, or byte 0xfe7a0d says formats are compatible) and the same bit 3."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d3_InitSurfaceCache(capacity)",
+      "doc": "Texture storage is set up for a new device or quality setting."
+    },
+    {
+      "id": "store",
+      "label": "d3_EvictOrCacheSurface(texture)",
+      "doc": "A * render texture with both surface interfaces loses its last reference while surfaces are enabled (byte 0x633450)."
+    },
+    {
+      "id": "acquire",
+      "label": "d3_AcquireCachedSurface(texture)",
+      "doc": "A floor tile texture needs a surface (d3_EnsureTextureSurface in hardware mode with bit 4 of texture+0x68)."
+    },
+    {
+      "id": "shutdown",
+      "label": "d3_ShutdownSurfaceCache",
+      "doc": "All render textures are released; every cached surface is released and the slot array freed."
+    }
+  ],
+  "initial": "off",
+  "states": [
+    {
+      "id": "off",
+      "label": "No cache",
+      "doc": "No slot array exists; released surfaces are destroyed at once."
+    },
+    {
+      "id": "open",
+      "label": "Free slots left",
+      "doc": "At least one slot is empty, so a released surface can be kept."
+    },
+    {
+      "id": "full",
+      "label": "All slots used",
+      "doc": "Every slot holds a surface; a new released surface replaces the oldest one."
+    },
+    {
+      "id": "after-change",
+      "label": "Count changed",
+      "kind": "choice",
+      "doc": "The number of used slots changed and the pool state is recomputed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "off",
+      "to": "open",
+      "event": "init",
+      "guard": "capacity > 0",
+      "actions": [
+        "used = 0"
+      ],
+      "doc": "The slot array is allocated with 20 bytes per slot and all slots empty.",
+      "src": "d3_InitSurfaceCache.c:26"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "init",
+      "actions": [
+        "used = 0"
+      ],
+      "doc": "A capacity of 0 leaves the slot pointer at 0, so nothing is cached.",
+      "src": "d3_InitSurfaceCache.c:29"
+    },
+    {
+      "from": "open",
+      "to": "after-change",
+      "event": "store",
+      "actions": [
+        "used++"
+      ],
+      "calls": [
+        "d3_StoreSurfaceCacheSlot"
+      ],
+      "doc": "The released surface goes into the first slot with width 0, stamped with the current tick.",
+      "src": "0x0045f780"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "store",
+      "guard": "older_slot",
+      "calls": [
+        "d3_StoreSurfaceCacheSlot"
+      ],
+      "doc": "The pool is full: the slot with the oldest tick below the current one releases its surfaces and takes the new one.",
+      "src": "0x0045f780"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "store",
+      "doc": "Every slot was filled in the current tick, so the released texture's two interfaces are released instead of cached.",
+      "src": "0x0045f780"
+    },
+    {
+      "from": "open",
+      "to": "after-change",
+      "event": "acquire",
+      "guard": "used > 0 && match",
+      "actions": [
+        "used--"
+      ],
+      "calls": [
+        "d3d_SetTexturePaletteAndColorKey"
+      ],
+      "doc": "A matching cached surface is handed to the texture, its slot width is cleared and the palette set.",
+      "src": "0x0045f8c0"
+    },
+    {
+      "from": "full",
+      "to": "after-change",
+      "event": "acquire",
+      "guard": "match",
+      "actions": [
+        "used--"
+      ],
+      "calls": [
+        "d3d_SetTexturePaletteAndColorKey"
+      ],
+      "doc": "A matching cached surface is reused, which frees one slot.",
+      "src": "0x0045f8c0"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "acquire",
+      "calls": [
+        "d3_AllocTextureSurface"
+      ],
+      "doc": "No cached surface fits, so a new square texture is created.",
+      "src": "d3_InitSurfaceCache.c:254"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "acquire",
+      "calls": [
+        "d3_AllocTextureSurface"
+      ],
+      "doc": "No cached surface fits, so a new square texture is created.",
+      "src": "d3_InitSurfaceCache.c:254"
+    },
+    {
+      "from": "after-change",
+      "to": "full",
+      "guard": "used == capacity",
+      "doc": "The last empty slot was filled.",
+      "src": "d3_InitSurfaceCache.c:125"
+    },
+    {
+      "from": "after-change",
+      "to": "open",
+      "doc": "Empty slots remain.",
+      "src": "d3_InitSurfaceCache.c:125"
+    },
+    {
+      "from": "open",
+      "to": "off",
+      "event": "shutdown",
+      "actions": [
+        "used = 0"
+      ],
+      "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
+      "src": "d3_InitSurfaceCache.c:48"
+    },
+    {
+      "from": "full",
+      "to": "off",
+      "event": "shutdown",
+      "actions": [
+        "used = 0"
+      ],
+      "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
+      "src": "d3_InitSurfaceCache.c:48"
+    }
+  ],
+  "notes": [
+    "Slot layout: +0 surface interface, +4 second interface, +8 width (0 = empty), +0xc store tick (0x63343c), +0x10 format bit (texture+0x68 bit 2), +0x11 bit 3 of texture+0x68. Slot array 0x633f08.",
+    "d3_ReleaseSceneResourceData (d3_ReleaseSceneResourceData.c:10) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.",
+    "When the pool is not full but no slot has width 0 (lines 147 to 160), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.",
+    "d3_EvictOrCacheSurface and d3_AcquireCachedSurface were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies."
+  ]
+}

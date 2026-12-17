@@ -23,7 +23,7 @@ stateDiagram-v2
     state "Apply selection" as s4
     state "Enter test" as s5
     state "Return" as s6
-    [*] --> s0
+    [*] --> s1
     s0 --> s2: frame [count ＞ 0 && moved]
     s0 --> s3: frame [count ＞ 0]
     s1 --> s2: frame [count ＞ 0]
@@ -48,8 +48,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 0 Keyboard or settled | `0` | initial | d2_RadioGroupCursorInit is 0. d2_SelectRadioGroup is repeated on every call. |  |
-| 1 Mouse steering | `1` | normal | d2_RadioGroupCursorInit is 1. The hover scan runs on every call until the hovered index equals the stored selection. |  |
+| 0 Keyboard or settled | `0` | normal | d2_RadioGroupCursorInit is 0. d2_SelectRadioGroup is repeated on every call. |  |
+| 1 Mouse steering | `1` | initial | d2_RadioGroupCursorInit is 1. The hover scan runs on every call until the hovered index equals the stored selection. |  |
 | Hover scan |  | choice | Loop over the group ids at 0x4696a7. |  |
 | Key and wheel step |  | choice | Tests at 0x4696e4. |  |
 | Apply selection |  | choice | Tests at 0x4697aa. |  |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | `isTextButton` | input | bool | 1 |  | The selected control has kind 9 (d2_CONTROL_TEXT_BUTTON, control +0x20). |
 | `buttonFlag10` | input | bool | 0 |  | Bit 0x10 of the selected control's byte +0x1d0. |
 | `controlValue` | input | int | 2 |  | Field +0x08 of the selected control. Used as the dialog action for controls that are not text buttons. |
-| `mouseFlag` | internal | bool | 0 |  | d2_RadioGroupCursorInit (0x67d3d0). 1 while the mouse is steering the selection. |
+| `mouseFlag` | internal | bool | 1 |  | d2_RadioGroupCursorInit (0x67d3d0). 1 while the mouse is steering the selection. |
 | `cur` | internal | int | 0 |  | Working copy of the selected index during one call. |
 | `sel` | output | int | 0 | -1..31 | g_102cbc4[group].sel (group +0x08). -1 means nothing is selected. |
 | `selectCalls` | output | int | 0 |  | Number of d2_SelectRadioGroup calls. Each call sets value 1 on the selected control and 0 on all others. |
@@ -119,7 +119,7 @@ stateDiagram-v2
 ## Notes
 
 - The C body has status SIZE_MISMATCH in GOLDTL, GOLDDETL and GOLD. All transitions were read from the GOLDTL bytes at 0x00469630 and agree with the C text.
-- The initial value of d2_RadioGroupCursorInit (0x67d3d0, initialized data) was not read from the image. The model starts with 0.
+- d2_RadioGroupCursorInit (0x67d3d0, .data) holds 1 in the GOLDTL image, so the first call after start runs the hover scan. The model starts in mouse with mouseFlag 1.
 - The flag and the saved cursor position are single globals shared by all radio groups, not per group fields.
-- GOLD (0x0046c6b0): the Enter branch is reversed for kind 9. It writes d2_DialogButtonAction = (flags byte +0x1c0 & 0x10) >> 4 for kind 9 and the +0x08 value for every other kind, per the C text for that edition. That branch was not checked against GOLD bytes.
+- GOLD (0x0046c6b0): the Enter branch is reversed for kind 9. It writes d2_DialogButtonAction = (flags byte +0x1c0 & 0x10) >> 4 for kind 9 and the +0x08 value for every other kind. Checked in the GOLD listing at 0x0046c93d to 0x0046c9af: Enter (scancode 0x1c) sets the click flag 0x1467398, clears the key byte, stores the selected id in 0x5fe710, then tests kind +0x18 == 9 and writes the masked +0x1c0 bit or +0x08 to 0xf8a668.
 - A group record is 0x8c bytes: flags, count, sel, then 32 ids (0x102cbc0 base in GOLDTL).

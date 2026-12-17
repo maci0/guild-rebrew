@@ -219,7 +219,7 @@
       "calls": [
         "ai_ExceedsEntityGoldThreshold"
       ],
-      "doc": "Condition 1, 6, 14, 22, 32 is fulfilled. The player's cash must exceed the amount in the mission table.",
+      "doc": "Condition 1, 6, 14, 22, 32 is fulfilled: field +0x38 of the player's dynasty record (gm_GetEntityTableEntry), converted to the town's coin units, must exceed the mission amount (spec +0x14).",
       "src": "gm_CheckMissionCondition.c:67"
     },
     {
@@ -229,7 +229,7 @@
       "calls": [
         "ai_ExceedsEntityGoldThreshold"
       ],
-      "doc": "Condition 1, 6, 14, 22, 32 is not fulfilled yet. The player's cash must exceed the amount in the mission table.",
+      "doc": "Condition 1, 6, 14, 22, 32 is not fulfilled yet: field +0x38 of the player's dynasty record (gm_GetEntityTableEntry), converted to the town's coin units, must exceed the mission amount (spec +0x14).",
       "src": "gm_CheckMissionCondition.c:67"
     },
     {
@@ -242,7 +242,7 @@
       "calls": [
         "gm_CheckStatRankThreshold"
       ],
-      "doc": "Condition 2, 7 is fulfilled. A rank or statistic of the player must reach the required value.",
+      "doc": "Condition 2, 7 is fulfilled: the value gm_GetOppositeStatIndex derives from the player's profession byte +0x164 must reach the mission value.",
       "src": "gm_CheckMissionCondition.c:70"
     },
     {
@@ -252,7 +252,7 @@
       "calls": [
         "gm_CheckStatRankThreshold"
       ],
-      "doc": "Condition 2, 7 is not fulfilled yet. A rank or statistic of the player must reach the required value.",
+      "doc": "Condition 2, 7 is not fulfilled yet: the value gm_GetOppositeStatIndex derives from the player's profession byte +0x164 must reach the mission value.",
       "src": "gm_CheckMissionCondition.c:70"
     },
     {
@@ -265,7 +265,7 @@
       "calls": [
         "ai_FilterRankCandidateLimit"
       ],
-      "doc": "Condition 3, 10, 24 is fulfilled. A ranking among candidates must be reached. The exact ranking was not read.",
+      "doc": "Condition 3, 10, 24 is fulfilled: the player's title byte +0xd must be at least spec[5] and stay so for spec[6] game minutes; the timer kept in the command restarts whenever the title is lower.",
       "src": "gm_CheckMissionCondition.c:74"
     },
     {
@@ -275,7 +275,7 @@
       "calls": [
         "ai_FilterRankCandidateLimit"
       ],
-      "doc": "Condition 3, 10, 24 is not fulfilled yet. A ranking among candidates must be reached. The exact ranking was not read.",
+      "doc": "Condition 3, 10, 24 is not fulfilled yet: the player's title byte +0xd must be at least spec[5] and stay so for spec[6] game minutes; the timer kept in the command restarts whenever the title is lower.",
       "src": "gm_CheckMissionCondition.c:74"
     },
     {
@@ -288,7 +288,7 @@
       "calls": [
         "gm_HasMinDynastyWealth"
       ],
-      "doc": "Condition 5, 13, 21, 30 is fulfilled. The whole dynasty's wealth must reach the required sum.",
+      "doc": "Condition 5, 13, 21, 30 is fulfilled: the player's wealth (gm_CalcPersonWealth), in the town's coin units, must reach the mission amount.",
       "src": "gm_CheckMissionCondition.c:79"
     },
     {
@@ -298,7 +298,7 @@
       "calls": [
         "gm_HasMinDynastyWealth"
       ],
-      "doc": "Condition 5, 13, 21, 30 is not fulfilled yet. The whole dynasty's wealth must reach the required sum.",
+      "doc": "Condition 5, 13, 21, 30 is not fulfilled yet: the player's wealth (gm_CalcPersonWealth), in the town's coin units, must reach the mission amount.",
       "src": "gm_CheckMissionCondition.c:79"
     },
     {
@@ -311,7 +311,7 @@
       "calls": [
         "gm_HasMinEntityGold"
       ],
-      "doc": "Condition 31 is fulfilled. The player must hold a minimum amount of gold.",
+      "doc": "Condition 31 is fulfilled: the player's treasury in the active town (gm_GetSeasonTreasury), in coin units, must reach the mission amount.",
       "src": "gm_CheckMissionCondition.c:81"
     },
     {
@@ -321,7 +321,7 @@
       "calls": [
         "gm_HasMinEntityGold"
       ],
-      "doc": "Condition 31 is not fulfilled yet. The player must hold a minimum amount of gold.",
+      "doc": "Condition 31 is not fulfilled yet: the player's treasury in the active town (gm_GetSeasonTreasury), in coin units, must reach the mission amount.",
       "src": "gm_CheckMissionCondition.c:81"
     },
     {
@@ -334,7 +334,7 @@
       "calls": [
         "gm_HasSkillThreshold"
       ],
-      "doc": "Condition 4, 9, 29 is fulfilled. One of the player's skills must reach the required level.",
+      "doc": "Condition 4, 9, 29 is fulfilled: at least spec +0x14 of the player's five skills must reach level spec +0x18 (skill byte / 42).",
       "src": "gm_CheckMissionCondition.c:85"
     },
     {
@@ -344,7 +344,7 @@
       "calls": [
         "gm_HasSkillThreshold"
       ],
-      "doc": "Condition 4, 9, 29 is not fulfilled yet. One of the player's skills must reach the required level.",
+      "doc": "Condition 4, 9, 29 is not fulfilled yet: at least spec +0x14 of the player's five skills must reach level spec +0x18 (skill byte / 42).",
       "src": "gm_CheckMissionCondition.c:85"
     },
     {
@@ -357,7 +357,7 @@
       "calls": [
         "gm_HasMissionOfficeWithinLimit"
       ],
-      "doc": "Condition 15, 16, 17, 18, 34, 35 is fulfilled. The player must hold the required Amt (office) within the allowed time.",
+      "doc": "Condition 15, 16, 17, 18, 34, 35 is fulfilled: the player's Amt byte +0x166 must equal office spec[5] and stay so for spec[6] game minutes; the timer restarts whenever the player holds another office.",
       "src": "gm_CheckMissionCondition.c:92"
     },
     {
@@ -367,7 +367,7 @@
       "calls": [
         "gm_HasMissionOfficeWithinLimit"
       ],
-      "doc": "Condition 15, 16, 17, 18, 34, 35 is not fulfilled yet. The player must hold the required Amt (office) within the allowed time.",
+      "doc": "Condition 15, 16, 17, 18, 34, 35 is not fulfilled yet: the player's Amt byte +0x166 must equal office spec[5] and stay so for spec[6] game minutes; the timer restarts whenever the player holds another office.",
       "src": "gm_CheckMissionCondition.c:92"
     },
     {
@@ -380,7 +380,7 @@
       "calls": [
         "gm_HasMatureCategory2Building"
       ],
-      "doc": "Condition 8 is fulfilled. The player must own a fully developed building of category 2.",
+      "doc": "Condition 8 is fulfilled: the player must own a category 2 building of type 5 or higher, built by the player (+0x65), whose time stamp +0x69 lies more than spec +0x18 minutes back.",
       "src": "gm_CheckMissionCondition.c:100"
     },
     {
@@ -390,7 +390,7 @@
       "calls": [
         "gm_HasMatureCategory2Building"
       ],
-      "doc": "Condition 8 is not fulfilled yet. The player must own a fully developed building of category 2.",
+      "doc": "Condition 8 is not fulfilled yet: the player must own a category 2 building of type 5 or higher, built by the player (+0x65), whose time stamp +0x69 lies more than spec +0x18 minutes back.",
       "src": "gm_CheckMissionCondition.c:100"
     },
     {
@@ -403,7 +403,7 @@
       "calls": [
         "gm_HasThreeFullyEquippedBuildings"
       ],
-      "doc": "Condition 12 is fulfilled. The player must own three fully equipped buildings.",
+      "doc": "Condition 12 is fulfilled: three buildings of the category that matches the player's profession must each hold every component listed in their prototype.",
       "src": "gm_CheckMissionCondition.c:102"
     },
     {
@@ -413,7 +413,7 @@
       "calls": [
         "gm_HasThreeFullyEquippedBuildings"
       ],
-      "doc": "Condition 12 is not fulfilled yet. The player must own three fully equipped buildings.",
+      "doc": "Condition 12 is not fulfilled yet: three buildings of the category that matches the player's profession must each hold every component listed in their prototype.",
       "src": "gm_CheckMissionCondition.c:102"
     },
     {
@@ -426,7 +426,7 @@
       "calls": [
         "gm_CheckCombinedAmountThreshold"
       ],
-      "doc": "Condition 20, 25, 36 is fulfilled. Two amounts added together must reach the required sum. Which amounts was not read.",
+      "doc": "Condition 20, 25, 36 is fulfilled: fields +0x34 and +0x2c of the player's dynasty record together, in coin units, must exceed the mission amount.",
       "src": "gm_CheckMissionCondition.c:106"
     },
     {
@@ -436,7 +436,7 @@
       "calls": [
         "gm_CheckCombinedAmountThreshold"
       ],
-      "doc": "Condition 20, 25, 36 is not fulfilled yet. Two amounts added together must reach the required sum. Which amounts was not read.",
+      "doc": "Condition 20, 25, 36 is not fulfilled yet: fields +0x34 and +0x2c of the player's dynasty record together, in coin units, must exceed the mission amount.",
       "src": "gm_CheckMissionCondition.c:106"
     },
     {
@@ -449,7 +449,7 @@
       "calls": [
         "gm_CheckPrimaryAmountThreshold"
       ],
-      "doc": "Condition 26, 37 is fulfilled. A first amount must reach its threshold. Which amount was not read.",
+      "doc": "Condition 26, 37 is fulfilled: field +0x30 of the player's dynasty record, in coin units, must exceed the mission amount.",
       "src": "gm_CheckMissionCondition.c:109"
     },
     {
@@ -459,7 +459,7 @@
       "calls": [
         "gm_CheckPrimaryAmountThreshold"
       ],
-      "doc": "Condition 26, 37 is not fulfilled yet. A first amount must reach its threshold. Which amount was not read.",
+      "doc": "Condition 26, 37 is not fulfilled yet: field +0x30 of the player's dynasty record, in coin units, must exceed the mission amount.",
       "src": "gm_CheckMissionCondition.c:109"
     },
     {
@@ -472,7 +472,7 @@
       "calls": [
         "gm_CheckSecondaryAmountThreshold"
       ],
-      "doc": "Condition 27 is fulfilled. A second amount must reach its threshold. Which amount was not read.",
+      "doc": "Condition 27 is fulfilled: field +0x3c of the player's dynasty record, in coin units, must exceed the mission amount.",
       "src": "gm_CheckMissionCondition.c:111"
     },
     {
@@ -482,7 +482,7 @@
       "calls": [
         "gm_CheckSecondaryAmountThreshold"
       ],
-      "doc": "Condition 27 is not fulfilled yet. A second amount must reach its threshold. Which amount was not read.",
+      "doc": "Condition 27 is not fulfilled yet: field +0x3c of the player's dynasty record, in coin units, must exceed the mission amount.",
       "src": "gm_CheckMissionCondition.c:111"
     },
     {
@@ -495,7 +495,7 @@
       "calls": [
         "gm_HasMinOwnedEntityPercent"
       ],
-      "doc": "Condition 41 is fulfilled. The player must own a minimum percentage of some kind of property.",
+      "doc": "Condition 41 is fulfilled: the share of persons (kind below 10) who have the player's faith (+0xc) must reach spec +0x14 percent.",
       "src": "gm_CheckMissionCondition.c:113"
     },
     {
@@ -505,7 +505,7 @@
       "calls": [
         "gm_HasMinOwnedEntityPercent"
       ],
-      "doc": "Condition 41 is not fulfilled yet. The player must own a minimum percentage of some kind of property.",
+      "doc": "Condition 41 is not fulfilled yet: the share of persons (kind below 10) who have the player's faith (+0xc) must reach spec +0x14 percent.",
       "src": "gm_CheckMissionCondition.c:113"
     },
     {
@@ -518,7 +518,7 @@
       "calls": [
         "gm_HasEntityTypes13AndOptionalOwnership"
       ],
-      "doc": "Condition 39 is fulfilled. The player must have the required types of holdings. The details were not read.",
+      "doc": "Condition 39 is fulfilled: the player must own all buildings of class 0x13 and, where any exist, all of classes 4 and 0x10 (gm_SummarizeEntityOwnership).",
       "src": "gm_CheckMissionCondition.c:115"
     },
     {
@@ -528,7 +528,7 @@
       "calls": [
         "gm_HasEntityTypes13AndOptionalOwnership"
       ],
-      "doc": "Condition 39 is not fulfilled yet. The player must have the required types of holdings. The details were not read.",
+      "doc": "Condition 39 is not fulfilled yet: the player must own all buildings of class 0x13 and, where any exist, all of classes 4 and 0x10 (gm_SummarizeEntityOwnership).",
       "src": "gm_CheckMissionCondition.c:115"
     },
     {
@@ -541,7 +541,7 @@
       "calls": [
         "gm_HasThreeEntityHoldings"
       ],
-      "doc": "Condition 38 is fulfilled. The player must have three holdings of the required kind.",
+      "doc": "Condition 38 is fulfilled: the player must own at least 3 buildings of each of the classes 0x15, 0x14 and 0x12, and all of them.",
       "src": "gm_CheckMissionCondition.c:117"
     },
     {
@@ -551,7 +551,7 @@
       "calls": [
         "gm_HasThreeEntityHoldings"
       ],
-      "doc": "Condition 38 is not fulfilled yet. The player must have three holdings of the required kind.",
+      "doc": "Condition 38 is not fulfilled yet: the player must own at least 3 buildings of each of the classes 0x15, 0x14 and 0x12, and all of them.",
       "src": "gm_CheckMissionCondition.c:117"
     },
     {
@@ -564,7 +564,7 @@
       "calls": [
         "gm_HasThreeType7Entities"
       ],
-      "doc": "Condition 33 is fulfilled. The player must have three entities of type 7.",
+      "doc": "Condition 33 is fulfilled: the title test of conditions 3, 10 and 24 must hold and the player must own at least 3 buildings of category 7.",
       "src": "gm_CheckMissionCondition.c:119"
     },
     {
@@ -574,7 +574,7 @@
       "calls": [
         "gm_HasThreeType7Entities"
       ],
-      "doc": "Condition 33 is not fulfilled yet. The player must have three entities of type 7.",
+      "doc": "Condition 33 is not fulfilled yet: the title test of conditions 3, 10 and 24 must hold and the player must own at least 3 buildings of category 7.",
       "src": "gm_CheckMissionCondition.c:119"
     },
     {
@@ -587,7 +587,7 @@
       "calls": [
         "gm_HasBuildingGroupMonopoly"
       ],
-      "doc": "Condition 43 is fulfilled. The player must own every building of one trade group, a monopoly.",
+      "doc": "Condition 43 is fulfilled: for the classes 0x15, 0x14, 0x12, 0x16, 8 and 9 every existing building must be owned (gm_SummarizeBuildingOwnership ratio 1.0), and their summed values must reach the mission amount.",
       "src": "gm_CheckMissionCondition.c:121"
     },
     {
@@ -597,7 +597,7 @@
       "calls": [
         "gm_HasBuildingGroupMonopoly"
       ],
-      "doc": "Condition 43 is not fulfilled yet. The player must own every building of one trade group, a monopoly.",
+      "doc": "Condition 43 is not fulfilled yet: for the classes 0x15, 0x14, 0x12, 0x16, 8 and 9 every existing building must be owned (gm_SummarizeBuildingOwnership ratio 1.0), and their summed values must reach the mission amount.",
       "src": "gm_CheckMissionCondition.c:121"
     },
     {
@@ -610,7 +610,7 @@
       "calls": [
         "gm_HasAllCategoryBuildings"
       ],
-      "doc": "Condition 44 is fulfilled. The player must own one building of every category asked for.",
+      "doc": "Condition 44 is fulfilled: every existing building of the classes 0xb, 0xc and 0xd must be owned and spec +0x14 must be at most 3, held for spec +0x18 game minutes.",
       "src": "gm_CheckMissionCondition.c:123"
     },
     {
@@ -620,7 +620,7 @@
       "calls": [
         "gm_HasAllCategoryBuildings"
       ],
-      "doc": "Condition 44 is not fulfilled yet. The player must own one building of every category asked for.",
+      "doc": "Condition 44 is not fulfilled yet: every existing building of the classes 0xb, 0xc and 0xd must be owned and spec +0x14 must be at most 3, held for spec +0x18 game minutes.",
       "src": "gm_CheckMissionCondition.c:123"
     },
     {
@@ -633,7 +633,7 @@
       "calls": [
         "gm_CheckCityStatThresholds"
       ],
-      "doc": "Condition 45 is fulfilled. Statistics of the town must reach the required values.",
+      "doc": "Condition 45 is fulfilled: the town summary of gm_GetCityStatsSummary must be at most 0.1 and its entries 1, 2 and 3 at least 0.3 each.",
       "src": "gm_CheckMissionCondition.c:125"
     },
     {
@@ -643,7 +643,7 @@
       "calls": [
         "gm_CheckCityStatThresholds"
       ],
-      "doc": "Condition 45 is not fulfilled yet. Statistics of the town must reach the required values.",
+      "doc": "Condition 45 is not fulfilled yet: the town summary of gm_GetCityStatsSummary must be at most 0.1 and its entries 1, 2 and 3 at least 0.3 each.",
       "src": "gm_CheckMissionCondition.c:125"
     },
     {
@@ -656,7 +656,7 @@
       "calls": [
         "gm_CheckEconomyCandidateLimit"
       ],
-      "doc": "Condition 46 is fulfilled. An economic ranking must be reached. The details were not read.",
+      "doc": "Condition 46 is fulfilled: from round 10 on, entry 6 of the town summary must stay at or below spec +0x14 for spec +0x18 game minutes.",
       "src": "gm_CheckMissionCondition.c:127"
     },
     {
@@ -666,7 +666,7 @@
       "calls": [
         "gm_CheckEconomyCandidateLimit"
       ],
-      "doc": "Condition 46 is not fulfilled yet. An economic ranking must be reached. The details were not read.",
+      "doc": "Condition 46 is not fulfilled yet: from round 10 on, entry 6 of the town summary must stay at or below spec +0x14 for spec +0x18 game minutes.",
       "src": "gm_CheckMissionCondition.c:127"
     },
     {
@@ -679,7 +679,7 @@
       "calls": [
         "gm_HasMinBuildingOwnershipShare"
       ],
-      "doc": "Condition 47 is fulfilled. The player must own a minimum share of the town's buildings.",
+      "doc": "Condition 47 is fulfilled: entry 2 of gm_SummarizeBuildingOwnership(0) must reach spec +0x14 percent.",
       "src": "gm_CheckMissionCondition.c:129"
     },
     {
@@ -689,7 +689,7 @@
       "calls": [
         "gm_HasMinBuildingOwnershipShare"
       ],
-      "doc": "Condition 47 is not fulfilled yet. The player must own a minimum share of the town's buildings.",
+      "doc": "Condition 47 is not fulfilled yet: entry 2 of gm_SummarizeBuildingOwnership(0) must reach spec +0x14 percent.",
       "src": "gm_CheckMissionCondition.c:129"
     },
     {
@@ -725,7 +725,7 @@
       "calls": [
         "gm_HasNoType5Owner"
       ],
-      "doc": "Condition 49 is fulfilled. No rival dynasty (kind 5) may own property of the kind asked for.",
+      "doc": "Condition 49 is fulfilled: no building of the town may belong to a rival dynasty (owner kind 5).",
       "src": "gm_CheckMissionCondition.c:133"
     },
     {
@@ -735,7 +735,7 @@
       "calls": [
         "gm_HasNoType5Owner"
       ],
-      "doc": "Condition 49 is not fulfilled yet. No rival dynasty (kind 5) may own property of the kind asked for.",
+      "doc": "Condition 49 is not fulfilled yet: no building of the town may belong to a rival dynasty (owner kind 5).",
       "src": "gm_CheckMissionCondition.c:133"
     },
     {
@@ -746,8 +746,9 @@
     }
   ],
   "notes": [
-    "The test functions themselves were not read. Their docs are derived from the function names in the repository and are marked where the name does not say enough.",
+    "All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The game names of the dynasty record fields +0x2c to +0x3c, of the building classes and of the town summary entries are not established.",
     "gm_MissionCheckTriggerFlag is only read and cleared here (lines 53 to 55). No C file in the repository sets it.",
-    "Condition numbers without a case (0, 33, 38, 39, 41, 42 and above 49) return 0."
+    "Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.",
+    "gm_HasMissionOfficeWithinLimit.c is declared void, but native GOLDTL 0x004b4830 (RELOC) ends right after ai_FilterCandidateLimit, so the caller (gm_CheckMissionCondition.c:92) receives that call's result in eax; pred is that result."
   ]
 }

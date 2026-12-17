@@ -96,11 +96,11 @@ stateDiagram-v2
 | 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:86` |
 | 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` |  | `ai_StartUseObjectAps.c:91` |
 | 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_StartEducationObject.c:74` |
-| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_StartEducationObject.c:95` |
+| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_StartEducationObject.c:77` |
 | 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  |  | `ai_StartEducationObject.c:78` |
-| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:95` |
-| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` |  | `ai_StartEducationObject.c:85` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` |  | `ai_StartEducationObject.c:89` |
+| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:83` |
+| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` |  | `ai_StartEducationObject.c:84` |
+| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` |  | `ai_StartEducationObject.c:88` |
 | 24 | gm_UseSpecialObject | automatic |  | Executed | The object was used without a reported direction. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` |  | `ai_StartEducationObject.c:92` |
 
 ## Events

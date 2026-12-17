@@ -10,7 +10,7 @@ d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag b
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 8 |  |
+| fsm | 3 (Component) | 3 | 10 |  |
 
 ![Object LOD page selection](../../svg/engine3d/d3-object-lod-select.svg)
 
@@ -28,6 +28,8 @@ stateDiagram-v2
     s0 --> s1: update-mesh [sel ≥ 0]
     s2 --> s1: update-mesh [sel ≥ 0]
     s1 --> s1: update-mesh
+    s0 --> s1: lod-bounds [sel ≥ 0]
+    s2 --> s1: lod-bounds [sel ≥ 0]
 ```
 
 ## States
@@ -50,6 +52,8 @@ stateDiagram-v2
 | 5 | No page stored | update-mesh | `sel >= 0` | Stored page is the selected one | The fresh object gets its first mesh page and its view matrix. | `cur = sel` | `d3_SelectObjectLod` `d3_BuildViewMatrix` | `d3_UpdateObjectLodMesh.c:17` |
 | 6 | Selection differs from stored page | update-mesh | `sel >= 0` | Stored page is the selected one | The mesh update stores the newly selected page, so the object now shows the coarser or finer mesh. | `cur = sel` | `d3_SelectObjectLod` `d3_BuildViewMatrix` | `d3_UpdateObjectLodMesh.c:17` |
 | 7 | Stored page is the selected one | update-mesh |  | Stored page is the selected one | Mesh callback +0x1f0 of the page runs and bit 2 of +0x210 is set whenever a page was returned. |  | `d3_SelectObjectLod` `d3_BuildViewMatrix` | `d3_UpdateObjectLodMesh.c:20` |
+| 8 | No page stored | lod-bounds | `sel >= 0` | Stored page is the selected one | GOLDTL stores the selected page on the object at once, so it draws with the new detail level this frame. | `cur = sel` | `d3_SelectObjectLod` | `0x004384b9` |
+| 9 | Selection differs from stored page | lod-bounds | `sel >= 0` | Stored page is the selected one | GOLDTL stores the selected page on the object at once, so it draws with the new detail level this frame. | `cur = sel` | `d3_SelectObjectLod` | `0x004384b9` |
 
 ## Events
 
@@ -57,6 +61,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `select` | d3_SelectObjectLod(obj) | A render or lighting step asks which detail level the object should use now. |
 | `update-mesh` | GOLD d3_UpdateObjectLodMesh(obj) | Runs for every node with mask 0x40 from d3_UpdateAllObjectLods. |
+| `lod-bounds` | d3_UpdateSceneObjectLodAndBounds (GOLDTL) | Per frame update of one drawn object in GOLDTL: it calls d3_SelectObjectLod and stores a returned page. |
 
 ## Variables
 
@@ -79,10 +84,11 @@ stateDiagram-v2
 | `d3_UpdateObjectLodMesh` | C source | RELOC | GOLD `0x0043d7c0` | [`d3_UpdateObjectLodMesh.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLodMesh.c) |
 | `d3_UpdateAllObjectLods` | C source | RELOC | GOLD `0x0043d840` | [`d3_UpdateAllObjectLods.c`](../../../../src/Develop/Units/d3/d3_UpdateAllObjectLods.c) |
 | `d3_UpdateObjectLodAndLighting` | C source | RELOC | GOLD `0x00452ee0` | [`d3_UpdateObjectLodAndLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c) |
+| `d3_UpdateSceneObjectLodAndBounds` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
 
 ## Notes
 
 - The simulator fires select and update-mesh separately; in GOLD d3_UpdateObjectLodMesh calls d3_SelectObjectLod itself.
 - GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (line 67). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.
 - GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.
-- The GOLDTL code that stores the page after the flag was raised is not covered by this machine and was not read.
+- GOLDTL stores the page at object +0x1cc in the two callers of d3_SelectObjectLod: d3_UpdateSceneObjectLodAndBounds (0x00438450, SIZE_MISMATCH, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached).

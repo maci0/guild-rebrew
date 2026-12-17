@@ -307,8 +307,5 @@
     "On exit the five values are written back to the Network section of the game ini (keys Name, Familienname, Wappen, Geschlecht, Glauben).",
     "A redraw flag is set on every step change; the redraw shows list items 0 to step and hides the rest.",
     "Callers: d2_RunChooseHistoryDialog and d2_RunChooseHistoryMenu, both with a1 = 0."
-  ],
-  "findings": [
-    "Difference to the C body: at step 5 the native code stores 1 to the result unconditionally (0x0053db08). The byte at 0x6a3440 is compared with 0xff but the loaded a1 value is not used, so the C lines 316 to 325 do not describe the result."
   ]
 }

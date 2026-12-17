@@ -25,7 +25,7 @@
  {
   "file": "src/Develop/Unassigned/d2_RunIntroCutsceneGate.c",
   "verdict": "lookup",
-  "reason": "Maps option bytes to renderer settings before the intro; no phases of its own."
+  "reason": "Applies the graphics option bytes to renderer settings (shadow size, mirror flag, model detail, texture quality, fog, camera limits, highlight mode). It compares the new shadow size, model detail and floor texture mode with the current values and rebuilds only on change. Settings, not phases; despite the name it is no intro gate."
  },
  {
   "file": "src/Develop/Unassigned/d2_RunMissionAssignmentDialog.c",
@@ -159,22 +159,22 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_BlitRawShape16.c",
   "verdict": "stateless",
-  "reason": "Pixel copy loop."
+  "reason": "Clipped 16-bit copy with three draw modes (copy, half-dark, palette remap); records the last drawn shape size. Native GOLD 0x0047ba50 checked."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_BlitRleShape16.c",
   "verdict": "stateless",
-  "reason": "Run length decode and copy loop."
+  "reason": "Run length decode and copy with six draw modes. Globals 0xf8a114, 0xf8a118 and 0x5feee0 are scratch registers set at entry; it also records the last drawn shape size. Native GOLD 0x0047cef0 checked."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c",
   "verdict": "stateless",
-  "reason": "Run length decode and copy loop with clipping."
+  "reason": "Same as d2_BlitRleShape16 with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c",
   "verdict": "lookup",
-  "reason": "Switch over the blend mode byte (1, 2, 3) inside one blit call."
+  "reason": "Switch over the draw mode (1 remap, 2 half-dark, 3 blend, default palette expand) inside one blit call; the scratch globals are reset at entry. Native GOLD 0x0047d700 checked."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_BlitShape.c",
@@ -188,13 +188,14 @@
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c",
-  "verdict": "stateless",
-  "reason": "Builds the dependency diagram form. Construction only."
+  "verdict": "part-of",
+  "machine": "ui-d2-dependency-node-state",
+  "reason": "Sets every diagram node's state to 0xff, the machine's unset state, and lays out the nodes. Native GOLDTL 0x0050e830 checked: it also writes the node count 0x85ab60, the maximum depth 0x90e090 and the offsets at 0x7f4c20."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c",
   "verdict": "stateless",
-  "reason": "Computes a price. Pure calculation."
+  "reason": "Sums season price times count over the 8 trade cart and 16 stock slots and stores the negated sum in d2_PendingTradeCartCostDelta, which d2_RefreshTownView adds to the shown money and d2_RunTradeTransportPanel resets to 0. A computed value, no mode."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c",
@@ -263,7 +264,7 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_CollectDynastyCandidates.c",
   "verdict": "stateless",
-  "reason": "Collects candidate rows into a list. The switch only picks one of three relation fields per pass."
+  "reason": "Counts or fills rows of characters related to the subject: a match in the subject's 8 relation slots gives class 0, 1, 4/5 or 6/7 by slot index, the same +0x50/+0x58 group gives 2/3, a Handlung 0x41 partner gives 8/9. Native GOLDTL 0x005cb440 checked: no global writes."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_ConfirmMeisterbrief.c",
@@ -382,7 +383,7 @@
  {
   "file": "src/Develop/Units/d2.v1/d2_DrawScaledSprite16.c",
   "verdict": "stateless",
-  "reason": "Scaled pixel copy loop."
+  "reason": "16-bit scaled copy with 8.8 fixed point steps; transparent mode skips pixel 0. Native GOLDTL 0x00478eb0 checked: no global access and no calls."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c",
@@ -391,8 +392,9 @@
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_DrawWindow.c",
-  "verdict": "stateless",
-  "reason": "Draws one window from its record. Reads state, keeps none."
+  "verdict": "part-of",
+  "machine": "ui-window-scroll",
+  "reason": "Per-frame driver of the window scroll: sets the step byte +0x270 to 8, 6, 4 or 2 from +0x274, enables the scroll buttons from offset and limit, calls d2_UpdateWindowScroll, then draws background and border. It also decrements window +0x280 when nonzero; the reader of that field in GOLDTL was not traced. Native GOLDTL 0x0046dff0 checked."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_DrawYellowHistoryGraph.c",
@@ -499,8 +501,9 @@
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_InitOverlayState.c",
-  "verdict": "stateless",
-  "reason": "One time setup: creates the overlay textures and resets the overlay slots and display counters."
+  "verdict": "part-of",
+  "machine": "ui-d2-display-counter-slots",
+  "reason": "One time setup: sets all six d2_DisplayCounters keys to -1 (the machine's free state), resets d2_CursorStateId to 0 and the overlay slots to -1, and creates the overlay textures."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",

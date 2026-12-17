@@ -37,7 +37,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 0 Empty | `0` | initial | The place is vacant. Name label shows the text at 0x14abc28, value label is empty, no portrait, no gauge. |  |
 | 1 Occupied | `1` | normal | A worker is employed here. Portrait (entity field +0x18c), name and relation gauge (resource 0x75) exist. |  |
-| 2 Hire pending | `2` | normal | A worker is being hired for this place; the name label shows the placeholder text at 0x14abbb0 (wording not resolved). |  |
+| 2 Hire pending | `2` | normal | A worker is being hired for this place; the name label shows the text at 0x14abbb0, txt_TextEntries[0x1a24], 'Is being sought.' in the game's text data. |  |
 
 ## Transitions
 

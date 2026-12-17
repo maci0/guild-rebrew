@@ -1,0 +1,213 @@
+{
+  "id": "action-0x57-soeldner-pluendern",
+  "title": "Mercenary plunder action, kind 0x57",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x57, HE_EVT_SOELDNER_PLUENDERN (mercenaries plunder) in he_ActionNames. The history word SOELDNER_PLUENDERN creates one record per living person, due between 10:00 and 13:00. Half of the records are dropped at creation. When a remaining record comes due, mercenaries take a quarter of every ware from the storage of one random building of that person, the owner of a player character is told the value lost, and the record is freed.",
+  "stateVar": "((HE_ACTION_RECORD*) e)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c",
+      "function": "cm_RequestSellObjekt",
+      "module": "GOLDTL",
+      "va": "0x00550de0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocSellObjekt.c",
+      "function": "he_AllocSellObjekt",
+      "module": "GOLDTL",
+      "va": "0x00550da0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c",
+      "function": "he_ScheduleSellObjektForPersons",
+      "module": "GOLDTL",
+      "va": "0x004b1740",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "keep_roll",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2) in the create handler. 0 keeps the record, any other value frees it at once, so only about half of the people are plundered."
+    },
+    {
+      "name": "buildings",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 16,
+      "doc": "Number of buildings of the person that qualify: building type category 1 by gm_GetBuildingTypeCategory, or prototype category 9. At most 16 are collected; one of them is picked at random."
+    },
+    {
+      "name": "has_storage",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The picked building holds a storage object of prototype 0x2a, or else one of prototype 0x116."
+    },
+    {
+      "name": "player_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person's entity record has kind 6 (entity_state == 6), the kind given to a player character created on this machine."
+    },
+    {
+      "name": "value_lost",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sum of season price times taken amount over all wares removed, as computed for the message. 0 means nothing was taken and no message is shown."
+    },
+    {
+      "name": "messages",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of message boxes (text 0x10b7, kind 0x5ec, quick jump to the building) shown to the owner."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_AllocSellObjekt()",
+      "doc": "Create handler of kind 0x57, run when the record made by he_ScheduleSellObjektForPersons arrives."
+    },
+    {
+      "id": "tick",
+      "label": "cm_RequestSellObjekt()",
+      "doc": "Run handler of kind 0x57, called by he_RunDueActions when the due time at +0x52 has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -2",
+      "doc": "The action framework marks the record cancelled, for example because its owner no longer exists."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The history command has asked for a plunder of this person and the record slot is filled, but the create handler has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Waiting",
+      "value": "0",
+      "doc": "The plunder is scheduled. Nothing happens until the due hour, between 10:00 and 13:00 depending on the person's slot."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "The framework has cancelled the plunder. The next run only frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The plunder is over or was dropped. The record slot is empty and can be reused."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "freed",
+      "event": "create",
+      "guard": "keep_roll != 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_AllocSellObjekt.c:19",
+      "doc": "The coin toss spares this person: the record is freed before it is ever due. The due time is copied from +0x44 to +0x52 first."
+    },
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "src": "he_AllocSellObjekt.c:18",
+      "doc": "The person will be plundered. The requested time at +0x44 becomes the due time at +0x52."
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "cm_RequestSellObjekt.c:48",
+      "doc": "The framework cancels the plunder. The run handler tests for -2 before anything else."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "cm_RequestSellObjekt.c:118",
+      "doc": "A cancelled plunder is freed without taking any wares."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "buildings == 0 || !has_storage",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_RandomMod",
+        "gm_QueryEntities",
+        "he_FreeAction"
+      ],
+      "src": "cm_RequestSellObjekt.c:52",
+      "doc": "The person owns no building of the plundered kinds, or the picked building has no storage. Nothing is taken and no message is shown."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "player_kind && value_lost != 0",
+      "actions": [
+        "messages++"
+      ],
+      "calls": [
+        "cm_SendSellObjekt",
+        "gm_GetSeasonPrice",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "src": "cm_RequestSellObjekt.c:88",
+      "doc": "Mercenaries take a quarter of every ware in the storage, at least one unit each, through sell commands with no buyer and no price. A player character's owner gets message 0x10b7 naming the building and the value lost."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_SendSellObjekt",
+        "gm_GetSeasonPrice",
+        "he_FreeAction"
+      ],
+      "src": "cm_RequestSellObjekt.c:88",
+      "doc": "Wares are taken in the same way, but the person is not a kind 6 character or the storage was empty, so no message is shown."
+    }
+  ],
+  "notes": [
+    "The C name cm_RequestSellObjekt is misleading: the function is the run handler registered for kind 87 (0x57) in he_RegisterEventHandlers.c:174, and it removes wares through cm_SendSellObjekt with target -1 and price 0 (see cm-sell-objekt).",
+    "Any action_state other than 0 and -2 makes the run handler return at once and keep the record (cm_RequestSellObjekt.c:49). No code path that sets such a state for kind 0x57 was found, so it is not modeled.",
+    "value_lost is the season price sum used only for the message text; no money is moved.",
+    "The building filter mixes gm_GetBuildingTypeCategory(type) == 1 with the prototype's own category byte == 9. Which building classes these are in game terms was not traced.",
+    "The run handler does not test the replica flag or pending_command_id. Whether every peer or only the driving peer runs it is decided by he_RunDueActions and was not checked here.",
+    "GOLD 0x00548e00 and GOLDDETL 0x005371d0 are the same 560-byte run handler; the create handler is 61 bytes in GOLD and GOLDTL."
+  ]
+}

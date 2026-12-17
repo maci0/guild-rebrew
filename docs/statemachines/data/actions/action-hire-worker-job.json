@@ -302,7 +302,7 @@
         "gm_RandomMod",
         "gm_AddTime"
       ],
-      "doc": "The house pays the new worker and the building wants more. The first nonzero counter goes down by one. A player house gets text 0x1bab (message 0x60c when the building owner has bit 0 of +0x1b4, else 0x5f2). The wage goes from the house to the worker and is added to +0x4c of the house table entry. The next hire follows after gm_RandomMod(10) + 0x1e minutes.",
+      "doc": "The house pays the new worker and the building wants more. The first nonzero counter goes down by one. A player house gets text 0x1bab (message 0x60c when the building owner has bit 0 of +0x1b4 set, see character-script-flag, else 0x5f2). The wage goes from the house to the worker and is added to +0x4c of the house table entry. The next hire follows after gm_RandomMod(10) + 0x1e minutes.",
       "src": "he_RunHireWorkerJob.c:216"
     },
     {

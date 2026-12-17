@@ -67,4 +67,4 @@ stateDiagram-v2
 ## Notes
 
 - The source header has no GOLDTL address; functions.tsv lists GOLDTL 0x00499ad0 as RELOC.
-- f_1c8 bit 0x4000 is cleared here. It is presumably the 'wants citizenship' marker set by a start routine; that was not traced.
+- f_1c8 bit 0x4000 marks that the town council offers citizenship. gm_AdvanceTitle.c:78 (GOLDTL 0x004f6d60, RELOC) sets it when the character has rank byte +0x0d equal to 1, its wealth (gm_CalcPersonWealth) exceeds gm_TitleWealthThresholds[2] and a town hall with object 0x110 exists; human players then get text 0x161d ("Civic Rights ... the opportunity to obtain civic rights"). PrepareBuergerrecht.c:24 lets method 0x19 run only with the bit set, and this routine clears it after the purchase.

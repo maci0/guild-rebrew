@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-12 machines, 74 states, 123 transitions. 2 of 2 candidates ruled on.
+12 machines, 74 states, 123 transitions. 6 of 6 source files ruled on.
 
 ## Hierarchy
 

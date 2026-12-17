@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-run-resource-master-setup-latch.json`](../../data/ai
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Raw material Meister production pass](ai-run-resource-master.md)
 
-Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 0xb has run his setup step. The step looks for an entry of class 4 and type 0x17 with field +0xe equal to 1 under the production list and, if one exists, sends a single kind 9 message. The round change clears the bit, so the search is ordered once per round.
+Bit 0x10 of meister->f_1c8 records that a raw material Meister outside category 0xb has run his setup step. The step looks for a raw material entry (object kind 0x17) with quantity (+0xe) equal to 1 under the production list and, if one exists, sends a single kind 9 message. The round change clears the bit, so the search is ordered once per round.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-run-resource-master-setup-latch)
 
@@ -55,7 +55,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `category_b` | input | bool | 0 |  | The building prototype category is 0xb. Such buildings skip the setup and leave the bit alone. |
-| `setup_item` | input | int | 2 | 0 = no entry, 1 = entries, none with field +0xe equal to 1, 2 = an entry with field +0xe equal to 1 | What the query under the production list returns. |
+| `setup_item` | input | int | 2 | 0 = no raw material entry, 1 = raw material entries, none with quantity 1, 2 = a raw material entry with quantity 1 | What the query for object kind 0x17 under the production list returns. |
 | `message_sent` | output | bool | 0 |  | cm_SendCopyEntityData sent the kind 9 message in this pass. |
 | `wish_allowed` | output | bool | 1 |  | The owner's production wish is honoured later in this pass. |
 
@@ -69,4 +69,4 @@ stateDiagram-v2
 
 - The skipped wish is a side effect of register reuse: the query result stays in esi and the wish check at 0x0047f9cb tests esi for zero. An empty query result (0x0047f874) also leaves esi at zero.
 - gm_RunRoundUpdate clears bit 0x10 of f_1c8 at each round change (see round-entity-flag-reset), so the setup runs once per round.
-- What the entry of class 4 and type 0x17 stands for was not established.
+- The query gm_QueryEntities(list, 1, 4, 0x17) (GOLDTL 0x0047f85a..0x0047f868) uses filter 4, which compares the object prototype kind byte (spiel.c:1816, A_Obj.dat +0). Kind 0x17 marks the 29 raw material objects in A_Obj.dat: 0xfe Rohstoffvorkommen (deposit), woods 0x1b7..0x1b9, clay, raw stones, ores and gems 0x1ba..0x1c0, the alchemist ingredients 0x1c1..0x1c7, barley and rye 0x1c8, 0x1c9, the graveyard goods 0x225..0x227, 0x293..0x295, wool, flax and dye 0x2ae..0x2b0. Field +0xe is OBJECT_INSTANCE.quantity (object_instance.h:21). ai_CollectBuildingGoodsPlan only plans entries with quantity above 1, so a raw material with quantity 1 gets no plan row; for it the kind 9 message (HE_NEUE_VORKOMMEN_SUCHEN) then orders a search for new deposits.

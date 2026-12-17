@@ -5,7 +5,7 @@
   "parent": "ui-overview",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Windows and controls: the 22 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
+  "summary": "Windows and controls: the 25 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
   "sources": [
     {
       "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
@@ -37,6 +37,13 @@
       "basis": "source"
     },
     {
+      "file": "src/Develop/Units/d2.v1/d2_LoadForm.c",
+      "function": "d2_LoadForm",
+      "module": "GOLDTL",
+      "va": "0x00470820",
+      "basis": "native"
+    },
+    {
       "file": "src/Develop/Units/m_alloc/d2_DestroyElement.c",
       "function": "d2_DestroyElement",
       "module": "GOLDTL",
@@ -55,6 +62,13 @@
       "function": "d2_UpdateMouseHoverAndScroll",
       "module": "GOLDTL",
       "va": "0x00473b10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c",
+      "function": "d2_MarkDialogFormControls",
+      "module": "GOLDTL",
+      "va": "0x00533cf0",
       "basis": "source"
     },
     {
@@ -123,6 +137,13 @@
       "basis": "source"
     },
     {
+      "file": "src/Develop/Units/d2.v1/d2_AppendShapeNode.c",
+      "function": "d2_AppendShapeNode",
+      "module": "GOLDTL",
+      "va": "0x0047ac20",
+      "basis": "source"
+    },
+    {
       "function": "d2_HandleSliderInput",
       "file": "src/Develop/Units/d2.v1/d2_HandleSliderInput.c",
       "module": "GOLDTL",
@@ -182,6 +203,11 @@
       "doc": "The player uses the mouse or keyboard on a control: Countdown progress bar."
     },
     {
+      "id": "to-ui-d2-form-slot",
+      "label": "Form slot",
+      "doc": "The player uses the mouse or keyboard on a control: Form slot."
+    },
+    {
       "id": "to-ui-element-destroy",
       "label": "GUI element destroy by control kind",
       "doc": "The player uses the mouse or keyboard on a control: GUI element destroy by control kind."
@@ -195,6 +221,11 @@
       "id": "to-ui-d2-hover-latch",
       "label": "Held right button hover latch",
       "doc": "The player uses the mouse or keyboard on a control: Held right button hover latch."
+    },
+    {
+      "id": "to-ui-d2-dialog-controls-mark",
+      "label": "Hide and restore the controls of open",
+      "doc": "The player uses the mouse or keyboard on a control: Hide and restore the controls of open forms."
     },
     {
       "id": "to-ui-d2-input-field-open",
@@ -245,6 +276,11 @@
       "id": "to-ui-d2-set-element-value",
       "label": "Set element value dispatcher",
       "doc": "The player uses the mouse or keyboard on a control: Set element value dispatcher."
+    },
+    {
+      "id": "to-ui-d2-texture-surface-refcount",
+      "label": "Shared texture surface reference count",
+      "doc": "The player uses the mouse or keyboard on a control: Shared texture surface reference count."
     },
     {
       "id": "to-ui-d2-slider-input",
@@ -309,6 +345,12 @@
       "machine": "ui-progress-bar-countdown"
     },
     {
+      "id": "ui-d2-form-slot",
+      "label": "Form slot",
+      "doc": "Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_FreeWindowSlot) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.",
+      "machine": "ui-d2-form-slot"
+    },
+    {
       "id": "ui-element-destroy",
       "label": "GUI element destroy by control kind",
       "doc": "Releases one GUI control slot.",
@@ -325,6 +367,12 @@
       "label": "Held right button hover latch",
       "doc": "Holding the right mouse button over a control asks for information about it. The control is latched while the button stays down and the cursor stays within 5 pixels. Tooltips read the latch to decide what to explain.",
       "machine": "ui-d2-hover-latch"
+    },
+    {
+      "id": "ui-d2-dialog-controls-mark",
+      "label": "Hide and restore the controls of open",
+      "doc": "d2_MarkDialogFormControls(1) hides every control that belongs to a used form with +0x1a0 set and is not hidden yet, and remembers those control ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly the remembered controls again.",
+      "machine": "ui-d2-dialog-controls-mark"
     },
     {
       "id": "ui-d2-input-field-open",
@@ -385,6 +433,12 @@
       "label": "Set element value dispatcher",
       "doc": "Routes a variadic value write by control kind and edit flags: text edit, numeric edit with optional step rounding, number control (kind 0x45) or a plain two state element.",
       "machine": "ui-d2-set-element-value"
+    },
+    {
+      "id": "ui-d2-texture-surface-refcount",
+      "label": "Shared texture surface reference count",
+      "doc": "Shape banks for hardware drawing pack their frames into texture surfaces that several shape nodes can share. d2_AppendShapeNode raises the +0x48 count of every surface a node uses when the node joins a bank; d2_ReleaseSurfaceGroup lowers it and releases the surface, its bytes and its slot in the global totals when no node uses it any more.",
+      "machine": "ui-d2-texture-surface-refcount"
     },
     {
       "id": "ui-d2-slider-input",
@@ -468,6 +522,18 @@
     },
     {
       "from": "idle",
+      "to": "ui-d2-form-slot",
+      "event": "to-ui-d2-form-slot",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-form-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Form slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "ui-element-destroy",
       "event": "to-ui-element-destroy",
       "doc": "The player uses the mouse or keyboard on a control."
@@ -501,6 +567,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Held right button hover latch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-dialog-controls-mark",
+      "event": "to-ui-d2-dialog-controls-mark",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-dialog-controls-mark",
+      "to": "idle",
+      "event": "done",
+      "doc": "Hide and restore the controls of open has finished its step and control returns to the caller."
     },
     {
       "from": "idle",
@@ -621,6 +699,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Set element value dispatcher has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-texture-surface-refcount",
+      "event": "to-ui-d2-texture-surface-refcount",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "ui-d2-texture-surface-refcount",
+      "to": "idle",
+      "event": "done",
+      "doc": "Shared texture surface reference count has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

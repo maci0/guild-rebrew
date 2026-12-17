@@ -92,7 +92,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:48"
+      "src": "d3_UpdateTerrainSeasonTextures.c:71"
     },
     {
       "from": "summer",
@@ -104,7 +104,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:48"
+      "src": "d3_UpdateTerrainSeasonTextures.c:71"
     },
     {
       "from": "autumn",
@@ -116,7 +116,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "Winter began: each slot is reloaded as name_SNOW.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:48"
+      "src": "d3_UpdateTerrainSeasonTextures.c:71"
     },
     {
       "from": "spring",
@@ -128,7 +128,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:91"
+      "src": "d3_UpdateTerrainSeasonTextures.c:114"
     },
     {
       "from": "summer",
@@ -140,7 +140,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "Autumn began: each slot is reloaded as name_HERBST.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:91"
+      "src": "d3_UpdateTerrainSeasonTextures.c:114"
     },
     {
       "from": "winter",
@@ -152,7 +152,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "The season jumped to autumn (for example after loading): each slot is reloaded as name_HERBST.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:91"
+      "src": "d3_UpdateTerrainSeasonTextures.c:114"
     },
     {
       "from": "summer",
@@ -164,7 +164,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:134"
+      "src": "d3_UpdateTerrainSeasonTextures.c:157"
     },
     {
       "from": "autumn",
@@ -176,7 +176,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "The season jumped to spring: each slot is reloaded as name_FRUEHLING.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:134"
+      "src": "d3_UpdateTerrainSeasonTextures.c:157"
     },
     {
       "from": "winter",
@@ -188,7 +188,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "The snow melts: each slot is reloaded as name_FRUEHLING.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:134"
+      "src": "d3_UpdateTerrainSeasonTextures.c:157"
     },
     {
       "from": "spring",
@@ -200,7 +200,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "Summer began: the suffix is cut off and the base texture is loaded if it exists.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:179"
+      "src": "d3_UpdateTerrainSeasonTextures.c:200"
     },
     {
       "from": "autumn",
@@ -212,7 +212,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:179"
+      "src": "d3_UpdateTerrainSeasonTextures.c:200"
     },
     {
       "from": "winter",
@@ -224,7 +224,7 @@
         "d3_ReloadFloorTextureSlot"
       ],
       "doc": "The season jumped to summer: the suffix is cut off and the base texture is loaded if it exists.",
-      "src": "d3_UpdateTerrainSeasonTextures.c:179"
+      "src": "d3_UpdateTerrainSeasonTextures.c:200"
     }
   ],
   "notes": [

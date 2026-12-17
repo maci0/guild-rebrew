@@ -39,6 +39,72 @@
       "type": "bool",
       "init": 0,
       "doc": "The two gauge values were sent with cm_RequestChangeAttribute on exit."
+    },
+    {
+      "name": "slot_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked person slot (record at [esp+0x26c] + slot * 0x5c) holds no person."
+    },
+    {
+      "name": "slot_worker",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0x18 of the clicked slot record is 1, so the slot shows a dismissable worker."
+    },
+    {
+      "name": "promotable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person's byte +0x165 equals byte +0x230 of the building type record, the lower worker profession of this building."
+    },
+    {
+      "name": "search_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, 6, 3, building id) finds a kind 6 action (worker search) of the building."
+    },
+    {
+      "name": "away",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person has a scene object (+0x184) whose building field +0x2c is not this building."
+    },
+    {
+      "name": "years",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Person field +0x174, compared with 4 before a promotion."
+    },
+    {
+      "name": "years_check_off",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The dword 0x6f2448 is nonzero; then the years test is skipped."
+    },
+    {
+      "name": "confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The yes/no popup shown by fcn.00521180 returned nonzero."
+    },
+    {
+      "name": "selected_slot",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 11,
+      "doc": "[esp+0x18], the person slot whose options are shown; -1 when none."
     }
   ],
   "events": [
@@ -69,8 +135,8 @@
     },
     {
       "id": "soeldner-button",
-      "label": "Soeldner (mercenary) button",
-      "doc": "The button whose handler calls d2_PromptSoeldnerAmountDialog at 0x005ab4f7."
+      "label": "Pay bonus button",
+      "doc": "The pay button (element id in local [esp+0x58]). Its handler runs only when the book lists at least one worker and the sign bit of byte 0x6f23f8 is clear, and calls d2_PromptSoeldnerAmountDialog at 0x005ab4f7."
     },
     {
       "id": "prompt-closed",
@@ -81,6 +147,26 @@
       "id": "page-action",
       "label": "Other button on a page",
       "doc": "Any other button action of the book pages (hire, fire, assign)."
+    },
+    {
+      "id": "slot-click",
+      "label": "Person slot clicked",
+      "doc": "d2_DialogButtonAction is set and d2_CurrentElementId (0x5fe710) is the selection element (+4) of one of the 12 slot records (0x005abbb9 to 0x005abcf3)."
+    },
+    {
+      "id": "search-click",
+      "label": "Search option clicked",
+      "doc": "The current element is the search option [esp+0x28] (text 0x1a22) and a slot is selected (0x005abcf9)."
+    },
+    {
+      "id": "dismiss-click",
+      "label": "Dismiss option clicked",
+      "doc": "The current element is the dismiss option [esp+0x1c] (text 0x1a21), a slot is selected and the sign bit of byte 0x6f23f8 is clear (0x005abe58 to 0x005abe73)."
+    },
+    {
+      "id": "promote-click",
+      "label": "Promote option clicked",
+      "doc": "The current element is the promote option [esp+0x20] (text 0x1a25) and a slot is selected (0x005abf67)."
     }
   ],
   "initial": "idle",
@@ -114,10 +200,21 @@
       "to": "open",
       "event": "enter",
       "calls": [
-        "d2_OpenBook"
+        "d2_OpenBook",
+        "d2_UpdatePagedPanel",
+        "d2_DispatchTutorialInput",
+        "gm_FormatEntityName",
+        "gm_FindBuildingOwner",
+        "d2_SetElementValue",
+        "d2_SetElementPipeStrings",
+        "d2_CreateGauge",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_InitWorkerOverlaySlots",
+        "d2_SetOverlayAnimation"
       ],
-      "doc": "The book opens with its page forms. The set up code before the loop was not verified.",
-      "src": "0x005aacd0"
+      "doc": "The book opens. The building type record's category byte (table 0x7e3f30) selects page 1: Buch\\Personalbuch_1_Diebesgilde for categories 4, 0x13 and 0x10, else Buch\\Personalbuch_1, followed by pages 2 to 4 (0x005aad47 to 0x005aad9e). Page 1 gets the wage gauge (list item 3/2, range 50 to 150, value building +0x3d), for other categories a five step setting (list item 3/3, value +0x41, range 0 to 4, labels from 0x1440a78), the bonus option (text 0x1a20) and, except for categories 5 and 9, a gauge with the label text at 0x1440a74; for the thieves categories list items 3/3 and 3/1 are destroyed (0x005ab009 to 0x005ab044). Every page gets the heading 0x1a1d and \"Page n\" (0x1a37). Then one gauge per worker place (building type +0x231 plus +0x232, at most 12) is created on pages 2 to 4, two per row and two rows per page, all in one radio group with nothing selected (0x005ab0ae to 0x005ab1d6), and d2_InitWorkerOverlaySlots and d2_SetOverlayAnimation(0, 0) run before the loop.",
+      "src": "0x005aad9e"
     },
     {
       "from": "open",
@@ -178,7 +275,7 @@
       "calls": [
         "d2_PromptSoeldnerAmountDialog"
       ],
-      "doc": "The player wants to hire mercenaries. The amount prompt opens on top of the book.",
+      "doc": "The player wants to pay the workers a bonus. The amount prompt opens on top of the book.",
       "src": "0x005ab4f7"
     },
     {
@@ -188,7 +285,7 @@
       "calls": [
         "cm_RequestMoveCredits"
       ],
-      "doc": "The prompt closed. What the book does with the amount (the code after 0x005ab4f7) was not verified. A credit move call exists in that region.",
+      "doc": "The prompt closed. For a nonzero amount that gm_CheckEntityStock finds in the player's purse (0x005ab549), every listed worker gets amount / workers through cm_RequestMoveCredits and cm_RequestCopyEntityData with a third of that share (log action pay_worker), the master the same (pay_meister), and the player's own cm_RequestMoveCredits pays the whole amount (0x005ab68b). Amount 0 or too little money sends nothing.",
       "src": "0x005ab4f7"
     },
     {
@@ -200,7 +297,7 @@
         "cm_SendCopyEntityData",
         "d2_PopulateBookActionGauge"
       ],
-      "doc": "The player uses a button on a page. Hire and fire requests are sent to the server and the person slots are refreshed. Which button does what was not verified.",
+      "doc": "The player uses a button on a page. Verified handlers: a changed value of control [esp+0x50] is sent as entity field +0x3d (cm_RequestChangeAttribute, 0x005ab2d4); button [esp+0x48] sends a copy entity request of kind 7 when no kind 7 action of the building runs, else shows text 0x1939 (0x005ab6f5 to 0x005ab818); button [esp+0x34] asks for confirmation and sends kind 0x31 (HE_ENTLASSEN, dismiss) for the master (0x005ab876 to 0x005ab937). The person slots are then rebuilt and refreshed.",
       "src": "0x005ab275"
     },
     {
@@ -220,12 +317,174 @@
       ],
       "doc": "The loop ends. The radio group is released, the two gauge values are sent as an attribute change, the tutorial is told, the book closes and the camera returns to the room.",
       "src": "0x005ac1ba"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "slot-click",
+      "guard": "slot_empty",
+      "actions": [
+        "selected_slot = 0"
+      ],
+      "calls": [
+        "gm_GetHireWage",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks an empty place. The option texts of pages 2 to 4 are cleared and the option \"Spend %T to look for %u %3s\" (0x1a22) appears with the hire wage from gm_GetHireWage and the profession text 0x20d plus building type +0x230. selected_slot holds the clicked place (0 stands for any index).",
+      "src": "0x005abc13"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "slot-click",
+      "guard": "!slot_empty && slot_worker && promotable",
+      "actions": [
+        "selected_slot = 0"
+      ],
+      "calls": [
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks a worker of the lower profession. The options \"Dismiss %1N4!\" (0x1a21) and \"Promote %1N4!\" (0x1a25) appear.",
+      "src": "0x005abc7f"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "slot-click",
+      "guard": "!slot_empty && slot_worker && !promotable",
+      "actions": [
+        "selected_slot = 0"
+      ],
+      "calls": [
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks another worker. Only \"Dismiss %1N4!\" (0x1a21) appears.",
+      "src": "0x005abc7f"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "slot-click",
+      "guard": "!slot_empty && !slot_worker",
+      "actions": [
+        "selected_slot = 0"
+      ],
+      "doc": "The clicked place holds a person whose slot byte +0x18 is not 1. The options are cleared and none is offered.",
+      "src": "0x005abc7f"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "search-click",
+      "guard": "selected_slot != -1 && search_running",
+      "actions": [
+        "selected_slot = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "A worker search already runs for the building. The clicked place is added to it (dword +0xb0 + slot * 4 of that action set to 1), the options are cleared and the tutorial gets event 0x22.",
+      "src": "0x005abd3c"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "search-click",
+      "guard": "selected_slot != -1 && !search_running",
+      "actions": [
+        "selected_slot = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_CheckEntityType",
+        "cm_SendCopyEntityData",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "No search runs yet. A kind 6 action (worker search) is sent for the building with this place marked, byte +0x59 set to 1 and the profession byte from building type +0x230; the actor is -1 when gm_CheckEntityType accepts the building, else the player character. The options are cleared and the tutorial gets event 0x22.",
+      "src": "0x005abe0b"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "dismiss-click",
+      "guard": "selected_slot != -1 && confirmed",
+      "actions": [
+        "selected_slot = -1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player confirms the yes/no popup (text pointer at 0x1440a98). The options are cleared and a kind 0x31 action (HE_ENTLASSEN, dismiss) is sent for the person in the selected place.",
+      "src": "0x005abf52"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "dismiss-click",
+      "guard": "selected_slot != -1 && !confirmed",
+      "doc": "The player answers no. Nothing is sent and the options stay.",
+      "src": "0x005abe8b"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "promote-click",
+      "guard": "selected_slot != -1 && away",
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The person is not in the building. The message 0x42c4 (\"%1N3 must be in the building to be promoted!\") is shown and nothing is sent.",
+      "src": "0x005abfb7"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "promote-click",
+      "guard": "selected_slot != -1 && !away && !years_check_off && years < 4",
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The person has fewer than 4 years (+0x174). The message 0x1a27 (\"The promotion requires %i years of apprenticeship!\", with 4) is shown.",
+      "src": "0x005abff4"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "promote-click",
+      "guard": "selected_slot != -1 && !away && (years_check_off || years >= 4) && confirmed",
+      "actions": [
+        "selected_slot = -1"
+      ],
+      "calls": [
+        "gm_GetTypeWageBase",
+        "io_FormatTextBuffer",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The popup 0x1a28 (male, byte +9 is 0) or 0x1a29 (female) names the higher profession (building type +0x22f) and the old and new wage, both gm_GetTypeWageBase times building +0x3d times the factor at 0x5ece60. On yes a kind 0x32 action (promotion) is sent for the person with byte +0x36 set to 2, and the options are cleared.",
+      "src": "0x005ac161"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "promote-click",
+      "guard": "selected_slot != -1 && !away && (years_check_off || years >= 4) && !confirmed",
+      "calls": [
+        "gm_GetTypeWageBase",
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The player answers no to the promotion popup. Nothing is sent.",
+      "src": "0x005ac0dc"
     }
   ],
   "notes": [
     "GOLD only (Europa1400Gold.exe, 5520 bytes). The C body is truncated and has status SIZE_MISMATCH, so this machine is read from native code.",
     "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d2_CloseBook at 0x005ac247.",
-    "Unverified remainder: the set up code 0x005aacd0 to 0x005ab218 (form and page creation), and the branch conditions of the button handlers between 0x005ab275 and 0x005ac16d. For that range only the call sites named above are known. Which element id triggers which request, the guards on money and worker counts, and the use of the mercenary amount are not established.",
-    "The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218."
+    "Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.",
+    "The exact instruction addresses of the key tests inside the loop were not recorded. Those transitions cite the loop start 0x005ab218.",
+    "fcn.00521180 (GOLD, no C) shows a text popup; its second argument is 1 or 0 for a yes/no popup whose result is tested, and 4 for a plain message. The texts come from Text_M40_Personalbuch: 0x1a20 bonus, 0x1a21 dismiss, 0x1a22 search, 0x1a25 promote, 0x1a27 years, 0x1a28 and 0x1a29 promotion question."
   ]
 }

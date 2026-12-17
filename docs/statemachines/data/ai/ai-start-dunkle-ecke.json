@@ -164,7 +164,7 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartDunkleEcke.c:39",
+      "src": "ai_StartDunkleEcke.c:20",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {

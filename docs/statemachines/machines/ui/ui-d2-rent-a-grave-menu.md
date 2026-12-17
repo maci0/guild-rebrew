@@ -73,6 +73,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunRentAGraveMenu` | C source | RELOC | GOLDTL `0x0058cc90` | [`d2_RunRentAGraveMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunRentAGraveMenu.c) |
 
+## Sub-machines
+
+- [Grave choice dialog](ui-d2-rent-grave-dialog.md): Form Locations\Friedhof\RentAGrave with four grave options and one action button. Option 0 is always offered; options 1 to 3 are enabled by the graveyard's flags at +0x19, +0x1a and +0x1b. Clicking another option rebuilds the row with that option selected; an option that is not enabled falls back to option 0. d2_OpenRentAGraveDialog (no grave rented yet) confirms the choice through d2_ConfirmRentAGrave. d2_RunRentGraveDialog (from the rent a grave menu) also disables the options up to the current one and those the server reports inactive, and passes the choice to d2_RunFriedhofDialog. A right click closes either variant.
+
 ## Notes
 
 - The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL.

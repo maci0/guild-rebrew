@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 354" width="976" height="354" role="img" aria-labelledby="t d" data-machine="richest-person-cache" data-body="0 74 976 280">
+<title id="t">Richest person cache</title><desc id="d">gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth. It rescans all 768 entity slots only when the year has advanced or the cached person is gone, so the turn start, the sermon collection and the chain statistics all see the same person within one year.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="976" height="354" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · game-rules · 2 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Richest person cache</text>
+<line class="fa-rule" x1="24" y1="66" x2="472" y2="66"/><line class="fa-rule" x1="504" y1="66" x2="952" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="488.0" cy="66.0" r="7"/><circle cx="488.0" cy="66.0" r="2.4"/><line x1="495.0" y1="66.0" x2="498.0" y2="66.0"/><line x1="492.9" y1="70.9" x2="495.1" y2="73.1"/><line x1="488.0" y1="73.0" x2="488.0" y2="76.0"/><line x1="483.1" y1="70.9" x2="480.9" y2="73.1"/><line x1="481.0" y1="66.0" x2="478.0" y2="66.0"/><line x1="483.1" y1="61.1" x2="480.9" y2="58.9"/><line x1="488.0" y1="59.0" x2="488.0" y2="56.0"/><line x1="492.9" y1="61.1" x2="495.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M944.0,164.0 C944.0,164.0 937.2,186.0 876.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M944.0,164.0 C944.0,164.0 937.2,186.0 876.0,210.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M832.0,210.0 C832.0,186.0 832.0,168.5 832.0,153.9 C832.0,139.3 832.0,127.7 832.0,116.3 C832.0,105.0 832.0,94.0 692.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M832.0,210.0 C832.0,186.0 832.0,168.5 832.0,153.9 C832.0,139.3 832.0,127.7 832.0,116.3 C832.0,105.0 832.0,94.0 692.0,70.0"/>
+<rect class="fa-lbg" x="757.0" y="116.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="831.5" y="130.0" text-anchor="middle">query</text>
+<text class="fa-gd" x="831.5" y="144.0" text-anchor="middle">[candidate_found]</text>
+<text class="fa-ac" x="831.5" y="158.0" text-anchor="middle">/ cache_year = year …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M745.0,224.7 C735.0,224.7 732.0,228.3 732.0,232.0 C732.0,235.7 735.0,239.3 745.0,239.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M745.0,224.7 C735.0,224.7 732.0,228.3 732.0,232.0 C732.0,235.7 735.0,239.3 745.0,239.3"/>
+<rect class="fa-lbg" x="580.0" y="208.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="654.5" y="222.0" text-anchor="middle">query</text>
+<text class="fa-gd" x="654.5" y="236.0" text-anchor="middle">[!candidate_found]</text>
+<text class="fa-ac" x="654.5" y="250.0" text-anchor="middle">/ cache_year = year …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M550.0,43.6 C540.0,43.6 537.0,45.8 537.0,48.0 C537.0,50.2 540.0,52.4 550.0,52.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M550.0,43.6 C540.0,43.6 537.0,45.8 537.0,48.0 C537.0,50.2 540.0,52.4 550.0,52.4"/>
+<rect class="fa-lbg" x="289.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="411.5" y="38.0" text-anchor="middle">query</text>
+<text class="fa-gd" x="411.5" y="52.0" text-anchor="middle">[cache_year &gt;= year &amp;&amp; cached_valid]</text>
+<text class="fa-ac" x="411.5" y="66.0" text-anchor="middle">/ return 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M550.0,34.8 C275.0,34.8 272.0,41.4 272.0,48.0 C272.0,54.6 275.0,61.2 550.0,61.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M550.0,34.8 C275.0,34.8 272.0,41.4 272.0,48.0 C272.0,54.6 275.0,61.2 550.0,61.2"/>
+<rect class="fa-lbg" x="24.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="146.5" y="38.0" text-anchor="middle">query</text>
+<text class="fa-gd" x="146.5" y="52.0" text-anchor="middle">[(cache_year &lt; year || !cached_val…]</text>
+<text class="fa-ac" x="146.5" y="66.0" text-anchor="middle">/ cache_year = year …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M621.0,70.0 C621.0,94.0 621.0,111.5 621.0,126.1 C621.0,140.7 621.0,152.3 621.0,163.7 C621.0,175.0 621.0,186.0 789.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M621.0,70.0 C621.0,94.0 621.0,111.5 621.0,126.1 C621.0,140.7 621.0,152.3 621.0,163.7 C621.0,175.0 621.0,186.0 789.0,210.0"/>
+<rect class="fa-lbg" x="498.0" y="116.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="620.5" y="130.0" text-anchor="middle">query</text>
+<text class="fa-gd" x="620.5" y="144.0" text-anchor="middle">[(cache_year &lt; year || !cached_val…]</text>
+<text class="fa-ac" x="620.5" y="158.0" text-anchor="middle">/ cache_year = year …</text>
+</g>
+<circle class="fa-dot" cx="944" cy="156" r="6"/>
+<g class="fa-state fa-initial" data-id="empty">
+<rect x="745" y="210" width="174" height="44" rx="22"/>
+<text x="832" y="237" text-anchor="middle">No cached person</text>
+</g>
+<g class="fa-state" data-id="cached">
+<rect x="550" y="26" width="213" height="44" rx="22"/>
+<text x="656.5" y="53" text-anchor="middle">Richest person cached</text>
+</g>
+</g></svg>

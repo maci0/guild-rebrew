@@ -10,7 +10,7 @@ Executes method 0x3d for the owner of the graveyard. Field d of the first order 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| dispatcher | 3 (Component) | 6 | 6 |  |
+| dispatcher | 3 (Component) | 6 | 5 |  |
 
 ![Run: graveyard owner powers](../../svg/ai/ai-run-graveyard-owner.svg)
 
@@ -26,11 +26,10 @@ stateDiagram-v2
     state "any state" as any_state
     [*] --> s0
     any_state --> s1: run [!home_ok || power ＞ 3]
-    any_state --> s2: run [power == 0 && sent]
-    any_state --> s3: run [power == 1 && sent]
-    any_state --> s4: run [power == 2 && sent]
+    any_state --> s2: run [power == 0]
+    any_state --> s3: run [power == 1]
+    any_state --> s4: run [power == 2]
     any_state --> s5: run [power == 3]
-    any_state --> s1: run
 ```
 
 ## States
@@ -39,9 +38,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Order stored, not executed |  | initial | The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet. |  |
 | Rejected |  | normal | The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted. |  |
-| Heimsuchung sent |  | normal | Ghosts are sent to haunt the building. |  |
-| Necromancer fog sent |  | normal | A necromancer's fog is laid on the building. |  |
-| Hauch des Verfalls sent |  | normal | The breath of decay is sent to the building. |  |
+| Heimsuchung sent |  | normal | Ghosts are sent to haunt the building. Action message 0x88 (byte +0x36 = 2) aimed at the building. |  |
+| Necromancer fog sent |  | normal | A necromancer's fog is laid on the building. Action message 0x90 aimed at the building. |  |
+| Hauch des Verfalls sent |  | normal | The breath of decay is sent to the building. Action message 0x89 aimed at the building. |  |
 | Death pact sent |  | normal | Action message 0x8a with actor, graveyard and the id from the second order. |  |
 
 ## Transitions
@@ -49,11 +48,10 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `!home_ok \|\| power > 3` | Rejected | The target building is gone or the power is unknown. | `ret = 0`<br>returns `0` |  | `ai_RunGraveyardOwner.c:24` |
-| 1 | any state | run | `power == 0 && sent` | Heimsuchung sent | The graveyard owner sends a haunting. | `ret = 0x3d`<br>`msg = 0`<br>returns `0x3d` | `ai_SendHeimsuchung` | `ai_RunGraveyardOwner.c:27` |
-| 2 | any state | run | `power == 1 && sent` | Necromancer fog sent | The graveyard owner calls the fog. | `ret = 0x3d`<br>`msg = 0`<br>returns `0x3d` | `ai_SendNecromancerFog` | `ai_RunGraveyardOwner.c:29` |
-| 3 | any state | run | `power == 2 && sent` | Hauch des Verfalls sent | The graveyard owner lets the building decay. | `ret = 0x3d`<br>`msg = 0`<br>returns `0x3d` | `ai_SendHauchDesVerfalls` | `ai_RunGraveyardOwner.c:31` |
+| 1 | any state | run | `power == 0` | Heimsuchung sent | The graveyard owner sends a haunting. | `ret = 0x3d`<br>`msg = 0x88`<br>returns `0x3d` | `ai_SendHeimsuchung` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:27` |
+| 2 | any state | run | `power == 1` | Necromancer fog sent | The graveyard owner calls the fog. | `ret = 0x3d`<br>`msg = 0x90`<br>returns `0x3d` | `ai_SendNecromancerFog` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:29` |
+| 3 | any state | run | `power == 2` | Hauch des Verfalls sent | The graveyard owner lets the building decay. | `ret = 0x3d`<br>`msg = 0x89`<br>returns `0x3d` | `ai_SendHauchDesVerfalls` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:31` |
 | 4 | any state | run | `power == 3` | Death pact sent | The graveyard owner seals a death pact. This path cannot fail. | `ret = 0x3d`<br>`msg = 0x8a`<br>returns `0x3d` | `ai_RunDeathPact` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:33` |
-| 5 | any state | run |  | Rejected | The dark power does not strike, because the routine that should send it refused. Nothing happens to the building. | `ret = 0`<br>returns `0` |  | `ai_RunGraveyardOwner.c:27` |
 
 ## Events
 
@@ -67,7 +65,6 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `home_ok` | input | bool | 1 |  | The building named in the order resolves. |
 | `power` | input | int | 0 | 0 = 0 Heimsuchung, 1 = 1 Necromancer fog, 2 = 2 Hauch des Verfalls, 3 = 3 Death pact | Field d of the first order. |
-| `sent` | input | bool | 1 |  | The selected send routine returned nonzero. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
 | `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |
 
@@ -80,5 +77,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The return values of the three send routines are passed through unchanged; they are assumed to be 0x3d or 0 like ai_RunDeathPact. They are not covered by this machine.
+- ai_SendHeimsuchung, ai_SendNecromancerFog and ai_SendHauchDesVerfalls (GOLDTL 0x0048f660, 0x0048f850, 0x0048fa60, all RELOC) have no branch: each sends one action message (kinds 0x88, 0x90, 0x89) with cm_SendCopyEntityData and returns 0x3d. A resolved building with power 0 to 3 therefore always returns 0x3d.
 - ai_RunDeathPact (GOLDTL 0x0048fba0) has no branch and is documented here.

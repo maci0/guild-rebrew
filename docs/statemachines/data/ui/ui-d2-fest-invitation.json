@@ -5,7 +5,7 @@
  "parent": "ui-dialog-loop",
  "subsystem": "ui",
  "kind": "sequence",
- "summary": "Plans a feast at the player's residence in three steps: pick the first feast option, pick the second option if the residence has object 0x18, then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.",
+ "summary": "Plans a feast at the player's residence in three steps: pick the menu, pick a musician if the residence has object 0x18 (Music Room), then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.",
  "sources": [
   {
    "file": "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c",
@@ -28,7 +28,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_QueryEntities(residence, 1, 0, 0x18) found the object that unlocks the second option list."
+   "doc": "gm_QueryEntities(residence, 1, 0, 0x18) found the Music Room, which unlocks the musician list."
   },
   {
    "name": "guests",
@@ -51,14 +51,14 @@
    "role": "output",
    "type": "int",
    "init": 6,
-   "doc": "First option, stored in invitation field 0x2c. Option names are texts 0x1773 to 0x1778."
+   "doc": "Menu, stored in invitation field 0x2c. Option names are texts 0x1773 to 0x1778, from 'Game and the most exquisite wines' (0) down to 'Nothing' (5)."
   },
   {
    "name": "opt2",
    "role": "output",
    "type": "int",
    "init": 5,
-   "doc": "Second option, stored in field 0x2d. Option names are texts 0x177a to 0x177f."
+   "doc": "Musician, stored in field 0x2d. Option names are texts 0x177a to 0x177f, from 'A congenial composer' (0) down to 'No-one' (5)."
   },
   {
    "name": "choice",
@@ -129,12 +129,12 @@
   {
    "id": "option1",
    "label": "Choose first feast option",
-   "doc": "Form locations\\wohnsitz\\fest2 with header 0x1772 and six choices (texts 0x1773 to 0x1778). What the choices stand for (probably the food) was not read from the text file."
+   "doc": "Form locations\\wohnsitz\\fest2 with header 0x1772 'Choose the menu' and six choices (texts 0x1773 to 0x1778): Game and the most exquisite wines, Rack of veal and good wine, Roast and beer, Cabbage soup, bread and weak beer, Bread and water, Nothing (read from the game's text data)."
   },
   {
    "id": "option2",
    "label": "Choose second feast option",
-   "doc": "Header 0x1779 and six choices (texts 0x177a to 0x177f). Only offered when the residence has object 0x18; the meaning of the choices was not read."
+   "doc": "Header 0x1779 'Choose a musician' and six choices (texts 0x177a to 0x177f): A congenial composer, A brilliant harpist, A good flutist, A distracted abbot, A down-and-out street musician, No-one. Only offered when the residence has object 0x18 (Music Room)."
   },
   {
    "id": "guests",
@@ -353,6 +353,6 @@
   "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
   "In the guest list loop the right button test sits inside the branch that runs only when a dialog button action is pending (0x005c1f2c to 0x005c1f49), so a right click alone may not close that form; this reading follows the C body and the jump at 0x005c1f2e and was not confirmed by running the game.",
   "All frame loops use flags 0x677c7.",
-  "GOLD (0x005b5fd0) and GOLDDETL (0x005a3d20) have the same size, 2753 bytes; not compared."
+  "GOLD (0x005b5fd0), GOLDDETL (0x005a3d20) and GOLDTL have the same size, 2753 bytes. Their listings were compared instruction by instruction with absolute addresses (0x400000 and above) masked: all 739 instructions are equal, so the machine holds for all three editions."
  ]
 }

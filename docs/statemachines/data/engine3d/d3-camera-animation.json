@@ -234,7 +234,7 @@
     }
   ],
   "notes": [
-    "d3_StartCameraFlight is SIZE_MISMATCH (GOLDDETL twin 0x004132d0). Read from GOLDTL bytes: the already animating return at 0x00414d41, the waypoint lookup failure return at 0x00414e38 and the two writes that register the animation and set the flag at 0x00414f86 and 0x00414f93. The spline setup between them was not checked.",
+    "d3_StartCameraFlight is SIZE_MISMATCH (GOLDDETL twin 0x004132d0). The GOLDTL bytes 0x00414d20 to 0x00414faa were read in full and agree with d3_StartCameraFlight.c: return 0 when already animating (0x00414d41), return 0 when a non-empty waypoint name is not found (0x00414e38), flags byte 1 |= 0x1c and byte 8 |= 0x02, one key per found waypoint whose object has bit 0x40 of +0x214, holding its position (+0x5c) and rotation (+0x90) minus those of the camera (+0x4c, +0x84), each key lasting duration / waypoint count, a terminating key of length 0, then the registration at 0x00414f86 and the flag at 0x00414f93. With no non-empty waypoint name the division at 0x00414e59 divides by 0.",
     "d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.",
     "d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (line 28); see d3-sun-rays-window."
   ]

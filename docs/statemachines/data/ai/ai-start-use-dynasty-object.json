@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "dispatcher",
-  "summary": "Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 on the child, an unmarried actor uses 0x167 on the person it is courting or 0x170 to find a partner. Missing objects are bought through a sub-method.",
+  "summary": "Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 (Spinning Top, Stone Soldier, Slate Board) on the child, an unmarried actor uses 0x167 (Poem) on the person it is courting or 0x170 (Musk Scent) to find a partner. Missing objects are bought through a sub-method.",
   "sources": [
     {
       "function": "ai_StartUseDynastyObject",
@@ -104,9 +104,9 @@
       "type": "int",
       "init": 0,
       "values": {
-        "354": "0x162..0x164 child objects",
-        "359": "0x167 courting object",
-        "368": "0x170 partner search object"
+        "354": "0x162..0x164 Spinning Top, Stone Soldier, Slate Board",
+        "359": "0x167 Poem",
+        "368": "0x170 Musk Scent"
       },
       "doc": "First candidate object id."
     },
@@ -377,6 +377,6 @@
   ],
   "notes": [
     "The first loop at lines 71..76 tests the age word +0xa and its result is overwritten by the second loop.",
-    "Object names are not in the code. The roles given here follow from the targets the code assigns."
+    "Object names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8): 0x162 Spinning Top, 0x163 Stone Soldier, 0x164 Slate Board, 0x167 Poem, 0x170 Musk Scent, all of class 32. They match the targets the code assigns."
   ]
 }

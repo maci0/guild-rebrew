@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(rec) is nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(rec) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `prisoner_found` | input | bool | 1 |  | gm_LookupEntityRecordById(rec+0x65) found the prisoner. |
 | `ransom_pending` | input | bool | 0 |  | An action of type 0x3e already targets this prisoner. |
 | `kidnap_action` | input | bool | 1 |  | An action of type 0x3d targets this prisoner. |

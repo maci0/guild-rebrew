@@ -5,7 +5,7 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+  "summary": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
   "stateVar": "0x0063344c",
   "sources": [
     {
@@ -46,6 +46,13 @@
       "type": "bool",
       "init": 1,
       "doc": "A face with bit 0x80 at +0x24 uses that material."
+    },
+    {
+      "name": "clip_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, no C body) returned a buffer. It returns 0 when no face of the material carries bit 0x80, when every such face has all three vertices outside one frustum plane (vertex outcode byte +0x4c), when fewer than 3 distinct points remain (0x00454d49), when its helper 0x00454880 fails or when fewer than 6 values result (0x00454d94); in practice when the mirror is not in view."
     },
     {
       "name": "buffer",
@@ -108,7 +115,7 @@
       "from": "unclaimed",
       "to": "claimed",
       "event": "prepare",
-      "guard": "refresh ? has_face : buffer",
+      "guard": "refresh ? has_face && clip_ok : buffer",
       "actions": [
         "active = refresh ? 1 : active",
         "buffer = 1"
@@ -117,7 +124,7 @@
         "d3_TransformDirectionToView",
         "d3_AllocMaterialClipBuffer"
       ],
-      "doc": "The object qualifies. When it is flagged for refresh the old buffer is freed, the plane normal is taken from the first matching face and turned into view space, the plane distance is computed from the face's first vertex and a new buffer is allocated. Otherwise the buffer from an earlier frame is reused.",
+      "doc": "The object qualifies. When it is flagged for refresh the old buffer is freed, the plane normal is taken from the first matching face and turned into view space, the plane distance is computed from the face's first vertex and a new clipping buffer is built for the visible mirror faces. Otherwise the buffer from an earlier frame is reused.",
       "src": "d3_PrepareObjectMaterialClipPlane.c:140"
     },
     {
@@ -125,10 +132,10 @@
       "to": "unclaimed",
       "event": "prepare",
       "actions": [
-        "active = refresh ? 0 : active",
+        "active = refresh ? has_face : active",
         "buffer = refresh ? 0 : buffer"
       ],
-      "doc": "The material is present but no plane buffer results: either no face is marked 0x80 after a refresh, or there never was a buffer.",
+      "doc": "The material is present but no plane buffer results: no face is marked 0x80 after a refresh, the clipping buffer could not be built (the plane flag stays set), or there never was a buffer.",
       "src": "d3_PrepareObjectMaterialClipPlane.c:119"
     },
     {
@@ -147,8 +154,8 @@
     }
   ],
   "notes": [
-    "What material flag 0x20 stands for (a mirror or water surface would fit the clip plane and the condition at d3_RenderScene.c:112) is not established in the source.",
+    "Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations \"d3_mir:CrClippingPolys\", \"d3_mir:CrClippingPoints\" and \"d3_mir:CrClippingPlanesFinal\" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at d3_RenderScene.c:112 that needs the plane visits the scene with d3_RenderMirroredObject.",
     "The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.",
-    "d3_AllocMaterialClipBuffer may return 0; the simulator assumes it succeeds."
+    "d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok."
   ]
 }

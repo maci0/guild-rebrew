@@ -46,7 +46,7 @@ stateDiagram-v2
 | Returned: build menu not allowed |  | final | The tutorial has not unlocked building yet, so the menu does not appear. |  |
 | Type list out of date |  | normal | category differs from shownCategory. The same frame clears window 3 and adds one element per type of the category. |  |
 | Menu open |  | normal | Loop flags 0x657c7. Text 0x17eb. |  |
-| In lc_GebaeudeAusrichten (form hidden) |  | normal | The player positions and rotates the building in the 3D view. |  |
+| In lc_GebaeudeAusrichten (form hidden) |  | normal | The player positions and rotates the building in the 3D view. | [Building placement (lc_GebaeudeAusrichten)](ui-lc-building-placement.md) |
 | Form destroyed |  | final | d2_HudTreasuryCitySlot = 0 and tutorial input 0xe is dispatched again. |  |
 
 ## Transitions
@@ -99,4 +99,4 @@ stateDiagram-v2
 
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.
 - GOLD (0x00590a80) is 1988 bytes, GOLDTL and GOLDDETL 1955; the GOLD difference was not analysed.
-- The decompiler dropped most call arguments for this function; constants such as the category skip list and the control layout were taken from the C body, the branch structure from the native code.
+- The constants were checked in the GOLDTL listing: categories 2 and 5 are skipped (0x0059942d, 0x00599436); button 3 is enabled when the player's entity byte +0x162 is 0x0f or 0x0a (0x0059945c); button 7 when byte +0x160 is 0x34 to 0x39 (0x00599483); action codes are 0x6d4 plus the category (0x00599495, 0x00599595); buttons sit in two columns at x = 0x0f + (n / 2) * 0x5a; type entries use three columns of 0x5a; prototype categories 0x0f and 6 are not listed (0x0059968d); result 2 of gm_CanBuildBuildingType adds image 0x4fb (0x005997fa); text 0x17eb (0x00599411) and loop flags 0x657c7 (0x00599aad).

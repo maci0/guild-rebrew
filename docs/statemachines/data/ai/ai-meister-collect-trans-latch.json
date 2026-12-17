@@ -1,0 +1,109 @@
+{
+  "id": "ai-meister-collect-trans-latch",
+  "title": "Meister cart check latch (f_1b4 bit 0x80)",
+  "level": 4,
+  "parent": "ai-meister-upkeep",
+  "subsystem": "ai",
+  "kind": "flags",
+  "summary": "Bit 0x80 of the Meister entity field +0x1b4 limits ai_MeisterCollectTrans to one cart check per odd game hour. In an odd hour with the bit clear the routine sets the bit, reports carts of the building that stand at a foreign building and may buy a new cart. In an even hour it only clears the bit.",
+  "stateVar": "e->f_1b4 & 0x80",
+  "sources": [
+    {
+      "function": "ai_MeisterCollectTrans",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c",
+      "module": "GOLDTL",
+      "va": "0x00489250",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_GameTimeHour. The test is hour % 2."
+    },
+    {
+      "name": "checked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cart check ran in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "collect call",
+      "doc": "One call of ai_MeisterCollectTrans for this Meister, from ai_RunResourceMaster, ai_CalcMeisterRaeuber or ai_CalcMeisterLager."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Bit clear",
+      "value": "0",
+      "doc": "No cart check has run in the current odd hour, or the hour is even."
+    },
+    {
+      "id": "set",
+      "label": "Bit set",
+      "value": "0x80",
+      "doc": "The cart check already ran in the current odd hour."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "call",
+      "guard": "hour % 2 == 1",
+      "actions": [
+        "checked = 1"
+      ],
+      "src": "ai_MeisterCollectTrans.c:72",
+      "doc": "Odd hour and bit clear: the bit is set. Every object of prototype kind 0x1d owned by the building that is on no trade action (0x0b) or action 0x0f of the owner and resolves to a foreign building is sent as a kind 0x0f message with the object, that building and the home building."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "call",
+      "guard": "hour % 2 == 1",
+      "actions": [
+        "checked = 0"
+      ],
+      "src": "ai_MeisterCollectTrans.c:69",
+      "doc": "Odd hour and bit set: the routine returns at once."
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "call",
+      "actions": [
+        "checked = 0"
+      ],
+      "src": "ai_MeisterCollectTrans.c:280",
+      "doc": "Even hour: the bit is cleared."
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "call",
+      "actions": [
+        "checked = 0"
+      ],
+      "src": "ai_MeisterCollectTrans.c:280",
+      "doc": "Even hour: the latch is released so that the next odd hour checks again."
+    }
+  ],
+  "notes": [
+    "In the checked call a warehouse (building category 9) with no cart other than type 0x136 buys a cart of type 0x134. Otherwise, while bit 8 of +0x1c8 is clear, fewer carts than the building level exist, a 2 in 750 draw hits and the budget exceeds twice the price, it buys a cart (0x136, or 0x135 or 0x136 at random when a 0x136 already exists) and sets bit 8 of +0x1c8 (see ai-buy-stall-goods-done-flag).",
+    "Other building categories buy cart 0x134 when they have none and cart 0x135 under the same bit 8, level, draw and budget tests; owners of slot kind 6 or 7 buy only while bit 4 of +0x1b4 is set.",
+    "No other writer of bit 0x80 of +0x1b4 was found in the reconstructed sources."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "gm-cyclic-shuffled-index",
+  "title": "Duel shuffled index pool",
+  "level": 4,
+  "parent": "cut-duel",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "A table of shuffled indices with a draw cursor. The duel cutscene fills the pool with 10 shuffled values; each draw reads the entry at the cursor modulo the pool size, reduces it modulo the caller's range and advances the cursor, so the duel's random choices (moves, shots) cycle through the shuffled order.",
+  "stateVar": "cut_ShufflePoolPos (GOLDTL 0x772f60, GOLD 0x6f0db0)",
+  "sources": [
+    {
+      "function": "cut_InitShufflePool",
+      "file": "src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c",
+      "module": "GOLDTL",
+      "va": "0x004dfef0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_NextCyclicShuffledIndex",
+      "file": "src/Develop/DieGildeAddOn/game/gm_NextCyclicShuffledIndex.c",
+      "module": "GOLDTL",
+      "va": "0x004dff20",
+      "basis": "source"
+    },
+    {
+      "function": "gm_InitShuffledIndexPool",
+      "file": "src/Develop/DieGildeAddOn/game/gm_InitShuffledIndexPool.c",
+      "module": "GOLD",
+      "va": "0x004de5e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 10,
+      "min": 1,
+      "max": 1000,
+      "doc": "Pool size (cut_ShufflePoolLimit). cut_MainDuell sets 10."
+    },
+    {
+      "name": "pos",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "Draw cursor (cut_ShufflePoolPos). It only grows; the pool index is pos modulo count."
+    },
+    {
+      "name": "slot",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Pool index read by the last draw: pos modulo count before the increment."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "cut_InitShufflePool(count)",
+      "doc": "The duel cutscene starts and refills the pool with a new shuffle."
+    },
+    {
+      "id": "draw",
+      "label": "gm_NextCyclicShuffledIndex(range)",
+      "doc": "A duel step needs a random choice in 0..range-1 (6 to 9 in the duel code)."
+    }
+  ],
+  "initial": "unfilled",
+  "states": [
+    {
+      "id": "unfilled",
+      "label": "Not filled",
+      "doc": "No duel has filled the pool in this session; the table and size still hold their load-time values."
+    },
+    {
+      "id": "ready",
+      "label": "Pool ready",
+      "doc": "The shuffled table holds count values and the cursor points at the next one to hand out."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unfilled",
+      "to": "ready",
+      "event": "init",
+      "actions": [
+        "count = 10",
+        "pos = 0"
+      ],
+      "calls": [
+        "gm_GenerateShuffledIndices"
+      ],
+      "src": "cut_InitShufflePool.c:11",
+      "doc": "The first duel fills the table with a shuffle of 0..9 and resets the cursor."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "init",
+      "actions": [
+        "count = 10",
+        "pos = 0"
+      ],
+      "calls": [
+        "gm_GenerateShuffledIndices"
+      ],
+      "src": "cut_InitShufflePool.c:11",
+      "doc": "A new duel reshuffles the table and starts handing out values from the first entry."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "draw",
+      "actions": [
+        "slot = pos % count",
+        "pos++"
+      ],
+      "src": "gm_NextCyclicShuffledIndex.c:24",
+      "doc": "The next shuffled value is taken and reduced to the requested range; after count draws the order repeats."
+    }
+  ],
+  "notes": [
+    "The GOLD edition names the initializer gm_InitShuffledIndexPool and uses the globals 0x92bcc0 (table), 0x60d350 (size) and 0x6f0db0 (cursor); GOLDDETL uses 0x957e80, 0x636600 and 0x71c280.",
+    "Callers of the draw: cut_PlayDuelIntroMove (ranges 7 and 8), cut_MainDuell (6) and cut_ResolveDuelShot (6 and 9)."
+  ]
+}

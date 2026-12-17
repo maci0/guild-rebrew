@@ -95,17 +95,17 @@
     },
     {
       "id": "press-next",
-      "label": "Button text 0x1b98 pressed",
+      "label": "0x1b98 'Accept new assignment' pressed",
       "doc": "The player presses the follow-up mission button. It only exists while the finished mission's level allows another one. d2_CurrentElementId equals b_ok."
     },
     {
       "id": "press-back",
-      "label": "Button text 0x1b99 pressed",
+      "label": "0x1b99 'Continue without assignment' pressed",
       "doc": "The player presses the button that returns to the running game. d2_CurrentElementId equals b_back."
     },
     {
       "id": "press-quit",
-      "label": "Button text 0x1b9a pressed",
+      "label": "0x1b9a 'End Game' pressed",
       "doc": "The player presses the button that ends the game. d2_CurrentElementId equals b_quit."
     },
     {
@@ -211,7 +211,7 @@
         "io_AppendText",
         "d2_GetWindowListItem"
       ],
-      "doc": "The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading with the player's name, texts 0x1b98, 0x1b99 and 0x1b9a label the three buttons. The button wording is not known from the code; the roles follow from what each button does."
+      "doc": "The briefing is replayed, then the choice dialog appears. Text 0x1b94 is the heading 'Your assignment' with the player's name and the line that the assignment is completed. Texts 0x1b98 'Accept new assignment', 0x1b99 'Continue without assignment' and 0x1b9a 'End Game' label the three buttons (read from the game's text data, keys _M5_MASTER and _M5_SPIEL_ENDE)."
     },
     {
       "from": "open",

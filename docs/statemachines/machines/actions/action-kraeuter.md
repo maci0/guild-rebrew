@@ -86,7 +86,7 @@ stateDiagram-v2
 | 17 | 4 Walking back | tick | `!building_found` | Freed | The home building is gone, so the herbs are lost and the record is freed. |  | `he_FreeAction` | `0x005605ae` |
 | 18 | 4 Walking back | tick | `building_found && !all_arrived` | 4 Walking back | A worker is still on the way: retry in 5 minutes (shared block at 0x0056058e). |  | `gm_IsEntityAtBuilding` `gm_AddTime` | `0x005605e1` |
 | 19 | 4 Walking back | tick | `building_found && all_arrived && !storage_found` | Freed | Workers are released from the action; no storage object, so nothing is stored. |  | `he_AssignActionSlot` `gm_QueryEntities` `he_FreeAction` | `0x00560650` |
-| 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear. Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_GetSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `0x00560882` |
+| 20 | 4 Walking back | tick | `building_found && all_arrived && storage_found` | Freed | Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear (see character-script-flag). Free. | `stored = amount`<br>`text_id = amount ? 0x1802 : 0x1804` | `he_AssignActionSlot` `gm_GetSeason` `gm_GetBuildingTechEffect` `gm_RandomMod` `gm_eval_SlotVoll` `gm_FindBuildingOwner` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `0x00560882` |
 | 21 | 1 Find site | cancel |  | -1 / -2 Ending | The trip is called off before the workers leave. Code outside this function writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 22 | 2 Walking to site | cancel |  | -1 / -2 Ending | The trip is called off while the workers walk to the site. Code outside this function writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone). |  |  | `0x00560317` |
 | 23 | 3 Send back | cancel |  | -1 / -2 Ending | The trip is called off while the workers gather. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone. |  |  | `0x00560317` |
@@ -121,12 +121,6 @@ stateDiagram-v2
 | `he_RunKraeuter` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00560290` | [`he_RunKraeuter.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunKraeuter.c) |
 | `he_StartKraeuter` | C source | RELOC | GOLDTL `0x005601e0` | [`he_StartKraeuter.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartKraeuter.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The nearest site loop in the native code continues while gm_FindNextFilteredEntity returns an entity (0x005603e5); the C body tests a different variable at he_RunKraeuter.c:103.
-
 ## Notes
 
 - he_RunKraeuter is SIZE_MISMATCH in all editions; transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuter.c shows the same states.
@@ -134,4 +128,4 @@ Native code differs from the recovered C source here.
 - In state 4, when the goods id at +0xae is 0 the record is freed after gm_eval_SlotVoll without storing or reporting (0x00560756).
 - The tech effect index is 0x1e when the building prototype category is 0x20 and 0xb otherwise (0x0056067e).
 - he_StartKraeuter frees the record when none of the listed workers exists.
-- GOLD 0x00558070 is 1712 bytes against 1700 in GOLDTL and GOLDDETL; the GOLD body was not disassembled.
+- GOLD 0x00558070 is 1712 bytes against 1700 in GOLDTL and GOLDDETL. Disassembled: its 564 instructions equal GOLDTL apart from addresses and the _ftol calls, the extra 12 bytes are nop padding at 0x00558714, and the double constants 1/90, 1.0 and 0.5 have the same values.

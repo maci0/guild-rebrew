@@ -67,8 +67,8 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `cycles` | output | int | 0 |  | Completed 0 to 3 cycles. |
-| `set_passes` | output | int | 0 |  | Phase 0 passes (he_SetEntityScriptFlag(worker, 1) or kind 0x94 spawn per worker by random roll). |
-| `clear_passes` | output | int | 0 |  | Phase 1 passes (he_SetEntityScriptFlag(worker, 0) by random roll). |
+| `set_passes` | output | int | 0 |  | Phase 0 passes (he_SetEntityScriptFlag(worker, 1) or kind 0x94 spawn per worker by random roll) (see character-script-flag). |
+| `clear_passes` | output | int | 0 |  | Phase 1 passes (he_SetEntityScriptFlag(worker, 0) by random roll) (see character-script-flag). |
 
 ## Sources
 
@@ -80,6 +80,6 @@ stateDiagram-v2
 ## Notes
 
 - he_RunAction0x93 is NEAR_MATCHING in GOLDTL and GOLDDETL. The jump table at 0x0057b758 (state + 2, six entries: -2 and -1 to 0x57b742, 0 to 0x57b3b7, 1 to 0x57b573, 2 to 0x57b6ac, 3 to 0x57b6f7), every write to +0x70 (0x57b69e inc, 0x57b6e9 inc, 0x57b730 zero), the gm_AddTime arguments and the call order of both loops were checked against the disassembly and agree with the C body.
-- Not verified instruction by instruction: the floating point comparisons inside the phase 0 and phase 1 loops (thresholds 0.75, 0.5, 0.0025). They are taken from the C body.
+- The floating point comparisons were checked in the GOLDTL disassembly and agree with the C body: phase 0 computes tech effect * [0x662a70] (float 0.0025) + [0x662a6c] (float 0.75) once per building (0x57b3fb, 0x57b432), sets the script flag when gm_RandomFloat01() is above that sum (fcom at 0x57b441) and otherwise tries the kind 0x94 request when the roll is above [0x662908] (double 0.5, 0x57b48a); phase 1 clears the flag when the roll is above 0.75 (0x57b606) or the owner condition holds.
 - In phase 0 a building with slot_index 0xffff jumps to 0x57b566 and leaves the search loop without calling gm_FindNextFilteredEntity (the C body at he_RunAction0x93.c:65-101 only advances inside the if). The state still advances.
 - The record is created with owner -1 in normal use, so the cancel event is not expected in play; state -1 takes the same free path as -2 (jump table entry 1) but has no writer in this function and is left out of the state list.

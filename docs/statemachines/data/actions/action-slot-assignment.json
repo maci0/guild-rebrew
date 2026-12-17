@@ -204,7 +204,46 @@
     {
       "from": "release-old",
       "to": "settle",
-      "guard": "old_class == 2 && old_state_lt3",
+      "guard": "old_class == 2 && !actors_left",
+      "actions": [
+        "old_result = 2"
+      ],
+      "calls": [
+        "gm_CountBuildingWorkers",
+        "he_CountActionActors",
+        "cm_SendSetHE"
+      ],
+      "doc": "Herb or animal gathering (kinds 20, 21, 140) lost its last gatherer: the building's worker count is refreshed and the action is cancelled for all peers, due now.",
+      "src": "0x0052941a"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 2",
+      "calls": [
+        "gm_CountBuildingWorkers",
+        "he_CountActionActors"
+      ],
+      "doc": "Gathering still has other gatherers. Only the building's worker count is refreshed.",
+      "src": "0x005293db"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 3",
+      "actions": [
+        "old_result = 3"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "A shared building action (kinds 22 training, 136, 137, 141, 143) is freed at once as soon as one character leaves it.",
+      "src": "0x0052943f"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 4 && old_state_lt3",
       "actions": [
         "old_result = 1"
       ],
@@ -212,50 +251,24 @@
         "evt_FindScriptById",
         "evt_RequestScriptExit"
       ],
-      "doc": "Herb or animal gathering in an early phase cannot go on without its gatherer: the character's scene script is stopped and the action is cancelled with -1, due now.",
+      "doc": "Harvesting (kind 40) in an early phase cannot go on without its worker: the character's scene script is stopped and the action is cancelled with a direct write of -1, due now.",
       "src": "0x005293ca"
     },
     {
       "from": "release-old",
       "to": "settle",
-      "guard": "old_class == 2",
+      "guard": "old_class == 4",
       "calls": [
         "evt_FindScriptById",
         "evt_RequestScriptExit"
       ],
-      "doc": "Gathering already in a late phase (state 3 or more): only the scene script is stopped, the action finishes by itself.",
+      "doc": "Harvesting already in a late phase (state 3 or more): only the scene script is stopped, the action finishes by itself.",
       "src": "0x0052939d"
     },
     {
       "from": "release-old",
       "to": "settle",
-      "guard": "old_class == 3 && !actors_left",
-      "actions": [
-        "old_result = 2"
-      ],
-      "calls": [
-        "gm_CountBuildingWorkers",
-        "he_CountActionActors",
-        "cm_SendSetHE"
-      ],
-      "doc": "A shared building action (kinds 22 training, 136, 137, 141, 143) lost its last participant: the worker count is refreshed and the action is cancelled for all peers.",
-      "src": "0x0052941a"
-    },
-    {
-      "from": "release-old",
-      "to": "settle",
-      "guard": "old_class == 3",
-      "calls": [
-        "gm_CountBuildingWorkers",
-        "he_CountActionActors"
-      ],
-      "doc": "A shared building action still has other participants. Only the worker count is refreshed.",
-      "src": "0x005293db"
-    },
-    {
-      "from": "release-old",
-      "to": "settle",
-      "guard": "old_class == 4 && !actors_left",
+      "guard": "old_class == 5 && !actors_left",
       "actions": [
         "old_result = 2"
       ],
@@ -263,21 +276,8 @@
         "he_CountActionActors",
         "cm_SendSetHE"
       ],
-      "doc": "Harvesting (kind 40) lost its last worker and is cancelled for all peers. Unlike group 3 the due time is not reset.",
+      "doc": "A raid style action (kinds 72 Ueberfall, 73 Angriff, 117 Raubzug, 161) lost its last participant and is cancelled for all peers; its own handler then runs its cleanup. The due time is not reset. While other participants remain it goes on.",
       "src": "0x00529434"
-    },
-    {
-      "from": "release-old",
-      "to": "settle",
-      "guard": "old_class == 5",
-      "actions": [
-        "old_result = 3"
-      ],
-      "calls": [
-        "he_FreeAction"
-      ],
-      "doc": "A raid style action (kinds 72 Ueberfall, 73 Angriff, 117 Raubzug, 161) is freed as soon as one character leaves it.",
-      "src": "0x0052943f"
     },
     {
       "from": "release-old",
@@ -316,7 +316,7 @@
     }
   ],
   "notes": [
-    "he_AssignActionSlot is SIZE_MISMATCH in all three client editions. The machine was read from GOLDTL 0x00529160 (1296 bytes): call order, both jump tables (0x0052951c with index bytes at 0x00529534, and 0x005295d4) and the direct write of -1 to +0x70 agree with the C body. The GOLD and GOLDDETL copies were not disassembled.",
+    "he_AssignActionSlot is SIZE_MISMATCH in all three client editions. The machine was read from GOLDTL 0x00529160 (1296 bytes). The jump table at 0x0052951c with index bytes at 0x00529534 routes the kind groups to the blocks modelled here, as the C body does; call order, the second jump table at 0x005295d4 and the direct write of -1 to +0x70 agree with the C. GOLDDETL 0x00512370 has the same instructions and the same index bytes (only two library call targets differ). GOLD 0x005242a0 has the same index bytes and case blocks; it differs only in register choice and in the stride of one table in the scene object part (992 bytes against 988 in GOLDTL, 0x005243a8 to 0x00524409).",
     "Not modelled: when a scene object is passed (walking into a building), 0x005291c0 to 0x00529330 resolve the scene context, test the building's opening hours for the season (types 4, 0x13 and 0x1d are always open) and queue two character actions (0x33 and 0x39, tagged sv_ChangePlayerHE) that move the character into that scene, then stop the character's current script.",
     "Index 0x300 or above returns at once (0x00529167).",
     "Kind names for groups 3 and for kinds 140 and 161 were not all traced; they are listed by number."

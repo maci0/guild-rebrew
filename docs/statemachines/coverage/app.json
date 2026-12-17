@@ -59,7 +59,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/game_float_constants.c",
     "verdict": "stateless",
-    "reason": "Only constant float tables (for example gm_CannonShotParameters, gm_InitialTraitRanges); the file contains no code."
+    "reason": "Only constant data, no code: float tables (for example gm_CannonShotParameters, gm_InitialTraitRanges) and int tables (cm_GameSpeedTickMs, grave and field capacities, gm_TitleWealthThresholds)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c",

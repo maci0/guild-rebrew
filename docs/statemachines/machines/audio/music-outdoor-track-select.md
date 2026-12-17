@@ -137,4 +137,4 @@ stateDiagram-v2
 
 - A season value outside 0 to 3 leaves the name unchanged (default case). The simulator limits season to 0..3.
 - The special track limit is 4 of 11 in spring and winter and 3 of 11 in summer and autumn.
-- The GOLD and GOLDDETL twins were not compared.
+- The GOLD (0x004c1bd0) and GOLDDETL (0x004aff50) twins are RELOC from the same C file and their instruction sequences equal GOLDTL apart from relocated addresses.

@@ -230,7 +230,7 @@
   "notes": [
     "State 0 does not check that d2_CreateActionPopupSlot produced a slot before it reads +0x74.",
     "There is no deadline: the prompt waits until a button is pressed.",
-    "The accept value is 2 in all editions of this function. GOLDDETL 0x00536bd0, same size (406 bytes); no GOLD entry in the function table.",
+    "GOLDTL and GOLDDETL (0x00536bd0, 406 bytes) accept on 2. GOLD has the function at 0x005487c0, inside the native ledger row 0x00548600, and pays when d2_DialogButtonAction is 0 (test at 0x00548832); decline is 1 in all editions. The popup buttons are %ia (accept) and %in (decline) text buttons built by d2_RenderMarkupText, which sets flag 0x10 on the %in button. d2_HitTestGui (RELOC in all three editions) returns for such a button (flags & 0x10) >> 4 in GOLD, so 0 for accept and 1 for decline, and 1 for decline or 2 otherwise in GOLDTL and GOLDDETL; d2_ProcessMouseInput copies that into d2_DialogButtonAction (GOLD 0x0047858f). So the GOLD popup does give its accept button the id 0.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer."
   ]
 }

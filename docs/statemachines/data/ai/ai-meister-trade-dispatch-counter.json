@@ -119,7 +119,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Byte +0x9d of the prepared message."
+      "doc": "Byte +0x9d of the prepared message, which becomes byte +0xf1 of the kind 0x0b action record. A set byte parks the trade: the action is not counted as open and its cart is not sent."
     }
   ],
   "events": [
@@ -208,6 +208,6 @@
     "A byte scan of the GOLDTL image for the address 0x100b0a4 finds only these four reads. No instruction writes ai_MeisterTradeAbortFlag through an absolute address, and the address lies in the zero filled part of .data, so the flag starts at 0. A write through a computed pointer cannot be ruled out and was not searched for.",
     "The other absolute references to ai_DispatchedTradeCount are the read in he_CountActiveTradeActions (0x47d212) and the reset in cm_ExAdvanceGameTick (0x4c94dd).",
     "The skip formula comes from he_CountActiveTradeActions.c:22 and ai_GetMaxActiveTradeActions.c, both byte matched. The simulator uses integer arithmetic for the float product population * 0.006.",
-    "What the receiver does with byte +0x9d was not traced."
+    "Receiver of byte +0x9d: message fields land in the action record 0x54 bytes further on (message +0x58 and +0x5c are read as record f_ac and f_b0, see he_RunUpgradeDummy), so the byte is record +0xf1 of the HE_AI_WATCH_TRANSPORT action (kind 0x0b, handlers he_StartHandelsrouteTrade and he_RunHandelsrouteTrade, he_RegisterCoreActionHandlers.c:69). While it is set, he_CountActiveTradeActions does not count the action (he_CountActiveTradeActions.c:18), he_StartHandelsrouteTrade (RELOC, line 56) does not send the kind 0x0f transport message and calls gm_AddTime(record +0x52, 1, 0x1e, 0) instead, and he_RunHandelsrouteTrade skips its gm_CanTradeWithObject test (GOLDTL 0x0057311c) and postpones the same way (0x005738d1..0x005738e4). No code that clears +0xf1 on a kind 0x0b record was found by source search, so whether a parked trade is ever carried out is open."
   ]
 }

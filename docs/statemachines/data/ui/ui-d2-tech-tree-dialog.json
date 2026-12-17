@@ -485,6 +485,6 @@
     "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
     "A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.",
     "The log markers around a purchase use the string \"upgrade\".",
-    "GOLD (0x00591cd0) and GOLDDETL (0x0057fd30) have the same size, 1593 bytes; they were not compared instruction by instruction."
+    "GOLD (0x00591cd0) and GOLDDETL (0x0057fd30) were compared instruction by instruction with GOLDTL: all three listings have the same instructions apart from absolute addresses, so the machine holds for every edition."
   ]
 }

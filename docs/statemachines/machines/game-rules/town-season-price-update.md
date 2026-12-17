@@ -48,7 +48,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | No town is being updated. |  |
-| Find the year on the curve |  | choice | The curve lists town values with the years in which they are reached. The current year selects the part to use. |  |
+| Find the year on the curve |  | choice | The curve lists town values with the years in which they are reached: inhabitants per year from the town's city file (section A - EINWOHNER). The current year selects the part to use. |  |
 | Apply the town factor |  | choice | The curve value is multiplied by the factor of the town in thousandths. |  |
 | Going through the goods |  | normal | The 85 goods slots of the town are refreshed one after the other. |  |
 | Where does the supply come from? |  | choice | In the active town the supply is what its businesses can produce; elsewhere a stored figure is used. |  |
@@ -66,7 +66,7 @@ stateDiagram-v2
 | 3 | Find the year on the curve | automatic | `curve_pos == 1` | Apply the town factor | The year equals a point: the value moves from that point toward the next one, month by month. | `town_size = months * (value_b - value_a) / span + value_a` |  | `0x00502185` |
 | 4 | Find the year on the curve | automatic | `curve_pos == 2` | Apply the town factor | The year lies between two points: the value is interpolated by months. | `town_size = months * (value_b - value_a) / span + value_a` |  | `0x005021d7` |
 | 5 | Find the year on the curve | automatic |  | Apply the town factor | The year is before the first point: the value of the second entry is used. | `town_size = value_b` |  | `0x00502233` |
-| 6 | Apply the town factor | automatic |  | Going through the goods | The town factor is applied. A second curve with the same rules fills row field +8 with factor +0xc. | `town_size = town_size * scale / 1000` |  | `0x0050225b` |
+| 6 | Apply the town factor | automatic |  | Going through the goods | The town factor is applied. A second curve with the same rules, the town's splendour (Prunk, wealth in percent) from its city file, fills row field +8 with factor +0xc. | `town_size = town_size * scale / 1000` |  | `0x0050225b` |
 | 7 | Going through the goods | good | `kind != 0x17 && kind != 0x25` | Where does the supply come from? | The basis stock moves halfway toward the demand of the town. | `basis = (target + basis) / 2` | `gm_CalcTownSlotTargetStock` | `0x005023ae` |
 | 8 | Going through the goods | good |  | Where does the supply come from? | Goods of kind 0x17 and 0x25 keep their basis stock. |  |  | `0x005023cd` |
 | 9 | Where does the supply come from? | automatic | `active_town` | Produced in town? | The output of the producing buildings in town is added up, then the price is recomputed. | `supply = production` | `gm_CalcTownSlotProductionSupply` `gm_CalcMarketSlotPrice` | `0x005023da` |
@@ -101,7 +101,7 @@ stateDiagram-v2
 | `supply_fixed` | input | bool | 0 |  | The good lists a building kind that produces it (entry kind at slot +0x40 is nonzero). |
 | `production` | input | int | 30 | 0..100000 | Supply from the production buildings of the active town, or the stored supply of another town. |
 | `host` | input | bool | 1 |  | There is no client socket, so this machine owns the market. |
-| `town_size` | output | int | 0 |  | Town row field +0, used as the population when demand is computed for towns other than 0. |
+| `town_size` | output | int | 0 |  | Town row field +0, the population from the Einwohner curve, used when demand is computed for towns other than 0. |
 | `basis` | internal | int | 20 |  | Basis stock of the good (slot +0x20), the reference amount for its price. |
 | `supply` | output | int | 0 |  | Supply of the good (slot +0x34). |
 
@@ -113,16 +113,10 @@ stateDiagram-v2
 | `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`gm_UpdateAllTownSeasonPrices.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c) |
 | `gm_UpdateMarketStockSlots` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005017a0` | [`gm_UpdateMarketStockSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- gm_UpdateCityMarketAndPrices.c lines 62 to 65 and 112 to 115 (Gold, STUB): C reads previousYear without ever assigning it, while native loads the year of the point before the current one (0x004ff659 for the first curve, 0x004ff78a for the second), as the GoldTL twin does.
-
 ## Notes
 
 - gm_UpdateTownSeasonPrices is SIZE_MISMATCH in GoldTL and GOLDDETL. The GoldTL native code (0x005020e0, 866 bytes) was read in full and agrees with the C body.
-- Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. What the second curve (row field +8) stands for was not established.
+- Reading row field +0 as the town size comes from gm_CalcTownSlotTargetStock, which uses it where town 0 uses gm_CityPopulation. Row field +8 (GoldTL 0x0085ab88 plus town times 0x2a90) is written here from the second curve and read back by ls_LoadTownData (0x00524088). A byte search of the GoldTL executable finds the absolute address 0x0085ab88 only in this function (0x005022b9 to 0x00502383) and in ls_LoadTownData; a reader through a row pointer plus 8 was not found. The curves are the town's yearly points from its gamedata/cities/<town>.ini, loaded by gm_LoadCityIniData into gm_TownTable rows of 0x2f4 bytes (gm_LoadCityIniData.c:77-90): the first curve is section A - EINWOHNER (year, inhabitants), the second section A - PRUNK, commented in the game's city files as year and Reichtum (wealth) in percent. Row field +0 is therefore the population and row field +8 the town's splendour (Prunk) percent scaled by factor +0xc. Which code reads field +8 later was not found.
 - The price is computed before the basis stock is replaced by the supply, so a new basis affects the price one round later.
 - How the offer of a foreign town changes is in market-foreign-slot. For the active town gm_UpdateMarketStockSlots marks a good when a building of the town holds it or a good made from it, then adds or removes it at the market stands.
 - The Gold edition has the same function under the name gm_UpdateCityMarketAndPrices.

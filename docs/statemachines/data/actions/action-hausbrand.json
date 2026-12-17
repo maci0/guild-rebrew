@@ -355,8 +355,8 @@
   "notes": [
     "he_RunHausbrand.c:267 zeroes the local building pointer after the burn step and reloads it only inside the helper loop when a helper id is not -1. The test at line 303 (fuel > 0 and building pointer set) therefore fails when no helper is registered, and the fire ends after one burn step. The C body is status RELOC in GOLDTL, so this is the native behavior.",
     "cm_SendSetHE(-1, action) is a network command; the machine applies the state at once and folds the wait into blocked.",
-    "When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (line 201).",
+    "When the building is not found in state 0 on the master instance with stage 1, the helper search still runs with a null building pointer (he_RunHausbrand.c:197-201). gm_FindNearestBuildingByKind (RELOC, GOLDTL 0x00504c90) returns 0 at once for a null building, so the loop is skipped and no helper is stored.",
     "he_StartHausbrand resets the 16 helper ids to -1, sets stage 0 and frees the record when the building is not found.",
-    "GOLD 0x00564c50 (2304 bytes) has status STUB and differs in size from GOLDTL (2300 bytes); the GOLD body was not compared. GOLDDETL 0x00552fc0 is RELOC."
+    "GOLD 0x00564c50 (2304 bytes, STUB) was compared with GOLDTL 0x0056cfc0 (2300 bytes): the instructions agree apart from addresses, d3_FindSceneObjectGold in place of d3_FindSceneObject, the CRT helpers, 4 bytes of trailing nop padding, and the looped fire voice read from scene object +0x20c (0x00565515) instead of +0x210 (0x0056d885), which the C source already selects with HAUSBRAND_VOICE_FIELD. GOLDDETL 0x00552fc0 is RELOC."
   ]
 }

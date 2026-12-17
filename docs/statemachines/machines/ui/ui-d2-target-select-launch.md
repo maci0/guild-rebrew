@@ -26,7 +26,7 @@ stateDiagram-v2
     s1 --> s0: [blocked || !has_building]
     s1 --> s2: [action == 0]
     s1 --> s2: [action == 1]
-    s1 --> s2: [action == 2 && is_thieves_guild]
+    s1 --> s2: [action == 2 && is_town_watch]
     s1 --> s2: [action == 2]
     s1 --> s2: [action == 3]
     s1 --> s3: [action == 4]
@@ -52,8 +52,8 @@ stateDiagram-v2
 | 1 | Owner check and routing | automatic | `blocked \|\| !has_building` | No picker | The owner is blocked or no building was given, so nothing opens. |  |  | `d2_StartEinbruchTargetSelect.c:33` |
 | 2 | Owner check and routing | automatic | `action == 0` | City map picker | Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch. |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_ConfirmEinbruch` | `d2_StartEinbruchTargetSelect.c:47` |
 | 3 | Owner check and routing | automatic | `action == 1` | City map picker | Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog. |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_OpenRaubzugDialog` | `d2_StartRaubzugTargetSelect.c:43` |
-| 4 | Owner check and routing | automatic | `action == 2 && is_thieves_guild` | City map picker | Spy from a thieves' guild (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:41` |
-| 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:45` |
+| 4 | Owner check and routing | automatic | `action == 2 && is_town_watch` | City map picker | Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog. |  | `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:41` |
+| 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:45` |
 | 6 | Owner check and routing | automatic | `action == 3` | City map picker | Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_SelectBetriebsPruefungTarget` | `d2_StartZollkasseTargetSelect.c:33` |
 | 7 | Owner check and routing | automatic | `action == 4` | Graveyard picker | Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege. |  | `d2_RunGraveyardPickerDialog` `d2_ConfirmGrabpflege` | `d2_StartGrabpflege.c:21` |
 | 8 | Owner check and routing | automatic |  | No picker | Unknown action value: nothing opens. |  |  | `d2_StartEinbruchTargetSelect.c:33` |
@@ -72,9 +72,9 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `action` | input | int | 0 | 0 = Einbruch (burglary), 1 = Raubzug (raid), 2 = Spy, 3 = Zollkasse (customs till), 4 = Grabpflege (grave care) | Which entry point was called. |
-| `blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero. |
+| `blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `has_building` | input | bool | 1 |  | The building pointer is not null. |
-| `is_thieves_guild` | input | bool | 0 |  | Spy only: the building's prototype category is 0x13. |
+| `is_town_watch` | input | bool | 0 |  | Spy only: the building's prototype category is 0x13, the town watch buildings (Guard House, Town Watch, Garrison in A_Geb.dat). |
 
 ## Sources
 
@@ -89,5 +89,5 @@ stateDiagram-v2
 ## Notes
 
 - The action variable is a modelling device; in the game these are five separate functions.
-- The filter words are bit masks over building categories whose bits were not decoded. Request field kind is 7 for Einbruch and Spy, 6 for Raubzug and Zollkasse, and id 0x727 in all four.
+- The picker tests each building with gm_IsActionAllowedForEntity (0x005cfd00, RELOC), called from d2_BuildCityScrollMap. The filter word at request +8 has bit n set for building prototype category n; request +0xc holds categories 0x20 and up (value 1 is category 0x20). Decoded: Einbruch 0xa07443b4 = categories 2, 4, 5, 7, 8, 9, 0xe, 0x12, 0x14, 0x15, 0x16, 0x1d, 0x1f; Raubzug 0xa07443a0 = the same without 2 and 4; town watch spy 0x90010 = 4, 0x10, 0x13; other spy 0xa7fd43b4 = the Einbruch set plus 0x10, 0x13, 0x17 to 0x1a, and +0xc = 1 adds 0x20; Zollkasse 0xa0744300 = 8, 9, 0xe, 0x12, 0x14, 0x15, 0x16, 0x1d, 0x1f. Request kind is the owner rule: 6 accepts buildings owned by someone else, 7 also excludes the city (gm_CityEntity); 7 for Einbruch and Spy, 6 for Raubzug and Zollkasse, and id 0x727 in all four. Category names from the building prototype data (A_Geb.dat byte 0, names read from the game's text data): 2 houses, 4 thieves (Smugglers' Hole, Hide-Out, Thieves' Guild), 5 banks, 7 churches, 8 herb shops (Tinctury, Herb Shop, Alchemist's Parlour), 9 storage, 0xe perfumeries, 0x10 Robber Baron's Fortress, 0x12 smithies, 0x13 town watch, 0x14 stone masons, 0x15 joiners, 0x16 taverns, 0x17 to 0x1a the perfumers', smiths', stone masons' and joiners' guild houses, 0x1d graveyards, 0x1f camps (Vagabonds' Camp, Travelling Entertainers' Camp, Showmen's Camp), 0x20 tailors (Sewing-Room, Tailor's Workshop, Robe Maker's Workshop). The function and dialog names d2_StartThievesGuildSpyPicker and d2_ShowThievesGuildSpyDialog come from the source; the title text key is _MN_DIEBESGILDE_SPIONAGE (thieves' guild spying).
 - d2_StartGrabpflege does not test for a null building.

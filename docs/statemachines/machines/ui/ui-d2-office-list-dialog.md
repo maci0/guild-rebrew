@@ -53,7 +53,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen and the function has not been called. |  |
-| Rebuild rows |  | choice | The list of people for the office is collected again and the grid of person cards is redrawn. Runs when the redraw flag (esi) is set: headers on pages 2 and 3, clear page 1, collect rows, compute texts, draw d2_DrawOfficeCandidateGrid (kinds 1 to 6 and 8) or d2_DrawPersonCardGrid (kinds 0 and 7). | [Office list row status texts](ui-d2-office-list-dialog-row-status.md) |
+| Rebuild rows |  | choice | The list of people for the office is collected again and the grid of person cards is redrawn. Runs when the redraw flag (esi) is set: headers on pages 2 and 3, clear page 1, collect rows, compute texts, draw d2_DrawOfficeCandidateGrid (kinds 1 to 6 and 8) or d2_DrawPersonCardGrid (kinds 0 and 7). | [Office list row status icons](ui-d2-office-list-dialog-row-status.md) |
 | List mode | `0` | normal | The player sees the people tied to the office and can pick one. sel = 0. Frame mask 0x657c7. |  |
 | Detail mode | `1` | normal | The player is holding the button on one person, and the header names that person instead of the office. sel = 1 while the flag stays held. |  |
 | Closed |  | final | The picker is gone and the caller receives the picked person, or nothing. d2_DestroyForm, returns the result. |  |
@@ -90,8 +90,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | `enter` | d2_RunOfficeListDialog(officeKind, arg1, titleId, fallbackTitleId, cb) | The game calls the function and the screen or dialog opens. |
 | `right-click` | Right mouse button released | The player releases the right mouse button, the usual way to dismiss a dialog. 0x14ce8e0 is nonzero. Tested first, skips all other input. |
-| `hold-on-row` | Flag 0x14ce8e8 held on a row | The player holds a button down on a person card to inspect that person. The C source names the flag io_MiddleButtonHeld. d2_CurrentElementId equals the row's h2 handle. |
-| `release` | Flag 0x14ce8e8 clear | The player lets go of the button that was held on a person card. |
+| `hold-on-row` | Flag 0x14ce8e8 held on a row | The player holds the right mouse button on a person card (longer than 0x0f timer ticks or dragged) to inspect that person. The C source names the flag io_MiddleButtonHeld, but it is the right button hold flag. d2_CurrentElementId equals the row's h2 handle. |
+| `release` | Flag 0x14ce8e8 clear | The player lets go of the right button that was held on a person card. |
 | `click-row` | Left press on a row | The player left clicks a person card to pick that person. io_LeftButtonPressed (0x14ce8d8) is set, d2_DialogButtonAction (0x100f1dc) is not -1 and d2_CurrentElementId equals the row's h1 handle. |
 | `frame` | main_RunFrameLoop returns | One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open. |
 
@@ -117,12 +117,12 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Office list row status texts](ui-d2-office-list-dialog-row-status.md): For each listed person the rebuild picks the fourth status text (row field +0x28): text 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four texts by gm_GetEntityHealth thresholds.
+- [Office list row status icons](ui-d2-office-list-dialog-row-status.md): For each listed person the rebuild picks the fourth status icon (row field +0x28, drawn in the lower right corner of the portrait tile): icon 0x6cb when the local player has a running action 0x45, HE_ERPRESSUNG (blackmail), against the person, otherwise one of four icons by gm_GetEntityHealth thresholds.
 
 ## Notes
 
 - GOLDTL 0x005cadc0 and GOLDDETL 0x005ac850 are SIZE_MISMATCH. All transitions were read from the GOLDTL listing. The C body shows the same branches.
 - In list mode a click is only handled while flag 0x14ce8e8 is clear. In detail mode it is only handled while the flag is held, because a clear flag leaves detail mode first (0x005cb302).
 - A click whose element matches no row handle still sets the redraw flag (0x005cb3cb). This is modeled only through the click-row transitions.
-- The meaning of 0x14ce8e8 is taken from the C name io_MiddleButtonHeld and was not checked against the input code.
+- 0x14ce8e8 (C name io_MiddleButtonHeld) is a right button hold flag, not the middle button. io_PopQueuedInputState (0x00412709) copies it from dword 10 of the queued copy of the raw mouse state at 0x14ce920; that dword (0x14ce948) is written only by io_ClearInputState and io_UpdateMouseClickState, which sets it while the right button (raw dword 9, DirectInput button 1) is down and either more than 0x0f timer ticks have passed since the press (0x00411d2a) or the cursor moved more than 3 pixels from the press point (0x00411d6b). A right release after that is swallowed and the flag cleared (0x00411d8b, 0x00411d91). The middle button (DirectInput button 2) uses raw dwords 12, 13 and 15.
 - The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.

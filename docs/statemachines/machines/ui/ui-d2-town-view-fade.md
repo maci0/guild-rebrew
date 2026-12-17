@@ -54,8 +54,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `to-town` | d2_RunTownViewFadeIn() | The player switches from the 3D world to the 2D town overview. |
-| `to-hud` | d2_RunTownViewReturn() | The player leaves the town overview and returns to the 3D world. |
+| `to-town` | d2_RunTownViewFadeIn() | The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\options, calls it first at 0x005d78e5. d2_ShowGameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set. |
+| `to-hud` | d2_RunTownViewReturn() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62). |
 | `fade-done` | Overlay sprite flag 4 set | The black overlay has finished fading, so the screen content can be swapped or released. |
 
 ## Variables
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - Both functions exist only in GOLD and are RELOC.
-- The function names come from the reconstruction. Which caller pairs them was not traced, so the two halves are joined here by their matching overlay and HUD calls.
-- The meaning of overlay arguments 0x1e, 1 and 0x32, 10 (duration and mode) is defined by d2_CreateOverlaySprite, which was not read.
+- The function names come from the reconstruction. The only callers in GOLD are the in-game options menu function 0x005d78c0 (fade in at 0x005d78e5, return at 0x005d7c72, so it pairs the two halves) and d2_ShowGameOptions (fade in only, at 0x005d7060). The screen between the fades is therefore the options menu over backdrop sprite 0x794, not a separate town overview.
+- d2_CreateOverlaySprite (GOLD 0x004767c0, RELOC) stores the sixth argument as the duration in timer ticks (+0x54) and the seventh as the flags word (+0). The GOLD per frame update at 0x00476890 computes v = elapsed / duration for flag 1 (fade to black over 0x1e = 30 ticks) and 1 - elapsed / duration for flag 2, sets flag 4 when v reaches 1.0 or 0.0, and frees the sprite once flags 4 and 8 are both set (0x004769b2..0x00476a4d). So (0x32, 10) fades the black overlay out over 50 ticks and frees itself.

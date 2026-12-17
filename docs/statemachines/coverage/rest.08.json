@@ -1,0 +1,977 @@
+[
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RestoreFormPageTextures.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-book-lifecycle",
+    "reason": "Blits the textures named at form offsets 0x1ac and 0x1ec back onto the book page surface and then clears both names, as part of closing a book."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-pause-options-menu",
+    "reason": "Fades to black and waits for the fade; on a pending game exit it clears the screen and sets d2_SceneOverlayModalCount to 6 (3 in GOLDDETL), otherwise it restores the dirty rectangle, HUD and panels and fades back in."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RestoreHudPanels.c",
+    "verdict": "part-of",
+    "machine": "app-round-loop",
+    "reason": "Clears the screen surface, redraws the town view, recenters the viewport at 0x140 and repositions the HUD top bar window."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Sets d2_TutorialPaused to 1, the value the tutorial step tests as updates enabled."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReturnEmptyLawTargetSelection.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-law-target-dialog-dispatch",
+    "reason": "Returns 0, the empty law target selection used for buildings with a building category slot."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RollSeanceAudioPairs.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-seance",
+    "reason": "Rolls a random 0..2 for each pair of seance lines and fills the voice clip ids and line ids for both lines of the pair, advancing the base by 6 per pair."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SaveBMP24.c",
+    "verdict": "stateless",
+    "reason": "Writes w by h RGB pixels to a top-down 24-bit BMP file, swapping red and blue per row, and returns 1 on success or 0 when the file cannot be opened."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SaveBookmarkSlot.c",
+    "verdict": "part-of",
+    "machine": "app-frame-hotkeys",
+    "reason": "Stores the visited, interior or selected building (or the market) and an optional sub entity in main_CameraBookmarks[index], which d2_FocusBookmarkSlot later reads, and shows a status banner."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SaveScreenshot.c",
+    "verdict": "part-of",
+    "machine": "app-frame-hotkeys",
+    "reason": "Clears the status banner, runs one frame, saves the screen to gilde%04i.bmp numbered by the post-incremented d2_ScreenshotIndex (GOLD copies the 16-bit surface into a 24-bit BMP) and shows the saved banner."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ScrollMapViewport.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-city-map-scroll-input",
+    "reason": "Moves the city map scroll position by 10 pixels for edge hover or arrow keys, clamps it to the map size and returns 1 when the window offsets at 0x268 and 0x258 changed."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ScrollMinimapViewport.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-city-map-scroll-input",
+    "reason": "GOLD variant of the city map edge and arrow key scroll, using window offsets 0x258 and 0x248, returning 1 when the position changed."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ScrollWindow.c",
+    "verdict": "part-of",
+    "machine": "ui-window-scroll",
+    "reason": "Adds a step to window k's scroll offset, clamped so the view stays between the top and the content limit, and adds delta to the window's running total."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectBetriebsPruefungTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-select-launch",
+    "reason": "Business audit follow up dialog: refuses without a selected own unit or when the target has flag 0x08, otherwise opens a two button form and on confirm sends a 0x64 command for the first selected worker and closes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectBriberyTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-raeuber-interior-hud",
+    "reason": "Unless the owner is blocked, opens the city map picker with request id 0x727 and kind 6 that hands the chosen building to d2_ShowBriberyDialog, then restores the HUD and clears the selection."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectClickedCombatWorker.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-combat-unit-select-toggle",
+    "reason": "On a left click over an own combat worker that may join the current group it sets the worker's selected byte at 0x188 and plays a click voice, and records the hovered object in sv_ClickedObjekt."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectControl.c",
+    "verdict": "part-of",
+    "machine": "ui-selected-control",
+    "reason": "Makes the given control tp_d2_SelectedControl, moves the active mark to it, records its index in the parent combo list and creates, moves or destroys the text caret element."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectFont.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-render-element-kinds",
+    "reason": "When resource idx is a font (kind 7) it makes it d2_CurrentFont, loads its bank and height and sets the space width (8 for the default font and default+2, 4 otherwise) and spacing 2; returns 0 for non font resources."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectPatrolTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-zollamt-menu",
+    "reason": "Unless the building owner is blocked, opens the city map picker in mode 4 whose pick goes to d2_ConfirmPatrol, then restores the HUD and clears the selection."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectPickpocketTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-raeuber-interior-hud",
+    "reason": "Opens the city map picker for kind 7 targets with filter 0x93810 and hands the pick to d2_RunTaschendiebstahlDialog, then restores the HUD and clears the selection."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectPlauschTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-schneider-menu",
+    "reason": "Refuses with a message when the local player has flag 0x20000; otherwise, if the action blocker allows it, opens the target picker for persons and hands the pick to d2_ShowSchneidereiPlauschDialog, then ends camera and UI mode."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectSchutzgeldTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-raeuber-interior-hud",
+    "reason": "Unless the owner is blocked, opens the city map picker for kind 6 targets with filter 0xa07c43a0 and hands the pick to d2_RunRaeuberlagerTargetDialog, then restores the HUD and clears the selection."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectWealthOverviewTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-bank-contact-menu",
+    "reason": "Opens the person target picker filtered by gm_TargetPersonTypeMask with text 0x18ec and hands the pick to d2_ShowWealthOverviewDialog, then ends camera and UI mode."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SendAlchemyResearch.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-alchemist-menu",
+    "reason": "Returns 0 while the building still has an action in progress; otherwise sends a 0x95 command with the owner, the building and the first chosen formula record and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SendFriedhofUpgradeWorkerCmd.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-friedhof-upgrade-worker-dialog",
+    "reason": "Asks for confirmation with text 0x413a and on yes sends a 0x8f command with the building, its 0x211 sub entity (or -1), the worker and the chosen level; returns 1 when sent."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SendTutorialTownMsgA0.c",
+    "verdict": "part-of",
+    "machine": "amt-office-election-round",
+    "reason": "When called with 0 and amt_ProcessOfficeElections reports pending elections, queues a kind 1 message with flags 0xa0 listing all entities of types 6 and 7."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetActiveTextColor.c",
+    "verdict": "stateless",
+    "reason": "Packs an RGB color for the pixel format, stores it twice in d2_ActiveTextColorPacked16 and keeps the RGB bytes in d2_ActiveTextColorRgb; a plain color setter read by text drawing."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetBackdropResource.c",
+    "verdict": "machine",
+    "machine": "ui-d2-backdrop-resource"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetBackgroundTexture.c",
+    "verdict": "part-of",
+    "machine": "ui-window-lifecycle",
+    "reason": "Releases the window's current background texture, then loads the named texture with alpha 0.5 (reporting a load failure) or leaves the window without one when the name is empty."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetBildArgument.c",
+    "verdict": "stateless",
+    "reason": "Writes v into the picture argument record selected by control i's picture offset; a plain data setter."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetBlitParams.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-image-crossfade-gold",
+    "reason": "GOLD: stores blit height, width and mode in the globals at 0xf8a63c, 0xf8a634 and 0xf8a648 used by the cross fade blit."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetBookPageTextures.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-paged-panel",
+    "reason": "Gives the page forms n and n+1 of a book record their texture names and blanks the textures of all other pages, returning 0 when the record is missing or n is past the page count at 0x271."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetBookmarkSlotEntity.c",
+    "verdict": "part-of",
+    "machine": "app-frame-hotkeys",
+    "reason": "Stores entity e and its primary slot or query entry (or -1) in main_CameraBookmarks[idx]; d2_InitDefaultBookmarks uses it to fill the default camera bookmarks that the bookmark keys jump to."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetChildControlHidden.c",
+    "verdict": "stateless",
+    "reason": "Sets the hidden flag (value_048) of child a of page window b of the current form to 1 when c is 0, after a bounds check; a plain setter without callers in the source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetClipRect.c",
+    "verdict": "stateless",
+    "reason": "Stores left, top, right and bottom in the 2D clip rectangle globals."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetControlText.c",
+    "verdict": "stateless",
+    "reason": "Copies up to 63 characters of text into a control and recomputes its width from the text width plus the button edge shapes or the control's resource width."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetCurrentFont.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-render-element-kinds",
+    "reason": "GOLD counterpart of d2_SelectFont: when the resource is a font it loads the bank and height, makes it current and sets space width 8 for the default font and default+2, 4 otherwise."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetDisplayCounter.c",
+    "verdict": "machine",
+    "machine": "ui-d2-display-counter-slots"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetEditControlText.c",
+    "verdict": "stateless",
+    "reason": "Replaces the previous inserted text of an edit control inside its parent's text buffer with the new text, then stores its length, width and a copy."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementEnabled.c",
+    "verdict": "stateless",
+    "reason": "Writes the inverted enabled argument into a control's disabled field and value_060; a plain setter read by drawing and hit tests."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementEnabledVisibility.c",
+    "verdict": "stateless",
+    "reason": "GOLD: writes the inverted flag into a control's hidden field and the word at +0x50; a plain setter."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementLabel.c",
+    "verdict": "stateless",
+    "reason": "GOLD: copies up to 63 characters of label text into the control at offset 0x9c."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementPipeStrings.c",
+    "verdict": "stateless",
+    "reason": "GOLD: rebuilds a control's option text from the variadic strings, each followed by a pipe separator."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementScale.c",
+    "verdict": "stateless",
+    "reason": "Stores a scale factor in the control and multiplies (scale above 1) or divides (scale below -1) its resource size into the control's width and height; native GOLDTL 0x00472680 does the same."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementScrollLimit.c",
+    "verdict": "stateless",
+    "reason": "GOLD: writes b into the control word at offset 0x88; a plain setter."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetElementWidth.c",
+    "verdict": "stateless",
+    "reason": "Sets a control's width and recenters it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetEventLeisteVisibility.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-hud-visible-flag",
+    "reason": "Shows or hides the event bar form, but only while an action popup entry is selected (d2_ActionPopupSelectedIndex is not -1)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFieldEntryText.c",
+    "verdict": "stateless",
+    "reason": "GOLD: replaces a field record's inserted text in its parent window buffer with text table entry text_index and updates the stored length and width."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFieldMultiplier.c",
+    "verdict": "stateless",
+    "reason": "Writes the multiplier into the field record selected by the control's field index; a plain setter."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFieldText.c",
+    "verdict": "stateless",
+    "reason": "Replaces a text field's inserted text in its parent window buffer, stores the new length and width and sets the control width to that width (fixed fields) or clamps it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFieldTextId.c",
+    "verdict": "stateless",
+    "reason": "Replaces a text field's inserted text with text table entry str and sets the field and control width to its measured width."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFlag0x6f2660.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "GOLD: sets d2_TutorialPaused to 1, the value the tutorial step tests as updates enabled."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetForm.c",
+    "verdict": "stateless",
+    "reason": "Makes form k current (or keeps the current form when k is 0) and selects its window i as d2_CurrentWindow for the following control calls; reports and returns 0 when i is out of range."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFormElementValue.c",
+    "verdict": "stateless",
+    "reason": "Writes up to four values into element idx of a page window of the current form according to its kind: text or spin values for fields (0x41), range values for gauges (0x45), else the toggle byte."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFormTextures.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-paged-panel",
+    "reason": "For a used and ready form, when both texture names are given, resets its background, captures the two page textures and renders the form into them; returns 0 for unused or unready forms."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFormVisibility.c",
+    "verdict": "stateless",
+    "reason": "For a used form, sets the hidden flag of every control that belongs to it to the inverse of visible and stores visible in the form record; a plain visibility setter shared by many dialogs."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFormVisibilityIfAllowed.c",
+    "verdict": "part-of",
+    "machine": "cut-prozess-trial",
+    "reason": "Hides or shows the trial duel HUD form, forcing hide while cut_SkipMode is set (the 0.0f store writes 0)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetFormVisible.c",
+    "verdict": "stateless",
+    "reason": "GOLD: for a used form, sets the hidden flag of every control in each of its windows to the inverse of flag and stores flag in the form record."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c",
+    "verdict": "stateless",
+    "reason": "For a used form, sets the disabled flag of every control in each of its windows to the inverse of flag and stores flag in the form record."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetHudVisibility.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-hud-visible-flag",
+    "reason": "GOLD twin of d2_UpdateHudVisibility: stores show in d2_HudVisibleFlag and shows or hides the info panel, tooltip panel, HUD buttons, top bar and floor plan elements (the event bar toggle only on hide)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetLabelText.c",
+    "verdict": "stateless",
+    "reason": "Copies the string into the label's text buffer and, unless the label has a fixed size, sets its width to the measured text width."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetMouseTooltip.c",
+    "verdict": "stateless",
+    "reason": "Copies the text into d2_HoverTextBuffer, the text the hover tooltip draws."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetPixel16.c",
+    "verdict": "stateless",
+    "reason": "Writes one 16-bit pixel when (x, y) lies inside both the surface and its clip rectangle, returning 1, else 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetProgressPercent.c",
+    "verdict": "machine",
+    "machine": "ui-d2-loading-screen"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetQuadAlpha.c",
+    "verdict": "stateless",
+    "reason": "Replaces the alpha byte of the six vertex colors of a screen quad."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetQuadVertexColor.c",
+    "verdict": "stateless",
+    "reason": "Sets the six vertex colors of a screen quad to the opaque RGB color."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetRadioGroupEnabled.c",
+    "verdict": "stateless",
+    "reason": "Sets the disabled flag of every control in radio group g to the inverse of flag."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetSlotVisibility.c",
+    "verdict": "stateless",
+    "reason": "Sets a control's hidden flag to the inverse of flag and, for a window control, recurses into all its children."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetSolidColor16.c",
+    "verdict": "stateless",
+    "reason": "GOLD: packs an RGB color for the surface format and stores it twice in the solid fill color global at 0xf8a638."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetSurfaceClipRect.c",
+    "verdict": "stateless",
+    "reason": "Stores the clip rectangle x, y, x+w, y+h in a surface record when the surface is not null."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetTextColor.c",
+    "verdict": "stateless",
+    "reason": "Forwards the RGB color to d2_SetActiveTextColor."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetTooltipPanelVisible.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-hud-visible-flag",
+    "reason": "GOLD: shows or hides the tooltip panel form when its id is set; called from d2_SetHudVisibility."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetValueGaugeFlags.c",
+    "verdict": "stateless",
+    "reason": "Writes the flag word of a value gauge control (value_098)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetValueGaugeLabel.c",
+    "verdict": "stateless",
+    "reason": "Copies up to 63 characters of label text into a value gauge control at offset 0xa8."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetValueGaugeStepLabels.c",
+    "verdict": "stateless",
+    "reason": "Rebuilds a value gauge's step label string from the variadic strings, each followed by a pipe separator."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowAbsetzenDialog.c",
+    "verdict": "part-of",
+    "machine": "privilege-request",
+    "reason": "Absetzen (depose) privilege action: for an AI target it reassigns the office at once; for a player it opens the office list picker, assigns the chosen holder, sets privilege used bit 0x200000 at 0x1c8 and reports refusal or success, returning 0x20, 0x60, 0x10 or 0x90."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowAlchemyFormulaBook.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-alchemist-menu",
+    "reason": "Alchemy formula book (form Alchemistry2): lists up to six formulas as a radio group with progress bars, shows the running research with a gauge, rebuilds when the action changes or 0x32 ticks pass, and sends a recipe or research request on the two buttons; native 0x00585030 has the same calls."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowAlignedText.c",
+    "verdict": "stateless",
+    "reason": "GOLD: three helpers that add a centered (with optional paintbox render), right aligned or left aligned text control of the given width and font to the current window."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowAmountDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Debug amount prompt: resets the dirty rectangle, opens a window with a 0..10000 Betrag slider and runs the modal loop until Escape requests the close."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-amt-candidates-dialog",
+    "reason": "Office info dialog (form special_amtinfo) showing the office name and two description texts for office k until a right click; the GOLD file also holds d2_RunModalDialogAndRestoreCamera, which opens the office chamber menu with the candidates dialog."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowApPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Opens form Panel_AP with the local player's deal summary list; when a list button reports a change it stores the control value in the deal record at +8 and rebuilds the list, until a right click closes it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowApplicationError.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Shows form Gesetze_Antrag_Fehler with the given text, or a fallback input error text, until a right click closes it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowAnschwaerzenDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-social-actions-hud",
+    "reason": "Anschwaerzen (denounce): picks the accused and a judge, counts the local player's recorded crimes of the accused, and on confirm sends a 0x2f command to the judge, costs the player 3 health points and reports it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBardPoemDialog.c",
+    "verdict": "part-of",
+    "machine": "action-barde-event",
+    "reason": "Bard dialog on the market: only while the Barde event record is in action state 2 it offers the poem for its cost (refused with flag 0x20000 or no money), applies the poem effect on accept and then shows the poem and its effect text in form barde2."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBecircenDialog.c",
+    "verdict": "machine",
+    "machine": "becircen-action",
+    "reason": "Becircen (charm) privilege dialog: refuses a target of the same sex, otherwise lets the player choose 1 to 5 points, and on accept (when the action blocker allows) spends that many points, sends the computed favor change to the target and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBeweiseDetails.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-own-beweise-sichten-dialog",
+    "reason": "Evidence details dialog: collects the evidence records the viewer holds against the person, sorts them by crime kind and lists each with severity icons, adding a hint when privilege 0x16 is available, until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBriberyDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-raeuber-interior-hud",
+    "reason": "Bestechung (bribery) dialog for the building picked by d2_SelectBriberyTarget: refuses while the target has an action 0x62 or the robber camp's capacity is used up, otherwise on confirm sends a 0x40 command with up to eight selected own units."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBuildingInfoPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-info-panel-open",
+    "reason": "Fills the HUD info panel slot with form panel_infopanel_gebaeude only while d2_InfoPanelFormId is -1 (native 0x0052df40 tests the same), adding the building icon, mood gauge, owner or visitor button and a transport button for trade buildings."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBuildingStatsDetail.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-player-stats-tabs",
+    "reason": "Shows one building's round balance (mood, income, wages, upkeep, taxes and further nonzero lines from gm_CalcBuildingRoundBalance) in a detail form until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowBuildingTurnSummary.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Variant of the building balance detail with the building name as heading and a different form; lists the nonzero round balance lines until a right click. No caller is in the source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowCabinetSpyDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-spy-cabinet-dialog",
+    "reason": "Domizil cabinet spy dialog on a given building: offers three price tiers of 1, 1.5 and 2 percent of the player's wealth, and on confirm pays, sends the 0x99 spy command and waits for its status; native 0x00589930 has the same call sequence and the 0x99 kind."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowCenteredText.c",
+    "verdict": "stateless",
+    "reason": "Adds a centered text control of width w and the given font to the current window, first rendering the text into the window paintbox when the window has one."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowCharacterActionDebug.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-checker",
+    "reason": "Debug list of up to 0x3f entities per column with their active Handlung counts in two child windows, filled once; a click on an entry opens d2_RunCharacterDebugDialog for it, a right click closes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowChooseNetworkDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Network type menu (form Menu_CHOOSENETWORK): sets gm_ClientModeFlags to 5 for host or join and 4 for load, hides itself while the local setup, server browser or network load screen runs, and returns 1 when that screen started a game."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowChoosePlayerDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-choose-player-dialog",
+    "reason": "Single page player setup (form Menu\\CHOOSEPLAYER_NEW): eight coat of arms buttons with the taken one disabled, gender and faith choices and two name fields; OK copies the choices into d2_MenuPlayerSetup and the name buffers and returns 1. No caller is in the source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-create-player-wizard",
+    "reason": "Profession choice (form Menu\\CHOOSEPROFESSION): eleven profession buttons in a radio group; a click stores the profession's stat id in the player setup byte and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog2.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-stammbaum-dialog",
+    "reason": "Profession grant from the person info dialog (form privillegien\\CHOOSEPROFESSION2): shows 15 profession buttons and the price of 1.5 percent of the actor's wealth, and a click on one sends a 0x5e command with the profession stat id; any left press makes it return 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowCityTradeInfoDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-wirtshaus-table-menu",
+    "reason": "Town trade info at the map table (form Handel_Stadtinfo): flies the camera to the table, lists the priced goods of the town's two market slot groups under the town crest, fades the crest in up to alpha 0.35, and flies back after a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
+    "verdict": "machine",
+    "machine": "ui-d2-combat-command-form"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowContactTooltip.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-tooltip",
+    "reason": "Looks up the HILFE_<NAME> help text for a contact hotspot and, when found, loads the contact tooltip form with its title and body, returning the form handle or -1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowCreditsScreen.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Credits from the main menu: fades out, sets backdrop 0x7ad and the overlay suppression flag, scrolls the credits text window up one pixel every 1, 2 or 4 frames depending on the frame rate until its end or any key or right click, then fades out and restores backdrop 0x797."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowDuelChallengeDialog.c",
+    "verdict": "machine",
+    "machine": "duel-challenge-action"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowDunkleEcke.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-dunkle-ecke-open",
+    "reason": "Guest view of the Dunkle Ecke: polls up to three evidence offers of the tavern owner every frame, redraws the person cards and prices when an offer appears or vanishes, and a click buys one (trade request, evidence link and payment to the owner) if the player can afford it; the sold out message is unreachable because it tests j == 3."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowEndRoundDialog.c",
+    "verdict": "part-of",
+    "machine": "app-round-loop",
+    "reason": "End round confirmation (form Runde beenden): button 2 sets main_RoundEndRequested to 1 and unwinds to main_RunGameLoop, any other button just closes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowExpelWorkersDialog.c",
+    "verdict": "part-of",
+    "machine": "action-request-mode-dispatch",
+    "reason": "Arbeiter ausweisen (expel workers) privilege dialog for an office holder: returns 0x20 for non persons and 0x40 without an office slot; confirm sends the office command with hour code 3 (0xff after hour 13) and returns 0x90, cancel returns 0x22."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGebaeudeItemInfoPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-info-panel-open",
+    "reason": "Fills the empty HUD info panel slot (d2_InfoPanelFormId -1) for a building item, skipping item types 0x92..0x97 and 0x2db, with the item name and icon and, for item kinds 2 and 6 inside a building, the use and picker buttons depending on ownership."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGebaeudeList.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Lists the local player's buildings in a scrolled form and opens d2_ShowBuildingTurnSummary for the clicked one, until a right click. No caller is in the source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGebaeudeOptions.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-selection-panel-buttons",
+    "reason": "Building options panel (form gebaeude_optionen_pergament): closes when the building gets flag 0x400 or leaves the table, redraws when the flag word changes, disables entries for flags 0x04 and 0x40, and opens the tech tree, renovation, room upgrade or building upgrade dialog from its buttons."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGebaeudeRoundBalance.c",
+    "verdict": "part-of",
+    "machine": "ui-dialog-loop",
+    "reason": "Shows one building's round end balance (form Runden\\Spielerrunde_Ende_geb) with the nonzero lines from gm_CalcBuildingRoundBalance under the building name, until a right click. No caller is in the source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGebaeudeSaleDialog.c",
+    "verdict": "part-of",
+    "machine": "action-building-offer",
+    "reason": "Withdraw sale dialog for a building on offer: finds its kind 0x1b offer action, and on confirm clears sale bit 2 of +0x5a and frees the action; closes by itself when the building gets flag 0x400 or leaves the table."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGeliebteDialog.c",
+    "verdict": "part-of",
+    "machine": "action-0x6f-geliebte",
+    "reason": "Lover list of the residence: every frame lists up to four kind 0x6f Geliebte actions of the local player (button enabled while the action's +0x70 is 0), opens the detail dialog for one, and a new lover pick sends a 0x6f command after confirmation; native 0x0059fe60 shows the same calls and the 0x6f kind."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGiftDialog.c",
+    "verdict": "part-of",
+    "machine": "round-entity-flag-reset",
+    "reason": "Gift dialog from the person info: when bit 0x20 of the giver's +0x1c8 is set it only says a gift was already given, otherwise a slider from 0.5 percent of wealth (at least 0x640) to 5 percent of wealth or cash (at least 0xc80) chooses the amount, and confirm moves the money and sets bit 0x20, the once per round latch cleared at the round change; native 0x005d2470 tests and sets the same bit."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGildenkasseDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-stadtkasse-menu",
+    "reason": "Gildenkasse (guild treasury) form showing the summed value of the building's 0x115 sub entities in the active town currency, until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowGraveyardConfirm.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-rent-a-grave-menu",
+    "reason": "Grave rent confirmation (form Locations\\Friedhof\\Friedhof): OK sends gv_SendSetGraveOwner for the chosen grave slot and returns 1, cancel or right click returns 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowHandelSearch.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-schneider-menu",
+    "reason": "Search dialog (form HANDEL\\HANDEL_SUCHEN) of the tailor workshop variant: picks two or three goods by building kind, shows per good how many kind 0x14 search actions run for the building, and a click sends a 0x14 command with up to six selected units and waits for its status; native 0x0059e740 uses the same 0x14 kind and goods ids."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowHauntingDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-friedhof-actions",
+    "reason": "Haunting order at the graveyard: picks a victim, lets the player spend 4 to 12 points, needs one selected unit, and sends a 0x88 command with the victim, the unit and the victim's current, home or a favored building, then waits for its status."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowHistoryScrollDialog.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader",
+    "reason": "Shows the next chronicle entry from hst_ReadNextChronicleEntry on a scroll parchment; the next button reads and shows the following entry and closes the scroll when no entry is left."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowIntimidationDialog.c",
+    "verdict": "part-of",
+    "machine": "intimidation-action",
+    "reason": "Furcht einfloessen (intimidate) dialog: on accept, when the action blocker allows two points, spends 2 points, sends a 0x4b command against the target and reports the time 24 hours ahead; returns 1 when sent."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowIncitingHatredDialog.c",
+    "verdict": "part-of",
+    "machine": "lb-client-hatred-reply-check",
+    "reason": "Hass erzeugen (incite hatred): an AI actor with at least 4 points applies it at once to the two persons in the request; a player picks two persons and on confirm pays 2 percent of their combined wealth and 4 points, lowers both relations by a random 3..32 below the current value and notifies player characters; returns 0x20, 0x10, 0 or 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowInventoryDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-inventory-item-slot",
+    "reason": "Personal inventory panel, opened only when none is open and the tutorial allows flag 0x1000: updates the six item slots each frame, uses a clicked special item through d2_ConfirmUseObjekt, and a right click first clears picked item counters and only closes when none are held."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowInventoryPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-inventory-item-slot",
+    "reason": "GOLD twin of d2_ShowInventoryDialog: same inventory panel loop with item use, counter reset on right click and close when no counters are held."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowKircheTop5.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-kirche-altar-menu",
+    "reason": "Church top five donors list: polls gm_GetKircheTop5 every frame and redraws the five person tiles with names and amounts when a rank changes, until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowLagerInventoryDebug.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-checker",
+    "reason": "Debug window that rewrites, every frame, each town's active market stock slots with base, price factor, price, credit value and four stock statistics, until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowLoadGameMenu.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Load game list (form menu\\loadgame_new) of up to 16 saves; a left click on a save (confirmed first while in the world HUD) stores its Gamedata\\Saves path in ls_NetworkSavePath, sets gm_ClientModeFlags to 10 and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c",
+    "verdict": "machine",
+    "machine": "ui-d2-loading-screen"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowNetworkLoadStatus.c",
+    "verdict": "machine",
+    "machine": "ui-d2-loading-screen"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMeisterbriefDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-open-meisterbrief-dialog",
+    "reason": "Shows the Meisterbrief (master certificate) form berufe\\meisterbrief_1 with text 0x195e until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMeisterbriefPendingDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-open-meisterbrief-dialog",
+    "reason": "Shows the Meisterbrief form with texts 0x1949 and 0x194e (certificate not yet available) until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMemoryStats.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-checker",
+    "reason": "Debug window opened from the scene checker that rewrites, every frame, the memory used by scene objects, textures, terrain, animations and the counts of characters and entities, until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMissionBriefing.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mission-dialog",
+    "reason": "GOLD: shows a mission's briefing text in form special\\mission and plays its _AUFTRAEGE_VERGABE_HS voice line, closing on a right click or button 0 and stopping the voice."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-choose-mission-dialog",
+    "reason": "Mission briefing with accept and back buttons, called from d2_ChooseMission: plays the mission's voice line and returns 1 for button 2 (accept), 0 for button 1 or a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMissionDeclineDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-special-mission-dialog",
+    "reason": "GOLD: shows text 0x1b99 with one button in form special\\mission and closes on a right click or button 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMissionForEntity.c",
+    "verdict": "part-of",
+    "machine": "ls-start-network-game",
+    "reason": "Shows d2_ShowMissionSpecDialog for every entry of gm_MissionJobs whose key matches, with frame flag 0x80 added."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-mission-dialog",
+    "reason": "Shows a mission's description text in form special\\mission and plays its voice line, closing on a right click or button 2 and stopping the voice."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowMoneyExchangeDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-bank-contact-menu",
+    "reason": "Currency exchange at the bank (form geldleihe\\Wechsel): the player picks coins on the bank or the own side, then a different currency on the other side; the exchange charges the owner's fee percentage (at least one unit, none for the owner) and moves the money with four sell commands. Native 0x005a59d0 has the same texts and eight sell calls; the rest of this SIZE_MISMATCH body was not compared."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowNetworkLoadDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Network load submenu (form Menu_CHOOSENETWORK): the host button loads the network save header, the join button opens the server browser in load mode, and either returns 1 when it succeeds."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowNetworkLoadGame.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-pause-options-menu",
+    "reason": "Network save slot list (form menu\\loadgame_new, gamedata\\network): a click on slots 2 to 15 edits the save name, asks before overwriting an existing file, and sends system message 0xf with slot and name when saving is allowed; always returns 0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowObjectTooltip.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-tooltip",
+    "reason": "Builds the goods tooltip form for an item (weapon or plain variant): name, icon, price or weapon value, production time at the current building, the up to four ingredients and the building types that make or use it, and returns the form handle; it keeps no state. Status SIZE_MISMATCH, native not compared."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowOfficeApplicationDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-rathaus-council-menu",
+    "reason": "Office application at the town hall: refuses below rank 2, goes straight to the application dialog when the player already applies, otherwise lists up to six available offices (redrawn when the number changes) and opens d2_RunAmtsbewerbungDialog for the chosen one."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowOptionsMenu.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Options submenu (form menu\\options) with three radio buttons that hide it and open the game, graphics or sound options; closes on right click or Escape. No caller is in the source."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowPersonTooltip.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-tooltip",
+    "reason": "Builds the person tooltip form (ToolTip_Personen): name, portrait, age, profession or office and titles, faith, wealth, spouse or betrothed, side, up to five children and five skill bars, reports tutorial input 7 and returns the form handle."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowPlayerObjektCounts.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-checker",
+    "reason": "Debug window that rewrites, every frame, every entity's special objects in use with their counters, until a right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-personalbuch-dialog",
+    "reason": "Workshop Personalbuch book opened from the workshop menus: shows the manager gauge, wage and working time controls and up to twelve worker rows, refreshes them from the building's object slots every frame, and the row buttons send hire (6), hire manager (7), fire (0x31) or promote (0x32) commands or pay a bonus; on close it sends the wage and time values. Status SIZE_MISMATCH, native not compared beyond the source comment."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_ShowPokerHandsDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-card-game-dialog",
+    "reason": "GOLD build of the poker hand ranking help page: loads Locations\\zigeuner\\poker2, lays out eight rows of five card images with a description text each, and runs a modal loop that closes on right click or the close button."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowPokerHandsDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-card-game-dialog",
+    "reason": "Poker hand ranking help page opened from the card game: loads the zigeuner poker2 form, draws eight example hands of five cards with their descriptions, and closes on right click or the close button with no state kept."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowPrivilegMessage.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-privilegien-dialog",
+    "reason": "Privilege text box: loads the small, big or very big privillegien form by mode, appends the given text and runs a modal loop that closes on right click, keeping no state."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowProductionSelection.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-zollamt-menu",
+    "reason": "Returns when the owner check blocks or no entity is given, otherwise opens the city scroll map with a kind 2 request and ConfirmProductionSelection as the confirm callback, then restores the HUD and clears the object selection."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowRenovationDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-gebaeude-optionen-dialog",
+    "reason": "Renovation offer for a building below 100 percent condition: three buttons repair a quarter, half or all of the missing percent at a price from the building value, pay from the city treasury or the player's purse, and send message type 0x1c; the dialog closes when the building is gone or flagged 0x400."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-trade-route-editor",
+    "reason": "Good picker called from d2_EditRoutePointDialog: builds icons from the goods held by the building (category 0x1c and 9 use their own object lists, others gm_CollectTradeItemsByKind) plus an empty entry, and returns the clicked good id or the passed default; SIZE_MISMATCH, native call order and the 0x1c and 9 category tests match the C."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-net-lobby-setup",
+    "reason": "GOLD-only form helpers for the session player selection form (buttons, scene info text, and up to eight player rows with icon, sex text and names, marking the local and the chosen player); no caller in the source tree, so the lobby link rests on the content."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSchneidereiPlauschDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-schneider-menu",
+    "reason": "Tailor Plausch (chat) dialog: finds up to building-tech-limited most wanted crime targets, and on yes links evidence for each, lowers both parties' health by one, changes bit 0x20000 of the player's +0x1cc and posts messages; with no target found it only lowers the other's health."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowScriptMemory.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-checker",
+    "reason": "Debug window that lists every active event script slot with its memory size and the total each frame until right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSellGebaeudeDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-gebaeude-optionen-dialog",
+    "reason": "Sell-building offer: a price slider from half to one and a half times the building value, and button 2 sends message type 0x1b with the chosen price and shows a confirmation; closes when the building is gone or flagged 0x400."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSmapDiagnostics.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-scene-checker",
+    "reason": "Debug window that collects scene objects and marks each whose position is off the super map or on a blocked cell (0 or 10), then waits for right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-stammbaum-dialog",
+    "reason": "Person info sheet (panel\\info_spieler) with dates, titles, offices, wealth, partner or courtship, children, five skill bars and trait lines; editable mode offers gift (disabled while gift latch bit 0x20 of +0x1c8 is set), profession, studium or mission buttons and read-only mode offers a change-identity request."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTaschendiebstahlDialog.c",
+    "verdict": "part-of",
+    "machine": "he-run-taschendieb",
+    "reason": "Thieves' guild pickpocket order: on button 2 collects up to six selected characters and sends action message kind 0x61 for the building, or shows a message when none is selected; refuses when the owner is blocked."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTaxStatistics.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-rathaus-menu",
+    "reason": "Town hall tax statistics: lists the 17 entries of gm_RoundTaxStatHistory with their round numbers and closes on right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowThievesGuildSpyDialog.c",
+    "verdict": "part-of",
+    "machine": "action-geb-spionage",
+    "reason": "Starts building espionage on a target building: refuses when a kind 0x62 action is active or the visited building's spy limit (twice the prototype max count, counting objects and running kind 0x40 actions) is reached, then on confirm sends kind 0x40 with up to eight selected spies and returns 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTownOverviewOverlay.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-town-view-fade",
+    "reason": "GOLD-only switch to the town overview: draws the town view into the screen surface, runs a BLACK fade overlay sprite for one frame call and copies the result back to the screen."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTradeTransportMode2.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-trade-inventory-panel",
+    "reason": "One-line wrapper that calls d2_RunTradeTransportPanel(obj, 2)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTrainingDialog.c",
+    "verdict": "part-of",
+    "machine": "he-run-trainieren-skill",
+    "reason": "Training order for a building: refuses when three kind 0x16 actions already run for it, otherwise on confirm sends a kind 0x16 message with the skill id for each of up to three selected persons; the n > 3 warning after the send loop is unreachable because the loop stops at three."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTutorialInlineForm.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Shows the current tutorial step's inline text (+0x14) in form d2_TutorialState[9] and replaces the running tutorial voice with the step voice (+0x18)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTutorialPage.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Writes the current tutorial page title and body into the lesson dialog, or fixed texts 0x3fd3 and 0x3fd4 for page modes 1 and 2 when the next step is 10 or 11, and restarts the page voice; returns -4 with no page."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTutorialStepMessage.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Shows the current tutorial step's message text (+0x1c) in form d2_TutorialState[13] and replaces the running tutorial voice with the step voice (+0x20)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTxt.c",
+    "verdict": "part-of",
+    "machine": "ui-window-lifecycle",
+    "reason": "Creates a text control (kind 0x43) inside an active window with a copied string, measured width and font height, offset by the window scroll, and records it as a window child; refuses with -1 when the window is inactive, holds 0x180 children or allocation fails."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowUseObjDialog.c",
+    "verdict": "part-of",
+    "machine": "special-object-use",
+    "reason": "Message box (panel useobj) that shows the given item use text and closes on right click; called by the gm_Obj item effect handlers."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowWealthOverviewDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-bank-contact-menu",
+    "reason": "Wealth overview of a person with two tabs, owned buildings and credit cards, rebuilt on tab change; the credit card windows are closed on tab change to 1 and on exit."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-wirtshaus-contact-menu",
+    "reason": "Tavern dice game: offers a deal when a random draw is below the player's float at entity table +0x5c after hour 11 and with at least 10000 wealth (the float then decays to x * 0.66 - 0.1, or x * 0.66 - 0.02 without offer), resolves the deal side, then runs the turns through gm_ExecuteDiceStage, gm_UpdateDiceGameState and ai_EvalBlackjackAction and pays the winner; SIZE_MISMATCH, the native offer test and decay match the C."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausRoundResult.c",
+    "verdict": "part-of",
+    "machine": "dice-game-state",
+    "reason": "Draws the dice of both seats into the result forms (hidden dice for game state 4) and the payout text, full stake for a win by the seat at stage 6, half otherwise."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausRules.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-wirtshaus-contact-menu",
+    "reason": "Tavern dice rules page with a scrolled text, opened from the dice game offer and closed on right click."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowProductionDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-produktion-panel",
+    "reason": "Production dialog for workshops: builds up to 16 product panels from the building's producible goods with the count each can make from stock, and a panel click either toggles worker selection or sends production action kind 9 (panel 0) or kind 8 for the product and assigns the selected workers; if one of the three building object queries fails it returns without destroying the form or restoring the HUD, which the native code at GOLDTL 0x0059b397 also does (SIZE_MISMATCH)."
+  }
+]

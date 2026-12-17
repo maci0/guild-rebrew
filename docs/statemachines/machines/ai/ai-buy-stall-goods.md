@@ -90,11 +90,11 @@ stateDiagram-v2
 | `hour` | input | int | 7 | 0..23 | Low word of gm_GameTimeHour. |
 | `owner_state` | input | int | 6 | 0..10 | entity_state of the building owner's entity record. Only 6 and 7 continue. |
 | `f1b4_bit8` | input | bool | 1 |  | Bit 8 of the Meister field +0x1b4. |
-| `condition` | input | int | 60 | 0..100 | Result of gm_GetEntityMood called on the home building record. |
+| `condition` | input | int | 60 | 0..100 | Condition of the home building in percent (building byte +0x5c, condition_percent), read through gm_GetEntityMood. 100 is a new building. |
 | `roll` | input | int | 10 | 0..19 | gm_RandomMod(0x14). |
 | `budget_in` | input | int | 2000 | 0..100000 | ai_spending_budget (+0x1b8) at the call. |
 | `repair_cost` | input | int | 128 | 128..100000 | max(128, gm_CalculateGebaeudeValue(home, 100) * 0.005 * 0.005). |
-| `missing_component` | input | bool | 1 |  | The component search found an object id the building does not hold. |
+| `missing_component` | input | bool | 1 |  | The search found a building extension id (component of a kind other than 2 or 6) the building does not hold. |
 | `holder_found` | input | bool | 1 |  | gm_QueryEntities(home +0x5d, 1, 0, cand) returns an object. |
 | `component_price` | input | int | 300 | 0..100000 | eval_ObjektPreis2Credits(found, 100) as integer. |
 | `hour_latch` | internal | bool | 0 |  | Bit 0x400 of +0x1b4. |
@@ -118,6 +118,6 @@ stateDiagram-v2
 
 - The function is byte matched (RELOC) in GOLD, GOLDTL and GOLDDETL, so the C body is the evidence. The three editions differ only in the entity table base address.
 - The header comment in the C file describes a trade partner pick for a market stall. The code does not do that; this machine follows the code.
-- The function name says stall goods, but the purchased object comes from the building prototype's component list and the log tag is "upgrade_meister_ai". Which game objects these ids stand for was not traced.
+- The purchase is a building extension (Ausbau). The prototype's component list holds placeholder items (object kind 2 or 6, cand) and the extension items (other kinds, found). The kind 2 message carries the extension id at +0x58 and the instance id of the placeholder the building holds at +0x5c (gm_QueryEntities(list, 1, 0, cand)). Its handler he_RunUpgradeDummy (RELOC, GOLDTL 0x0055c270) waits for the due time and swaps that placeholder for the extension with cm_SendSellObjekt; results 0x1f9 Grave (small), 0x1fd Grave (medium) and 0x201 Vault activate graveyard sections 1 to 3 and 0x12d Regulars' Table sends a kind 0x2a message (he_RunUpgradeDummy.c:105..126). The names were read from the object prototype data (A_Obj.dat) and the game's text data.
 - The second search pass also returns at line 152 when the prototype has no components.
-- gm_GetEntityMood is called with the home building record. The input is named condition here because the repair message carries 100 minus the building byte +0x5c; the helper's own semantics were not checked.
+- gm_GetEntityMood (EXACT, GOLDTL 0x0050bfe0) returns the signed byte at +0x5c, which for a building is condition_percent (building_record.h:53, set to 100 by gm_CreateBuildingEntity.c:106 and raised by half the missing amount by cm_ExGebUpgrade.c:78). So the repair runs when the condition in percent is below 75 + gm_RandomMod(20), and the repair message asks for the missing 100 - condition points.

@@ -77,7 +77,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Amt (office) candidates dialog](ui-d2-amt-candidates-dialog.md): Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the middle button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.
+- [Amt (office) candidates dialog](ui-d2-amt-candidates-dialog.md): Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the right button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.
 
 ## Notes
 

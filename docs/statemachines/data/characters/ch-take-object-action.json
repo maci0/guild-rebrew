@@ -1,0 +1,281 @@
+{
+  "id": "ch-take-object-action",
+  "title": "Take and drop object actions (kinds 49 and 50)",
+  "level": 4,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handlers of the take object (kind 49) and drop object (kind 50) actions. Each plays an optional motion and attaches or detaches the object in the hand slot when the motion reaches the trigger frame stored in the entry; the trigger field is then overwritten with 99999999 as a done marker. When the motion ends the slot change is made late if the trigger frame was never reached, and the entry is removed.",
+  "stateVar": "entry +0xc (zustand) and entry +0x30 (trigger frame, 99999999 = done)",
+  "sources": [
+    {
+      "function": "ch_TakingObject",
+      "file": "src/Develop/DieGildeAddOn/game/character_object.c",
+      "module": "GOLDTL",
+      "va": "0x004068e0",
+      "basis": "source"
+    },
+    {
+      "function": "ch_DroppingObject",
+      "file": "src/Develop/DieGildeAddOn/game/character_object.c",
+      "module": "GOLDTL",
+      "va": "0x00406b50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_motion",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The entry names a motion (+0xf0 not empty)."
+    },
+    {
+      "name": "carrying",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character holds an object (+0x64); checked by the drop action on its first run."
+    },
+    {
+      "name": "next_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character still has a queued next animation (+0x80), so the motion has not started playing."
+    },
+    {
+      "name": "frame_reached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A clip is playing (+0x70) and its current frame is at or past the trigger frame (+0x30)."
+    },
+    {
+      "name": "finished",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_IsAnimationFinished reports that the character's motion has ended."
+    },
+    {
+      "name": "done",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Trigger frame field +0x30 holds 99999999: the slot change has been made."
+    }
+  ],
+  "events": [
+    {
+      "id": "take",
+      "label": "ch_TakingObject()",
+      "doc": "The per frame run of a take object action while it is the head of the character's queue."
+    },
+    {
+      "id": "drop",
+      "label": "ch_DroppingObject()",
+      "doc": "The per frame run of a drop object action while it is the head of the character's queue."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "First run (zustand 0)",
+      "value": "zustand 0",
+      "doc": "The action has not run yet."
+    },
+    {
+      "id": "playing",
+      "label": "Motion playing, slot unchanged",
+      "value": "+0x30 != 99999999",
+      "doc": "The take or drop motion is queued or playing and the trigger frame has not been reached."
+    },
+    {
+      "id": "changed",
+      "label": "Slot changed",
+      "value": "+0x30 == 99999999",
+      "doc": "The object was attached to or detached from the hand slot; the motion plays on to its end."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "take",
+      "guard": "!has_motion",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "ch_SetBodyAttachment",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:22",
+      "doc": "Without a motion the object (name +0x130) is attached to slot +0x38 at once and the entry removed."
+    },
+    {
+      "from": "new",
+      "to": "playing",
+      "event": "take",
+      "guard": "has_motion",
+      "calls": [
+        "ch_LoadCharacterMotion"
+      ],
+      "src": "character_object.c:19",
+      "doc": "The take motion is loaded into +0x170; the same run already goes on to the trigger frame test."
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "drop",
+      "guard": "!carrying",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:62",
+      "doc": "The character holds nothing, so the drop action is removed without effect."
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "drop",
+      "guard": "carrying && !(has_motion && next_pending)",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "ch_LoadCharacterMotion",
+        "ch_SetBodyAttachment",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:69",
+      "doc": "No motion was queued as next animation, so the slot is emptied at once and the entry removed."
+    },
+    {
+      "from": "new",
+      "to": "playing",
+      "event": "drop",
+      "guard": "carrying && has_motion && next_pending",
+      "calls": [
+        "ch_LoadCharacterMotion"
+      ],
+      "src": "character_object.c:66",
+      "doc": "The drop motion is loaded into +0x174 and queued; the action waits for it to start."
+    },
+    {
+      "from": "playing",
+      "to": "changed",
+      "event": "take",
+      "guard": "!next_pending && frame_reached",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "ch_SetBodyAttachment"
+      ],
+      "src": "character_object.c:32",
+      "doc": "The take motion reached the trigger frame, so the object is attached to the hand slot."
+    },
+    {
+      "from": "playing",
+      "to": "changed",
+      "event": "drop",
+      "guard": "!next_pending && frame_reached",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "ch_SetBodyAttachment"
+      ],
+      "src": "character_object.c:76",
+      "doc": "The drop motion reached the trigger frame, so the hand slot is emptied."
+    },
+    {
+      "from": "playing",
+      "to": "removed",
+      "event": "take",
+      "guard": "!next_pending && finished",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "ch_SetBodyAttachment",
+        "ch_CheckAniMorph",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:39",
+      "doc": "The motion ended before the trigger frame, so the object is attached late and the entry removed. The function formats a warning text that is never shown."
+    },
+    {
+      "from": "playing",
+      "to": "removed",
+      "event": "drop",
+      "guard": "!next_pending && finished",
+      "actions": [
+        "done = 1"
+      ],
+      "calls": [
+        "ch_SetBodyAttachment",
+        "ch_CheckAniMorph",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:81",
+      "doc": "The motion ended before the trigger frame, so the slot is emptied late and the entry removed. The function formats a warning text that is never shown."
+    },
+    {
+      "from": "changed",
+      "to": "removed",
+      "event": "take",
+      "guard": "!next_pending && finished",
+      "calls": [
+        "ch_CheckAniMorph",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:45",
+      "doc": "The motion has ended after the slot change, so the entry is removed."
+    },
+    {
+      "from": "changed",
+      "to": "removed",
+      "event": "drop",
+      "guard": "!next_pending && finished",
+      "calls": [
+        "ch_CheckAniMorph",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "character_object.c:89",
+      "doc": "The motion has ended after the slot change, so the entry is removed."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "take",
+      "guard": "next_pending",
+      "src": "character_object.c:28",
+      "doc": "The motion is still queued as next animation, so the action waits."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "drop",
+      "guard": "next_pending",
+      "src": "character_object.c:74",
+      "doc": "The motion is still queued as next animation, so the action waits."
+    }
+  ],
+  "notes": [
+    "Take and drop share the entry layout: motion name +0xf0, trigger frame +0x30, slot +0x38. Take also uses the object name at +0x130 and stores the motion handle at +0x170; drop stores it at +0x174 and passes a null name to ch_SetBodyAttachment.",
+    "The take action skips the trigger test once +0x30 holds 99999999. The drop action has no such check, but the frame comparison against 99999999 then fails, so the slot is not changed twice.",
+    "Both handlers build a diagnostic string with sprintf into a local buffer and never print it.",
+    "The trigger test compares the first int of the clip structure at +0x70 with the trigger frame; this document reads it as the clip's current frame."
+  ]
+}

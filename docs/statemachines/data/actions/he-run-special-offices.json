@@ -102,7 +102,7 @@
         "sim_SetSyncParams",
         "cm_SendSetHE"
       ],
-      "doc": "Due time set with sim_SetSyncParams(0x16, 0, 0).",
+      "doc": "Special office candidates are nominated. sim_SetSyncParams(0x16, 0, 0) sets the due time to 22:00 of the same day.",
       "src": "he_RunSpecialOffices.c:34"
     },
     {
@@ -115,7 +115,7 @@
         "sim_SetSyncParams",
         "cm_SendSetHE"
       ],
-      "doc": "Due time set with sim_SetSyncParams(6, 5, 0), then the first field of the due time is incremented.",
+      "doc": "The special office is vacated. sim_SetSyncParams(6, 5, 0) and the day increment set the due time to 06:05 of the next day.",
       "src": "he_RunSpecialOffices.c:40"
     },
     {
@@ -128,12 +128,12 @@
         "sim_SetSyncParams",
         "cm_SendSetHE"
       ],
-      "doc": "Due time set with sim_SetSyncParams(0xa, 0, 0).",
+      "doc": "Special offices are assigned. sim_SetSyncParams(0xa, 0, 0) sets the due time to 10:00 of the same day, where the cycle starts again.",
       "src": "he_RunSpecialOffices.c:45"
     }
   ],
   "notes": [
     "The handler has no cancel case and never frees the record.",
-    "The create handler he_InitSpecialOffices is not covered by this machine. The meaning of the sim_SetSyncParams arguments (probably hour and minute of day) was not traced."
+    "sim_SetSyncParams(t, hour, minute, second) (EXACT, GOLDTL 0x00500c50) writes the hour word +4, the minute +6 and the second +0xa of the timestamp and keeps the day. The daily cycle is therefore 10:00 retire, 12:00 historical holders, 14:00 nominate, 22:00 vacate, 06:05 next day assign, 10:00 retire. The create handler he_InitSpecialOffices (RELOC, GOLDTL 0x0057ba50) is not covered by a transition: unless flag 4 is set, a record created after 10:00 gets the due time 10:00:00 of the next day and action_state 0; an earlier one keeps the request time."
   ]
 }

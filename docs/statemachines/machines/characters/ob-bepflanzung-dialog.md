@@ -132,8 +132,8 @@ stateDiagram-v2
 ## Notes
 
 - Native evidence: GOLDTL 0x005c5310, 1664 bytes, decompiler output and call list. The C body agrees on every branch.
-- The loop only ends when main_RunFrameLoop returns 0. That d2_DialogCloseRequested makes it return 0 is handled inside main_RunFrameLoop and was not traced here; the frame-end guard models it.
+- The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop.c:279..286). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop.c:266..271). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (line 240) or at a round end on the world HUD (line 590). The frame-end guard !loop_alive || close_requested models this.
 - A failed preview load reports "ob_HandleBepflanzung(): Could not load 3D-Objekt-roup" and requests the close (0x005c58e3).
 - The preview path is <groups>vegetation/*pfl_<name>_04.ogr.
 - The plant command wait runs main_RunFrameLoop(0, 0x677c7) until cm_GetCommandStatus is nonzero; there is no timeout.
-- GOLD has no row for this function. GOLDDETL 0x005a7590 has the same size and status and was not read separately.
+- GOLD has no row for this function. GOLDDETL 0x005a7590 was disassembled and compared with GOLDTL 0x005c5310: both are 485 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (for example 0x0064d470 against 0x00605860).

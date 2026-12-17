@@ -43,7 +43,7 @@ stateDiagram-v2
 | Not running |  | initial | The dialog is not on screen; the game runs normally. |  |
 | Dialog loop |  | normal | The player sees the town buildings with their prices and can pick one or scroll. Form BAUEN\STADT_BAUEN (string at 0x6aa2a8), frame mask 0x657c7. One button with id category + 0x427 and a price label per category. |  |
 | Funds check |  | choice | The game checks whether the paying treasury can afford the chosen building. The previously selected control is deselected (+0x38 and +0x3c cleared) and the clicked one becomes the selection. |  |
-| Placement step |  | choice | The player places the building on the town map while the list is hidden. The form is hidden while lc_GebaeudeAusrichten runs its own modal placement. |  |
+| Placement step |  | choice | The player places the building on the town map while the list is hidden. The form is hidden while lc_GebaeudeAusrichten runs its own modal placement. | [Building placement (lc_GebaeudeAusrichten)](ui-lc-building-placement.md) |
 | Closed |  | final | The build list is gone and the HUD shows the player's own money again. d2_DestroyForm unless the handle is -1, d2_HudTreasuryCitySlot = 0. |  |
 
 ## Transitions
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `treasury_hud_city` | output | bool | 0 |  | d2_HudTreasuryCitySlot (0x7746f8). 1 while the dialog is open. |
 | `form_visible` | output | bool | 0 |  | State set through d2_SetFormVisibility. |
 | `sent_category` | output | int | -1 |  | Category in the sent packet, -1 when nothing was sent. |
-| `scroll` | output | int | 0 |  | Sum of the d2_ScrollWindow steps (0x46 per press). |
+| `scroll` | output | int | 0 |  | Sum of the requested d2_ScrollWindow steps (0x46 per press) before d2_ScrollWindow clamps them to the list contents. |
 
 ## Sources
 
@@ -92,8 +92,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_RunStadtBauenDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x00599b00` | [`d2_RunStadtBauenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStadtBauenDialog.c) |
 
+## Sub-machines
+
+- [Building placement (lc_GebaeudeAusrichten)](ui-lc-building-placement.md): Modal loop in which the player picks a free construction site for a new building. It loads the 3D variants of the building type, marks every unused site of the matching kind with a pennant, opens the city scroll map once, and then lets a ghost of the building follow the mouse, snapping to the nearest free site and turning green there or red elsewhere. A left click on a site asks to confirm the cost; the function returns the chosen site object and the variant file name, or 0. Called from d2_RunStadtBauenDialog and d2_ShowBuildingMenu, whose 'placing' states it details.
+
 ## Notes
 
 - GOLDTL 0x00599b00 is NEAR_MATCHING and the only edition with an address. The listing was read in full and agrees with the C body.
 - The category list is the fixed array 8, 9, 10, 1 ended by 0. A new button row starts when the prototype kind byte changes.
-- The scroll output is a plain sum; d2_ScrollWindow may clamp, which was not checked.
+- The scroll output is the sum of requested steps. The dialog calls d2_ScrollWindow(0, -0x46 or 0x46, window) (0x00599f25). d2_ScrollWindow (0x0046ed00, RELOC) clamps: an upward step is applied only while the vertical offset (+0x258 plus pending +0x260) is above 0 and replaces the pending distance with max(step, -offset); a downward step is applied only while offset + height is below the content limit (+0x254) and adds min(step, limit - height - offset). Other presses do nothing.

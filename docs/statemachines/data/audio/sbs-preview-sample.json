@@ -1,0 +1,294 @@
+{
+  "id": "sbs-preview-sample",
+  "title": "Sample bank preview sample",
+  "level": 3,
+  "parent": "msx-sample-handle",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "The sample bank functions play one sample file at a time for preview. sbs_ActivePreviewSample holds a sample handle allocated on first use and kept until sb_ShutdownAudio; sbs_PreviewSampleData holds the loaded file bytes, replaced on every play. A set name plays a random member of the set.",
+  "stateVar": "sbs_ActivePreviewSample, sbs_PreviewSampleData",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/sbs_PlaySample.c",
+      "function": "sbs_PlaySample",
+      "module": "GOLDTL",
+      "va": "0x00425550",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sbs_IsSamplePlaying.c",
+      "function": "sbs_IsSamplePlaying",
+      "module": "GOLDTL",
+      "va": "0x00425520",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StopActiveSample.c",
+      "function": "msx_StopActiveSample",
+      "module": "GOLDTL",
+      "va": "0x004257f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_ShutdownAudio.c",
+      "function": "sb_ShutdownAudio",
+      "module": "GOLDTL",
+      "va": "0x00425880",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_file",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The name contains a '.', so it is a file name. Otherwise it names a sample set and one member is picked with rand()."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_AllocateSampleHandle returns a handle on sb_WaveDriver."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The file (with the language placeholder replaced) has a nonzero size, memory is available, the file reads in full and msx_SetSampleData accepts it as .wav or .mp3."
+    },
+    {
+      "name": "playing",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "sbs_IsSamplePlaying: the handle exists and msx_GetSampleStatus reports 4 (playing)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of sbs_PlaySample: 0 started, -1 failed."
+    }
+  ],
+  "events": [
+    {
+      "id": "play",
+      "label": "sbs_PlaySample(name, lang)",
+      "doc": "Preview one sample file, or a random sample of the named set."
+    },
+    {
+      "id": "finish",
+      "label": "sample ends",
+      "doc": "The Miles library reaches the end of the sample."
+    },
+    {
+      "id": "stop",
+      "label": "msx_StopActiveSample()",
+      "doc": "Stop the preview sample."
+    },
+    {
+      "id": "shutdown",
+      "label": "sb_ShutdownAudio()",
+      "doc": "Sound shutdown: release the handle and the loaded bytes."
+    }
+  ],
+  "initial": "no-handle",
+  "states": [
+    {
+      "id": "no-handle",
+      "label": "No handle",
+      "doc": "No preview sample handle has been allocated yet, or audio was shut down."
+    },
+    {
+      "id": "idle",
+      "label": "Handle, idle",
+      "doc": "The handle exists but plays nothing. Loaded bytes may still be held."
+    },
+    {
+      "id": "playing",
+      "label": "Playing",
+      "entry": [
+        "playing = 1"
+      ],
+      "doc": "The preview sample is audible."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-handle",
+      "to": "no-handle",
+      "event": "play",
+      "guard": "is_file && !alloc_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_PlaySample.c:36",
+      "doc": "No sample handle is free on the wave driver, so nothing plays."
+    },
+    {
+      "from": "no-handle",
+      "to": "playing",
+      "event": "play",
+      "guard": "is_file && load_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "msx_AllocateSampleHandle",
+        "msx_InitSample",
+        "sbs_GetFileSize",
+        "m_alloc",
+        "msx_SetSampleData",
+        "msx_StartSample"
+      ],
+      "src": "sbs_PlaySample.c:70",
+      "doc": "The first preview allocates the handle, loads the file and starts it."
+    },
+    {
+      "from": "no-handle",
+      "to": "idle",
+      "event": "play",
+      "guard": "is_file && !load_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "msx_AllocateSampleHandle",
+        "msx_InitSample"
+      ],
+      "src": "sbs_PlaySample.c:75",
+      "doc": "The handle is kept but the file could not be loaded; the loaded bytes are freed."
+    },
+    {
+      "from": "idle",
+      "to": "playing",
+      "event": "play",
+      "guard": "is_file && load_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "msx_InitSample",
+        "m_FreeTracked",
+        "m_alloc",
+        "msx_SetSampleData",
+        "msx_StartSample"
+      ],
+      "src": "sbs_PlaySample.c:70",
+      "doc": "The old bytes are freed and the new file is loaded and started on the same handle."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "play",
+      "guard": "is_file && load_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "msx_InitSample",
+        "m_FreeTracked",
+        "m_alloc",
+        "msx_SetSampleData",
+        "msx_StartSample"
+      ],
+      "src": "sbs_PlaySample.c:40",
+      "doc": "A new preview cuts off the running one: msx_InitSample resets the handle before the new file starts."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "play",
+      "guard": "is_file && !load_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "sbs_PlaySample.c:89",
+      "doc": "The file could not be loaded; nothing plays."
+    },
+    {
+      "from": "playing",
+      "to": "idle",
+      "event": "play",
+      "guard": "is_file && !load_ok",
+      "actions": [
+        "ret = -1",
+        "playing = 0"
+      ],
+      "src": "sbs_PlaySample.c:40",
+      "doc": "The running preview is reset before the load fails, so it falls silent."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "play",
+      "guard": "!is_file",
+      "calls": [
+        "sbs_CountSetEntries",
+        "rand",
+        "sbs_FindSet",
+        "sbs_PlaySample"
+      ],
+      "src": "sbs_PlaySample.c:94",
+      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1."
+    },
+    {
+      "from": "playing",
+      "to": "idle",
+      "event": "finish",
+      "actions": [
+        "playing = 0"
+      ],
+      "src": "sbs_IsSamplePlaying.c:10",
+      "doc": "The sample ends on its own; the status poll stops reporting 4."
+    },
+    {
+      "from": "playing",
+      "to": "idle",
+      "event": "stop",
+      "actions": [
+        "playing = 0"
+      ],
+      "calls": [
+        "msx_StopSample"
+      ],
+      "src": "msx_StopActiveSample.c:7",
+      "doc": "The preview is stopped; the handle and bytes stay."
+    },
+    {
+      "from": "idle",
+      "to": "no-handle",
+      "event": "shutdown",
+      "calls": [
+        "msx_ReleaseSampleHandle",
+        "m_FreeTracked",
+        "d3snd_Shutdown"
+      ],
+      "src": "sb_ShutdownAudio.c:10",
+      "doc": "Audio shutdown releases the preview handle and frees the loaded bytes."
+    },
+    {
+      "from": "playing",
+      "to": "no-handle",
+      "event": "shutdown",
+      "actions": [
+        "playing = 0"
+      ],
+      "calls": [
+        "msx_ReleaseSampleHandle",
+        "m_FreeTracked",
+        "d3snd_Shutdown"
+      ],
+      "src": "sb_ShutdownAudio.c:10",
+      "doc": "Audio shutdown releases the handle of a sample that is still playing."
+    }
+  ],
+  "notes": [
+    "No game code outside the sbs_ and sb_ functions calls sbs_PlaySample or sbs_IsSamplePlaying; they look like sample bank editor entry points.",
+    "The language placeholder str_pct_lang in the path is replaced by the second argument before the file is opened."
+  ]
+}

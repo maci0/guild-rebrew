@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1569 736" width="1569" height="736" role="img" aria-labelledby="t d" data-machine="map-ui-session" data-body="0 74 1569 662">
-<title id="t">New game, mission and network screens</title><desc id="d">New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1481 1012" width="1481" height="1012" role="img" aria-labelledby="t d" data-machine="map-ui-session" data-body="0 74 1481 938">
+<title id="t">New game, mission and network screens</title><desc id="d">New game, mission and network screens: the 11 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -25,137 +25,182 @@
 .fa-head{fill:#5a669a}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="fa-bg" width="1569" height="736" rx="10"/>
-<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · ui · 9 states · 16 transitions</text>
+<rect class="fa-bg" width="1481" height="1012" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · ui · 12 states · 22 transitions</text>
 <text class="fa-title" x="24" y="53">New game, mission and network screens</text>
-<line class="fa-rule" x1="24" y1="66" x2="768.5" y2="66"/><line class="fa-rule" x1="800.5" y1="66" x2="1545" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="784.5" cy="66.0" r="7"/><circle cx="784.5" cy="66.0" r="2.4"/><line x1="791.5" y1="66.0" x2="794.5" y2="66.0"/><line x1="789.4" y1="70.9" x2="791.6" y2="73.1"/><line x1="784.5" y1="73.0" x2="784.5" y2="76.0"/><line x1="779.6" y1="70.9" x2="777.4" y2="73.1"/><line x1="777.5" y1="66.0" x2="774.5" y2="66.0"/><line x1="779.6" y1="61.1" x2="777.4" y2="58.9"/><line x1="784.5" y1="59.0" x2="784.5" y2="56.0"/><line x1="789.4" y1="61.1" x2="791.6" y2="58.9"/></g></g>
+<line class="fa-rule" x1="24" y1="66" x2="724.5" y2="66"/><line class="fa-rule" x1="756.5" y1="66" x2="1457" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="740.5" cy="66.0" r="7"/><circle cx="740.5" cy="66.0" r="2.4"/><line x1="747.5" y1="66.0" x2="750.5" y2="66.0"/><line x1="745.4" y1="70.9" x2="747.6" y2="73.1"/><line x1="740.5" y1="73.0" x2="740.5" y2="76.0"/><line x1="735.6" y1="70.9" x2="733.4" y2="73.1"/><line x1="733.5" y1="66.0" x2="730.5" y2="66.0"/><line x1="735.6" y1="61.1" x2="733.4" y2="58.9"/><line x1="740.5" y1="59.0" x2="740.5" y2="56.0"/><line x1="745.4" y1="61.1" x2="747.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M630.0,258.0 C630.0,258.0 652.0,261.8 674.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M630.0,258.0 C630.0,258.0 652.0,261.8 674.0,296.0"/>
+<path class="fa-line" d="M707.0,301.0 C707.0,301.0 792.0,315.6 877.0,447.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M707.0,301.0 C707.0,301.0 792.0,315.6 877.0,447.0"/>
 </g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M801.0,288.0 C865.0,67.0 897.0,67.0 930.9,67.0 C964.8,67.0 1000.7,67.0 1036.5,67.0 C1072.3,67.0 1108.2,67.0 1136.8,67.0 C1165.5,67.0 1187.0,67.0 1230.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,288.0 C865.0,67.0 897.0,67.0 930.9,67.0 C964.8,67.0 1000.7,67.0 1036.5,67.0 C1072.3,67.0 1108.2,67.0 1136.8,67.0 C1165.5,67.0 1187.0,67.0 1230.0,45.0"/>
-<rect class="fa-lbg" x="932.5" y="56.0" width="208" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="70.0" text-anchor="middle">to-ui-d2-create-player-wizard</text>
+<path class="fa-line" d="M877.0,435.0 C792.0,67.0 749.5,67.0 710.3,67.0 C671.2,67.0 635.3,67.0 599.5,67.0 C563.7,67.0 527.8,67.0 495.7,67.0 C463.5,67.0 435.0,67.0 378.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,435.0 C792.0,67.0 749.5,67.0 710.3,67.0 C671.2,67.0 635.3,67.0 599.5,67.0 C563.7,67.0 527.8,67.0 495.7,67.0 C463.5,67.0 435.0,67.0 378.0,45.0"/>
+<rect class="fa-lbg" x="495.5" y="56.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="70.0" text-anchor="middle">to-ui-d2-create-player-wizard</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M1230.0,65.0 C1187.0,102.0 1165.5,102.0 1136.8,102.0 C1108.2,102.0 1072.3,102.0 1036.5,102.0 C1000.7,102.0 964.8,102.0 930.9,102.0 C897.0,102.0 865.0,102.0 801.0,291.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,65.0 C1187.0,102.0 1165.5,102.0 1136.8,102.0 C1108.2,102.0 1072.3,102.0 1036.5,102.0 C1000.7,102.0 964.8,102.0 930.9,102.0 C897.0,102.0 865.0,102.0 801.0,291.0"/>
-<rect class="fa-lbg" x="1016.0" y="91.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="105.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,65.0 C435.0,102.0 463.5,102.0 495.7,102.0 C527.8,102.0 563.7,102.0 599.5,102.0 C635.3,102.0 671.2,102.0 710.3,102.0 C749.5,102.0 792.0,102.0 877.0,437.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,65.0 C435.0,102.0 463.5,102.0 495.7,102.0 C527.8,102.0 563.7,102.0 599.5,102.0 C635.3,102.0 671.2,102.0 710.3,102.0 C749.5,102.0 792.0,102.0 877.0,437.0"/>
+<rect class="fa-lbg" x="579.0" y="91.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="105.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M801.0,294.0 C865.0,137.0 897.0,137.0 934.5,137.0 C972.0,137.0 1015.0,137.0 1068.7,137.0 C1122.5,137.0 1187.0,137.0 1230.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,294.0 C865.0,137.0 897.0,137.0 934.5,137.0 C972.0,137.0 1015.0,137.0 1068.7,137.0 C1122.5,137.0 1187.0,137.0 1230.0,137.0"/>
-<rect class="fa-lbg" x="929.0" y="126.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="140.0" text-anchor="middle">to-ui-d2-active-history-missi…</text>
+<path class="fa-line" d="M877.0,439.0 C792.0,137.0 749.5,137.0 705.6,137.0 C661.7,137.0 616.3,137.0 559.7,137.0 C503.0,137.0 435.0,137.0 378.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,439.0 C792.0,137.0 749.5,137.0 705.6,137.0 C661.7,137.0 616.3,137.0 559.7,137.0 C503.0,137.0 435.0,137.0 378.0,137.0"/>
+<rect class="fa-lbg" x="495.5" y="126.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="140.0" text-anchor="middle">to-ui-d2-hud-city-arms-button</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M1230.0,157.0 C1187.0,172.0 1165.5,172.0 1136.8,172.0 C1108.2,172.0 1072.3,172.0 1036.5,172.0 C1000.7,172.0 964.8,172.0 930.9,172.0 C897.0,172.0 865.0,172.0 801.0,297.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,157.0 C1187.0,172.0 1165.5,172.0 1136.8,172.0 C1108.2,172.0 1072.3,172.0 1036.5,172.0 C1000.7,172.0 964.8,172.0 930.9,172.0 C897.0,172.0 865.0,172.0 801.0,297.0"/>
-<rect class="fa-lbg" x="1016.0" y="161.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="175.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,157.0 C435.0,183.0 463.5,183.0 495.7,183.0 C527.8,183.0 563.7,183.0 599.5,183.0 C635.3,183.0 671.2,183.0 710.3,183.0 C749.5,183.0 792.0,183.0 877.0,441.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,157.0 C435.0,183.0 463.5,183.0 495.7,183.0 C527.8,183.0 563.7,183.0 599.5,183.0 C635.3,183.0 671.2,183.0 710.3,183.0 C749.5,183.0 792.0,183.0 877.0,441.0"/>
+<rect class="fa-lbg" x="579.0" y="172.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="186.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="4">
-<path class="fa-line" d="M801.0,300.0 C865.0,229.0 897.0,229.0 934.5,229.0 C972.0,229.0 1015.0,229.0 1068.7,229.0 C1122.5,229.0 1187.0,229.0 1230.0,229.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,300.0 C865.0,229.0 897.0,229.0 934.5,229.0 C972.0,229.0 1015.0,229.0 1068.7,229.0 C1122.5,229.0 1187.0,229.0 1230.0,229.0"/>
-<rect class="fa-lbg" x="952.5" y="218.0" width="168" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="232.0" text-anchor="middle">to-ui-d2-server-browser</text>
+<path class="fa-line" d="M877.0,443.0 C792.0,218.0 749.5,218.0 710.3,218.0 C671.2,218.0 635.3,218.0 599.5,218.0 C563.7,218.0 527.8,218.0 495.7,218.0 C463.5,218.0 435.0,218.0 378.0,229.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,443.0 C792.0,218.0 749.5,218.0 710.3,218.0 C671.2,218.0 635.3,218.0 599.5,218.0 C563.7,218.0 527.8,218.0 495.7,218.0 C463.5,218.0 435.0,218.0 378.0,229.0"/>
+<rect class="fa-lbg" x="492.0" y="207.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="221.0" text-anchor="middle">to-ui-d2-active-history-missi…</text>
 </g>
 <g class="fa-edge" data-i="5">
-<path class="fa-line" d="M1230.0,249.0 C1187.0,264.0 1165.5,264.0 1136.8,264.0 C1108.2,264.0 1072.3,264.0 1036.5,264.0 C1000.7,264.0 964.8,264.0 930.9,264.0 C897.0,264.0 865.0,264.0 801.0,303.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,249.0 C1187.0,264.0 1165.5,264.0 1136.8,264.0 C1108.2,264.0 1072.3,264.0 1036.5,264.0 C1000.7,264.0 964.8,264.0 930.9,264.0 C897.0,264.0 865.0,264.0 801.0,303.0"/>
-<rect class="fa-lbg" x="1016.0" y="253.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="267.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,249.0 C435.0,253.0 463.5,253.0 495.7,253.0 C527.8,253.0 563.7,253.0 599.5,253.0 C635.3,253.0 671.2,253.0 710.3,253.0 C749.5,253.0 792.0,253.0 877.0,445.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,249.0 C435.0,253.0 463.5,253.0 495.7,253.0 C527.8,253.0 563.7,253.0 599.5,253.0 C635.3,253.0 671.2,253.0 710.3,253.0 C749.5,253.0 792.0,253.0 877.0,445.0"/>
+<rect class="fa-lbg" x="579.0" y="242.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="256.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="6">
-<path class="fa-line" d="M801.0,306.0 C865.0,306.0 934.8,306.0 992.9,306.0 C1051.0,306.0 1097.5,306.0 1131.5,306.0 C1165.5,306.0 1187.0,306.0 1230.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,306.0 C865.0,306.0 934.8,306.0 992.9,306.0 C1051.0,306.0 1097.5,306.0 1131.5,306.0 C1165.5,306.0 1187.0,306.0 1230.0,321.0"/>
-<rect class="fa-lbg" x="936.0" y="295.0" width="201" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="309.0" text-anchor="middle">to-ui-d2-new-game-city-entry</text>
+<path class="fa-line" d="M877.0,449.0 C792.0,350.0 749.5,350.0 710.3,350.0 C671.2,350.0 635.3,350.0 599.5,350.0 C563.7,350.0 527.8,350.0 495.7,350.0 C463.5,350.0 435.0,350.0 378.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,449.0 C792.0,350.0 749.5,350.0 710.3,350.0 C671.2,350.0 635.3,350.0 599.5,350.0 C563.7,350.0 527.8,350.0 495.7,350.0 C463.5,350.0 435.0,350.0 378.0,321.0"/>
+<rect class="fa-lbg" x="515.5" y="339.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="353.0" text-anchor="middle">to-ui-d2-server-browser</text>
 </g>
 <g class="fa-edge" data-i="7">
-<path class="fa-line" d="M1230.0,341.0 C1187.0,341.0 1122.5,341.0 1068.7,341.0 C1015.0,341.0 972.0,341.0 934.5,341.0 C897.0,341.0 865.0,341.0 801.0,308.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,341.0 C1187.0,341.0 1122.5,341.0 1068.7,341.0 C1015.0,341.0 972.0,341.0 934.5,341.0 C897.0,341.0 865.0,341.0 801.0,308.0"/>
-<rect class="fa-lbg" x="1016.0" y="330.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="344.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,341.0 C435.0,385.0 463.5,385.0 495.7,385.0 C527.8,385.0 563.7,385.0 599.5,385.0 C635.3,385.0 671.2,385.0 710.3,385.0 C749.5,385.0 792.0,385.0 877.0,451.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,341.0 C435.0,385.0 463.5,385.0 495.7,385.0 C527.8,385.0 563.7,385.0 599.5,385.0 C635.3,385.0 671.2,385.0 710.3,385.0 C749.5,385.0 792.0,385.0 877.0,451.0"/>
+<rect class="fa-lbg" x="579.0" y="374.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="388.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="8">
-<path class="fa-line" d="M801.0,311.0 C865.0,376.0 897.0,376.0 930.9,376.0 C964.8,376.0 1000.7,376.0 1036.5,376.0 C1072.3,376.0 1108.2,376.0 1136.8,376.0 C1165.5,376.0 1187.0,376.0 1230.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,311.0 C865.0,376.0 897.0,376.0 930.9,376.0 C964.8,376.0 1000.7,376.0 1036.5,376.0 C1072.3,376.0 1108.2,376.0 1136.8,376.0 C1165.5,376.0 1187.0,376.0 1230.0,413.0"/>
-<rect class="fa-lbg" x="949.0" y="365.0" width="175" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="379.0" text-anchor="middle">to-ui-d2-tutorial-lesson</text>
+<path class="fa-line" d="M1004.0,462.0 C1026.0,483.0 1037.0,483.0 1056.5,483.0 C1076.0,483.0 1104.0,483.0 1132.0,483.0 C1160.0,483.0 1188.0,483.0 1207.5,483.0 C1227.0,483.0 1238.0,483.0 1260.0,468.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1004.0,462.0 C1026.0,483.0 1037.0,483.0 1056.5,483.0 C1076.0,483.0 1104.0,483.0 1132.0,483.0 C1160.0,483.0 1188.0,483.0 1207.5,483.0 C1227.0,483.0 1238.0,483.0 1260.0,468.0"/>
+<rect class="fa-lbg" x="1048.0" y="472.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="1132.0" y="486.0" text-anchor="middle">to-ui-d2-loading-screen</text>
 </g>
 <g class="fa-edge" data-i="9">
-<path class="fa-line" d="M1230.0,433.0 C1187.0,411.0 1165.5,411.0 1136.8,411.0 C1108.2,411.0 1072.3,411.0 1036.5,411.0 C1000.7,411.0 964.8,411.0 930.9,411.0 C897.0,411.0 865.0,411.0 801.0,314.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,433.0 C1187.0,411.0 1165.5,411.0 1136.8,411.0 C1108.2,411.0 1072.3,411.0 1036.5,411.0 C1000.7,411.0 964.8,411.0 930.9,411.0 C897.0,411.0 865.0,411.0 801.0,314.0"/>
-<rect class="fa-lbg" x="1016.0" y="400.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="414.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M1260.0,448.0 C1238.0,448.0 1185.0,448.0 1132.0,448.0 C1079.0,448.0 1026.0,448.0 1004.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1260.0,448.0 C1238.0,448.0 1185.0,448.0 1132.0,448.0 C1079.0,448.0 1026.0,448.0 1004.0,448.0"/>
+<rect class="fa-lbg" x="1111.5" y="437.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="1132.0" y="451.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="10">
-<path class="fa-line" d="M674.0,307.0 C652.0,307.0 589.0,307.0 526.0,307.0 C463.0,307.0 400.0,307.0 378.0,307.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M674.0,307.0 C652.0,307.0 589.0,307.0 526.0,307.0 C463.0,307.0 400.0,307.0 378.0,307.0"/>
-<rect class="fa-lbg" x="422.0" y="296.0" width="208" height="20" rx="4"/>
-<text class="fa-ev" x="526.0" y="310.0" text-anchor="middle">to-ui-d2-tutorial-main-dialog</text>
+<path class="fa-line" d="M877.0,453.0 C792.0,420.0 749.5,420.0 710.3,420.0 C671.2,420.0 635.3,420.0 599.5,420.0 C563.7,420.0 527.8,420.0 495.7,420.0 C463.5,420.0 435.0,420.0 378.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,453.0 C792.0,420.0 749.5,420.0 710.3,420.0 C671.2,420.0 635.3,420.0 599.5,420.0 C563.7,420.0 527.8,420.0 495.7,420.0 C463.5,420.0 435.0,420.0 378.0,413.0"/>
+<rect class="fa-lbg" x="492.0" y="409.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="423.0" text-anchor="middle">to-ui-d2-mission-turn-end-dia…</text>
 </g>
 <g class="fa-edge" data-i="11">
-<path class="fa-line" d="M378.0,327.0 C400.0,342.0 411.0,342.0 433.8,342.0 C456.7,342.0 491.3,342.0 526.0,342.0 C560.7,342.0 595.3,342.0 618.2,342.0 C641.0,342.0 652.0,342.0 674.0,318.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,327.0 C400.0,342.0 411.0,342.0 433.8,342.0 C456.7,342.0 491.3,342.0 526.0,342.0 C560.7,342.0 595.3,342.0 618.2,342.0 C641.0,342.0 652.0,342.0 674.0,318.0"/>
-<rect class="fa-lbg" x="505.5" y="331.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="526.0" y="345.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,433.0 C435.0,455.0 463.5,455.0 502.7,455.0 C542.0,455.0 592.0,455.0 654.5,455.0 C717.0,455.0 792.0,455.0 877.0,455.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,433.0 C435.0,455.0 463.5,455.0 502.7,455.0 C542.0,455.0 592.0,455.0 654.5,455.0 C717.0,455.0 792.0,455.0 877.0,455.0"/>
+<rect class="fa-lbg" x="579.0" y="444.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="458.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="12">
-<path class="fa-line" d="M801.0,317.0 C865.0,446.0 897.0,446.0 930.9,446.0 C964.8,446.0 1000.7,446.0 1036.5,446.0 C1072.3,446.0 1108.2,446.0 1136.8,446.0 C1165.5,446.0 1187.0,446.0 1230.0,505.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,317.0 C865.0,446.0 897.0,446.0 930.9,446.0 C964.8,446.0 1000.7,446.0 1036.5,446.0 C1072.3,446.0 1108.2,446.0 1136.8,446.0 C1165.5,446.0 1187.0,446.0 1230.0,505.0"/>
-<rect class="fa-lbg" x="932.5" y="435.0" width="208" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="449.0" text-anchor="middle">to-ui-d2-tutorial-office-step</text>
+<path class="fa-line" d="M877.0,461.0 C792.0,560.0 749.5,560.0 710.3,560.0 C671.2,560.0 635.3,560.0 599.5,560.0 C563.7,560.0 527.8,560.0 495.7,560.0 C463.5,560.0 435.0,560.0 378.0,597.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,461.0 C792.0,560.0 749.5,560.0 710.3,560.0 C671.2,560.0 635.3,560.0 599.5,560.0 C563.7,560.0 527.8,560.0 495.7,560.0 C463.5,560.0 435.0,560.0 378.0,597.0"/>
+<rect class="fa-lbg" x="499.0" y="549.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="563.0" text-anchor="middle">to-ui-d2-new-game-city-entry</text>
 </g>
 <g class="fa-edge" data-i="13">
-<path class="fa-line" d="M1230.0,525.0 C1187.0,481.0 1165.5,481.0 1136.8,481.0 C1108.2,481.0 1072.3,481.0 1036.5,481.0 C1000.7,481.0 964.8,481.0 930.9,481.0 C897.0,481.0 865.0,481.0 801.0,320.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,525.0 C1187.0,481.0 1165.5,481.0 1136.8,481.0 C1108.2,481.0 1072.3,481.0 1036.5,481.0 C1000.7,481.0 964.8,481.0 930.9,481.0 C897.0,481.0 865.0,481.0 801.0,320.0"/>
-<rect class="fa-lbg" x="1016.0" y="470.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="484.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,617.0 C435.0,595.0 463.5,595.0 495.7,595.0 C527.8,595.0 563.7,595.0 599.5,595.0 C635.3,595.0 671.2,595.0 710.3,595.0 C749.5,595.0 792.0,595.0 877.0,463.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,617.0 C435.0,595.0 463.5,595.0 495.7,595.0 C527.8,595.0 563.7,595.0 599.5,595.0 C635.3,595.0 671.2,595.0 710.3,595.0 C749.5,595.0 792.0,595.0 877.0,463.0"/>
+<rect class="fa-lbg" x="579.0" y="584.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="598.0" text-anchor="middle">done</text>
 </g>
 <g class="fa-edge" data-i="14">
-<path class="fa-line" d="M801.0,323.0 C865.0,516.0 897.0,516.0 930.9,516.0 C964.8,516.0 1000.7,516.0 1036.5,516.0 C1072.3,516.0 1108.2,516.0 1136.8,516.0 C1165.5,516.0 1187.0,516.0 1230.0,597.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M801.0,323.0 C865.0,516.0 897.0,516.0 930.9,516.0 C964.8,516.0 1000.7,516.0 1036.5,516.0 C1072.3,516.0 1108.2,516.0 1136.8,516.0 C1165.5,516.0 1187.0,516.0 1230.0,597.0"/>
-<rect class="fa-lbg" x="929.0" y="505.0" width="215" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="519.0" text-anchor="middle">to-ui-d2-tutorial-input-dispa…</text>
+<path class="fa-line" d="M877.0,465.0 C792.0,630.0 749.5,630.0 710.3,630.0 C671.2,630.0 635.3,630.0 599.5,630.0 C563.7,630.0 527.8,630.0 495.7,630.0 C463.5,630.0 435.0,630.0 378.0,689.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,465.0 C792.0,630.0 749.5,630.0 710.3,630.0 C671.2,630.0 635.3,630.0 599.5,630.0 C563.7,630.0 527.8,630.0 495.7,630.0 C463.5,630.0 435.0,630.0 378.0,689.0"/>
+<rect class="fa-lbg" x="512.0" y="619.0" width="175" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="633.0" text-anchor="middle">to-ui-d2-tutorial-lesson</text>
 </g>
 <g class="fa-edge" data-i="15">
-<path class="fa-line" d="M1230.0,617.0 C1187.0,551.0 1165.5,551.0 1136.8,551.0 C1108.2,551.0 1072.3,551.0 1036.5,551.0 C1000.7,551.0 964.8,551.0 930.9,551.0 C897.0,551.0 865.0,551.0 801.0,326.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1230.0,617.0 C1187.0,551.0 1165.5,551.0 1136.8,551.0 C1108.2,551.0 1072.3,551.0 1036.5,551.0 C1000.7,551.0 964.8,551.0 930.9,551.0 C897.0,551.0 865.0,551.0 801.0,326.0"/>
-<rect class="fa-lbg" x="1016.0" y="540.0" width="41" height="20" rx="4"/>
-<text class="fa-ev" x="1036.5" y="554.0" text-anchor="middle">done</text>
+<path class="fa-line" d="M378.0,709.0 C435.0,665.0 463.5,665.0 495.7,665.0 C527.8,665.0 563.7,665.0 599.5,665.0 C635.3,665.0 671.2,665.0 710.3,665.0 C749.5,665.0 792.0,665.0 877.0,467.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,709.0 C435.0,665.0 463.5,665.0 495.7,665.0 C527.8,665.0 563.7,665.0 599.5,665.0 C635.3,665.0 671.2,665.0 710.3,665.0 C749.5,665.0 792.0,665.0 877.0,467.0"/>
+<rect class="fa-lbg" x="579.0" y="654.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="668.0" text-anchor="middle">done</text>
 </g>
-<circle class="fa-dot" cx="622" cy="258" r="6"/>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M877.0,469.0 C792.0,700.0 749.5,700.0 710.3,700.0 C671.2,700.0 635.3,700.0 599.5,700.0 C563.7,700.0 527.8,700.0 495.7,700.0 C463.5,700.0 435.0,700.0 378.0,781.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,469.0 C792.0,700.0 749.5,700.0 710.3,700.0 C671.2,700.0 635.3,700.0 599.5,700.0 C563.7,700.0 527.8,700.0 495.7,700.0 C463.5,700.0 435.0,700.0 378.0,781.0"/>
+<rect class="fa-lbg" x="495.5" y="689.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="703.0" text-anchor="middle">to-ui-d2-tutorial-main-dialog</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M378.0,801.0 C435.0,735.0 463.5,735.0 495.7,735.0 C527.8,735.0 563.7,735.0 599.5,735.0 C635.3,735.0 671.2,735.0 710.3,735.0 C749.5,735.0 792.0,735.0 877.0,471.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,801.0 C435.0,735.0 463.5,735.0 495.7,735.0 C527.8,735.0 563.7,735.0 599.5,735.0 C635.3,735.0 671.2,735.0 710.3,735.0 C749.5,735.0 792.0,735.0 877.0,471.0"/>
+<rect class="fa-lbg" x="579.0" y="724.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="738.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="18">
+<path class="fa-line" d="M877.0,473.0 C792.0,770.0 749.5,770.0 710.3,770.0 C671.2,770.0 635.3,770.0 599.5,770.0 C563.7,770.0 527.8,770.0 495.7,770.0 C463.5,770.0 435.0,770.0 378.0,873.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,473.0 C792.0,770.0 749.5,770.0 710.3,770.0 C671.2,770.0 635.3,770.0 599.5,770.0 C563.7,770.0 527.8,770.0 495.7,770.0 C463.5,770.0 435.0,770.0 378.0,873.0"/>
+<rect class="fa-lbg" x="495.5" y="759.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="773.0" text-anchor="middle">to-ui-d2-tutorial-office-step</text>
+</g>
+<g class="fa-edge" data-i="19">
+<path class="fa-line" d="M378.0,893.0 C435.0,805.0 463.5,805.0 495.7,805.0 C527.8,805.0 563.7,805.0 599.5,805.0 C635.3,805.0 671.2,805.0 710.3,805.0 C749.5,805.0 792.0,805.0 877.0,475.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,893.0 C435.0,805.0 463.5,805.0 495.7,805.0 C527.8,805.0 563.7,805.0 599.5,805.0 C635.3,805.0 671.2,805.0 710.3,805.0 C749.5,805.0 792.0,805.0 877.0,475.0"/>
+<rect class="fa-lbg" x="579.0" y="794.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="808.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="20">
+<path class="fa-line" d="M877.0,459.0 C792.0,525.0 749.5,525.0 705.6,525.0 C661.7,525.0 616.3,525.0 559.7,525.0 C503.0,525.0 435.0,525.0 378.0,525.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M877.0,459.0 C792.0,525.0 749.5,525.0 705.6,525.0 C661.7,525.0 616.3,525.0 559.7,525.0 C503.0,525.0 435.0,525.0 378.0,525.0"/>
+<rect class="fa-lbg" x="492.0" y="514.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="528.0" text-anchor="middle">to-ui-d2-tutorial-input-dispa…</text>
+</g>
+<g class="fa-edge" data-i="21">
+<path class="fa-line" d="M378.0,505.0 C435.0,490.0 463.5,490.0 495.7,490.0 C527.8,490.0 563.7,490.0 599.5,490.0 C635.3,490.0 671.2,490.0 710.3,490.0 C749.5,490.0 792.0,490.0 877.0,457.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,505.0 C435.0,490.0 463.5,490.0 495.7,490.0 C527.8,490.0 563.7,490.0 599.5,490.0 C635.3,490.0 671.2,490.0 710.3,490.0 C749.5,490.0 792.0,490.0 877.0,457.0"/>
+<rect class="fa-lbg" x="579.0" y="479.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="599.5" y="493.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="699" cy="301" r="6"/>
 <g class="fa-state fa-initial" data-id="idle">
-<rect x="674" y="285" width="127" height="44" rx="22"/>
-<text x="737.5" y="312" text-anchor="middle">View shown</text>
+<rect x="877" y="433" width="127" height="44" rx="22"/>
+<text x="940.5" y="460" text-anchor="middle">View shown</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-create-player-wizard" data-child="ui-d2-create-player-wizard">
-<rect x="1230" y="24" width="205" height="62" rx="31"/>
-<text x="1332.5" y="51" text-anchor="middle">Create player wizard</text>
-<text class="fa-child" x="1332.5" y="69" text-anchor="middle">▸ sub-machine</text>
+<rect x="173" y="24" width="205" height="62" rx="31"/>
+<text x="275.5" y="51" text-anchor="middle">Create player wizard</text>
+<text class="fa-child" x="275.5" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="ui-d2-hud-city-arms-button" data-child="ui-d2-hud-city-arms-button">
+<rect x="110" y="116" width="268" height="62" rx="31"/>
+<text x="244" y="143" text-anchor="middle">HUD city coat of arms button</text>
+<text class="fa-child" x="244" y="161" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-active-history-mission-dialog" data-child="ui-d2-active-history-mission-dialog">
-<rect x="1230" y="116" width="252" height="62" rx="31"/>
-<text x="1356" y="143" text-anchor="middle">History mission end dialog</text>
-<text class="fa-child" x="1356" y="161" text-anchor="middle">▸ sub-machine</text>
+<rect x="126" y="208" width="252" height="62" rx="31"/>
+<text x="252" y="235" text-anchor="middle">History mission end dialog</text>
+<text class="fa-child" x="252" y="253" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-server-browser" data-child="ui-d2-server-browser">
-<rect x="1230" y="208" width="189" height="62" rx="31"/>
-<text x="1324.5" y="235" text-anchor="middle">LAN server browser</text>
-<text class="fa-child" x="1324.5" y="253" text-anchor="middle">▸ sub-machine</text>
+<rect x="189" y="300" width="189" height="62" rx="31"/>
+<text x="283.5" y="327" text-anchor="middle">LAN server browser</text>
+<text class="fa-child" x="283.5" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="ui-d2-loading-screen" data-child="ui-d2-loading-screen">
+<rect x="1260" y="427" width="197" height="62" rx="31"/>
+<text x="1358.5" y="454" text-anchor="middle">Loading screen form</text>
+<text class="fa-child" x="1358.5" y="472" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="ui-d2-mission-turn-end-dialogs" data-child="ui-d2-mission-turn-end-dialogs">
+<rect x="87" y="392" width="291" height="62" rx="31"/>
+<text x="232.5" y="419" text-anchor="middle">Mission turn end dialog routing</text>
+<text class="fa-child" x="232.5" y="437" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-new-game-city-entry" data-child="ui-d2-new-game-city-entry">
-<rect x="1230" y="300" width="315" height="62" rx="31"/>
-<text x="1387.5" y="327" text-anchor="middle">New game: city choice entry points</text>
-<text class="fa-child" x="1387.5" y="345" text-anchor="middle">▸ sub-machine</text>
+<rect x="63" y="576" width="315" height="62" rx="31"/>
+<text x="220.5" y="603" text-anchor="middle">New game: city choice entry points</text>
+<text class="fa-child" x="220.5" y="621" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-tutorial-lesson" data-child="ui-d2-tutorial-lesson">
-<rect x="1230" y="392" width="244" height="62" rx="31"/>
-<text x="1352" y="419" text-anchor="middle">Tutorial lesson sequencer</text>
-<text class="fa-child" x="1352" y="437" text-anchor="middle">▸ sub-machine</text>
+<rect x="134" y="668" width="244" height="62" rx="31"/>
+<text x="256" y="695" text-anchor="middle">Tutorial lesson sequencer</text>
+<text class="fa-child" x="256" y="713" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-tutorial-main-dialog" data-child="ui-d2-tutorial-main-dialog">
-<rect x="24" y="286" width="354" height="62" rx="31"/>
-<text x="201" y="313" text-anchor="middle">Tutorial main dialog: open and wait for</text>
-<text class="fa-child" x="201" y="331" text-anchor="middle">▸ sub-machine</text>
+<rect x="24" y="760" width="354" height="62" rx="31"/>
+<text x="201" y="787" text-anchor="middle">Tutorial main dialog: open and wait for</text>
+<text class="fa-child" x="201" y="805" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-tutorial-office-step" data-child="ui-d2-tutorial-office-step">
-<rect x="1230" y="484" width="205" height="62" rx="31"/>
-<text x="1332.5" y="511" text-anchor="middle">Tutorial office step</text>
-<text class="fa-child" x="1332.5" y="529" text-anchor="middle">▸ sub-machine</text>
+<rect x="173" y="852" width="205" height="62" rx="31"/>
+<text x="275.5" y="879" text-anchor="middle">Tutorial office step</text>
+<text class="fa-child" x="275.5" y="897" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="ui-d2-tutorial-input-dispatch" data-child="ui-d2-tutorial-input-dispatch">
-<rect x="1230" y="576" width="268" height="62" rx="31"/>
-<text x="1364" y="603" text-anchor="middle">Tutorial step input dispatch</text>
-<text class="fa-child" x="1364" y="621" text-anchor="middle">▸ sub-machine</text>
+<rect x="110" y="484" width="268" height="62" rx="31"/>
+<text x="244" y="511" text-anchor="middle">Tutorial step input dispatch</text>
+<text class="fa-child" x="244" y="529" text-anchor="middle">▸ sub-machine</text>
 </g>
 </g></svg>

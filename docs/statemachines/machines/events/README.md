@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-21 machines, 143 states, 298 transitions. 45 of 45 candidates ruled on.
+21 machines, 143 states, 298 transitions. 130 of 130 source files ruled on.
 
 ## Hierarchy
 
@@ -37,7 +37,7 @@ Generated. Do not edit.
 | [Chronicle command line](history-command-dispatch.md) | dispatcher | 3 | 30 | 59 | native | The third label of a chronicle entry is a command line with space separated words. hst_ParseCommandline_2nd_Pass looks each word up in a table of 27 command names and calls the handler, which changes the town: fires, sieges, taxes, laws, punishments. Commands may name a person slot of the group that the entry text filled before. |
 | [Chronicle date label](history-date-parse.md) | sequence | 4 | 5 | 10 | source | hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter. |
 | [Chronicle demand change](history-demand-command.md) | dispatcher | 4 | 4 | 13 | source | The command NACHFRAGE-PLUS_WAFFEN_20 raises or lowers the demand for one class of goods in the active town. Every traded object of that class gets a new price, the given percentage above or below its base price. |
-| [Chronicle execution](history-execution-command.md) | sequence | 4 | 4 | 4 | source | The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the date 0x18 time units ahead. |
+| [Chronicle execution](history-execution-command.md) | sequence | 4 | 4 | 4 | source | The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the next day. |
 | [Chronicle gain or loss of a person](history-signed-person-command.md) | sequence | 4 | 4 | 4 | source | The commands VERMOEGEN (here: the cash a person holds) and ANSEHEN_BEI_AMTSTRAEGERN (reputation with office holders) give something to the person in the named slot or take it away. Both read -PLUS_<n> or -MINUS_<n>. |
 | [Chronicle law change](history-law-command.md) | dispatcher | 4 | 3 | 4 | source | The commands GESETZ and GESETZ_REL change one of two town laws: RECHTSPRECHUNG_HAERTE (severity of justice, law 0) or AEMTEREINKOMMEN (income of offices, law 0xf). GESETZ sets a value; GESETZ_REL was meant to add to or subtract from the current one. |
 | [Chronicle text placeholder](history-context-dispatch.md) | dispatcher | 3 | 19 | 49 | native | Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseContext picks a fitting person, building or amount from the running game and writes its name into the text. A group remembers up to eight picks so that later placeholders and the command line mean the same person. |

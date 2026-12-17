@@ -96,4 +96,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Line 135 reads the weapon record without the null check of line 74, so a fighter without any weapon record would crash the game; whether that can happen is unknown.
+- Line 135 reads the weapon record without the null check of line 74. That cannot crash: gm_GetEquippedCombatGear falls back to gm_LookupWeaponSpec(0), and the static weapon table gm_WeaponSpecs (GOLDTL 0x68b400, ten 0x5c byte entries, written by no code) holds id 0 as its last entry (0x68b734, animation kampf/schlagen1, bare fists). The null branches at lines 74 and 104 are therefore dead code.

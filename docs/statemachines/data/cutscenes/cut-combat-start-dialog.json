@@ -1,11 +1,11 @@
 {
   "id": "cut-combat-start-dialog",
-  "title": "Combat start dialog and ransom offer",
+  "title": "Combat start dialog and escape offer",
   "level": 3,
   "parent": "cut-combat-cutscene",
   "subsystem": "cutscenes",
   "kind": "fsm",
-  "summary": "The form cutscenes\\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then hand over 10, 50 or 90 percent of the goods instead of fighting; the aggressor accepts by a dice roll. A computer victim decides by dice.",
+  "summary": "The form cutscenes\\combat_start shown before a fight. A human aggressor confirms or calls off the attack. In a cart raid the victim may then leave 10, 50 or 90 percent of the goods behind to escape instead of fighting; a dice roll decides whether the escape works. A computer victim decides by dice.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatStartDialog.c",
@@ -58,7 +58,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Field +0x110 of the cutscene. Dialog texts treat it as whether the carts are guarded; a computer victim fights when a 0..4 roll is not above it.",
+      "doc": "Field +0x110 of the cutscene: nonzero when the carts travel with an escort. The aggressor reads 0x1134 \"an escort!\" or 0x1135 \"no escort to be seen\", the victim 0x113e (escort goes for his weapons) or 0x113f (no escort). A computer victim fights when a 0..4 roll is not above it.",
       "min": 0,
       "max": 4
     },
@@ -85,7 +85,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "gm_RandomMod(90). The offer is accepted when roll + 10 is not above the offered percent.",
+      "doc": "gm_RandomMod(90). The escape works when roll + 10 is not above the offered percent.",
       "min": 0,
       "max": 89
     },
@@ -94,13 +94,13 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "Percent of the cart goods offered as ransom.",
+      "doc": "Percent of the cart goods left behind to escape.",
       "min": 0,
       "max": 90,
       "values": {
-        "10": "smallest offer",
-        "50": "half",
-        "90": "nearly all"
+        "10": "a few goods",
+        "50": "some goods",
+        "90": "a lot of goods"
       }
     },
     {
@@ -146,23 +146,23 @@
     },
     {
       "id": "pay10",
-      "label": "offer 10 percent",
-      "doc": "The victim clicks the first ransom line."
+      "label": "leave a few goods",
+      "doc": "The victim clicks the first line of text 0x1141, \"Leave a few goods to the value of %T\"."
     },
     {
       "id": "pay50",
-      "label": "offer 50 percent",
-      "doc": "The victim clicks the second ransom line."
+      "label": "leave some goods",
+      "doc": "The victim clicks the second line, \"Leave some goods to the value of %T\"."
     },
     {
       "id": "pay90",
-      "label": "offer the third amount",
-      "doc": "The victim clicks the third ransom line."
+      "label": "leave a lot of goods",
+      "doc": "The victim clicks the third line, \"Leave a lot of goods to the value of %T\"."
     },
     {
       "id": "fight",
       "label": "refuse to pay",
-      "doc": "The victim clicks the fight line (hidden when there are no escorts)."
+      "doc": "The victim clicks the fourth line of text 0x1141, the fight choice (hidden when there are no escorts)."
     },
     {
       "id": "right-click",
@@ -181,18 +181,18 @@
     {
       "id": "confirm",
       "label": "Aggressor confirms",
-      "doc": "The human aggressor reads what is attacked (cart count, guard hint and skill estimate for a raid, building and owner otherwise) and party one's fighters are drawn."
+      "doc": "The human aggressor reads what is attacked and answers Yes or No: a cart raid shows 0x112e \"A transport rumbles past...\" with the cart count, escort hint and escort training, then 0x1133 \"Do you want to try to take away goods?\"; a building attack shows 0x1138/0x113a \"On the attack!\"; an ambush shows 0x113b/0x113c, a meeting with the rival's robbers at the town gates. Party one's fighters are drawn."
     },
     {
       "id": "route",
       "label": "Who answers",
-      "doc": "Decides whether a ransom offer follows.",
+      "doc": "Decides whether the victim gets an escape choice.",
       "kind": "choice"
     },
     {
       "id": "ransom",
-      "label": "Victim's ransom page",
-      "doc": "The human victim sees the cart goods and three amounts computed as 10, 50 and 80 percent of their seasonal value, plus a fight line."
+      "label": "Victim's escape page",
+      "doc": "The human victim reads 0x113d \"Your transport is under attack!\", sees the cart goods and picks from 0x1141 \"What do you want to do?\": leave goods worth 10, 50 or 80 percent of their seasonal value behind, or fight."
     },
     {
       "id": "ai-victim",
@@ -202,8 +202,8 @@
     },
     {
       "id": "roll",
-      "label": "Aggressor weighs the offer",
-      "doc": "The dice decide whether the offer is enough.",
+      "label": "Escape roll",
+      "doc": "The dice decide whether the lightened carts get away.",
       "kind": "choice"
     },
     {
@@ -220,8 +220,8 @@
     },
     {
       "id": "bought-off",
-      "label": "Bought off",
-      "doc": "Goods changed hands and nobody fights.",
+      "label": "Escaped",
+      "doc": "The carts got away; the dropped goods go to the aggressor and nobody fights.",
       "kind": "final"
     }
   ],
@@ -273,7 +273,7 @@
         "gm_GetSeasonPrice"
       ],
       "src": "cut_RunCombatStartDialog.c:167",
-      "doc": "A raided human cart owner may bargain."
+      "doc": "A raided human cart owner may try to escape."
     },
     {
       "from": "route",
@@ -289,7 +289,7 @@
         "d2_DestroyForm"
       ],
       "src": "cut_RunCombatStartDialog.c:355",
-      "doc": "Building attacks and ambushes have no bargaining."
+      "doc": "Building attacks and ambushes have no escape choice."
     },
     {
       "from": "ransom",
@@ -299,7 +299,7 @@
         "offer = 10"
       ],
       "src": "cut_RunCombatStartDialog.c:275",
-      "doc": "The victim offers a tenth."
+      "doc": "The victim drops a tenth of the goods."
     },
     {
       "from": "ransom",
@@ -309,7 +309,7 @@
         "offer = 50"
       ],
       "src": "cut_RunCombatStartDialog.c:278",
-      "doc": "The victim offers half."
+      "doc": "The victim drops half of the goods."
     },
     {
       "from": "ransom",
@@ -319,7 +319,7 @@
         "offer = 90"
       ],
       "src": "cut_RunCombatStartDialog.c:281",
-      "doc": "The victim offers the largest amount. The page shows 80 percent, the code hands over 90."
+      "doc": "The victim drops the largest share. The page shows 80 percent, the code hands over 90."
     },
     {
       "from": "ransom",
@@ -350,7 +350,7 @@
         "offer = 10"
       ],
       "src": "cut_RunCombatStartDialog.c:327",
-      "doc": "No escorts, or the 0..4 roll is above the escort level: offer 10 percent."
+      "doc": "No escorts, or the 0..4 roll is above the escort level: drop 10 percent."
     },
     {
       "from": "ai-victim",
@@ -360,7 +360,7 @@
         "offer = 90"
       ],
       "src": "cut_RunCombatStartDialog.c:330",
-      "doc": "Same test, roll 1: offer 90 percent."
+      "doc": "Same test, roll 1: drop 90 percent."
     },
     {
       "from": "ai-victim",
@@ -370,7 +370,7 @@
         "offer = 50"
       ],
       "src": "cut_RunCombatStartDialog.c:333",
-      "doc": "Same test, roll 2 or 3: offer 50 percent."
+      "doc": "Same test, roll 2 or 3: drop 50 percent."
     },
     {
       "from": "ai-victim",
@@ -395,7 +395,7 @@
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatStartDialog.c:283",
-      "doc": "Accepted. The carts are plundered at the offered share and a human victim reads message 0x1142."
+      "doc": "The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 \"The escape is successful!\"."
     },
     {
       "from": "roll",
@@ -408,15 +408,15 @@
         "d2_ShowMessageBox"
       ],
       "src": "cut_RunCombatStartDialog.c:298",
-      "doc": "Refused. A human victim reads message 0x1143; for a computer victim the amount is set to -1."
+      "doc": "The escape fails and the fight follows. A human victim reads 0x1143 \"The load is too heavy!\"; for a computer victim the amount is set to -1."
     }
   ],
   "notes": [
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
-    "The ransom page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:242) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.",
-    "After a right click on the ransom page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round. The state name bought_off is kept only for the return value.",
+    "The escape page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:242) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.",
+    "After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round. The state name bought_off is kept only for the return value.",
     "The return value is ignored by cut_RunCombatCutscene; only cut_CombatResolved and cut_PlunderedAmount are read.",
-    "Text ids 0x112e to 0x1143 were not read from the string table; meanings come from their arguments.",
+    "Texts 0x112e to 0x1143 were read from the game's text data (Text_K_Kampf, keys _K_B1_EVENT_* for the aggressor and _K_B2A_* for the victim). The victim's choices are worded as leaving goods behind to escape, not as a ransom; 0x1131 and 0x113e name the escort training from 0x1128..0x112c (very poorly .. excellently).",
     "GOLD uses button action 0 for accept, GOLDTL and GOLDDETL use 2."
   ]
 }

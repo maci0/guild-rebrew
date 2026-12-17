@@ -30,7 +30,7 @@
       "init": 4,
       "min": 0,
       "max": 255,
-      "doc": "Value written by code outside this function."
+      "doc": "Value written by code outside this function: 4 when a Poison Dagger hit lands (GOLD 0x004d38d9)."
     }
   ],
   "events": [
@@ -42,7 +42,7 @@
     {
       "id": "set",
       "label": "counter written elsewhere",
-      "doc": "The writer of the start value was not found."
+      "doc": "Byte +8 is written outside this function; a Poison Dagger hit writes 4 (GOLD 0x004d38d9)."
     }
   ],
   "initial": "v100",
@@ -208,7 +208,7 @@
   ],
   "notes": [
     "The request amount is (rand(spec[6] - spec[5]) + spec[5]) * float at +0x1c of the character * the constant at 0x005ece60, with spec = gm_LookupWeaponSpec(0x16e). The third argument is the new counter value.",
-    "What the counter stands for is not named in the code. Weapon spec 0x16e and the lifespan request suggest a damage over time effect; this reading is unverified.",
-    "The writer of the start value was not found; the set event takes any value from the set_value input."
+    "The counter is the poison countdown: weapon spec 0x16e is the Poison Dagger (A_Obj.dat Giftdolch, text 0xc84 \"Poison Dagger\"), the hit sets the byte to 4 and each step requests a lifespan reduction.",
+    "The start value 4 is written when a Poison Dagger (object 0x16e, A_Obj.dat Giftdolch) hit lands: GOLD 0x004d38d9 stores 4 at byte +8 of the hit character right after cmp [esi], 0x16e and pushes text 0x1188 \"%1s %1N1 is poisoned!\" (Text_K_Kampf.res). The GOLD function has no functions.tsv row; its GOLDTL counterpart is gm_ResolveDuelHit (0x004d4950, RELOC, gm_ResolveDuelHit.c:145). No other writer of value 4 was found; the set event keeps any value for the other cases."
   ]
 }

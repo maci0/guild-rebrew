@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(who) is nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(who) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `season_ok` | input | bool | 1 |  | gm_GetSeason is 2, or gm_AllEntitiesControllable is set. |
 | `running` | input | bool | 0 |  | A Handlung of type 0x8f already exists for this building. |
 | `helper_selected` | input | bool | 1 |  | An entity slot has its selected flag set (chosen on the player bar). |

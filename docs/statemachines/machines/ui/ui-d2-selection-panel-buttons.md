@@ -92,8 +92,8 @@ stateDiagram-v2
 | `proto_special` | input | bool | 0 |  | First byte of the selected building's Gebaeude prototype is 0x10 or 0x1e. |
 | `tut_400` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x400) == 1. |
 | `tut_80` | input | bool | 1 |  | d2_TutorialAllowsFlag(0x80) == 1. |
-| `q_2a` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x2a) found an entry. |
-| `q_116` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x116) found an entry. |
+| `q_2a` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x2a) found an entry: the selected building holds a goods store object of type 0x2a. |
+| `q_116` | input | bool | 0 |  | gm_QueryEntities(selected+0x5d, 2, 6, 0, 0x116) found an entry: the selected building holds a storage room (Lagerraum) object of type 0x116. |
 | `inv_enabled` | output | bool | 1 |  | Enabled state of d2_InfoPanelInventoryBtnId. |
 
 ## Sources
@@ -108,5 +108,5 @@ stateDiagram-v2
 - flag10 stands for one value per branch. Natively the top button path computes the flags for the visited building, the interior building (or its Objekt record when sv_SelectedBuilding is set) or the selected building, and recomputes them for the selected building before the category test at 0x0052f97d.
 - With no visited, interior or selected building the top button does nothing (0x0052f8d5).
 - The inventory handler stores gm_GetEntityUiFlags of the selected building in d2_SelectedEntityUiFlags (0x7746d8) before opening the panel.
-- The meaning of the query filters 0x2a and 0x116 was not traced.
+- The query options are 6 (search child containers too) and 0 with an object type id (gm_QueryEntities.c, RELOC). 0x2a and 0x116 are the two kinds of goods store object in a building: gm_CollectBuildingStock (0x0050cce0, RELOC) reads the stock from the 0x2a object, else from the 0x116 object, and for 0x116 lists every good. he_RunRaubzug.c:283 and 357 show the text "Leider besitzt Ihr keinen Lagerraum" (no storage room) when the raider's home has no 0x116 object. So the inventory button is enabled only for a building with a goods store.
 - After any handler the function continues with d2_UpdateSelectionPanel and the snapshot compare of ui-d2-selection-info-panel.

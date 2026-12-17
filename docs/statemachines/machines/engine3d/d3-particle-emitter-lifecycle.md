@@ -73,7 +73,7 @@ stateDiagram-v2
 | `create` | d3_CreateParticleEmitter | Game code creates a particle effect from a settings block. |
 | `update` | update callback with a new tick | The effect's per-frame update, called with the current game tick. |
 | `particle-expired` | a particle passed its lifetime | See d3-emitter-particle-life. |
-| `retrigger` | trigger bit set again | Bit 0x02 of +0xd5 set by code not covered by this machine. |
+| `retrigger` | trigger bit set again | Bit 0x02 of +0xd5 set by the script command TriggerEmitter (GOLDTL 0x004107b0), registered in evt_RegisterSceneCommands. |
 
 ## Variables
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 | `mode` | input | int | 0 | 0 = directed (d3_UpdateDirectedEmitter), 1 = drift (d3_UpdateDriftEmitter), 2 = stepped (d3_StepParticleEmitter), 3 = unknown | emitterSettings[0]. |
 | `alloc_ok` | input | bool | 1 |  | d3_CreateParticleSystem returned a system. |
 | `finite` | input | bool | 1 |  | Bit 0x01 of +0xd5 in the copied settings. |
-| `gated` | input | bool | 0 |  | Bit 0x80 of +0xd4: spawn only while the trigger bit is set, and limit = capacity * fraction (+0xb0). |
+| `gated` | input | bool | 0 |  | Bit 0x80 of +0xd4: spawn only while the trigger bit is set, and limit = count (+0xd8) * capacity fraction (+0xb4, fmul at 0x00452cda and 0x004534d1); +0xb0 is the position limit on z. |
 | `limit` | input | int | 4 | 1.. | Spawn limit of one update. |
 | `trigger` | internal | bool | 0 |  | Bit 0x02 of +0xd5. Cleared at the end of every update. |
 | `prewarm` | internal | bool | 0 |  | Bit 0x20 of +0xd4. Cleared at the end of the first update. |
@@ -108,4 +108,4 @@ stateDiagram-v2
 - The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.
 - d3_UpdateDriftEmitter (d3_particle_emitters.c:314) has the same flag handling as the directed variant (lines 331, 367, 586 to 596). It differs only in spawn geometry.
 - d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.
-- Not verified: who sets the trigger bit after creation and who destroys the system after a 0 return.
+- TriggerEmitter (GOLDTL 0x004107b0, RELOC) sets the trigger bit for scripts after checking the handle with m_is_tracked. The update callback is the +0x310 callback of the particle system, so a 0 return makes d3_UpdateAndRenderEffect free the system itself (call at 0x00452ba5, see d3-particle-effect-lifecycle).

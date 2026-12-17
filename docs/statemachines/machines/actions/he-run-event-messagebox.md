@@ -41,13 +41,13 @@ stateDiagram-v2
     s3 --> s2: [button == -1 && !modal]
     s3 --> s2: [button == 2 && f_qj && !bld_found]
     s3 --> s6: [button == 2]
-    s3 --> s6: [button == 1 || modal]
+    s3 --> s6: [button == 1 || modal || (button != -1 && modal_…]
     s3 --> s2
     s4 --> s5: [!prompt_active && !modal]
     s4 --> s5: [button == -1 && !modal]
     s4 --> s5: [button == 2 && f_qj && !bld_found]
     s4 --> s6: [button == 2]
-    s4 --> s6: [button == 1 || modal]
+    s4 --> s6: [button == 1 || modal || (button != -1 && modal_…]
     s4 --> s5
     s5 --> s5: step [!local]
     s5 --> s6: step
@@ -87,13 +87,13 @@ stateDiagram-v2
 | 13 | Answer check (state 1) | automatic | `button == -1 && !modal` | 1 Wait for answer | The player has not pressed a button yet. The box stays open. |  |  | `0x0055fa49` |
 | 14 | Answer check (state 1) | automatic | `button == 2 && f_qj && !bld_found` | 1 Wait for answer | Quickjump building not found: return without closing. |  |  | `0x0055fbec` |
 | 15 | Answer check (state 1) | automatic | `button == 2` | Freed | Button 2. A quickjump box enters the building +0xb0 at object +0xb4. A cutscene box sets cutscene field +4 to 1. Stops the voice, closes and frees. | `result = 2` | `d2_EnterBuildingObjekt` `sb_StopVoice` `io_ClearInputState` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fc9d` |
-| 16 | Answer check (state 1) | automatic | `button == 1 \|\| modal` | Freed | Button 1 or a modal UI action on this popup: a cutscene box leaves the cutscene as in the timeout path, the voice stops, the popup closes, d2_UiActionModalActive is cleared. | `result = 1` | `cut_RemoveParticipant` `cm_RequestRemoveCutsceneParticipant` `sb_StopVoice` `io_ClearInputState` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fb7a` |
+| 16 | Answer check (state 1) | automatic | `button == 1 \|\| modal \|\| (button != -1 && modal_any)` | Freed | Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup: a cutscene box leaves the cutscene as in the timeout path, the voice stops, the popup closes, d2_UiActionModalActive is cleared. | `result = 1` | `cut_RemoveParticipant` `cm_RequestRemoveCutsceneParticipant` `sb_StopVoice` `io_ClearInputState` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fb7a` |
 | 17 | Answer check (state 1) | automatic |  | 1 Wait for answer | Any other button value: only d2_UiActionModalActive is cleared. |  |  | `0x0055fb82` |
 | 18 | Answer check (state -1) | automatic | `!prompt_active && !modal` | -1 / -2 End requested | The popup does not have the input focus. The record stays marked as ended and is cleaned up on the next call. |  |  | `0x0055fa2f` |
 | 19 | Answer check (state -1) | automatic | `button == -1 && !modal` | -1 / -2 End requested | No button pressed. The record stays marked as ended and is cleaned up on the next call. |  |  | `0x0055fa49` |
 | 20 | Answer check (state -1) | automatic | `button == 2 && f_qj && !bld_found` | -1 / -2 End requested | Quickjump building not found: return without closing. |  |  | `0x0055fbec` |
 | 21 | Answer check (state -1) | automatic | `button == 2` | Freed | Button 2. A quickjump box enters the building +0xb0 at object +0xb4. A cutscene box sets cutscene field +4 to 1. Stops the voice, closes and frees. | `result = 2` | `d2_EnterBuildingObjekt` `sb_StopVoice` `io_ClearInputState` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fc9d` |
-| 22 | Answer check (state -1) | automatic | `button == 1 \|\| modal` | Freed | Button 1 or a modal UI action on this popup: a cutscene box leaves the cutscene as in the timeout path, the voice stops, the popup closes, d2_UiActionModalActive is cleared. | `result = 1` | `cut_RemoveParticipant` `cm_RequestRemoveCutsceneParticipant` `sb_StopVoice` `io_ClearInputState` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fb7a` |
+| 22 | Answer check (state -1) | automatic | `button == 1 \|\| modal \|\| (button != -1 && modal_any)` | Freed | Button 1, a modal UI action on this popup, or any other button value while a modal UI action is active on any popup: a cutscene box leaves the cutscene as in the timeout path, the voice stops, the popup closes, d2_UiActionModalActive is cleared. | `result = 1` | `cut_RemoveParticipant` `cm_RequestRemoveCutsceneParticipant` `sb_StopVoice` `io_ClearInputState` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fb7a` |
 | 23 | Answer check (state -1) | automatic |  | -1 / -2 End requested | Any other button value: only d2_UiActionModalActive is cleared. |  |  | `0x0055fb82` |
 | 24 | -1 / -2 End requested | step | `!local` | -1 / -2 End requested | Not the local player's message or the world view is not active: the cleanup waits. |  |  | `0x0055f5db` |
 | 25 | -1 / -2 End requested | step |  | Freed | Stops the queued voice (bit 0x10 and +0xec nonzero), clears tb_TimerPaused for a help box, closes the popup and frees. |  | `sb_StopVoice` `d2_CloseActionPopup` `he_FreeAction` | `0x0055fc9e` |
@@ -122,6 +122,7 @@ stateDiagram-v2
 | `timeout` | input | bool | 0 |  | gm_CompareGameTime(now, +0x52) > 0. |
 | `prompt_active` | input | bool | 1 |  | he_ActivePromptActorId equals the popup's form id. |
 | `modal` | input | bool | 0 |  | d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup. |
+| `modal_any` | input | bool | 0 |  | d2_UiActionModalActive is set, whichever popup holds tp_d2_ActiveHudSlot. Tested alone for a button value other than -1, 1 and 2 (0x0055fa67). |
 | `button` | input | int | -1 | 1 = close, 2 = confirm or jump, -1 = none | d2_DialogButtonAction. |
 | `bld_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch finds the quickjump building. |
 | `result` | output | int | 0 | 0 = open or cancelled, 1 = closed, 2 = confirmed, 3 = timed out | How the box ended. |
@@ -137,6 +138,6 @@ stateDiagram-v2
 
 - he_RunEventMessagebox is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x0055f5c0 (jump table at 0x0055fcb8, index action_state + 2: -2 and -1 share 0x0055fc62, 0 is 0x0055f606, 1 is 0x0055f915). The C body in he_event_messagebox.c shows the same control flow.
 - The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.
-- The modal input merges two native tests. At 0x0055fa67 only the flag d2_UiActionModalActive is tested, without the slot comparison, so an unknown button value with the flag set for another popup also closes this box.
+- Two modal tests exist in the native code and in he_event_messagebox.c:205-235, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.
 - In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).
 - he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers.c:122.

@@ -80,12 +80,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_ShowGraphicsOptions` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005e2b60` | [`d2_ShowGraphicsOptions.c`](../../../../src/Develop/Units/d2.v1/d2_ShowGraphicsOptions.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- The C body in the repository has no handler for the third button; the native GOLDTL code at 0x005e3011 to 0x005e303e does. GOLD (0x005d6120, 1454 bytes, status RELOC) creates only two buttons according to the C body.
-
 ## Notes
 
 - Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.

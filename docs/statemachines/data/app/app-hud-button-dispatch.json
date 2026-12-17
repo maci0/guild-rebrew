@@ -100,8 +100,8 @@
     },
     {
       "id": "banner",
-      "label": "Status banner g_14a5544",
-      "doc": "A short status line tells the player that this is not available. The text is g_14a5544; its wording is in the text file, not in the code."
+      "label": "Status banner 0x89 'You are about to die...'",
+      "doc": "A short status line tells the player that the character is dying, and no dialog opens. g_14a5544 is txt_TextEntries[0x89], 'You are about to die...' in the game's text data (key _ABOUT_TO_DIE)."
     }
   ],
   "transitions": [
@@ -190,7 +190,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "The message filter button is not in the dead-player list, so it does nothing.",
+      "doc": "The player's character is dead or dying (byte +8 is 0) and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing.",
       "src": "main_RunFrameLoop.c:564"
     },
     {

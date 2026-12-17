@@ -113,12 +113,12 @@
   {
     "file": "src/Develop/Units/d3/d3_BlendMeshVertices.c",
     "verdict": "stateless",
-    "reason": "Per-vertex blending of animation frames into the render vertices; numeric loops, the only branches select vertex formats. SIZE_MISMATCH, not natively reviewed."
+    "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3_SelectBaseMorphSlot and d3_CalcMorphFrameWeights."
   },
   {
     "file": "src/Develop/Units/d3/d3_BuildFloorBlendWeights.c",
     "verdict": "stateless",
-    "reason": "GOLD helper that computes blend weights for floor texture layers; arithmetic only. SIZE_MISMATCH, not natively reviewed."
+    "reason": "GOLD helper that computes a fixed-point blend ramp for floor texture layers; arithmetic only. Native GOLD 0x0043f080 checked: no global access and no calls."
   },
   {
     "file": "src/Develop/Units/d3/d3_BuildFloorTileTextures.c",
@@ -159,7 +159,7 @@
   {
     "file": "src/Develop/Units/d3/d3_CollectObjectScreenCorners.c",
     "verdict": "stateless",
-    "reason": "Projects an object's bounding box corners to screen coordinates; geometry only. SIZE_MISMATCH, not natively reviewed."
+    "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_CreateFlightAnimation.c",
@@ -225,17 +225,17 @@
   {
     "file": "src/Develop/Units/d3/d3_GenerateEnvironmentTexCoords.c",
     "verdict": "stateless",
-    "reason": "GOLD: computes environment map texture coordinates from view space normals; arithmetic only. NEAR_MATCHING, not natively reviewed."
+    "reason": "GOLD: computes environment map texture coordinates from morph or static normals; arithmetic only. Native GOLD 0x00458e60 checked: no global writes, only constant reads."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetNextSceneNode.c",
     "verdict": "stateless",
-    "reason": "Iterator step: returns the next sibling with bit 1 of +0x210 set; no state besides the list position passed in."
+    "reason": "Iterator step: returns the next node; only when the node's +0x1f8 mode is 0 does it skip nodes whose bit 0 of +0x210 is clear. No state besides the list position passed in."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c",
     "verdict": "stateless",
-    "reason": "Returns the ground height under an object for shadow placement; the GOLD d3_RenderObjectShadowMap in the same file (SIZE_MISMATCH) is a rasterizing routine. Neither keeps a mode or status."
+    "reason": "d3_GetShadowPlaneHeight returns the ground height under an object. The GOLD d3_RenderObjectShadowMap in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_RenderSceneObject zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
   },
   {
     "file": "src/Develop/Units/d3/d3_HandleCameraLevelKey.c",
@@ -312,7 +312,7 @@
   {
     "file": "src/Develop/Units/d3/d3_MapImageToOctreePalette.c",
     "verdict": "stateless",
-    "reason": "Maps image pixels to palette indices through an octree; a pixel loop. SIZE_MISMATCH, not natively reviewed."
+    "reason": "Maps image pixels to palette indices through an octree, with optional serpentine dithering whose direction toggle is local to one call. Native GOLD 0x00420e70 checked: no global writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_MatchObjectTypeMask.c",
@@ -347,17 +347,17 @@
   {
     "file": "src/Develop/Units/d3/d3_QuantizeImagePixels.c",
     "verdict": "stateless",
-    "reason": "Colour quantization pixel loop. SIZE_MISMATCH, not natively reviewed."
+    "reason": "Colour quantization pixel loop, same algorithm as d3_MapImageToOctreePalette; the dithering direction toggle is local. Native GOLDTL 0x0041c470 checked: no global writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_RasterizeHeightRows.c",
     "verdict": "stateless",
-    "reason": "GOLD scanline fill of height values; numeric inner loop. SIZE_MISMATCH, not natively reviewed."
+    "reason": "GOLD scanline fill of height values. It advances the global edge accumulators (0xfc5334, 0xfc533c, 0xfc2de8 and the row pointers) that d3_SetupLeftEdgeStep and d3_SetupRightEdgeStep set for each triangle, so they restart with every triangle. Native GOLD 0x00459fa0 checked, same globals."
   },
   {
     "file": "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c",
     "verdict": "stateless",
-    "reason": "Sorts triangle vertices and fills height spans; numeric. SIZE_MISMATCH, not natively reviewed."
+    "reason": "Sorts the three vertices into the global raster vertex arrays, sets up the edges and calls d3_RasterizeTriangleSpans twice; those globals are per-triangle working registers. Native GOLDTL 0x00456080 checked."
   },
   {
     "file": "src/Develop/Units/d3/d3_RasterizeTriangleSpans.c",
@@ -377,7 +377,7 @@
   {
     "file": "src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c",
     "verdict": "stateless",
-    "reason": "GOLD floor helpers (texture layer rebuild, mipmap reload, patch load from a spec, chunk bounds, water batch). They build data in one pass; the floor texture mode they read is modelled in d3-floor-texture-mode. Four of the five functions are SIZE_MISMATCH and were not natively reviewed."
+    "reason": "GOLD floor helpers (texture layer rebuild, mipmap reload, patch load from a spec, chunk bounds, water batch). They build data in one pass; the floor texture mode they read is modelled in d3-floor-texture-mode. d3_PrepareFloorWaterBatch also adds to per-frame face and vertex counters and appends faces to the render queue (cursor 0xfc2dc8, count 0xfc2dcc), a queue and not a mode. Native GOLD 0x00442390, 0x00442ac0 and 0x004430c0 checked."
   },
   {
     "file": "src/Develop/Units/d3/d3_InitSceneLevel.c",

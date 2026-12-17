@@ -159,7 +159,7 @@
   ],
   "notes": [
     "The stored cursor is idx + 1 without a wrap, so it can be 0x100. The next call then reads record 0x100, one past the table, before the index wraps. The model masks the start index instead.",
-    "The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients. The server side twin sim_NextServiceBuilding (sim.c:653) keeps it in the last dword of the unnamed block g_gap_10035410 and has no row in functions.tsv.",
+    "The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:653) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.",
     "sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:635)."
   ]
 }

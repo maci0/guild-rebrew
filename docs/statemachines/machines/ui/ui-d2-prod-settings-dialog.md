@@ -97,7 +97,7 @@ stateDiagram-v2
 | `flag_index` | input | int | 0 | 0..3 | Index of the clicked flag check box. |
 | `flag_checked` | input | bool | 1 |  | d2_GetControlValue of the clicked check box is nonzero. |
 | `share_index` | input | int | 0 | 0..6 | Index of the share gauge or lock icon under the cursor. |
-| `flags` | output | int | 0 | 0..15 | production_config.flags, the word sent to actor+0x1b4 and building+0x99. |
+| `flags` | output | int | 0 | 0..15 | production_config.flags, the word sent to actor+0x1b4 and building+0x99 (see character-script-flag). |
 | `locks` | output | int | 0 | 0..127 | Bit n is the lock byte (+5) of share entry n in the production settings record. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
 | `budget_sent` | output | bool | 0 |  | The budget was written to building+0x39 and the difference added to actor+0x1b8. |

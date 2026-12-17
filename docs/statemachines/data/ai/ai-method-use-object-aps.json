@@ -405,7 +405,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:95",
+      "src": "ai_StartEducationObject.c:77",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -422,7 +422,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:95",
+      "src": "ai_StartEducationObject.c:83",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -434,7 +434,7 @@
         "effect_scale_x2 = 2"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:85",
+      "src": "ai_StartEducationObject.c:84",
       "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
     },
     {
@@ -446,7 +446,7 @@
         "effect_scale_x2 = -1"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:89",
+      "src": "ai_StartEducationObject.c:88",
       "doc": "The object backfired and a negative effect value is recorded for the desire update."
     },
     {

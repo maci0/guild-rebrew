@@ -456,7 +456,7 @@
         "io_FormatTextBuffer",
         "he_PostEntityMessage"
       ],
-      "doc": "The owner pays and the building is protected for 0x30 hours. Building bit 0x100 is set and the demand goes from the building owner to the collector's house. It is added to the round value of the home building (+0xbc) if set. The collector's house gets text 0x1a8d, voice _NACHRICHTEN_HS_84.",
+      "doc": "The owner pays and the building is protected for 0x30 hours. Building bit 0x100 is set and the demand goes from the building owner to the collector's house. It is added to the round value of the home building (+0xbc) if set. The collector's house gets text 0x1a8d, voice _NACHRICHTEN_HS_84. When the human owner agreed in the dialog, this is the second transfer of the same demand.",
       "src": "0x00553904"
     },
     {
@@ -573,7 +573,7 @@
   "notes": [
     "he_RunSchutzgeld is NEAR_MATCHING in GOLDTL and GOLDDETL (0x00539840). States, state writes and guards were confirmed in the GOLDTL disassembly (jump table at 0x00553c48 for states 1 to 4) and agree with the C body.",
     "The run handler never compares +0x52 with the game time. It only sets it, so the waits depend on the scheduler honoring +0x52; that scheduler is outside this slice part.",
-    "With answer 1 from the dialog, both he_RunSchutzgeldDialog (line 90) and state 3 (0x00553875) request the currency transfer and the bit change. Whether the second request has an effect was not checked.",
+    "With answer 1 from the dialog, both he_RunSchutzgeldDialog (line 90) and state 3 (0x00553875) request the currency transfer and the bit change. The second request has an effect: cm_ExTransferCurrency (RELOC, GOLDTL 0x004c7bb0) has no duplicate check and simply subtracts the amount from the payer (gm_SubObjectNoKill) and adds it to the receiver, so the owner pays the demand twice and the round value of the home building (+0xbc) grows twice (he_RunSchutzgeldDialog.c:97-99 and state 3 at 0x00553888-0x0055389e). The cm_SendSetHE(3) of the dialog carries f_b8 = 1 to the driving peer, which then runs state 3. Setting bit 0x100 twice changes nothing.",
     "If the dialog expires unanswered, f_b8 stays 2 and state 3 posts text 0x1a8f.",
     "The meaning of record flags 2 and 4 (+0x78) is not visible in these functions.",
     "he_InitSchutzgeld carries only a GOLDDETL ADDRESS annotation in its file; functions.tsv lists GOLD 0x0054b3c0, GOLDTL 0x00553420 and GOLDDETL 0x005397d0, all RELOC. he_RunSchutzgeld has no GOLD entry."

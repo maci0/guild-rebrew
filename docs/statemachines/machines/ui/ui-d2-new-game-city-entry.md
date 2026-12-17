@@ -38,7 +38,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Main menu |  | initial | The menu backdrop (resource 0x797) is shown. |  |
-| Player count dialog |  | normal | The player chooses how many players take part. |  |
+| Player count dialog |  | normal | The player chooses the number of players, 2 to 8, in Menu\CHOOSE_PLAYERCOUNT; the value is stored in gm_PlayerCount on accept. |  |
 | City choice (local session) |  | normal | The city map list is open for a local session. | [New game: choose city](ui-d2-choose-city-dialog.md) |
 | City choice (single player) |  | normal | The city map list is open for a single player game. gm_ClientModeFlags is 0 and the player count is 1. | [New game: choose city](ui-d2-choose-city-dialog.md) |
 | Game setup continues |  | final | A city is chosen. The caller goes on with the next setup step. |  |
@@ -82,4 +82,4 @@ stateDiagram-v2
 ## Notes
 
 - d2_StartLocalSessionSetup has no GOLD row in functions.tsv.
-- d2_ChoosePlayerCount was not read.
+- d2_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1.

@@ -248,6 +248,18 @@
       "from": "open",
       "to": "open",
       "event": "confirm",
+      "guard": "target_valid && !can_pay",
+      "src": "0x005bf8bc",
+      "calls": [
+        "gm_CheckEntityStock",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player cannot afford the price. gm_CheckEntityStock shows text 0x75 (\"You do not have sufficient %w!\") with the currency item and returns 0; nothing is sent and the dialog stays open."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
       "guard": "!target_valid",
       "actions": [
         "close_requested = 1"
@@ -287,7 +299,7 @@
   ],
   "notes": [
     "GOLDTL and GOLDDETL are NEAR_MATCHING. The GOLDTL listing of 0x005bf580 was read in full and has the same control flow as the C body.",
-    "A confirm press without enough money does nothing visible in this function: the confirm branch falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock may show its own message; that was not checked.",
-    "The float constants 0.33, 1.0 and 0.005 are taken from the C source. The native code loads them from 0x664188, 0x6628a0 and 0x664138."
+    "A confirm press without enough money falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock (0x00526010, RELOC) shows text 0x75 \"You do not have sufficient %w!\" for the currency item (byte 0x773d75) before it returns 0.",
+    "The float constants 0.33, 1.0 and 0.005 are the single precision values at 0x664188, 0x6628a0 and 0x664138 in the GOLDTL image, loaded at 0x005bf7e3, 0x005bf7ec, 0x005bf813 and 0x005bf82a."
   ]
 }

@@ -68,7 +68,7 @@
     {
       "id": "player-count",
       "label": "Player count dialog",
-      "doc": "The player chooses how many players take part."
+      "doc": "The player chooses the number of players, 2 to 8, in Menu\\CHOOSE_PLAYERCOUNT; the value is stored in gm_PlayerCount on accept."
     },
     {
       "id": "city-local",
@@ -190,6 +190,6 @@
   ],
   "notes": [
     "d2_StartLocalSessionSetup has no GOLD row in functions.tsv.",
-    "d2_ChoosePlayerCount was not read."
+    "d2_ChoosePlayerCount (GOLDTL 0x00539380, RELOC in all editions) loads form Menu\\CHOOSE_PLAYERCOUNT, sets a value control to the range 2..8 starting at the stored gm_PlayerCount (raised to 2 when lower), and runs its own loop with flags 0x24087. Button action 1 or a right click cancels and returns 0; the accept action (2, in GOLD 0) stores the control value in gm_PlayerCount and returns 1."
   ]
 }

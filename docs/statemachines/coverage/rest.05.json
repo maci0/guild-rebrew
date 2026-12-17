@@ -1,0 +1,1737 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyFeudEnded.c",
+    "verdict": "part-of",
+    "machine": "ai-entity-feud",
+    "reason": "Posts the feud-ended message (text 0x132f with random gendered phrasing) to a player-kind recipient (state 6 or 7) when ai_UpdateEntityFeud ends a feud."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyFeudEscalated.c",
+    "verdict": "part-of",
+    "machine": "ai-entity-feud",
+    "reason": "Formats the feud-escalation text 0x1343 with a random reason line and posts it to a player-kind recipient when ai_UpdateEntityFeud raises a feud."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof12.c",
+    "verdict": "part-of",
+    "machine": "action-hauch-des-verfalls",
+    "reason": "Posts the _NACHRICHTEN_FRIEDHOF_12 message (text 0x40a8 plus one of three random lines) for he_RunHauchDesVerfalls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof13.c",
+    "verdict": "part-of",
+    "machine": "action-hauch-des-verfalls",
+    "reason": "Posts the _NACHRICHTEN_FRIEDHOF_13 message (text 0x40ac plus one of three random lines) for he_RunHauchDesVerfalls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyLawChange.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Tells the local player (text 0x20c5) that another entity changed a law; called from gm_ApplyLawChange under the cm_ExSetLaw command."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyObjektMessage.c",
+    "verdict": "part-of",
+    "machine": "he-start-pamphlet",
+    "reason": "Posts text 0x20bd to the pamphlet target if it is a player-kind entity (state 6 or 7) when he_StartPamphlet starts the action."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyOfficeAction.c",
+    "verdict": "part-of",
+    "machine": "amt-office-assignment-apply",
+    "reason": "Posts text 0x20bb naming the setter to a player-kind recipient when amt_ApplyOfficeAssignment applies an office change."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyPlagueInfection.c",
+    "verdict": "part-of",
+    "machine": "action-plague-event",
+    "reason": "Picks one of two plague texts (0x20ca or 0x20cb) and picture KATASTROPHE_PEST_HS_0_3 or _4 and posts it to an infected player-kind entity for he_RunPlagueEvent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyPlotSlotPurchase.c",
+    "verdict": "part-of",
+    "machine": "cm-election-or-trade",
+    "reason": "Posts text 0x20bc (buyer, building, slot) to a player-kind recipient when cm_ClientExElectionOrTrade records a plot slot purchase."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c",
+    "verdict": "part-of",
+    "machine": "gs-straftat-record-state",
+    "reason": "Posts text 0x1747 to the record owner when a Straftat (crime) record is cleared or removed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyThemaPredigt.c",
+    "verdict": "part-of",
+    "machine": "action-predigt",
+    "reason": "Posts the sermon topic text 0x20c1 to the target and broadcasts text 0x20c2 to every other player-kind entity of the 768 slots, for he_RunPredigt."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PickNearestWirtshaus.c",
+    "verdict": "part-of",
+    "machine": "action-daily-routine",
+    "reason": "Scores each listed Wirtshaus (tavern) by distance and tech effect 9, returns the best one's id and its entity id, used by he_RunDailyRoutine and gm_SimulatePoliticians to send a person there."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PickNextSensenmannTarget.c",
+    "verdict": "part-of",
+    "machine": "evt-sensenmann",
+    "reason": "Create handler of event kind 120: stamps the game time, walks the 256 building cursor f_b8 by stride f_bc to the next building of a matching category, spawns the reaper there and sets the next wake 15 minutes later, freeing the event when nothing is found."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PickRandomTransporterDummy.c",
+    "verdict": "part-of",
+    "machine": "he-step-transport-entry",
+    "reason": "Collects the transporter dummy nodes of a building scene object (temporarily clearing its filter field when flag bit 0 is clear) and returns a random one as the cart's entry point."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PlaceSensenmannCamera.c",
+    "verdict": "part-of",
+    "machine": "evt-sensenmann",
+    "reason": "Aims the reaper's view node at the target building's view point and starts a 0x78 tick transform animation; returns 0 when either scene object lacks a view target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PostEntityMessage.c",
+    "verdict": "stateless",
+    "reason": "Builds a kind 0x11 code 9 entity message with value and flags for a person or building record (types 6 or 7), appends an optional second text with flag 0x10 and sends it through cm_SendRawEntityPacket; returns -1 for other records."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PostSimPersonal.c",
+    "verdict": "part-of",
+    "machine": "action-daily-routine",
+    "reason": "Sends a copy-entity request of kind 0x3a (the daily routine action, he_StartSimPersonal) for the local player; the game loop calls it each round on the host."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_PruneStammtischSeats.c",
+    "verdict": "part-of",
+    "machine": "cm-election-join-leave",
+    "reason": "Scans buildings of type 0x16 and, for each of the four Stammtisch seats whose occupant is missing, dead or in state 0xf, sends a 'leav' join/leave election request."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_QueueTradeWareCommand.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Maps the target object to a supermap cell, clears the unit slot's pending byte and sends an update of the cutscene entity slot with order 6 and the target name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterAction0xa2Handler.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers the create and run handlers of action kind 0xa2 (special offices)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterActionHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers create and run handlers for about 60 action kinds (0x02 to 0xa6), adds job metadata for some, and shuffles the rumor message order table."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterActionMeta.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Stores kind, job name and three parameters in the first free entry of the 48 entry he_ActionJobNames table, which he_FindActionMetaName reads later."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterAhmHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers the create and run handlers of the alchemy action kinds 0x95 to 0x98 and gives 0x95 and 0x96 the job name 'erforschen'."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterApEvent.c",
+    "verdict": "part-of",
+    "machine": "he-tick-ap-events",
+    "reason": "Fills the first empty of the 256 he_ApEvents slots with subject, AP change, money change and name and sets its lifetime to 2 rounds; reports an error when all are used."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterAssassinHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers the create and run handlers of action kinds 0x99 (assassin), 0x9a and 0x9b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterCoreActionHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers handlers for the core work actions (kinds 3, 4, 5, 8 to 0xe, 0x4c, 0x4d) and job metadata for Abbau, Produktion and Suchen."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterEventHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers create and run handlers for the event kinds 34 to 165 (elections, sermons, trials, duels, festivals, plague, reaper and others) plus job metadata for a few."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterFriedhofHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers the graveyard add-on action kinds 0x88 to 0x94 (Heimsuchung, Hauch des Verfalls, death pact, Grabpflege and others) and their job names."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RegisterZigeunerHandlers.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Registers the Zigeuner (gypsy) event kinds 0x9d to 0xa4 and job metadata for 0xa1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RemoveAction0x92Favor.c",
+    "verdict": "part-of",
+    "machine": "action-meisterpruefung",
+    "reason": "Finds the grave building of action 0x92, sends a set-grave-owner command and notifies the action owner of the storage transfer."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RemoveActionActor.c",
+    "verdict": "part-of",
+    "machine": "action-slot-assignment",
+    "reason": "Clears the matching entity id from the action's eight actor slots at +0x8c (sets it to -1)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ResolveAccidentOutcome.c",
+    "verdict": "part-of",
+    "machine": "action-plague-event",
+    "reason": "On zero health sends a kind 0x71 (death) action request and tells the player; below half health sends the person home with an 'Unfall' movement and ends its script; otherwise only posts the injury message."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RestartAction03b.c",
+    "verdict": "part-of",
+    "machine": "action-markt-supervisor",
+    "reason": "he_RestartMarktSupervisor frees any running action 0x3b and requests a new one for the local player at the current game time."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RestartAction0xa6.c",
+    "verdict": "part-of",
+    "machine": "action-route-supervisor",
+    "reason": "Frees any running action 0xa6 (trade cart route supervisor) and requests a new one for the local player at the current game time."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ReturnPoliticianFromJob.c",
+    "verdict": "part-of",
+    "machine": "action-politicians",
+    "reason": "Releases one politician job slot: returns 2 while the politician is still away before hour 22, otherwise cancels his actions, clears bit 0x40000000 at +0x1c8 and resets the slot to -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RewardRandomItemOrGold0a4.c",
+    "verdict": "part-of",
+    "machine": "he-update-event0a4",
+    "reason": "Picks a random offer good and either pays its season price in gold or gives the good, depending on the entity's free slots and stock level."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_RollTripletEventScores.c",
+    "verdict": "part-of",
+    "machine": "action-courtship",
+    "reason": "Shuffles 12 scores offset by half the suitor's role level and stores three of them at +0xbc with money values scaled by the two persons' wealth at +0xc0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SaveEvents.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Writes all used action slots of he_ActionSlots, the used he_EventDeals entries and the live he_ApEvents slots to the savegame stream."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ScheduleActionFromCurrentTime.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Gold-only create handler: sets the action's due time at +0x52 to the current game time plus 2 hours and clears +0x70, so the due-time pass runs it later."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ScheduleActionFromStartTime.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Gold-only create handler: sets the action's due time at +0x52 to its start time at +0x44 plus 2 hours."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SendCmdMessage.c",
+    "verdict": "stateless",
+    "reason": "Builds one kind 0x11 message packet with quickjump target from the given entity and text (plus optional picture name) and sends it; keeps nothing."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SendEvent096.c",
+    "verdict": "part-of",
+    "machine": "action-0x96-ahm-refine-recipe",
+    "reason": "Unless the building already runs an action, requests action 0x96 for the building owner with the chosen recipe and a random duration of 1000 to 2439."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SendZigeunerMsg9e.c",
+    "verdict": "part-of",
+    "machine": "action-zigeuner-event-dispatch",
+    "reason": "Requests Zigeuner event 0x9e for the target house (with the instigator or -1) and posts message _NACHRICHTEN_ZIGEUNER_01 or _02 to the target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SendZigeunerMsg9f.c",
+    "verdict": "part-of",
+    "machine": "action-zigeuner-event-dispatch",
+    "reason": "Requests Zigeuner event 0x9f for the target and posts message _NACHRICHTEN_ZIGEUNER_01 or _02 (text 0x41e3)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SetActionDeadlineToCurrentTime.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Gold-only handler that copies the current game time into the action's due time at +0x52, making it due at once."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SetActionSubject.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Sets the action's house slot and its owner entity id (or -1 for slot 0xffff), which later dispatch and ownership checks read."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SetEntityScriptFlag.c",
+    "verdict": "part-of",
+    "machine": "action-0x93-friedhof-worker-cycle",
+    "reason": "Ends the character's running script and copies bit 0 of flag into bit 0 of +0x1b4, the on-duty bit that action 0x93 and the worker handlers test; non-German builds skip building owners."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SetGfxInfoEnabledByKey.c",
+    "verdict": "part-of",
+    "machine": "action-event-gfx-marker",
+    "reason": "Shows or hides every one of the 64 event marker objects whose key matches."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ShowFriedhofMessage.c",
+    "verdict": "part-of",
+    "machine": "action-hauch-des-verfalls",
+    "reason": "Posts graveyard message 0x40af (_NACHRICHTEN_FRIEDHOF_00) naming the two involved persons and the home building, for he_RunHauchDesVerfalls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ShowZigeunerGroupMessage.c",
+    "verdict": "part-of",
+    "machine": "ai-run-blutrache",
+    "reason": "For one to three Blutrache (blood feud) partners, posts _NACHRICHTEN_ZIGEUNER_06 to each player-kind partner and a list message _NACHRICHTEN_ZIGEUNER_05 naming them to the sender."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ShowZigeunerMessage.c",
+    "verdict": "part-of",
+    "machine": "action-zigeuner-event-dispatch",
+    "reason": "Applies a random disease to the target and, if one was given, posts the Zigeuner curse message naming the illness."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ShutdownCoreActionHandlers.c",
+    "verdict": "stateless",
+    "reason": "Empty shutdown hook that returns 0 (GoldTL body is EXACT)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ShutdownEventSystem.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Frees all action records with he_FreeAllActions and then runs the three shutdown hooks, returning 1 if any fails."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SpawnSensenmann.c",
+    "verdict": "part-of",
+    "machine": "evt-sensenmann",
+    "reason": "Creates the Sensenmann model between the current and target buildings (or at the saved position after the first hop), stores node, position and rotation in the event record, sets f_c4 to 1 and starts the reaper animation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SpawnTimedPunkteEffect.c",
+    "verdict": "part-of",
+    "machine": "he-run-timed-effect-action",
+    "reason": "Starts the 'punkte_nm_2' particle effect over a building for 300 ticks."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SpawnTimedRauchEffect.c",
+    "verdict": "part-of",
+    "machine": "he-run-timed-effect-action",
+    "reason": "Starts the 'Rauch' (smoke) particle effect over a building for 300 ticks."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SumEventCostsForSubject.c",
+    "verdict": "part-of",
+    "machine": "he-tick-ap-events",
+    "reason": "Sums the money changes of all live he_ApEvents slots for one subject; gm_BeginPlayerTurn reads it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SumEventValuesForSubject.c",
+    "verdict": "part-of",
+    "machine": "he-tick-ap-events",
+    "reason": "Sums the AP changes of all live he_ApEvents slots for one subject; main_RundenBeginn reads it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_SwapZigeunerMoods.c",
+    "verdict": "part-of",
+    "machine": "action-zigeuner-event-dispatch",
+    "reason": "Finds the highest and lowest of the target's five mood levels at +0x80, swaps them with two modify-level requests and posts the Zigeuner message naming both."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_TriggerCathedralEvent.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "If the building of type 0xf has an owner and no action 0x22 exists for it yet, requests a kind 0x22 action record for that building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_TryDispatchNpcAction.c",
+    "verdict": "part-of",
+    "machine": "action-politicians",
+    "reason": "Under weather, hour (11 or later) and random limits, picks a nearby person and a target building, marks the person busy (bit 0x40000000 at +0x1c8), fills the politician job slot and requests the character spawn."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_TryTriggerAction0x9b.c",
+    "verdict": "part-of",
+    "machine": "action-assassin",
+    "reason": "Compares skills 2 and 3 of the house owner and the visitor with a random term; on refusal posts the Domizil refusal messages, otherwise posts the accept messages and requests action 0x9b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_UnloadTransportCargoAtStop.c",
+    "verdict": "part-of",
+    "machine": "he-run-transport",
+    "reason": "At the cart's current route stop, sells up to three listed wares from the cart into the market, Lager or building stock, at the season price unless the stop belongs to the cart owner, when the owner can pay."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_consolidated.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-scheduler",
+    "reason": "cut_InitCutsceneRegistry clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_handlung_a.c",
+    "verdict": "part-of",
+    "machine": "action-kredit",
+    "reason": "Lists up to nine running Kredit (loan) actions 0x23 by borrower or by lender building, for the loan dialogs."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_salon_scenes.c",
+    "verdict": "part-of",
+    "machine": "cut-execute-cutscene",
+    "reason": "he_RunSalonEvent is the handler of cutscene type 11 (salon): it shows the salon scene and exchanges data kind 0xa between the host and up to four guests; cut_SwitchEntityScene loads and selects a building or object interior scene and ends the black fade."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_IsCandidateUnlisted.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch",
+    "reason": "Returns 0 if the entity id already sits in one of the 4x8 hst_HistoryGroups slots, so history person pickers skip people already chosen for a chronicle entry."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ParseText_Fake_2nd_Pass.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader",
+    "reason": "Second pass over a chronicle line: copies text and replaces each '_label--<n>' token with the context value from hst_ParseContext, failing on syntax errors and clearing the line's slot when a context cannot be resolved."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader",
+    "reason": "When hst_CommandlineErrorFlag is set, strips the '[visible#hidden]' markup from a chronicle text (by id or string) and formats the result, giving up on unbalanced brackets."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ResetHistoryGroup.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch",
+    "reason": "Re-enables one of the four history groups and clears its first four person slots to id -1 and context 0xffff."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ResetHistoryState.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader",
+    "reason": "Clears all four history groups, releases the town's history text bank and resets the text base, size, cursor and due-entry offsets to -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ShowDueTextScroll.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader",
+    "reason": "Modal scroll dialog that shows the due chronicle entry and, on button 2, reads the next due entry with hst_ReadDueText until none is left, then closes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_SplitFormatPrefix.c",
+    "verdict": "stateless",
+    "reason": "Copies a token up to its second '-' into out, inserting a space before a '%' that follows a non-space, and returns the consumed and remaining lengths."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_AllocateGebaeudeSceneSlot.c",
+    "verdict": "part-of",
+    "machine": "app-init-scene-context",
+    "reason": "Returns the scene context of a building's category; when none is set it loads the interior for the visited building or type 0x1e, otherwise reserves a free context, marks it used and names it after the prototype."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_AllocateKind0bSceneSlot.c",
+    "verdict": "part-of",
+    "machine": "app-init-scene-context",
+    "reason": "Reserves the scene context for the first building of type 0xb through init_AllocateGebaeudeSceneSlot; the game loop calls it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_AssignBuildingNames.c",
+    "verdict": "stateless",
+    "reason": "At game setup clears every non-category-0x1c building's name and gives it a random name from its type's twelve name strings that no other building uses yet; nothing tests the name later."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_Betrieb.c",
+    "verdict": "stateless",
+    "reason": "One-time starting stock: for a category 1 or 4 building, computes how many units of its first product's inputs fit a 16000 (24000 for type 0x15) credit budget and puts them into the stock with sell-objekt commands."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c",
+    "verdict": "stateless",
+    "reason": "Builds at load time the table mapping each good to the building type that produces it, from fixed subtype seeds and the building prototypes' component lists; price evaluation reads it as constant data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_EnsureObjektSceneContext.c",
+    "verdict": "part-of",
+    "machine": "app-init-scene-context",
+    "reason": "Returns the scene context of an Objekt type; when none is set it loads the interior for the selected object, otherwise reserves a free context, marks it used and names it after the item prototype."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_FinalizeBuildingSceneLoadNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_GetGebaeudeSceneName.c",
+    "verdict": "stateless",
+    "reason": "Copies the scene base name of a building prototype into out, with the fixed names FRIEDHOF for type 0x1d and ZIGEUNERLAGER for type 0x1f."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_LoadBuildingScene.c",
+    "verdict": "part-of",
+    "machine": "app-init-scene-context",
+    "reason": "The C body is a stub; native Gold 0x0050dc30 is Gold's init_LoadGebaeudeScene: it finds a free universe, loads scenes/*gb_<name>.ed3 behind a black overlay, rebuilds the supermap and places characters at their dummies."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_LocalData.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "World setup step of the session: refreshes town season prices and goods tables, caches the Catholic and Protestant judges and the type 0xb persons, names buildings for a new game and resets warehouse stock."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_SetupBetriebWorkers.c",
+    "verdict": "stateless",
+    "reason": "Game-start setup of one business: gives starting goods (0x134 or 0x136) and credits, requests a worker or graveyard field, busy-waits on the command queue for it, moves the new character to the entrance dummy and calls init_Betrieb."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/init_SpawnBuildingCharacter.c",
+    "verdict": "part-of",
+    "machine": "app-init-scene-context",
+    "reason": "Ensures the scene context of the target building or object, spawns the person's character at a random or entrance dummy there, stores building type and object at +0x2c and +0x30 and hides it when the player views another interior."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_BuildKeyTranslateTable.c",
+    "verdict": "stateless",
+    "reason": "Fills the 256 entry io_KeyTranslateTable once from VkKeyScanA and MapVirtualKeyA (0xffff for unmapped characters); the table is constant afterwards."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ClearInputAxes.c",
+    "verdict": "part-of",
+    "machine": "app-io-input-frame-poll",
+    "reason": "Gold variant that clears the selected pressed, clicked or held flags of the left and right mouse buttons in both the live and polled input state, honouring swapped buttons."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ClearInputButtonFlags.c",
+    "verdict": "part-of",
+    "machine": "app-io-input-frame-poll",
+    "reason": "Clears the selected mouse button edge and held flags (mask bits 0 to 5) in the active and polled cursor state, mapping left and right through io_SwapMouseButtonsFlag, so a consumed click is not seen again."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ClearInputState.c",
+    "verdict": "part-of",
+    "machine": "app-io-input-frame-poll",
+    "reason": "Zeroes the button edge and held fields 4, 5, 6, 8, 9, 10 and 11 of the active, polled and queued input state."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ClearMouseAndKeyState.c",
+    "verdict": "part-of",
+    "machine": "app-io-input-frame-poll",
+    "reason": "Zeroes the four right button release fields in the live, polled and third input state copies."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c",
+    "verdict": "stateless",
+    "reason": "Copies the run of digits that ends at index end of s into out and returns its start index."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_FormatInputError.c",
+    "verdict": "stateless",
+    "reason": "Formats an input error message with the HRESULT into a local buffer that is then discarded."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ParseCsvIntList.c",
+    "verdict": "stateless",
+    "reason": "Parses up to max comma separated integers from s into out and returns the count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ReadRegistryDword.c",
+    "verdict": "stateless",
+    "reason": "Reads a DWORD registry value through the imported RegQueryValueExA pointer and returns it, or 0 on failure."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ReadRegistryFloat.c",
+    "verdict": "stateless",
+    "reason": "Reads a registry string value and returns it converted with atof, or 0.0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ReadRegistryString.c",
+    "verdict": "stateless",
+    "reason": "Reads a registry string of up to 0x80 bytes into out and returns 1, or 0 when the value is missing."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_SaveIniSettings.c",
+    "verdict": "stateless",
+    "reason": "Writes about 50 graphics, sound and game option fields as decimal strings to the game INI file with WritePrivateProfileStringA."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_SaveMessageFilterMask.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-mask",
+    "reason": "Writes main_MessageFilterMask as a decimal string to the INI key Game/message_filter_mask."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c",
+    "verdict": "stateless",
+    "reason": "Walks a run of NUL separated strings to entry count-1; mode 4 falls back to the first entry and mode 8 to the fourth or sixth when the chosen one is empty."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_SetMessageFilterMask.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-mask",
+    "reason": "Sets or clears the given bits of main_MessageFilterMask."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_SetMouseSensitivity.c",
+    "verdict": "stateless",
+    "reason": "Stores value + 0x100 in io_MouseSensitivityLevel; plain setting, no C code tests it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_ShutdownInput.c",
+    "verdict": "part-of",
+    "machine": "app-io-directinput-devices",
+    "reason": "Clears the input window, unacquires mouse and keyboard and releases the device objects, DirectInput and the mouse event handle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_TestMessageFilterMask.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-mask",
+    "reason": "Returns main_MessageFilterMask (0x7749f4) AND v, the test message code uses to hide a message type."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_TranslateKeyCode.c",
+    "verdict": "lookup",
+    "reason": "Maps numeric keypad scan codes to '0' to '9', '-' and '+' and otherwise looks up the character whose io_KeyTranslateTable entry equals the key with shift, ctrl and alt bits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_TryReadRegistryDword.c",
+    "verdict": "stateless",
+    "reason": "Reads a DWORD registry value into out and returns 1, or 0 on failure."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_TryReadRegistryFloat.c",
+    "verdict": "stateless",
+    "reason": "Reads a registry string, converts it with atof and stores it in out unless the conversion failed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_WriteRegistryDword.c",
+    "verdict": "stateless",
+    "reason": "Writes a REG_DWORD registry value."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_WriteRegistryFloat.c",
+    "verdict": "stateless",
+    "reason": "Formats a float and writes it as a registry string."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/io_WriteRegistryString.c",
+    "verdict": "stateless",
+    "reason": "Writes a NUL terminated REG_SZ registry value."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_CollectVegetationObjects.c",
+    "verdict": "part-of",
+    "machine": "bauplatz-vegetation-visibility",
+    "reason": "Scene visitor that collects up to 32 'vg' vegetation objects of a building site (skipping children of scene kind 1) for cm_ExCreateGeb to destroy when a building is placed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c",
+    "verdict": "machine",
+    "machine": "ui-lc-building-placement"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_GetBauplatzPrefix.c",
+    "verdict": "lookup",
+    "reason": "Returns the Bauplatz (building site) name prefix of the first of 15 lc_BauplatzPrefixes entries whose 12 building type ids contain key."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_GetGebaeudeBauplatz.c",
+    "verdict": "part-of",
+    "machine": "hausbau-action",
+    "reason": "Finds the bk_ site marker within 100 units of a building's scene object and stores its node, name and position, used when a building is constructed or upgraded."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_MatchGebaeudeBauplatzNode.c",
+    "verdict": "part-of",
+    "machine": "hausbau-action",
+    "reason": "Scene visitor for lc_GetGebaeudeBauplatz: stops at the first 'bk_' or '!bk_' node within 100 units of the building position and copies its name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_PlayerInJail.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-world-hud-loop",
+    "reason": "Moves the player's view into the prison room: the Diebesgilde jail object when an action 0x3d holds the local player, otherwise the town jail object 0xba."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_RefreshBuildingVegetation.c",
+    "verdict": "part-of",
+    "machine": "bauplatz-vegetation-visibility",
+    "reason": "Gold variant of lc_UpdateBuildingVegetation: hides a site's vegetation when its anchor or any bk_ marker lies within 100 units of a building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ApplyAllSettings.c",
+    "verdict": "stateless",
+    "reason": "Calls the graphics, audio and game settings apply functions in that order."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_CheckExistingInstance.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Creates the 'Die Gilde' mutex and returns 1 when another instance already owns it (ERROR_ALREADY_EXISTS), -1 when the mutex cannot be created; WinMain exits on 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c",
+    "verdict": "stateless",
+    "reason": "Zeroes a fixed 0x4000 byte block during main_OpenEngine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_CreateWindow.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Registers the 'Die Gilde' window class and creates the game window, full screen topmost or windowed and centered to the screen size, with the version string as title; returns 0 on failure."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_DestroyGameWindow.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Destroys the game window and unregisters its window class during main_ShutdownEngine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_DrainWindowMessages.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Gold variant: dispatches all pending window messages and sets main_QuitRequested (0x6f25b4) when WM_QUIT arrives, which ends the program loop."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_FadeOutToBlack.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "Stops the loading screen timer, runs frame loops until a black fade completes (flag bit 4), then destroys the loading form and clears the backdrop and screen."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_FilterMenuMessageHook.c",
+    "verdict": "stateless",
+    "reason": "Message hook that swallows Ctrl+Esc, Alt+Tab and Alt+Esc and passes every other message to the next hook."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_FinalizeVideoCloseNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_FormatGameVersion.c",
+    "verdict": "stateless",
+    "reason": "Writes the version title 'Europa 1400 - Gold Edition - 2.06' (English language) or 'Die Gilde - Gold Edition - 2.06'; the parsed build date is unused."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_GetLanguage.c",
+    "verdict": "stateless",
+    "reason": "Returns the language id stored at 0x6a23a8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_InitFrameLoopNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_InitVideoWindowNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_IsScreensaverActive.c",
+    "verdict": "stateless",
+    "reason": "Returns the SPI_GETSCREENSAVEACTIVE setting from SystemParametersInfoA."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_LoadCitySelectionScene.c",
+    "verdict": "part-of",
+    "machine": "ui-main-menu",
+    "reason": "Loads the chosen city map, sets the clock to day 0 6:00, saves it as gamedata/cities/<name>.CTY or .NET, clears all entities and scenes and loads the ChooseCity scene (Europa variant for language 1)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_LoadMessageFilterMask.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-mask",
+    "reason": "Stores the INI path and reads Game/message_filter_mask from it into main_MessageFilterMask at startup."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_NoopCrashCallback.c",
+    "verdict": "stateless",
+    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_PlayIntroMovies.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Intro step of WinMain: plays jowood.mpg, 4head.mpg, intro.mpg and intro_addon.mpg one after another with short sleeps."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_PlayOutroMovie.c",
+    "verdict": "stateless",
+    "reason": "Fades music and screen to black, suspends input, plays outro.mpg, then restores focus, input, ambient sound and the effect volume; the waits are local loops."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_PopFrameLoopsToBase.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "When a local player exists, sets d2_DialogCloseRequested to the number of frame loop levels above the saved base depth so all modal loops unwind."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_PreloadSound.c",
+    "verdict": "stateless",
+    "reason": "Reads a sound definition file and loads each '#include' sample bank (localized for sprache\\ paths) into the 128 entry main_PreloadedSampleBanks list."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_PumpWindowMessages.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Dispatches all pending window messages and sets main_QuitRequested when WM_QUIT arrives, which ends the program loop."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ReturnFromDebugBreak.c",
+    "verdict": "stateless",
+    "reason": "Empty function (one ret byte, EXACT in GoldTL)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_SetLanguageByName.c",
+    "verdict": "stateless",
+    "reason": "Upper-cases the name, looks it up among the five language names and stores the index (or 0xffff) in main_LanguageId; a configuration setter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_SetScreensaverActive.c",
+    "verdict": "stateless",
+    "reason": "Wrapper that calls SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE) with the given value."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Final shutdown step: stops game modules, subsystems and runtime services, destroys the window and re-enables the screensaver on non-NT systems when it was active before."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ShutdownGameModules.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Shutdown step that saves settings and the message filter, then frees head icons, sample banks, scripts, sound and music drivers, text banks, entities, alchemy data, scene slots, characters and the command queue pool."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ShutdownSubsystems.c",
+    "verdict": "part-of",
+    "machine": "app-winmain-program-flow",
+    "reason": "Shutdown step that clears the window-active flag, suppresses overlays, saves settings, releases VFS resources and the 3D device and shuts input down."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_ToggleSiblingWindowCallback.c",
+    "verdict": "stateless",
+    "reason": "EnumWindows callback that enables or disables every visible window other than the game window."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/main_VerifyMath64Protection.c",
+    "verdict": "part-of",
+    "machine": "app-rainier-protection-check",
+    "reason": "Exits the process with -1 when main_RunRainierProtectionCheck reports a failure."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ob_TransportFromLager.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-trade-inventory-transfer",
+    "reason": "Moves the amounts entered in the eight cart and sixteen stock slots of the trade panel into the destination Lager or inventory with sell-objekt commands, charging season prices when requested, then waits for the command queue."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/offer_tables.c",
+    "verdict": "part-of",
+    "machine": "special-object-use",
+    "reason": "Defines gm_SpecialObjectOffers, the 66 entry table of special objects with reuse delay, crime kind, AI weight, blocking flag, effect handler, text id and level that gm_UseSpecialObject reads."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/play_character.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script commands PlayCharacterAniSound, PlayCharacterAniScript and PlayCharacterAniScriptInt queue a character animation task (kind 0x2e) with its clip, sound or script and, in blocking mode, store themselves in the script's wait field +0xc60 so the script polls them until the task ends."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rd_AddUnusedBauplatzToSupermap.c",
+    "verdict": "part-of",
+    "machine": "rd-connect-building-to-supermap",
+    "reason": "Collects all unused building site objects of the scene and passes each to rd_AllBauplatzToSupermap to add it to the supermap."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rd_AllBauplatzToSupermap.c",
+    "verdict": "part-of",
+    "machine": "rd-connect-building-to-supermap",
+    "reason": "Projects the four corners of a building site's bounding box (from rd_GetBKSize) onto the supermap and marks the covered cells with byte 0xff."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rd_FillSupermapQuad.c",
+    "verdict": "part-of",
+    "machine": "rd-connect-building-to-supermap",
+    "reason": "Rasterizes a quadrilateral of supermap points, writing the byte value into the cell grid and the record value into the 0x1c byte cell records unless each is 0xff."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rd_GetBKSize.c",
+    "verdict": "lookup",
+    "reason": "Returns the 0x60 byte bk_ box record whose name matches case-insensitively, or 0 for an unknown site."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c",
+    "verdict": "stateless",
+    "reason": "Transforms a world point into the object's space and scales it to supermap cell coordinates using the context's origin and cell size."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c",
+    "verdict": "stateless",
+    "reason": "Allocates a copy of a route point list, copying ware slots, target id and owner of each point, and returns the new head."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c",
+    "verdict": "stateless",
+    "reason": "Returns the number of points in a route point list."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c",
+    "verdict": "stateless",
+    "reason": "Frees every point of a route point list with m_FreeTracked."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/sinus.c",
+    "verdict": "stateless",
+    "reason": "Script math command that returns sin of the argument and copies the result bits to evt_NativeMathResultBits for the script engine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004ac.c",
+    "verdict": "part-of",
+    "machine": "action-barde-event",
+    "reason": "gm_CalcBardPoemCost prices a poem from the person's wealth relative to the richest (1600 to 16000); gm_ApplyBardPoemEffect pays the bard, sets the poem-heard bit 0x20000 at +0x1c8 that he_RunBardeEvent clears, and raises one attribute or relations with persons of the matching occupation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004b.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Three mission condition tests that compare the converted combined, primary or secondary amount of an entity table entry with the threshold at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004bc.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot",
+    "reason": "Per-slot update handlers for ambient cats or dogs and sheep: when the animal is idle they mostly queue a standing, barking or grazing clip, otherwise queue walk actions (kind 0x2d) to one to three nearby walkable points."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004f.c",
+    "verdict": "part-of",
+    "machine": "graveyard-plot-lifecycle",
+    "reason": "gv_RentGravePlot validates a rent request (graveyard category 0x1d, active slot, size 0 to 3), fills a free grave plot with holder, health and paid-until time, moves the fee to the graveyard owner and notifies him; gm_CalcScaledWealthValue is a log-scaled wealth helper for the death pact."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/sv_ResetSelectionState.c",
+    "verdict": "part-of",
+    "machine": "app-sv-click-target",
+    "reason": "Clears the selected item, building, focused object and selection-cleared flag, resets the selection guard and clears bit 1 at +0x20 of every category 0x1d object in the current interior."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/type_adjustments.c",
+    "verdict": "lookup",
+    "reason": "Constant tables: office favor adjustments per stat key (15 rows) and per title key (5 rows) for nine office groups, and five pay multipliers by law level."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/zufall.c",
+    "verdict": "stateless",
+    "reason": "Random number wrappers over rand (modulo, range, unit float, signed quadratic, squared) and two srand seeding helpers; the only state is the C runtime seed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/character_c/TakeObjectScript.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that queues a take-object character task (kind 0x31) with clip, dummy part name and callback and, in blocking mode, stores itself in the script wait field +0xc60 until the task ends."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_MoveCharacter2Universe.c",
+    "verdict": "part-of",
+    "machine": "ch-update-frame",
+    "reason": "Moves the character model, its attached model and low poly model into another scene, stores the scene at +0x88 (which ch_Update compares with the active scene), sets the mirror flag for context 0 and re-inflates the meshes when it enters the active scene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/character_c/ch_SetPosition.c",
+    "verdict": "stateless",
+    "reason": "Sets the character node position, places it on the ground and moves its attached and low poly models along (Gold also refreshes lighting)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c",
+    "verdict": "lookup",
+    "reason": "ch_FindCharacterByName and ch_FindCharacterByKey return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/friedhof_logic_c/gv_FreeFieldAllocs.c",
+    "verdict": "part-of",
+    "machine": "graveyard-plot-lifecycle",
+    "reason": "Frees a graveyard field slot's worker table (+0x1c) and entry table (+0x20), clearing both pointers, and then the slot itself; called when a graveyard is upgraded or freed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/gold_client.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Gold-only helpers around the scene snapshot: ls_SaveSceneWithBuildingIds writes building ids into the scene objects' back pointers (+0x200) while the scene file is written and restores the pointers afterwards; ls_ResolveSavedSceneRefs turns the 0x8000 saved references back into entity, record, building or cutscene pointers by kind 1, 3, 2 or 9."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-save-slot-list",
+    "reason": "Places a savegame header in the slot table: name QUICKSAVE takes slot 1, AUTOSAVE slot 0, other names keep their slot unless it is 0, 1, -1 or already used (returns -1); then copies the 0x210 byte header into the slot (native GoldTL 0x005e0090, EXACT)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_CanSaveGame.c",
+    "verdict": "part-of",
+    "machine": "app-frame-hotkeys",
+    "reason": "Save guard for the quicksave hotkey and the network save dialog: returns 0 outside the world HUD or while any living player-kind entity (state 6 or 7) has a pending cutscene id at +0x20a."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_DrawSavePreview.c",
+    "verdict": "stateless",
+    "reason": "Copies the 160x120 ls_SavePreviewPixels image into a locked surface at the given position."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_FindEmptySavegameSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-save-slot-list",
+    "reason": "Returns the first slot from index 2 upward whose id field is -1 (slots 0 and 1 are kept for AUTOSAVE and QUICKSAVE), or -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c",
+    "verdict": "stateless",
+    "reason": "Frees the production settings list hp_ProdEntryList and sets it to 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadActionsAndEvents.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that frees all actions and reads back the action records (with message buffers and the 0xc/0xd payload fix-ups, actor slots from version 0x1002f), re-registers flagged events, then reads the event deals and AP event slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the alchemy draw cursors, steps, prototype index and RNG seed and the three draw slots with their essences, kind and recipe, then resets the alchemy state."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the camera bookmark count and each bookmark's hotkey scancode, scene id and entity id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCommandQueue.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that restores the command queue node pool and its head and free lists (indices back to pointers), the client packet pool and queue head, the command tick, the 0x2000 or 0x8000 status entries, the sync window and the last created id slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCutscenes.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the planned cutscene slots (type, participants, payload) and fills a due time and host field that older save versions lack."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadGameMatrices.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the entity relation matrix and, from version 0x10036, the relation delta matrix, sized 0x100, 0x200 or 0x300 by save version."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the current and next historical office and ruler ids and the selected special office, setting all five to -1 if any read fails."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadHistoryState.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the chronicle active flag, reloads the history text, restores its cursor and due-entry offsets, the 16 event flags and the four history groups."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the selected mission index and the 128 mission job records with their condition-satisfied flags."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that rebuilds the hp_ProdEntryList production settings list (count, then ids and seven setting pairs per entry), freeing it on a read error."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadRoutePoints.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the saved route points and rebuilds each owner object's route point list in order."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavePreview.c",
+    "verdict": "stateless",
+    "reason": "Reads a 160x120 RGB preview file and converts it into ls_SavePreviewPixels in the screen pixel format."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadStatsAndCrimeGrid.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the city statistics, population slope and targets, last population time, disaster state, 16 history samples, round tax history and the 8x8 crime grid cells."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadTabAndWeatherState.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the snow mode and the 24 hourly weather samples and, for save version 0x10050 or later, the weather wave and render slot blocks; older versions fail."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadTownData.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the season price tables (0x3e entries per season unless the file gives a count) and the town records, then sets the town info text from _STADTAUSWAHL_<town>_INFO+0 or the town name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads the weather wave values and five 24 entry weather curves."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_PrepareSavedSceneRefs.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Save step that writes each building's id into its scene object (+0x204, Gold +0x200) and replaces the 0x8000 saved scene reference pointers with ids by kind (entity, record, building, cutscene) before the scene is written."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_ReadCharacterRecord.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Reads one saved character into a newly allocated character slot: name, scene building and object, flags, resource names, position, rotation, sitting flag 0x20, linked entity and the version-dependent attachment and looping animation names; clears flags 0x2004."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Save step that restores each building's scene object back pointer (+0x204) and turns the 0x8000 saved scene references from ids back into entity, record, building or cutscene pointers."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_ReloadAvatarStatesWrapper.c",
+    "verdict": "part-of",
+    "machine": "ls-avatar-slot-restore",
+    "reason": "Wrapper that calls ls_LoadAvatarStates for the savegame stream."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveFiguresAndAnimQueue.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Save block that writes the person and graveyard-object character figures, then converts the character action queue links to indices, writes every queue entry whose character has a scene entity, and converts the links back to pointers."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Save block that writes the count and entries (ids and seven setting pairs) of the hp_ProdEntryList production settings list."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c",
+    "verdict": "part-of",
+    "machine": "ls-save-game",
+    "reason": "Save block (via ls_SaveWeatherAndSlots) that writes the cannon update time, the active cannon UI state and each cannon tower record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_WriteSavePreviewPixels.c",
+    "verdict": "stateless",
+    "reason": "Sets the given backdrop, captures the 160x120 preview and writes it as raw RGB to the named file."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c",
+    "verdict": "part-of",
+    "machine": "ls-load-savegame",
+    "reason": "Load block that reads person and object character records, re-creates their meshes in the right scene context with attachments, looping clips and carts, then reloads the 0x300 to 0x7d0 character action queue entries and relinks them to characters and their queues."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOnServer/exit_handler.c",
+    "verdict": "stateless",
+    "reason": "Handler that ignores its three arguments and returns 1."
+  },
+  {
+    "file": "src/Develop/Unassigned/ahm_SaveAlchemyData.c",
+    "verdict": "stateless",
+    "reason": "Gold-only writer of /gamedata/ai/alchemy.dfn: magic 'RmHa', then the alchemist player prototypes and the recipe prototypes; returns 0 on a write error."
+  },
+  {
+    "file": "src/Develop/Unassigned/amt_GetOfficeScore.c",
+    "verdict": "stateless",
+    "reason": "Gold-only getter: returns role level + 1 of the person's office (1 without a template, 0 without an office) or, unless local_only, the higher score of the linked person."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_BlitSurfaceClipped.c",
+    "verdict": "stateless",
+    "reason": "Gold-only blit of a clipped rectangle from a 2D surface into a DirectDraw surface, unlocking and relocking the source around the Blt call."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_ClearSurfaceClippedRect.c",
+    "verdict": "stateless",
+    "reason": "Gold-only fill of a clipped rectangle of a surface with colour 0 (memset for surfaces without a DirectDraw handle)."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_CreateInfoPanelChild.c",
+    "verdict": "part-of",
+    "machine": "ui-window-lifecycle",
+    "reason": "Gold twin of d2_OpenEntityQuickSlots: when no inventory panel window is open (id -1) it clears the six item buttons, remembers the person and creates the panel child window with its frame and caption."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_GetSceneResourceByFixedId.c",
+    "verdict": "stateless",
+    "reason": "Gold-only wrapper that calls ctrandisp2 with the fixed table g_62e110."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_NoOp.c",
+    "verdict": "stateless",
+    "reason": "Empty Gold callback that ignores its four arguments."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_PopulateSubformListA.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: draws a subform with two centered person names and a separator, then one person card and right label per item at fixed rows, and sets the scroll limit and row spacing."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_PopulateSubformListB.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: draws a subform title and one person card with a right label per item at fixed rows, then sets the scroll limit and row spacing."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_SetControlTextByIndex.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: copies text into a control's text buffer and recomputes its width unless the control has a fixed size."
+  },
+  {
+    "file": "src/Develop/Unassigned/d2_ShowTutorialOptionsDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-dialog",
+    "reason": "Gold twin of the message filter dialog: nine check boxes for message types 0x605 to 0x60d; right click or Escape closes it and writes each box through d2_ToggleMessageFilterFlag."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_CollectHullEdges.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: for each unmarked point pair it builds a plane through the origin and keeps the pair as a hull edge when no other point lies below it, marking the pair in the caller's flag matrix."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_GetSceneById.c",
+    "verdict": "stateless",
+    "reason": "Gold-only wrapper that returns d3_LookupSceneEntry(id)."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_ProjectPointsToScreen.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: mirrors each 20-float vertex across the reflection plane, stores the plane distance and projects it to screen x and y."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_RefreshObjectMesh.c",
+    "verdict": "stateless",
+    "reason": "Gold-only scene visitor callback: for objects of the requested scene kind it reports progress, strips a 3D/LW suffix from the model name, reloads the model and reassigns the mesh, or only counts objects in counting mode."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_ReleaseSceneTexturesAndFree.c",
+    "verdict": "part-of",
+    "machine": "d3-texture-bank-reload",
+    "reason": "Gold-only: releases a scene's resource reference and buffer, resets the colour key of the referenced texture slots whose name matches the prefix (reloading surfaces on failure), reloads the floor mipmaps of the other scene contexts and the current floor, then frees the scene."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_ReloadObjectModel.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: disposes an object's attached and child nodes, reloads its model under a new name, reassigns the mesh and textures and updates lighting; returns 1 when a mesh name results."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_SetViewportProjectionParams.c",
+    "verdict": "part-of",
+    "machine": "map-engine3d-frame",
+    "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3_ClearViewport tests, then updates the frustum and invalidates the render cache."
+  },
+  {
+    "file": "src/Develop/Unassigned/d3_VisitBuildingScene651c0.c",
+    "verdict": "stateless",
+    "reason": "Gold-only: for entities of slot kinds 5, 6 or 7 with a scene object it visits that object's subtree with callback 0x5281c0, hiding the sibling link during the walk for unshared nodes."
+  },
+  {
+    "file": "src/Develop/Unassigned/he_GetPoemValue51.c",
+    "verdict": "stateless",
+    "reason": "Gold-only constant getter returning 0x33."
+  },
+  {
+    "file": "src/Develop/Unassigned/m_FreeTrackedGold.c",
+    "verdict": "stateless",
+    "reason": "Gold-only wrapper that forwards to m_FreeTracked."
+  },
+  {
+    "file": "src/Develop/Unassigned/main_GetLanguageId.c",
+    "verdict": "stateless",
+    "reason": "Gold-only getter returning main_LanguageId."
+  },
+  {
+    "file": "src/Develop/Unassigned/main_ReturnTrue8000.c",
+    "verdict": "stateless",
+    "reason": "Gold-only function that returns 1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/GetSampleBankHandle.c",
+    "verdict": "stateless",
+    "reason": "Script command wrapper that returns sb_FindBankByName for the bank name argument."
+  },
+  {
+    "file": "src/Develop/Units/Msx/GetSampleHandle.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Script command that prepares a voice for the named sample of a bank through sb_PrepareVoice and returns its handle without starting it."
+  },
+  {
+    "file": "src/Develop/Units/Msx/KillSampleBank.c",
+    "verdict": "stateless",
+    "reason": "Script command wrapper that releases a sample bank through sb_ReleaseSampleBank and returns 0."
+  },
+  {
+    "file": "src/Develop/Units/Msx/PlaySample.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Script command, only for the active event context: prepares a voice for a sample of the default bank, sets its loop count and starts it."
+  },
+  {
+    "file": "src/Develop/Units/Msx/PlaySampleHandle.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Script command, only for the active event context: prepares a voice for the named sample of a bank and starts it without fade."
+  },
+  {
+    "file": "src/Develop/Units/Msx/SetTrackVolume.c",
+    "verdict": "part-of",
+    "machine": "music-track-fade",
+    "reason": "Under msx_TrackLock looks up a music track by name and sets its volume through msx_SetTrackVolume, when the track driver is open."
+  },
+  {
+    "file": "src/Develop/Units/Msx/StopSample.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Script command that stops a voice immediately through sb_StopVoice and returns 0."
+  },
+  {
+    "file": "src/Develop/Units/Msx/StopTrackByName.c",
+    "verdict": "part-of",
+    "machine": "music-track-channel",
+    "reason": "Looks up a music track by name under msx_TrackLock and stops it with the given fade through msx_StopTrack, when the track driver is open."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ApplyAudioSettings.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-sound-options-dialog",
+    "reason": "Applies the stored volume bytes: master scale for effect, music and ambient volume, voice scale for d3snd_VoiceVolumeScale and the music frequency from the extra settings byte."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_CountActiveVoices.c",
+    "verdict": "stateless",
+    "reason": "Counts pool voices with a sample that are playing, waiting for a timed repeat, or flagged 0x10."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_CountActiveWaveDrivers.c",
+    "verdict": "stateless",
+    "reason": "Counts the occupied entries of the msx_WaveDrivers table."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindFreeSampleSlot.c",
+    "verdict": "stateless",
+    "reason": "Returns the first empty sample handle slot of a registered wave driver below its handle limit, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindFreeStreamSlot.c",
+    "verdict": "stateless",
+    "reason": "Returns the first empty stream handle slot of a registered wave driver below its handle limit, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindFreeWaveDriver.c",
+    "verdict": "stateless",
+    "reason": "Returns the first empty entry of the 16-slot msx_WaveDrivers table, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindGroupByKey.c",
+    "verdict": "lookup",
+    "reason": "Maps a location key to the index of the msx_LocationTrackGroups entry whose id list contains it, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindSampleDriverIndex.c",
+    "verdict": "stateless",
+    "reason": "Returns the wave driver index whose sample handle table holds the given sample handle, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindSampleHandleIndex.c",
+    "verdict": "stateless",
+    "reason": "Returns the slot index of the given sample handle in the sample handle table of its wave driver, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindStreamDriverIndex.c",
+    "verdict": "stateless",
+    "reason": "Returns the wave driver index whose stream handle table holds the given stream handle, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindStreamIndex.c",
+    "verdict": "stateless",
+    "reason": "Returns the slot index of the given stream handle in the stream handle table of its wave driver, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindWaveDriverIndex.c",
+    "verdict": "stateless",
+    "reason": "Returns the index of a wave driver pointer in msx_WaveDrivers, or -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetActiveSampleCount.c",
+    "verdict": "stateless",
+    "reason": "Writes AIL_active_sample_count of a registered wave driver to the out parameter; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamLengthMs.c",
+    "verdict": "stateless",
+    "reason": "Passes the out pointer as the total length argument of AIL_stream_ms_position for a registered stream; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamLoopCount.c",
+    "verdict": "stateless",
+    "reason": "Writes AIL_stream_loop_count of a registered stream to the out parameter; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamMsPosition.c",
+    "verdict": "stateless",
+    "reason": "Writes the current millisecond position of a registered stream through AIL_stream_ms_position; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamPan.c",
+    "verdict": "stateless",
+    "reason": "Writes AIL_stream_pan of a registered stream to the out parameter; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamPlaybackRate.c",
+    "verdict": "stateless",
+    "reason": "Writes AIL_stream_playback_rate of a registered stream to the out parameter; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamStatus.c",
+    "verdict": "stateless",
+    "reason": "Returns AIL_stream_status of a registered stream, or -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetStreamVolume.c",
+    "verdict": "stateless",
+    "reason": "Writes AIL_stream_volume of a registered stream to the out parameter; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_GetTimerHighestDelay.c",
+    "verdict": "stateless",
+    "reason": "Import forwarder that jumps through the AIL_get_timer_highest_delay import slot."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_InitSample.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Resets a registered sample handle to AIL defaults through AIL_init_sample, the step sb_AllocVoice uses to make a voice ready; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_IsStreamIdle.c",
+    "verdict": "part-of",
+    "machine": "music-track-channel",
+    "reason": "Under msx_TrackLock reports whether a music track's stream has finished (AIL status 4); also returns 1 when the track driver is not open."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_PauseStream.c",
+    "verdict": "part-of",
+    "machine": "music-track-channel",
+    "reason": "Pauses or resumes a registered stream through AIL_pause_stream, the call the track channel uses to hold a queued piece and to stop one; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReacquireAllWaveDrivers.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver",
+    "reason": "Calls msx_ReacquireWaveDriver for every open wave driver, taking each from suspended back to open when the window regains focus."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_RegisterStreamCallback.c",
+    "verdict": "stateless",
+    "reason": "Registers an end callback on a registered stream through AIL_register_stream_callback; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReleaseAllDrivers.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver",
+    "reason": "Calls msx_ReleaseDigitalHandle for every open wave driver, moving each to suspended, and returns -1 if any release fails or the system is uninitialised."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReleaseAllWaveSamples.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Releases every allocated sample handle of every open wave driver through msx_ReleaseSampleHandle, returning -1 on any failure."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReleaseWaveDriverSamples.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Releases every allocated sample handle of one registered wave driver through msx_ReleaseSampleHandle, returning -1 on failure or an unknown driver."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_RestoreMusicIfAllowed.c",
+    "verdict": "part-of",
+    "machine": "music-override",
+    "reason": "Calls msx_RestoreMusicVolume unless cutscene skip mode is active."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetAmbientVolume.c",
+    "verdict": "stateless",
+    "reason": "Under msx_TrackLock sets the ambient wave driver's master volume and stores it in msx_AmbientVolume, which no C function reads."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetAmbientVolumeImpl.c",
+    "verdict": "stateless",
+    "reason": "Gold twin of msx_SetAmbientVolume: under msx_TrackLock sets the ambient driver's master volume and stores it in msx_AmbientVolume."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetAudioFadeDuration.c",
+    "verdict": "part-of",
+    "machine": "music-track-fade",
+    "reason": "Gold twin of msx_SetFadeDuration: stores the music track fade length in msx_TrackFadeDuration."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetMasterVolume.c",
+    "verdict": "stateless",
+    "reason": "Sets AIL digital master volume of a registered wave driver for values 0 to 0x7f, else returns -1."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetSampleData.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Gives a registered sample handle its sound data through AIL_set_named_sample_file, preparing a ready handle for start; -1 on failure."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetSampleFadeDuration.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Stores sb_SampleFadeDuration, the fade length that drives the voice fade-in and fade-out volume."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetSampleFile.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Loads an in-memory sound file into a registered sample handle through AIL_set_sample_file, preparing a ready handle for start; -1 on failure, uninitialised or unknown handle."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetSampleType.c",
+    "verdict": "stateless",
+    "reason": "Sets format and flags of a registered sample handle through AIL_set_sample_type; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetStreamLoopCount.c",
+    "verdict": "stateless",
+    "reason": "Sets the loop count of a registered stream through AIL_set_stream_loop_count; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetStreamMsPosition.c",
+    "verdict": "part-of",
+    "machine": "music-track-channel",
+    "reason": "Seeks a registered stream through AIL_set_stream_ms_position, the call msx.c uses to resume a piece at the remembered play position; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetStreamPan.c",
+    "verdict": "stateless",
+    "reason": "Sets the pan of a registered stream through AIL_set_stream_pan; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetStreamPlaybackRate.c",
+    "verdict": "stateless",
+    "reason": "Sets the playback rate of a registered stream through AIL_set_stream_playback_rate; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetStreamVolume.c",
+    "verdict": "part-of",
+    "machine": "music-track-fade",
+    "reason": "Sets the volume of a registered stream through AIL_set_stream_volume, the step the track fades apply each update; -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StopActiveSample.c",
+    "verdict": "part-of",
+    "machine": "sbs-preview-sample",
+    "reason": "Stops the editor preview sample sbs_ActivePreviewSample through msx_StopSample when one exists."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StopSamplePlayback.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Gold-only, despite its name resumes a registered sample handle through AIL_resume_sample (stopped to playing); -1 when uninitialised or unknown."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_handle_ops.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Gold-only checked AIL wrappers: init and end sample (playing to ready), sample volume, pan and loop count, start and pause stream, stream volume, loop count and position, plus the sample and stream slot finders."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_sample_accessors.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle",
+    "reason": "Checked AIL accessors for registered sample handles: rate, volume, pan, loop count and position setters and getters, EOS callback registration, and msx_GetSampleStatus whose status 4 marks a finished sample."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_CountFlaggedVoices.c",
+    "verdict": "stateless",
+    "reason": "Counts pool voices whose playback flags have bit 0x10 set."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_EnsureSampleMemory.c",
+    "verdict": "part-of",
+    "machine": "voice-start",
+    "reason": "Frees the loaded payload of the oldest unused bank samples and lowers MemUsed until the requested bytes fit under sb_MaxSampleMemory, returning -1 when nothing more can be evicted."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_FindBankByName.c",
+    "verdict": "stateless",
+    "reason": "Walks the loaded sample bank list and returns the bank whose name matches case-insensitively, or 0."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_FindBankByPath.c",
+    "verdict": "stateless",
+    "reason": "Walks the loaded sample bank list and returns the first bank whose file path contains the fragment, or 0."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_FindSampleBank.c",
+    "verdict": "stateless",
+    "reason": "Returns the loaded bank that holds a sample slot, or the null bank when no wave driver is open."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_FindSampleByName.c",
+    "verdict": "stateless",
+    "reason": "Returns the sample slot with a matching name in one bank, or in all loaded banks when bank is 0; the voice pool base as a dummy without a wave driver."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_FindVoiceBySample.c",
+    "verdict": "machine",
+    "machine": "sb-sample-bank"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_GetLastBank.c",
+    "verdict": "stateless",
+    "reason": "Returns the last bank of the loaded sample bank list, or the null bank without a wave driver."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_InitDefault.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver",
+    "reason": "Calls sb_Init with the default sample memory limit, 3 voices, 2 channels, 16 bits and 44100 Hz, which opens the sound effect wave driver and allocates the voice pool."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_IsSampleType2.c",
+    "verdict": "stateless",
+    "reason": "Reports whether a named sample is a variation group (type 2); returns 1 without a wave driver."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_LoadBuildingVoiceBanks.c",
+    "verdict": "part-of",
+    "machine": "sb-sample-bank",
+    "reason": "Chooses worker order, worker click and shop greeting bank files by building category and loads each localized bank into the d3snd bank globals, plus the generic click noise bank except for categories 0x1d and 0x1e."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_LoadLocalizedSampleBank.c",
+    "verdict": "part-of",
+    "machine": "sb-sample-bank",
+    "reason": "Loads a bank from the language subfolder named by main_IniLanguage and falls back to the plain sprache path when that fails."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_LoadLocalizedSampleBankIfAllowed.c",
+    "verdict": "part-of",
+    "machine": "sb-sample-bank",
+    "reason": "Loads a localized sample bank unless cutscene skip mode is active, returning 0 then."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c",
+    "verdict": "machine",
+    "machine": "sb-sample-bank"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_LoadSampleBankIfAllowed.c",
+    "verdict": "part-of",
+    "machine": "sb-sample-bank",
+    "reason": "Loads a sample bank unless cutscene skip mode is active, returning 0 then."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_PlayPrioritizedVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Takes a pool voice for a variation group sample, loads its data if needed, sets loop, pan, volume, flag 4 and the variation index and starts it; returns 0 when the sample or variation is missing."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_PlayVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Takes a pool voice for a named sample, sets loop, pan and volume and starts it with the given fade-in and repeat interval."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_PreparePrioritizedVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Takes a pool voice for a variation group sample, loads its data if needed and sets defaults, flag 4 and the variation index without starting it."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_PrepareVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback",
+    "reason": "Takes a pool voice for a named sample and sets default loop count 1, centre pan and full volume on the voice and its AIL sample handle without starting it."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_SetMasterVolume.c",
+    "verdict": "stateless",
+    "reason": "Sets the master volume of the sound effect wave driver through msx_SetMasterVolume when it is open."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_SetSampleBasePath.c",
+    "verdict": "stateless",
+    "reason": "Copies the sample bank base path into sb_SampleBasePath and appends a backslash when missing."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_ShutdownAudio.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver",
+    "reason": "Destroys the editor bank description, releases and clears the preview sample handle and data, then calls d3snd_Shutdown, which releases all banks and the wave driver."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_CalcCompiledSize.c",
+    "verdict": "stateless",
+    "reason": "Computes the compiled bank size from the root sample, set and set entry counts and the stored total sample file bytes; 0 without a bank."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_CalcSetDataSize.c",
+    "verdict": "stateless",
+    "reason": "Returns a named set's stored sample file bytes plus 12 bytes per entry, 0 if absent."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_CountRootSamples.c",
+    "verdict": "stateless",
+    "reason": "Counts the entries of the root sample list of sbs_BankManager."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_CountSetEntries.c",
+    "verdict": "stateless",
+    "reason": "Counts the sample entries of a named set, or of all sets when the name is 0."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_CountSets.c",
+    "verdict": "stateless",
+    "reason": "Counts the set records chained from sbs_BankManager."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_CreateSB.c",
+    "verdict": "part-of",
+    "machine": "runtime-sbs-bank-edits",
+    "reason": "Destroys any current bank description, allocates and zeroes a new root set record with the given name and raises sbs_BankCount; -1 without a name or memory."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_DestroySB.c",
+    "verdict": "part-of",
+    "machine": "runtime-sbs-bank-edits",
+    "reason": "Frees all sets and root samples and the bank description and sets sbs_BankManager and sbs_BankCount to 0; -1 when no bank exists."
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_ExtractBaseName.c",
+    "verdict": "stateless",
+    "reason": "Copies the file name between the last backslash and the following dot into a buffer of n bytes without a terminator; -1 when either is missing or the name is too long (strrchr on the dot runs before the backslash is checked)."
+  }
+]

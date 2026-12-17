@@ -64,6 +64,20 @@
       "type": "int",
       "init": 0,
       "doc": "Value written to d2_DialogCloseRequested: how many nested frame loops should end."
+    },
+    {
+      "name": "nested_loop",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_FrameLoopDepth is greater than main_BaseFrameLoopDepth: a frame loop runs nested inside the base loop of this view."
+    },
+    {
+      "name": "camera_off_home",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The camera position (+0x4c) or rotation (+0x84) differs from the stored transform d3_SavedCameraPos / d3_CameraTargetRotation by more than 0.1 on some axis (CompareVector3WithinTolerance)."
     }
   ],
   "events": [
@@ -342,6 +356,34 @@
       "from": "room",
       "to": "building",
       "event": "right-click",
+      "guard": "world_input && nested_loop",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateCameraToStoredTransform",
+        "sv_ResetSelectionState"
+      ],
+      "doc": "A nested frame loop is open, so the click ends one loop level. When d2_CameraUiFrameLoopDepth has reached the level below, the camera also starts flying back to its stored spot.",
+      "src": "0x0053346f"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "right-click",
+      "guard": "world_input && !nested_loop && camera_off_home",
+      "calls": [
+        "d3_AnimateCameraToStoredTransform",
+        "sv_ResetSelectionState"
+      ],
+      "doc": "The camera was moved away from its stored spot, so the first right click only flies it back; the room stays open.",
+      "src": "0x00533526"
+    },
+    {
+      "from": "room",
+      "to": "building",
+      "event": "right-click",
       "guard": "world_input",
       "actions": [
         "close_levels = 1"
@@ -382,16 +424,43 @@
       "from": "building",
       "to": "town",
       "event": "right-click",
+      "guard": "world_input && nested_loop",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "d3_AnimateCameraToStoredTransform",
+        "sv_ResetSelectionState"
+      ],
+      "doc": "A nested frame loop is open, so the click ends one loop level and the interior closes. When d2_CameraUiFrameLoopDepth has reached the level below, the camera also starts flying back to its stored spot.",
+      "src": "0x0053346f"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "right-click",
+      "guard": "world_input && camera_off_home",
+      "calls": [
+        "d3_AnimateCameraToStoredTransform",
+        "sv_ResetSelectionState"
+      ],
+      "doc": "The camera was moved away from its stored spot, so the first right click only flies it back; the building stays open.",
+      "src": "0x00533526"
+    },
+    {
+      "from": "building",
+      "to": "town",
+      "event": "right-click",
       "guard": "world_input",
       "actions": [
         "close_levels = 1"
       ],
       "calls": [
-        "sv_ResetSelectionState",
-        "d3_AnimateCameraToStoredTransform"
+        "sv_ResetSelectionState"
       ],
-      "doc": "The player leaves the building. Both building pointers are cleared, the interior loop is closed and the camera flies back to where it was.",
-      "src": "0x0053346f"
+      "doc": "The camera is at its stored spot: both building pointers are cleared, the view closes one level and the camera is placed on the stored transform.",
+      "src": "0x0053365b"
     },
     {
       "from": "town",
@@ -408,7 +477,7 @@
   ],
   "notes": [
     "GOLDTL 0x00533090 (1798 bytes) is SIZE_MISMATCH in all three editions. Verified from the native body: the popup type compares 0x11, 0x26, 0x69, 0x87 and their three outcomes, the Enter scancode 0x1c, the 0x800, 0x100 and 8 flag tests, the tutorial event ids 0x1a and 0x1c, the room change call, the close request writes and the call order.",
-    "Not verified instruction by instruction: the camera branch between 0x005333a0 and 0x005334d0 (comparing camera position and rotation with the stored transform within 0.1, freeing a running camera animation, and the choice between closing one loop level and starting the fly back). The model reduces it to 'leave one level'.",
+    "Camera branch, read from 0x005333ba to 0x0053358e: a running camera animation (d3_ActiveCameraAnimation) is freed first; if the camera target already equals d3_SavedCameraPos within 0.1 the camera is also snapped to the stored position and rotation, so the leave logic below runs in the same click. With a nested frame loop and no snap, d2_DialogCloseRequested = 1; if d2_CameraUiFrameLoopDepth >= depth - 1 the camera flies back (d3_AnimateCameraToStoredTransform), d2_CameraUiFrameLoopDepth becomes depth - 1 and the scene object callback +0x18c is called with 3. Otherwise, when position or rotation differ from the stored transform by more than 0.1, the camera only flies back. Only with the camera at home does the leave logic at 0x00533548 run. A running animation with neither building pointer set ends the handler without action.",
     "Not modelled: a right click on a popup's own button writes -1 to the popup record field +0x70 and clears the modal flag (0x005331bd); room object 0xf2 leads to gm_SetupEntityQuery and a room change instead of leaving (0x0053361b); the scene object callback at +0x18c is called with 3 when the view is left (0x005334ce).",
     "After the input part the function refreshes the selection panels (flag 0x100), scrolls the camera at the screen edges for own buildings (flag 8) and recomputes d2_SelectedEntityUiFlags when the shown building or room changed.",
     "The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD."

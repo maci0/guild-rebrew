@@ -1,0 +1,348 @@
+{
+  "id": "sb-sample-bank",
+  "title": "Sound effect sample bank",
+  "level": 3,
+  "parent": "audio-overview",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank reads the bank header and its sample slots once and counts further loads of the same path as references; sb_ReleaseSampleBank drops one reference and frees the bank with the last one. The sound data of each sample is read on demand by sb_LoadEntry and evicted oldest first by sb_EnsureSampleMemory when sb_MaxSampleMemory would be exceeded.",
+  "stateVar": "bank->reference_count",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/sb_LoadSampleBank.c",
+      "function": "sb_LoadSampleBank",
+      "module": "GOLDTL",
+      "va": "0x00422dc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c",
+      "function": "sb_LoadSampleBankFromFile",
+      "module": "GOLD",
+      "va": "0x00426950",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_FindVoiceBySample.c",
+      "function": "sb_ReleaseSampleBank",
+      "module": "GOLDTL",
+      "va": "0x004230e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_FindVoiceBySample.c",
+      "function": "snd_ReleaseAllSampleBanks",
+      "module": "GOLDTL",
+      "va": "0x004232f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_FindVoiceBySample.c",
+      "function": "sb_FindOldestUnusedSample",
+      "module": "GOLDTL",
+      "va": "0x004227c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_EnsureSampleMemory.c",
+      "function": "sb_EnsureSampleMemory",
+      "module": "GOLDTL",
+      "va": "0x00422910",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/sb_LoadEntry.c",
+      "function": "sb_LoadEntry",
+      "module": "GOLDTL",
+      "va": "0x00422ad0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "driver_open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sound effect wave driver sb_WaveDriver is open. Without it every bank function returns a dummy result and changes nothing."
+    },
+    {
+      "name": "file_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bank file under sb_SampleBasePath opens, its header and all sample slots are read and the bank record is allocated."
+    },
+    {
+      "name": "preload",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument of sb_LoadSampleBank: read the sound data of every sample right after the bank is created."
+    },
+    {
+      "name": "sample_count",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "doc": "Number of sample slots in the bank file header."
+    },
+    {
+      "name": "oldest_in_use",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A pool voice still points at the loaded sample with the lowest last_play_tick of all banks."
+    },
+    {
+      "name": "refs",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "bank->reference_count: how many loads of this bank path have not been released yet."
+    },
+    {
+      "name": "loaded",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Sample slots of the bank whose sound data is in memory (loaded_payload set)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-1": "failure",
+        "0": "done or bank not found",
+        "1": "no wave driver (release only)"
+      },
+      "doc": "Result of the last release, entry load or memory request."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "sb_LoadSampleBank(name, preload)",
+      "doc": "Game code needs the sounds of a bank: a building's worker comments and greetings, a cutscene, the combat scene."
+    },
+    {
+      "id": "release",
+      "label": "sb_ReleaseSampleBank(bank)",
+      "doc": "Game code no longer needs a bank it loaded, for example when a cutscene or combat scene is cleaned up."
+    },
+    {
+      "id": "release-all",
+      "label": "snd_ReleaseAllSampleBanks()",
+      "doc": "The sound system shuts down (d3snd_Shutdown) and every bank goes regardless of its references."
+    },
+    {
+      "id": "load-entry",
+      "label": "sb_LoadEntry(bank, sample)",
+      "doc": "A voice is about to play a sample whose sound data is not in memory yet."
+    },
+    {
+      "id": "evict",
+      "label": "sb_EnsureSampleMemory(bytes)",
+      "doc": "Loading sound data would exceed sb_MaxSampleMemory, so the least recently played loaded sample is dropped."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "Not loaded",
+      "doc": "No record for this bank path is in the bank list. Lookups by name or path find nothing.",
+      "src": "sb_LoadSampleBank.c:26"
+    },
+    {
+      "id": "loaded",
+      "label": "Loaded",
+      "doc": "The bank record with all sample names, types and file offsets is in the list and counts toward MemUsed. Sound data of single samples comes and goes independently.",
+      "src": "sb_LoadSampleBank.c:55"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "load",
+      "guard": "!driver_open",
+      "doc": "Without a sound effect driver the caller gets the shared null bank and nothing is read.",
+      "src": "sb_LoadSampleBank.c:23"
+    },
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "load",
+      "guard": "driver_open && !file_ok",
+      "calls": [
+        "fopen",
+        "m_alloc",
+        "m_FreeTracked"
+      ],
+      "doc": "The file is missing or short, or the record cannot be allocated. The caller gets 0; a missing file only formats an error text that is never shown.",
+      "src": "sb_LoadSampleBank.c:30"
+    },
+    {
+      "from": "absent",
+      "to": "loaded",
+      "event": "load",
+      "guard": "driver_open && file_ok",
+      "actions": [
+        "refs = 1",
+        "loaded = preload ? sample_count : 0"
+      ],
+      "calls": [
+        "fopen",
+        "m_alloc",
+        "sb_GetLastBank",
+        "sb_LoadEntry"
+      ],
+      "doc": "The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once.",
+      "src": "sb_LoadSampleBank.c:55"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "load",
+      "guard": "driver_open",
+      "actions": [
+        "refs++"
+      ],
+      "calls": [
+        "sb_FindBankByPath"
+      ],
+      "doc": "A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again.",
+      "src": "sb_LoadSampleBank.c:75"
+    },
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "release",
+      "guard": "driver_open",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The handle is not in the list; nothing happens.",
+      "src": "sb_FindVoiceBySample.c:168"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "release",
+      "guard": "!driver_open",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Without a sound effect driver release does nothing and reports 1.",
+      "src": "sb_FindVoiceBySample.c:150"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "release",
+      "guard": "refs > 1",
+      "actions": [
+        "refs--",
+        "ret = 0"
+      ],
+      "doc": "Another user still holds the bank, so only the reference count drops.",
+      "src": "sb_FindVoiceBySample.c:170"
+    },
+    {
+      "from": "loaded",
+      "to": "absent",
+      "event": "release",
+      "guard": "refs <= 1",
+      "actions": [
+        "refs = 0",
+        "loaded = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "sb_FindVoiceBySample",
+        "sb_StopVoice",
+        "m_FreeTracked"
+      ],
+      "doc": "The last user lets go: the bank leaves the list, every voice still playing one of its samples is stopped at once and detached, all loaded sound data and the record are freed and MemUsed drops.",
+      "src": "sb_FindVoiceBySample.c:174"
+    },
+    {
+      "from": "loaded",
+      "to": "absent",
+      "event": "release-all",
+      "guard": "driver_open",
+      "actions": [
+        "refs = 0",
+        "loaded = 0"
+      ],
+      "calls": [
+        "sb_FindVoiceBySample",
+        "sb_StopVoice",
+        "m_FreeTracked"
+      ],
+      "doc": "At shutdown each bank is freed whatever its reference count, after stopping its voices and freeing its sound data; the list head is cleared.",
+      "src": "sb_FindVoiceBySample.c:238"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "load-entry",
+      "guard": "driver_open && loaded < sample_count",
+      "actions": [
+        "loaded++",
+        "ret = 0"
+      ],
+      "calls": [
+        "fopen",
+        "sb_EnsureSampleMemory",
+        "m_alloc"
+      ],
+      "doc": "The sample's sound data (one sound, or a group of variations) is read from the bank file; its last play tick is set to the current game time.",
+      "src": "sb_LoadEntry.c:173"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "evict",
+      "guard": "loaded > 0 && !oldest_in_use",
+      "actions": [
+        "loaded--",
+        "ret = 0"
+      ],
+      "calls": [
+        "sb_FindOldestUnusedSample",
+        "m_FreeTracked"
+      ],
+      "doc": "The loaded sample played longest ago is freed and MemUsed drops; this repeats until the request fits.",
+      "src": "sb_EnsureSampleMemory.c:28"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "evict",
+      "guard": "loaded == 0 || oldest_in_use",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "sb_FindOldestUnusedSample"
+      ],
+      "doc": "The oldest loaded sample is still attached to a voice, or nothing is loaded, so no memory is freed and the request fails.",
+      "src": "sb_EnsureSampleMemory.c:31"
+    }
+  ],
+  "notes": [
+    "The model follows one bank. sb_FindOldestUnusedSample picks the loaded sample with the lowest last_play_tick across all banks, so an eviction may hit another bank than the one being loaded.",
+    "sb_FindOldestUnusedSample tests (voice->playback_flags | 0x10) != 0 (sb_FindVoiceBySample.c:97), which is always true: as soon as any voice points at the chosen sample the search gives up and returns 0, and the following voice->sample = 0 (line 101) is never reached. It does not try the next oldest sample. The C is RELOC in all three editions, so the native code does the same.",
+    "sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:181 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory.",
+    "sb_FindBankByPath matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.",
+    "sb_ReleaseSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.",
+    "GOLD keeps the loader as sb_LoadSampleBankFromFile (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40."
+  ]
+}

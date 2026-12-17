@@ -1,0 +1,345 @@
+{
+  "id": "ai-method-wohnsitz-kaufen",
+  "title": "AI method 0x10 Wohnsitz kaufen",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Computer player method 0x10: buy a house that is offered for sale. The pick callback needs an existing residence and no running action 0xd, takes 66% of the season treasury as budget, allows house types 4 to 7 by privilege and drops the types up to the level of the current home. It then looks for a matching building with a sale offer (action 0x1b): an affordable one becomes a purchase order, an unaffordable one triggers a loan request when the missing share is small enough. The run callback buys the ordered building at the offered price.",
+  "sources": [
+    {
+      "function": "ai_StartWohnsitzKaufen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c",
+      "module": "GOLDTL",
+      "va": "0x00497990",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_RunWohnsitzKaufen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c",
+      "module": "GOLDTL",
+      "va": "0x00497e60",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity kind byte (+2) is 3."
+    },
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "phaseFlag argument: 0 for the actor's own decision, 1 when another method's request is served."
+    },
+    {
+      "name": "msg_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "empty order",
+        "4": "purchase order",
+        "5": "house request from another method",
+        "18": "loan request (0x12)"
+      },
+      "doc": "First byte of the decision message."
+    },
+    {
+      "name": "action_0xd",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch finds a running action 0xd for the entity."
+    },
+    {
+      "name": "owns_residence",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the entity's buildings has a category in gm_ResidenceBuildingMask."
+    },
+    {
+      "name": "type_allowed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The house type in question (4, 5, 6 or 7) has its privilege (1, 5, 9 or 0xc) answered with 2 or 4 and is above the level of the current home."
+    },
+    {
+      "name": "offer_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A candidate building has a sale offer (action 0x1b whose +0xac is the building id)."
+    },
+    {
+      "name": "budget",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "A: 66% of gm_GetSeasonTreasury for the active town."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "B: asking price of the offer (+0xb0)."
+    },
+    {
+      "name": "loan_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "(B - A) / B < (B - v) / v * -0.5 + 0.25, with v the value from gm_CalculateGebaeudeValue."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of the pick callback: 0x10 with a purchase order, the loan method's result, or 0."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of the run callback: 0x10 after a purchase, else 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartWohnsitzKaufen()",
+      "doc": "The decision cycle asks this method whether it wants to act."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunWohnsitzKaufen()",
+      "doc": "The decision cycle executes the order the pick callback wrote."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The method has not been evaluated for this entity in the current cycle."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (0)",
+      "doc": "The method does not act; it returned 0."
+    },
+    {
+      "id": "c-pre",
+      "label": "Preconditions",
+      "kind": "choice",
+      "doc": "Entity kind, decision message kind, running action 0xd and residence ownership are checked."
+    },
+    {
+      "id": "c-search",
+      "label": "Search offers",
+      "kind": "choice",
+      "doc": "Buildings are walked with gm_StartFilteredEntitySearch(1, 6) until one with an allowed type and a sale offer is found."
+    },
+    {
+      "id": "c-price",
+      "label": "Compare price",
+      "kind": "choice",
+      "doc": "The asking price is compared with the budget."
+    },
+    {
+      "id": "selected",
+      "label": "Purchase order written (0x10)",
+      "doc": "The message holds kind 4, the building id and 1; the method returned 0x10."
+    },
+    {
+      "id": "loan",
+      "label": "Loan requested",
+      "doc": "The message holds kind 0x12 and the shortfall; the loan method's pick result was returned."
+    },
+    {
+      "id": "bought",
+      "label": "Bought",
+      "doc": "gm_BuyBuilding was called and the run callback returned 0x10."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497990",
+      "doc": "A new evaluation starts."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497990",
+      "doc": "A new evaluation starts after a rejection."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497990",
+      "doc": "A new evaluation starts while an older order was not run."
+    },
+    {
+      "from": "loan",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497990",
+      "doc": "A new evaluation starts after a loan request."
+    },
+    {
+      "from": "bought",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "0x00497990",
+      "doc": "A new evaluation starts after a purchase."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "kind3 || (phase == 0 && msg_kind != 0) || (phase == 1 && msg_kind != 4 && msg_kind != 5) || action_0xd || !owns_residence",
+      "src": "0x004979d1",
+      "doc": "Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "msg_kind != 0 && (msg_kind != 5 || !type_allowed)",
+      "src": "0x00497d1e",
+      "doc": "A served request must be kind 5 and name a house type the actor may buy; otherwise 0. A kind 4 message passes the phase test but fails here."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-search",
+      "src": "0x00497b9e",
+      "doc": "The budget and the allowed house types are fixed and the building search starts."
+    },
+    {
+      "from": "c-search",
+      "to": "c-price",
+      "guard": "offer_found",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "src": "0x00497c40",
+      "doc": "A building that fits (own decision: category 2, flag 0x5a bit 2 and an allowed type 4 to 7; request: category equal to the requested type) has a sale offer."
+    },
+    {
+      "from": "c-search",
+      "to": "rejected",
+      "guard": "!offer_found",
+      "calls": [
+        "gm_FindNextFilteredEntity"
+      ],
+      "src": "0x00497d06",
+      "doc": "No building with a sale offer fits, so the method returns 0."
+    },
+    {
+      "from": "c-price",
+      "to": "selected",
+      "guard": "budget >= price",
+      "actions": [
+        "msg_kind = 4",
+        "ret = 0x10"
+      ],
+      "src": "0x00497c52",
+      "doc": "The house is affordable: the purchase order with the building id is written and 0x10 returned."
+    },
+    {
+      "from": "c-price",
+      "to": "loan",
+      "guard": "budget < price && loan_ok",
+      "actions": [
+        "msg_kind = 18"
+      ],
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "ai_StartKreditNehmen"
+      ],
+      "src": "0x00497cf3",
+      "doc": "The missing share is small compared with how far the price exceeds the building's value, so the shortfall goes to the loan method (code 0x10) and its result is returned."
+    },
+    {
+      "from": "c-price",
+      "to": "rejected",
+      "guard": "budget < price && !loan_ok",
+      "calls": [
+        "gm_CalculateGebaeudeValue"
+      ],
+      "src": "0x00497ccc",
+      "doc": "Too much money is missing, so the method returns 0 without trying further buildings."
+    },
+    {
+      "from": "selected",
+      "to": "bought",
+      "event": "run",
+      "guard": "msg_kind == 4 && offer_found",
+      "actions": [
+        "run_ret = 0x10"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_BuyBuilding"
+      ],
+      "src": "ai_wohnsitz_kaufen.c:264",
+      "doc": "The sale offer for the ordered building is still there, so the building is bought at the offered price."
+    },
+    {
+      "from": "selected",
+      "to": "rejected",
+      "event": "run",
+      "guard": "msg_kind != 4 || !offer_found",
+      "actions": [
+        "run_ret = 0"
+      ],
+      "src": "ai_wohnsitz_kaufen.c:262",
+      "doc": "The order is not a purchase or the offer has gone, so nothing is bought."
+    }
+  ],
+  "notes": [
+    "ai_StartWohnsitzKaufen is SIZE_MISMATCH. Its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with ai_wohnsitz_kaufen.c.",
+    "Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors are read from 0x00664178, 0x00664158 and 0x006628bc, at the places where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25. Read from the GOLDTL image they are 0.66, -0.5 and 0.25. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.",
+    "The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.",
+    "For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.",
+    "ai_RunWohnsitzKaufen passes the actor's id (a1 + 4), the offer price (+0xb0) and the offer record to gm_BuyBuilding."
+  ]
+}

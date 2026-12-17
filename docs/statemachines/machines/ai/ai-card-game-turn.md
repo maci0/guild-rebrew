@@ -59,7 +59,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `strategy` | input | int | 1 | 0 = 0 random, 1 = 1 keep pairs, 2 = 2 keep best suit, 3 = 3 break the pair | Field +0x2c of the seat. |
+| `strategy` | input | int | 1 | 0 = 0 random, 1 = 1 keep pairs, 2 = 2 keep best suit, 3 = 3 break the pair | Field +0x2c of the seat (game +0x30 + seat * 0x34). gm_ResetCardGameRound sets it to 0 each round and nothing sets it otherwise, so the game always uses 0; 1 to 3 are kept for the simulator. |
 | `pairs` | input | int | 1 | 0..3 | Number of ranks of which the seat holds more than one card. |
 | `first_fits` | input | bool | 0 |  | The first hand card belongs to the seat's best rank (strategies 1 and 3; with two pairs: to one of the two best ranks) or best suit (strategy 2). |
 | `second_fits` | input | bool | 1 |  | The same for the second hand card. |
@@ -76,5 +76,5 @@ stateDiagram-v2
 
 - The variable 'move' is not reset between the two seats (ai_PlayCardGameTurn.c:35), so when the second seat decides to keep its hand, the first seat's move is applied to it again. The function is RELOC matched in all editions (GOLD 0x004a77e0, GOLDDETL 0x00495c50). The model handles one seat and does not carry the stale value.
 - The suit counting loop overwrites the first four rank counts (ai_PlayCardGameTurn.c:69); the counts are not used afterwards.
-- Strategy 3 reads like a deliberately weak player. Whether the strategies map to difficulty or to NPC character was not established.
+- The strategy field (seat +0x2c, recs[k].f24 at game +0x30 + k * 0x34) is set to 0 by gm_ResetCardGameRound (RELOC, GOLDTL 0x004a6ea0; gm_ResetCardGameRound.c:60 and 63) at the start of every round, after gm_InitCardGame has cleared the whole game record. No other card game function (GOLDTL 0x004a6bb0..0x004a7b3c) and no store in d2_RunCardGameDialog (GOLDTL 0x005e6e00, native checked for +0x2c, +0x30, +0x64 and +0x98 stores) writes it. So every NPC plays strategy 0 (a random choice of first card, second card or the gm_ReplaceCardSlot index 2); strategies 1 to 3 are unreachable in the shipped game, and whether they were meant for difficulty or character cannot be told from the code.
 - The surrounding round is documented in game-rules/card-game-round (state 6, AI turn).

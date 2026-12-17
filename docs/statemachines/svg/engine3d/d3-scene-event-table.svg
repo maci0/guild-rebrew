@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 862 364" width="862" height="364" role="img" aria-labelledby="t d" data-machine="d3-scene-event-table" data-body="0 74 862 290">
+<title id="t">Scene and object script event table</title><desc id="d">A scene (+0x3c8) or a 3D object (+0x1d4) can carry a table of 7 script event slots of 0x84 bytes: a handler function and a script name of up to 0x7f characters. The table is allocated when the first slot is set and freed when the last slot is cleared. Scene files store the slots by event name; the game fires slot 4 and 5 on building visits and cutscene cleanup and slot 6 every 500 ticks.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="862" height="364" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · engine3d · 2 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Scene and object script event table</text>
+<line class="fa-rule" x1="24" y1="66" x2="415" y2="66"/><line class="fa-rule" x1="447" y1="66" x2="838" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="431.0" cy="66.0" r="7"/><circle cx="431.0" cy="66.0" r="2.4"/><line x1="438.0" y1="66.0" x2="441.0" y2="66.0"/><line x1="435.9" y1="70.9" x2="438.1" y2="73.1"/><line x1="431.0" y1="73.0" x2="431.0" y2="76.0"/><line x1="426.1" y1="70.9" x2="423.9" y2="73.1"/><line x1="424.0" y1="66.0" x2="421.0" y2="66.0"/><line x1="426.1" y1="61.1" x2="423.9" y2="58.9"/><line x1="431.0" y1="59.0" x2="431.0" y2="56.0"/><line x1="435.9" y1="61.1" x2="438.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M405.0,164.0 C405.0,164.0 412.2,193.0 477.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M405.0,164.0 C405.0,164.0 412.2,193.0 477.0,222.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M518.0,222.0 C518.0,193.0 518.0,168.3 518.0,143.5 C518.0,118.8 518.0,94.0 518.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M518.0,222.0 C518.0,193.0 518.0,168.3 518.0,143.5 C518.0,118.8 518.0,94.0 518.0,70.0"/>
+<rect class="fa-lbg" x="443.0" y="116.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="517.5" y="130.0" text-anchor="middle">set</text>
+<text class="fa-gd" x="517.5" y="144.0" text-anchor="middle">[idx != 0 &amp;&amp; id != 0]</text>
+<text class="fa-ac" x="517.5" y="158.0" text-anchor="middle">/ used = used + 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M435.0,43.6 C425.0,43.6 422.0,45.8 422.0,48.0 C422.0,50.2 425.0,52.4 435.0,52.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M435.0,43.6 C425.0,43.6 422.0,45.8 422.0,48.0 C422.0,50.2 425.0,52.4 435.0,52.4"/>
+<rect class="fa-lbg" x="270.0" y="31.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="344.5" y="45.0" text-anchor="middle">set</text>
+<text class="fa-gd" x="344.5" y="59.0" text-anchor="middle">[idx != 0 &amp;&amp; id != 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M435.0,34.8 C256.0,34.8 253.0,41.4 253.0,48.0 C253.0,54.6 256.0,61.2 435.0,61.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M435.0,34.8 C256.0,34.8 253.0,41.4 253.0,48.0 C253.0,54.6 256.0,61.2 435.0,61.2"/>
+<rect class="fa-lbg" x="24.0" y="24.0" width="226" height="48" rx="4"/>
+<text class="fa-ev" x="137.0" y="38.0" text-anchor="middle">set</text>
+<text class="fa-gd" x="137.0" y="52.0" text-anchor="middle">[idx != 0 &amp;&amp; id == 0 &amp;&amp; used &gt; 1]</text>
+<text class="fa-ac" x="137.0" y="66.0" text-anchor="middle">/ used = used - 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M560.0,70.0 C722.0,94.0 722.0,105.0 722.0,114.5 C722.0,124.0 722.0,132.0 722.0,140.0 C722.0,148.0 722.0,156.0 722.0,167.3 C722.0,178.5 722.0,193.0 559.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M560.0,70.0 C722.0,94.0 722.0,105.0 722.0,114.5 C722.0,124.0 722.0,132.0 722.0,140.0 C722.0,148.0 722.0,156.0 722.0,167.3 C722.0,178.5 722.0,193.0 559.0,222.0"/>
+<rect class="fa-lbg" x="606.0" y="116.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="722.0" y="130.0" text-anchor="middle">set</text>
+<text class="fa-gd" x="722.0" y="144.0" text-anchor="middle">[idx != 0 &amp;&amp; id == 0 &amp;&amp; used == 1]</text>
+<text class="fa-ac" x="722.0" y="158.0" text-anchor="middle">/ used = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M395.0,236.7 C385.0,236.7 382.0,240.3 382.0,244.0 C382.0,247.7 385.0,251.3 395.0,251.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M395.0,236.7 C385.0,236.7 382.0,240.3 382.0,244.0 C382.0,247.7 385.0,251.3 395.0,251.3"/>
+<rect class="fa-lbg" x="230.0" y="227.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="304.5" y="241.0" text-anchor="middle">set</text>
+<text class="fa-gd" x="304.5" y="255.0" text-anchor="middle">[idx == 0 || id == 0]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M477.0,70.0 C328.0,94.0 328.0,105.0 328.0,114.5 C328.0,124.0 328.0,132.0 328.0,140.0 C328.0,148.0 328.0,156.0 328.0,167.3 C328.0,178.5 328.0,193.0 436.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M477.0,70.0 C328.0,94.0 328.0,105.0 328.0,114.5 C328.0,124.0 328.0,132.0 328.0,140.0 C328.0,148.0 328.0,156.0 328.0,167.3 C328.0,178.5 328.0,193.0 436.0,222.0"/>
+<rect class="fa-lbg" x="288.0" y="123.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="327.5" y="137.0" text-anchor="middle">free</text>
+<text class="fa-ac" x="327.5" y="151.0" text-anchor="middle">/ used = 0</text>
+</g>
+<circle class="fa-dot" cx="405" cy="156" r="6"/>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="395" y="222" width="205" height="44" rx="22"/>
+<text x="497.5" y="249" text-anchor="middle">No table (pointer 0)</text>
+</g>
+<g class="fa-state" data-id="allocated">
+<rect x="435" y="26" width="166" height="44" rx="22"/>
+<text x="518" y="53" text-anchor="middle">Table allocated</text>
+</g>
+</g></svg>

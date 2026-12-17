@@ -1,4 +1,4 @@
-# Drain target points action
+# Interrogate someone privilege (drain target points)
 
 Generated from [`data/game-rules/drain-target-ap-action.json`](../../data/game-rules/drain-target-ap-action.json). Do not edit.
 
@@ -12,7 +12,7 @@ An office privilege that costs the actor 2 points and takes 3 points from a chos
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 6 | 13 |  |
 
-![Drain target points action](../../svg/game-rules/drain-target-ap-action.svg)
+![Interrogate someone privilege (drain target points)](../../svg/game-rules/drain-target-ap-action.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -54,12 +54,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | start |  | NPC or player | An office holder starts the privilege that takes action points from another person. The German name of the privilege was not resolved. | `result = 2` |  | `gm_HandleDrainTargetAP.c:42` |
-| 1 | NPC or player | automatic | `!is_local && ap < 2` | Returned | The AI person has fewer than the 2 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:55` |
-| 2 | NPC or player | automatic | `!is_local && used` | Returned | The AI person already used this privilege. The same code 0x20 as for missing points is returned. | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:58` |
-| 3 | NPC or player | automatic | `!is_local && !target_found` | Returned | The chosen victim no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleDrainTargetAP.c:62` |
+| 0 | Idle | start |  | NPC or player | An office holder starts the privilege that takes action points from another person. Its texts (0x1dd6 to 0x1dda, key _PA_UNIQUE_VERHOER in the game's text data) name it Verhoer, 'Interrogate someone'. | `result = 2` |  | `gm_HandleDrainTargetAP.c:42` |
+| 1 | NPC or player | automatic | `!is_local && ap < 2` | Returned | The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:69, ai_ExecuteAmtAction.c:86). | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:55` |
+| 2 | NPC or player | automatic | `!is_local && used` | Returned | The AI person already used this privilege. The same failure code 0x20 as for missing points is returned. | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:58` |
+| 3 | NPC or player | automatic | `!is_local && !target_found` | Returned | The chosen victim no longer exists. Code 0x60 sets both failure bits, so the AI caller treats the request as not carried out. | `ret = 0x60` |  | `gm_HandleDrainTargetAP.c:62` |
 | 4 | NPC or player | automatic | `!is_local` | Returned | The AI person spends 2 points, the victim loses 3 and is told by a message, and the privilege is marked used. Code 0x10 tells the AI caller the action was carried out. | `ap -= 2`<br>`used = 1`<br>`ret = 0x10` | `cm_RequestModifyHealth` `cm_RequestChangeBits` `he_PostEntityMessage` | `gm_HandleDrainTargetAP.c:65` |
-| 5 | NPC or player | automatic | `used` | Returned | The player already used this privilege. A message box (text 0x1ce0) says so. | `ret = 0x81` | `d2_ShowModalMessageBox` | `gm_HandleDrainTargetAP.c:76` |
+| 5 | NPC or player | automatic | `used` | Returned | The player already used this privilege. A message box (text 0x1ce0, 'You have already used this privilege here...') says so. | `ret = 0x81` | `d2_ShowModalMessageBox` | `gm_HandleDrainTargetAP.c:76` |
 | 6 | NPC or player | automatic |  | Target picker open | The player is shown the list of persons to choose a victim. |  | `d2_OpenTargetPicker` | `gm_HandleDrainTargetAP.c:85` |
 | 7 | Target picker open | picker-cancelled |  | Returned | The player left the picker. Nothing is spent. | `ret = 2` |  | `gm_HandleDrainTargetAP.c:86` |
 | 8 | Target picker open | picked |  | Modal dialog open | A victim is chosen. The player sees a confirmation form. |  | `d2_LoadForm` | `gm_HandleDrainTargetAP.c:89` |
@@ -99,4 +99,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Return code 0x81 marks the used case for the local player. Its bit meanings were not established.
+- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien.c:257-261), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien.c:216-232). Result 2 (cancel) leaves the panel unchanged.
+- Texts used (game's text data): 0x1dd7 asks whom to interrogate, 0x1dd8 is the confirmation dialog with the cost, 0x1dd9 tells the actor the target lost the points, 0x1dda tells the target 'You are being interrogated!' and that it cost him points.

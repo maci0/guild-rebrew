@@ -41,7 +41,7 @@ stateDiagram-v2
 | Menu |  | initial | The player has not chosen a save. |  |
 | Load dialog |  | choice | The player picks a saved network game from the list or cancels. |  |
 | Open save |  | choice | The client part of the save is opened to read its header. |  |
-| Old or new header |  | choice | Headers from version 0x10054 on also hold the last name, a map or speed byte and the start year. |  |
+| Old or new header |  | choice | Headers from version 0x10054 on also hold the player's family name, faith and coat of arms. |  |
 | Session prepared |  | final | The host name is 127.0.0.1, gm_ClientModeFlags has bits 0x50 set and the session record (type 4, size 0x6a) holds the saved player count, player name, save name and the eight dwords from header offset 0x78. |  |
 | Nothing chosen |  | final | The dialog was cancelled or the file is missing. The menu stays as it was. |  |
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 2 | Load dialog | automatic |  | Open save | The player chose a save, whose header is read next. |  | `vfs_Tfopen` | `ls_LoadNetworkSaveHeader.c:58` |
 | 3 | Open save | automatic | `!open_ok` | Nothing chosen | The chosen file cannot be opened. | `ret = 0` |  | `ls_LoadNetworkSaveHeader.c:108` |
 | 4 | Open save | automatic |  | Old or new header | The header is read and the session record is filled from it. | `slot_state = 0x7f` | `ls_LoadSavegameHeader` | `ls_LoadNetworkSaveHeader.c:61` |
-| 5 | Old or new header | automatic | `version >= 0x10054` | Session prepared | A current save also restores last name, the byte at +0x63 and the start year. | `ret = 1` | `CloseVfsStream` | `ls_LoadNetworkSaveHeader.c:94` |
+| 5 | Old or new header | automatic | `version >= 0x10054` | Session prepared | A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64). | `ret = 1` | `CloseVfsStream` | `ls_LoadNetworkSaveHeader.c:94` |
 | 6 | Old or new header | automatic |  | Session prepared | An older save restores the first name only. | `ret = 1` | `CloseVfsStream` | `ls_LoadNetworkSaveHeader.c:104` |
 
 ## Events
@@ -82,5 +82,5 @@ stateDiagram-v2
 ## Notes
 
 - The result of ls_LoadSavegameHeader is not checked.
-- lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear are named as in the source. What each setting controls in the lobby was not traced.
+- lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup.c:176-183), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.
 - GOLD 0x00532ae0 and GOLDDETL 0x00520e00 build the same body, status RELOC.

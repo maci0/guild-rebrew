@@ -123,4 +123,4 @@ stateDiagram-v2
 
 ## Notes
 
-- sb_InitializeVoicePlayback is the GOLD build's copy of this function (GOLD 0x00427110, status SIZE_MISMATCH). Its C body has the same steps with goto exits. The GOLD native code was not disassembled; the machine is sourced from the RELOC matched GOLDTL sb_StartVoice.
+- sb_InitializeVoicePlayback is the GOLD build's copy of this function (GOLD 0x00427110, C status SIZE_MISMATCH, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolumeChecked, msx_SetSamplePanChecked, msx_SetSampleLoopCountChecked and msx_StartSamplePlayback.

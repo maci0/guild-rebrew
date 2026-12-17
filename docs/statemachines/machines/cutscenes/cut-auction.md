@@ -107,14 +107,6 @@ stateDiagram-v2
 
 - [Bid of a computer character](cut-auction-ai-bid.md): Decides whether a computer character bids in an auction round and how much. He spends at most a third to nearly half of his wealth.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- cut_RunAuction.c:276 and :279 delay the voice by 500, native 0x004e3a4d by 250.
-- cut_RunAuction.c:312 writes the end-of-auction flag into building field 0x69, native 0x004e3bc9 writes the winning bid.
-- cut_RunAuction.c:302 announces the stored bid of the winner, native 0x004e3b4e the running price, which is normally the same.
-
 ## Notes
 
 - The reduced price is 90 percent of the full one (constant 0.9 at 0x00664090). The other tenth goes to the office holder.

@@ -73,10 +73,10 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `selected` | input | int | 1 | 0..32 | Selected fighters the player may command. Zero while the right shift key is held, because the code does not count them then. |
-| `weapon_cursor` | input | int | 35 | 0 = normal pointer, 14 = goods, 24 = weapon 0x160, 25 = bomb (0x174), 26 = weapon 0x154, 27 = conquest point, 28 = exit, 30 = weapon 0x16e (lingering damage), 31 = weapon 0x158, 33 = weapon 0x15e, 35 = weapon 0x156, no weapon, or several fighters, 37 = pot (0x176) | Pointer picture of the weapon carried by the last selected fighter. |
+| `weapon_cursor` | input | int | 35 | 0 = normal pointer, 14 = goods, 24 = Crossbow 0x160, 25 = Bomb 0x174, 26 = Dagger 0x154, 27 = conquest point, 28 = exit, 30 = Poison Dagger 0x16e (lingering damage), 31 = Long Sword 0x158, 33 = Pistol 0x15e, 35 = Rapier 0x156, no weapon, or several fighters, 37 = Pot Grenade 0x176 | Pointer picture of the weapon carried by the last selected fighter. |
 | `over_button` | input | bool | 0 |  | The pointer is over a button of the battle display. |
 | `attackable` | input | bool | 1 |  | The person under the pointer is not under the control of the player. |
-| `cursor` | output | int | 0 | 0 = normal pointer, 14 = goods, 24 = weapon 0x160, 25 = bomb (0x174), 26 = weapon 0x154, 27 = conquest point, 28 = exit, 30 = weapon 0x16e (lingering damage), 31 = weapon 0x158, 33 = weapon 0x15e, 35 = weapon 0x156, no weapon, or several fighters, 37 = pot (0x176) | Pointer picture shown (d2_CursorStateId). |
+| `cursor` | output | int | 0 | 0 = normal pointer, 14 = goods, 24 = Crossbow 0x160, 25 = Bomb 0x174, 26 = Dagger 0x154, 27 = conquest point, 28 = exit, 30 = Poison Dagger 0x16e (lingering damage), 31 = Long Sword 0x158, 33 = Pistol 0x15e, 35 = Rapier 0x156, no weapon, or several fighters, 37 = Pot Grenade 0x176 | Pointer picture shown (d2_CursorStateId). |
 
 ## Sources
 
@@ -86,6 +86,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Item ids are given where the weapon name is not known from the code read here.
+- Weapon names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8, read from the game's text data).
 - Line 144 would show the weapon pointer over own men with the right shift key, but line 88 counts no selected fighter while the key is held, so that case cannot occur.
 - The GOLDDETL build of this function is NEAR_MATCHING; the GOLDTL build used here matches.

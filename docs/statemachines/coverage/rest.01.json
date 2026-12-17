@@ -1,0 +1,2075 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c",
+    "verdict": "lookup",
+    "reason": "gm_GetBuildingSlotLimits copies entry `index` of the 0x58-pair table plt_PairTable to the caller and returns 0 for an index of 0x58 or more."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c",
+    "verdict": "part-of",
+    "machine": "runtime-ls-net-save-load",
+    "reason": "Client handler that allocates cm_LoadBuf with the announced size and resets cm_LoadBufOffset to 0, starting the transfer that ls_WaitAndLoadNetSave waits on."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c",
+    "verdict": "part-of",
+    "machine": "runtime-ls-net-save-load",
+    "reason": "Copies one 0x80-byte chunk into cm_LoadBuf and advances cm_LoadBufOffset, which ls_WaitAndLoadNetSave compares with cm_LoadBufSize."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ChkClientElectionOrTrade.c",
+    "verdict": "part-of",
+    "machine": "cm-election-or-trade",
+    "reason": "Client check for command 0x53: 'cler' passes only when the 0x12c object's year is at most one behind gm_GameTime, 'buy ' fails when one of its three slots already holds the id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ChkClientSellObjekt.c",
+    "verdict": "part-of",
+    "machine": "cm-sell-objekt",
+    "reason": "Client check for command 0x11 that resolves both owners and refuses when the source lacks the amount or the target lacks capacity or market stock."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ChkGraveyardTransfer.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Client handler of command 0x61: runs gv_MoveSlotEntry on the payload and writes status 1 into the command result when it returns 0, else 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ChkOfficeCandidateGold.c",
+    "verdict": "part-of",
+    "machine": "amt-office-application",
+    "reason": "GOLD group check that accepts the office application command when amt_ValidateOfficeCandidate on its payload returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ClientExAllocAlchemist.c",
+    "verdict": "part-of",
+    "machine": "alchemy-alloc-alchemist",
+    "reason": "Client handler that adopts the server id or rolls a seed offline, seeds the RNG and calls ahm_ExAllocAlchemist, returning the new slot in the result."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Client handler that adopts the server id, removes the town currency object amount from the source and adds it to the target, failing if either side refuses."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_CompleteAction0x0f.c",
+    "verdict": "part-of",
+    "machine": "he-run-transport",
+    "reason": "Finds the transport action (kind 0x0f) of the given entity, sets its due time +0x52 to gm_GameTime and sends it with cm_SendSetHE so it runs on the next tick."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c",
+    "verdict": "stateless",
+    "reason": "Counts the 0x44-byte stat entries of a building whose first int is not -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_CreateGebaeude.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Client handler that allocates a Gebaeude for the resolved owner, copies flags and init block, and stores its id in cm_LastBuildingId for later -3 references."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c",
+    "verdict": "stateless",
+    "reason": "Picks a random point inside grid cell (x, y) of the path grid, one eighth of the grid size wide, and converts it to world coordinates."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c",
+    "verdict": "part-of",
+    "machine": "cm-raw-payload-staging",
+    "reason": "Stages 0x114 bytes as raw payload and queues a cmdt_ALLOC_CUTSCENE packet that carries it as fragments."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAdjustResourceSlots.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Client handler of command 0x67: runs gm_ExecCannonFire on the payload and reports status 1 when it returns nonzero, else returns -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAllocCharacter.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Client handler that seeds the RNG, allocates a kind 0xd character in the given building with an optional held object and stores its id in cm_LastEntityId."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Client handler that allocates a Spieler of kind 6 or 7 from the packet's parents, look and names, copies the family name to the parent records and sets cm_LastEntityId."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Client handler that allocates an Objekt of the packet's type under the resolved parent, copies 0x1f init bytes and stores its id in cm_LastObjectId."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Client handler that seeds the RNG, allocates a Spieler at the resolved location and stores its id in cm_LastEntityId for later -2 references."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAssignResidence.c",
+    "verdict": "part-of",
+    "machine": "cm-residence-occupancy",
+    "reason": "Moves a character into a building, raising the resident count +0x65 of a class 1 building up to its slot limit and lowering the old building's count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExBlockCharacter.c",
+    "verdict": "part-of",
+    "machine": "amt-office-slot-status",
+    "reason": "Client handler of 0x5b that adds a clamped delta to byte +0x1b1, leaves the world HUD for the local player when it becomes positive, and releases the character's offices."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExCancelCharacterActions.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Finds the character by its numeric name and empties its action queue with ch_CancelActionQueue."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExChrGotoSceneObject.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues actions 0x38(0), 0x33 (walk to the named scene object of a building or object, with the target point when resolved) and 0x38(1) on the character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExClearEvidenceLink.c",
+    "verdict": "part-of",
+    "machine": "gs-evidence-link-slot",
+    "reason": "Frees the first of the 0x800 evidence link slots whose owner and key match the command by setting both to -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExClearObjektResources.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Client handler of command 0x69 that frees an object's route point list and clears the pointer."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Client handler that removes an item from a storage object (type 0x2a or 0x116) only when exactly one unit of it is stored."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExCreateAction0x38.c",
+    "verdict": "part-of",
+    "machine": "ch-fade-action",
+    "reason": "Client handler of 0x33 that finds the character by its numeric name and creates the fade action 0x38 with the packet argument."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExCreateCutsceneCharAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "GOLDDETL handler of 0x4e that queues action 0x2d (flagged 2, and 8 with a partner name) on the named actor when a result buffer is given, else action 0x3a."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExDestroyEntityCharacter.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Destroys the 3D character instance of an entity record and clears its pointer, reporting status 1, or fails when none exists."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExDisasterCommand.c",
+    "verdict": "part-of",
+    "machine": "disaster-scheduler",
+    "reason": "Client handler that passes the payload to gm_DispatchDisasterCommand and reports status 1 when it succeeds."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExDispatchSlotNCt.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Client handler of command 0x66: code 'nCTa' reserves and 'nCTd' frees a cannon tower slot for the id, any other code returns -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExExitToFrameLoop.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "GOLD handler that leaves the current frame handler for main_RunGameLoop and reports status 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExExitToMainFrame.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "GOLDTL and GOLDDETL handler that leaves the current frame handler for main_RunGameLoop and reports status 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExGebUpgrade.c",
+    "verdict": "part-of",
+    "machine": "cm-building-upgrade-level",
+    "reason": "Client handler that raises a building's type to the next level (refused at max level), restores half the missing condition, then reloads the level's 3D model, season textures and smoke script."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c",
+    "verdict": "part-of",
+    "machine": "gs-evidence-link-slot",
+    "reason": "Takes an evidence link slot from gs_AllocEvidenceSlot and stores the owner and key in it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExMarktSlotDelta.c",
+    "verdict": "part-of",
+    "machine": "action-markt-supervisor-pass",
+    "reason": "Client handler of command 0x40 that adds the packet's deltas to stock, price factor, market price and three other fields of a market slot, as sent by the market supervisor."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityLevel.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Client handler of 0x5d that adds a delta to one of the five skill bytes +0x80..+0x84 of a character and clamps it to 0..252."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExModifyHealth.c",
+    "verdict": "machine",
+    "machine": "cm-health-clamp",
+    "reason": "Client handler of 0x5a that adds a delta to the character's points at +0x194 and clamps them to 0..50."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Client handler that unlinks an object from the source owner's inventory list and pushes it on the destination owner's list with the new parent id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExNoop.c",
+    "verdict": "stateless",
+    "reason": "Returns 0; placeholder handler for command ids that do nothing on this side."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExPlayCharacterAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Finds the character by its numeric name and queues the named animation with ch_QueuePlayAnimation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c",
+    "verdict": "machine",
+    "machine": "cm-prod-objekt",
+    "reason": "Client handler of command 0x12 that limits the count by materials and storage, consumes materials, adds the product and books its value to the owner."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExReduceLifespan.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Client handler of 0x52 that schedules a floating text, subtracts the amount from the target's field +0x24 and stores the packet flag in byte +8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-ready",
+    "reason": "Removes one participant id from a cutscene's list and from the active cutscene's participant slots via cut_RemoveParticipant."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c",
+    "verdict": "part-of",
+    "machine": "gm-kill-spieler",
+    "reason": "Clears the character's action slot, ends its running script and calls gm_KillSpieler with the packet's remove mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExReplaceCharacterModel.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch",
+    "reason": "GOLD handler that replaces a character's 3D model with the named one, keeping position, rotation and lighting, and stores the model name parts in the character record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSendCutCommand51.c",
+    "verdict": "part-of",
+    "machine": "combat-unit-task",
+    "reason": "Client handler of 0x51 for the local cutscene: overwrites a participant's 0x2c-byte unit task record only when its task state (and for state 2 its target) still matches the packet."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSetCutsceneState.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-ready",
+    "reason": "Client handler of 0x65 that stores the packet value in field +0xc of the cutscene record; cm_RequestSetCutsceneMaster sends the new host entity id this way."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSetEntityRoute.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Client handler of 0x68 that frees an object's route list and builds a new linked route from the points in cm_IncomingPacketData."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSetMarktSlot.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "Client handler of 0x3f that overwrites a town's whole 0x80-byte market slot with the copy sent by cm_SendUpdateSlot80 from gm_UpdateMarketStockSlots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSpawnBuildingCharacter.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-20-3f",
+    "reason": "Client handler of 0x34 that spawns the 3D character of an entity in a building through init_SpawnBuildingCharacter and returns it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExStopEntityScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Client handler of 0x4d that requests exit of the script running on the entity's character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Client handler that removes the town's currency object amount from the source without killing it and adds it to the destination."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateBuildingSmoke.c",
+    "verdict": "part-of",
+    "machine": "building-smoke-effect",
+    "reason": "Client handler of 0x42 that refreshes the smoke effect of a building that has a scene object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateCharacterSubRecord.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Client handler of 0x4f that writes the entry count and up to two byte pairs into the running 0x3a action record of a character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateCityEconomy.c",
+    "verdict": "part-of",
+    "machine": "city-population",
+    "reason": "Client handler of 0x41 that passes the payload to gm_UpdateCityEconomyStats."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateCutsceneEntitySlot.c",
+    "verdict": "part-of",
+    "machine": "combat-unit-task",
+    "reason": "Client handler for the local cutscene that copies a 0x2c-byte unit task record into a participant's slot and frees it when the task state is 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateResidenceDecor.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Client handler of 0x43 that refreshes the owner decoration of the character's current building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpgradeBuilding.c",
+    "verdict": "part-of",
+    "machine": "cm-building-upgrade-level",
+    "reason": "GOLD version of the level-up handler: raises the type to the next level, restores condition, reloads, inflates and relights the 3D model."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExUseGate.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Resolves source and target gate objects of a building and queues a gate walk for the character with ch_UseGate."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExWalkToDummyAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Client handler of 0x2e that queues action 0x2d with three packet arguments on the character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c",
+    "verdict": "lookup",
+    "reason": "Returns a building's slot count from its prototype level (8, 12 or 16 base) raised by the upgrade bytes +0x19..+0x1b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_HasStraftatEntry.c",
+    "verdict": "part-of",
+    "machine": "gs-evidence-link-slot",
+    "reason": "Returns 1 when one of the evidence link slots holds the given owner and key."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_InitCommandQueuePool.c",
+    "verdict": "part-of",
+    "machine": "cm-command-queue-lifecycle",
+    "reason": "Links the 0x2000 command nodes into the free list, clears queue heads and tick, and marks every status slot done with result -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestAllocSpieler.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Builds and queues command 0x0b (allocate Spieler) with type, parents, location, two stats and flags; its handler sets the -2 id slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestAllocThemaPredigt.c",
+    "verdict": "part-of",
+    "machine": "action-predigt",
+    "reason": "Builds and queues command 0x2d that creates the sermon topic object for an owner."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestAllocWarEvent.c",
+    "verdict": "part-of",
+    "machine": "cm-war-event-upsert",
+    "reason": "Builds and queues command 0x5e with the building id and 0x1c bytes of attack data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestCancelEntityEvent.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Queues command 0x4d, whose handler ends the script running on the entity's character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChTalkAction.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues command 0x4e with actor name, destination and optional target name, which creates a character action on every client."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChangeBits.c",
+    "verdict": "part-of",
+    "machine": "cm-modify-entity-field-bits",
+    "reason": "Builds and queues command 0x19 with entity, field offset, width, set mask and clear mask."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChangeFloat.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Builds and queues command 0x1a that adds a delta to a float field of a record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChangePlayerHe.c",
+    "verdict": "part-of",
+    "machine": "action-slot-assignment",
+    "reason": "Queues command 0x47 whose handler cm_ExChangePlayerHe clears the character's action assignment."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChrMoveToUniverse.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues command 0x30 (go to scene object) with character, building, object and a dummy name copied only when shorter than 0x20 characters (else an error is reported); the packet is queued either way."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChrWalkToDummy.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues command 0x2f with character, building, object and dummy name so the character walks to that marker."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestClearEvidenceLink.c",
+    "verdict": "part-of",
+    "machine": "gs-evidence-link-slot",
+    "reason": "Queues command 0x25 that frees the evidence link slot of the owner and key."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestClearSceneEntries.c",
+    "verdict": "part-of",
+    "machine": "lb-client-lobby-update-dispatch",
+    "reason": "Queues lobby command 0x5f with sub code 0 and an empty body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c",
+    "verdict": "part-of",
+    "machine": "cm-relation-matrix-update",
+    "reason": "Queues command 0x1b with target, source, value, mode and the two difficulty factors."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestCreateGeb.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x4c with building kind, position and rotation plus a position text; refuses kind 0 with -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestCutsceneReady.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-ready",
+    "reason": "Queues command 0x59 with the 0x48-byte participant list to reserve characters for a cutscene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestElectionOrTrade.c",
+    "verdict": "part-of",
+    "machine": "cm-election-or-trade",
+    "reason": "Queues command 0x53 with the 0x14-byte code and id body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestExitToFrameLoop.c",
+    "verdict": "part-of",
+    "machine": "app-frame-handler-stack",
+    "reason": "Queues command 0x1f, whose handler returns every client to main_RunGameLoop."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestFreeEntity.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Queues command 0x0e that deletes the record with the given 16-bit id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestJoinLeaveElection.c",
+    "verdict": "part-of",
+    "machine": "cm-election-join-leave",
+    "reason": "Queues command 0x54 with the join, leav or cler code and the candidate."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestKillSpieler.c",
+    "verdict": "part-of",
+    "machine": "gm-kill-spieler",
+    "reason": "Queues command 0x21 that removes a person with the given mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestLinkEvidence.c",
+    "verdict": "part-of",
+    "machine": "gs-evidence-link-slot",
+    "reason": "Queues command 0x24 that stores an evidence key for an owner."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestModifyEntityLevel.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x5d that adds a delta to one of the five skill bytes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestModifyHealth.c",
+    "verdict": "part-of",
+    "machine": "cm-health-clamp",
+    "reason": "Queues command 0x5a that adds a delta to the character's points at +0x194."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestMoveCredits.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Two wrappers that queue command 0x0f (move credits) or 0x10 (transfer without killing the payer's money record) with payer, payee, town and amount."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestMoveObjekt.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-00-1f",
+    "reason": "Queues command 0x13 that moves an object between two owners."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestMoveSlot.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Queues command 0x61 with 0x19 bytes of graveyard slot move data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestPlayAnimation.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues command 0x37 with entity, animation name and repeat count, which queues the animation on every client."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestPreloadSceneEntry.c",
+    "verdict": "part-of",
+    "machine": "lb-client-lobby-update-dispatch",
+    "reason": "Queues lobby command 0x5f with sub code 5 and an entry id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestReduceLifespan.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x52 with entity, amount and flag."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestRemoveCutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-scheduler",
+    "reason": "Queues command 0x58 that removes a cutscene by id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestRemoveCutsceneParticipant.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-ready",
+    "reason": "Queues command 0x2a that strikes a participant from a cutscene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSendChat.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-chat-console",
+    "reason": "Queues command 0x4b with a 0x80-byte chat text."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSendCutInfo.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-turn-round",
+    "reason": "Queues command 0x26 with player and cutscene id plus a text with the player id and gm_GameTicks."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSetCutsceneMaster.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-ready",
+    "reason": "Queues command 0x65 that stores a new host entity id in field +0xc of the cutscene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSetEntityLevel.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x48 that sets a character's profession byte."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSetLaw.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x46 with the law change body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSetWohnsitz.c",
+    "verdict": "part-of",
+    "machine": "cm-residence-occupancy",
+    "reason": "Queues command 0x39 that moves a character into a building as its residence."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSlot170Command.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Queues command 0x66 with a code and an id to reserve or free a cannon tower slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSpawnBuildingCharacter.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-20-3f",
+    "reason": "Queues command 0x34 that spawns an entity's 3D character at a building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestSysMessage.c",
+    "verdict": "part-of",
+    "machine": "cm-ex-sysmessage",
+    "reason": "Queues command 0x20 with a sub type byte and up to 0x7c bytes of data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateBuildingSmoke.c",
+    "verdict": "part-of",
+    "machine": "building-smoke-effect",
+    "reason": "Queues command 0x42 that refreshes a building's smoke on every client."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateEconomyStats.c",
+    "verdict": "part-of",
+    "machine": "city-population",
+    "reason": "Queues command 0x41 with 0x3a bytes of city economy figures."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateGameTime.c",
+    "verdict": "part-of",
+    "machine": "app-round-loop",
+    "reason": "Queues command 0x1e with a new game time stamp, or returns -1 when the stamp equals the current clock."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateResidenceDecor.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x43 that refreshes the decoration of the character's building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestUseGate.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues command 0x36 that makes a character pass a building's gate."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_RequestWalkOnPath.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Queues command 0x2e that makes the character walk to a grid cell toward a target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SaveGameAndWait.c",
+    "verdict": "part-of",
+    "machine": "app-pending-save",
+    "reason": "Sends system message 0xe with the save name and runs frame loops with a status banner until the command status reports it done."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAdjustResourceSlots.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Queues command 0x67 with a 0x80-byte body for gm_ExecCannonFire."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c",
+    "verdict": "part-of",
+    "machine": "alchemy-alloc-alchemist",
+    "reason": "Queues command 0x63 with the 0x24-byte alchemist allocation body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocCharacter.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Queues command 0x49 with kind, building, held object, gender, variant, item and name for a new character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocClientSpieler.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Queues command 0x0c with parents, look, face, seed, hair, body and names for a player's own character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocCutscene.c",
+    "verdict": "part-of",
+    "machine": "cm-raw-payload-staging",
+    "reason": "Stages the 0x114-byte cutscene record as raw payload and queues command 0x27 that carries it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Queues command 0x62 with 0x19 bytes of graveyard worker data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAllocObjekt.c",
+    "verdict": "part-of",
+    "machine": "cm-last-created-id-slots",
+    "reason": "Queues command 0x15 with owner, object type and 0x1f init bytes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendAssignOffice.c",
+    "verdict": "part-of",
+    "machine": "amt-office-application",
+    "reason": "Queues command 0x44 with the office assignment body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendBlockCharacter.c",
+    "verdict": "part-of",
+    "machine": "amt-office-slot-status",
+    "reason": "Queues command 0x5b with entity, byte delta and the flag that decides whether the character's offices are vacated."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendCancelCharacterActions.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Queues command 0x31 that empties a character's action queue."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendChainRecordLookup.c",
+    "verdict": "part-of",
+    "machine": "plant-slot-command",
+    "reason": "Queues command 0x2c with entity, grid cell, plant type, mode and action serial for a plant slot operation."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendChangePlayerIdentity.c",
+    "verdict": "part-of",
+    "machine": "gm-change-player-identity",
+    "reason": "Queues command 0x0d with player and new identity."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendChatMessage.c",
+    "verdict": "part-of",
+    "machine": "lb-client-lobby-update-dispatch",
+    "reason": "Queues lobby command 0x5f with sub code 6, the local client id, channel and up to 0x3f characters of text."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendCopyEntityData.c",
+    "verdict": "part-of",
+    "machine": "action-record-lifecycle",
+    "reason": "Replaces zero ids in the eight-slot list at +0x38 with -1, stages the 0xf8-byte action record and queues command 0x1c that creates it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendCutCommand51.c",
+    "verdict": "part-of",
+    "machine": "combat-unit-task",
+    "reason": "Queues command 0x51 with the cutscene id, the locally active cutscene id and a 0x2c-byte unit task record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendEntityLookup.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Queues command 0x57 that removes an entity's 3D character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendExecuteOffice.c",
+    "verdict": "part-of",
+    "machine": "amt-office-command",
+    "reason": "Queues command 0x45 with the office execution body and returns the status slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendKillTransporter.c",
+    "verdict": "part-of",
+    "machine": "he-run-transport",
+    "reason": "Queues command 0x4a that removes a transporter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendLoadChunk.c",
+    "verdict": "part-of",
+    "machine": "ls-send-game",
+    "reason": "Queues command 0x09 with one 0x80-byte chunk of the save game."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendLogAction.c",
+    "verdict": "part-of",
+    "machine": "cm-command-group-check",
+    "reason": "Queues a type 5 packet (command group begin) carrying a 0x80-character label."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendMarktSlotDelta.c",
+    "verdict": "part-of",
+    "machine": "action-markt-supervisor-pass",
+    "reason": "Computes the difference between a wanted market slot and the town's current slot and queues it as command 0x40."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendPlayerReturnToBuilding.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Finds the local player's character and, when he_GetEntityReturnTarget gives a target, queues the move to its entrance dummy and a walk."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendProdObjekt.c",
+    "verdict": "part-of",
+    "machine": "cm-prod-objekt",
+    "reason": "Queues command 0x12 (produce goods) and, in cm_RequestClearLagerslot, command 0x14 that empties a storage slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c",
+    "verdict": "part-of",
+    "machine": "cm-ex-sysmessage",
+    "reason": "Sends system message 0x13 with the local player's entity id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendRandomEventState.c",
+    "verdict": "part-of",
+    "machine": "disaster-scheduler",
+    "reason": "Queues command 0x56 with the 0x28-byte disaster command body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendRandomMarktSlotDelta.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "With chance 1/2 picks up to one random active good of the active town and sends a market delta that sets its price factor and price to 0.5 times base."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendRemoveLinkedObject.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-20-3f",
+    "reason": "Queues command 0x2b with entity, slot kind and node id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendRemoveStraftat.c",
+    "verdict": "part-of",
+    "machine": "cm-straftat-record-state",
+    "reason": "Queues command 0x23 that deletes a crime record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetCharacterPosition.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-20-3f",
+    "reason": "Queues command 0x32 with an entity and optional position and rotation vectors."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetGebBesitzer.c",
+    "verdict": "part-of",
+    "machine": "gm-assign-building-owner",
+    "reason": "Queues command 0x38 with building, new owner and previous owner."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetObjektRoute.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Copies an object's route points into a buffer, stages them (0x40 bytes each) and queues command 0x68 with the object id and point count; native GOLDTL 0x004c6e20 does the same."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Sends code 'nCTa' with the building id through cm_RequestSlot170Command to reserve a cannon tower slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotReleaseById.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Sends code 'nCTd' with a given id through cm_RequestSlot170Command to free a cannon tower slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotRemoveNCtd.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-60-69",
+    "reason": "Sends code 'nCTd' with the record's id at +1 through cm_RequestSlot170Command to free a cannon tower slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSwapEntityModel.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-20-3f",
+    "reason": "Queues command 0x3e with an entity id and the new model name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSwapOfficeOccupants.c",
+    "verdict": "part-of",
+    "machine": "amt-office-swap",
+    "reason": "Queues command 0x5c with the character, the two office kinds and the cost."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendSyncStamp0x5f.c",
+    "verdict": "part-of",
+    "machine": "lb-client-lobby-update-dispatch",
+    "reason": "Queues lobby command 0x5f with sub code 2 and 0x57 bytes that start with the local client id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendTraceEnd.c",
+    "verdict": "part-of",
+    "machine": "cm-command-group-check",
+    "reason": "Queues a type 6 packet (command group end) carrying a 0x80-character label."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendUpdateCharacterSubRecord.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Reads the next two byte pairs at the read position of the character's 0x3a action record and queues them as command 0x4f with position and count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendUpdateCutsceneEntitySlot.c",
+    "verdict": "part-of",
+    "machine": "combat-unit-task",
+    "reason": "Queues command 0x50 with a slot id, the locally active cutscene id and a 0x2c-byte unit task record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendUpdateSceneEntry.c",
+    "verdict": "part-of",
+    "machine": "lb-client-lobby-update-dispatch",
+    "reason": "Queues lobby command 0x5f with sub code 4 and 0x57 bytes that start with the local client id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SendUpdateSlot80.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "Queues command 0x3f with a town index and a full 0x80-byte market slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SetCharacterPosition.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-20-3f",
+    "reason": "Client handler of 0x32 that places the named character at the packet position with ch_SetPosition."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c",
+    "verdict": "part-of",
+    "machine": "cm-straftat-record-state",
+    "reason": "Called when a crime record is removed: subtracts the law entry amount from the supply of the crime grid cell at the location and from the demand of the 3x3 neighbourhood."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ValidateGeneric.c",
+    "verdict": "part-of",
+    "machine": "amt-office-command",
+    "reason": "Group check that accepts the command when amt_ValidateOfficeRequest on its payload returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ValidateOfficeCandidateCmd.c",
+    "verdict": "part-of",
+    "machine": "amt-office-application",
+    "reason": "Group check that accepts the command when amt_ValidateOfficeCandidate on its payload returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_WaitNetworkSyncBanner.c",
+    "verdict": "part-of",
+    "machine": "cm-command-status-slot",
+    "reason": "Sends system message 0xe with a name and runs frame loops with a status banner until the command's status slot reports done."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_client_packets.c",
+    "verdict": "part-of",
+    "machine": "cm-enqueue-client-packet",
+    "reason": "Four packet wrappers: 0x08 announce save size, 0x33 fade action, 0x3a building upgrade and 0x64 alchemist command, each queued with cm_EnqueueClientPacket."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_election_trade_commands.c",
+    "verdict": "part-of",
+    "machine": "cm-election-or-trade",
+    "reason": "Client handlers of 0x53 (clear the three slots of object 0x12c when over a year old, or empty the bought slot and notify the local owner) and 0x54 (join, leave or clear candidates of election object 0x12d)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ex_handlers.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-quick-chat-overlay",
+    "reason": "cm_ExBroadcastChatMessage appends the text to lb_QuickChatBuffer (cleared after more than five $A markers) and stamps d2_QuickChatLastTick when the message is local or addressed to the local player; cm_ExSetEntityLevel sets a profession and head icon."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_scoped_cutscene.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-scheduler",
+    "reason": "Two wrappers: queue command 0x28 with a staged 0x114-byte cutscene entry, and command 0x29 that adds a participant to a cutscene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/lb_GetPlayerList.c",
+    "verdict": "stateless",
+    "reason": "Returns the address of lb_LobbyPlayerIdTable."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/CountMatchingStraftatEntries.c",
+    "verdict": "part-of",
+    "machine": "gs-evidence-link-slot",
+    "reason": "Counts, up to 0x21, the evidence links of the player's key whose crime record names the given entity as perpetrator."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c",
+    "verdict": "machine",
+    "machine": "cm-cutscene-entity-lock",
+    "reason": "Group check of 0x59 that fails when the cutscene id is -1 or a listed kind 6 or 7 character is already reserved for another cutscene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExAddCutsceneParticipant.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-ready",
+    "reason": "Client handler of 0x29 that adds a participant to an existing cutscene through cut_AddParticipant."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Client handler of 0x35 that queues stand-up, gate, walk (0x2d), fade (0x38), scene change (0x33) and enter (0x39) actions to bring a character into a building; native GOLDTL 0x004ca970 (SIZE_MISMATCH) shows the same action calls. Error messages and branch order also match native; the C call sites that differ in count are merged in native."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Client handler of 0x2f that resolves the scene, refuses with 3 while ch_SceneBusyTable marks it busy, then queues stand-up and a walk to the named dummy or the enter action 0x39."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExCreateCutsceneEntry.c",
+    "verdict": "part-of",
+    "machine": "cut-cutscene-scheduler",
+    "reason": "Client handler of 0x28 that allocates a cutscene queue entry from the staged payload, reports a full queue, and sets flag 0x80 at +0x26 in client mode 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExCutsceneReady.c",
+    "verdict": "machine",
+    "machine": "cm-cutscene-entity-lock",
+    "reason": "Client handler of 0x59 that marks the cutscene ready (+0x28 = 1) and writes its id into the cutscene field of up to 16 characters after the same check."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExSendCutInfo.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-turn-round",
+    "reason": "Client handler of 0x26 that copies the incoming 0x35c-byte participant record into the matching slot of the active cutscene and clears its field +0xc."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_ExSetLaw.c",
+    "verdict": "part-of",
+    "machine": "cm-command-dispatch-40-5f",
+    "reason": "Client handler of 0x46 that applies the law change with gm_ApplyLawChange and reports 1 on success, 2 otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c",
+    "verdict": "machine",
+    "machine": "action-0x57-soeldner-pluendern",
+    "reason": "Run handler of action kind 0x57: frees a cancelled record, else removes a quarter of every ware from a random building's storage, tells a player owner the value and frees the record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/cm_TestCommandResult.c",
+    "verdict": "stateless",
+    "reason": "Method start callback that returns 0 for a nonzero first argument, else 1 when no result buffer is given."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_c/ecmd_KillParticle.c",
+    "verdict": "part-of",
+    "machine": "d3-particle-effect-lifecycle",
+    "reason": "Script command that destroys the particle effect behind a tracked handle, or logs an invalid handle error."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/AttachObject.c",
+    "verdict": "stateless",
+    "reason": "Script command that maps d3_LeftHand, d3_RightHand or d3_Head to body slot 1, 2 or 3 and passes the model to ch_SetBodyAttachment."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CameraFlight.c",
+    "verdict": "stateless",
+    "reason": "Script command that starts a camera flight between two waypoints with the duration divided by 17 and logs an error when it cannot start."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CharacterCount.c",
+    "verdict": "stateless",
+    "reason": "Script command that counts the character slots whose scene is d3_ActiveScene."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CharacterIdle.c",
+    "verdict": "stateless",
+    "reason": "Script command that returns 1 when the character has no current action at +0x128, logging an error for a null character; the rest of the file is padding data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CheckGameDisc.c",
+    "verdict": "stateless",
+    "reason": "Always returns 1; the disc check is disabled."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CloseHandleThunk.c",
+    "verdict": "stateless",
+    "reason": "Forwards to CloseHandle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CreateAnimationEvent.c",
+    "verdict": "part-of",
+    "machine": "ch-animation-event",
+    "reason": "Allocates a character action of kind 0x2f with state 0, handler ch_RunAnimationEvent and the clip name at +0xf0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CreateCharacter.c",
+    "verdict": "stateless",
+    "reason": "Script command that spawns a character at a position and stamps it with the script's context id at +0x30, or logs an error."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/CreateCharacterAtDummy.c",
+    "verdict": "stateless",
+    "reason": "Script command that spawns a named character at a dummy facing along the dummy's forward axis and stamps the script's context id, or logs an error."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/DropObject.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that queues a right-hand drop and, in single step mode or while the queued action runs, parks itself in the script's wait field +0xc60."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/DropObjectLeft.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Left-hand twin of DropObject: queues the drop and parks itself in +0xc60 while the script waits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/DummyBlocked.c",
+    "verdict": "stateless",
+    "reason": "Script command that returns the first character in the active scene and context standing within range of the dummy or walking toward it with action 0x2d."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ExpandPathNode.c",
+    "verdict": "part-of",
+    "machine": "grid-path-search",
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 (SIZE_MISMATCH) computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:82-93) does the same, so the machine needs no finding."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/FindPath.c",
+    "verdict": "part-of",
+    "machine": "grid-path-search",
+    "reason": "Runs the forward or bidirectional search chosen by ch_PathUseForwardSearch and unrolls the returned chain into the caller's cell list."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/FindScript.c",
+    "verdict": "stateless",
+    "reason": "Script command wrapper around evt_FindScriptByName."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/FindStraftatIndexById.c",
+    "verdict": "part-of",
+    "machine": "cm-straftat-record-state",
+    "reason": "FindStraftatIndexById scans the 512 crime records for an id; gm_CollectFrequentCrimeTargets ranks the targets of the player's evidence-linked crimes whose field +0x25 is 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GetCharacterHandle.c",
+    "verdict": "stateless",
+    "reason": "Script command that finds a character by name and logs an error when none exists."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GetTime.c",
+    "verdict": "stateless",
+    "reason": "Returns gm_GameTicks times tb_TimerDelay."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GetUp.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that queues the stand-up animation and parks itself in +0xc60 in single step mode or while the queued action runs."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GiveObject.c",
+    "verdict": "stateless",
+    "reason": "Script command that attaches a model to the character's right hand (body slot 2)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/KillCharacter.c",
+    "verdict": "stateless",
+    "reason": "Script command wrapper around ch_DestroyCharacter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/KillCharacterAnimations.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Flags the current action (+0x190 = 1) and removes every entry of the character's action queue."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/LoadSampleBank.c",
+    "verdict": "stateless",
+    "reason": "Script command wrapper around sb_LoadSampleBank with flag 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/LookAtCharacter.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Computes the yaw toward another character and queues turn action 7 with that angle in degrees."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/LookAtObject.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Computes the yaw toward a scene object and queues turn action 7 with that angle in degrees."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ObjectFlight.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that starts a flight animation of an object along up to five named waypoints and parks itself in the script's wait field +0xc60 while the camera flight runs or in single step mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/PlayEntitySound.c",
+    "verdict": "stateless",
+    "reason": "Prepares the voice named at +0x130 of the command and plays it at the character's scene object with range 3000 inside a building floor, else 1000."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/PlaySample3D.c",
+    "verdict": "stateless",
+    "reason": "Script command that, for the active script context only, plays a sample at an object or starts it with a loop count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/PreloadAnimation.c",
+    "verdict": "stateless",
+    "reason": "Script command that preloads four motion files for a character or logs an error."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/PrepareBuergerrecht.c",
+    "verdict": "part-of",
+    "machine": "ai-run-buergerrecht",
+    "reason": "Prepare callback of method 0x19 that returns 0x19 and fills the request when the character's rank is below 2, flag 0x4000 at +0x1c8 is set and 0.44 of its treasury reaches 16000."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/PrintInt.c",
+    "verdict": "stateless",
+    "reason": "Empty script command that returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RegisterWorldStateVariables.c",
+    "verdict": "stateless",
+    "reason": "Registers the script variables GILDE_SEASON, GILDE_DISASTER and GILDE_DAYTIME, bound to three fixed globals."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ReversePathLinks.c",
+    "verdict": "part-of",
+    "machine": "grid-path-search",
+    "reason": "Rebuilds the prev links along the found path from the meet node and then reverses its next links; native GOLDTL 0x00421f10 (SIZE_MISMATCH) does the same walk."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RunBuergermeister.c",
+    "verdict": "part-of",
+    "machine": "ai-start-buergermeister",
+    "reason": "Run callback of method 0x2e for the mayor (code 0x0f): mode 4 sends an upgrade action for the target and pays 30 percent of its value, otherwise builds a workers' lodging with amt_ExecGebaeudeBauen and pays its full value from the town funds."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RunScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Script command that loads a script, copies the caller's context id and two flags and starts it with evt_RunScript."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RunScriptInt2.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Script command that loads a script, copies the caller's context fields and calls its function with two integers."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RunScriptString.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Script command that loads a script, copies the caller's context fields and calls its function with one string."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RunSimKrankheiten.c",
+    "verdict": "machine",
+    "machine": "action-sim-unfall-krankheiten",
+    "reason": "Run handler of kind 0x70 that rolls illnesses for 12 person slots per run along a random stride and reschedules every 30 minutes between 10:00 and 18:00."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/RunSimUnfall.c",
+    "verdict": "machine",
+    "machine": "action-sim-unfall-krankheiten",
+    "reason": "Run handler of kind 0x66 that rolls accidents for 12 person slots per run along a random stride and reschedules every 30 minutes between 10:00 and 18:00."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetBlocked.c",
+    "verdict": "stateless",
+    "reason": "Script command that writes the blocked bit 0x04 of display flag byte +0x216 of a scene object; no reader of that bit was found."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetCharacterCamera.c",
+    "verdict": "stateless",
+    "reason": "Script command that maps CLOSEUP, LEFT_SHOULDER, RIGHT_SHOULDER or EGO to camera view 0 to 3 of a character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetCharacterStepSample.c",
+    "verdict": "stateless",
+    "reason": "Copies the given name into ch_StepSampleName, the footstep sample used for characters."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetCharacterToDummy.c",
+    "verdict": "stateless",
+    "reason": "Script command that places a character at a dummy's position and turns it to the dummy's heading."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetCharacterTransperancy.c",
+    "verdict": "stateless",
+    "reason": "Script command that sets the alpha of a character's scene object and of its attached object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterAcceleration.c",
+    "verdict": "stateless",
+    "reason": "Script command that stores an emitter's acceleration vector scaled by 0.001 after checking the handle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterPlane.c",
+    "verdict": "stateless",
+    "reason": "Script command that stores an emitter's plane normal scaled by 0.01 and its distance after checking the handle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterRndVelocity.c",
+    "verdict": "stateless",
+    "reason": "Script command that stores an emitter's random velocity vector scaled by 0.01 after checking the handle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetFogSet.c",
+    "verdict": "stateless",
+    "reason": "Script command that blends between two fog sets by a percentage clamped to 0..100."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetLightSet.c",
+    "verdict": "stateless",
+    "reason": "Script command that applies a scene lighting preset at full weight."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetLowPoly.c",
+    "verdict": "part-of",
+    "machine": "ch-lowpoly-switch",
+    "reason": "Script command that sets or clears flag 0x200 at +0x8c, the force flag that ch_Updatelowpoly tests."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetNoTextures.c",
+    "verdict": "part-of",
+    "machine": "d3-debug-camera-hotkeys",
+    "reason": "Script command that writes d3_NoTextures, the flag the debug camera hotkeys toggle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SetTransient.c",
+    "verdict": "part-of",
+    "machine": "d3-building-slot-visibility",
+    "reason": "Script command that writes bits 0..1 of display flag byte +0x216 of a scene object; a value of 1 keeps the node visible in building slot hiding."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ShowPersonTooltip.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-right-click-dismiss-loop",
+    "reason": "Builds the person tooltip form (name, portrait, age, profession, titles, wealth, partner, faith, up to five children) and runs main_RunFrameLoop with mask 0x677c7 until it returns 0, then destroys the form."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SitDown.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that creates a sit-down animation event and parks itself in the script's wait field +0xc60 while it runs or in single step mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SitDownAtOnce.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Like SitDown, but marks the animation event with flag 1 at +0x18c so it starts at once, and parks itself in +0xc60 while it runs."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/SpeechQueued.c",
+    "verdict": "stateless",
+    "reason": "Script command that queues a speech sample with d3snd_QueueSound when the script belongs to the active context."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/StopCharacter.c",
+    "verdict": "part-of",
+    "machine": "ch-action-entry-lifecycle",
+    "reason": "Script command that empties a character's action queue with ch_CancelActionQueue."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/StopScript.c",
+    "verdict": "stateless",
+    "reason": "Script command wrapper around evt_RequestScriptExit."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/TakeObject.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that queues a right-hand take of an object from a dummy and parks itself in +0xc60 while it runs or in single step mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/TakeObjectLeft.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Left-hand twin of TakeObject that parks itself in +0xc60 while the take runs."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/UsingGate.c",
+    "verdict": "part-of",
+    "machine": "ch-action-queue",
+    "reason": "Handler of character action kind 52: unless already in the target room, inserts a walk to the exit door, fade out, room change (0x33) and fade in, then removes itself."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/WaitForSample.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that keeps itself in the script's wait field +0xc60 while the sample still plays."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/WalkToDummyRotate.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that queues a walk to a dummy that ends facing its heading and parks itself in +0xc60 while it runs."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/WalkToDummyRotateVerified.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Like WalkToDummyRotate but refuses with an error when DummyBlocked finds a character at the dummy."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/WalkToDummyVerified.c",
+    "verdict": "part-of",
+    "machine": "script-command-call",
+    "reason": "Script command that queues a walk to a dummy unless DummyBlocked finds a character there, and parks itself in +0xc60 while it runs."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c",
+    "verdict": "stateless",
+    "reason": "Returns 1 plus essence 1 times the recipe slot's float, or 1 when the lab flag is off or the recipe is not in a slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c",
+    "verdict": "stateless",
+    "reason": "Computes a research duration from 0x3840 adjusted by the recipe's float at +4 and shortened by half of essence 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c",
+    "verdict": "stateless",
+    "reason": "Returns a tenth of the research duration."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c",
+    "verdict": "stateless",
+    "reason": "Clamps *cap to 14400 times the missing part of an essence value and returns the fraction of that part the capped amount fills."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_CountActiveSlots.c",
+    "verdict": "part-of",
+    "machine": "alchemy-recipe-slot",
+    "reason": "Counts the filled recipe slots of the character's laboratory, or 0 when the lab flag is off."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c",
+    "verdict": "stateless",
+    "reason": "Looks up an object prototype by the name that follows a three-character prefix; the result is discarded."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c",
+    "verdict": "stateless",
+    "reason": "Wrapper around ahm_FindRecipeSlotImpl."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c",
+    "verdict": "stateless",
+    "reason": "Returns the address of draw slot 0..2 of ahm_DrawSlots, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlotCount.c",
+    "verdict": "stateless",
+    "reason": "Returns 3."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c",
+    "verdict": "part-of",
+    "machine": "alchemy-essence-component",
+    "reason": "Returns essence byte 8..0xb of the character's laboratory divided by 252, or -1 when the lab flag is off."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_GetWorkshopOwner.c",
+    "verdict": "stateless",
+    "reason": "Returns the character whose id the alchemy record at building+0x65 holds, for a building of category 0x1e, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_HasActiveLabFeature.c",
+    "verdict": "stateless",
+    "reason": "Returns 1 when object type 0x24b, 0x256 or 0x266 is in the building's object list with a positive count at +0x1c, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c",
+    "verdict": "part-of",
+    "machine": "alchemy-candidate-deal",
+    "reason": "Reloads the alchemist and recipe prototypes from the ini (then rewrites alchemy.dfn) or from alchemy.dfn and resets the candidate deal with ahm_ResetAlchemyState(1)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_RequestRecipeSlotFraction.c",
+    "verdict": "part-of",
+    "machine": "alchemy-command-dispatch",
+    "reason": "Sends command ahm_SET_MATCHING_SLOT_VALUE with the fraction clamped to 0..1 when the character is an alchemist and the recipe sits in a slot, else returns -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_RequestSlotClearMatch.c",
+    "verdict": "part-of",
+    "machine": "alchemy-command-dispatch",
+    "reason": "Sends command ahm_SLOT_CLEAR_MATCH for a recipe that sits in one of the alchemist's slots, else returns -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c",
+    "verdict": "part-of",
+    "machine": "alchemy-command-dispatch",
+    "reason": "Sends command ahm_FIRE for an alchemist, else returns -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c",
+    "verdict": "part-of",
+    "machine": "alchemy-command-dispatch",
+    "reason": "Sends command ahm_ACCUMULATE_CLAMPED_VALUE with the value in word 4 for an alchemist, else returns -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c",
+    "verdict": "part-of",
+    "machine": "alchemy-lab-lifecycle",
+    "reason": "Writes the laboratory record at building+0x65 field by field (alchemist id, factor, four essence bytes, six recipe slots), or an empty record with id -1 when there is none."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAlchemyData.c",
+    "verdict": "stateless",
+    "reason": "Writes the alchemist and recipe prototype tables to /gamedata/ai/alchemy.dfn with magic 0x61486d52."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ArmMeisterWorkers.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-upkeep",
+    "reason": "For each armed worker of the master's building, finds a planned equipment request for the worker's item and sends cm_SendSellObjekt to give it one, decrementing the request's count at +0x28."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterBank.c",
+    "verdict": "part-of",
+    "machine": "ai-buy-stall-goods-done-flag",
+    "reason": "Bank master pass that returns when bit 8 of +0x1c8 is set, steers the bank's rate at +0x65 toward law 0xe, moves credits between town accounts and the owner, then sets bit 8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcProductionGoodProfit.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-building-goods-plan",
+    "reason": "Prices one plan row once: ingredient cost from season prices (90 percent for self-made ingredients), base value, current price and the slope at +0x34 used to sort rows."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalculateMatchingMethodEffects.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Rates a method with two scores from its effects that match the character's current drive, divided by 40 when the method passes mask +0x218 and 50 otherwise, and reports whether any effect is relevant."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CanProduceGood.c",
+    "verdict": "part-of",
+    "machine": "ai-plan-master-production",
+    "reason": "Guard that checks every ingredient of a plan row is in stock or, unless stock_only, can be made recursively or bought from a supplier in reach within budget. Native GOLDTL 0x00486640 checked branch by branch: matches the C."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction012Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x12 (Absetzen): picks a holder of the actor's office group who dislikes the actor (favor below 33) or a higher ranked holder, unless the actor already holds a vote slot or more than two slots are in a vote."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction01cPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x1c (Becircen): needs 3 action points at +0x194, picks a ranked target of the other gender and requests 1..5 points."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction01dPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x1d (Gegenspionage) that passes with chance 1 in 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction025Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x25 that picks two ranked candidates with mask 0xf00500 and writes both ids into the request."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction027Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x27 (drain action points): needs 3 points at +0x194 and picks one ranked target with favor at most 32..49."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction028Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x28 that finds a building of the feud target or of a disliked character and picks an idle resident of it as target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction029Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x29 (Bekehren) that passes with chance 2 in 3 for stat range 7 of byte +0x164, else 1 in 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction02aPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x2a (Frieden stiften): picks two ranked characters and passes unless both already like each other above 60."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction02bPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x2b (Abbitte): needs 2 action points and at least one recorded crime, and requests up to half the points, capped at the crime count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction02cPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x2c (evidence for a trial): picks a frequent crime target with at least 2..5 entries that is alive and not in one of four excluded roles."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction02dPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x2d (Wunder): needs 8 action points, the actor's id matching the game time modulo 4, and passes with chance 1 in 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction031Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x31 (office support): fails when bit 0x80000 of +0x1cc is set, else picks a ranked target with mask 0xf00d00 and favor from 20."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckAction035Predicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x35 (Verhoer dialog): returns 0x20 without 4 action points or with bit 0x100 of +0x1c8, else picks a holder of office kind 4 who dislikes the actor."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckDunkleEckePredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x32 (Verhoer): fails when bit 0x40000 of +0x1cc is set or fewer than 8 action points remain, else picks a ranked target with mask 0xf00d00."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckFavorRankAcceptance.c",
+    "verdict": "part-of",
+    "machine": "action-invitation",
+    "reason": "Decides in state 2 whether a guest accepts: refuses its own patrol target, else accepts when favor plus 2.5 per rank difference reaches a random value below 75."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x07.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law check callback of law 7 reached through ai_CheckLawActionPredicate: proposes a value 1..4 from the character's factor when it differs from the current one."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x15.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law check callback of law 0x15 reached through ai_CheckLawActionPredicate: proposes switching the law on or off from skill 3 against the town average and the character's weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckLaw0x1a.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law check callback of law 0x1a, like law 0x15 but on skill 2 with factor 1.3 for stat range 11 and 0.9 otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckLawActionPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x13 or 0x14: runs the law's check callback and fills a law request (type 0x11) when the proposed value differs from the current one and is inside the law's range."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckSculptureEligibility.c",
+    "verdict": "part-of",
+    "machine": "ai-start-sculpture",
+    "reason": "Returns 2 when the character owns a monument (building 0x21), 1 when its class allows building one, else 0, and passes the found building out."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CheckUseTrankPredicate.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x24 that passes with chance 1 in 4 when the actor's id matches game time modulo 4 and the hour modulo 8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CollectThiefGoodsResources.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-trade",
+    "reason": "Fills the warehouse master's buy and sell tables from the town's markets and resets ai_ResourceCount and ai_ProductionGoodsCount, the counts the lager-choice guards test. Native GOLDTL 0x00485970 checked: same calls, offsets and loops (the sell pass re-queries the first container as the C does)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CompareOfficeCandidates.c",
+    "verdict": "part-of",
+    "machine": "amt-office-dismissal-vote",
+    "reason": "Vote of one office holder between two candidates from favor (weight 0.66) and skill 4 (0.34): returns 1 or 0 for a lead of more than 5, else 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ComputeActionScore.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score callback of criminal methods: like the base method score but scaled by the law severity plus the actor's crime severity sum, weighted by drive +0x10c."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CountProductionGoodsKinds.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-building-goods-plan",
+    "reason": "Walks a plan row and its ingredient rows recursively, counting raw goods (kind 0x17 or 0x25) and other goods once each and marking counted rows with flag bit 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalRecipePriceRatios.c",
+    "verdict": "part-of",
+    "machine": "ai-method-zunft-preismanipulation",
+    "reason": "Fills a price calculation for one of 0x25 recipes: season price over base value for each good, the best, worst and average ratio."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalSteuernLaw0f.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0xf check callback (gm_LawEntries +0x20, run by ai_CheckLawActionPredicate): after day 4 picks level 0..4 from the town treasury against office salaries and proposes one step toward it when 2 or more away."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw13.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x13 check callback: proposes switching the law on or off from skill 4 times 0.8 against the town average and the character's weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw17.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x17 check callback: on/off proposal from skill 2, factor 1.3 for stat range 11 and 0.9 otherwise, against the weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw19.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x19 check callback: on/off proposal from skill 3, factor 1.3 for stat range 12 and 0.9 otherwise, with the drive comparisons reversed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalStrafrechtLaw1b.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x1b check callback: on/off proposal from skill 2, factor 1.4 for stat range 13 and 0.9 otherwise, against the weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateBuildingCostLaw.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 6 check callback: proposes level min(4, (float +0xac - 2) * 5) when it differs from the current value."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateConfessionLaw.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 2 check callback: proposes value 0, 1 or 2 from the character's faith byte +0xc and float +0x1d0 (below 0.4 or above 0.8) against the current value."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x00.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0 check callback: compares the character's crime severity sum with a skill 4 based tolerance and proposes raising or lowering the law by 1..3 levels, or 4 above ratio 1.4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x01.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 1 check callback: on/off proposal from crime severity against skill 4 and age, else from the favor of office holder type 0x11."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x03.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 3 check callback: on/off proposal from skill 4, factor 1.1 for stat range 7 and 0.9 for 11 or 12, against the weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x04.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 4 check callback: on/off proposal from skill 3 times 1.1 against the weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x05.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 5 check callback: proposes level min(4, (3 - mood) * 5), capped at 1 for stat ranges 8 and 9, when it differs from the current value."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x08.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 8 check callback: when a building of type 0x4b..0x4d exists, proposes on or off depending on the character's class byte +2 and whether it owns one."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0b.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0xb check callback: maps mood onto the law's range and proposes a raise for stat range 7 or a cut otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0c.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0xc check callback: after day 4 pushes the value near the minimum for stat range 8 or near the maximum otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0d.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0xd check callback: maps (3 - mood) times float +0x1c / 700 onto the law's range and proposes it when more than 3 away."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0e.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0xe check callback: after day 4 pushes the value near the maximum for stat range 9 or near the minimum otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x10.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x10 check callback: on/off proposal from the larger of drives +0xd0 and +0xdc, weighted by stat range, against threshold 0.5."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x11.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x11 check callback: on/off proposal from drive +0x100, factor 1.5 for stat ranges 5 and 6 and 0.9 for 7, against threshold 0.5."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x12.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x12 check callback with the same body as law 0x11 on law entry 0x12."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x14.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x14 check callback: on/off proposal from skill 3 times 1.1 against the weighted drives."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x16.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x16 check callback: on/off proposal from skill 4, factor 1.1 for stat ranges 11 and 12 and 0.9 otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x18.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x18 check callback: on/off proposal from skill 2, times 1.1 for stat ranges 11 and 12."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x1c.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Law 0x1c check callback: on/off proposal from skill 2, factor 1.4 for stat range 14 and 0.9 otherwise."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ExceedsEntityGoldThreshold.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission condition test that is true when the entity's money (+0x38, in town units) exceeds the threshold at +0x14 of the condition."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FilterCandidateLimit.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Keeps a start timestamp in the holder: stamps the game time when the flag first holds, reports whether at least limit minutes have passed since, and clears the stamp when the flag is false."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FilterRankCandidateLimit.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission condition that runs the minute timer of ai_FilterCandidateLimit with the flag \"rank byte +0xd at least spec[5]\" and limit spec[6]."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FindDunkleEckeStraftat.c",
+    "verdict": "part-of",
+    "machine": "ai-start-dunkle-ecke",
+    "reason": "From hour 21 on, in one of three hour slots per character, picks a foreign level 2+ building of kind 0x16 with object 300 in room 0x120 and looks for a crime evidence offer there."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FindDunkleEckeTarget.c",
+    "verdict": "part-of",
+    "machine": "ai-start-dunkle-ecke",
+    "reason": "Finds an own level 2+ building of kind 0x16 whose room 0x120 holds object 0x12c and has no action 0x74 running, and returns the building and room as targets."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FindGraveyardTargets.c",
+    "verdict": "part-of",
+    "machine": "ai-start-graveyard-owner",
+    "reason": "Needs 4 action points, object 0x1fc in the graveyard, an idle worker and no action 0x88 there, then picks a ranked victim and fills the two target blocks with its home building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c",
+    "verdict": "part-of",
+    "machine": "ai-start-betrieb-upgraden",
+    "reason": "Walks the building prototype's component list and returns the first component not present whose two prerequisites are present, with its parent container or -1. Native GOLDTL 0x004a4fb0 checked: matches the C."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c",
+    "verdict": "part-of",
+    "machine": "rd-connect-building-to-supermap",
+    "reason": "When no start cell is given, picks the road cell (type 6 or 0xb) nearest to x,y, then runs FindPath from it with a 0x400 node buffer. Native GOLDTL 0x004bdbe0 checked: matches the C."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_GatherEligibleEntities.c",
+    "verdict": "part-of",
+    "machine": "ai-start-blutrache",
+    "reason": "Stub returning 0 with no recorded address; the GOLD body of ai_StartBlutrache calls it where GOLDTL calls ai_CollectEligibleEntities."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c",
+    "verdict": "part-of",
+    "machine": "ai-entity-turn-scheduler",
+    "reason": "Resets the turn cursor ai_NextTurnEntityIndex, the last turn time (06:00) and the carry, initialises the methods and fills the weapon and armor goods id lists."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_InitGoodsAndContext.c",
+    "verdict": "part-of",
+    "machine": "ai-entity-turn-scheduler",
+    "reason": "GOLD twin of ai_InitContextAndGoodsLists with the turn cursor, last turn time and goods lists at raw addresses."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c",
+    "verdict": "part-of",
+    "machine": "historical-entry-cursor",
+    "reason": "Loads /gamedata/ai/historical.dfn into the two historical lists that the cursors walk, freeing old lists, and fails on a bad magic or empty count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_MeisterCollectTrans.c",
+    "verdict": "machine",
+    "machine": "ai-meister-collect-trans-latch",
+    "reason": "Runs the cart check once per odd hour under bit 0x80 of +0x1b4, reporting carts standing at foreign buildings and buying carts, and clears the bit in even hours."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PickIdleGraveyardWorker.c",
+    "verdict": "stateless",
+    "reason": "Returns a random one of up to 8 grave workers (kind 0x14) of the owner that are on none of actions 0x88..0x8a and 0x90, or 0 when fewer than 2 qualify."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PickOfficeRival.c",
+    "verdict": "part-of",
+    "machine": "ai-method-zunft-level3",
+    "reason": "Picks the office rival the subject likes least: for a non-holder among holders of its role group, for a holder among the candidates of its target office."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanDeathPact.c",
+    "verdict": "part-of",
+    "machine": "ai-start-graveyard-owner",
+    "reason": "Supplies result res3: needs object 0x1fb in the graveyard, an idle grave worker and no action 0x8a there, then names the worker and passes with chance 1 in 3."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanGraveyardAction0x90.c",
+    "verdict": "part-of",
+    "machine": "ai-start-graveyard-owner",
+    "reason": "Supplies result res1: needs enough action points for a random 2..4 by 2..4 area, object 0x211 and no action 0x90 at the graveyard, then picks a target near the feud target or the actor."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanHauchDesVerfalls.c",
+    "verdict": "part-of",
+    "machine": "ai-start-graveyard-owner",
+    "reason": "Supplies result res2: needs object 0x204, an idle grave worker and no action 0x89 at the graveyard, then picks a ranked victim with mask 0xf00500."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanMeisterSupplies.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-building-goods-plan-class-flags",
+    "reason": "For each armed worker of the building, raises the request count of the next better weapon and armor good (or the first one when the worker has none) and sets request flag 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanResourceRestock.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-building-goods-plan-class-flags",
+    "reason": "Plans purchases for requests without flags 0x20 and 0x200 whose stock is below a quarter of capacity and whose season price is under 80 percent of base, choosing the market when the town holds 5 or more spare."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PrepareBuildSite.c",
+    "verdict": "part-of",
+    "machine": "ai-start-betrieb-bauen",
+    "reason": "Supplies site_ok: checks the build privilege or gm_CanBuildBuildingType for the requested building type and, when asked, picks a site and fills a build request (type 0xc)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PreparePriv0x03.c",
+    "verdict": "part-of",
+    "machine": "ai-select-priv-target",
+    "reason": "Handler of privilege id 3: picks a frequent crime target with at least 5..12 entries that is alive and not in one of four excluded roles."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PreparePrivBeleidigung.c",
+    "verdict": "part-of",
+    "machine": "ai-select-priv-target",
+    "reason": "Handler of privilege id 0 (Beleidigung): in the actor's game time slot, unless it has a partner or a courtship (action 0x41) runs, picks a random similar character with favor 30..100."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PreparePrivErpressung.c",
+    "verdict": "part-of",
+    "machine": "ai-select-priv-target",
+    "reason": "Handler of privilege id 4 (Erpressung): needs 2 action points and bit 0x100 of +0x1c8 clear, then picks a crime target with 4 or more entries, bit 0x200 clear and office level 4 or higher."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PreparePrivFurchtEinfloessen.c",
+    "verdict": "part-of",
+    "machine": "ai-select-priv-target",
+    "reason": "Handler of privilege id 7 (Furcht einfloessen): needs 2 action points, picks a ranked target and checks he_HasNoActiveEvent04b for the pair."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PreparePrivWerbung.c",
+    "verdict": "part-of",
+    "machine": "ai-select-priv-target",
+    "reason": "Handler of privilege id 8 (Werbung): needs 3 action points and bit 0x400 clear on both sides, then wins a random skill 3 duel against a ranked target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PrepareSecretRoomAction0.c",
+    "verdict": "part-of",
+    "machine": "ai-start-secret-room",
+    "reason": "Mode 0 setup of the secret room: needs 16 action points and a ranked target, and fills the target and a cost of 2 percent of both wealths when a quarter of the actor's money covers it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PrivilegeAction33AlwaysAllowed.c",
+    "verdict": "part-of",
+    "machine": "ai-select-privilege-action",
+    "reason": "Predicate of privilege 0x21 in GOLD and GOLDTL that always returns 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RegisterDomizilMethods.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Registers methods 0x40..0x43 and 0x48 (Build Domizil, UseSecretRoom, UseCannonTower, BuildSculpture, UseAlchemistryItems) with their score and start callbacks into the method table the selection walks."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RegisterGraveyardMethods.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Registers methods 0x3d..0x3f (Graveyard Owner, Handle Grave, Use Seance) with their callbacks into the method table."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Registers methods 0x44..0x47 (Blutrache, Verfluchen, Theater, Ehrerbietung) with their callbacks into the method table."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RepairMeisterObjects.c",
+    "verdict": "part-of",
+    "machine": "ai-entity-turn-scheduler",
+    "reason": "For a Meister with bit 1 of +0x1b4, sends a kind 0x10 repair message due in 10 minutes for each building object whose condition +0x12 is below a random 40..71."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RequestBuyGood.c",
+    "verdict": "part-of",
+    "machine": "ai-run-dunkle-ecke",
+    "reason": "Buys a crime evidence piece offered in room 0x120 object 0x12c of the target building: sends trade code 'buy ', links the evidence to the actor and pays the owner."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RequestProductionGoods.c",
+    "verdict": "part-of",
+    "machine": "ai-master-production",
+    "reason": "Sends cm_RequestClearLagerslot for every plan row with no stock and without mark 8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RollNpcActionFlags.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "For every entity of type 3 ORs random bits 2, 4, 8 and 0x10 into a flags word that starts at 1 and is not reset between entities, and sends it to field +0x1e8."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScheduleLevelTraining.c",
+    "verdict": "part-of",
+    "machine": "action-level-training",
+    "reason": "For each household whose children all qualify (alive, level+3 reaches the need, no profession, no training 0x5e running), sends a kind 0x5e action for the best child, paid by the parent chosen by profession and class rules with a fee of 1.5 percent of that parent's wealth, at least 800. Native GOLDTL 0x00493f80 checked: same filters, parent choice order, 0x320 floor and message fields."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreAmtsbewerbung.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score callback of the office application method: base score, times 10 when the character has an office wish (+0x167) and no office (+0x166)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreBeleidigen.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score callback of the insult method: the crime weighted score under law 4 when that law is active, else the base score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreBerufsausbildung.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score callback of vocational training: needs a child that is alive, near its level need, unlocked and not in training 0x5e, and refuses when the partner has class byte 5 or is an idle NPC."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ScoreBestechung.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection",
+    "reason": "Score callback of bribery: during a running trial (action 0x2c) against the actor picks the judge or witness it likes least as target and scores the effects, else the law 0x10 weighted or base score."
+  }
+]

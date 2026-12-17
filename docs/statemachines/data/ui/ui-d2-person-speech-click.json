@@ -35,7 +35,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The building view is one where people answer: class 0xf, or class 0x16 with room object 0x120."
+      "doc": "The building view is one where people answer: the town hall line (class 0xf: Town Hall, Council Headquarters), or the tavern line (class 0x16) while the Bar Room (room object 0x120) is shown."
     },
     {
       "name": "known_person",
@@ -53,7 +53,7 @@
       "values": {
         "73": "Angriff (attack)",
         "68": "Razzia (raid by the watch)",
-        "40": "Ernten (harvest)",
+        "40": "Ernten (harvest; the lines are about felling trees)",
         "60": "Entfuehren (kidnapping)",
         "25": "Sabotage",
         "98": "Schutzgeld (protection money)",
@@ -66,8 +66,8 @@
         "101": "patrol of the surrounding land (he_RunUmlandPatrol)",
         "26": "Pruegel (hired beating)",
         "137": "Hauch des Verfalls (breath of decay)",
-        "142": "collecting on a Pakt mit dem Tod (death pact)",
-        "161": "the travelling circus troupe event",
+        "142": "selling a Pakt mit dem Tod (pact with Death)",
+        "161": "begging with a dancing bear (the travelling entertainers' event)",
         "0": "none",
         "63": "Einbruch (burglary)",
         "117": "Raubzug (robbery raid)",
@@ -87,7 +87,7 @@
       "role": "input",
       "type": "int",
       "init": 32,
-      "doc": "Prototype class of the person's employer, read only for herb gathering and raw material search.",
+      "doc": "Prototype class of the person's employer, read only for herb gathering and raw material search: 0x20 tailor line (Sewing-Room), 0x1d graveyard line, 0x1f Vagabonds' Camp line.",
       "min": 0,
       "max": 255
     },
@@ -103,14 +103,14 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Random subject 1 to 4.",
+      "doc": "Random subject 1 to 4. Each subject has 15 lines from text 0x11e9 + subject * 0xf: five levels from very low to very high, three wordings each.",
       "min": 1,
       "max": 4,
       "values": {
-        "1": "city statistic 1",
-        "2": "how far the town's buildings are developed",
-        "3": "city statistic 2",
-        "4": "city statistic 0"
+        "1": "unemployment (city statistic 1)",
+        "2": "poverty (valued by gm_GetBuildingLevelRatio)",
+        "3": "crime (city statistic 2)",
+        "4": "tax rate (city statistic 0)"
       }
     },
     {
@@ -238,7 +238,7 @@
       "actions": [
         "line = 0"
       ],
-      "doc": "Inside most buildings people do not answer. Only building class 0xf and room object 0x120 of class 0x16 allow it.",
+      "doc": "Inside most buildings people do not answer. Only the town hall (class 0xf) and the Bar Room (room object 0x120) of a tavern (class 0x16) allow it.",
       "src": "0x00531dee"
     },
     {
@@ -524,7 +524,7 @@
       "calls": [
         "io_FormatTextBuffer"
       ],
-      "doc": "A herb gatherer (Kraeuter) has one set of lines when working for a building of class 0x20 and another for all other employers.",
+      "doc": "A herb gatherer (Kraeuter) working for a tailor (class 0x20) talks about raw materials for the new collection; for all other employers about looking for herbs.",
       "src": "0x00531fe6"
     },
     {
@@ -537,7 +537,7 @@
       "calls": [
         "io_FormatTextBuffer"
       ],
-      "doc": "Somebody searching raw materials (Rohstoffsuchen) speaks by employer: class 0x1d and class 0x1f have their own lines, others stay silent.",
+      "doc": "Somebody searching raw materials (Rohstoffsuchen) speaks by employer: for a graveyard (class 0x1d) he looks for bones, for a Vagabonds' Camp (class 0x1f) he lies in wait for a hare; others stay silent.",
       "src": "0x00532348"
     },
     {
@@ -583,7 +583,7 @@
         "gm_GetBuildingLevelRatio",
         "d2_SetHoverTooltip"
       ],
-      "doc": "Small talk: the line fits how good or bad the chosen town value is, from poor to good, with three wordings mixed in.",
+      "doc": "Small talk about unemployment, poverty, crime or the tax rate: the line fits how high the chosen town value is, in five levels from very low to very high, with three wordings each.",
       "src": "0x00532433"
     },
     {
@@ -611,10 +611,10 @@
   ],
   "notes": [
     "GOLDTL 0x00531d20 is NEAR_MATCHING. The gates, the byte table at 0x005325a8 with all 21 action kinds, the jump table at 0x00532554, every text base and the final selection were read from the native code and agree with the C.",
-    "Action kinds were named from the actions slice and from the handler registration in he_RegisterEventHandlers.c. The texts themselves were not looked up.",
+    "Action kinds were named from the actions slice and from the handler registration in he_RegisterEventHandlers.c. The spoken lines were read from the game's text data (Text_U_EwKommentare, keys _EINWOHNERKOMMENTARE_*): small talk bases 0x11f8 ARBEITSLOSIGKEIT (unemployment), 0x1207 ARMUT (poverty), 0x1216 KRIMINALITAET (crime), 0x1225 STEUERRATE (tax rate); job lines _TAETIGKEIT_* match the action kinds, for example 0x124a ANGRIFF_GEBAEUDE, 0x1250 EINBRUCH, 0x124d BAUM_FAELLEN for Ernten, 0x127d VERSICHERUNG (pact with Death) and 0x1280 BETTELN for action 0xa1. The base 0x11e9 itself (subject 0) holds lines on the citizens' distrust of the player (MISSTRAUEN_GEGENUEBER_SPIELER); the random roll gives only subjects 1 to 4. The ids 0x11e4..0x1228 are also used by Text_I3_Spezial_Meisterpruefung, which the text definition file does not load.",
     "The town value is multiplied by 15 before it is truncated, so wordings of neighbouring quality steps overlap and a full value of 1.0 reaches into the next subject's lines.",
     "When the event remark is chosen but no event is current, the native code keeps the planned line; for small talk that is the first text of the subject (line = topic * 0xf + 0x11e9).",
-    "The meaning of city statistics 0, 1 and 2 is not named in the code that was read.",
+    "City statistics 0, 1 and 2 of gm_GetCityStatsSummary are named by the lines they select: 0 the tax rate, 1 unemployment, 2 crime. Subject 2 uses gm_GetBuildingLevelRatio but its lines speak of poverty and prosperity.",
     "The function name says hover, but it acts only on a left click (io_LeftButtonClicked)."
   ]
 }

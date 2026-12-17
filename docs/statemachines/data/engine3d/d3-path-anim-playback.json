@@ -292,8 +292,5 @@
     "Rotation is only written for objects whose kind at object+0x218 is below 5.",
     "The creator of the path state and a path that starts in reverse are not covered by this machine. The machine starts at forward play.",
     "The loop counter at state+0x2c works like the slot counter: reaching 1 sets bit 0x10."
-  ],
-  "findings": [
-    "C and native disagree at the last test of the loop: the native code returns when the clock is below record[next].duration (0x0043373b jl) and otherwise loops again only in reverse play. The C text at d3_UpdateSceneObjectAnimCallback.c:838 returns on the opposite comparison. The native reading is used."
   ]
 }

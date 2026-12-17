@@ -80,6 +80,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `sbs_Compile` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/m_alloc/sbs_Compile.c) |
 
+## Sub-machines
+
+- [Sample bank description and unsaved edit counter](runtime-sbs-bank-edits.md): The sample bank editor functions keep one bank description in sbs_BankManager and count edits in sbs_BankCount. Creating a bank, adding or removing samples and sets and renaming raise the counter, writing the bank as text resets it to 0 and destroying the bank clears both. sbs_GetSBCount reports the counter. No game code outside the sbs_ functions calls these editor entry points.
+
 ## Notes
 
 - sbs_Compile is SIZE_MISMATCH. Call order, both early returns, the allocation failure path and the final release on -1 were read from the native code at the addresses cited. The C source shows the same structure at sbs_Compile.c:41 to sbs_Compile.c:185.

@@ -417,7 +417,7 @@
   "notes": [
     "Status SIZE_MISMATCH in all editions (GOLD 0x004a3af0, GOLDTL 0x004a3530, GOLDDETL 0x00491f60). The block order, the flag constants (0x40, 0x10, 1, 0x80, 2), the level tests (3, 6, 4, 7) and the callee order were confirmed in the GOLDTL disassembly; src refs are native addresses.",
     "The exact group numbers used in the partner and neighbour blocks (arr[0..4], flag, grp in ai_BuildActionCandidates.c:112 to 142) were read from the C body only, not instruction by instruction.",
-    "In the applicant block the C computes the score from a stale pointer of the previous loop (ai_BuildActionCandidates.c:305). Whether the native code does the same was not checked.",
+    "In the applicant block the score of a new rival entry is gm_CalcEntityFavor(id of the last record looked up by an earlier block, subject id, 1), not the rival's own id. GOLDTL 0x004a3e9a pushes word [esi], and esi still holds the record from the last gm_LookupEntityRecordById of the preceding block (for example 0x004a3dae); the rival pointer is only stored as the entry's entity at 0x004a3eb4. The C (ai_BuildActionCandidates.c:305) does the same, so this is original behaviour.",
     "The meaning of the flag bits is inferred from which block assigns them. Their consumers (ai_SelectRankedCandidates and the privilege target pickers) belong to part 2.",
     "In the no office branch the native loops have no test against 32 entries; three groups of at most 6 holders cannot overflow the table."
   ]

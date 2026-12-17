@@ -46,13 +46,13 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Player controls the camera | transform-anim |  | Camera flight running | A flight to the given position and rotation starts: a track with a zero first keyframe and the target as second, spline, last pass and running bits set. Both camera flags are set because the object is the active camera. |  | `d3_CreateObjectAnimation` | `StartObjectTransformAnimation.c:39` |
 | 1 | Camera flight running | transform-anim |  | Camera flight running | A flight is already running for the camera, so the new request returns 0 and changes nothing. |  |  | `StartObjectTransformAnimation.c:16` |
-| 2 | Player controls the camera | level-key | `key_ok && tilted` | Camera flight running | The player pressed '1' in the world view: the camera keeps its position and flies to a rotation whose +0x88 component is 0 (duration argument 0x1e, flag argument 0x28). The tutorial is told about input 0x16. |  | `d2_DispatchTutorialInput` `d3_AnimateObjectTransform` | `d3_HandleCameraLevelKey.c:38` |
+| 2 | Player controls the camera | level-key | `key_ok && tilted` | Camera flight running | The player pressed '1' in the world view: the camera keeps its position and flies to a rotation whose +0x88 component is 0 (duration argument 0x1e, flag argument 0x28). The tutorial is told about input 0x16. |  | `d2_DispatchTutorialInput` `d3_AnimateObjectTransform` `d3_AnimateObjectToTransform` `d3_CreateObjectAnimation` | `d3_HandleCameraLevelKey.c:38` |
 | 3 | Player controls the camera | level-key |  | Player controls the camera | Another key, no camera, a different screen or an already level camera: nothing happens. |  |  | `d3_HandleCameraLevelKey.c:29` |
-| 4 | Camera flight running | level-key |  | Camera flight running | The key handler does not test the flight flags itself. Whether its request is refused further down was not verified. |  |  | `d3_HandleCameraLevelKey.c:29` |
+| 4 | Camera flight running | level-key |  | Camera flight running | The key handler does not test the flight flags itself, but d3_AnimateObjectToTransform refuses a new move of the active camera while a flight runs and returns 0, so the running flight goes on. |  |  | `d3_AnimateObjectToTransform.c:66` |
 | 5 | Camera flight running | end-ui-mode | `at_target` | Player controls the camera | The running flight was already heading for the stored place, so it is cut short: the track is freed and the camera is put exactly on the stored position and target rotation. |  | `d3_FreeObjectAnimation` `d3_SetNodePosition` `d3_SetObjectRotation` | `d3_EndCameraAndUiMode.c:37` |
 | 6 | Camera flight running | end-ui-mode |  | Decide whether to fly back | A flight to some other place is cancelled where it is and both flags are cleared. |  | `d3_FreeObjectAnimation` | `d3_EndCameraAndUiMode.c:47` |
 | 7 | Player controls the camera | end-ui-mode |  | Decide whether to fly back | No flight was running; the function goes on to check whether the camera has to return. |  |  | `d3_EndCameraAndUiMode.c:51` |
-| 8 | Decide whether to fly back | automatic | `nested ? ui_owner : !at_stored` | Camera flight running | The camera flies back to the stored transform over d3_CameraAnimDuration. The scene object the camera was focused on gets its callback at +0x18c with code 3 and is forgotten, and a selected item is deselected. Inside a nested dialog loop this happens only when that loop owns the camera focus. |  | `d3_AnimateCameraToStoredTransform` `sv_ResetSelectionState` | `d3_EndCameraAndUiMode.c:53` |
+| 8 | Decide whether to fly back | automatic | `nested ? ui_owner : !at_stored` | Camera flight running | The camera flies back to the stored transform over d3_CameraAnimDuration. The scene object the camera was focused on gets its callback at +0x18c with code 3 and is forgotten, and a selected item is deselected. Inside a nested dialog loop this happens only when that loop owns the camera focus. |  | `d3_AnimateCameraToStoredTransform` `d3_AnimateObjectToTransform` `d3_CreateObjectAnimation` `sv_ResetSelectionState` | `d3_EndCameraAndUiMode.c:53` |
 | 9 | Decide whether to fly back | automatic |  | Player controls the camera | The camera is already at its stored place, or a nested loop that does not own the focus is closing. Only a selected item is deselected. |  | `sv_ResetSelectionState` | `d3_EndCameraAndUiMode.c:81` |
 
 ## Events
@@ -83,6 +83,7 @@ stateDiagram-v2
 | `d3_HandleCameraLevelKey` | C source | RELOC | GOLDTL `0x0059a2a0` | [`d3_HandleCameraLevelKey.c`](../../../../src/Develop/Units/d3/d3_HandleCameraLevelKey.c) |
 | `d3_AnimateCameraToStoredTransform` | C source | RELOC | GOLDTL `0x0052d820` | [`d3_AnimateCameraToStoredTransform.c`](../../../../src/Develop/Units/d3/d3_AnimateCameraToStoredTransform.c) |
 | `d3_AnimateObjectTransform` | C source | RELOC | GOLDTL `0x00412cf0` | [`d3_AnimateObjectTransform.c`](../../../../src/Develop/Units/d3/d3_AnimateObjectTransform.c) |
+| `d3_AnimateObjectToTransform` | C source | RELOC | GOLDTL `0x00412b10` | [`d3_AnimateObjectToTransform.c`](../../../../src/Develop/Units/d3/d3_AnimateObjectToTransform.c) |
 
 ## Sub-machines
 
@@ -90,6 +91,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform, which was not read. That it ends in StartObjectTransformAnimation and so sets the two flags is assumed from the shared flag names.
+- d3_AnimateObjectTransform and d3_AnimateCameraToStoredTransform both forward to d3_AnimateObjectToTransform (GOLDTL 0x00412b10, RELOC). It does not call StartObjectTransformAnimation but has the same steps: it returns 0 when d3_CameraAnimating is set and the object is the active camera (line 66), turns the object at once to the wrapped target rotation when flag 8 is given (line 101), records the camera target in d3_CameraTargetPos and g_14ce890, creates the two keyframe track, and for the active camera sets d3_CameraAnimating, d3_ActiveCameraAnimation and bit 0x08 of byte +0x2d of the track (lines 130 to 132).
 - The normal end of a flight (track finished) clears the flags somewhere outside the files of this part; only the two exits in d3_EndCameraAndUiMode are shown.
 - main_RunFrameLoop.c:431 and :464 also test d3_ActiveCameraAnimation before handling world clicks (seen by grep only).

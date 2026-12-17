@@ -5,7 +5,7 @@
  "parent": "ui-dialog-loop",
  "subsystem": "ui",
  "kind": "dispatcher",
- "summary": "Shows the money in the treasury of a Zunfthaus (guild house). The guild master of that house also gets an amount slider and can withdraw money to himself.",
+ "summary": "Shows the money in the treasury of a Zunfthaus (guild house). The guild master of that house also gets an amount slider and can pay money from his own purse into the treasury.",
  "sources": [
   {
    "function": "d2_RunGildenkasseDialog",
@@ -29,7 +29,7 @@
    "role": "input",
    "type": "bool",
    "init": 1,
-   "doc": "gm_CheckEntityStock accepts the slider amount for the local player."
+   "doc": "gm_CheckEntityStock: the local player holds at least the slider amount of the town currency; otherwise it shows text 0x75 in a message box."
   }
  ],
  "events": [
@@ -39,7 +39,7 @@
    "doc": "The game calls this function."
   },
   {
-   "id": "click-take",
+   "id": "click-pay",
    "label": "First button below the slider",
    "doc": "The player clicks this control of the dialog."
   },
@@ -73,7 +73,7 @@
    "doc": "Text 0x1a1a shows the treasury balance."
   },
   {
-   "id": "withdraw",
+   "id": "deposit",
    "label": "Balance and slider",
    "doc": "Text 0x1a1b adds a slider starting at 0x640, limited by d2_ClampAmountToRange, and two buttons."
   },
@@ -99,7 +99,7 @@
   },
   {
    "from": "c-role",
-   "to": "withdraw",
+   "to": "deposit",
    "guard": "is_master",
    "calls": [
     "d2_ClampAmountToRange",
@@ -122,34 +122,34 @@
    "src": "d2_RunGildenkasseDialog.c:110"
   },
   {
-   "from": "withdraw",
+   "from": "deposit",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
    "src": "d2_RunGildenkasseDialog.c:110"
   },
   {
-   "from": "withdraw",
+   "from": "deposit",
    "to": "closed",
-   "event": "click-take",
+   "event": "click-pay",
    "guard": "has_stock",
    "calls": [
     "d2_GetControlValue",
     "gm_ConvertUnitsToAmount",
     "cm_RequestMoveCredits"
    ],
-   "doc": "The chosen amount is moved between treasury and guild master by network command.",
+   "doc": "The chosen amount is taken from the guild master and added to the treasury by network command.",
    "src": "d2_RunGildenkasseDialog.c:122"
   },
   {
-   "from": "withdraw",
-   "to": "withdraw",
-   "event": "click-take",
+   "from": "deposit",
+   "to": "deposit",
+   "event": "click-pay",
    "doc": "The stock check failed; nothing happens.",
    "src": "d2_RunGildenkasseDialog.c:117"
   },
   {
-   "from": "withdraw",
+   "from": "deposit",
    "to": "closed",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
@@ -158,7 +158,7 @@
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The direction of cm_RequestMoveCredits(treasury id, player id, town, amount) and what gm_CheckEntityStock tests were not traced; the form text decides whether the player sees it as a withdrawal.",
+  "cm_RequestMoveCredits(treasury id, player id, town, amount) sends cmdt_MOVE_CREDITS with the treasury as destination and the player as source. The server handler cm_ExMoveCredits (SERVER 0x1000d7f0, EXACT) calls gm_SubObjekt on the source and gm_AddObjekt on the destination with the town currency kind, so the money goes from the player into the treasury. gm_CheckEntityStock (GOLDTL 0x00526010, RELOC) compares gm_QueryEntitySum(player +0x178, town) with the amount and shows text 0x75 when it is smaller.",
   "Loop flags 0x677c7."
  ]
 }

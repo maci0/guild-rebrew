@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "The building owner exists and bit 0 of its +0x1b4 byte is set. Selects message 0x60b instead of 0x606."
+      "doc": "The building owner exists and bit 0 of its +0x1b4 byte is set. Selects message 0x60b instead of 0x606 (see character-script-flag)."
     },
     {
       "name": "steps_left",

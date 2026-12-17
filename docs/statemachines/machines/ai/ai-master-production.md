@@ -141,7 +141,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `eligible` | input | bool | 1 |  | The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 1 of his flag word +0x1b4 is set. |
+| `eligible` | input | bool | 1 |  | The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 0 of his flag word +0x1b4 is set: the player allowed him to run the business (see character-script-flag). |
 | `building_kind` | input | int | 0 | 0 = graveyard, category 0x1d, 1 = raw material building, type category 2, 2 = guard house, thieves or robbers, 3 = bank, warehouse or none, 4 = ordinary workshop, 5 = workshop of category 0xe, 8 or 0x20, 6 = category 0x1f | Which planning function ai_EvaluateMeister selects for the home building. |
 | `stores_found` | input | bool | 1 |  | gm_QueryEntities found the production list and the store records of the building. |
 | `picked` | input | bool | 1 |  | The choice phase found a good to produce. |

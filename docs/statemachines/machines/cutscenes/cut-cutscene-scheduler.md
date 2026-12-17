@@ -85,7 +85,7 @@ stateDiagram-v2
 | `has_check` | input | bool | 1 |  | The event type has a check function. Hinrichtung, Prozess and most others have one, the bankruptcy scene and the office session do not. |
 | `locked_here` | input | bool | 1 |  | The local player takes part, the entry has flag 128, and the player record already names this cutscene. |
 | `late_hour` | input | bool | 0 |  | The postponed time falls at or after 22:00, so the event would take place at night. |
-| `invited` | internal | bool | 0 |  | Entry field +0x28. Set through the network once the event was announced to the participants. |
+| `invited` | internal | bool | 0 |  | Entry field +0x28. Set to 1 by cm_ExCutsceneReady on every machine when the host's cutscene ready command (cm_RequestCutsceneReady, sent by cut_CutsceneReady) is accepted; the same handler binds the participants to the event. |
 | `delay` | output | int | 0 | 0..100000 | Minutes by which the event was postponed in total. |
 
 ## Sources
@@ -105,4 +105,4 @@ stateDiagram-v2
 
 - The model shows one entry. The real function handles all 96 entries in one call.
 - An entry with field +4 (done) already set starts 60 minutes early, because line 113 compares with the shifted time. This field can also be set over the network; that path is not modelled.
-- Who sets field +0x28 was not traced. The model sets it directly after a successful check.
+- Field +0x28 is set only by cm_ExCutsceneReady (command_c/cm_ExCutsceneReady.c:28, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes.

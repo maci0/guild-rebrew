@@ -1,0 +1,146 @@
+{
+  "id": "ui-d2-hud-city-arms-button",
+  "title": "HUD city coat of arms button",
+  "level": 4,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The town HUD shows the coat of arms of the active town as a button that opens the city statistics dialog. d2_RefreshTownView creates it while no building is open and destroys it inside buildings or when the HUD is rebuilt; d2_DestroyHudOverlay removes it with the rest of the HUD.",
+  "stateVar": "d2_HudCityStatsButtonId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+      "function": "d2_RefreshTownView",
+      "module": "GOLDTL",
+      "va": "0x00527f60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DestroyHudOverlay.c",
+      "function": "d2_DestroyHudOverlay",
+      "module": "GOLDDETL",
+      "va": "0x005104f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding or d2_InteriorBuilding is set: the player is looking into a building."
+    },
+    {
+      "name": "rebuild",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0 of the refreshFlags argument: destroy the HUD buttons so they are created again."
+    },
+    {
+      "name": "arms_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_FindResourceByName found STADTWAPPEN_<town name in upper case> for gm_ActiveTownIndex."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_RefreshTownView(flags)",
+      "doc": "Per-frame refresh of the town HUD; it returns at once unless the local player's slot kind is 6."
+    },
+    {
+      "id": "destroy-hud",
+      "label": "d2_DestroyHudOverlay()",
+      "doc": "The whole HUD overlay is torn down."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No button (id -1)",
+      "doc": "No coat of arms button exists."
+    },
+    {
+      "id": "shown",
+      "label": "Button created",
+      "doc": "The button sits at viewport width - 0x6e, y 0x5b, with flags 0x43 and value 1; the town name is drawn under it each refresh. A click opens d2_RunStadtStatistikDialog."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "!in_building && arms_found",
+      "calls": [
+        "d2_FindResourceByName",
+        "d2_CreateElement"
+      ],
+      "doc": "The button is created from the town's own coat of arms resource.",
+      "src": "d2_RefreshTownView.c:440"
+    },
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "!in_building && !arms_found",
+      "calls": [
+        "d2_FindResourceByName",
+        "d2_CreateElement"
+      ],
+      "doc": "Without a town specific resource the button uses resource 0x5b1.",
+      "src": "d2_RefreshTownView.c:443"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "!rebuild && !in_building",
+      "doc": "The help text at +0xcc is copied from the help string table when io_OptPanelHelp is on and cleared otherwise.",
+      "src": "d2_RefreshTownView.c:448"
+    },
+    {
+      "from": "shown",
+      "to": "absent",
+      "event": "refresh",
+      "guard": "in_building",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Opening a building removes the button.",
+      "src": "d2_RefreshTownView.c:427"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "refresh",
+      "guard": "rebuild && !in_building",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_CreateElement"
+      ],
+      "doc": "A rebuild refresh destroys the button with the other HUD buttons and creates it again in the same call.",
+      "src": "d2_RefreshTownView.c:203"
+    },
+    {
+      "from": "shown",
+      "to": "absent",
+      "event": "destroy-hud",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "The HUD overlay teardown destroys the button.",
+      "src": "d2_DestroyHudOverlay.c:27"
+    }
+  ],
+  "notes": [
+    "The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:549), see app-hud-button-dispatch.",
+    "d2_SetHudVisibility and d2_UpdateHudVisibility enable or hide the existing button without changing its id.",
+    "Native GOLDTL 0x00528a66-0x00528b06 matches the create and destroy logic."
+  ]
+}

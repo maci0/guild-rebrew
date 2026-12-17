@@ -137,7 +137,7 @@
   ],
   "notes": [
     "C status NEAR_MATCHING; only a GOLDTL address is listed. Read from bytes: the selected node test, CursorOsBypass cleared at 0x0044923f (left drag) and 0x00449311 (right drag) and set at 0x00449455.",
-    "Unverified remainder: the wheel branch and the delta scaling were read from the C text only. d3_StepObjectBasisTransform (SIZE_MISMATCH, 1111 bytes) applies one rotation or translation step along the node's basis vectors and keeps no state; its bytes were not read.",
+    "The whole GOLDTL body 0x00449130 to 0x004495f2 was read against d3_UpdateFreeCameraInput.c: the wheel branch (rotate z +100 or -100 from 0x00662cf8, 0x0044948c), the Tab key (adds 0x28 to rotate y), the modifier axis selection and the delta scaling agree. d3_StepObjectBasisTransform (0x00448cc0, SIZE_MISMATCH, 1111 bytes) was scanned: it writes no global (its only absolute operands are reads of 0x006b8484, 0x006b85a0 and float constants) and calls only CompareVector3WithinTolerance, d3_ComposeObserverMatrix, D3DXMatrixTranspose, d3_WrapYawDelta, d3_BuildEulerRotationMatrix, two math helpers at 0x005eb970 and d3_MatrixToEulerAngles, so it keeps no state; its arithmetic was not compared with the C. GOLDTL never calls d3_UpdateFreeCameraInput (no reference or stored pointer to 0x00449130).",
     "The three fixed cameras are the top, front and side views of the four pane layout in d3-render-scene-cameras."
   ]
 }

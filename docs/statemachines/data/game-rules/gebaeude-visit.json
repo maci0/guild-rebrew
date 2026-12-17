@@ -196,7 +196,7 @@
         "d3_SetupInteriorScene"
       ],
       "doc": "The interior scene of the room is loaded and made current, the camera is placed, and in a foreign workshop the visitor camera spot is used. Then the menu starts.",
-      "src": "gm_RunGebaeudeVisit.c:13"
+      "src": "gm_RunGebaeudeVisit.c:149"
     },
     {
       "from": "loop",

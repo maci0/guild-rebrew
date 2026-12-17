@@ -54,7 +54,7 @@ stateDiagram-v2
 | 4 | Is it against the law? | automatic | `(cmp == 1 && value != param) \|\| (cmp == 2 && value == param) \|\| (cmp == 6 && value > param) \|\| (cmp == 5 && value >= param) \|\| (cmp == 4 && value < param) \|\| (cmp == 3 && value <= param) \|\| (cmp == 7 && (value == param \|\| value == 2))` | Nothing recorded | The comparison of the law entry fails, so the deed is legal under the current laws. |  |  | `gm_TryRecordCrime.c:44` |
 | 5 | Is it against the law? | automatic |  | Was it noticed? | The deed is illegal; now it depends on whether anyone noticed. |  | `gm_CalcCrimeReportChance` | `gm_TryRecordCrime.c:83` |
 | 6 | Was it noticed? | automatic | `unnoticed` | Nothing recorded | The culprit was not noticed. |  |  | `gm_TryRecordCrime.c:84` |
-| 7 | Was it noticed? | automatic | `has_22a && coin` | Nothing recorded | Special object 0x22a saves the culprit half of the time. |  |  | `gm_TryRecordCrime.c:88` |
+| 7 | Was it noticed? | automatic | `has_22a && coin` | Nothing recorded | The Skull Candle (object 0x22a) saves the culprit half of the time; its help text says half of the crimes committed while it works are forgotten. |  |  | `gm_TryRecordCrime.c:88` |
 | 8 | Was it noticed? | automatic |  | Straftat recorded | The crime is recorded and broadcast. | `recorded = 1` | `cm_SendAddStraftat` | `gm_TryRecordCrime.c:103` |
 
 ## Events
@@ -72,7 +72,7 @@ stateDiagram-v2
 | `value` | input | int | 1 | -1000..1000 | Value of the law entry. |
 | `param` | input | int | 1 | -1000..1000 | Deed parameter passed by the caller, usually 1, for a loan the interest figure. |
 | `unnoticed` | input | bool | 0 |  | gm_CalcCrimeReportChance(culprit) > rand01: the culprit is not noticed. |
-| `has_22a` | input | bool | 0 |  | The culprit has an active special object 0x22a. |
+| `has_22a` | input | bool | 0 |  | The culprit has an active special object 0x22a, the Skull Candle. |
 | `coin` | input | bool | 0 |  | rand01 > 0.5. |
 | `recorded` | output | bool | 0 |  | cm_SendAddStraftat was sent. |
 
@@ -88,5 +88,5 @@ stateDiagram-v2
 - gm_SubmitCrimeReport is the Gold edition body of the same function (GOLD 0x004f2e30, name inferred). It differs only in how the time stamp is copied and in reading the 0.5 from a global double.
 - The Straftat record itself and its later states are documented in gs-straftat-record-state (offices slice). The record is created with field h = 1, which that machine treats as active.
 - Callers pass the deed kind as law index, for example 4 insult (action 0x47, HE_BELEIDIGUNG), 0x16 blackmail (action 0x45, HE_ERPRESSUNG), 0x14 duel (cut_NotifyDuell), 0xe loan (param is a loan figure), 0x13 threat (action 0x2e, HE_DROHEN) and 0x1c from action 0x9d.
-- The name of special object 0x22a is not established here.
+- Special object 0x22a is the Skull Candle (Schaedelkerze), read from the object prototype data and the game's text data; its help text says it works for 2 years. It is a craftable item of the producer group with target 0x2db, the occult market stall (spiel_data.c:159, beside 0x228 to 0x22e) and one of the ten protective objects the AI buys in ai_StartUseObjectSicherheit (ai_StartUseObjectSicherheit.c:58).
 - The function name gm_CalcCrimeReportChance suggests a report chance, but a higher value makes the drop more likely; it is modelled as the chance to stay unnoticed.

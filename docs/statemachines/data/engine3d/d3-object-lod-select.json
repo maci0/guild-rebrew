@@ -34,6 +34,14 @@
       "module": "GOLD",
       "va": "0x00452ee0",
       "basis": "source"
+    },
+    {
+      "function": "d3_UpdateSceneObjectLodAndBounds",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
+      "module": "GOLDTL",
+      "va": "0x00438450",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
     }
   ],
   "variables": [
@@ -110,6 +118,11 @@
       "id": "update-mesh",
       "label": "GOLD d3_UpdateObjectLodMesh(obj)",
       "doc": "Runs for every node with mask 0x40 from d3_UpdateAllObjectLods."
+    },
+    {
+      "id": "lod-bounds",
+      "label": "d3_UpdateSceneObjectLodAndBounds (GOLDTL)",
+      "doc": "Per frame update of one drawn object in GOLDTL: it calls d3_SelectObjectLod and stores a returned page."
     }
   ],
   "initial": "no-page",
@@ -222,12 +235,40 @@
       ],
       "doc": "Mesh callback +0x1f0 of the page runs and bit 2 of +0x210 is set whenever a page was returned.",
       "src": "d3_UpdateObjectLodMesh.c:20"
+    },
+    {
+      "from": "no-page",
+      "to": "current",
+      "event": "lod-bounds",
+      "guard": "sel >= 0",
+      "actions": [
+        "cur = sel"
+      ],
+      "calls": [
+        "d3_SelectObjectLod"
+      ],
+      "doc": "GOLDTL stores the selected page on the object at once, so it draws with the new detail level this frame.",
+      "src": "0x004384b9"
+    },
+    {
+      "from": "stale",
+      "to": "current",
+      "event": "lod-bounds",
+      "guard": "sel >= 0",
+      "actions": [
+        "cur = sel"
+      ],
+      "calls": [
+        "d3_SelectObjectLod"
+      ],
+      "doc": "GOLDTL stores the selected page on the object at once, so it draws with the new detail level this frame.",
+      "src": "0x004384b9"
     }
   ],
   "notes": [
     "The simulator fires select and update-mesh separately; in GOLD d3_UpdateObjectLodMesh calls d3_SelectObjectLod itself.",
     "GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (line 67). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.",
     "GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.",
-    "The GOLDTL code that stores the page after the flag was raised is not covered by this machine and was not read."
+    "GOLDTL stores the page at object +0x1cc in the two callers of d3_SelectObjectLod: d3_UpdateSceneObjectLodAndBounds (0x00438450, SIZE_MISMATCH, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached)."
   ]
 }

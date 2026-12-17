@@ -71,7 +71,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 1 of his flag word +0x1b4 is set."
+      "doc": "The clock is past 06:30, gm_CanEvaluateMaster accepts the Meister and bit 0 of his flag word +0x1b4 is set: the player allowed him to run the business (see character-script-flag)."
     },
     {
       "name": "building_kind",

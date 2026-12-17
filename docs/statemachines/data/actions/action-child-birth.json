@@ -251,12 +251,9 @@
   ],
   "notes": [
     "he_RunChildBirth is SIZE_MISMATCH in GoldTL and GoldDETL. The machine was read from GoldTL 0x005513d0 and agrees with he_RunChildBirth.c in every branch and state write.",
-    "The thresholds 3.0 (0x00662930), 1.0 (0x006629c8) and 0.1 (0x006629f8) are taken from the C source; the native double constants were not decoded.",
+    "Native constants, read from the GOLDTL image, agree with the C source: [0x00662930] double 3.0 (birth when +0xac is not below it, 0x00551452), [0x006629c8] double 1.0 (counter step, 0x0055155f), [0x00662a98] float 5.0 and [0x006629d0] float 0.2 (child factor, 0x005515b7), [0x006628a0] float 1.0 (0x005515e0) and [0x006629f8] double 0.1 (rise of the conception value, 0x0055161e). Conception happens when (1 - f) + gm_RandomFloat01() is below the threshold (fcomp at 0x005515ec).",
     "The due time field at +0x52 is the day, so a pregnancy step in state 1 lasts one day.",
-    "GoldDETL 0x00537780 was not disassembled. No GOLD row exists for this function in functions.tsv.",
+    "GoldDETL 0x00537780 (639 bytes) was disassembled and has the same instructions as GoldTL apart from absolute addresses, including the 0x1e minute argument at the staged packet. No GOLD row exists for this function in functions.tsv.",
     "All state changes are direct writes; no cm_SendSetHE and no replica check."
-  ],
-  "findings": [
-    "Difference found: the native code passes 0x1e as the minute argument of gm_AddTime for the staged packet (0x005514ab); he_RunChildBirth.c:77 has 0x16."
   ]
 }

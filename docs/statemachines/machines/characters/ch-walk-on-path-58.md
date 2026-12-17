@@ -103,12 +103,6 @@ stateDiagram-v2
 | `ch_WalkOnPath58` | native disassembly | SIZE_MISMATCH | GOLD `0x00409bd0` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
 | `ch_WalkOnPath58` | native disassembly | SIZE_MISMATCH | GOLDDETL `0x00409900` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c:93 to :95 read through the null waypoint pointer when m_alloc returns 0, while native GOLDTL executes an int3 at 0x0040ab39 after the test at 0x0040ab35 and then continues at 0x0040ab3a.
-
 ## Notes
 
 - Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58.c agrees with it on every branch used here.

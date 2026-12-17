@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-choose-mission-dialog-gold.json`](../../data/ui/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-History mission menu of the GOLD edition (form Menu\CHOOSEHISTORY). A radio group holds the free game entry and five missions, plus a sixth entry when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.
+History mission menu of the GOLD edition (form Menu\CHOOSEHISTORY). Under the heading "Your Assignments" (text 0x1ac5) a radio group holds "Free Game" and five assignment levels from "Very Easy Assignments" to "Very Hard Assignments" (texts 0x1ac7 to 0x1acc), plus "Multiplayer Assignments" (0x1acd) when more than one player takes part. Picking an entry stores gm_SelectedMissionIndex and runs d2_ChooseMission. The dialog stays open when that call returns 0xff.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-choose-mission-dialog-gold)
 
@@ -55,15 +55,15 @@ stateDiagram-v2
 | `enter` | d2_RunChooseMissionDialogGold() | The GOLD new game flow asks the player which mission to play. |
 | `cancel` | Right button released, Escape, or button action 1 | The player backs out with a right click, Escape or the cancel button. |
 | `pick-free-game` | Button action 0 on the first entry | The player accepts with the first list entry selected, which stands for a game without a mission. |
-| `pick-mission` | Button action 0 on a mission entry | The player accepts with one of the mission entries selected. |
+| `pick-mission` | Button action 0 on a mission entry | The player accepts with one of the assignment level entries selected. |
 | `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `multiplayer` | input | bool | 0 |  | gm_PlayerCount > 1: the entry for mission index 5 exists. |
-| `mission_slot` | input | int | 0 | 0..5 | Mission entry under the cursor, 0 to 5. |
+| `multiplayer` | input | bool | 0 |  | gm_PlayerCount > 1: the entry for index 5, "Multiplayer Assignments", exists. |
+| `mission_slot` | input | int | 0 | 0..5 | Assignment entry under the cursor, 0 to 5: 0 Very Easy, 1 Easy, 2 Medium, 3 Hard, 4 Very Hard, 5 Multiplayer Assignments. |
 | `choose_result` | input | int | 1 |  | Return value of d2_ChooseMission. 0xff means the player backed out. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |
 | `selected_mission` | output | int | -1 |  | gm_SelectedMissionIndex. -1 is the free game. |
@@ -78,5 +78,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).
-- The back entry (text 0x7e) is added to the radio group. Its button action is expected to be 1, which the code treats as cancel; the form file was not read.
+- The back entry is text 0x7e "%in[Back]", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_RenderMarkupText.c:554-556), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup.c:136), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. Both functions are SIZE_MISMATCH, so this rests on their C bodies; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.
 - If button action 0 arrives on a control that matches none of the seven ids, the else branch at line 80 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex.

@@ -31,7 +31,7 @@
    "role": "input",
    "type": "bool",
    "init": 0,
-   "doc": "d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining."
+   "doc": "d2_CheckOwnerBlocked(e) is nonzero. Tested only by d2_RunDiebesgildeTraining: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag)."
   }
  ],
  "events": [

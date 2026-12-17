@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 1034" width="1047" height="1034" role="img" aria-labelledby="t d" data-machine="drain-target-ap-action" data-body="0 74 1047 960">
-<title id="t">Drain target points action</title><desc id="d">An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Bit 0x8000 of flags +0x1c8 marks it as used and blocks a second use.</desc>
+<title id="t">Interrogate someone privilege (drain target points)</title><desc id="d">An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Bit 0x8000 of flags +0x1c8 marks it as used and blocks a second use.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1047" height="1034" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · game-rules · 6 states · 13 transitions</text>
-<text class="fa-title" x="24" y="53">Drain target points action</text>
+<text class="fa-title" x="24" y="53">Interrogate someone privilege (drain target points)</text>
 <line class="fa-rule" x1="24" y1="66" x2="507.5" y2="66"/><line class="fa-rule" x1="539.5" y1="66" x2="1023" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="523.5" cy="66.0" r="7"/><circle cx="523.5" cy="66.0" r="2.4"/><line x1="530.5" y1="66.0" x2="533.5" y2="66.0"/><line x1="528.4" y1="70.9" x2="530.6" y2="73.1"/><line x1="523.5" y1="73.0" x2="523.5" y2="76.0"/><line x1="518.6" y1="70.9" x2="516.4" y2="73.1"/><line x1="516.5" y1="66.0" x2="513.5" y2="66.0"/><line x1="518.6" y1="61.1" x2="516.4" y2="58.9"/><line x1="523.5" y1="59.0" x2="523.5" y2="56.0"/><line x1="528.4" y1="61.1" x2="530.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

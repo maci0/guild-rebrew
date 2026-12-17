@@ -1,0 +1,118 @@
+{
+  "id": "ui-d2-dialog-controls-mark",
+  "title": "Hide and restore the controls of open forms",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "d2_MarkDialogFormControls(1) hides every control that belongs to a used form with +0x1a0 set and is not hidden yet, and remembers those control ids in d2_MarkedDialogControlIds. d2_MarkDialogFormControls(0) shows exactly the remembered controls again. The progress overlay, the town view fade and the pause screen use it to clear open dialogs off the screen and bring them back.",
+  "stateVar": "d2_MarkedDialogControlCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c",
+      "function": "d2_MarkDialogFormControls",
+      "module": "GOLDTL",
+      "va": "0x00533cf0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "marked",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "d2_MarkedDialogControlCount, the number of control ids remembered by the last mark call."
+    },
+    {
+      "name": "visible_controls",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Number of controls with a nonzero kind whose owner form (+0x50) is a used form with +0x1a0 set and whose hide flag is 0 at the time of the mark call."
+    }
+  ],
+  "events": [
+    {
+      "id": "mark",
+      "label": "d2_MarkDialogFormControls(1)",
+      "doc": "Called from dialog_5e3b.c:49, d2_UpdateProgressOverlay.c:106 and d2_RunTownViewFadeIn.c:29."
+    },
+    {
+      "id": "restore",
+      "label": "d2_MarkDialogFormControls(0)",
+      "doc": "Called from d2_UpdateProgressOverlay.c:129, d2_RestoreHudAfterPause.c:46 and d2_RunTownViewReturn.c:38."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Nothing remembered",
+      "value": "0",
+      "doc": "The id list is empty; a restore call changes nothing."
+    },
+    {
+      "id": "hidden",
+      "label": "Controls hidden",
+      "doc": "The remembered controls have their hide flag set (+0x48 in GoldTL and GoldDETL, +0x38 in GOLD), so the render loop skips them."
+    },
+    {
+      "id": "restored",
+      "label": "Controls shown again",
+      "doc": "The hide flags of the remembered controls were cleared. The count is kept, so a second restore clears the same flags again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "hidden",
+      "event": "mark",
+      "guard": "visible_controls > 0",
+      "actions": [
+        "marked = visible_controls"
+      ],
+      "src": "d2_MarkDialogFormControls.c:90",
+      "doc": "The list is restarted and every matching control is hidden and remembered. Controls that were already hidden are not remembered, so a restore leaves them hidden."
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "mark",
+      "guard": "visible_controls == 0",
+      "actions": [
+        "marked = 0"
+      ],
+      "src": "d2_MarkDialogFormControls.c:90",
+      "doc": "No form control is visible; the list is emptied. A second mark before a restore also ends here when the first mark hid everything, which drops the ids the first mark remembered."
+    },
+    {
+      "from": "hidden",
+      "to": "restored",
+      "event": "restore",
+      "src": "d2_MarkDialogFormControls.c:106",
+      "doc": "Every remembered control's hide flag is cleared."
+    },
+    {
+      "from": "restored",
+      "to": "restored",
+      "event": "restore",
+      "src": "d2_MarkDialogFormControls.c:106",
+      "doc": "The same ids are shown again; ids that now belong to other controls are shown too."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "restore",
+      "src": "d2_MarkDialogFormControls.c:106",
+      "doc": "Nothing is remembered."
+    }
+  ],
+  "notes": [
+    "The restore does not check that the remembered controls still exist or still belong to the same form; a control slot freed and reused between mark and restore gets its hide flag cleared.",
+    "GOLD stores the ids as 16 bit values and scans 0x300 controls; GoldTL scans d2_ELEMENT_CAPACITY controls.",
+    "The +0x1a0 form field is set to 1 by d2_LoadForm together with the used flag; what else writes it was not traced."
+  ]
+}

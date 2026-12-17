@@ -5,7 +5,7 @@
   "parent": "game-rules-overview",
   "subsystem": "game-rules",
   "kind": "dispatcher",
-  "summary": "Buildings, goods and the market: the 6 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
+  "summary": "Buildings, goods and the market: the 9 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
   "sources": [
     {
       "function": "gm_TryAutoUpgradeBuildingSlots",
@@ -29,6 +29,20 @@
       "basis": "source"
     },
     {
+      "function": "gm_GenerateLoanOffers",
+      "file": "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c",
+      "module": "GOLDTL",
+      "va": "0x0050d6d0",
+      "basis": "source"
+    },
+    {
+      "function": "eval_ObjektPreis2Credits",
+      "file": "src/Develop/DieGildeAddOn/game/eval_ObjektPreis2Credits.c",
+      "module": "GOLDTL",
+      "va": "0x0050b980",
+      "basis": "source"
+    },
+    {
       "function": "gm_QueryEntities",
       "file": "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c",
       "module": "GOLDTL",
@@ -40,6 +54,13 @@
       "function": "gm_AdjustProductionShare",
       "module": "GOLDTL",
       "va": "0x005b1ce0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ResolveWirtshausOffer",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c",
+      "module": "GOLDTL",
+      "va": "0x004927c0",
       "basis": "source"
     },
     {
@@ -68,6 +89,16 @@
       "doc": "A building, its stock or a price is updated: Gebaeude (building) visit."
     },
     {
+      "id": "to-bank-loan-offer-cache",
+      "label": "Money lender offer cache",
+      "doc": "A building, its stock or a price is updated: Money lender offer cache."
+    },
+    {
+      "id": "to-objekt-price-cache",
+      "label": "Object base price cache",
+      "doc": "A building, its stock or a price is updated: Object base price cache."
+    },
+    {
       "id": "to-object-query-setup",
       "label": "Object query filter setup",
       "doc": "A building, its stock or a price is updated: Object query filter setup."
@@ -76,6 +107,11 @@
       "id": "to-production-share-adjust",
       "label": "Production share adjust",
       "doc": "A building, its stock or a price is updated: Production share adjust."
+    },
+    {
+      "id": "to-wirtshaus-offer-direction",
+      "label": "Tavern deal direction bias",
+      "doc": "A building, its stock or a price is updated: Tavern deal direction bias."
     },
     {
       "id": "to-building-smoke-effect",
@@ -114,6 +150,18 @@
       "machine": "gebaeude-visit"
     },
     {
+      "id": "bank-loan-offer-cache",
+      "label": "Money lender offer cache",
+      "doc": "A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once.",
+      "machine": "bank-loan-offer-cache"
+    },
+    {
+      "id": "objekt-price-cache",
+      "label": "Object base price cache",
+      "doc": "Each object prototype caches its computed base price in price_cache (+0x38).",
+      "machine": "objekt-price-cache"
+    },
+    {
       "id": "object-query-setup",
       "label": "Object query filter setup",
       "doc": "gm_QueryEntities starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_NextEntityQueryMatch.",
@@ -124,6 +172,12 @@
       "label": "Production share adjust",
       "doc": "gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, as chosen on a slider of the production settings dialog.",
       "machine": "production-share-adjust"
+    },
+    {
+      "id": "wirtshaus-offer-direction",
+      "label": "Tavern deal direction bias",
+      "doc": "When the player asks a tavern guest for a deal (d2_ShowWirtshausDialog), gm_ResolveWirtshausOffer prices it from the player's wealth and decides whether the player is the seller or the buyer.",
+      "machine": "wirtshaus-offer-direction"
     },
     {
       "id": "building-smoke-effect",
@@ -171,6 +225,30 @@
     },
     {
       "from": "idle",
+      "to": "bank-loan-offer-cache",
+      "event": "to-bank-loan-offer-cache",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "bank-loan-offer-cache",
+      "to": "idle",
+      "event": "done",
+      "doc": "Money lender offer cache has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "objekt-price-cache",
+      "event": "to-objekt-price-cache",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "objekt-price-cache",
+      "to": "idle",
+      "event": "done",
+      "doc": "Object base price cache has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
       "to": "object-query-setup",
       "event": "to-object-query-setup",
       "doc": "A building, its stock or a price is updated."
@@ -192,6 +270,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Production share adjust has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "wirtshaus-offer-direction",
+      "event": "to-wirtshaus-offer-direction",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "wirtshaus-offer-direction",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tavern deal direction bias has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

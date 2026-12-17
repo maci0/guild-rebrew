@@ -27,8 +27,8 @@ stateDiagram-v2
     state "Present the motion" as s7
     state "Voting round" as s8
     state "Count the votes" as s9
-    state "Outcome A (more votes for choice 0)" as s10
-    state "Outcome B (otherwise)" as s11
+    state "Office holder dismissed" as s10
+    state "Office holder stays" as s11
     state "More vacant offices?" as s12
     state "Fly into the session room (late)" as s13
     state "Present the candidates" as s14
@@ -66,7 +66,7 @@ stateDiagram-v2
     s12 --> s23
     s13 --> s14: step
     s14 --> s15: step
-    s15 --> s22: [candidates == 0]
+    s15 --> s12: [candidates == 0]
     s15 --> s16: [candidates == 1]
     s15 --> s17: [voters == 0]
     s15 --> s18
@@ -96,21 +96,21 @@ stateDiagram-v2
 | Build participant list and session form |  | normal | Participant ids are written into the event record and the hidden session text window is created. |  |
 | Fly into the session room |  | normal | The room scene loads, session music starts once, each participant gets a seat script and the camera flight script plays. |  |
 | More dismissal motions? |  | choice | Loops over the kind 2 slots of the group. |  |
-| Present the motion |  | normal | The accused office holder is shown on a person card with vote tally icons, the speaker announces the motion and the texts wait about 2.5 s each (0x9c4). |  |
+| Present the motion |  | normal | The accused office holder is shown on a person card with vote tally icons, the voice line _ABSETZEN_KAMMERN plays and text 0x12c5 names the group, the accuser and the accused. Each text waits 2.5 s (0x9c4 ms). |  |
 | Voting round |  | normal | The council votes on whether the office holder is dismissed. cut_RunTurnRound lets every participant vote; human voters get a timed prompt. |  |
 | Count the votes |  | choice | The per voter choices were shown one by one with voice lines. Now the two counters are compared. |  |
-| Outcome A (more votes for choice 0) |  | normal | Text 0x12d6 with both counts is shown for 4 s. The host adjusts relations between voters and the accused and sends office command 3. Whether choice 0 means removal was not established. |  |
-| Outcome B (otherwise) |  | normal | Text 0x12d7 is shown for 4 s. The host adjusts relations and sends office command 1 with a successor or 4 without one. The exact meaning of commands 1 and 4 was not established. |  |
+| Office holder dismissed |  | normal | The yes votes win. The voice line _ABSETZEN_ERGEBNIS_ABGESETZT plays and text 0x12d6 shows both counts for 4 s. The host changes relations and sends office command 3, which empties the office and opens it for applications (slot status 3, applicant count 0). |  |
+| Office holder stays |  | normal | Yes votes do not exceed no votes. The voice line _ABSETZEN_ERGEBNIS_NICHT_ABGESETZT plays and text 0x12d7 is shown for 4 s. The host changes relations and sends office command 1 with the holder, who keeps the office, or command 4 without an entity when the holder's record no longer exists. |  |
 | More vacant offices? |  | choice | Loops over the kind 3 slots of the group. Starts the scene first if no motion did. |  |
 | Fly into the session room (late) |  | normal | Same room, music, seat scripts and camera flight as the first intro, used when the group had no motion. |  |
 | Present the candidates |  | normal | Up to four candidates are shown as person cards with the office name (text 0x12d8 and 0x12d9), with voice lines for the group and the candidate count. |  |
 | How is the office filled? |  | choice | Depends on the number of candidates and of voters. |  |
-| Single candidate takes the office |  | normal | Text 0x12e0 names the only candidate. The host sends the office command for that candidate. |  |
-| Decided by lot |  | normal | Nobody may vote, so a candidate is picked with cut_RandMod and announced with text 0x12e1. |  |
+| Single candidate takes the office |  | normal | Voice line _ERGEBNIS 0 and text 0x12e0 name the only candidate and the office. The host sends office command 1 with the candidate as the new holder. |  |
+| Decided by lot |  | normal | Nobody may vote, so cut_RandMod picks one of the candidates. Voice line _ERGEBNIS 1 and text 0x12e1 announce the draw, text 0x12e2 names the winner, and the host sends office command 1 with that candidate. |  |
 | Voting round |  | normal | The council votes on who gets the vacant office. cut_RunTurnRound collects the votes, then each vote is shown with a seat marker on the council form. |  |
-| Count the votes |  | choice | The candidate with the most votes wins unless two share the maximum. |  |
-| Clear winner |  | normal | Text 0x12e5 names the winner and the host sends the office command. |  |
-| Tie broken by lot |  | normal | Several candidates have the same number of votes, so chance decides. cut_RandMod picks a start index and the walk forward finds one of the tied candidates, who gets the office. |  |
+| Count the votes |  | choice | The highest vote count is searched from a start of -1; a strictly higher count takes the lead and clears the tie mark, an equal count sets it. |  |
+| Clear winner |  | normal | Voice line _ERGEBNIS 3 and text 0x12e5 name the winner and the office. The host sends office command 1 with the winner. |  |
+| Tie broken by lot |  | normal | Several candidates share the most votes, so chance decides. cut_RandMod picks a start index and the walk forward modulo the candidate count stops at the first tied candidate. Voice line _ERGEBNIS 2, texts 0x12e3 and 0x12e4, then office command 1 with that candidate. |  |
 | Close the vacancy forms |  | choice | The candidate forms are removed after a 1 s pause and the next vacancy is looked at. |  |
 | Leave the session room |  | normal | If a scene ran, the screen fades to black, the exit script plays and the cutscene is cleaned up. The session form is destroyed. |  |
 | More groups? |  | choice | Six groups are processed in total. |  |
@@ -129,28 +129,28 @@ stateDiagram-v2
 | 5 | Build participant list and session form | step | `motions_left > 0` | Fly into the session room | There is a dismissal motion to hear, so the session room is entered now. | `scene_on = 1` | `cut_StartSceneCutscene` `msx_StartAmbientTrack` `evt_StartGfxScript` | `0x004dacc0` |
 | 6 | Build participant list and session form | step |  | More vacant offices? | No motion in this group. The vacancies come next. |  |  | `0x004dadd8` |
 | 7 | Fly into the session room | step |  | More dismissal motions? | The camera flight into the room has finished. |  | `cut_WaitForScript` `cm_WaitNetworkSyncBanner` | `0x004dadc6` |
-| 8 | More dismissal motions? | automatic | `motions_left > 0` | Present the motion | The next motion is opened. A slot whose holder is no longer in office is skipped in the code; that skip is not modelled as its own branch. |  | `amt_IsCandidateInOffice` `d2_LoadForm` `d2_DrawPersonCard` `d2_UpdateVoteTallyIcons` | `0x004dae26` |
+| 8 | More dismissal motions? | automatic | `motions_left > 0` | Present the motion | The next slot is opened if amt_IsCandidateInOffice accepts it: slot status 2, the accused holder alive, and the accuser alive, not jailed and still holding an office of this group. Other slots are skipped; that skip is not modelled as its own branch. |  | `amt_IsCandidateInOffice` `d2_LoadForm` `d2_DrawPersonCard` `d2_UpdateVoteTallyIcons` | `0x004dae26` |
 | 9 | More dismissal motions? | automatic |  | More vacant offices? | No dismissal motion of this office group is left to vote on. The session moves on to the vacant offices. |  |  | `0x004db5c5` |
 | 10 | Present the motion | step |  | Voting round | After the introduction texts the vote is called. |  | `cut_WaitSeconds` `d2_SetFormVisibility` `cut_RunTurnRound` | `0x004db0a8` |
-| 11 | Voting round | step |  | Count the votes | Each voter's choice is announced and a tally icon is added, with pauses of 1 s and 4 s. |  | `cut_WaitSeconds` `cut_RandMod` `d2_UpdateVoteTallyIcons` | `0x004db0b2` |
-| 12 | Count the votes | automatic | `votes_a > votes_b` | Outcome A (more votes for choice 0) | Choice 0 has the majority. Voters lose 40 or 20 or gain 10 relation points with the accused depending on their vote. | `commands += is_host` | `cut_RandMod` `cut_WaitSeconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db346` |
-| 13 | Count the votes | automatic |  | Outcome B (otherwise) | Choice 0 has no majority. Relation changes here are -40, +10 or +5 per vote. | `commands += is_host` | `cut_RandMod` `cut_WaitSeconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db463` |
-| 14 | Outcome A (more votes for choice 0) | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitSeconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
-| 15 | Outcome B (otherwise) | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitSeconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
+| 11 | Voting round | step |  | Count the votes | Each holder's vote is shown in turn: text 0x12c7 with the voter's name for 1 s, then for yes the voice _ABSETZEN_JA and text 0x12c8, plus text 0x12cb or 0x12cc (voter record field +4 equal to 1) or 0x12cf or 0x12d0 (field +4 equal to 2) with the accuser's name; for no _ABSETZEN_NEIN and text 0x12ca, plus 0x12cd or 0x12ce (field +4 equal to 1, both names) or 0x12d1 or 0x12d2 (field +4 equal to 2, the holder's name); otherwise _ABSETZEN_ENTHALTUNG and text 0x12c9. Each vote then waits 4 s and 1 s. |  | `cut_WaitSeconds` `cut_RandMod` `d2_UpdateVoteTallyIcons` | `0x004db0e0` |
+| 12 | Count the votes | automatic | `votes_a > votes_b` | Office holder dismissed | The yes votes are more than the no votes. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and -20 for an abstention. | `commands += is_host` | `cut_RandMod` `cut_WaitSeconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db33a` |
+| 13 | Count the votes | automatic |  | Office holder stays | The dismissal fails. Each other holder's relation to the accused changes by -40 for a yes vote, +10 for a no vote and +5 for an abstention. | `commands += is_host` | `cut_RandMod` `cut_WaitSeconds` `cm_RequestCopyEntityData` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004db44e` |
+| 14 | Office holder dismissed | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitSeconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
+| 15 | Office holder stays | step |  | More dismissal motions? | The motion forms are removed and the next motion is looked at. | `motions_left--` | `d2_DestroyForm` `cut_WaitSeconds` `cm_WaitNetworkSyncBanner` | `0x004db5a7` |
 | 16 | More vacant offices? | automatic | `vacancies_left > 0 && !scene_on` | Fly into the session room (late) | There are offices to fill and the room has not been entered yet. |  | `cut_StartSceneCutscene` `msx_StartAmbientTrack` `evt_StartGfxScript` | `0x004db64c` |
 | 17 | More vacant offices? | automatic | `vacancies_left > 0` | Present the candidates | The next vacant office is opened. Voters are the participants for whom this office is the next career step and who are not jailed. |  | `amt_IsNextOfficeStep` `d2_LoadForm` `d2_DrawPersonCard` | `0x004db817` |
 | 18 | More vacant offices? | automatic |  | Leave the session room | No vacancy is left in this group. |  |  | `0x004dc11e` |
 | 19 | Fly into the session room (late) | step |  | Present the candidates | The camera flight has finished and the first vacancy is presented. | `scene_on = 1` | `cut_WaitForScript` `cm_WaitNetworkSyncBanner` `d2_LoadForm` | `0x004db756` |
 | 20 | Present the candidates | step |  | How is the office filled? | The candidates were introduced for about 2.5 s. |  | `cut_WaitSeconds` | `0x004dba05` |
-| 21 | How is the office filled? | automatic | `candidates == 0` | Close the vacancy forms | No candidate applied. The C body skips the announcement in this case; what the player sees was not verified. |  |  | `0x004db840` |
-| 22 | How is the office filled? | automatic | `candidates == 1` | Single candidate takes the office | One candidate needs no vote. |  |  | `0x004dbb79` |
-| 23 | How is the office filled? | automatic | `voters == 0` | Decided by lot | Several candidates but nobody entitled to vote. |  | `cut_RandMod` | `0x004dbbee` |
-| 24 | How is the office filled? | automatic |  | Voting round | Several candidates and at least one voter: a vote is held. |  | `d2_SetFormVisibility` `cut_RunTurnRound` | `0x004dbcf9` |
+| 21 | How is the office filled? | automatic | `candidates == 0` | More vacant offices? | Nobody applied for this office. The session goes straight to the next slot: no announcement, no wait, and the two candidate forms loaded for this office are not destroyed. | `vacancies_left--` |  | `0x004db921` |
+| 22 | How is the office filled? | automatic | `candidates == 1` | Single candidate takes the office | One candidate needs no vote. |  |  | `0x004dbb07` |
+| 23 | How is the office filled? | automatic | `voters == 0` | Decided by lot | Several candidates but nobody entitled to vote. |  | `cut_RandMod` | `0x004dbbe5` |
+| 24 | How is the office filled? | automatic |  | Voting round | Several candidates and at least one voter: a vote is held. |  | `d2_SetFormVisibility` `cut_RunTurnRound` | `0x004dbce1` |
 | 25 | Single candidate takes the office | step |  | Close the vacancy forms | After 4 s the host appoints the candidate and waits for the command to complete. | `commands += is_host` | `cut_WaitSeconds` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004dbbb6` |
 | 26 | Decided by lot | step |  | Close the vacancy forms | After the announcement the host appoints the drawn candidate. | `commands += is_host` | `cut_WaitSeconds` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004dbcb2` |
-| 27 | Voting round | step |  | Count the votes | Every vote was shown with a marker on the voter's seat. |  | `cut_WaitSeconds` `d2_AddCouncilSeatMarker` | `0x004dbd03` |
-| 28 | Count the votes | automatic | `!tie` | Clear winner | One candidate has more votes than all others. |  |  | `0x004dbeab` |
-| 29 | Count the votes | automatic |  | Tie broken by lot | The maximum is shared, so chance decides among the tied candidates. |  | `cut_RandMod` | `0x004dbfdf` |
+| 27 | Voting round | step |  | Count the votes | Each holder's vote is matched against the candidate ids: text 0x12de names the voter for 1 s, the candidate gets a seat marker and text 0x12df names the candidate for 4 s. A voter whose choice is -1 or matches no candidate is skipped. |  | `cut_WaitSeconds` `d2_AddCouncilSeatMarker` | `0x004dbd3a` |
+| 28 | Count the votes | automatic | `!tie` | Clear winner | One candidate has more votes than all others. |  |  | `0x004dbed9` |
+| 29 | Count the votes | automatic |  | Tie broken by lot | The maximum is shared, so chance decides among the tied candidates. |  | `cut_RandMod` | `0x004dbfd5` |
 | 30 | Clear winner | step |  | Close the vacancy forms | After 4 s the host appoints the winner. | `commands += is_host` | `cut_WaitSeconds` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004dbfa6` |
 | 31 | Tie broken by lot | step |  | Close the vacancy forms | The drawn candidate is announced and appointed by the host. | `commands += is_host` | `cut_WaitSeconds` `amt_SendOfficeCommand` `cm_GetCommandStatus` | `0x004dc0bb` |
 | 32 | Close the vacancy forms | automatic |  | More vacant offices? | The vote on this office is over. After a short pause its candidate forms are removed and the session looks for the next vacant office of the group. | `vacancies_left--` | `d2_DestroyForm` `cut_WaitSeconds` `cm_WaitNetworkSyncBanner` | `0x004dc100` |
@@ -174,10 +174,10 @@ stateDiagram-v2
 | `is_host` | input | bool | 1 |  | event +0xc equals the entity id of the local player. Only this machine sends commands. |
 | `motions` | input | int | 1 | 0..6 | Office slots of the group with kind 2. |
 | `vacancies` | input | int | 1 | 0..6 | Office slots of the group with kind 3 and a nonzero field +0x4. |
-| `votes_a` | input | int | 2 | 0.. | v1[0], votes counted for choice 0 of a motion. |
-| `votes_b` | input | int | 1 | 0.. | v1[1], votes counted for choice 1 of a motion. |
-| `candidates` | input | int | 2 | 0..4 | numSel, candidates collected for a vacant office. |
-| `voters` | input | int | 2 | 0.. | rs20, office holders allowed to vote on this office. |
+| `votes_a` | input | int | 2 | 0.. | v1[0], voters who chose 0, yes to the dismissal (voice line _ABSETZEN_JA, text 0x12c8). |
+| `votes_b` | input | int | 1 | 0.. | v1[1], voters who chose 1, no to the dismissal (voice line _ABSETZEN_NEIN, text 0x12ca). A choice of 2 or more is an abstention (_ABSETZEN_ENTHALTUNG, text 0x12c9) and counts in v1[2]. |
+| `candidates` | input | int | 2 | 0..4 | numSel, entities in the slot table (0x7f4ca0 to 0x85a0a0, stride 0x21c) whose byte +0x168, the office they applied for, equals the office byte of the slot. At most 4, and at most the element count of the candidate form. |
+| `voters` | input | int | 2 | 0.. | rs20, office holders of the group who are not jailed (byte +0x1b1 is 0) and for whom this office is the next career step (amt_IsNextOfficeStep). |
 | `tie` | input | bool | 0 |  | Two candidates share the highest vote count. |
 | `group` | internal | int | 0 | 0..5 | s30, index into the order table {6,5,4,3,2,1}. |
 | `motions_left` | internal | int | 0 |  | Motions of the current group not yet shown. |
@@ -198,6 +198,6 @@ stateDiagram-v2
 ## Notes
 
 - The C body is SIZE_MISMATCH in GOLD (0x004d8e20, 7089 bytes), GOLDDETL (0x004c7160) and GOLDTL (0x004da690, 7057 bytes). Evidence is the GOLDTL listing: the order of all 224 calls was compared with the C body and matches.
-- Unverified remainder: branch conditions (vote comparison, candidates == 1, voters == 0, tie detection) were taken from the C body and not checked instruction by instruction. The loops that collect candidates and voters, the per voter text selection (0x4db0b2..0x4db312 and 0x4dbd03..0x4dbe42) and the exact arguments of amt_SendOfficeCommand were not decoded.
-- The slot kinds 2 and 3 and the office commands 1, 3 and 4 are native constants. Their game meaning (dismissal motion, vacancy, keep, remove) is inferred from the forms and texts used and is not confirmed against the amt_ sources.
-- Wait values are passed to cut_WaitSeconds as 0x3e8, 0x9c4 and 0xfa0. They are read here as milliseconds because of the function's use elsewhere; the unit was not verified.
+- Read from the GOLDTL listing: the vote compare (0x004db33a, signed, yes > no), the candidate scan (0x004db87e to 0x004db91b), the voter count (0x004db7dc to 0x004db833), the route on candidates == 1 (0x004dbb07) and voters == 0 (0x004dbbe5), the per voter texts (0x004db0e0 to 0x004db32c and 0x004dbd3a to 0x004dbea5), the maximum and tie search (0x004dbeab to 0x004dbed9) and every amt_SendOfficeCommand call. Still unknown: what the voter record field +4 (values 1 and 2, written by cut_RunTurnRound, which was not read) stands for.
+- Slot status 2 is a pending dismissal motion (amt_IsCandidateInOffice accepts only status 2) and status 3 an office open for applications. Office command x1 is the new slot status written by amt_ApplyOfficeAssignment (aemter.c, SERVER EXACT): 3 vacates the office (amt_VacateOfficeSlot sends the same 3 with no entity), 1 sets the holder (amt_AssignOfficeHolder sends 1 with the entity as the second argument), 4 is the empty status that function also writes when an office loses its holder or its last applicant.
+- cut_WaitSeconds takes milliseconds: it waits until gm_GameTicks reaches start + value / 14 (cut_WaitSeconds.c:27), and gm_GameTicks advances once per call of the 14 ms periodic timer (tb_StartTimer(0xe, 0) in main_InitRuntime.c:34, tb_TimerCallback.c:67). 0x3e8, 0x9c4 and 0xfa0 are 1 s, 2.5 s and 4 s. The wait is skipped when cut_SkipMode is set, and slow motion stretches it 20 times.

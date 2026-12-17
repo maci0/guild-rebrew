@@ -71,9 +71,9 @@ stateDiagram-v2
 | `grave_level` | input | int | 0 | 0..4 | slot->f_0 of the grave. Progress per minute is (4 - grave_level) * 0.1. |
 | `grave_progress` | input | int | 0 | 0..255 | slot->f_c, the care value already stored in the grave. |
 | `time_left` | internal | int | 510 |  | f_b8 (+0xb8). he_StartGrabpflege sets 0x1fe. |
-| `care` | internal | int | 0 |  | +0xac as float: progress collected by this action. he_StartGrabpflege sets 0. The 0.25 factor for roles 0x1b and 0x1c with bit 0 of +0x1b4 is not simulated. |
+| `care` | internal | int | 0 |  | +0xac as float: progress collected by this action. he_StartGrabpflege sets 0. The 0.25 factor for roles 0x1b and 0x1c with bit 0 of +0x1b4 is not simulated (see character-script-flag). |
 | `booked` | output | int | 0 |  | Value passed to gv_RequestUpdateProductionProgress. |
-| `message_shown` | output | bool | 0 |  | Text 0x4126 was formatted for the house (quickjump message 0x5ec, sound _NACHRICHTEN_FRIEDHOF_02, shown when the house is a player and the building owner is absent or has bit 0 of +0x1b4 clear). |
+| `message_shown` | output | bool | 0 |  | Text 0x4126 was formatted for the house (quickjump message 0x5ec, sound _NACHRICHTEN_FRIEDHOF_02, shown when the house is a player and the building owner is absent or has bit 0 of +0x1b4 clear) (see character-script-flag). |
 
 ## Sources
 

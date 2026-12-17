@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 364" width="814" height="364" role="img" aria-labelledby="t d" data-machine="d3-object-kind-toggle" data-body="0 74 814 290">
+<title id="t">Scene object hide and light kind toggle</title><desc id="d">A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectLightNodes also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="814" height="364" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · engine3d · 2 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Scene object hide and light kind toggle</text>
+<line class="fa-rule" x1="24" y1="66" x2="391" y2="66"/><line class="fa-rule" x1="423" y1="66" x2="790" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="407.0" cy="66.0" r="7"/><circle cx="407.0" cy="66.0" r="2.4"/><line x1="414.0" y1="66.0" x2="417.0" y2="66.0"/><line x1="411.9" y1="70.9" x2="414.1" y2="73.1"/><line x1="407.0" y1="73.0" x2="407.0" y2="76.0"/><line x1="402.1" y1="70.9" x2="399.9" y2="73.1"/><line x1="400.0" y1="66.0" x2="397.0" y2="66.0"/><line x1="402.1" y1="61.1" x2="399.9" y2="58.9"/><line x1="407.0" y1="59.0" x2="407.0" y2="56.0"/><line x1="411.9" y1="61.1" x2="414.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M376.0,160.0 C376.0,160.0 381.8,189.0 434.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M376.0,160.0 C376.0,160.0 381.8,189.0 434.0,220.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M473.0,220.0 C473.0,189.0 473.0,164.3 473.0,139.5 C473.0,114.8 473.0,90.0 473.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M473.0,220.0 C473.0,189.0 473.0,164.3 473.0,139.5 C473.0,114.8 473.0,90.0 473.0,68.0"/>
+<rect class="fa-lbg" x="414.0" y="119.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="472.5" y="133.0" text-anchor="middle">hide</text>
+<text class="fa-ac" x="472.5" y="147.0" text-anchor="middle">/ saved = kind …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M390.0,38.7 C380.0,38.7 377.0,42.3 377.0,46.0 C377.0,49.7 380.0,53.3 390.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M390.0,38.7 C380.0,38.7 377.0,42.3 377.0,46.0 C377.0,49.7 380.0,53.3 390.0,53.3"/>
+<rect class="fa-lbg" x="333.0" y="36.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="353.5" y="50.0" text-anchor="middle">hide</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M515.0,68.0 C668.0,90.0 668.0,101.0 668.0,110.5 C668.0,120.0 668.0,128.0 668.0,136.0 C668.0,144.0 668.0,152.0 668.0,163.3 C668.0,174.5 668.0,189.0 513.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M515.0,68.0 C668.0,90.0 668.0,101.0 668.0,110.5 C668.0,120.0 668.0,128.0 668.0,136.0 C668.0,144.0 668.0,152.0 668.0,163.3 C668.0,174.5 668.0,189.0 513.0,220.0"/>
+<rect class="fa-lbg" x="545.0" y="112.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="667.5" y="126.0" text-anchor="middle">show</text>
+<text class="fa-gd" x="667.5" y="140.0" text-anchor="middle">[saved == 5 || (single &amp;&amp; saved ==…]</text>
+<text class="fa-ac" x="667.5" y="154.0" text-anchor="middle">/ kind = saved</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M432.0,68.0 C286.0,90.0 286.0,101.0 286.0,110.5 C286.0,120.0 286.0,128.0 286.0,136.0 C286.0,144.0 286.0,152.0 286.0,163.3 C286.0,174.5 286.0,189.0 394.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M432.0,68.0 C286.0,90.0 286.0,101.0 286.0,110.5 C286.0,120.0 286.0,128.0 286.0,136.0 C286.0,144.0 286.0,152.0 286.0,163.3 C286.0,174.5 286.0,189.0 394.0,220.0"/>
+<rect class="fa-lbg" x="234.0" y="119.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="286.0" y="133.0" text-anchor="middle">show</text>
+<text class="fa-ac" x="286.0" y="147.0" text-anchor="middle">/ kind = saved</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M355.0,238.9 C345.0,238.9 342.0,240.4 342.0,242.0 C342.0,243.6 345.0,245.1 355.0,245.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M355.0,238.9 C345.0,238.9 342.0,240.4 342.0,242.0 C342.0,243.6 345.0,245.1 355.0,245.1"/>
+<rect class="fa-lbg" x="298.0" y="232.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="318.5" y="246.0" text-anchor="middle">show</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M355.0,232.6 C284.0,232.6 281.0,237.3 281.0,242.0 C281.0,246.7 284.0,251.4 355.0,251.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M355.0,232.6 C284.0,232.6 281.0,237.3 281.0,242.0 C281.0,246.7 284.0,251.4 355.0,251.4"/>
+<rect class="fa-lbg" x="129.0" y="218.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="203.5" y="232.0" text-anchor="middle">light-on</text>
+<text class="fa-gd" x="203.5" y="246.0" text-anchor="middle">[kind == 5 &amp;&amp; name_r]</text>
+<text class="fa-ac" x="203.5" y="260.0" text-anchor="middle">/ kind = 6</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M355.0,226.3 C115.0,226.3 112.0,234.1 112.0,242.0 C112.0,249.9 115.0,257.7 355.0,257.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M355.0,226.3 C115.0,226.3 112.0,234.1 112.0,242.0 C112.0,249.9 115.0,257.7 355.0,257.7"/>
+<rect class="fa-lbg" x="24.0" y="218.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="66.5" y="232.0" text-anchor="middle">light-off</text>
+<text class="fa-gd" x="66.5" y="246.0" text-anchor="middle">[kind == 6]</text>
+<text class="fa-ac" x="66.5" y="260.0" text-anchor="middle">/ kind = 5</text>
+</g>
+<circle class="fa-dot" cx="376" cy="152" r="6"/>
+<g class="fa-state fa-initial" data-id="visible">
+<rect x="355" y="220" width="197" height="44" rx="22"/>
+<text x="453.5" y="247" text-anchor="middle">Visible (kind != 1)</text>
+</g>
+<g class="fa-state" data-id="hidden">
+<rect x="390" y="24" width="166" height="44" rx="22"/>
+<text x="473" y="51" text-anchor="middle">Hidden (kind 1)</text>
+</g>
+</g></svg>

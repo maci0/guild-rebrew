@@ -181,7 +181,7 @@
   ],
   "notes": [
     "The function name lb_BroadcastStateChange is inherited. The declared signature has three parameters but the dispatcher calls it with two (lobbycommands.c:265 and lobbycommands.c:539).",
-    "On the client, d3_ApplyLobbySceneUpdate case 3 removes the entry and sets g_9baa08 when the host left (d3_ApplyLobbySceneUpdate.c:60-68). What the client does with g_9baa08 was not traced.",
+    "On the client, d3_ApplyLobbySceneUpdate case 3 removes the entry and sets g_9baa08 when the host left (d3_ApplyLobbySceneUpdate.c:60-68). Nothing reads g_9baa08: in GOLDTL the only instructions that name 0x9baa08 are the clear in d3_InitSceneState (0x004ce138) and this store (0x004ce4e4). The scene state block at 0x9baa00 is also handed out by d3_GetSceneState (0x004ce1c0), whose one caller d2_RunNetLobbySetup (0x00592744) keeps it in tp_d3_SceneState (0x779ce4); the readers of that pointer (0x00592f0e, 0x00592f65, d2_RunPlayerEditorDialog 0x00593b31) use only +4. The host-left flag is therefore never acted on.",
     "Setting flag 0x2000 also makes any later lobby request from this slot fail the state test."
   ]
 }

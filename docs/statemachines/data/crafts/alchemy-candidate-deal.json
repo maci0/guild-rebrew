@@ -62,6 +62,13 @@
       "doc": "ahm_FindRecipePrototypeByKey finds the candidate's recipe."
     },
     {
+      "name": "order_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchAlchemyOrder goes ahead: the player holds the cost in the town currency (gm_CheckEntityStock), the workshop has no alchemist yet (ahm_GetWorkshopOwner returns 0), the player answers yes to text 0x4044 and the server reports command status 1."
+    },
+    {
       "name": "draw_idx",
       "role": "internal",
       "type": "int",
@@ -173,13 +180,14 @@
       "from": "offer",
       "to": "offer",
       "event": "hire",
-      "guard": "recipe_known && offered > 1",
+      "guard": "recipe_known && order_ok && offered > 1",
       "actions": [
         "offered--"
       ],
       "calls": [
         "cm_SendAllocAlchemist",
-        "ahm_ClearDrawSlot"
+        "ahm_ClearDrawSlot",
+        "cm_RequestMoveCredits"
       ],
       "doc": "The player hires a candidate. The hire command is sent with the candidate's essences, recipe and position, and the candidate disappears from the offer.",
       "src": "ahm_ClearDrawSlot.c:10"
@@ -188,13 +196,14 @@
       "from": "offer",
       "to": "none",
       "event": "hire",
-      "guard": "recipe_known",
+      "guard": "recipe_known && order_ok",
       "actions": [
         "offered = 0"
       ],
       "calls": [
         "cm_SendAllocAlchemist",
-        "ahm_ClearDrawSlot"
+        "ahm_ClearDrawSlot",
+        "cm_RequestMoveCredits"
       ],
       "doc": "The last candidate on offer is hired.",
       "src": "ahm_ClearDrawSlot.c:10"
@@ -203,7 +212,7 @@
       "from": "offer",
       "to": "offer",
       "event": "hire",
-      "doc": "The candidate's recipe is not in the recipe table, so no command is sent and the candidate stays.",
+      "doc": "The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays.",
       "src": "ahm_DispatchAlchemistCommand.c:30"
     },
     {
@@ -230,7 +239,7 @@
     }
   ],
   "notes": [
-    "d2_DispatchAlchemyOrder was read only at the call site: it clears the draw slot after ahm_DispatchAlchemistCommand. The exact success condition it tests was not read.",
+    "d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder.c) hires only when all of these hold: gm_CheckEntityStock finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 \"Do you want to engage >%s %s<?\", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.",
     "The shuffle swaps two random list positions 2 * count times.",
     "ahm_PickRandomUnknownRecipe (same file) picks a recipe the alchemist does not know yet by walking the recipe table with a random step. It keeps no state."
   ]

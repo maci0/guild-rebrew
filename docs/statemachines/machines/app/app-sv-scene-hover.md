@@ -59,7 +59,7 @@ stateDiagram-v2
 | 2 | any state | frame | `!cursor_busy && pick_on && kind == 1` | Objekt hovered | An item the player can only look at or pick as a target; the cursor takes the item shape. | `cursor = 0x16` | `gm_GetEntityUiFlags` | `0x005301bd` |
 | 3 | any state | frame | `!cursor_busy && pick_on && kind == 2 && usable` | Gebaeude hovered | The hovered building is the selected one and may be entered, so the cursor shows the enter shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530214` |
 | 4 | any state | frame | `!cursor_busy && pick_on && kind == 2` | Gebaeude hovered | A building the player can select but not enter right now. | `cursor = 0` | `gm_GetEntityUiFlags` | `0x00530073` |
-| 5 | any state | frame | `!cursor_busy && pick_on && kind == 3 && patrol_target` | Character hovered | A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. The role name is not in this function. | `cursor = 0x2e` | `gm_GetEntityUiFlags` `gm_FormatEntityTitleAndName` `io_FormatTextBuffer` | `0x00530047` |
+| 5 | any state | frame | `!cursor_busy && pick_on && kind == 3 && patrol_target` | Character hovered | A person of role 0x1c that the player may act on: the tooltip switches to text 0x414c and the cursor to shape 0x2e. Role 0x1c is the job Gatherer (text 0x229 in the game's text data), the apprentice job (prototype byte +0x230) of Graveyard, God's Acre and Churchyard in A_Geb.dat. | `cursor = 0x2e` | `gm_GetEntityUiFlags` `gm_FormatEntityTitleAndName` `io_FormatTextBuffer` | `0x00530047` |
 | 6 | any state | frame | `!cursor_busy && pick_on && kind == 3` | Character hovered | A person the player can click to select or address. | `cursor = 0` | `gm_GetEntityUiFlags` `gm_FormatEntityTitleAndName` | `0x0052ffd2` |
 | 7 | any state | frame | `!cursor_busy && pick_on && kind == 4 && is_door && usable` | Other scene object hovered | A door or gate the player may walk through; the tooltip names the building or room behind it. | `cursor = 0x0b` | `gm_QueryEntities` `gm_GetEntityUiFlags` | `0x005303d0` |
 | 8 | any state | frame | `!cursor_busy && pick_on && kind == 4` | Other scene object hovered | A door the player may not use, or a hotspot that brings its own tooltip and cursor. | `cursor = 0` |  | `0x00530494` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `kind` | input | int | 2 | 0 = nothing, 1 = Objekt, 2 = Gebaeude, 3 = character, 4 = other | Kind byte of the object found under the mouse, 0 when nothing was hit. |
 | `pick_on` | input | bool | 1 |  | main_LoopFlags bit 0x10 is set and sv_HoverHighlightEnabled is 0. |
 | `usable` | input | bool | 0 |  | gm_GetEntityUiFlags reports that the local player may use the target: bit 0x4000 for an Objekt of prototype class 6 or 2, bit 1 for the selected building, a door or a gate. |
-| `patrol_target` | input | bool | 0 |  | Character whose byte +0x165 is 0x1c with bit 1 at +0x1b4 and UI flag 0x800, while the global at 0x6b8010 is nonzero (its meaning is not established here). |
+| `patrol_target` | input | bool | 0 |  | Character whose byte +0x165 is 0x1c (job Gatherer, the apprentice job of the graveyards) with bit 0 of +0x1b4 set (idling) and UI flag 0x800, while d3_CurrentContextIndex (0x6b8010) is nonzero. The hover text becomes 0x414c 'Clout X one...' and the cursor 0x2e: a click thrashes him back to work (see character-script-flag). |
 | `is_door` | input | bool | 0 |  | The object name starts with tp_TUER (Tuer, door) or contact_gate_ and it leads to a building or room. |
 | `cursor` | output | int | 0 | 0 = default, 11 = 0x0b enter or use, 22 = 0x16 item, 46 = 0x2e character action | d2_CursorStateId. |
 
@@ -93,6 +93,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sv_UpdateSceneHover` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0052fde0` | [`sv_UpdateSceneHover.c`](../../../../src/Develop/DieGildeAddOn/game/sv_UpdateSceneHover.c) |
+
+## Sub-machines
+
+- [Interior hotspot status text slots](../ui/ui-d2-status-text-hotspot-cache.md): d2_StatusTextObjectCache holds 32 slots of 0xc8 bytes, each binding a named 3D scene object of a building interior to a hover text and a cursor shape. RegisterStatusText fills a slot and makes the object pickable, sv_UpdateSceneHover shows the slot's text and cursor while the mouse is over the object, d2_DrawBuildingUpgradeLabels draws the text above it, and d2_ClearStatusTextSlots or d3_ClearSceneObjectCache empties all slots when an interior menu closes. The model follows one slot.
 
 ## Notes
 

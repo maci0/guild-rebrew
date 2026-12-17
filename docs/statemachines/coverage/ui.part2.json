@@ -411,7 +411,7 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c",
     "verdict": "lookup",
-    "reason": "Decodes one pixel by a switch on the surface bit depth (15/16, 24, 32). Pure mapping from pixel format to RGB."
+    "reason": "Switch on the surface bit depth. Native GOLDTL 0x00476a50 checked: 24 bpp copies three bytes, 32 bpp copies them reversed (b[2], b[1], b[0]), 15, 16 and other depths write the low byte of y to all three outputs. GOLD decodes 16 bpp with d3_UnpackSurfaceRgb. No state."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_LayoutScrolledItemDialog.c",
@@ -486,6 +486,6 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_RenderWrappedText.c",
     "verdict": "stateless",
-    "reason": "GOLD word wrap renderer (STUB in C, native 0x0046f190 skimmed). One call draws one text block. Flag bits select box, alignment and draw routine, nothing is kept between calls."
+    "reason": "GOLD word wrap renderer; the C is a STUB whose globals do not match the native code. Native GOLD 0x0046f190 checked: it resets the measured size 0x6ed968/0x6ed96c and the clip width 0x6ed970 = 9999 at entry, looks up the font resource into 0x6ed948 and 0xf8f084, draws by flag bits, calls itself once and writes the measured size. Per-call outputs, nothing kept between calls."
   }
 ]

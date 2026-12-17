@@ -99,8 +99,12 @@ stateDiagram-v2
 | `msx_ResumeSample` | C source | RELOC | GOLDTL `0x0042a850` | [`msx_ResumeSample.c`](../../../../src/Develop/Units/Msx/msx_ResumeSample.c) |
 | `msx_StartSamplePlayback` | C source | RELOC | GOLD `0x0042bd30` | [`msx_StartSamplePlayback.c`](../../../../src/Develop/Units/Msx/msx_StartSamplePlayback.c) |
 
+## Sub-machines
+
+- [Sample bank preview sample](sbs-preview-sample.md): The sample bank functions play one sample file at a time for preview. sbs_ActivePreviewSample holds a sample handle allocated on first use and kept until sb_ShutdownAudio; sbs_PreviewSampleData holds the loaded file bytes, replaced on every play. A set name plays a random member of the set.
+
 ## Notes
 
 - The playing and stopped states are AIL's. The game keeps only the handle table.
 - msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleIndex). GOLD 0x0042bd30. It has no GOLDTL address.
-- msx_ReleaseWaveDriverSamples and msx_ReleaseAllWaveSamples release every handle of one or all drivers. They were not read line by line.
+- msx_ReleaseWaveDriverSamples (GOLDTL 0x0042a700, RELOC) and msx_ReleaseAllWaveSamples (0x0042a760, RELOC) walk the handle table of one driver or of every open driver up to its sample_handle_limit and call msx_ReleaseSampleHandle for each nonzero entry, so every recorded handle takes the release transition. They return -1 when the system is not initialised, the driver is unknown, or any single release returned -1, otherwise 0.

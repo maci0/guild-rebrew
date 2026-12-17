@@ -718,8 +718,5 @@
     "In state 6 a missing loot object makes the code send the finish command and still run the phase code of that frame.",
     "If cut_CombatCancelledEntity is set the whole update returns before touching any record.",
     "The order event is modelled from the idle and halt states. Orders can overwrite any state; the writers are outside this file set."
-  ],
-  "findings": [
-    "gm_UpdateTaskProgress.c line 368: after the walk order of a melee approach (gear field +0x58 == 0) C falls through to the ranged test \"f_58 == 1 || f_0 == 0x176\", while native jumps from 0x004d948d to 0x004d9588 past that block; the results differ only if gear type 0x176 has class 0."
   ]
 }

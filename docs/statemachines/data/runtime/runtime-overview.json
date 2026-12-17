@@ -90,6 +90,13 @@
       "basis": "native"
     },
     {
+      "file": "src/Develop/Units/vfs/txt_loadTextFile.c",
+      "function": "txt_loadTextFile",
+      "module": "GOLDTL",
+      "va": "0x0042d880",
+      "basis": "source"
+    },
+    {
       "function": "d3sndw_Init",
       "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
       "module": "GOLDTL",
@@ -160,6 +167,11 @@
       "id": "to-runtime-sbs-compile",
       "label": "Sound sample bank compile",
       "doc": "A sound bank is loaded: Sound sample bank compile."
+    },
+    {
+      "id": "to-runtime-txt-text-bank-slot",
+      "label": "Text bank slot",
+      "doc": "A compiled text file is loaded or released: Text bank slot."
     },
     {
       "id": "to-runtime-d3sndw-tables",
@@ -249,6 +261,12 @@
       "label": "Sound sample bank compile",
       "doc": "sbs_Compile turns the loaded sample bank description into one memory block that the sound code plays from.",
       "machine": "runtime-sbs-compile"
+    },
+    {
+      "id": "runtime-txt-text-bank-slot",
+      "label": "Text bank slot",
+      "doc": "txt_TextBanks holds 128 slots of 0x74 bytes, one per compiled text file (.res): the bank name, the first and last text id at +0x60 and +0x64 and the string buffer at +0x68.",
+      "machine": "runtime-txt-text-bank-slot"
     },
     {
       "id": "runtime-d3sndw-tables",
@@ -395,6 +413,18 @@
       "to": "idle",
       "event": "done",
       "doc": "Sound sample bank compile has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-txt-text-bank-slot",
+      "event": "to-runtime-txt-text-bank-slot",
+      "doc": "A compiled text file is loaded or released."
+    },
+    {
+      "from": "runtime-txt-text-bank-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Text bank slot has finished its step and control returns to the caller."
     },
     {
       "from": "idle",

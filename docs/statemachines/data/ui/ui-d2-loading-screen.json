@@ -1,0 +1,277 @@
+{
+  "id": "ui-d2-loading-screen",
+  "title": "Loading screen form",
+  "level": 4,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The loading screen shown while a game session is set up: a random backdrop, the Loading form (network or single player variant) with a 0x246 wide progress bar, and a status line for network loads. d2_LoadingScreenFormId holds the form; progress updates skip only the value -1, and the fade to black at the end destroys the form without resetting the handle.",
+  "stateVar": "d2_LoadingScreenFormId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c",
+      "function": "d2_ShowLoadingScreen",
+      "module": "GOLDTL",
+      "va": "0x0053f4c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetProgressPercent.c",
+      "function": "d2_SetProgressPercent",
+      "module": "GOLDTL",
+      "va": "0x0053f630",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowNetworkLoadStatus.c",
+      "function": "d2_ShowNetworkLoadStatus",
+      "module": "GOLDTL",
+      "va": "0x00514570",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_FadeOutToBlack.c",
+      "function": "main_FadeOutToBlack",
+      "module": "GOLDTL",
+      "va": "0x0053f720",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "form_id",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_LoadingScreenFormId: form handle of the loading screen. It lies in the zero filled part of .data, so it starts at 0, and only d2_ShowLoadingScreen stores to it (GOLDTL 0x0053f577 is the only store). The model uses 1 for a loaded form, -1 for a failed load and 2 for a destroyed form whose stale handle is still stored."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 when d2_LoadForm returns a form handle, 0 when it returns -1."
+    },
+    {
+      "name": "network",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of gm_ClientModeFlags: 1 for a network session (form Misc Loading_net), 0 for a single player session (Loading_game)."
+    },
+    {
+      "name": "pct",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Progress percentage passed to d2_SetProgressPercent."
+    },
+    {
+      "name": "bar",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value of the progress bar, 0 to 0x246 (582) pixels: pct * 0x246 / 100."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "d2_ShowLoadingScreen()",
+      "doc": "A game session starts loading (from main_RunGameLoop and the network start and load paths)."
+    },
+    {
+      "id": "progress",
+      "label": "d2_SetProgressPercent(a, pct)",
+      "doc": "A loading step reports how far it is."
+    },
+    {
+      "id": "status",
+      "label": "d2_ShowNetworkLoadStatus(text)",
+      "doc": "A network load step writes its status text into window 2 of the form."
+    },
+    {
+      "id": "fade-out",
+      "label": "main_FadeOutToBlack()",
+      "doc": "Loading is finished and the screen fades to black before the world appears."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Never shown",
+      "doc": "No loading form has been loaded yet; the handle is still its start value 0, so a progress report would pass the -1 test and address form 0."
+    },
+    {
+      "id": "shown",
+      "label": "Loading screen shown",
+      "doc": "The backdrop and the loading form with its bar are on screen, the overlay is suppressed and the loading timer callback runs."
+    },
+    {
+      "id": "failed",
+      "label": "Load failed",
+      "value": "-1",
+      "doc": "d2_LoadForm returned -1; progress reports are ignored."
+    },
+    {
+      "id": "destroyed",
+      "label": "Form destroyed, handle kept",
+      "doc": "The fade to black destroyed the form and dropped the backdrop, but d2_LoadingScreenFormId still holds the old handle, so later progress reports still pass the -1 test."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "shown",
+      "event": "show",
+      "actions": [
+        "form_id = 1",
+        "bar = 0"
+      ],
+      "calls": [
+        "d2_ClearScreen",
+        "d2_SetBackdropResource",
+        "d3_SetViewport",
+        "d2_LoadForm",
+        "d2_AddWindowValueGauge",
+        "d2_RenderAndPresentFrame",
+        "tb_OpenFunction"
+      ],
+      "doc": "The screen is cleared, one of two loading pictures (0x78e or 0x791, chosen at random) becomes the backdrop, the network or single player loading form is placed near the bottom with an empty bar, and the loading timer starts.",
+      "src": "d2_ShowLoadingScreen.c:112",
+      "guard": "load_ok"
+    },
+    {
+      "from": "none",
+      "to": "failed",
+      "event": "show",
+      "guard": "!load_ok",
+      "actions": [
+        "form_id = -1"
+      ],
+      "calls": [
+        "d2_ClearScreen",
+        "d2_SetBackdropResource",
+        "d2_LoadForm"
+      ],
+      "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing.",
+      "src": "d2_ShowLoadingScreen.c:112"
+    },
+    {
+      "from": "destroyed",
+      "to": "shown",
+      "event": "show",
+      "actions": [
+        "form_id = 1",
+        "bar = 0"
+      ],
+      "calls": [
+        "d2_SetBackdropResource",
+        "d2_LoadForm",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "The next session load builds a fresh loading screen and overwrites the stale handle.",
+      "src": "d2_ShowLoadingScreen.c:112",
+      "guard": "load_ok"
+    },
+    {
+      "from": "destroyed",
+      "to": "failed",
+      "event": "show",
+      "guard": "!load_ok",
+      "actions": [
+        "form_id = -1"
+      ],
+      "calls": [
+        "d2_ClearScreen",
+        "d2_SetBackdropResource",
+        "d2_LoadForm"
+      ],
+      "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing.",
+      "src": "d2_ShowLoadingScreen.c:112"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "progress",
+      "actions": [
+        "bar = pct * 582 / 100"
+      ],
+      "calls": [
+        "d2_SetElementValue",
+        "d2_RenderAndPresentFrame"
+      ],
+      "doc": "The bar is set to the reported percentage and a frame is presented so the player sees it move during the blocking load.",
+      "src": "d2_SetProgressPercent.c:14"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "progress",
+      "doc": "Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0.",
+      "src": "d2_SetProgressPercent.c:14",
+      "calls": [
+        "d2_SetElementValue",
+        "d2_RenderAndPresentFrame"
+      ],
+      "actions": [
+        "bar = pct * 582 / 100"
+      ]
+    },
+    {
+      "from": "failed",
+      "to": "failed",
+      "event": "progress",
+      "doc": "With the -1 handle of a failed load the report is dropped.",
+      "src": "d2_SetProgressPercent.c:14"
+    },
+    {
+      "from": "destroyed",
+      "to": "destroyed",
+      "event": "progress",
+      "calls": [
+        "d2_SetElementValue",
+        "d2_RenderAndPresentFrame"
+      ],
+      "doc": "The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to.",
+      "src": "d2_SetProgressPercent.c:14"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "status",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_RenderAndPresentFrame"
+      ],
+      "doc": "The status window is cleared and the network load message is written into it.",
+      "src": "d2_ShowNetworkLoadStatus.c:12"
+    },
+    {
+      "from": "shown",
+      "to": "destroyed",
+      "event": "fade-out",
+      "actions": [
+        "form_id = 2"
+      ],
+      "calls": [
+        "tb_CloseFunction",
+        "d2_StartScreenFade",
+        "d2_DestroyForm",
+        "d2_ClearBackdropResource",
+        "d2_ClearSurface"
+      ],
+      "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
+      "src": "main_FadeOutToBlack.c:67"
+    }
+  ],
+  "notes": [
+    "d2_LoadingScreenFormId (GOLDTL 0x007e1d40) lies past the raw data of .data, so it starts at 0; the -1 test in d2_SetProgressPercent therefore only skips a failed d2_LoadForm.",
+    "d2_ShowNetworkLoadStatus does not test the handle at all.",
+    "GOLD maps the same flow to d2_GoldLoadingScreenFormId (0x75df00) and replaces the timer callback with a no-op."
+  ]
+}

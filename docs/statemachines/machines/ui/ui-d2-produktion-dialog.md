@@ -109,7 +109,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero. |
+| `owner_blocked` | input | bool | 0 |  | d2_CheckOwnerBlocked(building) is nonzero: the building's master runs the business and the player is told 'X is taking care of that!' (see character-script-flag). |
 | `rooms_ok` | input | bool | 1 |  | Both gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff) and (2, 6, 0, 0x2a). |
 | `workers_on_ware` | input | bool | 1 |  | At least one listed worker has an assigned action of type 4 in this building for the row's ware and does not have bit 0x800 in slot field +0x1c8. |
 | `tutorial_can_close` | input | bool | 1 |  | d2_CanCloseWindowDuringTutorial() == 1. |
@@ -138,4 +138,4 @@ stateDiagram-v2
 - The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.
 - A missing room exits with return 0 and skips d2_DestroyForm, d2_RestoreHudAfterDialog and the closing d2_DispatchTutorialInput.
 - The source comment calls this the town trade dialog. The form name and the type 4 action requests show it is the workshop production dialog.
-- GOLDDETL uses other absolute addresses for the three message texts and the window fields according to the C source. Its native code was not read.
+- GOLDDETL 0x00579f90 (2311 bytes) has the same instruction sequence as GOLDTL 0x005944d0. Only absolute addresses differ (the three message texts, window fields, globals), so the machine holds for both editions.

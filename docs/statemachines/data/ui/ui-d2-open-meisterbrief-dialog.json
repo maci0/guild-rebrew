@@ -28,7 +28,7 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "First byte of the building prototype row. 5 and 9 select mode 0x40."
+      "doc": "First byte of the building prototype row. 5 (banking line: Money Exchange, Money Lender, Banking House) and 9 (storage line: Storage Shed, Storage House, Storage Hall) select mode 0x40."
     },
     {
       "name": "has_owner_record",
@@ -179,7 +179,7 @@
       "actions": [
         "mode = 0x40"
       ],
-      "doc": "Building classes 5 and 9 always get the plain information screen. What these classes are in game terms is unknown.",
+      "doc": "Banks (class 5) and storehouses (class 9) always get the plain information screen.",
       "src": "d2_OpenMeisterbriefDialog.c:47"
     },
     {
@@ -345,6 +345,6 @@
   ],
   "notes": [
     "Same code in GOLD 0x005c3350 and GOLDDETL 0x005b0f80 (all RELOC, 437 bytes).",
-    "Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog; which game situation prototype classes 5 and 9 stand for was not resolved."
+    "Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog. Classes 5 and 9 are building prototype categories (byte 0 of the lpGebaeudePROT record, the field other code reads as category). Other code treats them specially (start buildings in gm_InitStartingBuildingsAndWorkers, category 9 goods query 0x116 Storage Area in d2_ShowRoutingChooseGoodDialog, a sale of object 0x136 Horse Cart in init_SetupBetriebWorkers). The building prototype data and the game's text data name them: class 5 holds Money Exchange, Money Lender and Banking House (types 0xe to 0x10), class 9 holds Storage Shed, Storage House and Storage Hall (types 0x1a to 0x1c)."
   ]
 }

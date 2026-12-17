@@ -23,7 +23,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 at +0x78 of the action record. Only records with this bit run the decision part of the handler; what sets the bit is outside these files."
+      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Only records with this bit run the decision part of the handler."
     },
     {
       "name": "valid_pair",
@@ -146,7 +146,6 @@
   "notes": [
     "Create handler registered for action kind 0x41; the per-step handler is he_RunCourtship, which owns the states after this decision.",
     "Lines 36 to 49 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.",
-    "The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id.",
-    "The meaning of flags & 2 is not established in this file."
+    "The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id."
   ]
 }

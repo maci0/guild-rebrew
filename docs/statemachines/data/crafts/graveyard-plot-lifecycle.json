@@ -59,7 +59,7 @@
       "init": 10,
       "min": 0,
       "max": 1000,
-      "doc": "Time by which the tenancy is prolonged. The unit was not established."
+      "doc": "Years by which the tenancy is set or prolonged (command word +0x11); plot word +0xa holds a year counter (gm_GameTime first dword, year minus 1400)."
     },
     {
       "name": "cost",
@@ -77,6 +77,21 @@
       "min": -255,
       "max": 255,
       "doc": "Signed condition change of the update command."
+    },
+    {
+      "name": "year",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Current year counter (first dword of gm_GameTime, year minus 1400)."
+    },
+    {
+      "name": "same_family",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The plot's word +8 (copied from the renter's record +0x50) equals word +0x50 of the person to be buried."
     },
     {
       "name": "paid_until",
@@ -122,6 +137,16 @@
       "id": "condition",
       "label": "gv_UpdateGraveCondition",
       "doc": "Decay or care changes the plot's condition."
+    },
+    {
+      "id": "rent",
+      "label": "gv_RentGravePlot",
+      "doc": "A character rents a free plot of a section (command from gv_RequestRentGrave)."
+    },
+    {
+      "id": "bury",
+      "label": "gv_BuryInGrave",
+      "doc": "A dead person is laid in a held plot."
     }
   ],
   "initial": "free",
@@ -220,11 +245,45 @@
       ],
       "doc": "An unrented plot also decays or is cared for.",
       "src": "friedhof_logic.c:1545"
+    },
+    {
+      "from": "free",
+      "to": "held",
+      "event": "rent",
+      "guard": "valid",
+      "actions": [
+        "paid_until = year + duration",
+        "condition = 255",
+        "paid = cost"
+      ],
+      "calls": [
+        "FindSlotEntryFiltered",
+        "gm_SubObjectNoKill",
+        "gm_AddObjekt",
+        "he_NotifyFriedhofEvent08"
+      ],
+      "doc": "The first free plot of the section (gv_IsGraveSlotFree) gets the renter's id and word +0x50, a paid-until year of now plus the term, condition 255 and empty burial records. A price above 0 is taken from the renter and the share gv_GraveOwnerShare[plot type] goes to the graveyard owner, who is told when he is a human player and not the renter. Plot types above 3 return -5, no free plot -7.",
+      "src": "spiel_client_004f.c:63"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "bury",
+      "guard": "valid && same_family",
+      "doc": "The dead person goes into the first empty burial record of the plot, or replaces the record with the oldest burial year (+0x40) when all are used. The record takes the id, both names, the 5 talent bytes, bytes +0x167, +0xd, +0x164, +9, the field +0x18c and the current year.",
+      "src": "gv_BuryInGrave.c:85"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "bury",
+      "doc": "The checks fail or the plot belongs to another family (-7): nothing is stored.",
+      "src": "gv_BuryInGrave.c:63"
     }
   ],
   "notes": [
     "Failed checks return -1 (no graveyard or city owned), -2 (not category 0x1d), -3 (no record), -4 (section inactive), -6 (entity in the command not found) or -7 (no such plot) and change nothing. The simulator ignores commands with valid == 0.",
     "friedhof_logic.c holds a SERVER and a client copy of gv_SetGraveHolder. The line references point to the client copy (GOLDTL 0x004f2a80).",
-    "How a plot is first rented (gv_RentGravePlot in spiel_client_004f.c) and how bodies are placed (gv_BuryInGrave, SIZE_MISMATCH) were not read."
+    "Renting and burial were read. gv_RentGravePlot (spiel_client_004f.c, GOLDTL 0x004f25a0, RELOC) is the rent event. gv_BuryInGrave is SIZE_MISMATCH; its GOLDTL native (0x004f2350..0x004f2536) was read and matches gv_BuryInGrave.c: the same return codes (0x004f23ca -2, 0x004f23dc -3, 0x004f23f8 -4, 0x004f2420 -6, 0x004f2526 -7, 0x004f2531 -1), the comparison of plot word +8 with the person's word +0x50 (0x004f2445), the pick of an empty or the oldest record (0x004f2463..0x004f2488) and the copies into it (0x004f248b..0x004f251c)."
   ]
 }

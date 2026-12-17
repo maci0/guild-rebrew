@@ -1,0 +1,140 @@
+{
+  "id": "ui-d2-resource-refcount",
+  "title": "2D resource reference count",
+  "level": 4,
+  "parent": "ui-element-lifecycle",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button or form item raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.",
+  "stateVar": "d2_FileObjTable[i] +0x40",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_AddRefcount.c",
+      "function": "d2_AddRefcount",
+      "module": "GOLDTL",
+      "va": "0x00469900",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_DecrementRefcount.c",
+      "function": "d2_DecrementRefcount",
+      "module": "GOLD",
+      "va": "0x0046cab0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_SubRefcount",
+      "file": "src/Develop/Units/d2.v1/d2_SubRefcount.c",
+      "module": "GOLDTL",
+      "va": "0x00469960",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "refs",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Number of live controls that reference the resource."
+    },
+    {
+      "name": "last_use",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "+0x48: gm_GameTicks at the last d2_AddRefcount. Eviction picks the unused entry with the oldest stamp."
+    },
+    {
+      "name": "ticks",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Current gm_GameTicks."
+    }
+  ],
+  "events": [
+    {
+      "id": "add",
+      "label": "d2_AddRefcount(i)",
+      "doc": "A control that shows this resource is created (d2_CreateElementCore, d2_CreateField, d2_CreateTextButton, d2_LoadForm)."
+    },
+    {
+      "id": "sub",
+      "label": "d2_DecrementRefcount(i)",
+      "doc": "A control that showed this resource goes away."
+    }
+  ],
+  "initial": "unused",
+  "states": [
+    {
+      "id": "unused",
+      "label": "0 unused",
+      "value": "0",
+      "doc": "No control shows the resource."
+    },
+    {
+      "id": "used",
+      "label": "> 0 in use",
+      "doc": "At least one control shows the resource."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unused",
+      "to": "used",
+      "event": "add",
+      "actions": [
+        "refs++",
+        "last_use = ticks"
+      ],
+      "src": "d2_AddRefcount.c:30",
+      "doc": "The first control that uses the image takes a reference and stamps the time."
+    },
+    {
+      "from": "used",
+      "to": "used",
+      "event": "add",
+      "actions": [
+        "refs++",
+        "last_use = ticks"
+      ],
+      "src": "d2_AddRefcount.c:30",
+      "doc": "Another control uses the same image."
+    },
+    {
+      "from": "used",
+      "to": "used",
+      "event": "sub",
+      "guard": "refs > 1",
+      "actions": [
+        "refs--"
+      ],
+      "src": "d2_DecrementRefcount.c:17",
+      "doc": "One of several users goes away."
+    },
+    {
+      "from": "used",
+      "to": "unused",
+      "event": "sub",
+      "guard": "refs == 1",
+      "actions": [
+        "refs--"
+      ],
+      "src": "d2_DecrementRefcount.c:17",
+      "doc": "The last user goes away."
+    },
+    {
+      "from": "unused",
+      "to": "unused",
+      "event": "sub",
+      "src": "d2_DecrementRefcount.c:20",
+      "doc": "Releasing an unused resource only reports 'd2_SubRefcount: invalid refcount!' as a client message."
+    }
+  ],
+  "notes": [
+    "vfs_EvictOldestCacheEntry (GOLDTL 0x00465850) reads both fields: when the cache needs room it frees the loaded, unpinned entry with a count of 0 or less and the oldest stamp below gm_GameTicks (see ui-d2-resource-cache). Count and stamp are the same fields as there (+0x40 and +0x48 of the 0x54 byte VfsEntry).",
+    "The decrement is d2_DecrementRefcount in GOLD (0x0046cab0) and d2_SubRefcount in GOLDTL (0x00469960, RELOC); both bodies are the same, and the GOLDTL one is the only code that references the text d2_SubRefcount: invalid refcount! (0x0067d4e0)."
+  ]
+}

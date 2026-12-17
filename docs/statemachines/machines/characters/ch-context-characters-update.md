@@ -88,12 +88,6 @@ stateDiagram-v2
 - [Context character counter (+8)](ch-context-counter-e8.md): GOLD only. Byte +8 of a context character counts down from 4 once per 350 game ticks while the local player is the active one. Each step except the last requests a lifespan reduction; at 1 the byte is replaced by 100, which stops the countdown.
 - [Gear 0x172 visibility](ch-context-stealth-visibility.md): GOLD only. A context character whose equipped combat gear has kind 0x172 is drawn half transparent for a player who controls it, fades in for others as an opposing character comes closer than 100 units, and is invisible otherwise. The state is recomputed on every call.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c:77 skips a table entry when its pointer equals the local `found`, which is uninitialized on the first pass and holds the previous character's nearby flag afterwards, while native GOLD 0x004cf0cb compares the pointer with zero (ebx cleared at 0x004cf0c9).
-
 ## Notes
 
 - Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. The function has no row in the other editions; GOLDTL has a different function at this address.

@@ -1,0 +1,246 @@
+{
+  "id": "ch-turn90-action",
+  "title": "Turn 90 action (kind 7)",
+  "level": 4,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 7. It waits until the character has no clip or morph playing, then on its first run attaches a quarter turn clip chosen by the sign of the angle and starts a two key transform animation that rotates the character. Later runs remove the entry once the clip or the transform animation has finished; when the clip ends the stored target rotation is applied.",
+  "stateVar": "task +0xc (zustand) and task +0xf0 (started)",
+  "sources": [
+    {
+      "function": "ch_ExecuteTurn90",
+      "file": "src/Develop/DieGildeAddOn/game/ch_ExecuteTurn90.c",
+      "module": "GOLDTL",
+      "va": "0x004079f0",
+      "basis": "source",
+      "status": "NEAR_MATCHING"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character still has a clip (+0x70) or a morph (+0x7c) from an earlier action."
+    },
+    {
+      "name": "started",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0xf0 of the entry, set once the turn has been started."
+    },
+    {
+      "name": "zustand",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "doc": "Call counter of the entry (+0xc); the queue increments it after every run."
+    },
+    {
+      "name": "angle_mrad",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Turn angle in thousandths of a radian: parameter +0x30 converted from degrees, made relative to the current heading and wrapped to plus or minus pi when parameter +0x34 is set."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_AttachAni returned a clip for the chosen turn animation."
+    },
+    {
+      "name": "clip",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character holds a clip in +0x70."
+    },
+    {
+      "name": "anim",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character holds a transform animation in +0x78."
+    },
+    {
+      "name": "clip_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of byte +0x6d of the clip: the clip has played to its end."
+    },
+    {
+      "name": "anim_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of byte +0x2d of the transform animation: the rotation has finished."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_ExecuteTurn90()",
+      "doc": "The per frame run of this action while it is the head of the character's queue."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "Not started (zustand 0)",
+      "value": "zustand 0",
+      "doc": "The turn was queued and has not started."
+    },
+    {
+      "id": "turning",
+      "label": "Turning",
+      "doc": "The character rotates, with a quarter turn clip when the angle is at least 0.2 radians either way."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The turn is over and the action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "new",
+      "event": "tick",
+      "guard": "owner_busy && !started",
+      "actions": [
+        "zustand = -1"
+      ],
+      "src": "ch_ExecuteTurn90.c:46",
+      "doc": "Another clip or morph is still playing, so the run is skipped; the counter goes back to 0 after the queue increments it, and the next run tries again."
+    },
+    {
+      "from": "new",
+      "to": "turning",
+      "event": "tick",
+      "guard": "angle_mrad >= 200 && attach_ok",
+      "actions": [
+        "started = 1",
+        "clip = 1",
+        "anim = 1"
+      ],
+      "calls": [
+        "ch_AttachAni",
+        "d3_CreateObjectAnimation"
+      ],
+      "src": "ch_ExecuteTurn90.c:75",
+      "doc": "A clearly positive angle attaches bewegung/dreh_90_links; the rotation key time comes from the clip's last frame."
+    },
+    {
+      "from": "new",
+      "to": "turning",
+      "event": "tick",
+      "guard": "angle_mrad < -200 && attach_ok",
+      "actions": [
+        "started = 1",
+        "clip = 1",
+        "anim = 1"
+      ],
+      "calls": [
+        "ch_AttachAni",
+        "d3_CreateObjectAnimation"
+      ],
+      "src": "ch_ExecuteTurn90.c:71",
+      "doc": "A clearly negative angle attaches bewegung/dreh_90_rechts; the rotation key time comes from the clip's last frame."
+    },
+    {
+      "from": "new",
+      "to": "turning",
+      "event": "tick",
+      "actions": [
+        "started = 1",
+        "anim = 1"
+      ],
+      "calls": [
+        "d3_CreateObjectAnimation"
+      ],
+      "src": "ch_ExecuteTurn90.c:132",
+      "doc": "The angle is below 0.2 radians either way or no clip could be attached, so the character only rotates, with the second key at time 8."
+    },
+    {
+      "from": "turning",
+      "to": "removed",
+      "event": "tick",
+      "guard": "anim && anim_done && !clip",
+      "actions": [
+        "anim = 0"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_ExecuteTurn90.c:139",
+      "doc": "The rotation without a clip has finished, so the animation is freed and the entry removed."
+    },
+    {
+      "from": "turning",
+      "to": "removed",
+      "event": "tick",
+      "guard": "clip && clip_done",
+      "actions": [
+        "clip = 0",
+        "anim = 0"
+      ],
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "d3_SetObjectRotation",
+        "d3_FreeObjectAnimation",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_ExecuteTurn90.c:143",
+      "doc": "The turn clip has ended: it is removed from the model, the rotation stored in the entry (+0x18..+0x20) is applied, the transform animation is freed and the entry removed."
+    },
+    {
+      "from": "turning",
+      "to": "turning",
+      "event": "tick",
+      "guard": "anim && anim_done && clip",
+      "actions": [
+        "anim = 0"
+      ],
+      "calls": [
+        "d3_FreeObjectAnimation"
+      ],
+      "src": "ch_ExecuteTurn90.c:136",
+      "doc": "The rotation finished before the clip; the animation is freed and the action waits for the clip to end."
+    },
+    {
+      "from": "turning",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!clip && !anim",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_ExecuteTurn90.c:155",
+      "doc": "Neither a clip nor a transform animation is left, so the entry is removed."
+    },
+    {
+      "from": "turning",
+      "to": "turning",
+      "event": "tick",
+      "src": "ch_ExecuteTurn90.c:154",
+      "doc": "Clip and rotation are still running; nothing changes this frame."
+    }
+  ],
+  "notes": [
+    "The busy test runs on every call before the first-call branch, but once started is set it no longer applies, so it only delays the start.",
+    "Native check: GOLDTL 0x004079f0 sets the counter to -1 at 0x00407a17, pushes dreh_90_links at 0x00407b14 for angles of 0.2 and above and dreh_90_rechts at 0x00407b0c for angles below -0.2, sets the started byte at 0x00407b2a and handles later calls from 0x00407cda (clip end at 0x00407d0f, final remove at 0x00407d71), the same branches as the C body. GOLD 0x00406e60 has the same branches.",
+    "When parameter +0x34 is zero the target rotation stored in the entry is the current rotation plus the angle; when it is set the entry's rotation fields are not written by this handler.",
+    "The direction choice agrees with ch_StartTurn90Animation (see ch-turn90-start).",
+    "A NaN angle fails both comparisons, so no clip is attached."
+  ]
+}

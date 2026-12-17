@@ -1,0 +1,1894 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_Dummy.c",
+    "verdict": "stateless",
+    "reason": "Script command that does nothing and returns 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_GetSubObjectHandle.c",
+    "verdict": "stateless",
+    "reason": "Script command that looks up a named child object under a parent scene object and logs \"unknown object\" when the search fails."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_KillEmitter.c",
+    "verdict": "stateless",
+    "reason": "Script command that destroys an effect emitter if its handle is still tracked by the allocator, otherwise logs a script error."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_KillSampleBank.c",
+    "verdict": "stateless",
+    "reason": "Script command that forwards the bank name to sb_ReleaseSampleBank."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_LoadScene.c",
+    "verdict": "stateless",
+    "reason": "Script command that loads a scene file and logs a script error when the scene is not on disk."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_PrintFloat.c",
+    "verdict": "stateless",
+    "reason": "Script command with an empty body that returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_Rnd.c",
+    "verdict": "stateless",
+    "reason": "Script command returning rand() modulo the given maximum, or 0 for a zero maximum."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_ZoomOnObject.c",
+    "verdict": "part-of",
+    "machine": "script-step-mode",
+    "reason": "Script command that, while a camera zoom it started is still running or the script is in single step mode, parks the script on itself through +0xc60, otherwise starts a camera flight to the named object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_object_0040e9c0.c",
+    "verdict": "stateless",
+    "reason": "Six script commands (SetAngle, MoveObject, RotateObject, the two relative variants, ReplaceObject) that write an object's rotation or hand absolute or relative targets to d3_AnimateObjectToTransform or d3_ReplaceObjectModel, logging an error for a missing object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_user_functions.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "KillLocalScripts requests exit for every running script slot with the same owner as the current script; CallUserFunction and CallUserFunctionExtended call a function pointer passed in by the script."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c",
+    "verdict": "part-of",
+    "machine": "script-call-frame-stack",
+    "reason": "Takes one of the eight local slots of the current call frame, carves the variable from the script stack at +0xc38 and requests script exit on stack overflow."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_CalcScriptMemSize.c",
+    "verdict": "stateless",
+    "reason": "Adds up the byte size of a script record from its function, variable and text counts."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c",
+    "verdict": "lookup",
+    "reason": "Maps a type keyword (int, float, void, string, braces, byte or char) to a script value type constant."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_CountActiveScripts.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Counts the 128 script slots that are in use with an owner or have the running flag set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindChildScript.c",
+    "verdict": "stateless",
+    "reason": "Searches the eight included child scripts at +0xc3c for a name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindCommand.c",
+    "verdict": "stateless",
+    "reason": "Searches the 256 entry command table for a command name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindDefinition.c",
+    "verdict": "stateless",
+    "reason": "Searches the function definitions of a script, or of the member scope script when one is set, for a name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindLogicalOp.c",
+    "verdict": "stateless",
+    "reason": "Scans an expression up to a bracket, semicolon or the end for the first && or || operator."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindScriptById.c",
+    "verdict": "stateless",
+    "reason": "Linear search of the 128 script slots for the slot whose id at +0x100 matches."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindScriptByName.c",
+    "verdict": "stateless",
+    "reason": "Case insensitive search of the 128 script slots by name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FindSymbol.c",
+    "verdict": "stateless",
+    "reason": "Looks a variable name up in the current frame's locals, the script's variables and the global variables in that order."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_FreeScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Frees a script's variable data, included child scripts and buffers, zeroes the slot and sets its id to -1, returning it to the free state."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_GetDefaultParseResult.c",
+    "verdict": "stateless",
+    "reason": "Returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_GetLoadAndRunGfxScriptFunc.c",
+    "verdict": "stateless",
+    "reason": "Returns the address of evt_LoadAndRunGfxScript."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ImportCommand.c",
+    "verdict": "stateless",
+    "reason": "Registers a script command with its argument types in the first free entry of the command table at engine start, rejecting long or duplicate names."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c",
+    "verdict": "part-of",
+    "machine": "script-keyword-dispatch",
+    "reason": "Handler of the #include keyword: loads and parses the named gfx script into the first free child slot, or logs an error and requests script exit."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_InitScriptEngine.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "GOLD engine start (STUB in C, native 0x0042b050 read): allocates the command, console and script buffers, marks all 128 slots free with id -1 and copies the keyword table."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_LoadAndRunGfxScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Loads a gfx script, starts it with evt_RunScript and stores its id, or -1 on failure, in evt_LastGfxScriptId."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_LoadGfxScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Builds the path under x:\\engine\\gfx\\scripts\\ and loads the script into a slot, the load event of the slot lifecycle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_LoadScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Load step of a slot: takes the first slot with an empty name, reads and normalizes the script text, allocates the stack, records owner and context and assigns the next script id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_LoadScriptFromVfs.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "GOLD copy of evt_LoadScript with the same body: fills the first empty slot from a VFS file and assigns the next script id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_MatchTokenPrefix.c",
+    "verdict": "stateless",
+    "reason": "Returns the length of b when a starts with b, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ParseScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Parse pass run before a script starts: collects variable and function declarations, handles #include and fails the load on unbalanced braces."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c",
+    "verdict": "part-of",
+    "machine": "script-call-frame-stack",
+    "reason": "Reads a variable name and optional array size from the script text and allocates it as a local in the current frame, requesting exit on a duplicate or bad name."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_PrintStub.c",
+    "verdict": "stateless",
+    "reason": "Print script command with an empty body that returns 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ReadToken.c",
+    "verdict": "part-of",
+    "machine": "script-keyword-dispatch",
+    "reason": "Holds the lexer that advances the script text cursor and the brace depth, evt_ParseIfHead which pushes an if block level with its condition and skip flag, and evt_ParseFunctionArgs which records a function's parameter types and names."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RegisterCoreCommands.c",
+    "verdict": "stateless",
+    "reason": "Registers the core script commands (Print, rnd, RunScript variants, StopScript, Sleep, KillLocalScripts, CallUserFunction) at engine start."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RegisterSceneCommands.c",
+    "verdict": "stateless",
+    "reason": "Registers the scene script commands (object creation, movement, animation, scene loading, camera) at engine start, one evt_ImportCommand call each."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RegisterSinusCommand.c",
+    "verdict": "stateless",
+    "reason": "Registers the sinus script command."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RegisterSoundCommands.c",
+    "verdict": "stateless",
+    "reason": "Registers the sound script commands and the SND_ voice constants as script variables."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RegisterVariable.c",
+    "verdict": "stateless",
+    "reason": "Appends a named script variable bound to a C variable to the global variable table, growing the table when needed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RequestAllScriptsExit.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Requests exit for every slot that is in use or has an id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ResetCurrentContextId.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Sets evt_ActiveContextId to -1, the owner value that scripts loaded afterwards record at +0x104."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_SeekSemicolon.c",
+    "verdict": "stateless",
+    "reason": "Advances the current script's text cursor past the next semicolon and reports whether one was found."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ShutdownScripts.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Engine shutdown: frees every used slot, clears the command table and releases all script engine buffers."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_SkipBlock.c",
+    "verdict": "stateless",
+    "reason": "Moves the current script's text cursor forward past a brace block or backward to its opening brace."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_StopScriptIfActive.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Unless cutscene skip mode is on, requests exit of the script with the given id if it still has a slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_WaitAndCancelScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Unless cutscene skip mode is on, pumps frames until the script with the given id ends or the player presses a key or right button, then requests its exit and clears input."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_WaitForScriptExit.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle",
+    "reason": "Pumps frames while the script with the given id still has its running flag set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_script_flow_flags.c",
+    "verdict": "stateless",
+    "reason": "Holds only an extern declaration and two address comments, no function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AddNeighborhoodLawEffect.c",
+    "verdict": "part-of",
+    "machine": "cm-straftat-record-state",
+    "reason": "When a crime is recorded, adds the law entry's amount to the supply of the offender building's 8x8 crime grid cell and to the demand of its neighbour cells, the counterpart of cm_SubtractCrimeGrid."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AdjustGebaeudeCondition.c",
+    "verdict": "part-of",
+    "machine": "gm-gebaeude-lifecycle",
+    "reason": "Changes a building's condition at +0x5c clamped to 0..100 and, when it reaches 0 for an ordinary building type, messages all players and requests the building's destruction."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AdjustOfficeHoldersFavor.c",
+    "verdict": "stateless",
+    "reason": "Sends one favor change command between the given entity and every slot that holds an office (+0x166 nonzero)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AdjustSlot170Resource.c",
+    "verdict": "part-of",
+    "machine": "d3-cannon-projectile-slots",
+    "reason": "gm_ExecCannonFire takes a free ball entry of the cannon tower slot, deducts the ammunition, stores the shot data and start tick and sets the volley bit that d3_UpdateCannonProjectiles advances."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AgeAndUpdateEntity.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Yearly aging of a person: halves every affliction level packed in +0x2c, applies the dying or age health loss, kills the person at zero health and otherwise raises the age at +0xa."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c",
+    "verdict": "part-of",
+    "machine": "action-mission-check",
+    "reason": "Fills the first free entry of the 128 mission jobs in gm_MissionJobs (slot 0 when mission index 5 is selected) with mission and entity id and a cleared sync timer, the job that action kind 0x4c later polls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AllocRandomMissionJob.c",
+    "verdict": "part-of",
+    "machine": "action-mission-check",
+    "reason": "Picks a random mission entry and allocates a mission job for it through gm_AllocMissionJob."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AlwaysAllowSpecialObjectUse.c",
+    "verdict": "part-of",
+    "machine": "special-object-use",
+    "reason": "Effect handler of special object 0x17c in gm_SpecialObjectOffers (GOLDTL); it always returns 1, so the use always succeeds."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AmountToTradeUnits.c",
+    "verdict": "stateless",
+    "reason": "Divides an amount by the trade unit size of the given goods class."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AmountToUnits.c",
+    "verdict": "stateless",
+    "reason": "Converts an amount to units of the town region's goods class, rounded."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyAssassinDamage.c",
+    "verdict": "part-of",
+    "machine": "action-assassin",
+    "reason": "Hit roll of the assassin: compares skill 2 of attacker and victim plus a random value and on success takes health from the victim."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyCannonImpact.c",
+    "verdict": "part-of",
+    "machine": "d3-projectile-flight",
+    "reason": "Impact of a cannonball (SIZE_MISMATCH, native 0x004f01c0 checked for the same calls): ranks up to three buildings hit directly or by splash, spawns smoke, debris and explosion effects with a sound, and with damage on sends a fire message 0x4f for direct hits and a condition loss for splash hits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityHealthDelta.c",
+    "verdict": "part-of",
+    "machine": "action-character-death",
+    "reason": "Applies a health change to a person (age curve plus bonus, or a servant's flat health) and at zero health clears the alive byte and sends kill message 0x72, which starts the death action."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityPercentCredit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-00-1b",
+    "reason": "Turn event handler that pays a person 1 to 4 percent of his wealth from the town and messages him, skipped (0x400) when he holds object 0x290 or has stat range 7."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyEntityPercentDebit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-00-1b",
+    "reason": "Turn event handler that takes 2 to 5 percent of a person's wealth and messages him."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyGameSettings.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-game-options",
+    "reason": "Applied after the options are accepted: derives the walk speed scale from the game speed, sets mouse sensitivity and the camera animation duration from the option values."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyHourlyEntityUpdates.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "Hourly pass over the 768 persons: runs aging and training for those with a trade, takes health from debtors who cannot pay and counts down the hostage byte +0x1b1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyLaw0x0bTaxSlot.c",
+    "verdict": "part-of",
+    "machine": "round-counters-advance",
+    "reason": "Fills the next free tax slot with law 0x0b's percentage of the person's value at +0x19c, transfers it to the town when flag 1 is set and adds it to the running total when flag 2 is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyMiracleEffect.c",
+    "verdict": "part-of",
+    "machine": "wunder-action",
+    "reason": "Applies one of six miracle effects (NEAR_MATCHING): wealth gift, halving of health debt for persons below -20, building repair, office command, attribute boost, or money to the poorest dynasty, then messages all players."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyOfficePercentCredit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-00-1b",
+    "reason": "Turn event handler that pays an office holder or graded person 1 to 4 percent of his wealth, skipped (0x400) for others or holders of object 0x290."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyPlagueInfection.c",
+    "verdict": "part-of",
+    "machine": "action-plague-event",
+    "reason": "Unless the person already has a plague level, rolls a level from kind record 1, writes it to the low nibble of +0x2c and takes the matching health."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyPredigtCollection.c",
+    "verdict": "part-of",
+    "machine": "action-predigt",
+    "reason": "Collection of a sermon: every eligible person donates by a roll weighted by rank, faith side and the church's tech level, his mood moves by 0.05 toward or away, and the totals go to the result record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyPromotionRoleChange.c",
+    "verdict": "part-of",
+    "machine": "action-befoerdern",
+    "reason": "Sets the promoted person's role byte +0x165 (0xc or 0xb in building types 0x20 and 0x1f, else role minus 1) and clears +0x174."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomAffliction.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Picks a random free field among kinds 5 to 8 in +0x2c, rolls a level from the kind record and takes the matching health; for kind 5 the proven code tests the bits 14..16 field but writes the bits 23..24 field."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomDisease.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Picks a random free field among kinds 2 to 9 in +0x2c, rolls a level from the kind record, writes it and takes the matching health, reporting the kind and the new health."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplySteuerLaw0aToSlots.c",
+    "verdict": "part-of",
+    "machine": "round-counters-advance",
+    "reason": "Fills the next free tax slot with law 0x0a's percentage of the person's value at +0x19c, pays it to the guild hall treasury when flag 1 is set and adds it to a running total when flag 2 is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyType16PercentDebit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-00-1b",
+    "reason": "Turn event handler that needs at least one type 0x16 building, picks one of up to twelve at random and takes 2 to 6 percent of the person's wealth, else returns 0x400."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyWealthPercentCredit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-00-1b",
+    "reason": "Turn event handler that moves 1 or 2 percent of a person's wealth to the town and messages him, skipped (0x400) for holders of object 0x290."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyWealthPercentDebit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-00-1b",
+    "reason": "GOLD twin of gm_ApplyWealthPercentCredit with the same body; the German client folds both into one function."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c",
+    "verdict": "part-of",
+    "machine": "amt-zunft-aufruhr",
+    "reason": "GOLD handler of the guild riot privilege: pays the sum, lowers each worker's relation to the target building's owner, splits the money among them, costs the actor 5 health, changes bit 0x8000000 of +0x1c8 and messages players."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AreAllMultiplayerReady.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-net-lobby-setup",
+    "reason": "Guard of the lobby: true when enough lobby players are present and exactly the needed number of player scene entries report ready (field +4 equal to 1)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c",
+    "verdict": "part-of",
+    "machine": "graveyard-round-update",
+    "reason": "Fills up to count free grave plots of a graveyard building (type 0x1d, level 1 to 3) with generated dead persons: new entity id, burial time, random stats, name and head."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BlendWeights.c",
+    "verdict": "stateless",
+    "reason": "Blends two weights with fixed 0.6 and 0.4 factors and returns the mean."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill1.c",
+    "verdict": "part-of",
+    "machine": "special-object-use",
+    "reason": "Effect handler of special object 0x162: raises skill 1 of a person picked by the local player, or of the request's target for AI users."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill3.c",
+    "verdict": "part-of",
+    "machine": "special-object-use",
+    "reason": "Effect handler of special object 0x163: raises skill 3 of a person picked by the local player, or of the request's target for AI users."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BoostEntitySkill4.c",
+    "verdict": "part-of",
+    "machine": "special-object-use",
+    "reason": "Effect handler of special object 0x164: raises skill 4 of a person picked by the local player, or of the request's target for AI users."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c",
+    "verdict": "part-of",
+    "machine": "player-turn-begin",
+    "reason": "Builds the start of turn summary of an owner: widens the frame when one of his buildings holds his special slot and lists up to 16 of his open event deals with amounts and the total owed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BuyBuilding.c",
+    "verdict": "part-of",
+    "machine": "gm-gebaeude-lifecycle",
+    "reason": "Sale of a building: pays the previous owner (or the town for an unowned building), assigns the new owner with cm_SendSetGebBesitzer, optionally makes it the buyer's residence, schedules the order's follow-up event and changes bits 0x5a."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcActionCompletionTime.c",
+    "verdict": "part-of",
+    "machine": "meisterpruefung-trigger",
+    "reason": "Guard of the training check (NEAR_MATCHING): from the person's trade skill computes the training duration and returns the completed fraction, writing the completion time, or 1.0 when training is done."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcArtillerySpread.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "Returns the aiming spread of a Kanone building, narrowed by each of the upgrade objects 0x25c, 0x25f and 0x260 it holds."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcAvgEntityFavor.c",
+    "verdict": "part-of",
+    "machine": "action-produktion-efficiency-refresh",
+    "reason": "Averages the favor of a person toward up to count listed persons as a fraction, or 0.5 when none exist."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcBecircenFavor.c",
+    "verdict": "part-of",
+    "machine": "becircen-action",
+    "reason": "Returns the favor gain of Becircen (charm) from the difference of the two persons' effective role levels times the given factor."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcBuildingCost.c",
+    "verdict": "stateless",
+    "reason": "Returns the build price of a building type from its product value, the construction law 6 level and a 15 percent discount for office code 0xe."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c",
+    "verdict": "stateless",
+    "reason": "Computes the productivity factor shown in the object tooltip (NEAR_MATCHING) from tech level, owner bonus, workers' health and trade match, average favor, flag 0x1000 of +0x5a and the building level."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c",
+    "verdict": "stateless",
+    "reason": "Returns 0.5 percent of the building value times 1, 2 or 4 for repair levels 10, 30 and 50, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRoundBalance.c",
+    "verdict": "part-of",
+    "machine": "owner-building-round-pass",
+    "reason": "Fills the 0x54 byte round balance of a building for its owner: wages per worker group, loan interest, market and stall income, and the net result."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcCrimeReportChance.c",
+    "verdict": "part-of",
+    "machine": "crime-report-attempt",
+    "reason": "Returns the report chance of a crime against a person: the best tech level 10 of his category 7 buildings as a fraction, or 0.75 at level 0x4b."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcElapsedWorkMinutes.c",
+    "verdict": "stateless",
+    "reason": "Counts the minutes between two game times that fall inside the season's building opening hours (NEAR_MATCHING in GOLD); graveyards and mode flag 0x80 count all minutes."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c",
+    "verdict": "stateless",
+    "reason": "Returns the distance in the ground plane between a character's scene object and a target position."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityInventoryStats.c",
+    "verdict": "stateless",
+    "reason": "Collects the goods, quantities, capacities and total value of an entity's storage object 0x1dd into a stats record."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcEscortCost.c",
+    "verdict": "stateless",
+    "reason": "Returns 5, 10 or 15 percent (escort levels 1 to 3) of a cargo value clamped to 32000..256000."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcGoodBaseValue.c",
+    "verdict": "stateless",
+    "reason": "Returns a good's base value from the two production cost bytes of its producing building type and its capacity per divisor."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcLaw00And01Factor.c",
+    "verdict": "stateless",
+    "reason": "Returns a factor combined from the levels of laws 0 and 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0cTaxSlot.c",
+    "verdict": "part-of",
+    "machine": "round-counters-advance",
+    "reason": "Fills the next free tax slot with law 0x0c's percentage of the person's values at +0x1a0 and +0x1a4, pays it to the guild hall treasury on flag 1 and adds it to a running total on flag 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcLaw0x0dTaxSlot.c",
+    "verdict": "part-of",
+    "machine": "round-counters-advance",
+    "reason": "Fills the next free tax slot with law 0x0d's percentage of the person's counter at +0x1a8, pays it to the guild hall treasury on flag 1 when he can afford it, and on flag 2 adds it to a running total and resets the counter to 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcLevelProductionBonus.c",
+    "verdict": "stateless",
+    "reason": "Returns 1.0, or 1 plus level/1008 when the person's first level value exceeds 42."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcMarketPopulationDemand.c",
+    "verdict": "stateless",
+    "reason": "GOLD: returns a market slot's demand from the town's population times the slot's demand factor, 0 for goods kinds 0x17 and 0x25."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcMarketPriceFactor.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "GOLD form of gm_CalcMarketSlotPrice: moves the slot's last price 0.4 of the way toward the base price scaled by stock against the slot basis, clamped 0.25..5, with a floor of 512 for a slot without a price."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPrice.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "Computes a market slot's new price: stock against the slot basis gives a factor clamped to 0.25..5, and the last price moves 0.4 of the way toward base price times that factor, at least 512 when the slot had no price."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcMarketSlotPriceByObjektId.c",
+    "verdict": "stateless",
+    "reason": "Finds the market slot of a town holding the given goods id and returns its price from gm_CalcMarketSlotPrice, or -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcOwnerAndStockValue.c",
+    "verdict": "stateless",
+    "reason": "Sums the owner's typed wealth and, when asked, the season price of every item in the building's store object 0x2a."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c",
+    "verdict": "stateless",
+    "reason": "Derives a day and month of birth from a person's birth season and a seed (NEAR_MATCHING), only for persons with health byte 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcRelativePopulationDifference.c",
+    "verdict": "stateless",
+    "reason": "Returns the reference population minus the city population, relative to the city population, clamped to -1..1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcSkillDuelScore.c",
+    "verdict": "stateless",
+    "reason": "Returns a duel score from the attacker's and defender's values of one skill, the formula of gm_BlendWeights."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcStudiumOffers.c",
+    "verdict": "stateless",
+    "reason": "Builds the three Studium (study) offers: the stat each university town teaches, a random goal stat and a tuition of 2.5 percent of wealth scaled by the town's distance."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcTortureCost.c",
+    "verdict": "stateless",
+    "reason": "Returns 0.05 percent of the two persons' combined wealth times the multiplier listed for the key in gm_TortureMultipliers, or times 10."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcTrialCourtFee.c",
+    "verdict": "stateless",
+    "reason": "Returns the court fee of a trial from the combined wealth of accuser and accused in units, at least 10000, divided by its log10 plus 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcTrialTortureFee.c",
+    "verdict": "stateless",
+    "reason": "Returns half the court fee formula of gm_CalcTrialCourtFee, the price of torture in a trial."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcWeightedLawFactor.c",
+    "verdict": "stateless",
+    "reason": "Copies the levels of laws 0x11 to 0x1c into out and returns their weighted sum."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcWorkMinutesBetween.c",
+    "verdict": "stateless",
+    "reason": "Counts the minutes between two game times that fall into the fixed 06:00 to 23:00 working day (NEAR_MATCHING)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalculateGebaeudeValue.c",
+    "verdict": "stateless",
+    "reason": "Returns a building's value: its base price plus the price of its rooms and their fittings, scaled by the given condition percent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CanDeleteEntity.c",
+    "verdict": "part-of",
+    "machine": "action-character-death",
+    "reason": "Decides whether a dead person's record may be removed: not while a player character still refers to him as spouse, parent or one of fewer than five children, and not while an open crime record names him unless entity slots are nearly exhausted."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_CanFireCannonShot.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "GOLD copy of gm_CanFireCannonShot with the same body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CanFireCannonShot.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "Clamps power, accuracy and ammunition choice, returns the action point cost and price of the shot and whether the gunner has enough points at +0x194 and money."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CanTradeWithObject.c",
+    "verdict": "part-of",
+    "machine": "action-handelsroute-trade",
+    "reason": "Guard of a trade route stop: true when the target's scene object is within 1350 units of the building and idle, or when the target's parent chain leads to that building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CancelEntityActionQueue.c",
+    "verdict": "stateless",
+    "reason": "Command helper that, for a set flag and a known person, hands the person's character instance to ch_CancelActionQueue."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ChangeObjektZustand.c",
+    "verdict": "part-of",
+    "machine": "action-objekt-reparatur",
+    "reason": "Changes the condition byte +0x12 of an object by a delta through an attribute command, writing 0 when it would drop below 0; used by repair and transport wear."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckAndCollectEntityDebt.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "Debt check of the hourly update: a computer person whose debt exceeds 20 percent of wealth counts as broke; a player with debt above 7 percent is charged 7 percent through gm_CollectPaymentOrLiquidate and messaged, and counts as broke when less than half was collected."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckBuildingCategoryForItem.c",
+    "verdict": "stateless",
+    "reason": "Tells whether a worker's building category allows the weapon or armor item (0x172/0x174 need category 4, 0x158/0x160 category 0x13, 0x16e/0x176 category 0x10)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckCardFlush.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: true and copies the hand when all five card slots share one suit."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckCardFullHouse.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: finds three of a kind plus a pair among the five cards and writes their slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckCardRoyalFlush.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: a flush that is also a high straight."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckCityStatThresholds.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission condition test: true when the city stats summary is at most 0.1 and stats 1, 2 and 3 are each at least 0.3."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckDomizilActionState.c",
+    "verdict": "part-of",
+    "machine": "ai-start-domizil",
+    "reason": "Guard of the Domizil pick callback: once per game tick recounts the dynasties into gm_DomizilActionCounter, then returns 2 when the person owns a type 0x1e residence, 1 for a dynasty member or a citizen of mode above 6, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckDuelKnockout.c",
+    "verdict": "part-of",
+    "machine": "cut-duel",
+    "reason": "When the hit duelist's health ratio is below 0.2, spawns blood, makes him sink to the ground, clears his scene kind and sets cut_DuelFinishedFlag, which ends the duel."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckEconomyCandidateLimit.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission condition helper: from game time 10 on, filters the candidate count with limit mode 0 or 1 depending on whether the spec value is below city stat 6."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckEntityObjectSlots.c",
+    "verdict": "stateless",
+    "reason": "Reports for a list of special object ids which ones a person carries and whether each is free to use or blocked by its flag mask or an active use, with totals."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckEntityStock.c",
+    "verdict": "stateless",
+    "reason": "Shows a message box and returns 0 when the person holds less than the required amount of an item, else returns 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckPriv46Rank7.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler",
+    "reason": "Handler of privilege 46: in modes 1 and 3 returns 4 above title rank 7, 1 below it, and at rank 7 answers with the label 0x1e01 or the description box 0x1e02 and returns 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank3Building.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler",
+    "reason": "Handler of privilege 5: in modes 1 and 3 returns 4 above title rank 3, 1 below it, and at rank 3 answers with the label 0x1d5e or the description box 0x1d5f and returns 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank4Credit.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler",
+    "reason": "Handler of privilege 11: in modes 1 and 3 returns 4 from title rank 6, 1 below rank 4, and at ranks 4 and 5 answers with the label 0x1d88 or the description box 0x1d89 and returns 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivRank6Courtship.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler",
+    "reason": "Handler of privilege 16: in modes 1 and 3 returns 1 below title rank 6, otherwise answers with the label 0x1d94 or the description box 0x1d95 and returns 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckStatRankThreshold.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission condition test: the rank of the person's trade stat reaches the spec value at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CleanupPlayerActions.c",
+    "verdict": "part-of",
+    "machine": "entity-kind-lifecycle",
+    "reason": "Called when a person becomes kind 0x0f (dead): frees his action slot, clears and cancels his actions and removes him from his offices."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ClearMissionJobs.c",
+    "verdict": "part-of",
+    "machine": "action-mission-check",
+    "reason": "Zeroes the whole gm_MissionJobs table, freeing every mission job, at game setup and shutdown."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ClearMissionTable.c",
+    "verdict": "part-of",
+    "machine": "action-mission-check",
+    "reason": "GOLDDETL twin of gm_ClearMissionJobs: zeroes gm_MissionJobs at game setup."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ClearPersonActionFlags.c",
+    "verdict": "part-of",
+    "machine": "ai-social-cooldown-flags",
+    "reason": "GOLDTL helper with no caller in the C sources that clears the given bits of the word +0x1e8 for every player character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ClearPlayerEntityViewMask.c",
+    "verdict": "part-of",
+    "machine": "ai-social-cooldown-flags",
+    "reason": "Same body as gm_ClearPersonActionFlags: clears the given bits of +0x1e8 for every player character; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ClearRandomSicknessBit.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Cures one random affliction a person has among four fields of +0x2c (bits 17..19, 20..22, 23..24, 8..11) and returns the kind cured (6, 7, 8 or 3), or 0 when none is present."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectAllTaxes.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "Runs amt_ProcessPrivilegeIncome with collection on for all 768 persons, flushing the command queue whenever more than 64 commands are pending."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectBuildingComponents.c",
+    "verdict": "stateless",
+    "reason": "Lists the room objects present in a building for each component id of its prototype."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c",
+    "verdict": "stateless",
+    "reason": "Sorts the persons tied to a building into its two worker groups, other residents and one special slot, and returns their count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ClearRecordState.c",
+    "verdict": "stateless",
+    "reason": "Zeroes the byte and two ints of a small record; it has no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectBuildingStock.c",
+    "verdict": "stateless",
+    "reason": "Lists the produced or traded goods of a building's store object 0x2a or 0x116 with quantity and slot capacity, plus the slot limit."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectCardGameBets.c",
+    "verdict": "part-of",
+    "machine": "card-game-round",
+    "reason": "Bet step of the card game: every seat still in the round adds the current bet to the pot at +0xa0 and to its own stake, and the local player's bet is paid to the town."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectCityTaxOffers.c",
+    "verdict": "part-of",
+    "machine": "round-counters-advance",
+    "reason": "Fills the next free tax slot with law 9's percentage of the person's value at +0x19c, pays it to the guild hall treasury on flag 1 and adds it to a running total on flag 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectEntityCarts.c",
+    "verdict": "stateless",
+    "reason": "Returns up to three cart objects (kind 0x1d) that belong to the given owner id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectEntityCrimesByGroup.c",
+    "verdict": "stateless",
+    "reason": "Groups the open crime records of a person by crime group and returns up to 32 groups sorted by count with their counts of flagged records (SIZE_MISMATCH; a read-only collector)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectGebaeudeUpgrades.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tech-tree-dialog",
+    "reason": "On opening the tech tree or building options, points d2_HudTreasuryCitySlot at the treasury the building's category draws on (1 for category 3, the category slot for category 5), so the HUD shows that town treasury until the dialog resets it to 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectGroupedEntityCrimes.c",
+    "verdict": "stateless",
+    "reason": "GOLD twin of gm_CollectEntityCrimesByGroup (SIZE_MISMATCH): groups a person's open crime records by group, sorted by count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectItemSuppliers.c",
+    "verdict": "part-of",
+    "machine": "ai-plan-good-ingredients",
+    "reason": "Rebuilds the global supplier list for an item (SIZE_MISMATCH): every building or the market that stocks it, with holder, sellable amount above a quarter of capacity and a price score, sorted by score for the AI supply planner."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectOccupancyStats.c",
+    "verdict": "part-of",
+    "machine": "city-population",
+    "reason": "City statistics pass of gm_UpdateEconomyStats (SIZE_MISMATCH): rebuilds the crime grid, counts housed and employed citizens per grid cell, sums building capacities and levels, and fills justice, housing, employment, crime and overall ratings."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectPaymentOrLiquidate.c",
+    "verdict": "stateless",
+    "reason": "Pays a demanded sum from the owner's cash and, when that is short, sells his goods and then his produced wares at half the season price until the sum is covered, booking any remainder as debt (NEAR_MATCHING in GOLD); it keeps no state of its own."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectStockEntries.c",
+    "verdict": "stateless",
+    "reason": "GOLDDETL twin of gm_CollectBuildingStock that splits goods by kind 0x17 only: lists a building's stored goods with quantities and capacities."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CollectTradeItemsByKind.c",
+    "verdict": "stateless",
+    "reason": "Copies the goods ids of the recipe row matching a building's type into the global list gm_CollectedTradeItemIds for the caller to read at once."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CompareGameTime.c",
+    "verdict": "stateless",
+    "reason": "Compares two game times by day and then by second of day, returning -1, 0 or 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CompareRecordArraysMaxSum.c",
+    "verdict": "stateless",
+    "reason": "Finds the record with the highest sum of five score bytes in each of two arrays and returns which array holds the better one (1, 0 or -1, -2 when both are empty); no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShotStats.c",
+    "verdict": "stateless",
+    "reason": "Fills the cannon dialog's cost table from the power level 0 to 4: action point cost and the prices of one to three shots of the two ammunition kinds (SIZE_MISMATCH in GOLD, NEAR_MATCHING elsewhere)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ComputeLawNormalizedRatios.c",
+    "verdict": "stateless",
+    "reason": "Writes each of laws 9 to 15 as a 0..1 ratio between its minimum and maximum; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c",
+    "verdict": "part-of",
+    "machine": "action-courtship",
+    "reason": "GOLD (STUB in C, native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_StepCourtshipAction stores it in the action at +0xb9."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ConsumeRandomEntitySlotBit.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Cures one random defect present among the four fields of +0x2c (modes 2 to 5) and returns the mode cured, or 0 when none is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ConvertUnitsToAmount.c",
+    "verdict": "stateless",
+    "reason": "Multiplies a unit count by the unit size of the town's goods class."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CopyGameTime.c",
+    "verdict": "stateless",
+    "reason": "Copies the current game time into a buffer."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountBoardCardRanksAndSuits.c",
+    "verdict": "part-of",
+    "machine": "card-game-ai-fold",
+    "reason": "Counts ranks and suits of the cards on the table beyond the first two of a hand and returns the most frequent rank and suit with their counts, input of the AI fold decision."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountBuildingExtensions.c",
+    "verdict": "stateless",
+    "reason": "Returns 1 plus one for each of the extension objects 0x27a, 0x27b and 0x292 a building holds."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountBuildingWorkers.c",
+    "verdict": "part-of",
+    "machine": "action-slot-assignment",
+    "reason": "Recounts the two worker groups of a work action (+0x14 and +0x18) from its eight actor ids by trade role, called when a character leaves the action and after loading."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountChildren.c",
+    "verdict": "stateless",
+    "reason": "Counts the living children of a person among his five child ids and reports whether one has a profession above 0xb."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountMatchingCardSuits.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL helper with no caller in the C sources: counts the cards of a hand that share the suit of its first (or third) card."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountMissionEntriesByKey.c",
+    "verdict": "stateless",
+    "reason": "Counts the mission specs with the given key 0 to 5, or returns -1 for another key."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountPlayerBuildingsByCategory.c",
+    "verdict": "stateless",
+    "reason": "Counts the buildings of a category when all of them belong to player characters, else returns -1; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountStraftatenForEntity.c",
+    "verdict": "part-of",
+    "machine": "gs-straftat-record-state",
+    "reason": "Counts the crime records of an offender whose state at +0x25 is 1, used by the Ablass (indulgence) dialog and the AI."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CountUnusedPresetCharacters.c",
+    "verdict": "part-of",
+    "machine": "ls-avatar-slot-restore",
+    "reason": "Counts the 32 preset character slots whose state is 0, the state that slots no saved record named end in; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CreateReligiousJudges.c",
+    "verdict": "part-of",
+    "machine": "cm-command-sync-window",
+    "reason": "At game start queues two judge characters in one command batch, waits until the batch is done, stores them as gm_RichterKatholisch and gm_RichterEvangelisch and sets their faith bytes to 0 and 1 in a second waited batch."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CreateSetupFamily.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "New game setup: clears the mission jobs, creates the player character from the menu setup, his spouse and child in waited command batches, links the family, gives starting money and allocates the selected mission job."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CreditCityTreasury.c",
+    "verdict": "stateless",
+    "reason": "gm_DebitCityTreasury: transfers an amount out of the guild hall treasury object 0x115 to the town."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CureRandomAffliction.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Cures one random affliction among all eight fields of +0x2c (kinds 2 to 9) and returns the kind cured, or 0 when none is set; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_DealFifthCard.c",
+    "verdict": "part-of",
+    "machine": "card-deck-slot",
+    "reason": "Draws the fifth card for each of the three seats, marks it dealt and counts it in the card counter at +0xb5."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_DealFourthCard.c",
+    "verdict": "part-of",
+    "machine": "card-deck-slot",
+    "reason": "Draws the fourth card for each of the three seats, marks it dealt and counts it in the card counter at +0xb5."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_DeductRandomBuildingGood.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44",
+    "reason": "Helper of turn events 0x32 and 0x33: picks one of the person's first eight shops or workshops at random and sells off the given share of every stocked good in its store."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EntitiesDifferByOwnerPtr.c",
+    "verdict": "stateless",
+    "reason": "Tells whether two persons have different home buildings at +0x16c."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EntityKindMatchesAny.c",
+    "verdict": "stateless",
+    "reason": "Tells whether a person's trade byte +0x164 equals any of the listed values; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EntityMessageNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty body, called by gm_HandleEntityMsg0c."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EquipDuelist.c",
+    "verdict": "part-of",
+    "machine": "he-run-ueberfall",
+    "reason": "Arms the fighters of an ambush: stores the mode at +0x110 and, for mode 1 (two items 0x156) or modes 2 and 3 (items 0x158 and 0x160), fills free fighter slots from gm_DuelistEquippedItems, consumes the items, takes their health cost and sets byte +0x83."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EstimateActionCompletion.c",
+    "verdict": "part-of",
+    "machine": "meisterpruefung-trigger",
+    "reason": "GOLD twin of gm_CalcActionCompletionTime (NEAR_MATCHING): returns the completed fraction of the training for the next grade and its completion time."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EstimateEntityDeathAge.c",
+    "verdict": "stateless",
+    "reason": "Estimates the age at which a person dies from his health decay values, used by the AI office application."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EvalEntityInventoryValue.c",
+    "verdict": "part-of",
+    "machine": "action-einbruch",
+    "reason": "Values the loot of a burglary or raid target: a share of the owner's wealth (7 percent for category 2, else 3 percent, wealth capped at 2048000) and 30 percent of each stored good at base price."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_EvalSkill3PrivilegeCheck.c",
+    "verdict": "part-of",
+    "machine": "action-pruegel",
+    "reason": "Hit roll of a beating: the skill 3 duel score plus a random value, raised 0.1 when the victim holds privilege 0xa or lowered 0.25 for privilege 0xd, must exceed 1; reports which privilege applied."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-attack",
+    "reason": "Searches the battle map cells within a radius for the walkable cell with the lowest position balance score and returns it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindBestCombatCell.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-unit-order",
+    "reason": "Searches the battle map cells within a radius for the walkable cell with the highest position balance score and returns it when the score exceeds 5."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindBuildingOwner.c",
+    "verdict": "stateless",
+    "reason": "Returns the first player, dynasty or kind 1 or 2 person whose workplace at +0x16c is the given building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindBuildingPrimarySlot.c",
+    "verdict": "stateless",
+    "reason": "Returns a building's main room object: a fixed object id for some categories, else the first room component of kind 2 other than 0xfd."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindBuildingPrototypesByCategory.c",
+    "verdict": "stateless",
+    "reason": "Lists the indices of the 0x58 building prototypes with the given category."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindBuildingTreasury.c",
+    "verdict": "stateless",
+    "reason": "Returns the treasury object a building draws on: the guild fund 0x142 of the local player's guild for category 5, the town treasury 0x115 for category 3, else none."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardFourOfAKind.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: finds four cards of one rank among the five and writes their slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardHighStraight.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: sorts the five cards by rank and is true for five rising ranks starting at rank 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardLowStraight.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: sorts the five cards by rank and is true for five rising ranks starting at rank 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardPair.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller outside the hand tests: finds the first two cards of equal rank and writes their slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardThreeOfAKind.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test used only by gm_CheckCardFullHouse: finds three cards of one rank and writes their slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCardTwoPair.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL card hand test with no caller in the C sources: finds a pair plus a second rank group of two and writes their slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindCityItemHolder.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-trade-allgemein",
+    "reason": "Searches the market building's stall rooms (kinds 0x92 to 0x97 and 0x2db) for the one holding a record for the given good and returns its item holder object 0x116, the stall the trade passes buy from."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindEntityActiveItem.c",
+    "verdict": "part-of",
+    "machine": "combat-unit-task",
+    "reason": "Returns the entity's first inventory item with a weapon spec, or none when that weapon is of class 1 or 2 and its ammunition count at +0x20 is used up."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidate.c",
+    "verdict": "part-of",
+    "machine": "ai-action-candidates",
+    "reason": "Picks a target for the AI: the current feud target if it passes the filter, else the first entry of the scored candidate ring whose score lies within the given range and passes gm_MatchesTargetFilter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindEntitySlot.c",
+    "verdict": "part-of",
+    "machine": "ch-context-characters-update",
+    "reason": "Finds the 0x2c-byte combat participant slot whose id matches the entity id across the active battle's participant sides."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindFirstFreeDuelistSlot.c",
+    "verdict": "stateless",
+    "reason": "Returns the first of 16 slot ints holding -1, or -1, for gm_EquipDuelist."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindGebaeudePrototypeByName.c",
+    "verdict": "lookup",
+    "reason": "Maps a building name to its index among the 0x58 building prototypes by case-insensitive compare, 0 when absent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindHeadIconIndex.c",
+    "verdict": "lookup",
+    "reason": "Builds the HEAD icon bitmap name for variants 0 to 3 from the model name and suffix and returns the matching index in the head icon table, 0 when none matches."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindLawByKindAndSub.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler",
+    "reason": "Copies the law table entry matching the entity's office class at +0x166 and the given sub kind, the law check behind the primary and secondary law privileges."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindLowestRelationSlot.c",
+    "verdict": "stateless",
+    "reason": "Returns the live entity slot with the lowest signed relation value in the given row of the relation matrix; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindMatchingLawEntry.c",
+    "verdict": "stateless",
+    "reason": "From a random start, scans the 29 law entries for an active category 2 law of severity x+3, then x+4, and returns its index or -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindMatchingSimEntry.c",
+    "verdict": "part-of",
+    "machine": "action-sim-wirtshaus",
+    "reason": "For a live, idle, locally simulated entity, finds the tavern simulation table entry whose character id matches and whose seat id is set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindMissionByEntityId.c",
+    "verdict": "part-of",
+    "machine": "mission-action-counter",
+    "reason": "Returns the first used 0x24-byte mission job whose entity id equals query[1]."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_FindMostWantedCrimeTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-seance-dialog",
+    "reason": "GOLD edition of the crime scan: groups the open crime records not yet linked to the actor as evidence by culprit and returns the culprit with the most, writing up to cap of that culprit's record ids."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-seance-dialog",
+    "reason": "Groups the open crime records not against the actor and not yet linked to the actor as evidence by culprit and returns the culprit with the most, writing up to cap of that culprit's record ids."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindNearestBuildingByKind.c",
+    "verdict": "part-of",
+    "machine": "action-hausbrand",
+    "reason": "Returns the nearest other building with a scene object, of the given prototype category and not a warehouse, the spread target of a house fire."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindNearestEligibleEntity.c",
+    "verdict": "stateless",
+    "reason": "Returns the nearest building of the given type with no slot index and not a warehouse, used when placing starting entities."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindNearestWalkableTile.c",
+    "verdict": "part-of",
+    "machine": "combat-unit-task",
+    "reason": "Searches diamond rings of radius up to 0x40 around a tile for the first walkable map tile and writes its coordinates."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindNextMissionSpec.c",
+    "verdict": "stateless",
+    "reason": "Walks the 0x1c-byte mission spec table and returns the first spec with the given key, or the next one after a previous spec, for the mission choice dialog."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindNextQueryItem.c",
+    "verdict": "part-of",
+    "machine": "gm-objekt-query-iterator",
+    "reason": "GOLDTL client step of the object query: advances gm_QueryCursor through the instance array or the linked contents chains (with a stack of parent containers when flag 2 is set) and returns the next object passing the id, owner, type and state filters; native code at 0x00502a20 uses the same filter globals and calls gm_GetEntityType."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindObjektPrototypeByName.c",
+    "verdict": "lookup",
+    "reason": "Maps an object name to its index among the 0x2dc object prototypes by case-insensitive compare, 0 when absent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindOrAllocHeadSet.c",
+    "verdict": "part-of",
+    "machine": "gm-head-set-icon-cache",
+    "reason": "Finds the male or female head set with the given key, resolving its portrait icons, or returns the first empty slot of the 0x5f-entry table."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindOrCreateEntitySlot.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-team-ai",
+    "reason": "Returns the participant's 0x2c-byte combat slot for the entity id, or claims the first slot holding -1, clears it and stores the id."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindPlayerById.c",
+    "verdict": "part-of",
+    "machine": "cut-duel-move",
+    "reason": "Returns the 0x35c-byte combat participant record whose id at +0x10 matches, among the 16 participant records."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindPrimaryBuildingObject.c",
+    "verdict": "stateless",
+    "reason": "GOLD lookup of a building's main room object by category (0xf7 for category 4, fixed rooms for some prototype categories, else the first room component of kind 2); no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindPublicTreasury.c",
+    "verdict": "part-of",
+    "machine": "ai-run-baumeister",
+    "reason": "Returns the treasury object of a guild hall: the town treasury 0x115 for hall 1, else the guild fund 0x142."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityTaxSlots.c",
+    "verdict": "part-of",
+    "machine": "round-counters-advance",
+    "reason": "Fills the 14 tax slots of a live adult entity from the Steuer law or the city tax offers, then the 0x0b, 0x0d (when +0x1a8 is positive) and 0x0c law slots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindSaveFourCCEntry.c",
+    "verdict": "stateless",
+    "reason": "Returns the preset character slot among 0x20 whose key equals the id; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindSlot170Entry.c",
+    "verdict": "part-of",
+    "machine": "d3-cannon-projectile-slots",
+    "reason": "Returns the 0x170-byte cannon tower record whose first int equals the value, among the 8 records."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindStraftatId.c",
+    "verdict": "part-of",
+    "machine": "gs-straftat-record-state",
+    "reason": "Wraps gm_FindStraftatIndex and writes the id of the crime record found."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindStraftatIndex.c",
+    "verdict": "part-of",
+    "machine": "gs-straftat-record-state",
+    "reason": "Returns the first crime record index from start below 0x200 whose key at +0x25 equals the key, -2 for a bad start and -3 for a key below 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-courtship-dialog",
+    "reason": "gm_FindWerbungCandidates lists up to nine similar entities within distance 100 as courtship targets, and d2_RunWerbungSelectDialog shows them as person cards with their courtship step counts and returns 0x92 once d2_RunWerbungDialog succeeds for a picked card."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FormatProductionTree.c",
+    "verdict": "stateless",
+    "reason": "Formats an indented name and amount line per production tree node into a local buffer it never outputs, recursing into the child chain; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c",
+    "verdict": "part-of",
+    "machine": "historical-entry-cursor",
+    "reason": "Frees the historical ruler and office tables and resets their counts and the current, next and selected office ids to -1 at shutdown."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimals.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot",
+    "reason": "Frees the ambient animal slot table at 0x6f0738 (gm_AmbientAnimals in GOLD) and clears the pointer; the file has no address and no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitAmbientBirds.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot",
+    "reason": "On a slot whose bird count is still -1, picks a random building and gathers nearby building positions within 6000 units, then stores their count as the bird count."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GenerateShuffledIndices.c",
+    "verdict": "part-of",
+    "machine": "gm-cyclic-shuffled-index",
+    "reason": "Fills an array with 0..n-1 and swaps random distinct pairs about n/2 plus n/4 times, the refill step of the shuffled index pools."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetArtilleryLimits.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "Derives the cannon's two upgrade levels from the building's installed parts: 2 or 1 for parts 0x265 and 0x263, and 4, 3, 2 or 1 for parts 0x264, 0x262, 0x25e and 0x25a."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBardEventEntry.c",
+    "verdict": "lookup",
+    "reason": "Returns the address of the 0x30-byte bard event entry for indices below 0x33, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingBonusTier.c",
+    "verdict": "stateless",
+    "reason": "Returns 1, plus one for installed part 0x285 (which makes it 2) and one more for part 0x288, for the event 0xa0 bonus."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingLevelRatio.c",
+    "verdict": "stateless",
+    "reason": "Divides the summed prototype levels of the 32 building instances by their summed level limits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingOptionCount.c",
+    "verdict": "stateless",
+    "reason": "Returns 4, or 7 with installed part 0x284, plus 3 with part 0x289."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotCapacity.c",
+    "verdict": "stateless",
+    "reason": "Returns 2, or 3 with installed part 0x274, plus one each for parts 0x27e, 0x28e and 0x291."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c",
+    "verdict": "lookup",
+    "reason": "Copies the two slot limits of a building prototype index below 0x58 from gm_BuildingSlotLimits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingTechEffect.c",
+    "verdict": "stateless",
+    "reason": "Sums the component values of the building's installed components of the given kind, optionally scaled by the building mood percentage."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingUiFlags.c",
+    "verdict": "stateless",
+    "reason": "Builds the building menu permission mask for a viewer: 0x81 base, owner bits 0x103c, tenant bits 0x4461 plus 0x2200 when the viewer's guild level matches a worker kind, 0x5000 for command 0x21b, and all bits when every entity is controllable."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCannonPowerScale.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "Returns the cannon power factor 1.0 raised by 0.05 for each installed part 0x259, 0x25b and 0x261."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCannonShotEndpoints.c",
+    "verdict": "part-of",
+    "machine": "cannon-shot-solution",
+    "reason": "Computes the shot origin at 80 percent of the shooter's height and the target position in scene context 0, then restores the previous scene context."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCardInHand.c",
+    "verdict": "stateless",
+    "reason": "GOLDTL getter with no caller in the C sources: copies the card held in a player's hand slot (players 0 to 2, slots 0 to 4) from gm_CardGameSlots when the slot is not -1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCategoryStatTemplate.c",
+    "verdict": "lookup",
+    "reason": "Returns the character stat template for a category index below 0x23, else template 0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetChainNodeAtIndex.c",
+    "verdict": "part-of",
+    "machine": "he-run-transport",
+    "reason": "Walks count links along the +0x3c chain of a cargo route node. The C is declared without a return value, but native GOLDTL 0x004be320 (EXACT) leaves the reached node, or 0 when the chain ends, in eax, and callers use it as the result."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCharacterDistFromTarget.c",
+    "verdict": "part-of",
+    "machine": "ch-context-stealth-visibility",
+    "reason": "Returns the horizontal distance between a point and the scene position of the character's model."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCityEconomyDelta.c",
+    "verdict": "stateless",
+    "reason": "Returns the relative city population change (previous minus current over current) clamped to -1..1; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c",
+    "verdict": "lookup",
+    "reason": "Returns the city's average for skill index 0 to 4 from gm_CitySkillAverages, 0x7e for other indices."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetCityStatsSummary.c",
+    "verdict": "part-of",
+    "machine": "city-population",
+    "reason": "Copies the 40-byte city stats buffer to the caller with the current population at +0x18 and returns the float at +0x24."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultBuildingLookupResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultCrimeLoadResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultCrimeResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultEntityResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 1; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultObjektActionResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultObjektResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultPopulationDelta.c",
+    "verdict": "stateless",
+    "reason": "RELOC GOLDTL stub that returns the float constant 0.0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultPopulationFactor.c",
+    "verdict": "stateless",
+    "reason": "RELOC GOLDTL stub that returns the float constant 0.0; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDefaultStockResult.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL stub that returns 12; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDisasterState.c",
+    "verdict": "part-of",
+    "machine": "disaster-scheduler",
+    "reason": "Copies the gm_DisasterState record to the caller, read by the round update."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetDynastyCounter.c",
+    "verdict": "stateless",
+    "reason": "Returns the int at 0x773d68; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetElapsedMinutes.c",
+    "verdict": "stateless",
+    "reason": "Returns the game minutes between two day, hour and minute stamps."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c",
+    "verdict": "stateless",
+    "reason": "Returns 0x800 when the record's owner pointer at +0x16c is the given entity slot or every entity is controllable, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityCount.c",
+    "verdict": "stateless",
+    "reason": "Returns gm_EntityCount; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityDate.c",
+    "verdict": "stateless",
+    "reason": "Derives a person's birth date for display: game year (or death season) minus age, packed, with month and day picked from a hash of the entity's +0x30 field and the year."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityGridDistance.c",
+    "verdict": "stateless",
+    "reason": "Returns the horizontal distance between a map grid point and the scene position of the entity's model."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityMood.c",
+    "verdict": "stateless",
+    "reason": "Returns the signed mood byte at +0x5c of a building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityOfficeRank.c",
+    "verdict": "stateless",
+    "reason": "Returns 0 for a dead or empty slot, 1 without a role template, else the office rank from the role template, raised to the spouse's direct rank unless directOnly is set or the rank is 10."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c",
+    "verdict": "stateless",
+    "reason": "Returns the signed relation matrix value for a pair of entity slots, 0x7f for the same slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntitySkillSquared.c",
+    "verdict": "stateless",
+    "reason": "Returns the square of an entity skill value; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetEquippedCombatGear.c",
+    "verdict": "part-of",
+    "machine": "cut-combat-attack",
+    "reason": "Returns the weapon spec of the entity's first weapon item, or spec 0 (unarmed) when there is none or a class 1 or 2 weapon has no ammunition left."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetGameSpeedSetting.c",
+    "verdict": "stateless",
+    "reason": "Returns the game speed setting cm_GameSpeedSetting."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetGedichtCount.c",
+    "verdict": "stateless",
+    "reason": "Returns the constant 0x33, the number of bard poems."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetHighestCard.c",
+    "verdict": "part-of",
+    "machine": "card-game-session",
+    "reason": "Returns the hand card with the highest rank, ties broken by suit, optionally skipping the first two cards, -1 for an empty hand."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetItemGuild.c",
+    "verdict": "lookup",
+    "reason": "Maps a good kind to a guild class by range (7, 2, 3, 4 or 5, else 0); its last range test 0xd..6 can never hold, so class 6 is never returned; native GOLDTL 0x00507380 (EXACT) has the same test (cmp 0xd / jl, cmp 6 / jg at 0x005073e4)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetKindRecord.c",
+    "verdict": "part-of",
+    "machine": "entity-defect-flags",
+    "reason": "Copies the affliction kind record for an index below 10, else record 0 with result 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c",
+    "verdict": "stateless",
+    "reason": "Ranks a person by wealth plus an added donation: one plus the number of other live persons with at least that wealth, for the indulgence dialog."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c",
+    "verdict": "stateless",
+    "reason": "Fills the ids and wealth of the five wealthiest live persons by insertion into a sorted top five."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetLiteracyRate.c",
+    "verdict": "stateless",
+    "reason": "The file holds gm_GetJusticeRating, which sums seven weighted inverted law value ratios of laws 9 to 0xf and adds the last term once more."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetMsgObjektField.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-goods-resources",
+    "reason": "Finds the object with the given id in the message's object list and returns gm_GetMsgField for it, else 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c",
+    "verdict": "stateless",
+    "reason": "Returns the weather strength global clamped and normalised by d3_ClampNormalizeFloat; the GOLD variant discards the result."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetPlayerOrdinal.c",
+    "verdict": "stateless",
+    "reason": "Returns how many player slots (kind 6) come before the given slot, or -1 when the slot is not a player; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetScaledEntitySkill.c",
+    "verdict": "stateless",
+    "reason": "Returns an entity skill value multiplied by 252.0 as an int."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetSeason.c",
+    "verdict": "stateless",
+    "reason": "Returns the first time field modulo 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c",
+    "verdict": "stateless",
+    "reason": "Returns the short at +2 of a packed date modulo 4."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetSeasonPrice.c",
+    "verdict": "stateless",
+    "reason": "Returns the market slot price of a good in a town's 0x55-slot market stock table, else its base price from eval_ObjektPreis2Credits at 100 percent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetSeasonTreasury.c",
+    "verdict": "stateless",
+    "reason": "Returns the quantity of the town region's currency object in the entity's inventory, 0 when absent."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetStatRecord.c",
+    "verdict": "lookup",
+    "reason": "Returns the character stat record for an index below 0x5f, else record 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c",
+    "verdict": "stateless",
+    "reason": "Returns the Euclidean distance between two tiles scaled by the constant 2.9081633."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetTypeProductValue.c",
+    "verdict": "stateless",
+    "reason": "Returns a building prototype's build value: the int at +0x249 times 0xf00 plus the base price of every component flagged 0x8000."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetUnitWeaponSpec.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-combat-unit-weapon-icon",
+    "reason": "Returns the weapon spec of the unit's first weapon item, or spec 0 when it carries none."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetWareIconId.c",
+    "verdict": "lookup",
+    "reason": "Maps a ware or room object of kind 2 or 6 to its icon id through a 54-entry table plus 0x60e, -1 when not listed."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GetWorkforceOutput.c",
+    "verdict": "part-of",
+    "machine": "owner-building-round-pass",
+    "reason": "The file holds gm_GetTypeWageBase: the prototype's wage byte for worker class a or b times 896, cut by a difficulty factor for player-owned (kind 6 or 7) buildings, used for the round wage bill."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasActiveCandidateSlot.c",
+    "verdict": "stateless",
+    "reason": "Reports whether any of the query's 0x44-byte candidate records, up to the count stored for the query key in the table at 0x6652f8, holds an id other than -1; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasActiveMission.c",
+    "verdict": "stateless",
+    "reason": "Reports whether any used mission job carries the given key, for the player info dialog."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObject.c",
+    "verdict": "part-of",
+    "machine": "timed-object-expiry",
+    "reason": "Reports whether the entity carries the given special object with its timed active flag at +0x21 still set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasActiveSpecialObjectOnEntity.c",
+    "verdict": "part-of",
+    "machine": "timed-object-expiry",
+    "reason": "Reports whether a placed special object with the given id is active (+0x21 set) and targets the given building at +0x25, checked by the production action."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasAllCategoryBuildings.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: if any of building groups 0xb, 0xc or 0xd is not fully owned it checks the candidate limit alone, else also requires the spec value at +0x14 to be at most 3."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasBuildingGroupMonopoly.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: fails when any of building groups 0x15, 0x14, 0x12, 0x16, 8 or 9 is not fully owned, else compares the summed group values with the threshold at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasEntityClassOrGrade.c",
+    "verdict": "stateless",
+    "reason": "Reports whether the slot's class byte +0x166 or grade byte +0x169 equals any of the variadic values; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasEntityTypes13AndOptionalOwnership.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: the owner must hold all buildings of group 0x13, and all of groups 4 and 0x10 where such buildings exist."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasGuildHall.c",
+    "verdict": "stateless",
+    "reason": "Reports whether gm_GetGuildHall finds a hall for the guild."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasLevelFor.c",
+    "verdict": "stateless",
+    "reason": "Maps the building prototype level 1, 2 or 3 to 1, 2 or 7 and reports whether that reaches the level required by the given object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasMatchingLawEntry.c",
+    "verdict": "stateless",
+    "reason": "Reports whether gm_FindMatchingLawEntry finds a law; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasMinBuildingOwnershipShare.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: the overall building ownership ratio must reach the spec percentage at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasMinDynastyWealth.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: the person's wealth in town currency units must reach the spec value at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasMinEntityGold.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: the entity's cash in town currency units must reach the spec value at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasMinOwnedEntityPercent.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: the share of live persons whose byte +8 equals the entity's byte +0xc must reach the spec percentage at +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasMissionOfficeWithinLimit.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test that calls ai_FilterCandidateLimit with whether the office class +0x166 equals spec[5] and the limit spec[6]. The C is declared void, but native GOLDTL 0x004b4830 (RELOC) returns straight after that call, so eax holds ai_FilterCandidateLimit's result, which gm_CheckMissionCondition uses as the condition."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasNoType5Owner.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: true when no building is owned by a slot of kind 5."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasSkillThreshold.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: counts the five skills whose scaled value reaches the spec level at +0x18 and compares the count with +0x14."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasThreeEntityHoldings.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: the owner must fully hold at least three buildings each of groups 0x15, 0x14 and 0x12."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasThreeType7Entities.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: after the rank candidate limit check, the owner must hold at least three entities of type 7."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HasZeroWeightedLawFactor.c",
+    "verdict": "part-of",
+    "machine": "mission-condition-check",
+    "reason": "Mission test: true when the weighted law factor is exactly 0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_IncreaseEntitySkill.c",
+    "verdict": "part-of",
+    "machine": "action-ap-trait",
+    "reason": "Raises skill idx (below 5, capped at 252) by a random amount that shrinks as the skill nears the cap, through cm_RequestModifyEntityLevel."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_IncreaseEntityStat.c",
+    "verdict": "part-of",
+    "machine": "action-hauch-des-verfalls",
+    "reason": "Requests a new float at entity +0x1c: when the step count does not exceed the value at the rotation field it uses pos_z minus scale, else it iterates x = x - s + s/x once per extra step from pos_z and subtracts scale."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitBuildingStartingGoods.c",
+    "verdict": "part-of",
+    "machine": "gm-alloc-gebaeude-sequence",
+    "reason": "For each recipe table entry of the building type, ensures the building holds a recipe container object 0xff and allocates each listed recipe object missing from it."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitGebaeudeVisitsNoop.c",
+    "verdict": "stateless",
+    "reason": "EXACT GOLDTL empty function; no caller in the C sources."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitCityAndTradeState.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "New game setup: seeds rand on the host, creates the officials and citizens, sets up the first player's civic buildings when the gate flag is set, deals the starting wares not taken by players to the computer dynasties, creates the starting entities and pays 0x75300 into the town treasury."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitCityOfficialsAndCitizens.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "New game setup: gives each of the first 16 low-kind slots random money, spawns the Catholic and Protestant judges into gm_RichterKatholisch and gm_RichterEvangelisch with confession flag 0 and 1, then spawns eight figures of kind 0 and eight of kind 0xb, each with a sale of object 0x154."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitCivicBuildings.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "New game setup for one owner slot: names the first house Home Sweet Home and gives it four starting goods, assigns the civic buildings of types 0x20, 0x2a, 0x1e, 0x1f, 0x12, 0x14, 0x32, 0x21, 0x19, 0x34 and 0x36 to the owner and stocks some of them with fixed goods."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitGameData.c",
+    "verdict": "part-of",
+    "machine": "app-engine-open",
+    "reason": "Engine open step: seeds the producer tables of the five towns, allocates and loads the 0x58 building and 0x2dc object prototypes from A_Geb.dat and A_Obj.dat, allocates the instance tables, builds the producer tables, kills all characters and counts each building's flagged room and storage components into count_021."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c",
+    "verdict": "part-of",
+    "machine": "app-engine-open",
+    "reason": "Engine open step (GOLD, native 0x004fe370 checked for the table addresses and the fixed kind entries): fills the item kind to building table at 0x875360 and the per-item best building table at 0x919f80 from the building prototypes' component lists."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_SetBlocked.c",
+    "verdict": "machine",
+    "machine": "d3-object-supermap-flags",
+    "reason": "GOLD script command SetBlocked: copies bit 0 of the tag into bit 0x10 of scene object byte +0x212, which keeps the object in the supermap whatever its transient layer; logs a script error for a null object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c",
+    "verdict": "machine",
+    "machine": "d3-object-supermap-flags",
+    "reason": "GOLD script command SetTransient: copies the low two tag bits into bits 2 and 3 of scene object byte +0x212, the layer that supermaps with a matching mask skip; logs a script error for a null object."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/eval_ObjektPreis2Credits.c",
+    "verdict": "machine",
+    "machine": "objekt-price-cache",
+    "reason": "Computes an object's base price from capacity, divisor, producing building cost and ingredient prices on first use, caches price * 0.06875 in prototype +0x38 (except kind 0x17) and later scales only the cache, with 1.5 for subtype 3."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_LogScriptError.c",
+    "verdict": "part-of",
+    "machine": "script-run-line",
+    "reason": "Formats a script error with the source line found from the script's line offset table and writes it into the next entry of the 31-entry error ring, wrapping evt_ScriptErrorCount to 0 above 0x1e; no C code reads the ring."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CheckCombatGearWear.c",
+    "verdict": "machine",
+    "machine": "combat-gear-wear",
+    "reason": "At combat end, for a fighter with the fought bit 0x20000000 set, rolls 0..9 against wear byte +0x1c5: below it removes all weapon items, resets the wear and messages a player owner; otherwise adds one wear and clears the fought bit."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c",
+    "verdict": "machine",
+    "machine": "richest-person-cache",
+    "reason": "Returns the richest living person from a cache that is rescanned only when the game year advances or the cached person is gone; native 0x004fd400 also writes the cached wealth on success, which the C body omits."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c",
+    "verdict": "machine",
+    "machine": "bank-loan-offer-cache",
+    "reason": "Rolls three loan offers from the borrower's wealth, privileges and the lender's cash and rate; for player borrowers it stores them at lender +0x71 and returns the stored ones while any slot is set, topping up the lender's cash in the first game years."
+  }
+]

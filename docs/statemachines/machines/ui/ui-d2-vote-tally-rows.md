@@ -54,9 +54,9 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `row` | input | int | 0 | 0..2 | Row of the vote: 0, 1 or 2. |
-| `n0` | output | int | 0 |  | d2_VoteRow0Count: markers in the row at y 0x20 (label text 0x12d3). |
-| `n1` | output | int | 0 |  | d2_VoteRow1Count: markers in the row at y 0x3e (label text 0x12d4). |
-| `n2` | output | int | 0 |  | d2_VoteRow2Count: markers in the row at y 0x2f (label text 0x12d5). |
+| `n0` | output | int | 0 |  | d2_VoteRow0Count: markers in the row at y 0x20 (label text 0x12d3, English "Remove"). |
+| `n1` | output | int | 0 |  | d2_VoteRow1Count: markers in the row at y 0x3e (label text 0x12d4, English "Do not remove"). |
+| `n2` | output | int | 0 |  | d2_VoteRow2Count: markers in the row at y 0x2f (label text 0x12d5, English "Abstain"). |
 
 ## Sources
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Which row stands for yes, no and abstain depends on texts 0x12d3 to 0x12d5, which were not looked up. Screen order top to bottom is row 0, row 2, row 1.
+- The row labels are the deposition vote texts _ABSETZUNG_ABSTIMMEN_STATUS in Text_X_Abstimmungen.res: row 0 is 0x12d3 Remove (for), row 1 is 0x12d4 Do not remove (against), row 2 is 0x12d5 Abstain. Screen order top to bottom is row 0, row 2, row 1: for, abstain, against.
 - d2_UpdateVoteTallyMarkers is the GOLD build (0x004d8cb0) without the 16 bit truncation of x.

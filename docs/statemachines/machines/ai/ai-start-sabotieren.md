@@ -92,7 +92,7 @@ stateDiagram-v2
 | 17 | Cost within 44% of treasury? | automatic | `treasury * 44 / 100 < cost` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalculateGebaeudeValue` `gm_CalcPersonWealth` `gm_CheckPrivilege` | `ai_StartSabotieren.c:140` |
 | 18 | Cost within 44% of treasury? | automatic |  | Skill roll | This test is passed and the evaluation moves on to the next question. |  | `gm_CalcSkillDuelScore` `gm_RandomFloat01` | `ai_StartSabotieren.c:141` |
 | 19 | Skill roll | automatic | `!roll_ok` | Delegate to sub-method | Request {type 0xe, a 2, b 1, f 0}, request code 0. |  |  | `ai_StartSabotieren.c:149` |
-| 20 | Skill roll | automatic | `!unblocked` | Rejected (returns 0) | Another event or action already affects the target, so sabotage is pointless now. | returns `0` | `he_HasNoActiveEvent04b` `he_HasNoActiveAction0x2e` `he_HasNoActiveAction0x62` `he_HasNoActiveAction0x88` | `ai_StartSabotieren.c:186` |
+| 20 | Skill roll | automatic | `!unblocked` | Rejected (returns 0) | Another event or action already affects the target, so sabotage is pointless now. | returns `0` | `he_HasNoActiveEvent04b` `he_HasNoActiveAction0x2e` `he_HasNoActiveAction0x62` `he_HasNoActiveAction0x88` | `ai_StartSabotieren.c:156` |
 | 21 | Skill roll | automatic |  | Selected (returns 0x17 or sub-method id) | The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}. | `ret = 0x17`<br>returns `0x17` |  | `ai_StartSabotieren.c:170` |
 
 ## Events

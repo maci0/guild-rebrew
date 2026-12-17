@@ -94,6 +94,6 @@ stateDiagram-v2
 - Return value: 0 when the emitter is one-shot (bit 0 of f_d5) and f_20 reached the spawn limit, otherwise 1. A return of 0 ends the whole effect through d3-particle-effect-lifecycle.
 - After the slot loop the call clears bit 0x20 of f_d4 and the burst bit 2 of f_d5 (lines 185 to 190), so a burst request lasts one step.
 - Bit 0x40 of f_d4 gives new particles a random age so a fresh emitter does not start with all particles in phase (line 86). The low five bits of f_d4 select a texture frame from the particle age (line 111).
-- A particle that leaves the position limit box of the emitter is handled at line 156; the exact effect of that branch was not traced.
+- Lines 156 to 165 (RELOC body): only the z axis is limited. When the emitter's positionLimitZ is negative and the particle's drawn z falls below it, or positive and the drawn z rises above it, the drawn z is set to the limit and the particle velocity is multiplied per axis by limitVelocityScaleX/Y/Z (+0xa4 to +0xac). The particle stays alive; its stored position is not changed.
 - GOLDDETL twin at 0x00449630. No GOLD address is listed.
 - This is the stepped callback (settings word 2) of d3-particle-emitter-lifecycle; the directed and drift callbacks are in d3-emitter-particle-life.

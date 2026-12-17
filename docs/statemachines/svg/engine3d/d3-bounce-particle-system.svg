@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 360" width="611" height="360" role="img" aria-labelledby="t d" data-machine="d3-bounce-particle-system" data-body="0 74 611 286">
-<title id="t">Bouncing particle system</title><desc id="d">d3_UpdateParticleSystem drives particles that fly out, bounce off the terrain and fade. The system word at +0x20 carries two bits: bit 0 asks for all dead particles to be respawned, bit 1 reports that the last update found no live particle.</desc>
+<title id="t">Bouncing particle system</title><desc id="d">d3_UpdateParticleSystem drives particles that fly out, bounce off a sphere around the coordinate origin and fade. It is the callback of the building smoke (&quot;Rauch&quot;) and score points (&quot;punkte_nm_2&quot;) effects. The system word at +0x20 carries two bits: bit 0 asks for all dead particles to be respawned, bit 1 reports that the last update found no live particle.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

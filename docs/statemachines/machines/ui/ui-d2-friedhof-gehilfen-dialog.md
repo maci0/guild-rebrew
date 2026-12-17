@@ -95,4 +95,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The script name and argument format are the strings at 0x6a9714 and 0x6a9748, not read here.
+- The script is LOCATIONS\FRIEDHOF\Gehilfen_erschaffen_FRIEDHOF.esc (string 0x6a9714) and its argument is formatted with "sp_%u" (0x6a9748), the new helper's entity id, as read from Europa1400Gold_TL.exe.

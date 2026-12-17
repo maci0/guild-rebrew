@@ -86,5 +86,5 @@ stateDiagram-v2
 - Two sources with the same id whose pans differ by less than 31 are merged into one (0x0041a115).
 - With one source the native code runs the single voice block and then also the loop for count entries, so the voice is acquired twice in that call (fallthrough at 0x0041a1e7).
 - Volume = (base[id] - base[id] * ring * ring / (range[id] * range[id])) * (2000 - height) * 0.0005. Pan = (mean of the probe sines + 1) * 63. Tables: range at 0x677684, base volume at 0x67769c, sample names at 0x6776b8 (25 byte records).
-- Gold has the body at 0x004183d0 with its own addresses (C status SIZE_MISMATCH there as well, not read). GOLDDETL 0x004176d0 not read.
-- Not verified: the float constants (39.37, 0.0005, 63) were taken from the C text.
+- Gold (0x004183d0) and GOLDDETL (0x004176d0) were read natively and follow the GOLDTL instruction sequence with relocated addresses and stack offsets. Gold differs only in the offset of the floor cell table (+0x19e0 instead of +0x7da0, at two places) and one stack cleanup of 0x18 instead of 0x10 bytes after a call.
+- The float constants were re-read from the GOLDTL constant pool and match the C text: ring step 39.37 (double at 0x00662b58, added at 0x0041a0e5), 0.0005 (0x00662a80, at 0x00419b95, 0x00419f74 and 0x0041a045) and 63 (0x00662b60, at 0x00419f8f and 0x0041a05f).

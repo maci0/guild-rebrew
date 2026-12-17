@@ -1,0 +1,111 @@
+{
+  "id": "d3-terrain-surface-type-cache",
+  "title": "Terrain surface type cache",
+  "level": 4,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.",
+  "stateVar": "d3_CachedTerrainMap",
+  "sources": [
+    {
+      "function": "d3sm_GetCellMaterial",
+      "file": "src/Develop/Units/d3/d3sm_GetCellMaterial.c",
+      "module": "GOLDTL",
+      "va": "0x0045a2e0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_GetTerrainSurfaceType",
+      "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
+      "module": "GOLD",
+      "va": "0x0045db30",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "same_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The queried floor pointer equals d3_CachedTerrainMap."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cell's layer byte has bit 0x80 set; the cell reports surface 0 without consulting the table."
+    }
+  ],
+  "events": [
+    {
+      "id": "query",
+      "label": "d3sm_GetCellMaterial(x, y, floor)",
+      "doc": "The supermap build asks for the surface type of a floor cell."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "No table",
+      "doc": "No floor has been queried yet (d3_CachedTerrainMap is 0)."
+    },
+    {
+      "id": "cached",
+      "label": "Table for one floor",
+      "doc": "d3_TerrainLayerSurfaceTypes holds the surface type of each of the eight texture layers of the cached floor."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "query",
+      "guard": "blocked",
+      "returns": "0",
+      "doc": "Cells flagged 0x80 have no surface type.",
+      "src": "d3sm_GetCellMaterial.c:14"
+    },
+    {
+      "from": "empty",
+      "to": "cached",
+      "event": "query",
+      "calls": [
+        "_strupr",
+        "strstr"
+      ],
+      "doc": "Each layer gets type 1, or the index of the first surface name found in its upper-cased texture name; the floor is remembered.",
+      "src": "d3sm_GetCellMaterial.c:17"
+    },
+    {
+      "from": "cached",
+      "to": "cached",
+      "event": "query",
+      "guard": "same_floor",
+      "returns": "layer type",
+      "doc": "The cached table answers directly.",
+      "src": "d3sm_GetCellMaterial.c:32"
+    },
+    {
+      "from": "cached",
+      "to": "cached",
+      "event": "query",
+      "calls": [
+        "_strupr",
+        "strstr"
+      ],
+      "doc": "A different floor was queried, so the table is rebuilt from its texture names and that floor is remembered.",
+      "src": "d3sm_GetCellMaterial.c:30"
+    }
+  ],
+  "notes": [
+    "Nothing resets d3_CachedTerrainMap. When a floor's texture names change in place (season textures) or a new floor is allocated at the address of a freed one, the old table stays in use.",
+    "_strupr upper-cases the floor's stored texture names in place while the table is built.",
+    "GOLD d3_GetTerrainSurfaceType (lines 22 to 35) is the same with the names at floor+0x1a64 instead of 0x7e24."
+  ]
+}

@@ -205,7 +205,7 @@
         "sb_PrepareVoice",
         "d3snd_PlayObjectSound"
       ],
-      "src": "ch_PlayFootstepSound.c:58",
+      "src": "ch_PlayFootstepSound.c:55",
       "doc": "A foot touches down and the sample is chosen by the floor surface under the character."
     },
     {

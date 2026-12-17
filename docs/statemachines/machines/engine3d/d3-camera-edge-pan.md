@@ -90,12 +90,6 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_PanCameraFromInput` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0052b720` | [`d3_PanCameraFromInput.c`](../../../../src/Develop/Units/d3/d3_PanCameraFromInput.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- Read from GOLDTL 0x0052b720 (SIZE_MISMATCH in all three editions). C and native disagree on damping: the native left and right branches jump to 0x0052bcb6 and damp only the forward speed, up and down jump to 0x0052bc48 and damp only the sideways speed. d3_PanCameraFromInput.c:160 and :170 send left and right to the sideways damping instead. The native reading is used.
-
 ## Notes
 
 - The cursor id is reset at 0x0052b742 only when it is 1 to 8, so other cursor shapes survive. The simulator treats every other id as state 0.

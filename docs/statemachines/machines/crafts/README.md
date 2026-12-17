@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-16 machines, 76 states, 235 transitions. 10 of 10 candidates ruled on.
+16 machines, 76 states, 238 transitions. 81 of 81 source files ruled on.
 
 ## Hierarchy
 
@@ -38,7 +38,7 @@ Generated. Do not edit.
 | [Command packet length by command id](command-payload-size.md) | dispatcher | 2 | 6 | 98 | source | ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and the network code call it for every packet they enqueue or send. Most ids have a fixed length; four have a length that depends on the packet contents. |
 | [Crafts overview](crafts-overview.md) | dispatcher | 1 | 7 | 12 | native | Special crafts and places: the laboratory of the alchemist, the graveyard, planting plots and the helpers that live in the same source files. |
 | [Game pause](game-pause-loop.md) | fsm | 3 | 2 | 4 | source | d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends. |
-| [Grave plot tenancy and condition](graveyard-plot-lifecycle.md) | lifecycle | 3 | 2 | 8 | native | A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holder id (+4, -1 for none), a paid-until time (+0xa) and a condition byte (+0xc, 0 to 255). The three slot command handlers in friedhof_logic.c change them: set holder, extend time and update condition. |
+| [Grave plot tenancy and condition](graveyard-plot-lifecycle.md) | lifecycle | 3 | 2 | 11 | native | A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holder id (+4, -1 for none), a paid-until time (+0xa) and a condition byte (+0xc, 0 to 255). The three slot command handlers in friedhof_logic.c change them: set holder, extend time and update condition. |
 | [Grave plot upkeep decision](graveyard-plot-round-update.md) | sequence | 3 | 11 | 17 | native | The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it. |
 | [Graveyard (Friedhof) plot upkeep pass](graveyard-round-update.md) | sequence | 2 | 5 | 10 | native | gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots. |
 | [Graveyard section activation](graveyard-section-flags.md) | flags | 4 | 4 | 12 | source | A graveyard record has four section active bytes (+0x18 to +0x1b) for plot types 0 to 3. gv_ActivateSection opens sections 1 to 3. A plot command is only accepted when gv_CheckSlotActive finds the section of its plot type allocated and active. |

@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-tutorial-ch4-action-filter.json`](../../data/ui/u
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md) / [Tutorial lesson sequencer](ui-d2-tutorial-lesson.md)
 
-Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, start one of a few listed actions there and close the panel. A flag remembers that the action was started.
+Event filter used by three chapter 4 lessons. The player must open the panel of an own building of a given category, buy one of a few listed upgrades there (event 0x2b from the tech tree dialog) and close the panel. A flag remembers that the upgrade was bought.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tutorial-ch4-action-filter)
 
@@ -32,8 +32,8 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 4 Waiting | `4` | initial | Lesson state 4: the panel is closed and no listed action was started. |  |
-| 9 Panel open | `9` | normal | Lesson state 9: the panel is open, prompt and arrow show which action to start. |  |
+| 4 Waiting | `4` | initial | Lesson state 4: the panel is closed and no listed upgrade was bought. |  |
+| 9 Panel open | `9` | normal | Lesson state 9: the panel is open, prompt and arrow show which upgrade to buy. |  |
 | 10 Action started | `10` | normal | Lesson state 10: the player started a listed action, the countdown runs. |  |
 | 11 Lesson finished | `11` | normal | Lesson state 11: the panel was closed after the action was started. |  |
 
@@ -52,15 +52,15 @@ stateDiagram-v2
 | --- | --- | --- |
 | `panel-open` | event 0x10 / 0x11, arg 0 | A building panel opens (event 0x10, or 0x11 in the Msg11 variant, third value 0). |
 | `panel-close` | event 0x10 / 0x11, arg 1 | The building panel closes (third value 1). |
-| `action` | event 0x2b | An action is started on a building; value 3 carries the action id. |
+| `action` | event 0x2b | The player confirmed buying a building upgrade in d2_RunTechTreeDialog (GOLDTL 0x0059adfe, after the yes/no box); value 1 is the building and value 3 the Objekt id of the upgrade. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `own_building` | input | bool | 1 |  | The event's building has the wanted category (2 or 0x12) and belongs to the local player. |
-| `action_ok` | input | bool | 1 |  | The started action id (event value 3) is in the lesson's list: 5, 2, 0xd, 8 (Cat02), 0xc, 0x1df (Cat12 Msg10) or 0x78, 0x79, 0x7a (Cat12 Msg11). |
-| `started` | internal | bool | 0 |  | d2_TutorialState[0xe]: 1 once the player started a listed action. |
+| `action_ok` | input | bool | 1 |  | The bought upgrade (event value 3, an Objekt id) is in the lesson's list: 5 Chimney, 2 Stinging Nettles, 0xd Lawn, 8 Portal (Cat02); 0xc Wall, 0x1df Shutters (Cat12 Msg10); or 0x78 Water Tub, 0x79 Apron, 0x7a Tongs (Cat12 Msg11). |
+| `started` | internal | bool | 0 |  | d2_TutorialState[0xe]: 1 once the player bought a listed upgrade. |
 | `ret` | output | int | 3 |  | 1 for a handled panel event, 3 otherwise. The action event leaves 3. |
 
 ## Sources
@@ -75,4 +75,4 @@ stateDiagram-v2
 
 - The three files differ only in building category, panel event id and action id list.
 - A panel-open event after the action was started keeps the resume state and only refreshes state[0] and the timer.
-- Building categories 2 and 0x12 and the action ids are prototype table values; their names were not looked up.
+- Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_wohnsitz_kaufen.c:118 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs.

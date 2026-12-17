@@ -1,0 +1,125 @@
+{
+  "id": "ui-d2-texture-surface-refcount",
+  "title": "Shared texture surface reference count",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Shape banks for hardware drawing pack their frames into texture surfaces that several shape nodes can share. d2_AppendShapeNode raises the +0x48 count of every surface a node uses when the node joins a bank; d2_ReleaseSurfaceGroup lowers it and releases the surface, its bytes and its slot in the global totals when no node uses it any more.",
+  "stateVar": "surface->refs (+0x48)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_AppendShapeNode.c",
+      "function": "d2_AppendShapeNode",
+      "module": "GOLDTL",
+      "va": "0x0047ac20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_ReleaseSurfaceGroup.c",
+      "function": "d2_ReleaseSurfaceGroup",
+      "module": "GOLDTL",
+      "va": "0x0047ac60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "refs",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of shape nodes that use the surface."
+    },
+    {
+      "name": "surfaces",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "d2_TextureSurfaceCount: texture surfaces alive. d2_BuildShapeBank counts a surface when it creates it."
+    }
+  ],
+  "events": [
+    {
+      "id": "append",
+      "label": "d2_AppendShapeNode(node, bank)",
+      "doc": "A shape node that uses this surface is added to a shape bank."
+    },
+    {
+      "id": "release",
+      "label": "d2_ReleaseSurfaceGroup(node)",
+      "doc": "A shape node is freed together with its surface list."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "0 created",
+      "value": "0",
+      "doc": "d2_BuildShapeBank has made the surface and counted its bytes, but no node of a bank holds it yet."
+    },
+    {
+      "id": "shared",
+      "label": "> 0 in use",
+      "doc": "One or more shape nodes draw from the surface."
+    },
+    {
+      "id": "released",
+      "label": "released",
+      "kind": "final",
+      "doc": "The surface was released and its bytes taken off d2_TextureMemoryBytes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "shared",
+      "event": "append",
+      "actions": [
+        "refs++"
+      ],
+      "src": "d2_AppendShapeNode.c:28",
+      "doc": "The first node using the surface joins a bank."
+    },
+    {
+      "from": "shared",
+      "to": "shared",
+      "event": "append",
+      "actions": [
+        "refs++"
+      ],
+      "src": "d2_AppendShapeNode.c:28",
+      "doc": "Another node shares the surface."
+    },
+    {
+      "from": "shared",
+      "to": "shared",
+      "event": "release",
+      "guard": "refs > 1",
+      "actions": [
+        "refs--"
+      ],
+      "src": "d2_ReleaseSurfaceGroup.c:30",
+      "doc": "One of several nodes goes away; the surface stays."
+    },
+    {
+      "from": "shared",
+      "to": "released",
+      "event": "release",
+      "guard": "refs <= 1",
+      "actions": [
+        "refs--",
+        "surfaces--"
+      ],
+      "calls": [
+        "d2_ReleaseSurface"
+      ],
+      "src": "d2_ReleaseSurfaceGroup.c:31",
+      "doc": "The last node goes away, so the texture surface is released and taken off the memory and surface totals."
+    }
+  ],
+  "notes": [
+    "d2_BuildShapeBank (SIZE_MISMATCH) creates the surfaces and raises d2_TextureSurfaceCount and d2_TextureMemoryBytes; it was not read for this machine."
+  ]
+}

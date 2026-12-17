@@ -64,12 +64,12 @@
     {
       "id": "wait-role",
       "label": "Wait for role",
-      "doc": "The loading screen shows text 7352 with the player count while the client waits for the server's start command."
+      "doc": "The loading screen shows text 7352 \"Waiting for the other players to connect...\" while the client waits for the server's start command."
     },
     {
       "id": "upload",
       "label": "Upload server save",
-      "doc": "Host only. Status text 7348. The file Gamedata/network/<name>.SRV is sent to the server."
+      "doc": "Host only. Status text 7348 \"Sending town data...\". The file Gamedata/network/<name>.SRV is sent to the server."
     },
     {
       "id": "wait-go",
@@ -84,7 +84,7 @@
     {
       "id": "sync",
       "label": "Sync and local data",
-      "doc": "All clients meet at a sync point. Then status text 7351 is shown and the local data is built."
+      "doc": "All clients meet at a sync point. Then status text 7351 \"Initialising local data...\" is shown and the local data is built."
     },
     {
       "id": "started",

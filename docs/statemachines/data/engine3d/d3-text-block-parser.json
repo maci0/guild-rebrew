@@ -201,7 +201,7 @@
   ],
   "notes": [
     "The skip loop does not test for the end of the file: a null line is dereferenced at d3_ParseTextBlock.c:57. A truncated file inside an unknown block therefore crashes instead of ending the parse.",
-    "d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection and is assumed to be the block end handler of the text mesh table. No table that references it was found in the files of this part, so that role is not verified.",
+    "d3_FinalizeMeshSection (0x0044d550) has the same body as d3_FinalizeBinMeshSection. It is the *DONE* handler (entry 1) of the 7 entry text mesh table at 0x0067b370 (*INIT* with no handler, *DONE*, TIME_INDEX, NUM_VERTICES and the others), which the MESH keyword entry at 0x0067b3f4 names as its sub table. The parser calls it when the MESH block's closing brace is read.",
     "d3_ParseTextBlock has only a GOLDTL address."
   ]
 }

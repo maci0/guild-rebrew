@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1123 576" width="1123" height="576" role="img" aria-labelledby="t d" data-machine="action-zigeuner-event-dispatch" data-body="0 74 1123 502">
-<title id="t">Zigeuner effect dispatch (he_DispatchZigeunerEvent)</title><desc id="d">Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly.</desc>
+<title id="t">Zigeuner effect dispatch (he_DispatchZigeunerEvent)</title><desc id="d">Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc &quot;You have been cursed!&quot; to the target, or 0x41dd &quot;A curse falls back on you! The spirits are enraged because you cannot pay the tribute ...&quot; when actor and target are the same (he_ChargeOrCurseZigeuner.c:40 passes the payer as both).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

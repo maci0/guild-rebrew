@@ -84,7 +84,7 @@ stateDiagram-v2
 | 9 | Still standing? | automatic |  | Choose an action | Both still stand and the next round begins. |  | `cut_RunTurnRound` | `0x004e0d20` |
 | 10 | Choose an action | chosen |  | Actions play out | Both have chosen. | `round++` | `cut_PlayDuelIntroMove` | `0x004e0d4e` |
 | 11 | Actions play out | step |  | Still standing? | The smoke clears. If both managed only to taunt or dodge, the doctor comments on it. |  |  | `0x004e0dc4` |
-| 12 | Result | step |  | Consequences | The wounded are treated. |  | `gm_ApplyEntityHealthDelta` | `0x004e10f1` |
+| 12 | Result | step |  | Consequences | The duel doctor treats the wounds of a fighter who did not cheat and refuses to treat a cheater. |  | `gm_ApplyEntityHealthDelta` | `0x004e10f1` |
 | 13 | Consequences | automatic | `loser != 0 && loser_office && is_host` | Leaving the field | The loser has to give up his office and all players read about it. | `office_lost = 1` | `amt_SendOfficeCommand` `he_PostEntityMessage` | `0x004e1192` |
 | 14 | Consequences | automatic |  | Leaving the field | There is nothing more to lose. |  |  | `0x004e123b` |
 | 15 | Leaving the field | step |  | Over | The quarrel is settled. The relation between both improves by 15 points each way. |  | `cm_RequestCopyEntityData` `cut_FadeToBlack` `cut_CleanupCutscene` | `0x004e127f` |
@@ -124,6 +124,7 @@ stateDiagram-v2
 
 - [Action of one duellist](cut-duel-move.md): Plays the action one duellist chose for the round. A taunt that works spoils the aim of the opponent, a dodge that works softens the next hit.
 - [Duel nobody watches](cut-duel-office-loss.md): Works out a duel without showing it. The one who is better with the pistol wins, and the loser gives up his office.
+- [Duel shuffled index pool](gm-cyclic-shuffled-index.md): A table of shuffled indices with a draw cursor. The duel cutscene fills the pool with 10 shuffled values; each draw reads the entry at the cursor modulo the pool size, reduces it modulo the caller's range and advances the cursor, so the duel's random choices (moves, shots) cycle through the shuffled order.
 
 ## Findings
 
@@ -135,4 +136,4 @@ Native code differs from the recovered C source here.
 
 - Computer duellists cheat in one of five cases. In later rounds they shoot in about half of the cases, taunt in about a third and dodge otherwise (cut_SelectDuellResponse.c:11 to 27).
 - The early shot of a cheater can already end the duel. The flag for a finished duel is cleared after the paces (0x004e0d04), so the first round is still played in that case.
-- That the health added after the duel stands for medical treatment is inferred from the value (points * 5) and from the fact that cheaters do not get it; the texts 0x111e to 0x1121 were not read.
+- Mechanics of the health added after the duel, checked in native code (0x004e0f38 to 0x004e0f5e, factor 5.0 at 0x664e78): each hit in cut_ResolveDuelShot (RELOC) adds its damage percentage n (15 to 44, or 5 to 19 with reduced damage) to a byte counter per fighter and takes max health * n / 100 at once through gm_ApplyEntityHealthDelta. After the duel a fighter who did not cheat gets 5 * (counter & 0xff) back through gm_ApplyEntityHealthDelta and text 0x111e; a fighter who cheated gets text 0x1120 or 0x1121 and nothing. The refund is the doctor's treatment, read from the game's text data (Text_J_Duell): 0x111e "The doctor heals some of the wounds", 0x111f the doctor finds no injuries, 0x1120 the doctor refuses to treat the wounds because of cheating, 0x1121 a cheater who is not injured.

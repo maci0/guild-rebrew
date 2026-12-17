@@ -218,7 +218,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_HasActiveSpecialObject(entity, 0x290) is nonzero. Only some handlers test it."
+      "doc": "gm_HasActiveSpecialObject(entity, 0x290) is nonzero: the entity holds an active Crystal Ball (object 0x290). Only some handlers test it."
     },
     {
       "name": "cond",
@@ -269,169 +269,169 @@
     },
     {
       "id": "op-00",
-      "label": "0x00 gm_HandleMsg00DebitWealth",
+      "label": "0x00 Tax refund",
       "value": "0x00",
       "doc": "A windfall: the entity gains 1 to 3 percent of its wealth."
     },
     {
       "id": "op-01",
-      "label": "0x01 gm_HandleMsg01DebitWealth",
+      "label": "0x01 Speculation gain",
       "value": "0x01",
       "doc": "A money gain that holders of office 0x0e never get."
     },
     {
       "id": "op-02",
-      "label": "0x02 gm_HandleMsg02PayOfficeHolder",
+      "label": "0x02 Bribe from an office applicant",
       "value": "0x02",
-      "doc": "An office holder is paid by a higher official of the same office group."
+      "doc": "An applicant for an office (the rank 3 holder of the entity's office group) gives the entity money and asks for its vote."
     },
     {
       "id": "op-03",
-      "label": "0x03 gm_HandleMsg03DebitWealth",
+      "label": "0x03 Card game win",
       "value": "0x03",
       "doc": "A second money gain that holders of office 0x0e never get."
     },
     {
       "id": "op-04",
-      "label": "0x04 gm_HandleMsg04DebitWealth",
+      "label": "0x04 Church tithe refund",
       "value": "0x04",
       "doc": "A money gain for every occupation group except group 7."
     },
     {
       "id": "op-09",
-      "label": "0x09 gm_HandleDebitPercentMsg",
+      "label": "0x09 Customs duty refund",
       "value": "0x09",
       "doc": "A windfall of 2 to 4 percent of the entity's wealth."
     },
     {
       "id": "op-0a",
-      "label": "0x0a gm_HandleMsg0aGrantBonus",
+      "label": "0x0a Smuggling profit",
       "value": "0x0a",
       "doc": "A small bonus of 1.25 or 2.5 percent of the entity's wealth."
     },
     {
       "id": "op-0b",
-      "label": "0x0b gm_HandleMsg0bGrantBonus",
+      "label": "0x0b Antique shards sold",
       "value": "0x0b",
       "doc": "A small bonus of a few 120ths of the entity's wealth."
     },
     {
       "id": "op-0c",
-      "label": "0x0c gm_HandleEntityMsg0c",
+      "label": "0x0c Back-tax demand",
       "value": "0x0c",
       "doc": "A loss of 1 to 3 percent of wealth that holders of office 0x0e never suffer."
     },
     {
       "id": "op-0d",
-      "label": "0x0d gm_HandleMsg0dGrantBonus",
+      "label": "0x0d Mining speculation loss",
       "value": "0x0d",
       "doc": "A money loss."
     },
     {
       "id": "op-0e",
-      "label": "0x0e gm_HandleMsg0eGrantBonus",
+      "label": "0x0e Pickpocket steals money",
       "value": "0x0e",
       "doc": "A loss of 1 or 2 percent of wealth."
     },
     {
       "id": "op-11",
-      "label": "0x11 gm_HandleMsg11GrantBonus",
+      "label": "0x11 Fine for smutty songs",
       "value": "0x11",
       "doc": "A loss of 1 to 3 percent of wealth in a story that involves another person."
     },
     {
       "id": "op-14",
-      "label": "0x14 gm_HandleMsg14FineEntity",
+      "label": "0x14 Estates in Atlantis",
       "value": "0x14",
-      "doc": "A fine of 1 to 3 percent of wealth."
+      "doc": "A travelling salesman sells the entity estates in Atlantis: it loses 1 to 3 percent of its wealth for 2 to 16 hectares."
     },
     {
       "id": "op-15",
-      "label": "0x15 gm_HandleMsg15BoostFavor",
+      "label": "0x15 Attack prevented",
       "value": "0x15",
       "doc": "A random person comes to like the entity more."
     },
     {
       "id": "op-16",
-      "label": "0x16 gm_HandleMsg16BoostFavor",
+      "label": "0x16 Advice on loose trousers",
       "value": "0x16",
       "doc": "Someone already friendly comes to like the entity more."
     },
     {
       "id": "op-17",
-      "label": "0x17 gm_HandleEntityMsg17",
+      "label": "0x17 Rescue from footpads",
       "value": "0x17",
       "doc": "Someone already friendly comes to like the entity more, by a wider random amount."
     },
     {
       "id": "op-18",
-      "label": "0x18 gm_HandleEntityMsg18",
+      "label": "0x18 Orphanage donation",
       "value": "0x18",
-      "doc": "The entity spends money and wins favor with the owners of all category 7 buildings. The name of that building category was not resolved."
+      "doc": "The entity donates to the orphanage and wins the favor of the clergy, the owners of all class 7 buildings (Church, Abbey, Cathedral)."
     },
     {
       "id": "op-19",
-      "label": "0x19 gm_HandleMsg19GrantBonusAndFavor",
+      "label": "0x19 Fraternity exhibition",
       "value": "0x19",
       "doc": "A person of imperial rank spends money and wins favor with everyone of the same occupation group."
     },
     {
       "id": "op-1a",
-      "label": "0x1a gm_HandleMsg1aDropFavor",
+      "label": "0x1a Remark on clothes",
       "value": "0x1a",
       "doc": "A random person comes to like the entity less."
     },
     {
       "id": "op-1b",
-      "label": "0x1b gm_HandleMsg1bDropFavor",
+      "label": "0x1b Cat's tail",
       "value": "0x1b",
       "doc": "A random person comes to like the entity much less."
     },
     {
       "id": "op-05",
-      "label": "0x05 gm_ApplyEntityPercentDebit",
+      "label": "0x05 Inheritance",
       "value": "0x05",
-      "doc": "A windfall: the entity gains 2 to 5 percent of its wealth."
+      "doc": "An inheritance from a distant relative: the entity gains 2 to 5 percent of its wealth."
     },
     {
       "id": "op-06",
-      "label": "0x06 gm_HandleEntityMsg06",
+      "label": "0x06 Purse from a stranger",
       "value": "0x06",
       "doc": "A windfall: the entity gains 1 to 3 percent of its wealth."
     },
     {
       "id": "op-07",
-      "label": "0x07 gm_ApplyType16PercentDebit",
+      "label": "0x07 Purse dropped by a drunkard",
       "value": "0x07",
-      "doc": "A windfall tied to a building of category 0x16: the entity gains 2 to 6 percent of its wealth."
+      "doc": "A drunkard at the market drops a purse; it needs a tavern (class 0x16: Tavern, Public House, Inn) in town. The entity gains 2 to 6 percent of its wealth."
     },
     {
       "id": "op-08",
-      "label": "0x08 gm_HandleEntityMsg08",
+      "label": "0x08 Purse found in the street",
       "value": "0x08",
       "doc": "A windfall: the entity gains 1 to 3 percent of its wealth, 2 to 4 percent in GOLD."
     },
     {
       "id": "op-0f",
-      "label": "0x0f gm_ApplyEntityPercentCredit",
+      "label": "0x0f Church tithe arrears",
       "value": "0x0f",
       "doc": "A loss that spares one group of occupations: the entity loses 1 to 4 percent of its wealth."
     },
     {
       "id": "op-10",
-      "label": "0x10 gm_ApplyOfficePercentCredit",
+      "label": "0x10 Charitable donation",
       "value": "0x10",
       "doc": "A loss that only hits office holders: the entity loses 1 to 4 percent of its wealth."
     },
     {
       "id": "op-12",
-      "label": "0x12 gm_ApplyWealthPercentCredit",
+      "label": "0x12 Dowry for a relative",
       "value": "0x12",
       "doc": "A small loss: the entity loses 1 or 2 percent of its wealth."
     },
     {
       "id": "op-13",
-      "label": "0x13 gm_ApplyWealthPercentDebit",
+      "label": "0x13 Education of poor children",
       "value": "0x13",
       "doc": "A small loss with another text than event 0x12: the entity loses 1 or 2 percent of its wealth."
     },
@@ -533,14 +533,14 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity receives a random percentage of its wealth (source -1). The entity is told by a message.",
+      "doc": "The event happens. The entity receives (rand(3) + 2) percent of its wealth, 2 to 4 percent, from nowhere (source -1). The entity is told by a message.",
       "src": "gm_HandleMsg01DebitWealth.c:37"
     },
     {
       "from": "route",
       "to": "op-02",
       "guard": "op == 0x02",
-      "doc": "Event 0x02 is handled by gm_HandleMsg02PayOfficeHolder. An office holder is paid by a higher official of the same office group.",
+      "doc": "Event 0x02 is handled by gm_HandleMsg02PayOfficeHolder. An applicant for an office (the rank 3 holder of the entity's office group) gives the entity money and asks for its vote.",
       "src": "0x006811c0"
     },
     {
@@ -621,7 +621,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity receives a random percentage of its wealth (source -1). The entity is told by a message.",
+      "doc": "The event happens. The entity receives (rand(3) + 1) percent of its wealth, 1 to 3 percent, from nowhere (source -1); the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
       "src": "gm_HandleMsg03DebitWealth.c:36"
     },
     {
@@ -664,7 +664,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity receives a random percentage of its wealth (source -1). The entity is told by a message.",
+      "doc": "The event happens. The entity receives (rand(4) + 1) percent of its wealth, 1 to 4 percent, from nowhere (source -1). The entity is told by a message.",
       "src": "gm_HandleMsg04DebitWealth.c:33"
     },
     {
@@ -800,7 +800,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleEntityMsg0c.c:33"
     },
     {
@@ -843,7 +843,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg0dGrantBonus.c:29"
     },
     {
@@ -857,7 +857,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses a random percentage of its wealth (destination -1). The entity is told by a message.",
+      "doc": "The event happens. The entity loses (rand(3) + 2) percent of its wealth, 2 to 4 percent (destination -1). The entity is told by a message.",
       "src": "gm_HandleMsg0dGrantBonus.c:36"
     },
     {
@@ -886,7 +886,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg0eGrantBonus.c:31"
     },
     {
@@ -929,7 +929,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg11GrantBonus.c:53"
     },
     {
@@ -961,7 +961,7 @@
       "from": "route",
       "to": "op-14",
       "guard": "op == 0x14",
-      "doc": "Event 0x14 is handled by gm_HandleMsg14FineEntity. A fine of 1 to 3 percent of wealth.",
+      "doc": "Event 0x14 is handled by gm_HandleMsg14FineEntity. A travelling salesman sells the entity estates in Atlantis: it loses 1 to 3 percent of its wealth for 2 to 16 hectares.",
       "src": "0x00681208"
     },
     {
@@ -983,7 +983,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg14FineEntity.c:31"
     },
     {
@@ -997,7 +997,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets a number rand(15) + 2. The entity is told by a message.",
+      "doc": "The event happens. The entity loses (rand(3) + 1) percent of its wealth. The text also gets rand(15) + 2, the hectares bought. The entity is told by a message.",
       "src": "gm_HandleMsg14FineEntity.c:36"
     },
     {
@@ -1133,7 +1133,7 @@
       "from": "route",
       "to": "op-18",
       "guard": "op == 0x18",
-      "doc": "Event 0x18 is handled by gm_HandleEntityMsg18. The entity spends money and wins favor with the owners of all category 7 buildings. The name of that building category was not resolved.",
+      "doc": "Event 0x18 is handled by gm_HandleEntityMsg18. The entity donates to the orphanage and wins the favor of the clergy, the owners of all class 7 buildings (Church, Abbey, Cathedral).",
       "src": "0x00681218"
     },
     {
@@ -1155,7 +1155,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleEntityMsg18.c:45"
     },
     {
@@ -1166,7 +1166,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when at least one building of category 7 has an owner.",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when at least one church (class 7: Church, Abbey, Cathedral) has an owner.",
       "src": "gm_HandleEntityMsg18.c:61"
     },
     {
@@ -1181,7 +1181,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "returns": "0",
-      "doc": "The event happens. Favor with each distinct owner of a category 7 building rises by rand(4) * 2 + 6, and the entity pays (rand(4) + 2) percent of its wealth. The entity is told by a message.",
+      "doc": "The event happens. Favor with each distinct owner of a church (class 7) rises by rand(4) * 2 + 6, and the entity pays (rand(4) + 2) percent of its wealth. The entity is told by a message.",
       "src": "gm_HandleEntityMsg18.c:75"
     },
     {
@@ -1221,7 +1221,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg19GrantBonusAndFavor.c:47"
     },
     {
@@ -1236,7 +1236,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "returns": "0",
-      "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays a random percentage of its wealth. The entity is told by a message.",
+      "doc": "The event happens. Favor with every AI person of the same occupation group rises by rand(8) + 1, and the entity pays (rand(4) + 1) percent of its wealth, 1 to 4 percent; the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
       "src": "gm_HandleMsg19GrantBonusAndFavor.c:57"
     },
     {
@@ -1265,7 +1265,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg1aDropFavor.c:39"
     },
     {
@@ -1319,7 +1319,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. The in-game name of object 0x290 was not resolved.",
+      "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
       "src": "gm_HandleMsg1bDropFavor.c:33"
     },
     {
@@ -1351,7 +1351,7 @@
       "from": "route",
       "to": "op-05",
       "guard": "op == 0x05",
-      "doc": "Event 0x05 is handled by gm_ApplyEntityPercentDebit. A windfall: the entity gains 2 to 5 percent of its wealth.",
+      "doc": "Event 0x05 is handled by gm_ApplyEntityPercentDebit. An inheritance from a distant relative: the entity gains 2 to 5 percent of its wealth.",
       "src": "0x006811cc"
     },
     {
@@ -1376,7 +1376,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a random number from 3 to 8 whose meaning is in the text that was not read.",
+      "doc": "The event happens. The entity receives (rand(4) + 2) percent of its own wealth from nowhere (source -1). The message also names a number from 3 to 8, the degree of kinship of the relative (\"%i time removed\").",
       "src": "gm_ApplyEntityPercentDebit.c:37"
     },
     {
@@ -1415,7 +1415,7 @@
       "from": "route",
       "to": "op-07",
       "guard": "op == 0x07",
-      "doc": "Event 0x07 is handled by gm_ApplyType16PercentDebit. A windfall tied to a building of category 0x16: the entity gains 2 to 6 percent of its wealth.",
+      "doc": "Event 0x07 is handled by gm_ApplyType16PercentDebit. A drunkard at the market drops a purse; it needs a tavern (class 0x16: Tavern, Public House, Inn) in town. The entity gains 2 to 6 percent of its wealth.",
       "src": "0x006811d4"
     },
     {
@@ -1437,7 +1437,7 @@
         "ret = 0x400"
       ],
       "returns": "0x400",
-      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the town has a building of category 0x16 (search filter 5).",
+      "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the town has a tavern (class 0x16: Tavern, Public House, Inn; search filter 5).",
       "src": "gm_ApplyType16PercentDebit.c:54"
     },
     {
@@ -1451,7 +1451,7 @@
         "he_PostEntityMessage"
       ],
       "returns": "0",
-      "doc": "The event happens. One of up to 12 buildings of category 0x16 is looked up at random and its result is not used. The entity receives (rand(5) + 2) percent of its own wealth from nowhere (source -1) and is told by a message.",
+      "doc": "The event happens. One of up to 12 taverns (class 0x16) is looked up at random and its result is not used. The entity receives (rand(5) + 2) percent of its own wealth from nowhere (source -1) and is told by a message.",
       "src": "gm_ApplyType16PercentDebit.c:63"
     },
     {
@@ -1698,10 +1698,9 @@
   ],
   "notes": [
     "Routing transitions cite the slot of the handler table at GoldTL 0x006811b8. The handler bodies are byte matched (RELOC or EXACT) in GoldTL.",
-    "All handlers format their text with id request.f4 + 0x12e7. The message kind is 0x603 unless a transition names another. The texts were not read, so the story of each event is inferred from its effect and its handler name.",
+    "All handlers format their text with id request.f4 + 0x12e7, where f4 is the event number. The message kind is 0x603 unless a transition names another. The event names in the state labels were read from the game's text data (keys _ZF_PERS_*, 0x12e7 + event number).",
     "cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. Only handlers that take money or favor from the entity test the protective object 0x290, which supports this reading.",
     "Where a handler has several decline tests they are folded into cond; the transition cites the first one.",
-    "Building categories 1 and 2 are read as workshops because their residents are treated as workers. The category names were not resolved.",
-    "Percentages given as a random percentage use a double constant or a local whose value was not resolved."
+    "Building categories come from gm_GetBuildingTypeCategory (spiel.c:3352), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt)."
   ]
 }

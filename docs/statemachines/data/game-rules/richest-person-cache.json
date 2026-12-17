@@ -1,0 +1,158 @@
+{
+  "id": "richest-person-cache",
+  "title": "Richest person cache",
+  "level": 4,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_FindRichestEntity keeps the richest living person in a cached record pointer with the year it was computed and that person's wealth. It rescans all 768 entity slots only when the year has advanced or the cached person is gone, so the turn start, the sermon collection and the chain statistics all see the same person within one year.",
+  "stateVar": "RICHEST_CACHE (GOLDTL 0x773d5c)",
+  "sources": [
+    {
+      "function": "gm_FindRichestEntity",
+      "file": "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c",
+      "module": "GOLDTL",
+      "va": "0x004fd400",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cache_year",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "RICHEST_CACHE_YEAR (GOLDTL 0x69643c): the game year (gm_GameTime first field) of the last scan."
+    },
+    {
+      "name": "cache_value",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "RICHEST_CACHE_VALUE (GOLDTL 0x696440): wealth of the cached person from gm_CalcPersonWealth, or 0xc80 when the last scan found nobody."
+    },
+    {
+      "name": "year",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Current game year, the first field of gm_GameTime."
+    },
+    {
+      "name": "cached_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cached record still holds a live slot (id not 0xffff) and its byte +8 is nonzero."
+    },
+    {
+      "name": "best_wealth",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Highest gm_CalcPersonWealth value found by the scan."
+    },
+    {
+      "name": "candidate_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The scan found a used slot with kind byte below 10 and byte +8 above 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "query",
+      "label": "gm_FindRichestEntity(&id, &value)",
+      "doc": "Called at the start of a player turn (gm_BeginPlayerTurn.c:266), by the sermon collection (gm_ApplyPredigtCollection.c:42), by gm_RefreshEntityChainStats and by spiel_client_004ac.c."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "No cached person",
+      "value": "0",
+      "doc": "Nobody is cached: at game start, or after a scan that found no living person."
+    },
+    {
+      "id": "cached",
+      "label": "Richest person cached",
+      "value": "record pointer",
+      "doc": "The cache points at the entity record of the richest living person found in the scan of cache_year."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "cached",
+      "event": "query",
+      "guard": "candidate_found",
+      "actions": [
+        "cache_year = year",
+        "cache_value = best_wealth"
+      ],
+      "calls": [
+        "gm_CalcPersonWealth"
+      ],
+      "returns": "1",
+      "doc": "A scan over all persons picks the one with the highest wealth; the caller gets that person and the wealth.",
+      "src": "0x004fd431"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "query",
+      "guard": "!candidate_found",
+      "actions": [
+        "cache_year = year",
+        "cache_value = 0xc80"
+      ],
+      "returns": "0",
+      "doc": "No living person qualifies: the caller gets id -1 and the fallback wealth 0xc80.",
+      "src": "0x004fd4ba"
+    },
+    {
+      "from": "cached",
+      "to": "cached",
+      "event": "query",
+      "guard": "cache_year >= year && cached_valid",
+      "returns": "1",
+      "doc": "Within the same year the cached person and wealth are returned without a new scan, even if fortunes have changed.",
+      "src": "0x004fd498"
+    },
+    {
+      "from": "cached",
+      "to": "cached",
+      "event": "query",
+      "guard": "(cache_year < year || !cached_valid) && candidate_found",
+      "actions": [
+        "cache_year = year",
+        "cache_value = best_wealth"
+      ],
+      "calls": [
+        "gm_CalcPersonWealth"
+      ],
+      "returns": "1",
+      "doc": "A new year, or the death or removal of the cached person, forces a rescan.",
+      "src": "0x004fd41b"
+    },
+    {
+      "from": "cached",
+      "to": "empty",
+      "event": "query",
+      "guard": "(cache_year < year || !cached_valid) && !candidate_found",
+      "actions": [
+        "cache_year = year",
+        "cache_value = 0xc80"
+      ],
+      "returns": "0",
+      "doc": "The rescan finds nobody, so the cache is cleared.",
+      "src": "0x004fd4ba"
+    }
+  ],
+  "notes": [
+    "The cache globals are written only by this function in the C sources; nothing resets them when a new game or save is loaded, so a fresh game can reuse the previous game's cached pointer until the year check or the validity check fails.",
+    "GOLD and GOLDDETL use the same code with their own addresses (RICHEST_* defines in the file)."
+  ]
+}
