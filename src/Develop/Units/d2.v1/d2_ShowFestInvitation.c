@@ -301,7 +301,7 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 						localized_label_id = io_AppendText((char*) (0x176b), party.text);
 						party_summary_item_id = d2_GetWindowListItem(form_or_guest_id, 2, localized_label_id);
 						if (record_or_guest_selection == 4) {
-							d2_SetElementEnabled(action_record_or_list_value, 0);
+							d2_SetElementEnabled(party_summary_item_id, 0);
 						}
 						d2_SetForm(form_or_guest_id, 3);
 						io_AppendText(str_dollar_C);
