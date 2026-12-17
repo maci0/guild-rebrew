@@ -835,7 +835,7 @@ chk2:
 		}
 	}
 	prev = *(int*) (st + 8);
-	if (*(int*) (st + 0xc) >= *(int*) (sfr2 + prev * 0x58)) {
+	if (*(int*) (st + 0xc) < *(int*) (sfr2 + prev * 0x58)) {
 		return 1;
 	}
 	if (*(unsigned char*) (st + 0x2d) & 2) {
