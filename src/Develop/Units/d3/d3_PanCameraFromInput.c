@@ -157,7 +157,7 @@ int d3_PanCameraFromInput(void)
 			d3_CameraPanVelX = d3_CameraPanVelX - step;
 		}
 		d2_CursorStateId = 4;
-		goto xdamp;
+		goto ydamp;
 	}
 	if (pos == d2_MouseRightBoundary || io_RightKeyDown) {
 		if (d3_CameraPanVelX == 0.0f) {
@@ -167,7 +167,7 @@ int d3_PanCameraFromInput(void)
 			d3_CameraPanVelX = d3_CameraPanVelX + step;
 		}
 		d2_CursorStateId = 3;
-		goto xdamp;
+		goto ydamp;
 	}
 	if (typ == d2_MouseBottomBoundary || io_DownKeyDown) {
 		if (d3_CameraPanVelY == 0.0f) {
@@ -189,7 +189,6 @@ int d3_PanCameraFromInput(void)
 		skipx = 1;
 		d2_CursorStateId = 2;
 	}
-xdamp:
 	if (d3_CameraPanVelX > 0.0f) {
 		d3_CameraPanVelX = d3_CameraPanVelX - step;
 		if (d3_CameraPanVelX < 0.0f) {
@@ -205,6 +204,7 @@ xdamp:
 	if (skipx) {
 		goto done;
 	}
+ydamp:
 	if (d3_CameraPanVelY > 0.0f) {
 		d3_CameraPanVelY = d3_CameraPanVelY - step;
 		if (d3_CameraPanVelY < 0.0f) {
