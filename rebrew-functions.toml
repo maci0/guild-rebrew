@@ -921463,10 +921463,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c"
 symbol = "_gm_ParsePlagueCommand"
 name = "gm_ParsePlagueCommand"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T11:58:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "49/187 (obj 182/187). Clamp v=10 block must sit after ret with near jg (target 0x4b1dc1); MSVC6 /O2 keeps it inline short-jump. Store scheduling: p1 into ecx not eax, push &buf before -1/2 stores. Flag sweep (/O1 /Ox /G5 /G6 /GB) all worse or equal; GA 100+150 gens no gain."
+blocker = "native emits the v>10 clamp arm (v=10) out of line after the return; reordered if/else and rebrew-sr unblock (854 compiles) keep it inline"
 similarity = 95.833333
 
 ["GOLDTL.0x004b1d10".verification]
@@ -923147,10 +923147,10 @@ file = "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c"
 symbol = "_d2_FinishHistoryMissionDialog"
 name = "d2_FinishHistoryMissionDialog"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T13:14:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T11:58:27+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Diff: 87/139 exact; single invalid relocation binding wall plus epilogue stack-adjust divergence (add esp,0x7c); sizes 398/394."
+blocker = "r==0 arm wait-loop entry test jumps to last epilogue copy (rel32) instead of the 0xff arm's copy; returns, 15-gen GA and rebrew-sr unblock (639 compiles) do not move it"
 similarity = 100.0
 
 ["GOLDTL.0x004b62e0".verification]
