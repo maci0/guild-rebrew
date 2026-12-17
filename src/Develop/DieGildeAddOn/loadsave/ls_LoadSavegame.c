@@ -35,7 +35,7 @@ extern char g_75e640[];
 
 void* vfs_Tfopen(char* path, char* mode, void* root);
 void gm_KillAllSpieler(void);
-void ch_DestroyAllCharacters(void);
+void ch_ClearCharacters(void);
 void d3_ClearAllSceneContexts(void);
 int ls_LoadSavegameHeader(void* stream, char* dest);
 int CloseVfsStream(void* stream);
@@ -51,7 +51,7 @@ unsigned int gm_RebuildLoadedReferences(void);
 int ls_LoadCrimeRecords(void* f);
 int ls_LoadGameMatrices(void* x);
 unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
-int fcn_0051fbb0(void* stream_ctx);
+int ls_ReloadAvatarStatesWrapper(void* stream_ctx);
 int ls_LoadActionsAndEvents(void* S);
 int ls_LoadCutscenes(void* fp);
 int ls_LoadHistoryState(void* file);
@@ -84,7 +84,7 @@ int ls_LoadSavegame(char* savegamePath)
 		return 0;
 	}
 	gm_KillAllSpieler();
-	ch_DestroyAllCharacters();
+	ch_ClearCharacters();
 	g_6f1bf8 = 0;
 	g_6f1bfc = 0;
 	g_6f1c00 = 0;
@@ -178,7 +178,7 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_623658 >= 0x1002a && fcn_0051fbb0(stream) == 0) {
+	if (g_623658 >= 0x1002a && ls_ReloadAvatarStatesWrapper(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}

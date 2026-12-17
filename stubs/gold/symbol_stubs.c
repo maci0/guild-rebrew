@@ -2112,7 +2112,6 @@ int gm_SeasonTable[1] = {0};
 char gm_SeasonalMarketTables[1] = {0};
 signed char gm_SelectedMissionIndex = 0;
 char gm_SimCityStatsRecord[1] = {0};
-char gm_SlotTableKindView[1] = {0};
 char gm_SmallEntityTable[1] = {0};
 int gm_SnowProbability = 0;
 int gm_SyncGameTime = 0;
@@ -2120,6 +2119,7 @@ float gm_TargetCityPopulation = 0;
 int gm_TargetPersonFilter = 0;
 const int gm_TargetPersonTypeMask = 0;
 int gm_TaskProgressCounter = 0;
+const char gm_TitleWealthThresholds[1] = {0};
 const int gm_TortureMultipliers[7] = {0};
 char gm_TownRegionTable[1] = {0};
 char gm_TownTable[1] = {0};
@@ -3356,6 +3356,7 @@ char s_68b3f8[1] = "";
 char s_68b7ac[1] = "";
 char s_68be7c[1] = "";
 char s_68be9c[1] = "";
+char s_6903e8[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
 char s_699784[1] = "";
@@ -3676,6 +3677,9 @@ int __cdecl gm_CanBuildBuildingType(int k, int id)
 {
 	return 0;
 }
+
+/* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
+char gm_SlotTableKindView[3072] = {0};
 
 void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
 {
@@ -5433,11 +5437,6 @@ void __cdecl fcn_004fb890(int* a)
 }
 
 int __cdecl fcn_005135c0(int arg1, int arg2)
-{
-	return 0;
-}
-
-int __cdecl fcn_0051fbb0(void* stream_ctx)
 {
 	return 0;
 }

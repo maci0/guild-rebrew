@@ -1908,7 +1908,6 @@ int g_7f4c06 = 0;
 int g_7f4c08 = 0;
 int g_7f4c0a = 0;
 short g_7f4c0c = 0;
-char g_7f4ca2[1] = {0};
 char g_7f4cf4[1] = {0};
 char g_7f4e06[1] = {0};
 char g_7f4e09[1] = {0};
@@ -2221,7 +2220,7 @@ int gm_SeasonTable[1] = {0};
 char gm_SeasonalMarketTables[1] = {0};
 int gm_ShapeBankIndex = 0;
 char gm_SimCityStatsRecord[1] = {0};
-int gm_SlotTableKindView[768] = {0};
+char gm_SlotTableKindView[1] = {0};
 char gm_SmallEntityTable[1] = {0};
 int gm_SnowProbability = 0;
 int gm_SyncGameTime = 0;
@@ -3232,7 +3231,7 @@ char str_d3l_LightList[1] = {0};
 char str_d3snd_Init[1] = {0};
 char str_d3sndw_Init[1] = {0};
 char str_d3t_RainDropList[17] = {0};
-char str_d3t_SnowFlakeList[1] = {0};
+char str_d3t_SnowFlakeList[18] = {0};
 char str_d3t_SnowInfo[1] = {0};
 char str_d8_vesa[8] = {0};
 char str_dieb_MANN2[11] = {0};
@@ -4124,10 +4123,6 @@ void __cdecl amt_UpdateEntityLinks(int a, int b)
 {
 }
 
-void __cdecl ch_DestroyAllCharacters(void)
-{
-}
-
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
 {
 }
@@ -4252,22 +4247,12 @@ int __cdecl fcn_005135c0(int arg1, int arg2)
 	return 0;
 }
 
-int __cdecl fcn_0051fbb0(void* stream_ctx)
-{
-	return 0;
-}
-
 void __cdecl fill_window(void* s)
 {
 }
 
 void __cdecl flush_pending(int strm)
 {
-}
-
-int __cdecl gm_CheckWealthRankMilestone(int a)
-{
-	return 0;
 }
 
 void __cdecl gm_ClearMissionJobs(void)

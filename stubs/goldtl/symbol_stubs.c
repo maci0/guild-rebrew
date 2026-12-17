@@ -4418,10 +4418,6 @@ void __cdecl amt_UpdateEntityLinks(int a, int b)
 {
 }
 
-void __cdecl ch_DestroyAllCharacters(void)
-{
-}
-
 int __cdecl d2_InitScreenControls(int a, char* b)
 {
 	return 0;
@@ -4445,19 +4441,9 @@ int __cdecl fcn_005135c0(int arg1, int arg2)
 	return 0;
 }
 
-int __cdecl fcn_0051fbb0(void* stream_ctx)
-{
-	return 0;
-}
-
 void* __cdecl gfx_CreateSurface(void* a, int b)
 {
 	return (void*) 0;
-}
-
-int __cdecl gm_CheckWealthRankMilestone(int a)
-{
-	return 0;
 }
 
 void __cdecl he_RunFreieArbeit(char* a)

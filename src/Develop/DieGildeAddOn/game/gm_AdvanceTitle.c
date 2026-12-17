@@ -6,6 +6,9 @@
 extern char g_85a0a2[];
 extern char gm_TitleWealthThresholds[];
 extern char gm_SlotTableKindView[];
+#ifdef REBREW_GOLD
+extern unsigned char gm_PlayerCount;
+#endif
 #include "Develop/client_types.h"
 
 #include <string.h>

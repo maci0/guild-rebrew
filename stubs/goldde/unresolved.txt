@@ -8,7 +8,7 @@ d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_count
 plt_SetPlantMapSlot.c.obj : error LNK2001: unresolved external symbol _plt_NextPlantSlotId
 d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
-ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
+ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _nt_ClientSocket
 ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
@@ -182,7 +182,7 @@ aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
 d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_RoleCountsByLevel
-main_RundenBeginn.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
+d2_RunOfficeListDialog.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
 aemter.c.obj : error LNK2001: unresolved external symbol _str_amt_calc_zuenfte_could_not_find_a_free_place
 d2_ShowHauntingDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
@@ -316,8 +316,6 @@ ai_InitContextAndGoodsLists.c.obj : error LNK2001: unresolved external symbol _g
 ai_InitContextAndGoodsLists.c.obj : error LNK2001: unresolved external symbol _ai_TurnCarryAccumulator
 ai_InitContextAndGoodsLists.c.obj : error LNK2001: unresolved external symbol _ai_NextTurnEntityIndex
 ai_InitContextAndGoodsLists.c.obj : error LNK2001: unresolved external symbol _ai_LastTurnTimestamp
-ai_IsEntityTurnActive.c.obj : error LNK2001: unresolved external symbol _main_PlayerTurnIndex
-ai_IsEntityTurnActive.c.obj : error LNK2001: unresolved external symbol _nt_LocalShardIndex
 ai_IsMethodActive.c.obj : error LNK2001: unresolved external symbol _ai_ActiveMethodStack
 ai_IsMethodActive.c.obj : error LNK2001: unresolved external symbol _ai_ActiveMethodCount
 ai_LoadHistoricalDfn.c.obj : error LNK2001: unresolved external symbol _str_hmt_CreateBinaryFile
@@ -406,7 +404,7 @@ ai_StartBestechung.c.obj : error LNK2001: unresolved external symbol _dbl_10
 ai_StartBuergermeister.c.obj : error LNK2001: unresolved external symbol _flt_1_2_2
 ai_StartBuergermeister.c.obj : error LNK2001: unresolved external symbol _flt_0_4
 ai_StartBuergermeister.c.obj : error LNK2001: unresolved external symbol _dbl_2_0
-ai_StartKreditNehmen.c.obj : error LNK2001: unresolved external symbol _g_662a94
+ai_StartKreditNehmen.c.obj : error LNK2001: unresolved external symbol _flt_neg_1_0
 ai_StartMeisterProduction.c.obj : error LNK2001: unresolved external symbol _ai_MeisterDebugProdRecords
 ai_StartMeisterProduction.c.obj : error LNK2001: unresolved external symbol _ai_TrackedMeisterGoodsPlans
 ai_StartUseObjectMilitary.c.obj : error LNK2001: unresolved external symbol _g_7f4e0c
@@ -615,7 +613,6 @@ ls_CaptureSavePreview.c.obj : error LNK2001: unresolved external symbol _d2_View
 main_CreateGameWindowAndDevice.c.obj : error LNK2001: unresolved external symbol _d2_ScreenHeight
 ls_LoadCutscenes.c.obj : error LNK2001: unresolved external symbol _cut_Cutscenes
 cut_GetRandSeed.c.obj : error LNK2001: unresolved external symbol _cut_RandomSeed
-cut_HandleDuellOfficeLoss.c.obj : error LNK2001: unresolved external symbol _g_7f4ca2
 cut_InitCombatActionWeights.c.obj : error LNK2001: unresolved external symbol _cut_CombatActionWeights
 cut_InitShufflePool.c.obj : error LNK2001: unresolved external symbol _cut_ShufflePoolPos
 cut_InitShufflePool.c.obj : error LNK2001: unresolved external symbol _cut_ShufflePoolLimit
@@ -882,6 +879,7 @@ gm_AdvanceTitle.c.obj : error LNK2001: unresolved external symbol _s_6903e8
 gm_AdvanceTitle.c.obj : error LNK2001: unresolved external symbol _gm_TitleWealthThresholds
 gm_AgeAndUpdateEntity.c.obj : error LNK2001: unresolved external symbol _str_NACHRICHTEN_DOMIZIL_05
 gm_AgeAndUpdateEntity.c.obj : error LNK2001: unresolved external symbol _flt_0_0125
+gm_AgeAndUpdateEntity.c.obj : error LNK2001: unresolved external symbol _g_662a94
 gm_AllocAmbientAnimalSlot.c.obj : error LNK2001: unresolved external symbol _gm_ActiveAmbientAnimalCount
 gm_AllocAmbientAnimalSlot.c.obj : error LNK2001: unresolved external symbol _gm_AmbientAnimals
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_CurrentHumanFamilyCount
@@ -1025,7 +1023,9 @@ gm_InitWeatherWave.c.obj : error LNK2001: unresolved external symbol _gm_Weather
 gm_IsActionAllowedForEntity.c.obj : error LNK2001: unresolved external symbol _gm_ActionClassMaskHi
 gm_IsActionAllowedForEntity.c.obj : error LNK2001: unresolved external symbol _gm_ActionClassMaskLo
 gm_IsDiceStageValid.c.obj : error LNK2001: unresolved external symbol _gm_ValidDiceStages
+gm_IsEntityHomeInLocalShard.c.obj : error LNK2001: unresolved external symbol _nt_LocalShardIndex
 gm_IsGebaeudeOpen.c.obj : error LNK2001: unresolved external symbol _g_14ad474
+gm_IsNpcEntityState.c.obj : error LNK2001: unresolved external symbol _main_PlayerTurnIndex
 gm_LiquidateEntityAssets.c.obj : error LNK2001: unresolved external symbol _s_6999a8
 gm_LookupTortureRecord.c.obj : error LNK2001: unresolved external symbol _gm_TortureMultipliers
 gm_LookupWeaponSpec.c.obj : error LNK2001: unresolved external symbol _gm_WeaponSpecs
@@ -1150,7 +1150,6 @@ gm_TickStampedItems.c.obj : error LNK2001: unresolved external symbol _g_770ae0
 gm_TickStampedItems.c.obj : error LNK2001: unresolved external symbol _g_6f25b8
 d2_ShowNewCartDialog.c.obj : error LNK2001: unresolved external symbol _main_GetLanguage
 gm_TryAutoUpgradeBuildingSlots.c.obj : error LNK2001: unresolved external symbol _str_AI_Slots
-gm_UpdateAllBuildingLevels.c.obj : error LNK2001: unresolved external symbol _gm_CheckWealthRankMilestone
 gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_AmbientAnimalRetireCursor
 gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_AmbientAnimalSpawnTick
 gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _d3_GfxDetails
@@ -1869,7 +1868,6 @@ ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_76f9bc
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _fcn_005135c0
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_633738
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_f31140
-ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _fcn_0051fbb0
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_6f1b88
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_6f23fc
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_76f9b8
@@ -1890,7 +1888,6 @@ ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_76f920
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_6f1c00
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_6f1bfc
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_6f1bf8
-ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _ch_DestroyAllCharacters
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_5f1084
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_6333fc
 ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_77658c
@@ -3082,7 +3079,6 @@ d2_UpdateHoverTooltip.c.obj : error LNK2001: unresolved external symbol _g_14a53
 d2_UpdateHudVisibility.c.obj : error LNK2001: unresolved external symbol _d2_HudVisibleFlag
 d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _dbl_two_pi
 d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _flt_neg_twelfth_pi
-d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _flt_neg_1_0
 d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _flt_inv_90_0
 d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _flt_inv_120_0
 d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _d2_KanoneShiftSpeedKey

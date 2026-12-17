@@ -2477,3 +2477,11 @@ impl = ""
 
 [specials.gm_AppliedWeatherHour]
 impl = ""
+
+# gm_AdvanceTitle.c declares gm_SlotTableKindView as char[]; keep the
+# 768-int capacity the previous Gold placeholder had. Not a recovered allocation.
+[specials.gm_SlotTableKindView]
+impl = """
+/* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
+char gm_SlotTableKindView[3072] = {0};
+"""

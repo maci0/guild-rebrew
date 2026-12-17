@@ -618,7 +618,6 @@ void ch_ClearCharacters(void);
 void ch_ClearSceneActionFinishCallbacks(int key);
 int ch_CountCharacters(int contextIndexArg, int includeTypeOne);
 extern unsigned char ch_DefaultMirrorFlag;
-void ch_DestroyAllCharacters(void);
 void ch_EnsureCharacterMeshes(char* character);
 int ch_FindNearbyCharacters(char* self, char** out, float range);
 void ch_FinishAni(char* obj);
