@@ -192,7 +192,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 		return r;
 	}
 	if (r != 0) {
-		if ((r == 2 ? (short) gm_RandomMod(r) : skill_is_eligible[second_best_skill_index]) == 0) {
+		if ((r == 2 ? (short) gm_RandomMod(r) : skill_is_eligible[idx1]) == 0) {
 			idx1 = second_best_skill_index;
 		}
 		if (obj[2] == 3) {
