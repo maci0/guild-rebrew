@@ -739,6 +739,7 @@ next_request:
 			v.m.ids[cnt] = id;
 			v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 			cnt++;
+			sent = 1;
 			v.s1.vals[i] -= tmp;
 			v.s2.ids[j] = id;
 			if (v.s1.vals[i] == 0) {
@@ -805,6 +806,7 @@ next_request:
 				v.m.ids[cnt] = id;
 				v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 				cnt++;
+				sent = 1;
 				v.s3.vals[i] -= tmp;
 				v.s2.ids[j] = id;
 				if (v.s3.vals[i] == 0) {
@@ -855,6 +857,7 @@ next_request:
 				v.m.ids[cnt] = t->object_id;
 				v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 				cnt++;
+				sent = 1;
 				t->sell_quantity -= tmp;
 				v.s2.ids[j] = t->object_id;
 				if (t->sell_quantity == 0) {
@@ -922,6 +925,7 @@ next_request:
 				v.m.ids[cnt] = pr->object_id;
 				v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 				cnt++;
+				sent = 1;
 				pr->sell_quantity -= tmp;
 				v.s2.ids[j] = pr->object_id;
 				if (pr->sell_quantity == 0) {
@@ -933,7 +937,6 @@ next_request:
 
 	/* 0x0f60-0x136f: leftover producer stock becomes a request */
 	cnt = 0;
-	sent = 0;
 	n = 0;
 	for (i = 0, pr = (Prod*) PRODUCER_TABLE_BASE; n < 3; i++, pr++) {
 		if (i >= ai_ResourceCount) {
