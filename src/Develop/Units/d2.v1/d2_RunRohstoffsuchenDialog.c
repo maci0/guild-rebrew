@@ -87,18 +87,21 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	ids[2] = sel;
 	storage = gm_QueryEntities(*(unsigned int*) (gebaeude + 0x5d), n, 6, 0, 0x2a);
 	ents = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *gebaeude];
-	if ((unsigned char) ((char) (((BUILDING_PROTOTYPE*) ents)->level)) >= n) {
-		n = 3;
-	}
 	if (((char) (((BUILDING_PROTOTYPE*) ents)->category)) == 0x1f) {
 		ids[0] = 0x293;
 		ids[1] = 0x294;
-		ids[2] = 0x295;
+		if ((unsigned char) ((char) (((BUILDING_PROTOTYPE*) ents)->level)) >= n) {
+			ids[2] = 0x295;
+			n = 3;
+		}
 	}
 	else {
 		ids[0] = 0x225;
 		ids[1] = 0x226;
-		ids[2] = sel;
+		if ((unsigned char) ((char) (((BUILDING_PROTOTYPE*) ents)->level)) >= 2) {
+			ids[2] = sel;
+			n = 3;
+		}
 	}
 	if (d2_CheckOwnerBlocked((int) gebaeude)) {
 		return;
@@ -106,7 +109,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	for (i = 0; i < 3; i++) {
 		counts[i] = 0;
 	}
-	h = he_StartHandlungSearch(n, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
+	h = he_StartHandlungSearch(2, 0, 0x8c, 3, *(unsigned int*) (gebaeude + 1));
 	if (h) {
 		do {
 			unsigned int action = *(unsigned short*) (h + 0xac);
