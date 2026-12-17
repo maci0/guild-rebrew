@@ -19,6 +19,6 @@ typedef struct GM_LAW_ENTRY {
 } GM_LAW_ENTRY;
 
 int gm_FindLawByKindAndSub(char* obj, int sub, GM_LAW_ENTRY* out);
-int gm_SetLawValue(unsigned short* entity, unsigned char lawId, int value);
+int gm_SetLawValue(unsigned short* entity, int lawId, int value);
 
 #endif
