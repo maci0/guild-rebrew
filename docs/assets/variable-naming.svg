@@ -25,7 +25,7 @@
 <text x="522" y="225" font-size="15" fill="#0f7a42" text-anchor="end">11,313</text>
 <text x="675" y="225" font-size="15" fill="#a67600" text-anchor="end">289</text>
 <rect x="40" y="234" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="234" width="619.18" height="10" fill="#0f7a42"/>
-<rect x="659.18" y="234" width="15.82" height="10" fill="#a67600"/>
+<rect x="40.00" y="234" width="619.17" height="10" fill="#0f7a42"/>
+<rect x="659.17" y="234" width="15.83" height="10" fill="#a67600"/>
 </g>
 </svg>
