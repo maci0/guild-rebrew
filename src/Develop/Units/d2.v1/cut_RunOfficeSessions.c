@@ -637,8 +637,8 @@ void cut_RunOfficeSessions(char* event)
 								if (s70) {
 									s24 = amt_SendOfficeCommand(
 										*(unsigned char*) (s00 - 4),
-										0,
 										(unsigned char*) s70,
+										0,
 										1,
 										0xff
 									);
@@ -838,8 +838,8 @@ void cut_RunOfficeSessions(char* event)
 								*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 								s5C = amt_SendOfficeCommand(
 									*(unsigned char*) (s00 - 8),
-									0,
 									(unsigned char*) blkA.sel[0],
+									0,
 									numSel,
 									0xff
 								);
@@ -868,8 +868,8 @@ void cut_RunOfficeSessions(char* event)
 								*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 								s70 = amt_SendOfficeCommand(
 									*(unsigned char*) (s00 - 8),
-									0,
 									(unsigned char*) s58,
+									0,
 									1,
 									0xff
 								);
@@ -961,8 +961,8 @@ void cut_RunOfficeSessions(char* event)
 											*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 											s78 = amt_SendOfficeCommand(
 												*(unsigned char*) (s00 - 8),
-												0,
 												(unsigned char*) blkA.sel[s6C],
+												0,
 												1,
 												0xff
 											);
@@ -1001,8 +1001,8 @@ void cut_RunOfficeSessions(char* event)
 											*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 											s78 = amt_SendOfficeCommand(
 												*(unsigned char*) (s00 - 8),
-												0,
 												(unsigned char*) blkA.sel[s6C],
+												0,
 												1,
 												0xff
 											);
