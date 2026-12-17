@@ -202,7 +202,7 @@ void he_RunDailyRoutine(char* action)
 				q = gm_FindNextFilteredEntity();
 			} while (q != 0);
 		}
-		for (found = 0, idx = 0, p = (char*) (DAILY_7F4E24 + 0x18); (int) p < DAILY_85A224 + 0x18;
+		for (found = 0, idx = 0, p = (char*) (DAILY_7F4E24 - 0x18); (int) p < DAILY_85A224 - 0x18;
 			 p += 0x21c, idx += 1) {
 			if ((p[-7] != 0 || p[-8] != 0) && *(int*) (p + 0x18) != 0 && *(int*) p != 0 &&
 				(kind = *(unsigned char*) (lpGebaeudePROT + (unsigned char) **(char**) p * 0x24d)) != 4 &&
