@@ -517,6 +517,7 @@ void* d2_ResourceFile = 0;
 char d2_ResourceFilePath[1] = {0};
 int d2_ResourceOffset = 0;
 signed char d2_ResourceResolutionTier = 0;
+int d2_RleSpriteDataOffset = 0;
 int d2_RoundSummaryPendingFlag = 0;
 int d2_RoutingCategoryLabels[1] = {0};
 char d2_RunMsgBoxActiveLock = 0;

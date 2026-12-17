@@ -651044,37 +651044,37 @@ measured_at = "2026-10-23T09:43:41+00:00"
 ["GOLDTL.0x005e0090"]
 size = 161
 updated_by = "test"
-updated_at = "2026-12-07T01:03:21+00:00"
+updated_at = "2026-12-17T19:46:52+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
-status = "EXACT"
+status = "SIZE_MISMATCH"
 blocker = "Save-slot writer, 161-byte reference (compiled 157, 67/161 matched). Body: name = data+9; dispatch by strcmpi against QUICKSAVE (idx 1) and AUTOSAVE (idx 0), else idx = kind; a merged re-check strcmpi(name, idx==1?QUICKSAVE:AUTOSAVE) rejects mismatches and idx == -1 returns -1; entry = table + idx*0x220, reject when entry+8 != -1, store the kind byte at entry+0, copy 0x210 bytes from data to entry+0x10, return idx. Residual: the reference merges the two re-check strcmpi calls into one shared call site (three calls total) while the candidate materialises the ternary string into eax for the first branch (mov eax,imm32; push eax instead of push imm32); the reference sets ebx=-1 then returns it on the reject path (or ebx,-1; mov eax,ebx) while the candidate returns a constant -1 (or eax,-1); the reference loads arg1 into ecx for the table math, candidate into edx; and the reference moves the return value into eax after popping edi in the copy tail, candidate before the rep movsd. Also the row still sits inside the declared external_ranges 0x5e0000-0x64ffff, so later retire/cleanup passes treat it as D3DX8 library code; moving the range start to 0x5e0131 would keep this game row outside the band."
 blocker_delta = 4
-similarity = 100.0
+similarity = 87.769784
 
 ["GOLDTL.0x005e0090".verification]
-source_hash = "a77defdc54f683360e7e47f28482db4d79a180eda2e96dffe54c76648debcf21"
+source_hash = "96836a5479f3ea44d90a13fffcb18618b7f46b69755023dc4c18575f2d5ac9eb"
 reference_hash = "bb970430537edf72f7f4ae9c346713632fa07fdd49dabb1347ab2662f20c77b1"
 reference_size = "161"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e0090"
 context_hash = ""
 defines = "(none)"
-input_hash = "4f23b882b32acb13c6e15e737390b0649c49feda2fad6c4aeff0f61bdfef19fe"
-aligned_pairs = 65
+input_hash = "427045bffa0e418e70f87112c873e2f007bd7608afcd63fabc10e5335f093cf8"
+aligned_pairs = 61
 target_instructions = 65
-candidate_instructions = 65
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-12T00:55:30+00:00"
+candidate_instructions = 74
+hunks = 4
+similarity = 87.769784
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T20:19:06+00:00"
 
 [["GOLDTL.0x005e0090".binding_history]]
 action = "retire"
@@ -651164,6 +651164,12 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-12-07T01:03:21.839642+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005e0090".status_history]]
+old_status = "EXACT"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T19:46:52.171693+00:00"
 updated_by = "test"
 ["GOLDTL.0x00509120"]
 size = 161
@@ -658796,38 +658802,44 @@ file = "src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c"
 symbol = "_gfx_UnpackPixelRgb"
 name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "EXACT"
+updated_by = "test"
+updated_at = "2026-12-17T19:53:04+00:00"
+status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 100.0
+similarity = 31.0559
 
 ["GOLDTL.0x0041bb70".verification]
-source_hash = "0ea75c3ddfa9e720a82e19783ffb9fe7f1d8e7976e8e13df0e9492b3ee593654"
+source_hash = "fd25ac72e24136fbaa6d1173d80a2e9b9f15dff206f6f5b8150e648f12767d60"
 reference_hash = "be6fcdac51532a62ed02139b4ef48be10954de9f045f64071131e53bb65c5b70"
 reference_size = "317"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x41bb70"
 context_hash = ""
 defines = "(none)"
-input_hash = "bbd209bd2e28ddd1207111ffa7f3e63321dc3b42651401c8c2d24508db0a85ed"
-aligned_pairs = 108
+input_hash = "40b6b8f5c9d8ddc31a10e234fabed2b456f9a917e68f99b2f06690d83342b565"
+aligned_pairs = 25
 target_instructions = 108
-candidate_instructions = 108
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-12T00:55:22+00:00"
+candidate_instructions = 53
+hunks = 11
+similarity = 31.0559
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T20:19:35+00:00"
 
 [["GOLDTL.0x0041bb70".status_history]]
 old_status = "STUB"
 new_status = "EXACT"
 changed_at = "2026-10-23T19:43:58.248998+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0041bb70".status_history]]
+old_status = "EXACT"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T19:53:04.494731+00:00"
 updated_by = "test"
 ["GOLDTL.0x005b1ce0"]
 size = 306
@@ -673589,33 +673601,33 @@ file = "src/Develop/Units/d2.v1/d2_BlitRleSprite.c"
 symbol = "_d2_BlitRleSprite"
 name = "d2_BlitRleSprite"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-status = "EXACT"
+updated_by = "test"
+updated_at = "2026-12-17T19:52:34+00:00"
+status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 100.0
+similarity = 18.666666
 
 ["GOLDTL.0x0047a320".verification]
-source_hash = "d7e0261a564a6565458824026b45f58e2664fc73b1e09ed3e08a29068eeefe1c"
+source_hash = "0646ebd84f105a8f5f360e3ab632068767190909f377edb52972e7bf275a201e"
 reference_hash = "20f2d98eb4ea733f298e2caa496824f206edfae9ff07744e561c2a67916e7d30"
 reference_size = "586"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47a320"
 context_hash = ""
 defines = "(none)"
-input_hash = "96108741fc195aa35045348d95f949d7b55f403c55b5d5b8d1abea0f2da2bafb"
-aligned_pairs = 207
+input_hash = "46b21bc289c44b71bec9d1cf7b356472c2df7aede0e0481ecf2bbbc6648beb9c"
+aligned_pairs = 28
 target_instructions = 207
-candidate_instructions = 207
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-12T00:55:24+00:00"
+candidate_instructions = 93
+hunks = 23
+similarity = 18.666666
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T20:19:26+00:00"
 
 [["GOLDTL.0x0047a320".status_history]]
 old_status = "STUB"
@@ -673627,6 +673639,12 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "EXACT"
 changed_at = "2026-10-23T19:48:52.850630+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0047a320".status_history]]
+old_status = "EXACT"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T19:52:34.322066+00:00"
 updated_by = "test"
 ["GOLDTL.0x00468e40"]
 size = 590
@@ -748261,35 +748279,35 @@ updated_by = "test"
 ["GOLD.0x005d3b50"]
 size = 161
 updated_by = "test"
-updated_at = "2026-12-07T01:03:35+00:00"
+updated_at = "2026-12-17T19:46:56+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 100.0
+status = "SIZE_MISMATCH"
+similarity = 87.769784
 
 ["GOLD.0x005d3b50".verification]
-source_hash = "a77defdc54f683360e7e47f28482db4d79a180eda2e96dffe54c76648debcf21"
+source_hash = "96836a5479f3ea44d90a13fffcb18618b7f46b69755023dc4c18575f2d5ac9eb"
 reference_hash = "122393d6774163e964d5002d0d27821cecc104001de63e01d625cbbd82074aee"
 reference_size = "161"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+compiler_hash = "e8a154fa1cb300cdda0aaf16c52cb4694b68949ba83082da480e6b786280822d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d3b50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e73dd71f948700a2813ddfcd6b8731996e9250205b92f15e43078fca9d423a03"
-aligned_pairs = 65
+input_hash = "c319bd4840acb0c8ca10e320dc6f39b20ce4099cab347f0edc90878141975120"
+aligned_pairs = 61
 target_instructions = 65
-candidate_instructions = 65
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:33+00:00"
+candidate_instructions = 74
+hunks = 4
+similarity = 87.769784
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T20:19:11+00:00"
 
 [["GOLD.0x005d3b50".binding_history]]
 action = "retire"
@@ -748373,6 +748391,12 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-07T01:03:35.529199+00:00"
+updated_by = "test"
+
+[["GOLD.0x005d3b50".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T19:46:56.443229+00:00"
 updated_by = "test"
 ["GOLD.0x00574270"]
 size = 173
@@ -890639,10 +890663,6 @@ evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/A
 source_hash = "5d9599ef5fc873ed96b8ba531c8badb033514d10697d4912b9062753d5c2908a"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
-[source.definitions."src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c".gfx_UnpackPixelRgb.GOLDTL]
-source_hash = "151089ee155fc237f6e862adb6a5e6a115081f9ad996f78ab9d858858627e7d0"
-evidence = "0x60 PUSHAD/PUSHAW at 0x41bb96 and 0x41bbb5 with full register save/restore around 16-bit and/shr mask operations; MSVC 6 does not emit PUSHAD, so the original source used an asm statement. Reconstructed as a normal C function with one inline __asm block (PUSHA/POPA opcodes via _emit 0x66/0x60/0x61, callee-saved saves via _emit because naming registers changes the compiler prologue). EXACT 317/317, reloc 0. The later formatting change leaves the reviewed instruction block intact. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed."
-
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
 source_hash = "b32314e1c040e70d9cf84b6ca865b47ca0a5b6fe8cb6c6bf68b4dffa80ed832b"
 evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. Reviewed 2026-12-16 at 0x4242e4 and 0x424389. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x4242e4 and 0x424389 after scoping the C operands to each branch. Both counts use EBP+8. The destinations use EBP-4 and EBP-8 respectively. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
@@ -890837,10 +890857,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "00fee5d0f0b2748083347b5f2cce11b8ed477197c60b8685b84aef4dda34a30b"
 evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x0045cac0) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4691f8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
-[source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLDTL]
-source_hash = "2e925fef1b14de0e09c921f2f0ead2cf216d9cebc15ab3560daa027ea00c853f"
-evidence = "Manual register bank (push edi/esi/eax/ebx/edx/ecx/ebp with duplicated edi/esi saves), shared mid-body epilogue at 0x47a55e, rep movsd run copy and and 0x3def / 0x3defbdef mask merges; 0x60 PUSHAD-family and 16-bit masks are not compiler-emitted for this routine. Reconstructed as a normal C function with an inline __asm block over 0x47a326..0x47a564; absolute scratch/mask operands emitted as native bytes. EXACT 586/586, reloc 0."
-
 [source.definitions."src/Develop/Units/net/nt_ListenForServerAnnouncements.c".nt_ListenForServerAnnouncements.GOLD]
 source_hash = "3bb0656426b2d91ee837686949cf9d6f97f927a778d629aaccc2de9ce0739fd9"
 evidence = "Inference: very likely original inline assembly in native GOLD parent fcn_00402370 at 0x401ea0; complete 26-byte fill cores at 0x401ee2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across native contexts, with operand homing directly checked in both client building-table instances. This family inference is independent of failed C searches; compiler controls and archive exclusions only corroborate it. Goal108 independently checks these 1 cores and rejects a one-byte slide at each. The existing source block is preserved; helper names and original macro spelling/authorship are not recovered. This receipt supplies no full-function byte verdict, raw-link placement, provider or storage-owner proof. Evidence: .scratch/goal108-assembly-provenance/warning-core-checks.json and native-cores.json; docs/assembly-audit.md and docs/msvc6-allocator.md. Goal110: rename only the reserved assembly operand identifier out to hosts; all non-CodeView sections and relocation records are identical in both selected client compile contexts. The later formatting change leaves the reviewed instruction block intact."
@@ -890852,10 +890868,6 @@ evidence = "Inference: very likely original inline assembly in TL parent fcn_004
 [source.definitions."src/Develop/Units/net/nt_ListenForServerAnnouncements.c".nt_ListenForServerAnnouncements.GOLDDETL]
 source_hash = "3bb0656426b2d91ee837686949cf9d6f97f927a778d629aaccc2de9ce0739fd9"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in TL parent fcn_00402370 at 0x402370; complete 26-byte fill core at 0x4023b2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across the native family; operand homing is separately checked in both client building-table instances. This likelihood inference is independent of failed C searches. The core rejects a one-byte slide. Goal110 only renames the reserved asm operand out to hosts; complete non-CodeView sections and relocation records are identical in both client contexts. Original macro spelling and authorship remain unknown. This is no whole-function verdict, linked placement or storage/provider proof. Evidence: .scratch/goal110-full-runs/hosts-native-tl.json, warning-batch/result.json; docs/assembly-audit.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c".ls_AssignSavegameSlot.GOLDTL]
-source_hash = "7ec25f16141a7e8d787121bd0d328764b0d733f0806d1750abb2bff39736a5d1"
-evidence = "Whole-function naked assembly: the reference extent is an ABI shape MSVC 6 C mode cannot express; bytes transcribed instruction for instruction. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3/d3_CloneTexture.c".d3_CloneTexture.GOLD]
 source_hash = "b7466798a9c5cba4a19b0113cf090e307b4e717f05ce4369f08748bb484a78e1"
@@ -1038764,32 +1038776,32 @@ name = "ls_AssignSavegameSlot"
 kind = "FUNCTION"
 symbol = "_ls_AssignSavegameSlot"
 size = 161
-status = "NEAR_MATCHING"
-similarity = 100.0
+status = "SIZE_MISMATCH"
+similarity = 87.769784
 updated_by = "test"
-updated_at = "2026-12-07T01:03:47+00:00"
+updated_at = "2026-12-17T19:47:00+00:00"
 
 ["GOLDDETL.0x005c15f0".verification]
-source_hash = "a77defdc54f683360e7e47f28482db4d79a180eda2e96dffe54c76648debcf21"
+source_hash = "96836a5479f3ea44d90a13fffcb18618b7f46b69755023dc4c18575f2d5ac9eb"
 reference_hash = "0e988a80cff3efc8a2f09a29a213893c54832aae992f7b6eb2946e82933f3691"
 reference_size = "161"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5c15f0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b1ba35ffdc0616344486d4439a2729f25a7d1baf59b2c06bafc7649a6842d658"
-aligned_pairs = 65
+input_hash = "5876ffa1b4128ba95f53fa94af4b4b97a1f2c5056720e6206b130c487ef8f90d"
+aligned_pairs = 61
 target_instructions = 65
-candidate_instructions = 65
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:41+00:00"
+candidate_instructions = 74
+hunks = 4
+similarity = 87.769784
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T20:19:16+00:00"
 
 [["GOLDDETL.0x005c15f0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -1038807,6 +1038819,12 @@ updated_by = "test"
 old_status = "RELOC"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-07T01:03:47.929978+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x005c15f0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T19:47:00.054376+00:00"
 updated_by = "test"
 ["GOLDDETL.0x005c5470"]
 file = "src/Develop/DieGildeAddOn/loadsave/ls_CanSaveGame.c"
@@ -1093722,37 +1093740,43 @@ kind = "FUNCTION"
 symbol = "_gfx_UnpackPixelRgb"
 size = 317
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-status = "EXACT"
-similarity = 100.0
+status = "SIZE_MISMATCH"
+similarity = 31.0559
 updated_by = "test"
-updated_at = "2026-11-30T01:12:59+00:00"
+updated_at = "2026-12-17T19:53:09+00:00"
 
 ["GOLDDETL.0x00419810".verification]
-source_hash = "0ea75c3ddfa9e720a82e19783ffb9fe7f1d8e7976e8e13df0e9492b3ee593654"
+source_hash = "fd25ac72e24136fbaa6d1173d80a2e9b9f15dff206f6f5b8150e648f12767d60"
 reference_hash = "ca6dd07f4794cbc1e3d1980adf4b37c6078b29589a70244e3283a6b22eaaced6"
 reference_size = "317"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x419810"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "4561f9b6704b63fe8c24c3d99f28969ed7b013d8d39cf7b08c89925deac01c32"
-aligned_pairs = 108
+input_hash = "f91f8bea163ff6c0f5d9afce6f3f7e21d002c2332f370e5fb225a7ef57d4039b"
+aligned_pairs = 25
 target_instructions = 108
-candidate_instructions = 108
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-12-12T00:57:36+00:00"
+candidate_instructions = 53
+hunks = 11
+similarity = 31.0559
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T20:19:39+00:00"
 
 [["GOLDDETL.0x00419810".status_history]]
 old_status = "NEAR_MATCHING"
 new_status = "EXACT"
 changed_at = "2026-11-30T01:12:59.650649+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x00419810".status_history]]
+old_status = "EXACT"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T19:53:09.832103+00:00"
 updated_by = "test"
 ["GOLDDETL.0x004a9c70"]
 file = "src/Develop/Units/m_alloc/gm_AllocAmbientAnimals.c"
