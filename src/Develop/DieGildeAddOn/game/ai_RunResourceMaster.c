@@ -297,7 +297,7 @@ found:
 		goto scan;
 	}
 	ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
-	goto after;
+	goto planned;
 
 scan:
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -380,6 +380,7 @@ after:
 		}
 	}
 
+planned:
 	p2 = &ai_ProductionGoodsPlans[0].flags;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		if ((*p2 & 8) != 0) {
