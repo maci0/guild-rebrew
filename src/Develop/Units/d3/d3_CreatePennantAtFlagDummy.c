@@ -7,6 +7,7 @@ void d3_ApplyWorldTransformToObject(void*, void*, void*);
 char SelectTextureSet(void*, int, unsigned char, char);
 int d3_ApplyObjectAnimation(void*, const char*, int);
 
+/* ADDRESS: GOLD 0x005281c0 */
 /* ADDRESS: GOLDTL 0x0052d860 */
 /* ADDRESS: GOLDDETL 0x005161f0 */
 char d3_CreatePennantAtFlagDummy(char* e, char* o)
@@ -39,7 +40,12 @@ char d3_CreatePennantAtFlagDummy(char* e, char* o)
 		((D3_OBJECT*) obj)->scene_kind = 4;
 	}
 	d3_ApplyObjectAnimation(obj, "sonstiges\\sp_WIMPEL.baf", 1);
+#if defined(REBREW_GOLD)
+	*((unsigned char*) obj + 0x212) = ((*((unsigned char*) obj + 0x212) & 0xf7) | 0x44);
+	*((unsigned char*) obj + 0x211) &= 0xfd;
+#else
 	*((unsigned char*) obj + 0x216) = ((*((unsigned char*) obj + 0x216) & 0xfd) | 0x11);
 	*((unsigned char*) obj + 0x214) &= 0x7f;
+#endif
 	return 1;
 }

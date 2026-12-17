@@ -5,6 +5,7 @@
 #include "Develop/Units/d3/d3_animation.h"
 /* clang-format on */
 
+/* ADDRESS: GOLD 0x00528180 */
 /* ADDRESS: GOLDDETL 0x005161b0 */
 void d3_AnimateCameraToStoredTransform(void)
 {

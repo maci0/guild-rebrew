@@ -232,6 +232,7 @@ int d2_ClipRight = 0;
 int d2_ClipTop = 0;
 int d2_CombatSpecialActionBtnId = 0;
 int d2_CombatTurnTimerGaugeId = 0;
+char d2_CombatUnitCardFormId[1] = {0};
 int d2_CombatUnitCards[6] = {0};
 int d2_ComboCycleIndex = 0;
 int d2_CompletedTutorialFlags[5] = {0};
@@ -3528,13 +3529,16 @@ int __cdecl CheckGameDisc(void) { return 1; }
 /* Placeholder for extern const GUID IID_IDirect3D3. 16-byte GUID type, not an image owner. */
 unsigned char IID_IDirect3D3[16] = {0};
 
+
 /* Placeholder for extern const GUID IID_IDirectDraw4. 16-byte GUID type, not an image owner. */
 unsigned char IID_IDirectDraw4[16] = {0};
+
 
 int __cdecl amt_ApplyForOffice(int a, int b)
 {
 	return 0;
 }
+
 
 int ch_MorphFrameValue = -1;
 
@@ -3549,61 +3553,75 @@ int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int
 	return 0;
 }
 
+
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, void* src, int a6, int a7, void* dst)
 {
 }
+
 
 void __cdecl d2_CenterDialogWindows(void* obj)
 {
 }
 
+
 void __cdecl d2_CenterForm(int a, int b)
 {
 }
+
 
 void __cdecl d2_ClearRoutePointSlot(int a)
 {
 }
 
+
 void __cdecl d2_ClearSelectedControl(void)
 {
 }
+
 
 int __cdecl d2_CreateElement(short a, short b, int c)
 {
 	return 0;
 }
 
+
 char* __cdecl d2_CreateSurface(void* d, int kind)
 {
 	return (void*) 0;
 }
 
+
 void __cdecl d2_CreateWindowScrollbar(int a, int b, int c, int d)
 {
 }
 
+
 void __cdecl d2_DestroyElement(int a)
 {
 }
+
 
 int __cdecl d2_DestroyForm(void* a)
 {
 	return 0;
 }
 
+
 void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2)
 {
 }
+
 
 void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4)
 {
 }
 
+
 int __cdecl d2_GetFormWindow(int a, int b, int c, int* d, int* e, int* f)
 {
 	return 0;
 }
+
 
 int d2_HudRectSlots[65][4] = {0};
 
@@ -3611,9 +3629,11 @@ void __cdecl d2_InitPlayerBar(char* a, int b)
 {
 }
 
+
 void __cdecl d2_InitWindowBounds(int a)
 {
 }
+
 
 int __cdecl d2_MeasureTextWidth(char* text, int font) { return 0; }
 
@@ -3622,14 +3642,17 @@ int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigne
 	return 0;
 }
 
+
 void __cdecl d2_PositionControl(int a, int b, int c)
 {
 }
+
 
 int __cdecl d2_ReleaseSurface(void* o)
 {
 	return 0;
 }
+
 
 char* __cdecl d2_SelectFont(int idx) { (void) idx; return 0; }
 
@@ -3638,19 +3661,23 @@ int __cdecl d2_SetElementEnabled(int element, int a)
 	return 0;
 }
 
+
 int __cdecl d2_SetElementFont(int a, int b)
 {
 	return 0;
 }
 
+
 void __cdecl d2_SetGroupVisibility(int a0, int a1)
 {
 }
+
 
 int __cdecl d2_SetSlotVisibility(int slot, int flag)
 {
 	return 0;
 }
+
 
 int d2_TutorialSampleBanks[6] = {0};
 
@@ -3658,14 +3685,17 @@ void __cdecl d3_BindEntitySceneObject(void* a, void* b, int c)
 {
 }
 
+
 int __cdecl d3_CreateSceneModelObject(int a0, float * a1, float * a2, char * a3)
 {
 	return 0;
 }
 
+
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* d, void* e)
 {
 }
+
 
 float d3_ZeroVec4[4] = {0};
 
@@ -3674,6 +3704,7 @@ char __cdecl d3sm_3D2SuperMap(char * a, float * b, int * c, int * d, float * e)
 	return 0;
 }
 
+
 unsigned char evt_DefaultEmitterConfig[0xa4] = {0};
 
 int __cdecl gm_CanBuildBuildingType(int k, int id)
@@ -3681,21 +3712,26 @@ int __cdecl gm_CanBuildBuildingType(int k, int id)
 	return 0;
 }
 
+
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 char gm_SlotTableKindView[3072] = {0};
+
 
 void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
 {
 }
 
+
 void __cdecl init_SetPflanzenMap(void* slot, int mode)
 {
 }
+
 
 void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }
 
 #include "Develop/Units/m_alloc/group_node.h"
 struct ALLOC_GROUP_NODE m_AllocRoot = {0};
+
 
 char txt_TextSourceDir[256] = {0};
 
@@ -4187,10 +4223,6 @@ int __cdecl cut_ShowSessionDialog(char c, char* a, int* args, int* out)
 	return 0;
 }
 
-void __cdecl cut_SkipCombatCutscene(void* p, void* q)
-{
-}
-
 void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
 {
 }
@@ -4299,10 +4331,6 @@ void __cdecl d2_CreateRightAlignedText(char* a, int b, int c, int d, int e)
 int __cdecl d2_CreateWindow(int x, int y, int w, int h, int flags)
 {
 	return 0;
-}
-
-void __cdecl d2_DestroyCombatHud(void)
-{
 }
 
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
@@ -4861,11 +4889,6 @@ int __cdecl d3_AcquireModel(char* a, char* b)
 void* __cdecl d3_AllocMaterialClipBuffer(void* a, char* b)
 {
 	return (void*) 0;
-}
-
-int __cdecl d3_AnimateCameraToStoredTransform(void)
-{
-	return 0;
 }
 
 void __cdecl d3_ApplyGraphicsOptions(void)

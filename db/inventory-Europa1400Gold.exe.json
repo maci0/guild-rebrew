@@ -18008,7 +18008,7 @@
   },
   {
     "va": 5048512,
-    "size": 96,
+    "size": 85,
     "name": "fcn.004d08c0",
     "extent_history": [
       {
@@ -18017,6 +18017,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.276383+00:00"
+      },
+      {
+        "old_size": 96,
+        "new_size": 85,
+        "reason": "Each Gold head ends at its ret; the bytes after it are 0x90 fill or a separate function (0x4d3300, 0x4d6b70, 0x4d8b10) whose GoldTL twin is its own row (cut_UpdateCombatTeamOrders area, d2_DestroyCombatHud, cut_SkipCombatCutscene). The shared GoldTL source compiles to exactly the head size and all those bytes match.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:05.164378+00:00"
       }
     ]
   },
@@ -18208,8 +18215,31 @@
   },
   {
     "va": 5058848,
-    "size": 624,
-    "name": "fcn.004d3120"
+    "size": 480,
+    "name": "fcn.004d3120",
+    "extent_history": [
+      {
+        "old_size": 624,
+        "new_size": 480,
+        "reason": "Each Gold head ends at its ret; the bytes after it are 0x90 fill or a separate function (0x4d3300, 0x4d6b70, 0x4d8b10) whose GoldTL twin is its own row (cut_UpdateCombatTeamOrders area, d2_DestroyCombatHud, cut_SkipCombatCutscene). The shared GoldTL source compiles to exactly the head size and all those bytes match.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:05.164378+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5059328,
+    "size": 139,
+    "name": "fcn.004d3300",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 139,
+        "reason": "Function starts hidden in the previous Gold head extent: each follows the head's ret and fill at a 16-byte boundary and ends at its own ret or jmp before 0x90 fill. 0x4d6b70 and 0x4d8b10 have the bytes of GoldTL d2_DestroyCombatHud (34B) and cut_SkipCombatCutscene (28B).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:13.852441+00:00"
+      }
+    ]
   },
   {
     "va": 5059472,
@@ -18329,7 +18359,7 @@
   },
   {
     "va": 5073488,
-    "size": 336,
+    "size": 283,
     "name": "fcn.004d6a50",
     "extent_history": [
       {
@@ -18338,6 +18368,27 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.279757+00:00"
+      },
+      {
+        "old_size": 336,
+        "new_size": 283,
+        "reason": "Each Gold head ends at its ret; the bytes after it are 0x90 fill or a separate function (0x4d3300, 0x4d6b70, 0x4d8b10) whose GoldTL twin is its own row (cut_UpdateCombatTeamOrders area, d2_DestroyCombatHud, cut_SkipCombatCutscene). The shared GoldTL source compiles to exactly the head size and all those bytes match.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:05.164378+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5073776,
+    "size": 34,
+    "name": "fcn.004d6b70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 34,
+        "reason": "Function starts hidden in the previous Gold head extent: each follows the head's ret and fill at a 16-byte boundary and ends at its own ret or jmp before 0x90 fill. 0x4d6b70 and 0x4d8b10 have the bytes of GoldTL d2_DestroyCombatHud (34B) and cut_SkipCombatCutscene (28B).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:13.852441+00:00"
       }
     ]
   },
@@ -18424,8 +18475,31 @@
   },
   {
     "va": 5081280,
-    "size": 624,
-    "name": "fcn.004d88c0"
+    "size": 584,
+    "name": "fcn.004d88c0",
+    "extent_history": [
+      {
+        "old_size": 624,
+        "new_size": 584,
+        "reason": "Each Gold head ends at its ret; the bytes after it are 0x90 fill or a separate function (0x4d3300, 0x4d6b70, 0x4d8b10) whose GoldTL twin is its own row (cut_UpdateCombatTeamOrders area, d2_DestroyCombatHud, cut_SkipCombatCutscene). The shared GoldTL source compiles to exactly the head size and all those bytes match.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:05.164378+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5081872,
+    "size": 28,
+    "name": "fcn.004d8b10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "Function starts hidden in the previous Gold head extent: each follows the head's ret and fill at a 16-byte boundary and ends at its own ret or jmp before 0x90 fill. 0x4d6b70 and 0x4d8b10 have the bytes of GoldTL d2_DestroyCombatHud (34B) and cut_SkipCombatCutscene (28B).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:42:13.852441+00:00"
+      }
+    ]
   },
   {
     "va": 5081904,
@@ -24824,8 +24898,31 @@
   },
   {
     "va": 5407104,
-    "size": 336,
-    "name": "fcn.00528180"
+    "size": 64,
+    "name": "fcn.00528180",
+    "extent_history": [
+      {
+        "old_size": 336,
+        "new_size": 64,
+        "reason": "Gold 0x528180 is d3_AnimateCameraToStoredTransform (64B, ret at 0x5281bf, same bytes as GoldTL 0x52d820); d3_CreatePennantAtFlagDummy starts at 0x5281c0",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:44:27.581733+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5407168,
+    "size": 263,
+    "name": "fcn.005281c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 263,
+        "reason": "Gold d3_CreatePennantAtFlagDummy: sub esp,0x5c at 0x5281c0 to ret at 0x5282c6, then 0x90 fill to 0x5282d0; twin of GoldTL 0x52d860 (263B)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:44:30.782395+00:00"
+      }
+    ]
   },
   {
     "va": 5407440,
@@ -25056,8 +25153,17 @@
   },
   {
     "va": 5424624,
-    "size": 2352,
-    "name": "fcn.0052c5f0"
+    "size": 2348,
+    "name": "fcn.0052c5f0",
+    "extent_history": [
+      {
+        "old_size": 2352,
+        "new_size": 2348,
+        "reason": "Gold 0x52c5f0 d2_UpdateHoverTooltip ends with its 4-entry jump table at 0x52cf1c; the last 4 bytes are 0x90 fill to the next 16-byte start, and the GoldTL twin source compiles to the 2348 bytes before them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T15:41:19.656795+00:00"
+      }
+    ]
   },
   {
     "va": 5426976,
