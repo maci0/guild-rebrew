@@ -12,7 +12,7 @@ Command 0x5a adds a signed amount to a character's action points at +0x194 and c
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 | `*(int*) (entity + 0x194)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action point change with clamp (command 0x5a)](../../svg/commands/cm-health-clamp.svg)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `modify` | command 0x5a executes | Something heals or harms the character. |
+| `modify` | command 0x5a executes | A character pays action points for an action or receives points, for example at the start of a round (main_RundenBeginn). |
 
 ## Variables
 

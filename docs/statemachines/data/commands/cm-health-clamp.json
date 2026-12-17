@@ -54,7 +54,7 @@
     {
       "id": "modify",
       "label": "command 0x5a executes",
-      "doc": "Something heals or harms the character."
+      "doc": "A character pays action points for an action or receives points, for example at the start of a round (main_RundenBeginn)."
     }
   ],
   "initial": "full",

@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x40: build or enlarge the country seat (Domizil). With an existing building it orders the next level (below level 3), otherwise it prepares a site for a new one. When 95% of the actor's stock value falls short by less than a quarter of the price, the callback asks the loan method for the difference.",
+  "summary": "Pick callback of computer player method 0x40: build or enlarge the country seat (Domizil). With an existing building it orders the next level (below level 3), otherwise it prepares a site for a new one. When 95% of the actor's stock value falls short by less than a quarter of the price, the callback asks the loan method for the difference, but passes caller id 0x40, which the loan method refuses, so a shortfall always ends in a rejection.",
   "sources": [
     {
       "function": "ai_StartDomizil",
@@ -148,13 +148,13 @@
     {
       "id": "c-loan",
       "label": "Ask for a loan",
-      "doc": "The loan method is called directly with a shortfall request. Its answer becomes the answer of this callback.",
+      "doc": "The loan method is called directly with a shortfall request and caller id 0x40. It always answers 0 for this caller.",
       "kind": "choice",
       "machine": "ai-start-kredit-nehmen"
     },
     {
       "id": "selected",
-      "label": "Selected (returns 0x40 or 0x33)",
+      "label": "Selected (returns 0x40)",
       "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
     }
   ],
@@ -265,7 +265,7 @@
       "actions": [
         "shortfall = price - funds"
       ],
-      "doc": "Less than a quarter of the price is missing, so the actor tries to borrow the difference.",
+      "doc": "Less than a quarter of the price is missing, so the callback asks the loan method for the difference.",
       "src": "0x0048d6c0"
     },
     {
@@ -304,7 +304,7 @@
       "actions": [
         "shortfall = price - funds"
       ],
-      "doc": "Less than a quarter of the price is missing, so the actor tries to borrow the difference.",
+      "doc": "Less than a quarter of the price is missing, so the callback asks the loan method for the difference.",
       "src": "0x0048d6c0"
     },
     {
@@ -316,26 +316,17 @@
     },
     {
       "from": "c-loan",
-      "to": "selected",
-      "guard": "loan_ret != 0",
-      "actions": [
-        "ret = loan_ret"
-      ],
-      "calls": [
-        "ai_StartKreditNehmen"
-      ],
-      "doc": "A lender offers enough. The actor will take the loan (method 0x33) this turn and build later.",
-      "src": "0x0048d6c0"
-    },
-    {
-      "from": "c-loan",
       "to": "rejected",
       "returns": "0",
-      "doc": "No lender covers the shortfall.",
-      "src": "0x0048d6c0"
+      "doc": "The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:68), so the callback rejects.",
+      "src": "0x0048d6c0",
+      "calls": [
+        "ai_StartKreditNehmen"
+      ]
     }
   ],
   "notes": [
-    "Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil.c (lines 30..90) shows the same control flow."
+    "Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil.c (lines 30..90) shows the same control flow.",
+    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil.c:52 and :77 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
   ]
 }

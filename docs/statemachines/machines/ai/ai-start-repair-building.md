@@ -12,7 +12,7 @@ Pick callback of computer player method 0xf: repair a building. With an empty re
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0xf Repair Building (pick)](../../svg/ai/ai-start-repair-building.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Request type |  | choice | Either the actor chooses what to repair, or the caller names the building. |  |
 | Building below rnd + 0x23? |  | choice | The actor's most damaged building is repaired when its condition is below a random limit between 35 and 70 percent and the repair fits 95% of the treasury. |  |
-| Preset building repairable? |  | choice | The named building must exist, must not be burning or under construction (flag bits 5), and the repair must fit the caller's budget. |  |
+| Preset building repairable? |  | choice | The named building must exist, must have no bit of mask 5 set in its state flags at +0x5a (meaning of these bits not established), and the repair must fit the caller's budget. |  |
 | Selected (returns 0xf) | `0xf` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
@@ -85,7 +85,7 @@ stateDiagram-v2
 | `treasury` | input | int | 10000 |  | gm_GetSeasonTreasury(entity, active town). |
 | `cost` | input | int | 500 |  | gm_CalcBuildingRepairCost(building, percent). |
 | `preset_found` | input | bool | 1 |  | Preset path: a building with the requested id exists. |
-| `preset_flags5` | input | bool | 0 |  | Preset path: the building has flag bits 5 at +0x5a. |
+| `preset_flags5` | input | bool | 0 |  | Preset path: the building has a bit of mask 5 set in its state flags at +0x5a. |
 | `budget` | input | int | 10000 |  | Preset path: treasury_request+8 (unsigned). |
 | `percent` | output | int | 0 |  | Repair percent written to request+0x10 (choose path). |
 | `ret` | output | int | 0 |  | Return value of ai_StartRepairBuilding. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
@@ -98,4 +98,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The first and third arguments are unused, so the callback also answers nested calls from the Baumeister and Buergermeister callbacks, which preset the building and pass the town funds as budget.
+- The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from ai_StartBaumeister, ai_StartBuergermeister, ai_StartBuergermeisterKerker, ai_StartBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and the repair percent and pass a budget in treasury_request+8 (for ai_StartUpgradeZunft the value of the guild fund object 0x142).

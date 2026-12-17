@@ -69,14 +69,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Bit 1 of the sender's connection flags."
-    },
-    {
-      "name": "multisync",
-      "role": "input",
-      "type": "bool",
-      "init": 0,
-      "doc": "The sender's flag 0x40 is already set when a sync arrives."
+      "doc": "Mask 1 of the sender's connection flags: the slot is connected and active."
     },
     {
       "name": "sent_sender",
@@ -373,7 +366,6 @@
     "Unlike the client walker, the server does not test fragment chains here.",
     "The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.",
     "held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.",
-    "A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1717). The model folds it into put_ok.",
-    "SERVERDE indexes the per slot queue tables by slot number (server.c:1638)."
+    "A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1717). The model does not show these -1 returns."
   ]
 }

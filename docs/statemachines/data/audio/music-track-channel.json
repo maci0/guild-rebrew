@@ -493,6 +493,7 @@
     "stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrack tests track->active.",
     "msx_StartTrack passes restart 0, which sets loop count 1. msx_StartAmbientTrack passes 1, which sets loop count 0.",
     "When no free slot exists msx_StartTrack writes is_ambient through a null pointer. The code has no check.",
-    "GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions."
+    "GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions.",
+    "Driver checks: msx_StartTrack returns msx_NullTrack without msx_TrackDriver and msx_StartAmbientTrack returns it without msx_AmbientDriver. msx_StartTrackInternal returns 0 and changes nothing when either driver is missing (msx.c:65), so with only the ambient driver missing a music start leaves the slot idle and msx_StartTrack still returns the track."
   ]
 }

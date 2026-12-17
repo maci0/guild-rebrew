@@ -12,7 +12,7 @@ Pick callback of computer player method 0x1a: save action points (APs sparen). I
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x1a ApsSparen (pick)](../../svg/ai/ai-start-aps-sparen.svg)
 
@@ -41,7 +41,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Sub-method result |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
+| Sub-method result |  | choice | The callback asks ai_SelectBestMethod for the best scoring other method (skipping the saved method and methods already on the active stack) and looks at what that method costs. When 0x1a is itself already active, the nested search returns 0 at once. |  |
 | Selected (returns 0x1a or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
@@ -54,7 +54,7 @@ stateDiagram-v2
 | 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartApsSparen.c:29` |
 | 4 | busy == 0? | automatic |  | Sub-method result | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectBestMethod` | `ai_StartApsSparen.c:37` |
 | 5 | Sub-method result | automatic | `sub_ret == 0` | Selected (returns 0x1a or sub-method id) | No other method wants the points, so the actor simply saves them. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:54` |
-| 6 | Sub-method result | automatic | `costs_type0` | Selected (returns 0x1a or sub-method id) | Lines 41 and 46 test effects[] and other_effects[]. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:42` |
+| 6 | Sub-method result | automatic | `costs_type0` | Selected (returns 0x1a or sub-method id) | The best other method has a negative effect of type 0 in effects[] or other_effects[], so the actor saves instead of spending on it. The output records are left as the caller passed them. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:42` |
 | 7 | Sub-method result | automatic |  | Selected (returns 0x1a or sub-method id) | out1, out2 take the sub-method records. | `ret = sub_ret` |  | `ai_StartApsSparen.c:52` |
 
 ## Events

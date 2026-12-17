@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-context-stealth-visibility.json`](../../data
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Context character update (Gold combat scene)](ch-context-characters-update.md)
 
-GOLD only. A context character whose equipped combat gear has kind 0x172 is drawn half transparent for a player who controls it, fades in for others as an opposing character comes closer than 100 units, and is invisible otherwise. The state is recomputed on every call.
+A context character whose equipped combat gear has kind 0x172 is drawn half transparent for a player who controls it, fades in for others as an opposing character comes closer than 100 units, and is invisible otherwise. The state is recomputed on every call.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-context-stealth-visibility)
 
@@ -12,7 +12,7 @@ GOLD only. A context character whose equipped combat gear has kind 0x172 is draw
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 4 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Gear 0x172 visibility](../../svg/characters/ch-context-stealth-visibility.svg)
 
@@ -68,8 +68,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ch_UpdateContextCharacters` | native disassembly | STUB | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
+| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLDTL `0x004d0070` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
 
 ## Notes
 
-- In the two visible states bit 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_GetCharacterDistFromTarget and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
+- In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
 - The meaning of gear kind 0x172 is not named in the code.

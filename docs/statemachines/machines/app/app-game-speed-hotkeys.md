@@ -10,9 +10,9 @@ Numpad plus (0x4e) and minus (0x4a) change the game speed. In a local game the l
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 5 | 20 |  |
+| fsm | 4 (Micro) | 5 | 22 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Game speed level keys (main_HandleHotkeyAction)](../../svg/app/app-game-speed-hotkeys.svg)
 
@@ -45,6 +45,8 @@ stateDiagram-v2
     s2 --> s1: minus [!network]
     s1 --> s0: minus [!network]
     s0 --> s0: minus [!network]
+    any_state --> any_state: plus [network && !host]
+    any_state --> any_state: minus [network && !host]
 ```
 
 ## States
@@ -81,6 +83,8 @@ stateDiagram-v2
 | 17 | Level 2 | minus | `!network` | Level 1 | Single player: the game runs one step slower. | `speed = 40` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:40` |
 | 18 | Level 1 | minus | `!network` | Level 0 | Single player: the game reaches its slowest speed. | `speed = 0` | `cm_SendDecreaseGameSpeed` `gm_ApplyGameSettings` | `main_HandleHotkeyAction.c:40` |
 | 19 | Level 0 | minus | `!network` | Level 0 | At level 0 only the command is sent. |  | `cm_SendDecreaseGameSpeed` | `main_HandleHotkeyAction.c:40` |
+| 20 | any state | plus | `network && !host` | same state | A network guest may not change the speed; a status banner tells the player so and nothing is sent. | `banner = 1` | `d2_ShowStatusBanner` | `main_HandleHotkeyAction.c:55` |
+| 21 | any state | minus | `network && !host` | same state | A network guest may not change the speed; a status banner tells the player so and nothing is sent. | `banner = 1` | `d2_ShowStatusBanner` | `main_HandleHotkeyAction.c:55` |
 
 ## Events
 
@@ -107,6 +111,6 @@ stateDiagram-v2
 ## Notes
 
 - The level is not stored. Each call computes it as io_OptGameSpeed / 40 + 0.5 truncated, so the states mirror io_OptGameSpeed, which the options menu can also change.
-- A network guest (bit 0x04 without 0x10) gets d2_ShowStatusBanner(g_14a5538) for either key and no state change (line 55). The simulator has no transition for that case, so the state stays.
+- A network guest (bit 0x04 without 0x10) gets d2_ShowStatusBanner(g_14a5538) for either key and no state change (line 55).
 - The file's ADDRESS comment lists GoldDETL 0x578180 only. functions.tsv lists GoldTL 0x5924d0 and Gold 0x589fc0 as RELOC.
 - Nothing happens while d2_InsideBuildingActive == 1 or without a key (line 21).

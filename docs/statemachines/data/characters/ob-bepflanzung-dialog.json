@@ -51,7 +51,7 @@
       "init": 3,
       "min": 1,
       "max": 8,
-      "doc": "Number of plant types offered (at most 8 slots in the local arrays)."
+      "doc": "Number of plant types offered (the local arrays hold 8; the code does not check the count, so more than 8 types would overrun them)."
     },
     {
       "name": "hit",
@@ -337,7 +337,7 @@
       "to": "valid",
       "event": "left-click",
       "src": "0x005c5664",
-      "doc": "The click cannot plant, for example because no preview plant is loaded."
+      "doc": "The click is not over the ground (no floor point under the cursor), so it cannot plant. A missing preview does not block the click: the last verdict, 1 at the start, still applies."
     },
     {
       "from": "invalid",
@@ -564,6 +564,7 @@
     "The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop.c:279..286). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop.c:266..271). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (line 240) or at a round end on the world HUD (line 590). The frame-end guard !loop_alive || close_requested models this.",
     "A failed preview load reports \"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup\" and requests the close (0x005c58e3).",
     "The preview path is <groups>vegetation/*pfl_<name>_04.ogr.",
+    "Before the first preview is loaded at the end of the first pass, a left click over the ground sends the plant command with a null plant info pointer (0x005c5697 reads its type through [esp+0x24], still 0); the model does not cover this first-frame case.",
     "The plant command wait runs main_RunFrameLoop(0, 0x677c7) until cm_GetCommandStatus is nonzero; there is no timeout.",
     "GOLD has no row for this function. GOLDDETL 0x005a7590 was disassembled and compared with GOLDTL 0x005c5310: both are 485 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (for example 0x0064d470 against 0x00605860)."
   ]

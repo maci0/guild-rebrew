@@ -72,7 +72,7 @@
 <rect class="fa-lbg" x="272.0" y="360.0" width="136" height="48" rx="4"/>
 <text class="fa-ev" x="340.0" y="374.0" text-anchor="middle">tick</text>
 <text class="fa-gd" x="340.0" y="388.0" text-anchor="middle">[clip &amp;&amp; clip_done]</text>
-<text class="fa-ac" x="340.0" y="402.0" text-anchor="middle">/ clip = 0 …</text>
+<text class="fa-ac" x="340.0" y="402.0" text-anchor="middle">/ anim = 0</text>
 </g>
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M288.0,287.6 C278.0,287.6 275.0,289.8 275.0,292.0 C275.0,294.2 278.0,296.4 288.0,296.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M288.0,287.6 C278.0,287.6 275.0,289.8 275.0,292.0 C275.0,294.2 278.0,296.4 288.0,296.4"/>

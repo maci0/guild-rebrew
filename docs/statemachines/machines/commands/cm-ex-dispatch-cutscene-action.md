@@ -12,7 +12,7 @@ Command 0x55 replays one actor action of the running cutscene on every client. T
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cutscene action dispatch (command 0x55)](../../svg/commands/cm-ex-dispatch-cutscene-action.svg)
 

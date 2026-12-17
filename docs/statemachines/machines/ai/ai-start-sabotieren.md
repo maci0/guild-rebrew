@@ -12,7 +12,7 @@ Pick callback of computer player method 0x17: sabotage a rival building (Sabotie
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 22 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x17 Sabotieren (pick)](../../svg/ai/ai-start-sabotieren.svg)
 
@@ -61,11 +61,11 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Residence and object 0x14? |  | choice | Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 2 instead. |  |
+| Residence and object 0x14? |  | choice | Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 at +0x1e8 instead. |  |
 | Delegate to sub-method |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
 | Law 0x18 deterrent roll? |  | choice | When law 0x18 is in force (its field 6 is the penalty level) the actor shies away one time in four, unless it has a feud target. |  |
 | Incoming request empty? |  | choice | The target is chosen here, so a preset request is refused. |  |
-| Target building? |  | choice | The victim's building comes from the feud target or from a disliked owner, and no sabotage may already run against that owner. |  |
+| Target building? |  | choice | The victim's building is a building of the feud target or, failing that, a building of another owner the actor likes little (favor at most 19..50). The actor must have no action 0x88 running against that owner (0x88 lies beyond the he_ActionNames table, so it has no name). |  |
 | Cost within 44% of treasury? |  | choice | The price is 5% of the building value plus 2% of the actor's wealth, halved with privilege 0x1b. The actor spends at most 44% of its treasury. |  |
 | Skill roll |  | choice | The actor's skill is measured against the owner's. A failed roll makes the actor prepare first. |  |
 | Selected (returns 0x17 or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
@@ -80,7 +80,7 @@ stateDiagram-v2
 | 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartSabotieren.c:72` |
 | 4 | busy == 0? | automatic |  | Residence and object 0x14? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartSabotieren.c:74` |
 | 5 | Residence and object 0x14? | automatic | `!has_home && !kind3` | Delegate to sub-method | Empty request, request code 1. |  |  | `ai_StartSabotieren.c:81` |
-| 6 | Residence and object 0x14? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without flag bit 2 cannot sabotage. | returns `0` |  | `ai_StartSabotieren.c:90` |
+| 6 | Residence and object 0x14? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without mask 2 at +0x1e8 cannot sabotage. | returns `0` |  | `ai_StartSabotieren.c:90` |
 | 7 | Residence and object 0x14? | automatic | `!kind3 && !has_0x14` | Delegate to sub-method | Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1. |  | `gm_QueryEntities` | `ai_StartSabotieren.c:101` |
 | 8 | Residence and object 0x14? | automatic |  | Law 0x18 deterrent roll? | The actor is equipped. The law is consulted. |  | `gm_GetLawEntry` | `ai_StartSabotieren.c:108` |
 | 9 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x17 or sub-method id) | The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at lines 83, 103 or 151. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartSabotieren.c:82` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `has_home` | input | bool | 1 |  | entity+0x170 is set. |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
-| `flag_2` | input | bool | 0 |  | Bit 2 of the byte at entity+0x1e8 (needed by kind 3 entities). |
+| `flag_2` | input | bool | 0 |  | Mask 2 of the byte at entity+0x1e8 (needed by kind 3 entities). |
 | `has_0x14` | input | bool | 1 |  | The residence contains object 0x14. |
 | `sub_ret` | input | int | 16 |  | Return value of ai_SelectBestMethod(0x17, ...). |
 | `law6` | input | int | 0 |  | Field 6 of law entry 0x18. |

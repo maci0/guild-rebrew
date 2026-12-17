@@ -12,7 +12,7 @@ Top-level flow of the game client from process start to exit: read game.INI and 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 17 | 27 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client program flow (WinMain)](../../svg/app/app-winmain-program-flow.svg)
 

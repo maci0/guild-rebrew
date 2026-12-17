@@ -12,7 +12,7 @@ Pick callbacks of the placeholder methods DummyBeruf (2), DummyVergnuegen (3) an
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 4 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI dummy methods 2, 3 and 8 (pick)](../../svg/ai/ai-start-dummy-methods.svg)
 
@@ -48,7 +48,7 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDummyBeruf.c:4` |
 | 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDummyBeruf.c:4` |
 | 2 | Selected (returns own id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDummyBeruf.c:4` |
-| 3 | Top-level call? | automatic | `action != 0 \|\| busy != 0` | Rejected (returns 0) | Same test at ai_StartDummyVergnuegen.c:6 and ai_StartDummyFortpflanzung.c:6. | returns `0` |  | `ai_StartDummyBeruf.c:7` |
+| 3 | Top-level call? | automatic | `action != 0 \|\| busy != 0` | Rejected (returns 0) | A nested call (nonzero parent method id or request code) is refused, so the placeholder is only offered to the top-level loop. Same test at ai_StartDummyVergnuegen.c:6 and ai_StartDummyFortpflanzung.c:6. | returns `0` |  | `ai_StartDummyBeruf.c:7` |
 | 4 | Top-level call? | automatic | `method == 2` | Selected (returns own id) | DummyBeruf offers itself. Its drive keeps the actor busy with its profession. | `ret = 2`<br>returns `2` |  | `ai_StartDummyBeruf.c:9` |
 | 5 | Top-level call? | automatic | `method == 3` | Selected (returns own id) | DummyVergnuegen offers itself. Its drive is amusement. | `ret = 3`<br>returns `3` |  | `ai_StartDummyVergnuegen.c:9` |
 | 6 | Top-level call? | automatic |  | Selected (returns own id) | DummyFortpflanzung offers itself. Its drive is having children. | `ret = 8`<br>returns `8` |  | `ai_StartDummyFortpflanzung.c:9` |

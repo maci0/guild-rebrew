@@ -236,6 +236,9 @@
       "from": "c-pre",
       "to": "rejected",
       "guard": "kind3 || (phase == 0 && msg_kind != 0) || (phase == 1 && msg_kind != 4 && msg_kind != 5) || action_0xd || !owns_residence",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
       "src": "0x004979d1",
       "doc": "Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0."
     },
@@ -249,6 +252,11 @@
     {
       "from": "c-pre",
       "to": "c-search",
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gm_CheckPrivilege",
+        "gm_StartFilteredEntitySearch"
+      ],
       "src": "0x00497b9e",
       "doc": "The budget and the allowed house types are fixed and the building search starts."
     },
@@ -261,7 +269,7 @@
         "he_fn_Handlung"
       ],
       "src": "0x00497c40",
-      "doc": "A building that fits (own decision: category 2, flag 0x5a bit 2 and an allowed type 4 to 7; request: category equal to the requested type) has a sale offer."
+      "doc": "A building that fits (own decision: category 2, mask 2 set in byte +0x5a and an allowed type 4 to 7; request: category equal to the requested type) has a sale offer."
     },
     {
       "from": "c-search",
@@ -296,7 +304,7 @@
         "ai_StartKreditNehmen"
       ],
       "src": "0x00497cf3",
-      "doc": "The missing share is small compared with how far the price exceeds the building's value, so the shortfall goes to the loan method (code 0x10) and its result is returned."
+      "doc": "The missing share of the price is below 25% minus half the relative amount by which the price exceeds the building's value, so the more overpriced the house, the less may be borrowed. The shortfall goes to the loan method (code 0x10) and its result is returned."
     },
     {
       "from": "c-price",

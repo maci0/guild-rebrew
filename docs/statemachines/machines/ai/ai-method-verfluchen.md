@@ -12,7 +12,7 @@ Computer player method 0x45: curse a rival (Verfluchen). The pick callback needs
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 20 | `entity+0x1cc bit 0x10` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x45 Verfluchen](../../svg/ai/ai-method-verfluchen.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Already cursed? |  | choice | An entity may hold only one curse at a time. Bit 0x10 marks that it has already cursed someone. |  |
+| Already cursed? |  | choice | An entity may curse only once per round. Mask 0x10 of +0x1cc marks that it has already cursed in this round. |  |
 | action is 0 or 0x45? |  | choice | The curse method serves only itself: the caller must be the decision loop or method 0x45. |  |
 | Top-level, has stat 0xe, not kind 3? |  | choice | The actor needs stat 0xe (the skill that also gates Blutrache, Theater and Ehrerbietung) and must not be entity kind 3 (meaning of kind 3 not established). |  |
 | Building with object 0x28a? |  | choice | Scans all 0x100 building instances for the best capacity. |  |
@@ -79,16 +79,16 @@ stateDiagram-v2
 | 2 | Selected (returns 0x45) | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:25` |
 | 3 | Executed | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:25` |
 | 4 | Selected (returns 0x45) | run |  | Execute curse | The decision loop executes the stored method for the entity. |  |  | `ai_RunVerfluchen.c:14` |
-| 5 | Already cursed? | automatic | `flag_0x10` | Rejected (returns 0) | The actor already has a curse running, so it cannot curse again. | returns `0` |  | `ai_StartVerfluchen.c:43` |
+| 5 | Already cursed? | automatic | `flag_0x10` | Rejected (returns 0) | The actor has already cursed someone this round, so it cannot curse again until the round changes. | returns `0` |  | `ai_StartVerfluchen.c:43` |
 | 6 | Already cursed? | automatic |  | action is 0 or 0x45? | No curse is running, so the actor may consider one. |  |  | `ai_StartVerfluchen.c:43` |
 | 7 | action is 0 or 0x45? | automatic | `action != 0x45 && action != 0` | Rejected (returns 0) | Another method asked, and cursing serves no other method. | returns `0` |  | `ai_StartVerfluchen.c:46` |
 | 8 | action is 0 or 0x45? | automatic |  | Top-level, has stat 0xe, not kind 3? | The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next. |  |  | `ai_StartVerfluchen.c:46` |
 | 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method. | returns `0` | `gm_CheckStatLevel` | `ai_StartVerfluchen.c:49` |
-| 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  |  | `ai_StartVerfluchen.c:49` |
+| 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  | `gm_CheckStatLevel` | `ai_StartVerfluchen.c:49` |
 | 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen.c:70` |
-| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  |  | `ai_StartVerfluchen.c:70` |
+| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen.c:70` |
 | 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartVerfluchen.c:74` |
-| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` |  | `ai_StartVerfluchen.c:80` |
+| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `ai_SelectRankedCandidates` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen.c:80` |
 | 15 | Lower tier until affordable | automatic | `n <= 0` | Rejected (returns 0) | Even the weakest curse is too expensive, so the plan is dropped. | returns `0` |  | `ai_StartVerfluchen.c:86` |
 | 16 | Lower tier until affordable | automatic | `money > max(n, 1) * 32000` | Roll final strength | A quarter of the actor's stock value covers this strength (32000 per tier). |  |  | `ai_StartVerfluchen.c:81` |
 | 17 | Lower tier until affordable | automatic |  | Lower tier until affordable | Too expensive at this strength, so the actor tries one tier lower. | `n--` |  | `ai_StartVerfluchen.c:80` |
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `flag_0x10` | input | bool | 0 |  | Bit 0x10 of the byte at entity+0x1cc: the entity has already cursed. Set by the run callback. |
+| `flag_0x10` | input | bool | 0 |  | Mask 0x10 of the byte at entity+0x1cc: the entity has already cursed this round. Requested by the run callback and cleared at every round change. |
 | `action` | input | int | 0 |  | First argument (parent method id). Must be 0 or 0x45. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `stat_level` | input | int | 1 |  | gm_CheckStatLevel(entity, 0xe). |

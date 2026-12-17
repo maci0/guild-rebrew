@@ -12,7 +12,7 @@ Command 0x59 reserves up to 16 characters for one cutscene by writing the cutsce
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 | `*(int*) (entity + 0x20c)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cutscene participant reservation (command 0x59)](../../svg/commands/cm-cutscene-entity-lock.svg)
 
@@ -69,6 +69,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The release back to -1 is not in the command files. It was not located for this slice.
+- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cut_RemoveCutsceneCommand (command 0x58, GOLDTL 0x004cd500, cut_RemoveCutsceneCommand.c:27) for each participant still holding that cutscene's id. Character creation (gm_CreateCharacterEntity.c:122) and loading saves older than version 0x1003e (loadsave.c:2033) also set -1.
 - The handler calls the check itself (command.c:7404), so the test also runs outside a group.
 - Client handler: cm_ExCutsceneReady.c (GOLDTL 0x004cd590), not a candidate of this slice.

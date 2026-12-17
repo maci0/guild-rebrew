@@ -12,7 +12,7 @@ sb_StartVoice makes sure the sample payload is loaded, picks the variation, sele
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 19 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![sb_StartVoice start sequence](../../svg/audio/voice-start.svg)
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | Set sample data |  | choice | The recording is handed to the playback handle. |  |
 | Volume and fade |  | choice | The starting loudness is set: silent for a fade in, the voice's loudness otherwise. Pan is applied. |  |
 | Loop setup |  | choice | The voice is set either to repeat by timer or to loop as many times as its loop count says. |  |
-| Sample started |  | normal | The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag bit 8 is cleared, msx_StartSample is called. |  |
+| Sample started |  | normal | The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag mask 8 is cleared, msx_StartSample is called. |  |
 | Returned -1 |  | normal | The sound could not be started. Nothing is heard. |  |
 | No driver, returned 0 |  | normal | Sound is disabled (no sample driver). The call reports success without playing anything. |  |
 
@@ -112,7 +112,7 @@ stateDiagram-v2
 | `loop_limit` | input | int | 0 | 0.. | Loop setting the caller asks for (loopLimit argument). |
 | `random_variation` | output | bool | 0 |  | The variation was drawn with rand() % count. |
 | `ext` | output | int | 0 | 0 = none, 1 = .wav, 2 = .mp3 | Decoder hint passed to msx_SetSampleData. |
-| `flag_fade_in` | output | bool | 0 |  | The voice is marked as fading in (playback flag bit 1). |
+| `flag_fade_in` | output | bool | 0 |  | The voice is marked as fading in (playback flag mask 1). |
 | `repeat_interval` | output | int | 0 |  | voice->repeat_interval after the call. |
 | `result` | output | int | 0 |  | Value returned to the caller; -1 means the sound does not play. |
 
@@ -121,7 +121,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb_StartVoice.c`](../../../../src/Develop/Units/Msx/sb_StartVoice.c) |
-| `sb_InitializeVoicePlayback` | C source | SIZE_MISMATCH | GOLD `0x00427110` | [`sb_InitializeVoicePlayback.c`](../../../../src/Develop/Units/Msx/sb_InitializeVoicePlayback.c) |
+| `sb_InitializeVoicePlayback` | native disassembly | SIZE_MISMATCH | GOLD `0x00427110` | [`sb_InitializeVoicePlayback.c`](../../../../src/Develop/Units/Msx/sb_InitializeVoicePlayback.c) |
 
 ## Notes
 

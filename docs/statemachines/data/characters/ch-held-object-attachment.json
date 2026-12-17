@@ -5,7 +5,7 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "lifecycle",
-  "summary": "Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment name is ob_<OBJECT NAME> in upper case; the current name is held at +0x64 of the character.",
+  "summary": "Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment model is ob_<OBJECT NAME> in upper case. +0x64 of the character holds the attached scene object (right hand), and the name stored at the start of that object is compared with the wanted name.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c",
@@ -137,6 +137,7 @@
     }
   ],
   "notes": [
-    "The object name comes from lpObjektePROT, record size 0x41, name at +1."
+    "The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.",
+    "When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment.c:33), so the transitions to attached then end in the empty state; that failure is not modelled."
   ]
 }

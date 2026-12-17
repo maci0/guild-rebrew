@@ -477,8 +477,8 @@
         "ai_PrepareBuildSite",
         "gm_CalcBuildingCost"
       ],
-      "doc": "The home is enlarged to the next type. For home type 7 the native loop reads the stack slot before the type list (the result of the action search, 0), so the next type is 0.",
-      "src": "0x00497ec0"
+      "doc": "The home is enlarged to the next type (4 to 5, 6 to 7). A home of type 7 cannot reach this branch (its level byte is 4); if it did, the native loop would read the stack slot before the type list, which holds the scan index of the residence building found (0x0049811d), not 0.",
+      "src": "0x00498104"
     },
     {
       "from": "c-home",
@@ -486,7 +486,7 @@
       "guard": "has_home && home_is_house && !home_busy && (home_level < 2 || home_level == 3)",
       "returns": "0",
       "doc": "The site check for the enlargement failed.",
-      "src": "0x00497ec0"
+      "src": "0x0049815f"
     },
     {
       "from": "c-home",

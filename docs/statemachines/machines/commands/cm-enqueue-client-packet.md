@@ -12,7 +12,7 @@ Copies a request into the outgoing ring slot for the next command tick, marks it
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Queue an outgoing command packet](../../svg/commands/cm-enqueue-client-packet.svg)
 
@@ -73,7 +73,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `closed` | input | bool | 0 |  | nt_ConnectionClosed. |
-| `slot_busy` | input | bool | 0 |  | The ring slot for tick+1 is the packet in nt_SendBuffer or is still in the outgoing list. |
+| `slot_busy` | input | bool | 0 |  | The ring slot for tick+1 is still in the outgoing list, or (only with a server connection, nt_ClientSocket != -1) is the packet in nt_SendBuffer. |
 | `staged_len` | input | int | 0 | 0..1024 | cm_StagedRawPacketLen. |
 | `is_sync` | input | bool | 0 |  | Packet type 0x20 with sub type 0xe. |
 | `tick` | internal | int | 0 |  | cm_CommandTick. |
@@ -94,3 +94,4 @@ stateDiagram-v2
 ## Notes
 
 - The same file holds cm_RequestAssignWorker (builds command 0x3d) and cm_SendCutCommand55 (builds command 0x55). Both only fill a packet and call cm_EnqueueClientPacket.
+- cm_FlushPendingDataPackets takes one ring slot per fragment without the busy tests of cm_EnqueueClientPacket, so a fragment can overwrite a ring slot whose packet is still queued or in the send buffer (cm_FlushPendingDataPackets.c:40-44).

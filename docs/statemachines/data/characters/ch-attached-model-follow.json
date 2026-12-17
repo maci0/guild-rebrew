@@ -146,7 +146,9 @@
       ],
       "calls": [
         "d3_SetNodePosition",
+        "d3_ComputeYawToTarget",
         "d3_SetObjectRotation",
+        "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
       "src": "character_c/ch_UpdateAttachedModelPosition.c:160",
@@ -162,7 +164,9 @@
       ],
       "calls": [
         "d3_SetNodePosition",
+        "d3_ComputeYawToTarget",
         "d3_SetObjectRotation",
+        "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
       "src": "character_c/ch_UpdateAttachedModelPosition.c:163",
@@ -177,7 +181,9 @@
       ],
       "calls": [
         "d3_SetNodePosition",
-        "d3_SetObjectRotation"
+        "d3_ComputeYawToTarget",
+        "d3_SetObjectRotation",
+        "d3sm_3D2SuperMap"
       ],
       "src": "character_c/ch_UpdateAttachedModelPosition.c:166",
       "doc": "The model's place is outside the map grid, so it is moved without a height correction."

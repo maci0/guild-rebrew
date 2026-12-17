@@ -74,7 +74,7 @@
       "id": "no-flag",
       "label": "ahm_CheckFlag failed, returns -2",
       "value": "-2",
-      "doc": "The character is not an alchemist in the sense of ahm_CheckFlag. The command fails with -2."
+      "doc": "The character is not an alchemist: ahm_CheckFlag needs mask 4 in his flags at +0x1cc, a workplace at +0x16c of building type class 0x1e and an alchemy record at +0x65 of that building. The command fails with -2."
     },
     {
       "id": "a0",
@@ -128,6 +128,9 @@
       "actions": [
         "ret = -1"
       ],
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
       "src": "command.c:7806",
       "doc": "The target character is unknown."
     },
@@ -138,6 +141,10 @@
       "guard": "!flag_ok",
       "actions": [
         "ret = -2"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag"
       ],
       "src": "command.c:7809",
       "doc": "The target character fails the alchemist test."
@@ -151,6 +158,8 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag",
         "ahm_SearchAndSet"
       ],
       "src": "command.c:7814",
@@ -172,6 +181,8 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag",
         "ahm_ClampFloatValue"
       ],
       "src": "command.c:7817",
@@ -193,6 +204,8 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag",
         "ahm_FireEntityAndCleanup"
       ],
       "src": "command.c:7820",
@@ -214,6 +227,8 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag",
         "ahm_ApplyColorComponent"
       ],
       "src": "command.c:7823",
@@ -235,6 +250,8 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag",
         "ahm_AllocateEntitySlot"
       ],
       "src": "command.c:7826",
@@ -256,6 +273,8 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
+        "ahm_CheckFlag",
         "ahm_SlotClearMatch"
       ],
       "src": "command.c:7829",

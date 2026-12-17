@@ -278,6 +278,10 @@
       "event": "directive",
       "guard": "ch == 0x44",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "gm_PackGameTime",
+        "gm_GetSeasonFromDate"
+      ],
       "src": "0x0051c078"
     },
     {
@@ -323,6 +327,11 @@
       "event": "directive",
       "guard": "ch == 0x47",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "io_SelectDelimitedString",
+        "io_CopyTrailingDigits",
+        "main_GetLanguage"
+      ],
       "src": "0x0051c11c"
     },
     {
@@ -353,6 +362,9 @@
       "event": "directive",
       "guard": "ch == 0x4e",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "gm_FormatEntityTitleAndName"
+      ],
       "src": "0x0051bf3a"
     },
     {
@@ -368,6 +380,11 @@
       "event": "directive",
       "guard": "ch == 0x53 || ch == 0x73",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "io_SelectDelimitedString",
+        "io_CopyTrailingDigits",
+        "main_GetLanguage"
+      ],
       "src": "0x0051b02b"
     },
     {
@@ -383,6 +400,9 @@
       "event": "directive",
       "guard": "ch == 0x54",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "d2_FormatCurrencyString"
+      ],
       "src": "0x0051b95e"
     },
     {
@@ -488,6 +508,10 @@
       "event": "directive",
       "guard": "ch == 0x72",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "ReportClientMessage",
+        "gm_RandomMod"
+      ],
       "src": "0x0051c5ca"
     },
     {
@@ -533,6 +557,9 @@
       "event": "directive",
       "guard": "ch == 0x77",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "io_SelectDelimitedString"
+      ],
       "src": "0x0051b9e8"
     },
     {

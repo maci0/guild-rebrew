@@ -119,6 +119,11 @@
       "doc": "The game asks for a new loudness; the track moves toward it."
     },
     {
+      "id": "stream-ended",
+      "label": "msx_UpdateTracks: stream status not 4 or 0x10",
+      "doc": "The update finds that the piece's stream stopped playing (AIL status other than 4 or 0x10), for example because it reached its end."
+    },
+    {
       "id": "tick",
       "label": "msx_UpdateTracks",
       "doc": "One update of an active non-ambient track."
@@ -176,6 +181,18 @@
   ],
   "transitions": [
     {
+      "from": "*",
+      "to": "closed",
+      "event": "stream-ended",
+      "calls": [
+        "msx_GetStreamStatus",
+        "msx_CloseStream",
+        "msx_PauseStream"
+      ],
+      "src": "0x004202b6",
+      "doc": "The piece stopped playing on its own. Any fade is dropped (fade_mode 0, volume left as it was), the stream is closed, and a queued next piece with an open handle is unpaused."
+    },
+    {
       "from": "none",
       "to": "in",
       "event": "begin-in",
@@ -183,7 +200,7 @@
         "start_vol = cur"
       ],
       "src": "msx.c:233",
-      "doc": "A fade in is requested for a piece that plays normally. The loudness at this moment is remembered as the starting point."
+      "doc": "What msx_StartTrackFade(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_StartTrackInternal for a track in fade_mode 2 (msx.c:136)."
     },
     {
       "from": "none",
@@ -376,6 +393,7 @@
     "Read from GOLDTL 0x00420210 (msx_UpdateTracks is SIZE_MISMATCH). The native code uses unsigned division.",
     "A fade in that starts from a nonzero volume shortens the duration to start_vol * D / target, but the ramp still computes elapsed * target / dur, so the volume restarts from 0.",
     "A fade out from volume 0 has dur 0 and closes the stream on the first update.",
+    "When a fade out ends (0x004203fa, 0x0042044b) the queued next track is unpaused without checking its handle; the stream-end path (0x004202d3) and the no-handle path (0x0042024c) check it.",
     "msx_StartTrackFade ignores a null track, an inactive track and mode 0."
   ]
 }

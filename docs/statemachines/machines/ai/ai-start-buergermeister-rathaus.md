@@ -12,7 +12,7 @@ Pick callback of computer player method 0x31: the mayor (Buergermeister, office 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x31 Buergermeister Rathaus (pick)](../../svg/ai/ai-start-buergermeister-rathaus.svg)
 
@@ -56,7 +56,7 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Mayor with empty request? |  | choice | Only the mayor (office code 0xf) acts here, and only when no request was preset. |  |
 | Nested call only with drive 6 or 7? |  | choice | When another method asks, the mayor only cooperates while one of two drives (6 or 7) is the current one. The drive names are not established. |  |
-| Town hall found? |  | choice | The town hall (Rathaus) is found through the favor filter. |  |
+| Town hall found? |  | choice | A random building of category 15 (mask 0x8000) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by ai_FindEntityInFavorRange; the method name says this is the town hall (Rathaus). |  |
 | Repair needed? |  | choice | Building without flag 4 at +0x5a and condition below gm_RandomMod(0x40)+0x25. Request: {type 4, building id, 1, d 50/30/10 for condition < 0x21, < 0x42, else} and {type 1, treasury object id, treasury value, d 1}. |  |
 | Missing upgrade? |  | choice | Request {type 2, item, 1} and {type 1 container or type 4 building, 1, f 0.44}. |  |
 | Extend to next type? |  | choice | With nothing to repair or furnish the mayor may enlarge the building to its next size when the town is large enough and the town funds (object 0x115) cover 40% of the price. |  |
@@ -73,17 +73,17 @@ stateDiagram-v2
 | 4 | Mayor with empty request? | automatic |  | Nested call only with drive 6 or 7? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBuergermeisterRathaus.c:60` |
 | 5 | Nested call only with drive 6 or 7? | automatic | `a0 != 0 && drive != 7 && drive != 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBuergermeisterRathaus.c:63` |
 | 6 | Nested call only with drive 6 or 7? | automatic |  | Town hall found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBuergermeisterRathaus.c:63` |
-| 7 | Town hall found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartBuergermeisterRathaus.c:68` |
-| 8 | Town hall found? | automatic |  | Repair needed? | The town hall exists and its funds are read. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` | `ai_StartBuergermeisterRathaus.c:75` |
+| 7 | Town hall found? | automatic | `!target_found` | Rejected (returns 0) | No owned category 15 building (filter kind 2, mask 0x8000) was found in the building records, or its id does not resolve, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartBuergermeisterRathaus.c:68` |
+| 8 | Town hall found? | automatic |  | Repair needed? | The town hall exists and its funds are read. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartBuergermeisterRathaus.c:75` |
 | 9 | Repair needed? | automatic | `needs_repair && repair_ret != 0` | Selected (returns 0x31 or sub-method id) | Sub-method under parent id 0xf, request code 0. | `ret = repair_ret` | `gm_RandomMod` `ai_SelectBestMethod` | `ai_StartBuergermeisterRathaus.c:93` |
-| 10 | Repair needed? | automatic |  | Missing upgrade? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindMissingBuildingUpgrade` | `ai_StartBuergermeisterRathaus.c:101` |
+| 10 | Repair needed? | automatic |  | Missing upgrade? | No repair is due, or the repair method refused it. The building is checked for a missing upgrade next. |  | `ai_FindMissingBuildingUpgrade` `gm_RandomMod` `ai_SelectBestMethod` | `ai_StartBuergermeisterRathaus.c:101` |
 | 11 | Missing upgrade? | automatic | `upgrade_found && upgrade_ret != 0` | Selected (returns 0x31 or sub-method id) | Sub-method under parent id 0x15, request code 1. | `ret = upgrade_ret` | `ai_SelectBestMethod` | `ai_StartBuergermeisterRathaus.c:117` |
-| 12 | Missing upgrade? | automatic |  | Extend to next type? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBuergermeisterRathaus.c:124` |
-| 13 | Extend to next type? | automatic | `flags_41` | Rejected (returns 0) | The building is under construction or otherwise blocked (flag bits 0x41). | returns `0` |  | `ai_StartBuergermeisterRathaus.c:153` |
+| 12 | Missing upgrade? | automatic |  | Extend to next type? | No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next. |  | `ai_SelectBestMethod` | `ai_StartBuergermeisterRathaus.c:124` |
+| 13 | Extend to next type? | automatic | `flags_41` | Rejected (returns 0) | The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged. | returns `0` |  | `ai_StartBuergermeisterRathaus.c:153` |
 | 14 | Extend to next type? | automatic | `btype != 0x24 && btype != 0x25` | Rejected (returns 0) | The town hall is already at its largest size. | returns `0` |  | `ai_StartBuergermeisterRathaus.c:139` |
 | 15 | Extend to next type? | automatic | `!stat_roll_ok` | Rejected (returns 0) | The town statistic plus a random bonus is below the size threshold. | returns `0` | `gm_GetCityStatsSummary` `gm_RandomMod` | `ai_StartBuergermeisterRathaus.c:129` |
 | 16 | Extend to next type? | automatic | `!affordable` | Rejected (returns 0) | The town funds cannot cover 40% of the price. | returns `0` | `gm_GetTypeProductValue` | `ai_StartBuergermeisterRathaus.c:153` |
-| 17 | Extend to next type? | automatic |  | Selected (returns 0x31 or sub-method id) | The mayor will have the town hall enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}. | `next_type = btype + 1`<br>`ret = 0x31`<br>returns `0x31` |  | `ai_StartBuergermeisterRathaus.c:142` |
+| 17 | Extend to next type? | automatic |  | Selected (returns 0x31 or sub-method id) | The mayor will have the town hall enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}. | `next_type = btype + 1`<br>`ret = 0x31`<br>returns `0x31` | `gm_GetCityStatsSummary` `gm_RandomMod` `gm_GetTypeProductValue` | `ai_StartBuergermeisterRathaus.c:142` |
 
 ## Events
 

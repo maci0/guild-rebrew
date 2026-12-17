@@ -201,8 +201,16 @@
       "actions": [
         "qty = min(want, min(by_materials, by_space))"
       ],
+      "calls": [
+        "gm_GetFieldByType",
+        "gm_ResolveEntityById",
+        "gm_ResolveParentEntity",
+        "gm_ff_Objekt",
+        "gm_GetMsgField",
+        "gm_eval_SlotVoll"
+      ],
       "src": "command.c:4435",
-      "doc": "The storage and owner are valid."
+      "doc": "The storage and owner are valid. A material missing from the storage makes the count 0."
     },
     {
       "from": "limit",
@@ -229,13 +237,15 @@
         "kind = 8",
         "ret = 1"
       ],
-      "doc": "A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished).",
+      "doc": "A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished). The first pass already set the count to 0 for a missing material, so this is reached only when the recipe names the same prototype twice and an earlier slot used it up and removed it. The materials of earlier slots stay consumed.",
       "src": "command.c:4488"
     },
     {
       "from": "consume",
       "to": "store",
       "calls": [
+        "gm_ff_Objekt",
+        "gm_FindSlotById",
         "gm_RemoveObjectByType"
       ],
       "src": "command.c:4500",
@@ -260,9 +270,12 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_ff_Objekt",
         "gm_AllocObjekt",
         "eval_ObjektPreis2Credits",
-        "gm_EntityAccumulate"
+        "gm_EntityAccumulate",
+        "gm_FindSlotById",
+        "gm_GetEntityTableEntry"
       ],
       "src": "command.c:4538",
       "doc": "The product is added and valued for the statistics."

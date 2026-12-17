@@ -109,7 +109,7 @@
     {
       "id": "character",
       "label": "Create character",
-      "doc": "The entry is wiped and filled: next object id, kind from the command, random appearance bytes, a random skill value and random sympathy values toward all 0x300 characters. On the client the name is copied from the name tables and the 3D figure is placed in the building.",
+      "doc": "The entry is wiped and filled: next object id, kind from the command, the five skill bytes at +0x80 drawn from 84 to 147 each, random float fields at +0x10 and +0x14 whose game meaning is not established, and random sympathy values from -32 to 31 toward and from all 0x300 characters. On the client the first and last name are copied from the two name tables and the 3D figure is placed in the building.",
       "kind": "choice"
     },
     {
@@ -121,7 +121,7 @@
     {
       "id": "done",
       "label": "Alchemist hired",
-      "doc": "The laboratory's product list was emptied and now holds only the first recipe's product. The available goods of the town are recomputed."
+      "doc": "The laboratory's product list was emptied and now holds only the first recipe's product. The available goods of the town are recomputed and the character gets mask 4 in his flags at +0x1cc, which ahm_CheckFlag tests to accept later alchemy commands."
     },
     {
       "id": "failed",

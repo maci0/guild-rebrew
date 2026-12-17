@@ -22,6 +22,13 @@
       "basis": "source"
     },
     {
+      "file": "src/Develop/DieGildeAddOn/game/ch_LoadCharacterMotion.c",
+      "function": "ch_LoadCharacterMotion",
+      "module": "GOLDTL",
+      "va": "0x00404300",
+      "basis": "source"
+    },
+    {
       "file": "src/Develop/DieGildeAddOn/game/ch_AttachAni.c",
       "function": "ch_AttachAni",
       "module": "GOLDTL",
@@ -70,7 +77,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The model has animation data and d3_CreateMorphAnimation succeeded."
+      "doc": "The model has animation data (+0x1cc), d3_CreateMorphAnimation succeeded and the morph clip could be attached."
     },
     {
       "name": "attach_ok",
@@ -88,8 +95,8 @@
     },
     {
       "id": "queue-anim",
-      "label": "pending stream set",
-      "doc": "A handler stored a stream in +0x80."
+      "label": "ch_LoadCharacterMotion(obj, name, slot)",
+      "doc": "A handler loads the next motion into +0x80 and its layer byte into +0x84. Refused while a stream is already pending."
     },
     {
       "id": "attach",
@@ -296,21 +303,21 @@
       "from": "idle",
       "to": "pending-only",
       "event": "queue-anim",
-      "src": "ch_CheckAniMorph.c:82",
+      "src": "ch_LoadCharacterMotion.c:32",
       "doc": "An animation is queued for a character that plays nothing."
     },
     {
       "from": "playing",
       "to": "playing-pending",
       "event": "queue-anim",
-      "src": "ch_CheckAniMorph.c:83",
+      "src": "ch_LoadCharacterMotion.c:32",
       "doc": "An animation is queued while another clip still plays."
     },
     {
       "from": "morphing",
       "to": "morphing-pending",
       "event": "queue-anim",
-      "src": "ch_CheckAniMorph.c:82",
+      "src": "ch_LoadCharacterMotion.c:32",
       "doc": "An animation is queued while the character blends back to standing."
     },
     {
@@ -357,6 +364,31 @@
       "doc": "The clip is ended early. The character keeps the position it reached and the clip is removed."
     },
     {
+      "from": "playing-pending",
+      "to": "morphing-pending",
+      "event": "finish-ani",
+      "guard": "morph_ok",
+      "calls": [
+        "d3_CreateMorphAnimation",
+        "d3_AttachAnimationToContext",
+        "d3_ApplyAnimDelta",
+        "d3_RemoveObjectAnimation"
+      ],
+      "src": "ch_character_motions.c:61",
+      "doc": "The clip is ended while a motion waits: the morph to the rest pose starts and the waiting motion is attached when that morph finishes."
+    },
+    {
+      "from": "playing-pending",
+      "to": "pending-only",
+      "event": "finish-ani",
+      "calls": [
+        "d3_ApplyAnimDelta",
+        "d3_RemoveObjectAnimation"
+      ],
+      "src": "ch_character_motions.c:81",
+      "doc": "The clip is ended while a motion waits and no morph could be made, so the waiting motion is attached on the next check."
+    },
+    {
       "from": "*",
       "to": "playing",
       "event": "walk-start",
@@ -375,7 +407,7 @@
       "to": "idle",
       "event": "walk-start",
       "src": "ch_StartWalkAnimation.c:68",
-      "doc": "The walk start clears whatever was playing before it attaches the walk clip."
+      "doc": "The walk clip could not be attached. The slots were already cleared, the walk event loses its path buffer and is removed from the queue, and with ch_SceneDebugSwitch set the character gets flag 0x8."
     }
   ],
   "notes": [
@@ -384,6 +416,6 @@
     "The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph.c:144).",
     "ch_StartLoopingAnimation attaches a clip into the seat slot (+0x74) and clears +0x70 (ch_StartLoopingAnimation.c:10). The seat slot is not part of this machine.",
     "ch_AttachAni loads walking and cart pulling streams as looping; GOLD reads the attach frame from 0x5f12a0.",
-    "No reconstructed file in this slice writes +0x80. The queue-anim event stands for that writer."
+    "ch_LoadCharacterMotion (ch_LoadCharacterMotion.c:20-41) is the writer of +0x80 and +0x84. ch_BuildWalkPath (GOLDTL 0x004094c0, ch_BuildWalkPath.c:61-71) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event."
   ]
 }

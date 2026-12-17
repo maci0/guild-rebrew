@@ -12,7 +12,7 @@ Command 0x3a raises a building by one level. The building's type id is increment
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 4 | `*(unsigned char*) building (type id)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Building upgrade step (command 0x3a)](../../svg/commands/cm-building-upgrade-level.svg)
 
@@ -68,6 +68,7 @@ stateDiagram-v2
 ## Notes
 
 - gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6518).
-- On success the result record gets status 2 (command.c:6525), the value other handlers use for failure. The server passes no result record, so this only matters for a caller with one.
+- On success the result record gets status 2, byte 1 cleared and result 0 (command.c:6525). cm_ExecCommand already presets these values before every dispatch, and handlers such as cm_ExJoinLeaveElection write 1 on success, so a caller polling the status sees an upgrade as not accepted. The server passes no result record, so this only matters for a caller with one.
+- Before the lookup, on every path, the server writes gm_NextObjectId into command field +0x14 (command.c:6493). The client handler copies it into gm_NextEntityId when online.
 - The condition byte is read through a 16 bit pointer at index 0x2e, byte offset 0x5c.
 - Client handler: cm_ExGebUpgrade.c (GOLDTL 0x004cb7f0), not a candidate of this slice.

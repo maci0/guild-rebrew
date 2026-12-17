@@ -12,7 +12,7 @@ d2_SceneOverlayModalCount (0x774670) blocks 3D rendering and the 2D present whil
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene overlay modal counter](../../svg/app/app-modal-overlay-counter.svg)
 
@@ -77,4 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.
-- init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen; other writers outside this slice were not searched.
+- init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.
+- Other writers, not modelled as events: gm_RunGebaeudeVisit.c:373 and d2_UpdateProgressOverlay.c:90 and 133 set 1, d2_RestoreHudAfterPause.c:33 and 35 set 3 or 6, d2_RunTownViewReturn.c:27 sets 6, and d2_EnterBuildingObjekt.c:89 to 101 saves the count, sets it to 0 for a load and restores it.

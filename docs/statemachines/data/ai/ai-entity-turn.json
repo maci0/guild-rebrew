@@ -6,7 +6,7 @@
   "subsystem": "ai",
   "kind": "sequence",
   "summary": "One decision turn of a computer-run entity. It hires a Meister (workshop manager) for every own workshop that lacks one, updates the feud target, builds the action candidates, selects a method and runs it when the method changed or is flagged as repeatable.",
-  "stateVar": "entity+0x132 (current_method)",
+  "stateVar": "entity+0x132 (saved_method)",
   "sources": [
     {
       "function": "ai_UpdateEntityTurn",
@@ -130,13 +130,13 @@
     {
       "id": "c-flags",
       "label": "Flags 0x3000 clear?",
-      "doc": "Entities with either bit set at +0x1cc take no decisions (the bits' names are not established; the scheduler also uses them for the money correction).",
+      "doc": "Entities with either bit set at +0x1cc take no decisions (the bits' names are not established; the scheduler also uses them to select entities for the wound healing step on +0x24).",
       "kind": "choice"
     },
     {
       "id": "c-hire",
       "label": "Hire missing Meisters",
-      "doc": "All 0x100 building records are scanned for workshops of the entity that have no Meister or acting Meister among the entities.",
+      "doc": "All 0x100 building records are scanned for workshops of the entity that no entity of kind 1 or 2 is linked to through its +0x16c pointer; the hiring log text calls the missing person the Meister.",
       "kind": "choice"
     },
     {
@@ -247,11 +247,18 @@
     {
       "from": "c-select",
       "to": "idle",
-      "guard": "busy != 0 || picked == 0",
+      "guard": "busy != 0",
+      "doc": "The entity is busy with something, so no method is scored at all. The feud global is cleared.",
+      "src": "ai_UpdateEntityTurn.c:110"
+    },
+    {
+      "from": "c-select",
+      "to": "idle",
+      "guard": "picked == 0",
       "calls": [
         "ai_SelectEntityMethod"
       ],
-      "doc": "The entity is busy with something, or no method is worth doing. The feud global is cleared.",
+      "doc": "No method is worth doing. The feud global is cleared.",
       "src": "ai_UpdateEntityTurn.c:110"
     },
     {

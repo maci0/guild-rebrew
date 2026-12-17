@@ -209,6 +209,10 @@
     {
       "from": "c-spouse",
       "to": "c-child",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_IsNpcEntityState"
+      ],
       "src": "ai_StartBerufsausbildung.c:38",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -227,6 +231,10 @@
     {
       "from": "c-child",
       "to": "c-fee",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_StartHandlungSearch"
+      ],
       "src": "ai_StartBerufsausbildung.c:67",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -246,7 +254,9 @@
       "from": "c-fee",
       "to": "c-prof",
       "calls": [
-        "gm_RandomMod"
+        "gm_RandomMod",
+        "gm_CalcPersonWealth",
+        "gm_GetSeasonTreasury"
       ],
       "src": "ai_StartBerufsausbildung.c:74",
       "doc": "This test is passed and the evaluation moves on to the next question."

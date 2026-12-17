@@ -140,7 +140,7 @@
     {
       "id": "picking",
       "label": "Hover and click picking",
-      "doc": "The game finds out what is under the cursor in the 3D scene and what the player clicked. Calls sv_UpdateSceneHover, then sv_HandleObjects (bit 0x10) and sv_UpdateObjectSelection (bit 0x20). Skipped while the player drags with the right button, that is while the right-drag latch (symbol io_MiddleButtonHeld) is set.",
+      "doc": "The game finds out what is under the cursor in the 3D scene and what the player clicked. Calls sv_UpdateSceneHover (not in alternate selection mode, bit 0x8000), then sv_HandleObjects (bit 0x10) and sv_UpdateObjectSelection (bit 0x20). The last two, and the tooltip and hover reset done without bit 0x10, are skipped while the player drags with the right button, that is while the right-drag latch (symbol io_MiddleButtonHeld) is set.",
       "machine": "app-sv-scene-hover"
     },
     {
@@ -275,10 +275,14 @@
         "gm_UpdateAmbientAudio",
         "d3snd_UpdateVoiceQueue",
         "msx_StopOutdoorTrackOnSeason",
+        "d3snd_UpdateRainSoundTier",
         "d3_UpdateLightningAndThunder",
         "d3_RenderRainLines",
+        "d3_UpdateSelectionBoxCharacters",
+        "d3_UpdateCharacterBoxSelection",
         "d3_DrawSelectionBox",
         "d3snd_UpdateSoundSources",
+        "d3snd_UpdateAmbientSources",
         "sb_UpdateVoices"
       ],
       "doc": "Characters moved, weather and sound were updated.",
@@ -293,6 +297,8 @@
       ],
       "calls": [
         "sv_UpdateSceneHover",
+        "d2_SetMouseTooltip",
+        "d2_SetOverlayAnimation",
         "sv_HandleObjects",
         "sv_UpdateObjectSelection",
         "d2_UpdateHoverTooltip",

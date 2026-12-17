@@ -188,6 +188,21 @@
       "from": "normal",
       "to": "normal",
       "event": "restore",
+      "guard": "music_on && !override_track",
+      "actions": [
+        "ambient = saved",
+        "duck = 100"
+      ],
+      "calls": [
+        "msx_FadeMasterVolumeIfTrackActive"
+      ],
+      "doc": "A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled and fades the music back to full loudness over 3 seconds.",
+      "src": "msx_RestoreMusicVolume.c:15"
+    },
+    {
+      "from": "normal",
+      "to": "normal",
+      "event": "restore",
       "actions": [
         "ambient = saved"
       ],
@@ -198,7 +213,7 @@
   "notes": [
     "msx_RestoreMusicVolume tests only msx_MusicEnabled, not the frequency.",
     "msx_PlayOrFadeTrack is the same body without the override flag and the ambient switch.",
-    "msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene and cut_RunPleiteCutscene.",
+    "msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene, cut_RunPleiteCutscene, cut_PlayDeathCutscene, EvtSensenmann, and with track 0 he_salon_scenes and cut_RunOfficeSessions.",
     "The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack."
   ]
 }

@@ -12,7 +12,7 @@ Pick callback of computer player method 5: education for the profession (Beruf).
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 5 Bildung (Beruf) (pick)](../../svg/ai/ai-start-bildung-beruf.svg)
 
@@ -67,21 +67,21 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495fe0` |
 | 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495fe0` |
 | 2 | Selected (returns 5 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495fe0` |
-| 3 | Top-level call? | automatic | `phase != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00495fe0` |
-| 4 | Top-level call? | automatic |  | Profession and home present? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00495fe0` |
-| 5 | Profession and home present? | automatic | `!has_job` | Delegate to sub-method | An actor without a profession sends {type 0xe} with code 0 under parent id 5. Which method answers this request was not established. | `request_code = 2` |  | `0x00495fe0` |
-| 6 | Profession and home present? | automatic | `!has_home && !kind3` | Delegate to sub-method | Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer. | `request_code = 1` | `gm_GetStatRecord` | `0x00495fe0` |
-| 7 | Profession and home present? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_StartHandlungSearch` | `0x00495fe0` |
-| 8 | Profession and home present? | automatic |  | Which key talent can be trained? | The two talents with the highest weight in the profession record are found and all talents are priced. |  | `gm_RandomMod` `gm_GetCitySkillAverage` `gm_CheckPrivilege` | `0x00495fe0` |
-| 9 | Which key talent can be trained? | automatic | `!best_ok && !second_ok` | Delegate to sub-method | Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. Which method answers this request was not established. | `request_code = 2` |  | `0x00495fe0` |
-| 10 | Which key talent can be trained? | automatic | `best_ok && second_ok && coin == 0` | Can the talent be trained at home? | Both qualify and the coin picks the second talent. | `talent = 2` | `gm_RandomMod` | `0x00495fe0` |
-| 11 | Which key talent can be trained? | automatic | `best_ok` | Can the talent be trained at home? | The most important talent is trained. | `talent = 1` |  | `0x00495fe0` |
-| 12 | Which key talent can be trained? | automatic |  | Can the talent be trained at home? | Only the second talent qualifies. | `talent = 2` |  | `0x00495fe0` |
-| 13 | Can the talent be trained at home? | automatic | `kind3 && pick >= 2 && !flag_ok` | Rejected (returns 0) | A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established. | returns `0` |  | `0x00495fe0` |
-| 14 | Can the talent be trained at home? | automatic | `!kind3 && pick >= 2 && !item_present` | Delegate to sub-method | The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}. | `request_code = 1` | `gm_QueryEntities` | `0x00495fe0` |
-| 15 | Can the talent be trained at home? | automatic |  | Selected (returns 5 or sub-method id) | The character will train the talent its profession needs. out1 = {type 0xe, talent index, cost in points at +0x10}. | `ret = 5`<br>returns `5` |  | `0x00495fe0` |
-| 16 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 5 or sub-method id) | A method takes the request. Both request records are copied out and its id is returned. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x00495fe0` |
-| 17 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` |  | `0x00495fe0` |
+| 3 | Top-level call? | automatic | `phase != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00496034` |
+| 4 | Top-level call? | automatic |  | Profession and home present? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00496043` |
+| 5 | Profession and home present? | automatic | `!has_job` | Delegate to sub-method | An actor without a profession sends {type 0xe} with code 0 under parent id 5. Which method answers this request was not established. | `request_code = 2` |  | `0x00496081` |
+| 6 | Profession and home present? | automatic | `!has_home && !kind3` | Delegate to sub-method | Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer. | `request_code = 1` | `gm_GetStatRecord` | `0x004960f9` |
+| 7 | Profession and home present? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_StartHandlungSearch` `gm_GetStatRecord` | `0x00496116` |
+| 8 | Profession and home present? | automatic |  | Which key talent can be trained? | The two talents with the highest weight in the profession record are found and all talents are priced. |  | `gm_RandomMod` `gm_GetCitySkillAverage` `gm_CheckPrivilege` `gm_GetStatRecord` `he_StartHandlungSearch` | `0x0049612f` |
+| 9 | Which key talent can be trained? | automatic | `!best_ok && !second_ok` | Delegate to sub-method | Neither key talent can be trained. The actor sends {type 0xf} with code 0 under parent id 5. Which method answers this request was not established. | `request_code = 2` |  | `0x00496311` |
+| 10 | Which key talent can be trained? | automatic | `best_ok && second_ok && coin == 0` | Can the talent be trained at home? | Both qualify and the coin picks the second talent. | `talent = 2` | `gm_RandomMod` | `0x00496326` |
+| 11 | Which key talent can be trained? | automatic | `best_ok` | Can the talent be trained at home? | The most important talent is trained. | `talent = 1` |  | `0x00496333` |
+| 12 | Which key talent can be trained? | automatic |  | Can the talent be trained at home? | Only the second talent qualifies. | `talent = 2` |  | `0x00496337` |
+| 13 | Can the talent be trained at home? | automatic | `kind3 && pick >= 2 && !flag_ok` | Rejected (returns 0) | A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established. | returns `0` |  | `0x00496339` |
+| 14 | Can the talent be trained at home? | automatic | `!kind3 && pick >= 2 && !item_present` | Delegate to sub-method | The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}. | `request_code = 1` | `gm_QueryEntities` | `0x004963d6` |
+| 15 | Can the talent be trained at home? | automatic |  | Selected (returns 5 or sub-method id) | The character will train the talent its profession needs. out1 = {type 0xe, talent index, cost in points at +0x10}. | `ret = 5`<br>returns `5` | `gm_QueryEntities` | `0x0049645c` |
+| 16 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 5 or sub-method id) | A method takes the request. Both request records are copied out and its id is returned. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x0049642b` |
+| 17 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `0x0049642b` |
 
 ## Events
 
@@ -117,7 +117,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL decompile at 0x00495fe0.
+- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL disassembly at 0x00495fe0; ai_StartBildungBeruf.c agrees with it.
 - The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.
 - The point pool is the actor's action points at +0x194.
 - The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights.

@@ -10,9 +10,9 @@ Byte +0x110 of a character counts the remaining steps of a short glide to the ta
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 2 | 5 |  |
+| fsm | 3 (Component) | 2 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Step to target position counter](../../svg/characters/ch-step-to-target.svg)
 
@@ -26,6 +26,7 @@ stateDiagram-v2
     s1 --> s0: step [reached]
     s1 --> s0: step [steps ≤ 1]
     s1 --> s1: step
+    s1 --> s0: path-fail
 ```
 
 ## States
@@ -44,6 +45,7 @@ stateDiagram-v2
 | 2 | Gliding | step | `reached` | No glide | The target vector is reset to d3_ZeroVec4. | `steps = 0`<br>`snapped = 1` | `d3_SetObjectPosition` `d3_SetNodePosition` | `ch_StepToTargetPosition.c:52` |
 | 3 | Gliding | step | `steps <= 1` | No glide | The budget ran out before the target was reached. The offset stays as it is. | `steps = 0`<br>`snapped = 0` | `d3_SetObjectPosition` | `ch_StepToTargetPosition.c:47` |
 | 4 | Gliding | step |  | Gliding | The character slides one step closer and one step of its budget is used up. | `steps--` | `d3_NormalizeVector` `d3_SetObjectPosition` | `ch_StepToTargetPosition.c:47` |
+| 5 | Gliding | path-fail |  | No glide | When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are. | `steps = 0`<br>`snapped = 0` | `FindPath` | `ch_BuildWalkPath.c:164` |
 
 ## Events
 
@@ -51,6 +53,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `arm` | counter set | The writer of +0x110 and +0x114 was not found in the reconstructed C. |
 | `step` | ch_StepToTargetPosition() | The per frame update moves a gliding character one small step toward its target. |
+| `path-fail` | ch_BuildWalkPath() finds no path | A walk action of this character asked FindPath for a route and got none. |
 
 ## Variables
 
@@ -69,4 +72,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller was found in the reconstructed C, and gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type.
+- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:164, clears it. gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type.

@@ -12,7 +12,7 @@ Turns the raw left button state into what the game reacts to. A release counts a
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 17 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Left button click, double click and drag detector](../../svg/app/app-io-mouse-left-click.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | up | `msgbox_pending` | Button up, nothing armed | A message box was just closed with the mouse; the release that follows must not act on what lies under the box. | `clicked = 0`<br>`dragging = 0`<br>`press_t = 0`<br>`arm_t = -1` |  | `0x00411c15` |
+| 0 | any state | up | `msgbox_pending` | Button up, nothing armed | A message box was just closed with the mouse; the release that follows must not act on what lies under the box. The update also clears the left held field (index 4) and io_MessageBoxClickPending. | `clicked = 0`<br>`dragging = 0`<br>`press_t = 0`<br>`arm_t = -1` |  | `0x00411c15` |
 | 1 | Button up, nothing armed | down |  | Down, timing a click | The press point and time are remembered. | `press_t = now`<br>`clicked = 0`<br>`double_click = 0` |  | `0x00411c40` |
 | 2 | Down, timing a click | tick | `now - press_t > 0xf \|\| moved` | Dragging | Held longer than 15 ticks or moved more than 3 pixels: no longer a click. | `dragging = 1`<br>`press_t = now`<br>`arm_t = -1` |  | `0x00411beb` |
 | 3 | Down, timing a click | up | `now - press_t <= 0xf && !moved` | Clicked once, double click possible | A clean click. It is reported and the double click window opens. | `clicked = 1`<br>`arm_t = now`<br>`press_t = 0` |  | `0x00411ca9` |
@@ -70,7 +70,7 @@ stateDiagram-v2
 | 9 | Clicked once, double click possible | tick |  | Clicked once, double click possible | Waiting for a possible second click. The click edge itself lasts one update. | `clicked = 0` |  | `0x00411c60` |
 | 10 | Clicked once, double click possible | down |  | Down again while armed | The second press of a possible double click. | `press_t = now`<br>`clicked = 0` |  | `0x00411c40` |
 | 11 | Down again while armed | tick | `now - press_t > 0xf \|\| moved` | Dragging | The second press turned into a drag, which cancels the double click. | `dragging = 1`<br>`arm_t = -1`<br>`press_t = now` |  | `0x00411beb` |
-| 12 | Down again while armed | tick | `now - arm_t > 0x28` | Down, timing a click | The double click window ran out while the button was down; this press is treated as a first press. | `arm_t = -1`<br>`press_t = now` |  | `0x00411c6d` |
+| 12 | Down again while armed | tick | `now - arm_t > 0x28` | Down, timing a click | The double click window ran out while the button was down. The press time is cleared and restarts at the next update, so this press is treated as a first press. | `arm_t = -1`<br>`press_t = 0` |  | `0x00411c6d` |
 | 13 | Down again while armed | tick |  | Down again while armed | Still within both time limits. |  |  | `0x00411c06` |
 | 14 | Down again while armed | up | `now - arm_t < 0x28 && now - press_t <= 0xf && !moved` | Button up, nothing armed | Second click in time: a double click is reported instead of a click. | `double_click = 1`<br>`clicked = 0`<br>`arm_t = -1`<br>`press_t = 0` |  | `0x00411c8b` |
 | 15 | Down again while armed | up | `now - press_t <= 0xf && !moved` | Clicked once, double click possible | The second release came exactly at the limit of the window, so it counts as a new first click. | `clicked = 1`<br>`arm_t = now`<br>`press_t = 0` |  | `0x00411ca9` |
@@ -107,7 +107,7 @@ stateDiagram-v2
 
 Native code differs from the recovered C source here.
 
-- The C source clears the press time (0x6b5c98) unconditionally after the left button block. The native code has no such store, so the press timer survives between calls as modelled here.
+- The Gold branch of the C (REBREW_GOLD, io_UpdateMouseClickState.c:107) clears the press time (0x6310c8) unconditionally after the left button block. Gold native 0x00410ac0 has no such store (0x00410c0a falls through to the right button code), so the press timer survives between calls as modelled here. The GoldTL branch of the C matches native.
 
 ## Notes
 

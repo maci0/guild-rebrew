@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1241 938" width="1241" height="938" role="img" aria-labelledby="t d" data-machine="ai-start-baumeister" data-body="0 74 1241 864">
-<title id="t">AI method 0x2f Baumeister (pick)</title><desc id="d">Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance upgrades a wall or tower or prepares a new build site.</desc>
+<title id="t">AI method 0x2f Baumeister (pick)</title><desc id="d">Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

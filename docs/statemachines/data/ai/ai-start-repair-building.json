@@ -72,7 +72,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Preset path: the building has flag bits 5 at +0x5a."
+      "doc": "Preset path: the building has a bit of mask 5 set in its state flags at +0x5a."
     },
     {
       "name": "budget",
@@ -131,7 +131,7 @@
       "id": "c-preset",
       "label": "Preset building repairable?",
       "kind": "choice",
-      "doc": "The named building must exist, must not be burning or under construction (flag bits 5), and the repair must fit the caller's budget."
+      "doc": "The named building must exist, must have no bit of mask 5 set in its state flags at +0x5a (meaning of these bits not established), and the repair must fit the caller's budget."
     },
     {
       "id": "selected",
@@ -265,6 +265,6 @@
     }
   ],
   "notes": [
-    "The first and third arguments are unused, so the callback also answers nested calls from the Baumeister and Buergermeister callbacks, which preset the building and pass the town funds as budget."
+    "The first and third arguments are unused, so the callback also answers the nested calls (parent id 0xf, request code 0) from ai_StartBaumeister, ai_StartBuergermeister, ai_StartBuergermeisterKerker, ai_StartBuergermeisterRathaus and ai_StartUpgradeZunft, which preset the building and the repair percent and pass a budget in treasury_request+8 (for ai_StartUpgradeZunft the value of the guild fund object 0x142)."
   ]
 }

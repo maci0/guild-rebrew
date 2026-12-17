@@ -12,7 +12,7 @@ Computer player method 0x11: build or enlarge the residence (Wohnsitz). The pick
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 17 | 42 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x11 Wohnsitz bauen](../../svg/ai/ai-method-wohnsitz-bauen.svg)
 
@@ -122,8 +122,8 @@ stateDiagram-v2
 | 12 | Own decision or request? | automatic | `req_type == 0` | Can the current home be enlarged? | No request came in, so the actor reviews its own housing. |  |  | `0x00497ec0` |
 | 13 | Own decision or request? | automatic | `req_type == 5` | Requested house: upgrade or new? | Another method asks for a specific house type. |  |  | `0x00497ec0` |
 | 14 | Own decision or request? | automatic |  | Rejected (returns 0) | A building reference (type 4) is accepted by the entry test but has no plan here. | returns `0` |  | `0x00497ec0` |
-| 15 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3) && site_ok` | Enlargement affordable? | The home is enlarged to the next type. For home type 7 the native loop reads the stack slot before the type list (the result of the action search, 0), so the next type is 0. | `plan = 1` | `ai_PrepareBuildSite` `gm_CalcBuildingCost` | `0x00497ec0` |
-| 16 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3)` | Rejected (returns 0) | The site check for the enlargement failed. | returns `0` |  | `0x00497ec0` |
+| 15 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3) && site_ok` | Enlargement affordable? | The home is enlarged to the next type (4 to 5, 6 to 7). A home of type 7 cannot reach this branch (its level byte is 4); if it did, the native loop would read the stack slot before the type list, which holds the scan index of the residence building found (0x0049811d), not 0. | `plan = 1` | `ai_PrepareBuildSite` `gm_CalcBuildingCost` | `0x00498104` |
+| 16 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && (home_level < 2 \|\| home_level == 3)` | Rejected (returns 0) | The site check for the enlargement failed. | returns `0` |  | `0x0049815f` |
 | 17 | Can the current home be enlarged? | automatic | `has_home && home_is_house && !home_busy && home_level == 5` | Rejected (returns 0) | A home with prototype level byte 5 is left alone. What level 5 stands for was not established. | returns `0` |  | `0x00497ec0` |
 | 18 | Can the current home be enlarged? | automatic |  | New type 6 house possible? | There is no home that can be enlarged, so a new house is planned, the better type 6 first. |  |  | `0x00497ec0` |
 | 19 | Enlargement affordable? | automatic | `price <= funds` | Selected (returns 0x11 or 0x33) | The character can afford to enlarge its home and will do so. out1 = {type 5, next house type, 1}, out2 = {type 4, home building id, 1}. | `ret = 0x11`<br>returns `0x11` |  | `0x00497ec0` |

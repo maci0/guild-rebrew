@@ -87,13 +87,13 @@
       "id": "c02",
       "label": "0x02 status 2 (rejected) marker",
       "value": "0x02",
-      "doc": "Marker that a command group failed its checks. The handler returns failure, so the player's request ends as refused and nothing changes. Client handler: cm_RejectCommand. Server handler: cm_RejectCommand."
+      "doc": "Marks a refused command. When a command group fails its checks, cm_CheckCommandGroup rewrites the group start, every member and the group end to 0x02, so none of them runs its own handler. The handler returns failure and nothing changes. Client handler: cm_RejectCommand. Server handler: cm_RejectCommand."
     },
     {
       "id": "c03",
       "label": "0x03 queue init handshake",
       "value": "0x03",
-      "doc": "Handshake a client sends when it sets up its command queue. Inside the game dispatch it has no effect; the server answers it in the lobby receive path. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
+      "doc": "Handshake a client sends when it sets up its command queue; the server answers it in the lobby receive path. If one reaches the game dispatch, cm_ChkCommandType rejects it because 0x03 is not one of the types 0x00, 0x05, 0x06 and 0x07 it accepts. Client handler: cm_ChkCommandType. Server handler: cm_ChkCommandType."
     },
     {
       "id": "c04",
@@ -153,13 +153,13 @@
       "id": "c0d",
       "label": "0x0d cmdt_CHANGE_PLAYER_IDENTITY",
       "value": "0x0d",
-      "doc": "Changes a player's identity through gm_ChangePlayerIdentityImpl, used when control passes to another family member. Details of the swap were not traced. Client handler: cm_ExChangePlayerIdentity. Server handler: cm_ExChangePlayerIdentity."
+      "doc": "Changes a player's identity, used when control passes to another family member. The client calls gm_TransferDynastyEstate and, on success, offers the new character from a graveyard slot to the office candidate pool; the server calls gm_ChangePlayerIdentityImpl. Client handler: cm_ExChangePlayerIdentity. Server handler: cm_ExChangePlayerIdentity."
     },
     {
       "id": "c0e",
       "label": "0x0e cmdt_FREE",
       "value": "0x0e",
-      "doc": "Deletes a record (person, building or object) by id. Client handler: cm_ExFreeEntity. Server handler: cm_ExFree."
+      "doc": "Deletes a building or a person by id. An id that resolves to an Objekt is refused (the server logs \"Can't free Objects\"). Client handler: cm_ExFreeEntity. Server handler: cm_ExFree."
     },
     {
       "id": "c0f",
@@ -249,19 +249,19 @@
       "id": "c1d",
       "label": "0x1d cm_ExSetHE",
       "value": "0x1d",
-      "doc": "Client only: updates an existing Handlung record. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSetHE. Server handler: cm_ChainNoop."
+      "doc": "Client only: updates an existing Handlung record found by id: three 14 byte headers, the action state and the 0xa0 byte payload. An unknown id fails. Client handler: cm_ExSetHE. Server handler: cm_ChainNoop."
     },
     {
       "id": "c1e",
       "label": "0x1e cm_ExAdvanceGameTick",
       "value": "0x1e",
-      "doc": "Client only: advances the simulation by one game tick, so all machines step the world at the same command. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExAdvanceGameTick. Server handler: cm_ChainNoop."
+      "doc": "Client only: sets the game time to the timestamp in the packet when that is later than the current time, then runs the due actions, the population step and the AI turns, so every machine steps the world at the same command. Client handler: cm_ExAdvanceGameTick. Server handler: cm_ChainNoop."
     },
     {
       "id": "c1f",
       "label": "0x1f cm_ExExitToMainFrame",
       "value": "0x1f",
-      "doc": "Client only: leaves the running game and returns to the main frame, for example when a session ends. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
+      "doc": "Client only: closes every frame stacked above the main game loop (main_ExitToFrameHandler with main_RunGameLoop), so open dialogs and screens return to the running game. It does not leave the game. Client handler: cm_ExExitToMainFrame. Server handler: cm_ChainNoop."
     }
   ],
   "transitions": [
@@ -360,7 +360,7 @@
       "calls": [
         "cm_ChkCommandType"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Handshake a client sends when it sets up its command queue. Inside the game dispatch it has no effect; the server answers it in the lobby receive path.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. cm_ChkCommandType returns 1 for type 0x03 without marking the request done, so nothing changes.",
       "src": "0x0068a9ec"
     },
     {
@@ -371,7 +371,7 @@
       "calls": [
         "cm_ChkCommandType"
       ],
-      "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
+      "doc": "cm_ChkCommandType returns 1 for type 0x03 and logs \"Invalid Commandtype in Execution\". The server then sends the packet back to its sender only, as type 0x02, instead of relaying it.",
       "src": "command.c:2053"
     },
     {
@@ -648,9 +648,12 @@
       "event": "exec-client",
       "guard": "cmd == 0x0d",
       "calls": [
-        "cm_ExChangePlayerIdentity"
+        "cm_ExChangePlayerIdentity",
+        "gm_TransferDynastyEstate",
+        "gv_FindEntityGraveyardSlot",
+        "gv_RequestAddCandidateToOfficePool"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes a player's identity through gm_ChangePlayerIdentityImpl, used when control passes to another family member. Details of the swap were not traced.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. gm_TransferDynastyEstate moves the estate to the new character; on success a character found in a graveyard slot is offered to the office candidate pool.",
       "src": "0x0068aa14"
     },
     {
@@ -659,9 +662,10 @@
       "event": "exec-server",
       "guard": "cmd == 0x0d",
       "calls": [
-        "cm_ExChangePlayerIdentity"
+        "cm_ExChangePlayerIdentity",
+        "gm_ChangePlayerIdentityImpl"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExChangePlayerIdentity), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a player's identity through gm_ChangePlayerIdentityImpl, used when control passes to another family member. Details of the swap were not traced.",
+      "doc": "The server applies the change to its own copy of the world with gm_ChangePlayerIdentityImpl. The handler returns success even when that fails (it only logs \"cm_ExChangePlayerIdentity() failed\"), so the packet is always relayed.",
       "src": "command.c:2063"
     },
     {
@@ -679,7 +683,7 @@
       "calls": [
         "cm_ExFreeEntity"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Deletes a record (person, building or object) by id.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Deletes a building (gm_FreeGebaeude on the client, gm_CleanupBuildingEntity on the server) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
       "src": "0x0068aa18"
     },
     {
@@ -690,7 +694,7 @@
       "calls": [
         "cm_ExFree"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a record (person, building or object) by id.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a building (gm_FreeGebaeude on the client, gm_CleanupBuildingEntity on the server) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
       "src": "command.c:2064"
     },
     {
@@ -1114,7 +1118,7 @@
       "calls": [
         "cm_ExSetHE"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client only: updates an existing Handlung record. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The Handlung with the given id gets the new headers, action state and payload; if it is not found the request ends refused.",
       "src": "0x0068aa54"
     },
     {
@@ -1143,7 +1147,7 @@
       "calls": [
         "cm_ExAdvanceGameTick"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client only: advances the simulation by one game tick, so all machines step the world at the same command. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. A timestamp that is not later than the current game time changes nothing but still marks the request done.",
       "src": "0x0068aa58"
     },
     {
@@ -1170,9 +1174,10 @@
       "event": "exec-client",
       "guard": "cmd == 0x1f",
       "calls": [
-        "cm_ExExitToMainFrame"
+        "cm_ExExitToMainFrame",
+        "main_ExitToFrameHandler"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Client only: leaves the running game and returns to the main frame, for example when a session ends. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Every frame above the game loop is asked to close and the player is back on the game screen.",
       "src": "0x0068aa5c"
     },
     {

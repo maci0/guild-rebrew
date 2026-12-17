@@ -201,7 +201,7 @@
         "gm_GetEntityUiFlags",
         "sv_ClearObjectSelection"
       ],
-      "doc": "A person the player cannot command was clicked; the old selection is cleared.",
+      "doc": "A person the player cannot command was clicked; the old selection is cleared. Both character branches run only when byte +8 of the character slot is nonzero; a character with byte +8 equal to 0 leaves the selection unchanged (0x005308a6).",
       "src": "0x005308ca"
     },
     {

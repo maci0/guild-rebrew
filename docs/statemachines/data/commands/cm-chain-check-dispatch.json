@@ -91,7 +91,7 @@
       "id": "k38",
       "label": "0x38 cmdt_SET_GEB_BESITZER",
       "value": "0x38",
-      "doc": "The building and the new owner must be valid before a building changes hands. Server check: cm_ChkSetGebBesitzer. Client check: cm_ChkSetGebBesitzer. A nonzero return rejects the group."
+      "doc": "The building must exist and have flag mask 2 set in its byte +0x5a before it changes hands. The new owner is not checked. Server check: cm_ChkSetGebBesitzer. Client check: cm_ChkSetGebBesitzer. A nonzero return rejects the group."
     },
     {
       "id": "k44",
@@ -115,13 +115,13 @@
       "id": "k54",
       "label": "0x54 cmdt_JOIN_LEAVE_ELECTION",
       "value": "0x54",
-      "doc": "A candidate can only join an election with a free slot and only leave one they are in. Server check: cm_ChkJoinLeaveElection. Client check: cm_ChkJoinLeaveElection. A nonzero return rejects the group."
+      "doc": "A candidate can only join an election (object 0x12d) they are not yet in and that has a free slot of four, and only leave one they are in. The 'cler' action is allowed only when the election object exists and the building's slot owner is the city, empty or of type 0xf. Server check: cm_ChkJoinLeaveElection. Client check: cm_ChkJoinLeaveElection. A nonzero return rejects the group."
     },
     {
       "id": "k59",
       "label": "0x59 cmdt_CUTSCENE_READY",
       "value": "0x59",
-      "doc": "None of the characters may already be reserved for a different cutscene. Server check: cm_ChkCutsceneReady. Client check: cm_ChkCutsceneReady. A nonzero return rejects the group."
+      "doc": "The cutscene id must not be -1, and none of the up to 16 characters in state 6 or 7 may already be reserved for a different cutscene. Server check: cm_ChkCutsceneReady. Client check: cm_ChkCutsceneReady. A nonzero return rejects the group."
     },
     {
       "id": "noop",
@@ -254,7 +254,7 @@
       "calls": [
         "cm_ChkSetGebBesitzer"
       ],
-      "doc": "The server tests this member before anything in the group runs. The building and the new owner must be valid before a building changes hands.",
+      "doc": "The server tests this member before anything in the group runs. The building must exist and have flag mask 2 set in its byte +0x5a before it changes hands. The new owner is not checked.",
       "src": "command.c:2219"
     },
     {
@@ -265,7 +265,7 @@
       "calls": [
         "cm_ChkSetGebBesitzer"
       ],
-      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The building and the new owner must be valid before a building changes hands.",
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The building must exist and have flag mask 2 set in its byte +0x5a before it changes hands. The new owner is not checked.",
       "src": "0x0068ac68"
     },
     {
@@ -370,7 +370,7 @@
       "calls": [
         "cm_ChkJoinLeaveElection"
       ],
-      "doc": "The server tests this member before anything in the group runs. A candidate can only join an election with a free slot and only leave one they are in.",
+      "doc": "The server tests this member before anything in the group runs. A candidate can only join an election (object 0x12d) they are not yet in and that has a free slot of four, and only leave one they are in. The 'cler' action is allowed only when the election object exists and the building's slot owner is the city, empty or of type 0xf.",
       "src": "command.c:2247"
     },
     {
@@ -381,7 +381,7 @@
       "calls": [
         "cm_ChkJoinLeaveElection"
       ],
-      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. A candidate can only join an election with a free slot and only leave one they are in.",
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. A candidate can only join an election (object 0x12d) they are not yet in and that has a free slot of four, and only leave one they are in. The 'cler' action is allowed only when the election object exists and the building's slot owner is the city, empty or of type 0xf.",
       "src": "0x0068acd8"
     },
     {
@@ -399,7 +399,7 @@
       "calls": [
         "cm_ChkCutsceneReady"
       ],
-      "doc": "The server tests this member before anything in the group runs. None of the characters may already be reserved for a different cutscene.",
+      "doc": "The server tests this member before anything in the group runs. The cutscene id must not be -1, and none of the up to 16 characters in state 6 or 7 may already be reserved for a different cutscene.",
       "src": "command.c:2252"
     },
     {
@@ -410,7 +410,7 @@
       "calls": [
         "cm_ChkCutsceneReady"
       ],
-      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. None of the characters may already be reserved for a different cutscene.",
+      "doc": "Each client repeats the test when the group arrives, so all machines reach the same verdict. The cutscene id must not be -1, and none of the up to 16 characters in state 6 or 7 may already be reserved for a different cutscene.",
       "src": "0x0068acec"
     },
     {

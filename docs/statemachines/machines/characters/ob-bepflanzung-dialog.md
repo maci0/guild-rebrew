@@ -12,7 +12,7 @@ ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepfla
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 4 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Bepflanzung (planting) placement loop](../../svg/characters/ob-bepflanzung-dialog.svg)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 6 | Placing, cell refused | pick | `hit && has_preview && cell_ok` | Placing, cell allowed | The cursor moved back to a spot where planting is allowed and the preview loses its red color. |  | `d3_PickFloorPoint` `d3_SetNodePosition` `plt_CheckZoneAvailability` `d3_SetSubtreeColor` | `0x005c5629` |
 | 7 | Placing, cell refused | pick |  | Placing, cell refused | Without a hit the last verdict is kept. |  | `d3_PickFloorPoint` `d3_SetSubtreeColor` | `0x005c5655` |
 | 8 | Placing, cell allowed | left-click | `hit` | Waiting for the plant command | Sends building id, cell and plant type. |  | `cm_SendChainRecordLookup` `cm_GetCommandStatus` | `0x005c56ac` |
-| 9 | Placing, cell allowed | left-click |  | Placing, cell allowed | The click cannot plant, for example because no preview plant is loaded. |  |  | `0x005c5664` |
+| 9 | Placing, cell allowed | left-click |  | Placing, cell allowed | The click is not over the ground (no floor point under the cursor), so it cannot plant. A missing preview does not block the click: the last verdict, 1 at the start, still applies. |  |  | `0x005c5664` |
 | 10 | Placing, cell refused | left-click |  | Placing, cell refused | A click on a spot where planting is not allowed does nothing. |  |  | `0x005c5664` |
 | 11 | Waiting for the plant command | server-reply | `cmd_result` | Placing, cell allowed | The new plant object starts 60 units below the spot and rises in 0x32 steps. | `fee = max(price / 2, 0x400)`<br>`planted++` | `cm_GetCommandResult` `eval_ObjektPreis2Credits` `cm_RequestMoveCredits` `init_SetPflanzenMap` `d3_SetNodePosition` `d3_AnimateObjectTransform` | `0x005c5743` |
 | 12 | Waiting for the plant command | server-reply |  | Placing, cell allowed | The plant command was answered and the player can place the next plant. |  | `cm_GetCommandResult` | `0x005c56da` |
@@ -110,7 +110,7 @@ stateDiagram-v2
 | `has_floor` | input | bool | 1 |  | d3_CurrentFloor is not null. |
 | `building_found` | input | bool | 1 |  | gm_QueryEntities found the building's record. |
 | `form_ok` | input | bool | 1 |  | d2_LoadForm loaded Misc\PlantBar. |
-| `count` | input | int | 3 | 1..8 | Number of plant types offered (at most 8 slots in the local arrays). |
+| `count` | input | int | 3 | 1..8 | Number of plant types offered (the local arrays hold 8; the code does not check the count, so more than 8 types would overrun them). |
 | `hit` | input | bool | 1 |  | d3_PickFloorPoint returned a floor cell under the cursor. |
 | `cell_ok` | input | bool | 1 |  | The cell has the PFLANZBAR texture and plt_CheckZoneAvailability accepts it. |
 | `cmd_result` | input | bool | 1 |  | cm_GetCommandResult returned a plant record. |
@@ -137,5 +137,6 @@ stateDiagram-v2
 - The loop only ends when main_RunFrameLoop returns 0. main_RunFrameLoop (GOLDTL 0x005373e0, RELOC) called with this handler returns 1 while the handler is on top of its stack; when d2_DialogCloseRequested is nonzero it decrements the flag, pops the handler and returns 0 (main_RunFrameLoop.c:279..286). It returns 0 at once only if the handler is already registered lower on the stack (main_RunFrameLoop.c:266..271). The flag is also set by the frame loop itself when the local player is in a cutscene of type 8 (line 240) or at a round end on the world HUD (line 590). The frame-end guard !loop_alive || close_requested models this.
 - A failed preview load reports "ob_HandleBepflanzung(): Could not load 3D-Objekt-roup" and requests the close (0x005c58e3).
 - The preview path is <groups>vegetation/*pfl_<name>_04.ogr.
+- Before the first preview is loaded at the end of the first pass, a left click over the ground sends the plant command with a null plant info pointer (0x005c5697 reads its type through [esp+0x24], still 0); the model does not cover this first-frame case.
 - The plant command wait runs main_RunFrameLoop(0, 0x677c7) until cm_GetCommandStatus is nonzero; there is no timeout.
 - GOLD has no row for this function. GOLDDETL 0x005a7590 was disassembled and compared with GOLDTL 0x005c5310: both are 485 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (for example 0x0064d470 against 0x00605860).

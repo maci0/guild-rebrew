@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the byte at entity+0x1e8 (needed by kind 3 entities)."
+      "doc": "Mask 4 of the byte at entity+0x1e8 (needed by kind 3 entities)."
     },
     {
       "name": "has_0x15",
@@ -110,7 +110,7 @@
       "id": "c-home",
       "label": "Residence and object 0x15?",
       "kind": "choice",
-      "doc": "Threatening is done from the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 4 instead."
+      "doc": "Threatening is done from the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 4 at +0x1e8 instead."
     },
     {
       "id": "c-target",
@@ -187,7 +187,7 @@
       "to": "rejected",
       "guard": "kind3 && !flag_4",
       "returns": "0",
-      "doc": "A character of kind 3 cannot threaten anyone without flag bit 4, which stands in for a residence with object 0x15. See lines 42 and 47.",
+      "doc": "A character of kind 3 cannot threaten anyone without mask 4 at +0x1e8, which stands in for a residence with object 0x15. See lines 42 and 47.",
       "src": "ai_StartDrohen.c:43"
     },
     {
@@ -203,6 +203,9 @@
     {
       "from": "c-home",
       "to": "c-target",
+      "calls": [
+        "gm_QueryEntities"
+      ],
       "src": "ai_StartDrohen.c:68",
       "doc": "The actor is equipped and chooses a victim."
     },
@@ -226,7 +229,8 @@
       ],
       "calls": [
         "gm_CalcSkillDuelScore",
-        "gm_RandomFloat01"
+        "gm_RandomFloat01",
+        "ai_SelectDrohenTarget"
       ],
       "returns": "0x28",
       "src": "ai_StartDrohen.c:75",
@@ -235,6 +239,11 @@
     {
       "from": "c-target",
       "to": "c-sub",
+      "calls": [
+        "ai_SelectDrohenTarget",
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01"
+      ],
       "doc": "Request {type 4, a 3, b 1, f 0.0} with request code 0.",
       "src": "ai_StartDrohen.c:83"
     },
@@ -254,6 +263,9 @@
     {
       "from": "c-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartDrohen.c:40",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."

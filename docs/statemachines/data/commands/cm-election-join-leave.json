@@ -127,7 +127,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "The character is already a candidate. Already a candidate.",
+      "doc": "The character is already a candidate, so a second slot is refused.",
       "src": "command.c:7260"
     },
     {
@@ -159,7 +159,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "The character tries to withdraw without being a candidate. Not a candidate.",
+      "doc": "The character tries to withdraw without being a candidate, so the command is refused.",
       "src": "command.c:7293"
     },
     {

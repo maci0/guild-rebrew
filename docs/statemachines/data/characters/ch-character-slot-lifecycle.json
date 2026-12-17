@@ -228,6 +228,46 @@
       "doc": "The first character is created with its model."
     },
     {
+      "from": "populated",
+      "to": "full",
+      "event": "create-at",
+      "guard": "mesh_ok && used == 767",
+      "actions": [
+        "used = 768"
+      ],
+      "calls": [
+        "ch_Create",
+        "ch_CreateMesh"
+      ],
+      "src": "ch_CreateAtPosition.c:13",
+      "doc": "The character created with its model takes the last free slot."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "create-at",
+      "guard": "!mesh_ok",
+      "calls": [
+        "ch_Create",
+        "ch_CreateMesh",
+        "ch_DestroyCharacter"
+      ],
+      "src": "ch_CreateAtPosition.c:15",
+      "doc": "The model fails to load, so the new character is destroyed again and 0 is returned."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "create-at",
+      "calls": [
+        "ch_Create",
+        "ch_CreateMesh",
+        "ch_DestroyCharacter"
+      ],
+      "src": "ch_CreateAtPosition.c:15",
+      "doc": "ch_Create finds no free slot and reports too many characters; ch_CreateMesh and ch_DestroyCharacter return at once for the null record and 0 is returned."
+    },
+    {
       "from": "empty",
       "to": "populated",
       "event": "load-slot",
@@ -251,11 +291,29 @@
     },
     {
       "from": "populated",
+      "to": "full",
+      "event": "load-slot",
+      "guard": "slot_free && used == 767",
+      "actions": [
+        "used = 768"
+      ],
+      "src": "ch_AllocateCharacterSlot.c:18",
+      "doc": "The saved character gets back its old slot index, which was the last free one."
+    },
+    {
+      "from": "populated",
       "to": "populated",
       "event": "load-slot",
       "guard": "!slot_free",
       "src": "ch_AllocateCharacterSlot.c:16",
       "doc": "The requested slot is taken, so 0 is returned; the record allocated before the test is not freed."
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "load-slot",
+      "src": "ch_AllocateCharacterSlot.c:16",
+      "doc": "Every slot is taken, so 0 is returned; the record allocated before the test is not freed."
     },
     {
       "from": "populated",
@@ -302,6 +360,9 @@
       ],
       "calls": [
         "ch_ClearActionQueue",
+        "ch_ReleaseMorphAnimation",
+        "d3_DestroyObject",
+        "ch_FreeAuxData",
         "m_FreeTracked"
       ],
       "src": "ch_DestroyCharacter.c:27",

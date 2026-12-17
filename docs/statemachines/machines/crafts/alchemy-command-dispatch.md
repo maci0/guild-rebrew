@@ -12,7 +12,7 @@ ahm_DispatchCommand executes one alchemy command on the laboratory of the named 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 13 | 17 | `*(unsigned int*)(cfg + 0x10)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemy command dispatcher](../../svg/crafts/alchemy-command-dispatch.svg)
 
@@ -104,7 +104,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `entity` | input | bool | 1 |  | gm_LookupEntityRecordById found the character. |
-| `is_alchemist` | input | bool | 1 |  | ahm_CheckFlag: flag bit 4, home building category 0x1e, record present. |
+| `is_alchemist` | input | bool | 1 |  | ahm_CheckFlag: mask 4 in the character flags at +0x1cc, home building category 0x1e, laboratory record present. |
 | `tag` | input | int | 1 | 0 = other, 1 = ahm_SET_MATCHING_SLOT_VALUE 0x61535263, 2 = ahm_APPLY_COLOR_COMPONENT 0x61437353, 3 = ahm_FIRE 0x46697245, 4 = ahm_ACCUMULATE_CLAMPED_VALUE 0x61536d53, 5 = ahm_SLOT_CLEAR_MATCH 0x61736452, 6 = ahm_ALLOCATE_ENTITY_SLOT 0x61616452 | Command tag, numbered here in switch order. |
 | `handler_ok` | input | bool | 1 |  | The chosen handler changed something (returned nonzero). |
 | `status` | output | int | 0 | 1 = done, 2 = failed | Reply to the sender: whether the alchemy command was carried out. |

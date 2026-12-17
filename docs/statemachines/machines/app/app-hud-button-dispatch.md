@@ -12,7 +12,7 @@ When a HUD control was activated (d2_DialogButtonAction != -1) the frame loop co
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 4 (Micro) | 9 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![World HUD button dispatch](../../svg/app/app-hud-button-dispatch.svg)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 4 | Waiting | button-action | `alive && button == 5` | Message filter | The player clicked the filter button and chooses which messages are shown. |  | `d2_RunMessageFilterDialog` | `main_RunFrameLoop.c:546` |
 | 5 | Waiting | button-action | `alive && button == 6` | Stadtstatistik (town statistics) | The player clicked the town button and sees the town statistics. |  | `d2_RunStadtStatistikDialog` | `main_RunFrameLoop.c:549` |
 | 6 | Waiting | button-action | `alive && button == 7` | Stammbaum (family tree) | The player clicked the family tree button and sees the dynasty's ancestors and children. |  | `d2_RunStammbaumDialog` | `main_RunFrameLoop.c:552` |
-| 7 | Waiting | button-action | `!alive && button != 0 && button != 5` | Status banner 0x89 'You are about to die...' | The player's character is dead or dying (byte +8 is 0) and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing. |  | `d2_ShowStatusBanner` | `main_RunFrameLoop.c:564` |
+| 7 | Waiting | button-action | `!alive && button != 0 && button != 5` | Status banner 0x89 'You are about to die...' | There is no local player slot (0xffff) or the player's character is dead or dying (byte +8 is 0), and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing. |  | `d2_ShowStatusBanner` | `main_RunFrameLoop.c:564` |
 | 8 | Privilegien (privileges) | done |  | Waiting | The privileges dialog was closed. |  |  | `main_RunFrameLoop.c:535` |
 | 9 | Player ranking | done |  | Waiting | The ranking dialog was closed. |  |  | `main_RunFrameLoop.c:538` |
 | 10 | Inventory | done |  | Waiting | The inventory dialog was closed. |  |  | `main_RunFrameLoop.c:541` |

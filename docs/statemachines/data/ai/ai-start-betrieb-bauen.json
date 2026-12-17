@@ -82,7 +82,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "An owned workshop, not burning or under construction, below its level limit, outside guild slot 7 (church), whose level is below half the actor's skill value (rounded up) for its guild slot."
+      "doc": "An owned workshop, flags 0x41 at +0x5a clear, below its level limit, outside guild slot 7 (church), whose level is below half the actor's skill value (rounded up) for its guild slot."
     },
     {
       "name": "up_price",
@@ -245,7 +245,7 @@
     {
       "id": "c-home",
       "label": "Home too small for the business?",
-      "doc": "An actor with workshops whose home level is less than a third of the summed workshop levels improves the home first. A home of type 7 (top house) is never improved.",
+      "doc": "An actor with workshops and no home, or whose home level counted from the level of building type 4 (home level - type 4 level + 1) is less than a third of the summed workshop levels, improves the home first. A home of type 7 is never improved.",
       "kind": "choice"
     },
     {
@@ -327,7 +327,7 @@
       "to": "rejected",
       "guard": "kind3 || action != 0 || (phase == 0 && req_type != 0) || (phase == 1 && req_type != 5)",
       "returns": "0",
-      "src": "0x00498670",
+      "src": "0x004986b2",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -338,7 +338,7 @@
         "gm_MapBuildingCatToGuildSlot"
       ],
       "doc": "The spending limit is set to 66% of the treasury and the actor's workshops are counted with their levels.",
-      "src": "0x00498670"
+      "src": "0x004986c8"
     },
     {
       "from": "c-home",
@@ -352,13 +352,13 @@
         "ai_StartWohnsitzBauen"
       ],
       "doc": "The residence method takes over under parent id 0x13 and its answer (0x11 or a loan) is returned.",
-      "src": "0x00498670"
+      "src": "0x00498840"
     },
     {
       "from": "c-home",
       "to": "c-req",
       "doc": "The home is adequate, or the residence method found nothing to do.",
-      "src": "0x00498670"
+      "src": "0x004987cf"
     },
     {
       "from": "c-req",
@@ -366,17 +366,18 @@
       "guard": "req_type != 0",
       "returns": "0",
       "doc": "A nested building request is not served by the workshop plans.",
-      "src": "0x00498670"
+      "src": "0x00498873"
     },
     {
       "from": "c-req",
       "to": "c-upgrade",
       "calls": [
         "gm_CheckStatLevel",
-        "gm_GetOppositeStatIndex"
+        "gm_GetOppositeStatIndex",
+        "gm_MapBuildingCatToGuildSlot"
       ],
       "doc": "The actor's buildings are scanned for a workshop worth enlarging.",
-      "src": "0x00498670"
+      "src": "0x0049887c"
     },
     {
       "from": "c-upgrade",
@@ -391,7 +392,7 @@
       ],
       "returns": "0x13",
       "doc": "The character can afford to enlarge its workshop and will do so. out1 = {type 5, next type, 1}, out2 = {type 4, building id, 1}.",
-      "src": "0x00498670"
+      "src": "0x00498a22"
     },
     {
       "from": "c-upgrade",
@@ -401,22 +402,28 @@
         "plan = 2",
         "shortfall = up_price - funds"
       ],
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
       "doc": "Less than a quarter is missing, so the actor asks for a loan under parent id 0x13.",
-      "src": "0x00498670"
+      "src": "0x00498970"
     },
     {
       "from": "c-upgrade",
       "to": "rejected",
       "guard": "upgrade_found",
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
       "returns": "0",
       "doc": "The enlargement is too expensive. The scan stops at this first candidate.",
-      "src": "0x00498670"
+      "src": "0x0049896a"
     },
     {
       "from": "c-upgrade",
       "to": "c-limit",
       "doc": "No workshop can be enlarged, so the actor thinks about a new one.",
-      "src": "0x00498670"
+      "src": "0x004989c3"
     },
     {
       "from": "c-limit",
@@ -424,14 +431,14 @@
       "guard": "no_build || count > 3",
       "returns": "0",
       "doc": "The actor is barred from building or already runs four workshops.",
-      "src": "0x00498670"
+      "src": "0x004989c3"
     },
     {
       "from": "c-limit",
       "to": "c-site",
       "guard": "slot7_next",
       "doc": "A guild slot 7 (church) workshop qualified for the next level. For that trade the next type is built as a new building.",
-      "src": "0x00498670"
+      "src": "0x004989ef"
     },
     {
       "from": "c-limit",
@@ -439,7 +446,7 @@
       "guard": "ones > 0 && (ones > 2 + kind5 || !tick_match)",
       "returns": "0",
       "doc": "With level 1 workshops still around the actor waits: at most 2 of them (3 for kind 5), and the plan is considered only on one tick in eight.",
-      "src": "0x00498670"
+      "src": "0x004989f5"
     },
     {
       "from": "c-limit",
@@ -450,13 +457,16 @@
       ],
       "returns": "0",
       "doc": "The actor's profession has no workshop type.",
-      "src": "0x00498670"
+      "src": "0x00498a63"
     },
     {
       "from": "c-limit",
       "to": "c-site",
+      "calls": [
+        "gm_JobToBuildingType"
+      ],
       "doc": "The workshop type of the actor's profession is chosen.",
-      "src": "0x00498670"
+      "src": "0x00498a76"
     },
     {
       "from": "c-site",
@@ -472,7 +482,7 @@
       ],
       "returns": "0x13",
       "doc": "The new workshop is affordable. The build order and the site record are returned.",
-      "src": "0x00498670"
+      "src": "0x00498ac4"
     },
     {
       "from": "c-site",
@@ -482,16 +492,24 @@
         "plan = 3",
         "shortfall = price - funds"
       ],
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
       "doc": "Less than a quarter is missing. The loan request here is made with parent id 0, not 0x13.",
-      "src": "0x00498670"
+      "src": "0x00498afa"
     },
     {
       "from": "c-site",
       "to": "rejected",
       "guard": "site_ok",
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
       "returns": "0",
       "doc": "The new workshop is too expensive.",
-      "src": "0x00498670"
+      "src": "0x00498ae2"
     },
     {
       "from": "c-site",
@@ -500,10 +518,14 @@
         "gm_MapEntityStatRange",
         "gm_MapZunftToBuildingCategory",
         "gm_StartFilteredEntitySearch",
-        "he_StartHandlungSearch"
+        "he_StartHandlungSearch",
+        "ai_PrepareBuildSite",
+        "gm_GetOppositeStatIndex",
+        "he_fn_Handlung",
+        "gm_FindNextFilteredEntity"
       ],
       "doc": "No building site is free, so the actor searches the buildings of its trade that are offered for sale (action 0x1b).",
-      "src": "0x00498670"
+      "src": "0x00498b09"
     },
     {
       "from": "c-sale",
@@ -511,7 +533,7 @@
       "guard": "!sale_found",
       "returns": "0",
       "doc": "Nothing suitable is for sale.",
-      "src": "0x00498670"
+      "src": "0x00498c05"
     },
     {
       "from": "c-sale",
@@ -523,7 +545,7 @@
       ],
       "returns": "0x13",
       "doc": "The character can pay the asking price and will buy the workshop. out1 = {type 4, building id, 1}, out2 = {type 8, serial of the sale action}.",
-      "src": "0x00498670"
+      "src": "0x00498bd8"
     },
     {
       "from": "c-sale",
@@ -537,14 +559,17 @@
         "gm_CalculateGebaeudeValue"
       ],
       "doc": "The missing share is small enough. The tolerated gap shrinks when the asking price is above the building's value.",
-      "src": "0x00498670"
+      "src": "0x00498c3d"
     },
     {
       "from": "c-sale",
       "to": "rejected",
+      "calls": [
+        "gm_CalculateGebaeudeValue"
+      ],
       "returns": "0",
       "doc": "The asking price is out of reach.",
-      "src": "0x00498670"
+      "src": "0x00498c7b"
     },
     {
       "from": "c-loan",
@@ -557,20 +582,24 @@
         "ai_StartKreditNehmen"
       ],
       "doc": "A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later.",
-      "src": "0x00498670"
+      "src": "0x00498988"
     },
     {
       "from": "c-loan",
       "to": "rejected",
       "returns": "0",
       "doc": "No lender covers the shortfall.",
-      "src": "0x00498670"
+      "src": "0x00498988"
     }
   ],
   "notes": [
-    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL decompile at 0x00498670; ai_StartBetriebBauen.c agrees with it.",
+    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen.c agrees with it except for the home test listed under findings.",
     "The home-first branch passes two cleared records to ai_StartWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).",
     "The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category) (gm_hire_wages.c, GOLDTL 0x00507910, RELOC), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Guild slot 7 is building category 7, which in A_Geb.dat holds only the church buildings: types 20 Kirche \"Church\", 21 Dom \"Abbey\" and 22 Kathedrale \"Cathedral\" (Text_D_Gebaeude.res 0x5a6, 0x5b4, 0x5c2). A church is not enlarged in place: its next type is built as a new building.",
-    "The run callback of method 0x13 is outside this slice part."
+    "The run callback of method 0x13 is outside this slice part.",
+    "Only the first building with a matching sale action decides the purchase: when it is too expensive the callback asks for a loan or rejects without looking at further buildings."
+  ],
+  "findings": [
+    "ai_StartBetriebBauen.c:102 requires diff >= 0 before the home ratio test; native GOLDTL 0x00498784-0x004987cf only skips a home of type 7 and compares (home level - type 4 level + 1) / sum with 0.33 without a sign test, so a home whose level is below the type 4 level minus one still takes the home-first branch."
   ]
 }

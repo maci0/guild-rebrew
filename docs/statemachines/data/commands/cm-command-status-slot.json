@@ -74,8 +74,9 @@
         "4": "Handlung record",
         "5": "plant record",
         "6": "Straftat record",
-        "8": "no object (default reply)",
-        "9": "cutscene record"
+        "8": "cutscene reply; the pointer is 0 except for cm_ExSendCutInfo, which returns the participant slot",
+        "9": "cutscene record",
+        "7": "character scene instance (cm_ExSpawnBuildingCharacter with status 2, cm_ExChrGotoBuilding with status 1)"
       },
       "doc": "Byte 1 the handler writes into the slot."
     },
@@ -111,6 +112,11 @@
       "doc": "The handler applied the change."
     },
     {
+      "id": "handler-ok-2",
+      "label": "handler succeeds with status 2",
+      "doc": "A character or scene handler did its work but writes 2 into the status byte, as cm_SetCharacterPosition and the other character commands do."
+    },
+    {
       "id": "handler-fail",
       "label": "handler returns without status 1",
       "doc": "The handler refused the command."
@@ -144,7 +150,7 @@
       "id": "s2",
       "label": "2 Failed or executing",
       "value": "2",
-      "doc": "The request failed, or it is just now being executed. Callers that see 2 after the step treat the action as refused."
+      "doc": "The request failed, or it is just now being executed, or it is one of the character commands whose handler writes 2 on success. Callers that see 2 after the step treat the action as refused."
     }
   ],
   "transitions": [
@@ -152,10 +158,6 @@
       "from": "s1",
       "to": "s0",
       "event": "enqueue",
-      "actions": [
-        "kind = 0",
-        "has_result = 0"
-      ],
       "src": "cm_EnqueueClientPacket.c:56",
       "doc": "A new request takes this handle."
     },
@@ -163,10 +165,6 @@
       "from": "s2",
       "to": "s0",
       "event": "enqueue",
-      "actions": [
-        "kind = 0",
-        "has_result = 0"
-      ],
       "doc": "The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks.",
       "src": "cm_EnqueueClientPacket.c:56"
     },
@@ -200,11 +198,26 @@
       "src": "cm_IsQueuedCommandComplete.c:186"
     },
     {
+      "from": "s2",
+      "to": "s2",
+      "event": "handler-ok-2",
+      "actions": [
+        "kind = result_kind",
+        "has_result = result_kind != 0"
+      ],
+      "src": "cm_SetCharacterPosition.c:23",
+      "doc": "The handler succeeded but writes status 2, kind and result itself, so the slot looks the same as a refusal and cm_AreQueuedCommandsDone reports -1. Handlers doing this: commands 0x2e, 0x30, 0x31, 0x32, 0x33, 0x34 (kind 7), 0x36, 0x37 and 0x3e (kind 1)."
+    },
+    {
       "from": "s0",
       "to": "s2",
       "event": "connection-closed",
       "src": "cm_IsQueuedCommandComplete.c:90",
-      "doc": "The connection broke while the request was under way. It will never be answered, so it counts as failed."
+      "doc": "The connection broke while the request was under way. It will never be answered, so it counts as failed.",
+      "actions": [
+        "kind = 0",
+        "has_result = 0"
+      ]
     },
     {
       "from": "s1",
@@ -230,7 +243,8 @@
   ],
   "notes": [
     "cm_GetCommandStatus returns the status byte, or -1 for a handle outside 0 to 0x7fff. cm_GetCommandResult returns the pointer at +6, or 0.",
-    "Result kinds were collected from the handlers in command.c and the client handler files. Kind 7 was not seen.",
-    "Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails."
+    "Result kinds were collected from the handlers in command.c and the client handler files.",
+    "Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails.",
+    "cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket.c:32-45). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0."
   ]
 }

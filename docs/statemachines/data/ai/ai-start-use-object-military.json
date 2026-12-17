@@ -186,7 +186,7 @@
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
       "src": "ai_StartUseObjectMilitary.c:69",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
@@ -204,11 +204,15 @@
       ],
       "returns": "0",
       "src": "ai_StartUseObjectMilitary.c:73",
-      "doc": "The actor does not own the building this action needs."
+      "doc": "No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve."
     },
     {
       "from": "c-building",
       "to": "c-need",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById"
+      ],
       "src": "ai_StartUseObjectMilitary.c:73",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -221,11 +225,14 @@
       ],
       "returns": "0",
       "src": "ai_StartUseObjectMilitary.c:87",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used."
     },
     {
       "from": "c-need",
       "to": "c-slots",
+      "calls": [
+        "gm_RandomMod"
+      ],
       "src": "ai_StartUseObjectMilitary.c:87",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -238,11 +245,14 @@
       ],
       "returns": "0",
       "src": "ai_StartUseObjectMilitary.c:91",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The inventory is full without object 0x161, or the object is blocked, so the method is refused."
     },
     {
       "from": "c-slots",
       "to": "c-own",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartUseObjectMilitary.c:92",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -263,6 +273,9 @@
       "from": "c-own",
       "to": "rejected",
       "guard": "cnt_total < 6 && cnt_free == 0",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "doc": "No method can buy the object now.",
       "src": "ai_StartUseObjectMilitary.c:107"

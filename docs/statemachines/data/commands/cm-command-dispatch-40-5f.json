@@ -141,7 +141,7 @@
       "id": "c4b",
       "label": "0x4b cm_ExBroadcastChatMessage",
       "value": "0x4b",
-      "doc": "Shows a chat message from one player to the others. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExBroadcastChatMessage. Server handler: cm_ExCondWrite."
+      "doc": "Delivers a quick chat message to up to eight addressed players: a client appends the text at +0x30 to its quick chat buffer only when it sent the command or its player id is one of the eight ids at +0x10. Client handler: cm_ExBroadcastChatMessage. Server handler: cm_ExCondWrite."
     },
     {
       "id": "c4c",
@@ -237,25 +237,25 @@
       "id": "c5b",
       "label": "0x5b cmdt_MODIFY_STAMINA",
       "value": "0x5b",
-      "doc": "Server: changes a 0..255 byte of the character and releases its offices. Client: cm_ExBlockCharacter. The two names disagree; the game meaning is unsettled. Client handler: cm_ExBlockCharacter. Server handler: cm_ExModifyStamina."
+      "doc": "Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled. Client handler: cm_ExBlockCharacter. Server handler: cm_ExModifyStamina."
     },
     {
       "id": "c5c",
       "label": "0x5c cmdt_SIM_COMMAND",
       "value": "0x5c",
-      "doc": "Simulation command. Its payload was not decoded. Client handler: cm_ExSimCommand. Server handler: cm_ExSimCommand."
+      "doc": "Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1. Client handler: cm_ExSimCommand. Server handler: cm_ExSimCommand."
     },
     {
       "id": "c5d",
       "label": "0x5d cmdt_MODIFY_STAT",
       "value": "0x5d",
-      "doc": "Changes one of a character's five stat values (server) or its level (client handler name). Client handler: cm_ExModifyEntityLevel. Server handler: cm_ExModifyStat."
+      "doc": "Changes one of a character's five stat bytes (+0x80 + index 0..4) by a delta, kept within 0..252, on server and client alike. The client handler name says level, the body changes the stat byte. Client handler: cm_ExModifyEntityLevel. Server handler: cm_ExModifyStat."
     },
     {
       "id": "c5e",
       "label": "0x5e cmdt_ALLOC_WAR_EVENT",
       "value": "0x5e",
-      "doc": "Creates or updates the record of an attack on a building (object 0xca). Client handler: cm_ExUpdateWarEvent. Server handler: cm_ExAllocWarEvent."
+      "doc": "Files a spy report: creates or updates the object 0xca that records how well the spies' home building knows a spied building (see cm-war-event-upsert). Client handler: cm_ExUpdateWarEvent. Server handler: cm_ExAllocWarEvent."
     },
     {
       "id": "c5f",
@@ -505,7 +505,7 @@
       "calls": [
         "cm_ExSetEntityLevel"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sets the level of a character or building. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sets the profession number of a character through gm_SetEntityLevel and gives it the matching head icon; fails with 1 when the character id is unknown.",
       "src": "0x0068ab00"
     },
     {
@@ -592,7 +592,7 @@
       "calls": [
         "cm_ExBroadcastChatMessage"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Shows a chat message from one player to the others. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Appends the quick chat text to the chat buffer, but only on the sender's machine and on machines whose player is one of the eight addressees.",
       "src": "0x0068ab0c"
     },
     {
@@ -1056,7 +1056,7 @@
       "calls": [
         "cm_ExBlockCharacter"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Server: changes a 0..255 byte of the character and releases its offices. Client: cm_ExBlockCharacter. The two names disagree; the game meaning is unsettled.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
       "src": "0x0068ab4c"
     },
     {
@@ -1067,7 +1067,7 @@
       "calls": [
         "cm_ExModifyStamina"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Server: changes a 0..255 byte of the character and releases its offices. Client: cm_ExBlockCharacter. The two names disagree; the game meaning is unsettled.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
       "src": "command.c:2145"
     },
     {
@@ -1085,7 +1085,7 @@
       "calls": [
         "cm_ExSimCommand"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Simulation command. Its payload was not decoded.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "0x0068ab50"
     },
     {
@@ -1096,7 +1096,7 @@
       "calls": [
         "cm_ExSimCommand"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Simulation command. Its payload was not decoded.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
       "src": "command.c:2146"
     },
     {
@@ -1114,7 +1114,7 @@
       "calls": [
         "cm_ExModifyEntityLevel"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes one of a character's five stat values (server) or its level (client handler name).",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Changes one of a character's five stat bytes (+0x80 + index 0..4) by a delta, kept within 0..252, on server and client alike. The client handler name says level, the body changes the stat byte.",
       "src": "0x0068ab54"
     },
     {
@@ -1125,7 +1125,7 @@
       "calls": [
         "cm_ExModifyStat"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStat), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes one of a character's five stat values (server) or its level (client handler name).",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStat), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes one of a character's five stat bytes (+0x80 + index 0..4) by a delta, kept within 0..252, on server and client alike. The client handler name says level, the body changes the stat byte.",
       "src": "command.c:2147"
     },
     {
@@ -1143,7 +1143,7 @@
       "calls": [
         "cm_ExUpdateWarEvent"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates or updates the record of an attack on a building (object 0xca).",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Files a spy report: creates or updates the object 0xca that records how well the spies' home building knows a spied building (see cm-war-event-upsert).",
       "src": "0x0068ab58"
     },
     {
@@ -1154,7 +1154,7 @@
       "calls": [
         "cm_ExAllocWarEvent"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocWarEvent), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates or updates the record of an attack on a building (object 0xca).",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocWarEvent), filling in ids or random seeds where clients must agree, and relays it only if that worked. Files a spy report: creates or updates the object 0xca that records how well the spies' home building knows a spied building (see cm-war-event-upsert).",
       "src": "command.c:2148"
     },
     {

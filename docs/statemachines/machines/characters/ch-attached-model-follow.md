@@ -12,7 +12,7 @@ A character can pull an attached model, referenced by the record at +0x124. The 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 2 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Attached model follow (cart)](../../svg/characters/ch-attached-model-follow.svg)
 
@@ -48,9 +48,9 @@ stateDiagram-v2
 | 2 | Cache equals character position | update | `!has_record \|\| !force` | Cache equals character position | The character did not move and no forced update was asked for, so the model stays. | `height_mode = 0` |  | `character_c/ch_UpdateAttachedModelPosition.c:103` |
 | 3 | Character moved since the last update | update | `!has_record` | Character moved since the last update | The character pulls nothing, so there is no model to move. | `height_mode = 0` |  | `character_c/ch_UpdateAttachedModelPosition.c:98` |
 | 4 | any state | update | `cell_found && plain_cell` | Cache equals character position | The model is placed behind the character on flat ground and keeps its height. | `height_mode = 0` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` | `character_c/ch_UpdateAttachedModelPosition.c:141` |
-| 5 | any state | update | `cell_found && force` | Cache equals character position | A forced update places the model and snaps it to the floor height at once. | `height_mode = 1` | `d3_SetNodePosition` `d3_SetObjectRotation` `d3_GetFloorHeight` | `character_c/ch_UpdateAttachedModelPosition.c:160` |
-| 6 | any state | update | `cell_found` | Cache equals character position | The model is placed behind the character and its height eases toward the floor. | `height_mode = 2` | `d3_SetNodePosition` `d3_SetObjectRotation` `d3_GetFloorHeight` | `character_c/ch_UpdateAttachedModelPosition.c:163` |
-| 7 | any state | update |  | Cache equals character position | The model's place is outside the map grid, so it is moved without a height correction. | `height_mode = 0` | `d3_SetNodePosition` `d3_SetObjectRotation` | `character_c/ch_UpdateAttachedModelPosition.c:166` |
+| 5 | any state | update | `cell_found && force` | Cache equals character position | A forced update places the model and snaps it to the floor height at once. | `height_mode = 1` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `character_c/ch_UpdateAttachedModelPosition.c:160` |
+| 6 | any state | update | `cell_found` | Cache equals character position | The model is placed behind the character and its height eases toward the floor. | `height_mode = 2` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` `d3_GetFloorHeight` | `character_c/ch_UpdateAttachedModelPosition.c:163` |
+| 7 | any state | update |  | Cache equals character position | The model's place is outside the map grid, so it is moved without a height correction. | `height_mode = 0` | `d3_SetNodePosition` `d3_ComputeYawToTarget` `d3_SetObjectRotation` `d3sm_3D2SuperMap` | `character_c/ch_UpdateAttachedModelPosition.c:166` |
 
 ## Events
 

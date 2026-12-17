@@ -5,13 +5,20 @@
   "parent": "ch-context-characters-update",
   "subsystem": "characters",
   "kind": "fsm",
-  "summary": "GOLD only. A context character whose equipped combat gear has kind 0x172 is drawn half transparent for a player who controls it, fades in for others as an opposing character comes closer than 100 units, and is invisible otherwise. The state is recomputed on every call.",
+  "summary": "A context character whose equipped combat gear has kind 0x172 is drawn half transparent for a player who controls it, fades in for others as an opposing character comes closer than 100 units, and is invisible otherwise. The state is recomputed on every call.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
       "function": "ch_UpdateContextCharacters",
       "module": "GOLD",
       "va": "0x004cf000",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
+      "function": "cut_UpdateCombatEffects",
+      "module": "GOLDTL",
+      "va": "0x004d0070",
       "basis": "native"
     }
   ],
@@ -135,7 +142,8 @@
     }
   ],
   "notes": [
-    "In the two visible states bit 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).",
+    "The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_GetCharacterDistFromTarget and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.",
+    "In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).",
     "The meaning of gear kind 0x172 is not named in the code."
   ]
 }

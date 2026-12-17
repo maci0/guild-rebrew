@@ -12,7 +12,7 @@ main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 5 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![math64.dll copy protection probe](../../svg/app/app-rainier-protection-check.svg)
 

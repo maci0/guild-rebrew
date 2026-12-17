@@ -12,7 +12,7 @@ Pick callback of computer player method 0x25: spy on a rival (Spionage). It pick
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x25 Spionage (pick)](../../svg/ai/ai-start-spionage.svg)
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Top-level call? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Target found? |  | choice | The actor spies on a highly ranked entity from its relations. |  |
+| Target found? |  | choice | The target is the feud target when it passes filter 0xf00500, otherwise the next candidate of the entity ring whose score lies between 0 and the random limit 10..34 (ai_SelectRankedCandidates). |  |
 | Price within 22% of treasury? |  | choice | The spy's fee is 0.5% of both parties' wealth times a random factor. The actor spends at most 22% of its treasury. |  |
-| No spying action active? |  | choice | Only one spying action (action 0x18) may run per actor. |  |
+| No spying action active? |  | choice | Only one spying action (action 0x18, HE_SPIONAGE) may run per actor. |  |
 | Selected (returns 0x25) | `0x25` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions

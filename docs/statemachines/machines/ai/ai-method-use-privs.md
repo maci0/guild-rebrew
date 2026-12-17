@@ -12,7 +12,7 @@ Computer player method 0x2d: use an office privilege (Privileg). The pick callba
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 8 | 12 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x2d Use Privs](../../svg/ai/ai-method-use-privs.svg)
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | 6 | Top-level call? | automatic | `action_kind != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartUsePrivs.c:30` |
 | 7 | Top-level call? | automatic |  | Select privilege and target | The call is top-level, so the actor looks for a privilege it holds and a target for it. |  |  | `ai_StartUsePrivs.c:36` |
 | 8 | Select privilege and target | automatic | `!target_ok` | Rejected (returns 0) | The actor holds no usable privilege or no target fits, so the method is dropped. | returns `0` | `ai_SelectPrivTarget` | `ai_StartUsePrivs.c:40` |
-| 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` |  | `ai_StartUsePrivs.c:44` |
+| 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` | `ai_SelectPrivTarget` | `ai_StartUsePrivs.c:44` |
 | 10 | ai_DispatchPrivilege | automatic | `dispatch_ok` | Executed | The privilege was carried out. The method counts as executed. | `run_ret = 0x2d`<br>returns `0x2d` | `ai_DispatchPrivilege` | `ai_RunUsePrivs.c:6` |
 | 11 | ai_DispatchPrivilege | automatic |  | Run failed (returns 0) | The dispatcher refused the stored request, so nothing happens. | returns `0` | `ai_DispatchPrivilege` | `ai_RunUsePrivs.c:6` |
 

@@ -12,7 +12,7 @@ Each entity has 13 drives (desires) with a score that grows by its increment and
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 3 | 4 | `entity.current_drive_id (+0x130)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI entity drive selection](../../svg/ai/ai-entity-drives.svg)
 
@@ -75,6 +75,6 @@ stateDiagram-v2
 ## Notes
 
 - Drive names come from amt_GetDesireByName (RELOC, GOLDTL 0x004a4200), which am_RegisterMethod uses to read the ShortDesire and LongDesire keys of the method ini file: 0 APS, 1 UNVERSEHRTHEIT, 2 WOHNUNG, 3 GELD, 4 BERUF, 5 VERGNUEGEN, 6 ANSEHEN, 7 AMT, 8 BILDUNG, 9 RECHTSCHAFFENHEIT, 10 GEMEINHEIT, 11 SICHERHEIT, 12 FORTPFLANZUNG and 13 TRAEGHEIT (inertia). drives[13] lies at +0x124..+0x12c, the increment, damping and score this machine calls focus, so the focus is the TRAEGHEIT desire. The Buergermeister callbacks test 6 ANSEHEN, 7 AMT and 9 RECHTSCHAFFENHEIT.
-- The scan picks the last maximum because the comparison is >= while walking indices upward (lines 331 and 336). The guard models a tie as won by the challenger only when its index is above the current drive.
+- The scan picks the last maximum because the comparison is >= while walking indices upward (ai_UpdateEntityDrives.c:69 and 74). The guard models a tie as won by the challenger only when its index is above the current drive.
 - ai_UpdateAllEntityDrives walks all 768 slots (0x65400 bytes of 0x21c) and skips slots whose id word is 0xffff. The GOLD build reads g_slot_table, GOLDTL and GOLDDETL read gm_EntitySlotTable.
 - Scores are floats in the game. The machine uses integers and percent for the damping.

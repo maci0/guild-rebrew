@@ -10,9 +10,9 @@ msx_OverrideMusicTrack replaces the background music with a fixed track or ducks
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 8 | `msx_MusicOverrideActive` |
+| fsm | 3 (Component) | 3 | 9 | `msx_MusicOverrideActive` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Music override for cutscenes](../../svg/audio/music-override.svg)
 
@@ -29,6 +29,7 @@ stateDiagram-v2
     s1 --> s2
     s2 --> s0: restore [music_on && !override_track]
     s2 --> s0: restore
+    s0 --> s0: restore [music_on && !override_track]
     s0 --> s0: restore
 ```
 
@@ -51,7 +52,8 @@ stateDiagram-v2
 | 4 | Apply track or duck | automatic |  | 1 Override active | Music is switched off in the options, so only the ambient sound was silenced. |  |  | `msx_OverrideMusicTrack.c:17` |
 | 5 | 1 Override active | restore | `music_on && !override_track` | 0 Normal | The scene ends without an override piece playing: ambient sound comes back and the music returns to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume.c:15` |
 | 6 | 1 Override active | restore |  | 0 Normal | The scene ends while its own piece is still the current music (or music is off): ambient sound comes back and the loudness is left alone. | `ambient = saved` |  | `msx_RestoreMusicVolume.c:12` |
-| 7 | 0 Normal | restore |  | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled. | `ambient = saved` |  | `msx_RestoreMusicVolume.c:12` |
+| 7 | 0 Normal | restore | `music_on && !override_track` | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled and fades the music back to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume.c:15` |
+| 8 | 0 Normal | restore |  | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled. | `ambient = saved` |  | `msx_RestoreMusicVolume.c:12` |
 
 ## Events
 
@@ -83,5 +85,5 @@ stateDiagram-v2
 
 - msx_RestoreMusicVolume tests only msx_MusicEnabled, not the frequency.
 - msx_PlayOrFadeTrack is the same body without the override flag and the ambient switch.
-- msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene and cut_RunPleiteCutscene.
+- msx_StartMusicIfAllowed (GOLDTL 0x004e4e90, RELOC) also starts the override: when cut_SkipMode (0x00772f3c) is 0 it calls d3snd_StopTrackedVoices and then jumps to msx_OverrideMusicTrack, which receives the caller's track argument unchanged (0x004e4e9e). While a cutscene is being skipped it does nothing. Its callers are cutscenes: cut_RunProzess, cut_PlayHinrichtung, cut_RunAuction (track 0, so only the volume is ducked), cut_birth_death_events, cut_MainDuell, cut_PlayHochzeitCutscene, cut_RunPleiteCutscene, cut_PlayDeathCutscene, EvtSensenmann, and with track 0 he_salon_scenes and cut_RunOfficeSessions.
 - The scheduler skips its location check while tp_msx_CurrentTrack == tp_msx_MusicTrack.

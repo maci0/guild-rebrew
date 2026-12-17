@@ -12,7 +12,7 @@ ch_PlayFootstepSound plays one surface sample when the walk animation enters fra
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Footstep sound latch](../../svg/characters/ch-footstep-sound.svg)
 
@@ -22,7 +22,7 @@ stateDiagram-v2
     state "Footfall frame latched" as s1
     state "any state" as any_state
     [*] --> s0
-    any_state --> s0: new-pass
+    any_state --> any_state: new-pass
     s0 --> s0: walk-step [gated || frame == last]
     s1 --> s1: walk-step [gated || frame == last]
     s1 --> s0: walk-step [frame != 4 && frame != 12 && frame != 18 && fra…]
@@ -36,14 +36,14 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Waiting for a footfall frame | `+0x100 != frame` | initial | No footfall frame has sounded since the walk started or since the last pass reset. |  |
+| Waiting for a footfall frame | `+0x100 != frame` | initial | The animation is on a frame other than the one latched in +0x100, so a footfall frame can sound. |  |
 | Footfall frame latched | `+0x100 == frame` | normal | A footfall frame has sounded and is remembered so that it does not sound twice. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-pass |  | Waiting for a footfall frame | A new character update pass starts, so the limit of three footstep voices per pass is reset. | `voices = 0`<br>`sample = 0` |  | `ch_Update.c:52` |
+| 0 | any state | new-pass |  | same state | A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched. | `voices = 0`<br>`sample = 0` |  | `ch_Update.c:52` |
 | 1 | Waiting for a footfall frame | walk-step | `gated \|\| frame == last` | Waiting for a footfall frame | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound.c:36` |
 | 2 | Footfall frame latched | walk-step | `gated \|\| frame == last` | Footfall frame latched | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound.c:49` |
 | 3 | Footfall frame latched | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The latch keeps the old frame. | `sample = 0` |  | `ch_PlayFootstepSound.c:52` |
@@ -66,7 +66,7 @@ stateDiagram-v2
 | `frame` | input | int | 0 |  | Current frame of the walk animation (first dword of the animation). |
 | `last` | internal | int | 0 |  | Latched frame byte (+0x100). |
 | `gated` | input | bool | 0 |  | No animation, no footstep sample bank, character not in the active scene or not in the rendered scene. |
-| `audible` | input | bool | 1 |  | Character is selectable (+4 bit 1) and its scene has a context index other than 0. |
+| `audible` | input | bool | 1 |  | Character field +4 has mask 1 set and its scene has a context index other than 0. |
 | `has_floor` | input | bool | 1 |  | Scene has a floor object (+0xac): surface samples are used. |
 | `surface` | input | int | 0 |  | Cell type from ch_AdjustHeightToGround. |
 | `voices` | internal | int | 0 | 0..3 | ch_FootstepVoicesThisFrame. |

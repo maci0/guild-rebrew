@@ -12,7 +12,7 @@ Each entry of msx_LocationTrackGroups has an active byte (+0x112) and a score. T
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `msx_LocationTrackGroups[i].active` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Track group active flag and score](../../svg/audio/music-group-score.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | start-location |  | 1 Active | The group becomes the current music. It gains 30 points when it is tied to something the player owns, 20 otherwise, which makes it easier to interrupt later. | `score += owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:86` |
 | 1 | any state | start-outdoor |  | 1 Active | The outdoor group becomes the current music and gains 30 points. | `score += 0x1e` |  | `msx_SelectOutdoorTrack.c:39` |
-| 2 | 1 Active | replaced-by-location |  | 0 Inactive | The outdoor group always loses 0x1e here. | `score -= owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:59` |
+| 2 | 1 Active | replaced-by-location |  | 0 Inactive | A building's music is about to start, so the current group is no longer current and gives back its start points: 30 when the player owns one of its ids, 20 otherwise. The outdoor group (first id 0x2694) always loses 30. | `score -= owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:59` |
 | 3 | 1 Active | replaced-by-outdoor |  | 0 Inactive | Outdoor music takes over. The group loses 30 points and is no longer current. | `score -= 0x1e` |  | `msx_SelectOutdoorTrack.c:29` |
 | 4 | 1 Active | season-stop |  | 0 Inactive | The seasonal outdoor piece is stopped because the season changed. The outdoor group loses 30 points. | `score -= 0x1e` |  | `msx_StopOutdoorTrackOnSeason.c:75` |
 | 5 | 1 Active | track-ended |  | 0 Inactive | No score change, so a group whose track plays to its end keeps the points it got at the start. |  |  | `msx_StopOutdoorTrackOnSeason.c:104` |
@@ -78,4 +78,4 @@ stateDiagram-v2
 ## Notes
 
 - msx_FindActiveGroup returns the first group whose active byte is nonzero, so at most one group is treated as active.
-- A group started while it is already active gets the start bonus again.
+- msx_StartLocationTrack and msx_SelectOutdoorTrack first deactivate the active group and subtract its points, even when it is the group about to start, so restarting the current group leaves its score unchanged unless ownership changed in between.

@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-meister-grabpflege-latch.json`](../../data/ai/ai-mei
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [Meister production planning pass](ai-master-production.md) / [Graveyard Meister production pass](ai-plan-master-production.md)
 
-Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a graveyard starts grave care (Grabpflege, action 0x8d) once. Bit 0x800 at entity+0x1b4 latches the hour so the order is sent only once per trigger hour.
+Three times a day (hours 7, 12 and 18) every Meister (workshop manager) that ai_PlanMasterProduction reaches tries once to start grave care (Grabpflege, action 0x8d) in his building; only a building with object 0x1f8 and a grave slot below the threshold gets one. Mask 0x800 at entity+0x1b4 latches the hour so the attempt runs only once per trigger hour.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-meister-grabpflege-latch)
 
@@ -12,7 +12,7 @@ Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a grave
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 8 | `entity+0x1b4 bit 0x800` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meister grave care trigger (Grabpflege)](../../svg/ai/ai-meister-grabpflege-latch.svg)
 
@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `hour` | input | int | 7 | 0..23 | Low word of gm_GameTime.b (the hour). |
 | `care_active` | input | bool | 0 |  | An action 0x8d already runs for the Meister's building. |
-| `slot_found` | input | bool | 1 |  | gv_FindLowestCostSlot(building, gm_RandomMod(0x40)+0x80) returns a grave slot. |
+| `slot_found` | input | bool | 1 |  | gv_FindLowestCostSlot(building, gm_RandomMod(0x40)+0x80) returns a slot: the building is owned by neither nobody (0xffff) nor the city, holds object 0x1f8 (kind 6), and has a slot whose byte +0xc is below the threshold 0x80..0xbf; the slot with the lowest byte wins. |
 | `worker_found` | input | bool | 1 |  | An employee of the building with a role, idle or in state 4 or 0x8c, whose third pointer at +0x17c names this building, exists. |
 | `sent` | output | bool | 0 |  | 1 when the call sent action 0x8d. |
 

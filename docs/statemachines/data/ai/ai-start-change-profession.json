@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "One of the 16 probed slots is nonzero, has rank 0 for the dynasty and a building count below gm_RandomMod(4)+1."
+      "doc": "One of the 16 probed guild slots (random start, stepping by one) is nonzero, has rank 0 for the dynasty and a town-wide building count (all owners) below gm_RandomMod(4)+1."
     },
     {
       "name": "building_type",
@@ -213,6 +213,9 @@
     {
       "from": "c-kind",
       "to": "c-x194",
+      "calls": [
+        "gm_GetEntityTableEntry"
+      ],
       "src": "ai_StartChangeProfession.c:38",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -258,6 +261,9 @@
     {
       "from": "c-treasury",
       "to": "c-pending",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
       "src": "ai_StartChangeProfession.c:48",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -276,6 +282,10 @@
     {
       "from": "c-pending",
       "to": "c-slot",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
       "src": "ai_StartChangeProfession.c:53",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -295,6 +305,11 @@
     {
       "from": "c-slot",
       "to": "c-type",
+      "calls": [
+        "gm_GetOppositeStatIndex",
+        "gm_MapBuildingCatToGuildSlot",
+        "gm_RandomMod"
+      ],
       "src": "ai_StartChangeProfession.c:108",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -313,6 +328,10 @@
     {
       "from": "c-type",
       "to": "c-site",
+      "calls": [
+        "gm_GetRangeStatId",
+        "gm_JobToBuildingType"
+      ],
       "src": "ai_StartChangeProfession.c:84",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -330,6 +349,9 @@
     {
       "from": "c-site",
       "to": "c-price",
+      "calls": [
+        "ai_PrepareBuildSite"
+      ],
       "src": "ai_StartChangeProfession.c:94",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -349,6 +371,9 @@
       "to": "selected",
       "actions": [
         "ret = 0x34"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue"
       ],
       "doc": "The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record.",
       "src": "ai_StartChangeProfession.c:100"

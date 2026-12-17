@@ -12,7 +12,7 @@ Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x37 Zunft Aufruhr](../../svg/ai/ai-method-zunft-aufruhr.svg)
 
@@ -83,13 +83,13 @@ stateDiagram-v2
 | 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartZunftAufruhr.c:56` |
 | 7 | Top-level call? | automatic |  | Guild rank allows it? | The call is top-level, so the actor checks its guild rank. |  |  | `ai_StartZunftAufruhr.c:56` |
 | 8 | Guild rank allows it? | automatic | `!tier2_ok` | Rejected (returns 0) | The actor's guild rank is too low. | returns `0` | `amt_CanUpgradeBuildingTier2` | `ai_StartZunftAufruhr.c:62` |
-| 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  |  | `ai_StartZunftAufruhr.c:62` |
+| 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  | `amt_CanUpgradeBuildingTier2` | `ai_StartZunftAufruhr.c:62` |
 | 10 | Cost within 22% of treasury? | automatic | `max(wealth / 100, 160) > treasury * 22 / 100` | Rejected (returns 0) | The riot would cost more than the actor is willing to spend. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartZunftAufruhr.c:66` |
-| 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  |  | `ai_StartZunftAufruhr.c:66` |
+| 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartZunftAufruhr.c:66` |
 | 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartZunftAufruhr.c:72` |
-| 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  |  | `ai_StartZunftAufruhr.c:72` |
+| 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartZunftAufruhr.c:72` |
 | 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_ResolveEntityById` | `ai_StartZunftAufruhr.c:76` |
-| 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  |  | `ai_StartZunftAufruhr.c:76` |
+| 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `ai_StartZunftAufruhr.c:76` |
 | 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `ai_StartZunftAufruhr.c:85` |
 | 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `ai_StartZunftAufruhr.c:88` |
 | 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `gm_ExecZunftAufruhr` | `ai_RunZunftAufruhr.c:11` |
@@ -108,7 +108,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `a1` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `tier2_ok` | input | bool | 1 |  | amt_CanUpgradeBuildingTier2(entity) == 1. |
+| `tier2_ok` | input | bool | 1 |  | amt_CanUpgradeBuildingTier2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject. |
 | `wealth` | input | int | 20000 |  | gm_CalcPersonWealth(entity). |
 | `treasury` | input | int | 5000 |  | gm_GetSeasonTreasury(entity, active town). |
 | `target_found` | input | bool | 1 |  | ai_FindEntityInFavorRange(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity. |
@@ -128,5 +128,5 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-start-zunft-preismanipulation.
+- ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
 - The guards use integer arithmetic in place of the float products 0.01f and 0.22f.

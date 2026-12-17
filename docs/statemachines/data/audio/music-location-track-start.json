@@ -151,7 +151,7 @@
     {
       "id": "nothing",
       "label": "Nothing started",
-      "doc": "No location music was started. Whatever played before keeps playing."
+      "doc": "No location music was started. Whatever played before keeps playing, but when this state is reached after the settle step its group has already lost its active flag and its points."
     }
   ],
   "transitions": [

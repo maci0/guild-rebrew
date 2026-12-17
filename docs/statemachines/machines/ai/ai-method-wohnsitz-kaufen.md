@@ -12,7 +12,7 @@ Computer player method 0x10: buy a house that is offered for sale. The pick call
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x10 Wohnsitz kaufen](../../svg/ai/ai-method-wohnsitz-kaufen.svg)
 
@@ -66,13 +66,13 @@ stateDiagram-v2
 | 2 | Purchase order written (0x10) | start |  | Preconditions | A new evaluation starts while an older order was not run. | `ret = 0`<br>`run_ret = 0` |  | `0x00497990` |
 | 3 | Loan requested | start |  | Preconditions | A new evaluation starts after a loan request. | `ret = 0`<br>`run_ret = 0` |  | `0x00497990` |
 | 4 | Bought | start |  | Preconditions | A new evaluation starts after a purchase. | `ret = 0`<br>`run_ret = 0` |  | `0x00497990` |
-| 5 | Preconditions | automatic | `kind3 \|\| (phase == 0 && msg_kind != 0) \|\| (phase == 1 && msg_kind != 4 && msg_kind != 5) \|\| action_0xd \|\| !owns_residence` | Rejected (0) | Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0. |  |  | `0x004979d1` |
+| 5 | Preconditions | automatic | `kind3 \|\| (phase == 0 && msg_kind != 0) \|\| (phase == 1 && msg_kind != 4 && msg_kind != 5) \|\| action_0xd \|\| !owns_residence` | Rejected (0) | Entities of kind 3, a message of the wrong kind for the phase, a running action 0xd or no residence end the evaluation with 0. |  | `he_StartHandlungSearch` | `0x004979d1` |
 | 6 | Preconditions | automatic | `msg_kind != 0 && (msg_kind != 5 \|\| !type_allowed)` | Rejected (0) | A served request must be kind 5 and name a house type the actor may buy; otherwise 0. A kind 4 message passes the phase test but fails here. |  |  | `0x00497d1e` |
-| 7 | Preconditions | automatic |  | Search offers | The budget and the allowed house types are fixed and the building search starts. |  |  | `0x00497b9e` |
-| 8 | Search offers | automatic | `offer_found` | Compare price | A building that fits (own decision: category 2, flag 0x5a bit 2 and an allowed type 4 to 7; request: category equal to the requested type) has a sale offer. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x00497c40` |
+| 7 | Preconditions | automatic |  | Search offers | The budget and the allowed house types are fixed and the building search starts. |  | `gm_GetSeasonTreasury` `gm_CheckPrivilege` `gm_StartFilteredEntitySearch` | `0x00497b9e` |
+| 8 | Search offers | automatic | `offer_found` | Compare price | A building that fits (own decision: category 2, mask 2 set in byte +0x5a and an allowed type 4 to 7; request: category equal to the requested type) has a sale offer. |  | `he_StartHandlungSearch` `he_fn_Handlung` | `0x00497c40` |
 | 9 | Search offers | automatic | `!offer_found` | Rejected (0) | No building with a sale offer fits, so the method returns 0. |  | `gm_FindNextFilteredEntity` | `0x00497d06` |
 | 10 | Compare price | automatic | `budget >= price` | Purchase order written (0x10) | The house is affordable: the purchase order with the building id is written and 0x10 returned. | `msg_kind = 4`<br>`ret = 0x10` |  | `0x00497c52` |
-| 11 | Compare price | automatic | `budget < price && loan_ok` | Loan requested | The missing share is small compared with how far the price exceeds the building's value, so the shortfall goes to the loan method (code 0x10) and its result is returned. | `msg_kind = 18` | `gm_CalculateGebaeudeValue` `ai_StartKreditNehmen` | `0x00497cf3` |
+| 11 | Compare price | automatic | `budget < price && loan_ok` | Loan requested | The missing share of the price is below 25% minus half the relative amount by which the price exceeds the building's value, so the more overpriced the house, the less may be borrowed. The shortfall goes to the loan method (code 0x10) and its result is returned. | `msg_kind = 18` | `gm_CalculateGebaeudeValue` `ai_StartKreditNehmen` | `0x00497cf3` |
 | 12 | Compare price | automatic | `budget < price && !loan_ok` | Rejected (0) | Too much money is missing, so the method returns 0 without trying further buildings. |  | `gm_CalculateGebaeudeValue` | `0x00497ccc` |
 | 13 | Purchase order written (0x10) | run | `msg_kind == 4 && offer_found` | Bought | The sale offer for the ordered building is still there, so the building is bought at the offered price. | `run_ret = 0x10` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_wohnsitz_kaufen.c:264` |
 | 14 | Purchase order written (0x10) | run | `msg_kind != 4 \|\| !offer_found` | Rejected (0) | The order is not a purchase or the offer has gone, so nothing is bought. | `run_ret = 0` |  | `ai_wohnsitz_kaufen.c:262` |

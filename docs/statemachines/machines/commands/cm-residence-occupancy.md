@@ -12,7 +12,7 @@ Command 0x39 moves a character into a building as its Wohnsitz (residence). Buil
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `*(unsigned char*) (building + 0x65)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Residence occupant counter (command 0x39)](../../svg/commands/cm-residence-occupancy.svg)
 
@@ -71,6 +71,8 @@ stateDiagram-v2
 
 ## Notes
 
+- Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:6428-6435) or the resident id is unknown and not -1 ('Could not find player_id', command.c:6439-6446). These failures are not modelled as transitions.
+- A character who moves into the residence he already has is counted in and then out again (command.c:6461 and command.c:6467), so the count does not change; when that house is full he is refused.
 - The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6464-6467).
 - The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6439 and command.c:6464).
 - Client handler: cm_ExAssignResidence.c (GOLDTL 0x004cb6f0), not a candidate of this slice.

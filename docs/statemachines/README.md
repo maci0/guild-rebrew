@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1430 machines, 7841 states, 16494 transitions. 5550 of 5550 source files and native functions ruled on (100.0%).
+1430 machines, 7841 states, 16528 transitions. 5550 of 5550 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -92,11 +92,11 @@ flowchart LR
 | Slice | Machines | States | Transitions | Overview |
 | --- | ---: | ---: | ---: | --- |
 | [actions](machines/actions/README.md) | 196 | 963 | 2206 | [Actions (Handlungen) overview](machines/actions/actions-overview.md) |
-| [ai](machines/ai/README.md) | 152 | 987 | 1910 | [Computer players overview](machines/ai/ai-overview.md) |
-| [app](machines/app/README.md) | 37 | 311 | 596 | [Client program overview](machines/app/app-overview.md) |
-| [audio](machines/audio/README.md) | 20 | 96 | 263 | [Sound and music overview](machines/audio/audio-overview.md) |
-| [characters](machines/characters/README.md) | 41 | 184 | 464 | [Characters overview](machines/characters/characters-overview.md) |
-| [commands](machines/commands/README.md) | 45 | 369 | 827 | [Command system overview](machines/commands/commands-overview.md) |
+| [ai](machines/ai/README.md) | 152 | 987 | 1912 | [Computer players overview](machines/ai/ai-overview.md) |
+| [app](machines/app/README.md) | 37 | 311 | 603 | [Client program overview](machines/app/app-overview.md) |
+| [audio](machines/audio/README.md) | 20 | 96 | 275 | [Sound and music overview](machines/audio/audio-overview.md) |
+| [characters](machines/characters/README.md) | 41 | 184 | 474 | [Characters overview](machines/characters/characters-overview.md) |
+| [commands](machines/commands/README.md) | 45 | 369 | 830 | [Command system overview](machines/commands/commands-overview.md) |
 | [crafts](machines/crafts/README.md) | 16 | 76 | 238 | [Crafts overview](machines/crafts/crafts-overview.md) |
 | [cutscenes](machines/cutscenes/README.md) | 47 | 289 | 477 | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) |
 | [engine3d](machines/engine3d/README.md) | 160 | 635 | 1341 | [3D engine overview](machines/engine3d/engine3d-overview.md) |

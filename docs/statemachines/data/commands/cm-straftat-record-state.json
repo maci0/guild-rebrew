@@ -95,6 +95,14 @@
       "doc": "An evidence link owned by the claiming actor names this record and the record's target matches."
     },
     {
+      "name": "law_count",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "doc": "initial_count of the law entry that the new record was created with (see the count variable)."
+    },
+    {
       "name": "count",
       "role": "internal",
       "type": "int",
@@ -164,7 +172,7 @@
       "to": "open",
       "event": "add",
       "actions": [
-        "count = 1"
+        "count = law_count"
       ],
       "calls": [
         "cm_FindFreeCrimeSlot",
@@ -236,12 +244,25 @@
       "from": "claimed",
       "to": "claimed",
       "event": "remove",
+      "guard": "count > 1 && !force",
+      "actions": [
+        "count--",
+        "ret = 2"
+      ],
+      "src": "gs_RemoveStraftat.c:37",
+      "doc": "A normal removal reaches a crime that a trial claimed. Its lifetime still drops by one, and while it is not used up the record stays."
+    },
+    {
+      "from": "claimed",
+      "to": "claimed",
+      "event": "remove",
       "guard": "!force",
       "actions": [
+        "count = 0",
         "ret = 1"
       ],
       "src": "gs_RemoveStraftat.c:40",
-      "doc": "A crime that is being tried cannot be removed in the normal way."
+      "doc": "The lifetime of a claimed crime is used up, but a crime that is being tried cannot be removed in the normal way."
     },
     {
       "from": "claimed",
@@ -294,6 +315,7 @@
     "gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_SubmitCrimeReport) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate.c:197 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.",
     "cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.",
     "On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:5932-5936).",
+    "When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:5938-5939, command.c:6009); the crime id counter has already advanced.",
     "Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:44-58).",
     "Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices."
   ]

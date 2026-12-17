@@ -12,7 +12,7 @@ Pick callback of computer player method 0xb: buy an object for a room, a buildin
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 8 | 19 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0xb Objekt kaufen (pick)](../../svg/ai/ai-start-buy-objekt.svg)
 
@@ -69,22 +69,22 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Purchase request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00497030` |
 | 1 | Rejected (returns 0) | start |  | Purchase request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00497030` |
 | 2 | Selected (returns 0xb) | start |  | Purchase request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00497030` |
-| 3 | Purchase request? | automatic | `arg != 1 \|\| item_type != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497030` |
-| 4 | Purchase request? | automatic |  | Object can be bought this way? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497030` |
-| 5 | Object can be bought this way? | automatic | `proto_flag != 0 \|\| proto_kind == 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497030` |
-| 6 | Object can be bought this way? | automatic |  | switch (target type) | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497030` |
-| 7 | switch (target type) | automatic | `target_type != 1 && target_type != 4 && target_type != 7` | Rejected (returns 0) | The purchase is refused, because the request does not say whether the object is for a room, a building or a person (types 1, 4 and 7). | returns `0` |  | `0x00497030` |
-| 8 | switch (target type) | automatic | `!target_found` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_FindRecordById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `0x00497030` |
-| 9 | switch (target type) | automatic | `target_type == 7` | Who pays, and is it enough? | A person receives the object and pays for it. |  |  | `0x00497030` |
-| 10 | switch (target type) | automatic | `target_type == 1 && container_kind != 2 && container_kind != 6` | Who pays, and is it enough? | The container is neither a room nor kind 6, so no component rules apply. |  |  | `0x00497030` |
-| 11 | switch (target type) | automatic |  | Object fits the building? | A room or building is the target, so the building type's component list decides. |  |  | `0x00497030` |
-| 12 | Object fits the building? | automatic | `already_there` | Rejected (returns 0) | The object is already installed. | returns `0` | `gm_QueryEntities` | `0x00497030` |
-| 13 | Object fits the building? | automatic | `!listed` | Rejected (returns 0) | This building type cannot hold the object. | returns `0` |  | `0x00497030` |
-| 14 | Object fits the building? | automatic | `!prereq_ok` | Rejected (returns 0) | An object this one builds on is still missing. | returns `0` | `gm_QueryEntities` | `0x00497030` |
-| 15 | Object fits the building? | automatic |  | Who pays, and is it enough? | The object fits and its prerequisites are present. |  |  | `0x00497030` |
-| 16 | Who pays, and is it enough? | automatic | `action != 0x39 && !payer_ok` | Rejected (returns 0) | Nobody can be charged for the object. | returns `0` | `gm_ResolveEntityOwnerBuilding` | `0x00497030` |
-| 17 | Who pays, and is it enough? | automatic | `budget < price` | Rejected (returns 0) | The budget does not cover the current price. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `0x00497030` |
-| 18 | Who pays, and is it enough? | automatic |  | Selected (returns 0xb) | The purchase is offered. item+0x10 is set to 0x39 for a guild purchase and 0 otherwise. | `ret = 0xb`<br>returns `0xb` |  | `0x00497030` |
+| 3 | Purchase request? | automatic | `arg != 1 \|\| item_type != 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x0049703c` |
+| 4 | Purchase request? | automatic |  | Object can be bought this way? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049704f` |
+| 5 | Object can be bought this way? | automatic | `proto_flag != 0 \|\| proto_kind == 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497067` |
+| 6 | Object can be bought this way? | automatic |  | switch (target type) | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497076` |
+| 7 | switch (target type) | automatic | `target_type != 1 && target_type != 4 && target_type != 7` | Rejected (returns 0) | The purchase is refused, because the request does not say whether the object is for a room, a building or a person (types 1, 4 and 7). | returns `0` |  | `0x004972a4` |
+| 8 | switch (target type) | automatic | `!target_found` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_FindRecordById` `gm_SearchTable67` `gm_LookupEntityRecordById` | `0x004970a6` |
+| 9 | switch (target type) | automatic | `target_type == 7` | Who pays, and is it enough? | A person receives the object and pays for it. |  | `gm_LookupEntityRecordById` | `0x004972b8` |
+| 10 | switch (target type) | automatic | `target_type == 1 && container_kind != 2 && container_kind != 6` | Who pays, and is it enough? | The container is neither a room nor kind 6, so no component rules apply. |  | `gm_FindRecordById` | `0x004970c7` |
+| 11 | switch (target type) | automatic |  | Object fits the building? | A room or building is the target, so the building type's component list decides. |  | `gm_FindRecordById` `gm_SearchTable67` | `0x004970cd` |
+| 12 | Object fits the building? | automatic | `already_there` | Rejected (returns 0) | The object is already installed. | returns `0` | `gm_QueryEntities` `gm_SearchTable67` | `0x004970e3` |
+| 13 | Object fits the building? | automatic | `!listed` | Rejected (returns 0) | This building type cannot hold the object. | returns `0` |  | `0x00497147` |
+| 14 | Object fits the building? | automatic | `!prereq_ok` | Rejected (returns 0) | An object this one builds on is still missing. | returns `0` | `gm_QueryEntities` | `0x004971a7` |
+| 15 | Object fits the building? | automatic |  | Who pays, and is it enough? | The object fits and its prerequisites are present. |  | `gm_QueryEntities` `gm_SearchTable67` | `0x004972c0` |
+| 16 | Who pays, and is it enough? | automatic | `action != 0x39 && !payer_ok` | Rejected (returns 0) | Nobody can be charged for the object. | returns `0` | `gm_ResolveEntityOwnerBuilding` | `0x004972f0` |
+| 17 | Who pays, and is it enough? | automatic | `budget < price` | Rejected (returns 0) | The budget does not cover the current price. | returns `0` | `gm_GetSeasonTreasury` `gm_GetSeasonPrice` `gm_ResolveEntityOwnerBuilding` | `0x00497384` |
+| 18 | Who pays, and is it enough? | automatic |  | Selected (returns 0xb) | The purchase is offered. item+0x10 is set to 0x39 for a guild purchase and 0 otherwise. | `ret = 0xb`<br>returns `0xb` | `gm_ResolveEntityOwnerBuilding` `gm_GetSeasonTreasury` `gm_GetSeasonPrice` | `0x00497384` |
 
 ## Events
 
@@ -104,7 +104,7 @@ stateDiagram-v2
 | `target_found` | input | bool | 1 |  | The record named in the target request exists. |
 | `container_kind` | input | int | 2 |  | Target type 1: prototype kind of the container object. |
 | `already_there` | input | bool | 0 |  | The target already holds the object. |
-| `listed` | input | bool | 1 |  | The building type's component list contains the object (for a container: after the container's own entry). |
+| `listed` | input | bool | 1 |  | The building type's component list contains the object (for a container: after the container's own entry). For a container the building it belongs to (gm_SearchTable67 of the container's parent id) must also resolve, otherwise the purchase is refused. |
 | `prereq_ok` | input | bool | 1 |  | Both prerequisite objects of the component entry (words at +0xa3 and +0xa5), when set, are present. |
 | `action` | input | int | 0 |  | First argument (parent method id). 0x39 means the guild fund pays. |
 | `payer_ok` | input | bool | 1 |  | A paying entity resolves: owner of the container, owner slot of the building (not 0xffff), or the named entity. |
@@ -120,4 +120,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:28..167.
+- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:28..167.

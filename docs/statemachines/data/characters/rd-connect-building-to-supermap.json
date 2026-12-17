@@ -148,7 +148,7 @@
     {
       "id": "painted",
       "label": "Path painted into the city map",
-      "doc": "The path cells are drawn into the city map as a plain or a splendid path."
+      "doc": "The path cells are drawn into the city map with the plain path (EINFACHER_WEG) texture slot. The splendid path slot (PRUNK_WEG) is looked up but never painted here."
     }
   ],
   "transitions": [
@@ -273,7 +273,7 @@
         "ai_FindPathFromNearestWalkable",
         "gv_Free3Fields"
       ],
-      "src": "0x004bda6c",
+      "src": "0x004bda50",
       "doc": "No path leads from the second corner to the streets, so the building stays unconnected."
     },
     {
@@ -308,7 +308,7 @@
         "ai_FindPathFromNearestWalkable",
         "gv_Free3Fields"
       ],
-      "src": "0x004bda6c",
+      "src": "0x004bda50",
       "doc": "The door of the building cannot be reached from the path, so nothing is painted."
     },
     {
@@ -323,7 +323,7 @@
         "gv_Free3Fields"
       ],
       "doc": "One texture cell per path cell is set to the EINFACHER_WEG slot.",
-      "src": "0x004bda50"
+      "src": "0x004bda6c"
     },
     {
       "from": "bridged",
@@ -336,7 +336,7 @@
         "gv_Free3Fields"
       ],
       "doc": "On a narrow map each path cell paints its 3 by 3 neighborhood.",
-      "src": "0x004bda50"
+      "src": "0x004bda6c"
     },
     {
       "from": "painted",
@@ -346,7 +346,7 @@
         "ret = 1",
         "floor_dirty = 1"
       ],
-      "doc": "d3_FloorGeometryDirty is only set when bit 2 of the dword at 0x01043698 is clear.",
+      "doc": "d3_FloorGeometryDirty is only set when mask 2 of the dword at 0x01043698 is clear.",
       "src": "0x004bdbc6"
     }
   ],

@@ -12,7 +12,7 @@ Pick callback of computer player method 0x2e: the mayor (Buergermeister, office 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x2e Buergermeister (pick)](../../svg/ai/ai-start-buergermeister.svg)
 
@@ -71,23 +71,23 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Mayor at top level? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0049d300` |
 | 1 | Rejected (returns 0) | start |  | Mayor at top level? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0049d300` |
 | 2 | Selected (returns 0x2e or sub-method id) | start |  | Mayor at top level? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x0049d300` |
-| 3 | Mayor at top level? | automatic | `a0 != 0 \|\| a2 != 0 \|\| office != 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x0049d300` |
-| 4 | Mayor at top level? | automatic |  | Town hall with funds found? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049d300` |
-| 5 | Town hall with funds found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` `gm_QueryEntities` `gm_SumQueryEntryValues` | `0x0049d300` |
-| 6 | Town hall with funds found? | automatic |  | Grow the town or maintain it? | The funds are read and all 0x100 building records are scanned for category 1 buildings. |  | `gm_GetCityStatsSummary` | `0x0049d300` |
-| 7 | Grow the town or maintain it? | automatic | `grow` | What to build? | The statistic exceeds the limit, so the mayor wants more or bigger buildings. |  |  | `0x0049d300` |
-| 8 | Grow the town or maintain it? | automatic | `worst < 100` | Repair the worst building? | No growth is wanted and a damaged building exists. |  | `gm_RandomMod` | `0x0049d300` |
-| 9 | Grow the town or maintain it? | automatic |  | Rejected (returns 0) | No growth is wanted and nothing is damaged. | returns `0` |  | `0x0049d300` |
-| 10 | What to build? | automatic | `free_other` | Funds cover 40% of the value? | A plain building is free and becomes type 2. | `target_type = 2` | `gm_GetTypeProductValue` | `0x0049d300` |
-| 11 | What to build? | automatic | `free_type2` | Funds cover 40% of the value? | A type 2 building is free and becomes type 3. | `target_type = 3` | `gm_GetTypeProductValue` | `0x0049d300` |
-| 12 | What to build? | automatic | `funds < price * 12 / 10` | Rejected (returns 0) | A new building needs funds of 1.2 times its value (float at 0x664198, value taken from the C constant flt_1_2), which the town lacks. | `target_type = 1`<br>returns `0` | `gm_GetTypeProductValue` | `0x0049d300` |
-| 13 | What to build? | automatic | `!site_ok` | Rejected (returns 0) | The town cannot grow, because there is no site for a new building. The mayor drops the plan for this turn. | `target_type = 1`<br>returns `0` | `ai_PrepareBuildSite` | `0x0049d300` |
-| 14 | What to build? | automatic |  | Selected (returns 0x2e or sub-method id) | A new type 1 building is ordered on the prepared site. | `target_type = 1`<br>`ret = 0x2e`<br>returns `0x2e` |  | `0x0049d300` |
-| 15 | Funds cover 40% of the value? | automatic | `funds < price * 4 / 10` | Rejected (returns 0) | The town funds are too low for the upgrade. | returns `0` |  | `0x0049d300` |
-| 16 | Funds cover 40% of the value? | automatic |  | Selected (returns 0x2e or sub-method id) | The mayor will have a building of the town upgraded from the town funds. order = {type 4, target type, 1}, {type 4, building id, 1}. | `ret = 0x2e`<br>returns `0x2e` |  | `0x0049d300` |
-| 17 | Repair the worst building? | automatic | `worst - rnd32 > 0x41` | Rejected (returns 0) | The damage is not bad enough this time. | returns `0` |  | `0x0049d300` |
-| 18 | Repair the worst building? | automatic | `repair_ret != 0` | Selected (returns 0x2e or sub-method id) | The repair method accepts the job, paid from the town funds. | `ret = repair_ret` | `ai_SelectBestMethod` | `0x0049d300` |
-| 19 | Repair the worst building? | automatic |  | Rejected (returns 0) | The repair method refuses, for example because the funds do not cover the cost. | returns `0` |  | `0x0049d300` |
+| 3 | Mayor at top level? | automatic | `a0 != 0 \|\| a2 != 0 \|\| office != 0xf` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x0049d31f` |
+| 4 | Mayor at top level? | automatic |  | Town hall with funds found? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049d340` |
+| 5 | Town hall with funds found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` | `0x0049d34c` |
+| 6 | Town hall with funds found? | automatic |  | Grow the town or maintain it? | The funds are read and all 0x100 building records are scanned for category 1 buildings. |  | `gm_GetGuildHall` `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_GetCityStatsSummary` | `0x0049d352` |
+| 7 | Grow the town or maintain it? | automatic | `grow` | What to build? | The statistic exceeds the limit, so the mayor wants more or bigger buildings. |  |  | `0x0049d43c` |
+| 8 | Grow the town or maintain it? | automatic | `worst < 100` | Repair the worst building? | No growth is wanted and a damaged building exists. |  | `gm_RandomMod` | `0x0049d56d` |
+| 9 | Grow the town or maintain it? | automatic |  | Rejected (returns 0) | No growth is wanted and nothing is damaged. | returns `0` |  | `0x0049d56f` |
+| 10 | What to build? | automatic | `free_other` | Funds cover 40% of the value? | A plain building is free and becomes type 2. | `target_type = 2` | `gm_GetTypeProductValue` | `0x0049d454` |
+| 11 | What to build? | automatic | `free_type2` | Funds cover 40% of the value? | A type 2 building is free and becomes type 3. | `target_type = 3` | `gm_GetTypeProductValue` | `0x0049d481` |
+| 12 | What to build? | automatic | `funds < price * 12 / 10` | Rejected (returns 0) | A new building needs funds of 1.2 times its value (float at 0x664198, value taken from the C constant flt_1_2), which the town lacks. | `target_type = 1`<br>returns `0` | `gm_GetTypeProductValue` | `0x0049d50d` |
+| 13 | What to build? | automatic | `!site_ok` | Rejected (returns 0) | The town cannot grow, because there is no site for a new building. The mayor drops the plan for this turn. | `target_type = 1`<br>returns `0` | `ai_PrepareBuildSite` `gm_GetTypeProductValue` | `0x0049d53c` |
+| 14 | What to build? | automatic |  | Selected (returns 0x2e or sub-method id) | A new type 1 building is ordered on the prepared site. | `target_type = 1`<br>`ret = 0x2e`<br>returns `0x2e` | `gm_GetTypeProductValue` `ai_PrepareBuildSite` | `0x0049d542` |
+| 15 | Funds cover 40% of the value? | automatic | `funds < price * 4 / 10` | Rejected (returns 0) | The town funds are too low for the upgrade. | returns `0` |  | `0x0049d4b2` |
+| 16 | Funds cover 40% of the value? | automatic |  | Selected (returns 0x2e or sub-method id) | The mayor will have a building of the town upgraded from the town funds. order = {type 4, target type, 1}, {type 4, building id, 1}. | `ret = 0x2e`<br>returns `0x2e` |  | `0x0049d4b8` |
+| 17 | Repair the worst building? | automatic | `worst - rnd32 > 0x41` | Rejected (returns 0) | The damage is not bad enough this time. | returns `0` |  | `0x0049d58f` |
+| 18 | Repair the worst building? | automatic | `repair_ret != 0` | Selected (returns 0x2e or sub-method id) | The repair method accepts the job, paid from the town funds. | `ret = repair_ret` | `ai_SelectBestMethod` | `0x0049d5f8` |
+| 19 | Repair the worst building? | automatic |  | Rejected (returns 0) | The repair method refuses, for example because the funds do not cover the cost. | returns `0` | `ai_SelectBestMethod` | `0x0049d602` |
 
 ## Events
 

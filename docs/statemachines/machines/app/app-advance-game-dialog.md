@@ -4,7 +4,7 @@ Generated from [`data/app/app-advance-game-dialog.json`](../../data/app/app-adva
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Frame loop body (main_RunFrameLoop)](app-frame-loop.md) / [Frame loop key dispatch](app-frame-hotkeys.md)
 
-The End key in the world HUD opens a small dialog that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.
+In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop.c:503; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-advance-game-dialog)
 
@@ -12,7 +12,7 @@ The End key in the world HUD opens a small dialog that runs the game at speed 0x
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Fast-forward dialog (main_RunAdvanceGameDialog)](../../svg/app/app-advance-game-dialog.svg)
 

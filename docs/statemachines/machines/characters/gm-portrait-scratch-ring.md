@@ -12,7 +12,7 @@ Characters with a custom portrait name (entity +0x1f4 and portrait id +0x18c) ge
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 2 | 3 | `portrait ring cursor (GOLDTL 0x773d60, GOLD 0x6f1bb0)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Custom portrait head set ring](../../svg/characters/gm-portrait-scratch-ring.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | select |  | Pick source | Code that draws or spawns a character asks for its head set. |  |  | `gm_SelectEntityHeadSet.c:38` |
 | 1 | Pick source | automatic | `custom` | Idle | The next scratch entry is overwritten with this character's portrait and returned. The entry handed out eight requests earlier is reused, so a caller must not keep the pointer for long. | `cursor = (cursor + 1) % 8` |  | `0x004fdaa8` |
-| 2 | Pick source | automatic |  | Idle | Spies (kind 0x11), office holders, workers and children get a head set from the fixed tables and the ring is not touched. |  |  | `gm_SelectEntityHeadSet.c:73` |
+| 2 | Pick source | automatic |  | Idle | Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code. |  |  | `gm_SelectEntityHeadSet.c:73` |
 
 ## Events
 
@@ -59,9 +59,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_SelectEntityHeadSet` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fda30` | [`gm_SelectEntityHeadSet.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c) |
-| `gm_LookupPortraitSpec` | C source | NEAR_MATCHING | GOLD `0x004fb390` | [`gm_LookupPortraitSpec.c`](../../../../src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c) |
+| `gm_LookupPortraitSpec` | native disassembly | NEAR_MATCHING | GOLD `0x004fb390` | [`gm_LookupPortraitSpec.c`](../../../../src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c) |
 
 ## Notes
 
 - gm_SelectEntityHeadSet is NEAR_MATCHING; the cursor update was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).
-- GOLD names the function gm_LookupPortraitSpec and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40.
+- GOLD names the function gm_LookupPortraitSpec (NEAR_MATCHING) and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.

@@ -12,7 +12,7 @@ One of the 10 music track slots in msx_Tracks. A slot is started by name, may wa
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 5 | 21 | `Chan_14cc460.active, .queued, .fade_mode, .handle` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Music track channel (msx_Tracks slot)](../../svg/audio/music-track-channel.svg)
 
@@ -132,3 +132,4 @@ stateDiagram-v2
 - msx_StartTrack passes restart 0, which sets loop count 1. msx_StartAmbientTrack passes 1, which sets loop count 0.
 - When no free slot exists msx_StartTrack writes is_ambient through a null pointer. The code has no check.
 - GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions.
+- Driver checks: msx_StartTrack returns msx_NullTrack without msx_TrackDriver and msx_StartAmbientTrack returns it without msx_AmbientDriver. msx_StartTrackInternal returns 0 and changes nothing when either driver is missing (msx.c:65), so with only the ambient driver missing a music start leaves the slot idle and msx_StartTrack still returns the track.

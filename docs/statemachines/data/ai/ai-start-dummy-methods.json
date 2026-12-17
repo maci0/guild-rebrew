@@ -134,7 +134,7 @@
       "to": "rejected",
       "guard": "action != 0 || busy != 0",
       "returns": "0",
-      "doc": "Same test at ai_StartDummyVergnuegen.c:6 and ai_StartDummyFortpflanzung.c:6.",
+      "doc": "A nested call (nonzero parent method id or request code) is refused, so the placeholder is only offered to the top-level loop. Same test at ai_StartDummyVergnuegen.c:6 and ai_StartDummyFortpflanzung.c:6.",
       "src": "ai_StartDummyBeruf.c:7"
     },
     {

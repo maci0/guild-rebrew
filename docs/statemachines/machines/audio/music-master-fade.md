@@ -12,7 +12,7 @@ Scales the music master volume by msx_MasterFadeScale (0.0 to 1.0). FadeMasterVo
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 2 | 7 | `msx_MasterFadeTarget` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Music master volume fade](../../svg/audio/music-master-fade.svg)
 

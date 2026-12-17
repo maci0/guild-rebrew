@@ -12,7 +12,7 @@ ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade clai
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Global fade slots](../../svg/characters/ch-fade-slots.svg)
 

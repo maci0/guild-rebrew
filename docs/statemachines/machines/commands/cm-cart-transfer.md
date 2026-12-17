@@ -12,7 +12,7 @@ Sends a loaded cart from one building to another. Running actions for the cart a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Cart dispatch](../../svg/commands/cm-cart-transfer.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | Idle |  | initial | No cart is being dispatched. |  |
 | End running cart actions |  | choice | Whatever the cart was doing is ended first. Every action found for the cart id gets the current game time as end stamp and action_state -1. |  |
 | Not allowed, returns 0 |  | normal | The tutorial does not allow this trip right now. The cart stays. |  |
-| Transport action requested |  | choice | The trip is ordered. The cart will set off when the action starts. Message type 0xf with owner id, start time now plus one unit, cart id, origin id, target id and escort count, sent with cm_SendCopyEntityData. |  |
+| Transport action requested |  | choice | The trip is ordered. The cart will set off when the action starts. Message type 0xf with owner id, start time now plus one second (gm_AddTime(..., 0, 0, 1)), cart id, origin id, target id and escort count, sent with cm_SendCopyEntityData. |  |
 | Escort fee charged |  | normal | The owner has paid for the armed escort. cm_RequestTransferCurrencyNoKill from the owner to nobody (-1). |  |
 | No escort, no fee |  | normal | The cart travels without escort and without fee. |  |
 
@@ -73,7 +73,6 @@ stateDiagram-v2
 | `allowed` | input | bool | 1 |  | d2_DispatchTutorialEvent(0x24, dest, 0, 0) == 1. |
 | `escorts` | input | int | 0 | 0..10 | Cart byte +0x28. |
 | `fee` | input | int | 100 | 0.. | gm_CalcEscortCost for the cart value and escort count. |
-| `is_local` | input | bool | 1 |  | The owner is the local player. |
 | `ret` | output | int | 0 |  | Return value: the escort fee, or 0. |
 
 ## Sources

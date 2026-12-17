@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance upgrades a wall or tower or prepares a new build site.",
+  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).",
   "sources": [
     {
       "function": "ai_StartBaumeister",
@@ -246,6 +246,9 @@
     {
       "from": "c-hall",
       "to": "c-funds",
+      "calls": [
+        "gm_GetGuildHall"
+      ],
       "src": "ai_StartBaumeister.c:49",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -265,6 +268,11 @@
     {
       "from": "c-funds",
       "to": "c-scan",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_SumQueryEntryValues",
+        "gm_RandomMod"
+      ],
       "src": "ai_StartBaumeister.c:58",
       "doc": "The funds are sufficient. The town buildings are inspected."
     },
@@ -285,7 +293,8 @@
       "from": "c-scan",
       "to": "c-roll",
       "calls": [
-        "gm_RandomMod"
+        "gm_RandomMod",
+        "ai_SelectBestMethod"
       ],
       "src": "ai_StartBaumeister.c:102",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -307,7 +316,7 @@
         "ret = 0x2f"
       ],
       "returns": "0x2f",
-      "doc": "The master builder will have a wall or tower of the town upgraded. out2 names the last such building found.",
+      "doc": "The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found.",
       "src": "ai_StartBaumeister.c:106"
     },
     {

@@ -195,7 +195,7 @@
     {
       "id": "c-scan",
       "label": "Random producible good?",
-      "doc": "The plan rows are visited in a shuffled order, first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock.",
+      "doc": "A list of the 32 table indices is shuffled and its first ai_ProductionGoodsCount entries are visited, so a scan can skip rows of this building's plan and visit rows above the count left over from an earlier building's pass. It looks first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock.",
       "kind": "choice"
     },
     {
@@ -207,7 +207,7 @@
     {
       "id": "c-gate",
       "label": "Workers and tasks?",
-      "doc": "Blocked worker actions are cancelled, then free workers are counted (any employee with a role who works in this building and belongs to its owner) and given an action slot. Tasks are the rows marked 8 or 0x10, at most one per worker.",
+      "doc": "Blocked worker actions are cancelled, then workers are counted and given an action slot: living entities of kind other than 0x0a whose +0x16c is this building, with +0x165 set and a +0x184 object whose +0x2c equals the building id. Tasks are the rows marked 8 or 0x10, at most one per worker.",
       "kind": "choice"
     },
     {
@@ -342,6 +342,9 @@
         "choice = 3"
       ],
       "calls": [
+        "hp_PickWeightedProdItem",
+        "gm_FindCityItemHolder",
+        "gm_eval_SlotVoll",
         "ai_CanProduceGood",
         "ai_PlanGoodIngredients"
       ],
@@ -384,6 +387,8 @@
         "choice = 5"
       ],
       "calls": [
+        "gm_FindCityItemHolder",
+        "gm_eval_SlotVoll",
         "ai_CanProduceGood",
         "ai_PlanGoodIngredients"
       ],
@@ -456,11 +461,14 @@
   ],
   "notes": [
     "Status is SIZE_MISMATCH in GOLD, GOLDTL and GOLDDETL. Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047e270 and agree with ai_UpdateMeisterBuilding.c.",
-    "Checked in the GOLDTL native code of ai_UpdateMeisterBuilding, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047e8e0..0x0047e9a8); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047e9bf..0x0047ea2e), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047eae4..0x0047eb06). The snapshots do not change the planning.",
+    "Checked in the GOLDTL native code of ai_UpdateMeisterBuilding, matching the C except the worker scan base (see findings): when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047e8e0..0x0047e9a8); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047e9bf..0x0047ea2e), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047eae4..0x0047eb06). The snapshots do not change the planning.",
     "ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.",
-    "The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.",
+    "The owner wish search covers all 0x20 table rows. The scans visit order[0] to order[ai_ProductionGoodsCount - 1], where order is a shuffled list of 0..31 (0x0047e67e reads [esp + ebp*4 + 0x40] for ebp below [0x100b0ac]); ai_CollectBuildingGoodsPlan rewrites only rows below the count, so the scanned rows are a random subset that can include stale rows of another building.",
     "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
     "This variant has no prune step: flag 8 is not removed when ingredients are short in the store.",
     "The hour latch is documented as ai-meister-building-update-hour-latch."
+  ],
+  "findings": [
+    "ai_UpdateMeisterBuilding.c:336 starts the worker scan at gm_EntitySlotTable - 2 (GOLDTL 0x007f4c9e), so its offsets +6, +0, +0x16a, +0x163 and +0x182 read entity +4, +2 - 4, +0x168, +0x161 and +0x180; native GOLDTL 0x0047e9bf starts at 0x007f4ca2 and reads entity +8, +2, +0x16c, +0x165 and +0x184."
   ]
 }

@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 4 of the first byte of the fade overlay sprite."
+      "doc": "Mask 4 of the first byte of the fade overlay sprite: set when the fade has finished."
     },
     {
       "name": "sound_on",

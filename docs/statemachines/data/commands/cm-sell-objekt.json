@@ -98,7 +98,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_CheckInventoryCapacity for a character target."
+      "doc": "For a character target gm_CheckInventoryCapacity returns how many of the ware still fit: all of a category 9 ware; 0 for wares 0x179 and 0x17a, for categories outside its list (8, 0xc, 0x12, 0x19, 0x22, 0x20, 0x27) and, for kinds 6 and 7, for wares in the ahm table; otherwise up to 3 per stack, a new stack only while fewer than 6 other objects are carried. 0 rejects; any other value replaces the amount."
     },
     {
       "name": "src_emptied",
@@ -297,6 +297,14 @@
     {
       "from": "src",
       "to": "dst",
+      "calls": [
+        "gm_GetFieldByType",
+        "gm_ResolveEntityById",
+        "gm_ResolveParentEntity",
+        "gm_ff_Objekt",
+        "gm_GetMsgField",
+        "gm_QueryEntitySum"
+      ],
       "src": "command.c:3724",
       "doc": "The seller exists and has enough of the ware. Now the buyer is checked."
     },
@@ -343,6 +351,14 @@
     {
       "from": "dst",
       "to": "limits",
+      "calls": [
+        "gm_GetFieldByType",
+        "gm_ResolveEntityById",
+        "gm_eval_SlotVoll",
+        "gm_ResolveParentEntity",
+        "gm_ff_Objekt",
+        "gm_QueryEntitySum"
+      ],
       "src": "command.c:3796",
       "doc": "The receiver's side is fine."
     },
@@ -365,14 +381,24 @@
         "reason = 9",
         "ret = 1"
       ],
+      "calls": [
+        "gm_CheckInventoryCapacity"
+      ],
       "src": "command.c:3828",
-      "doc": "The receiving character cannot carry that much."
+      "doc": "The receiving character cannot carry any of this ware."
     },
     {
       "from": "limits",
       "to": "take",
+      "calls": [
+        "gm_ResolveParentEntity",
+        "gm_GetMsgField",
+        "compute_size",
+        "gm_CheckInventoryCapacity",
+        "gm_FindSlotById"
+      ],
       "src": "command.c:3846",
-      "doc": "All checks passed. From here on the world changes."
+      "doc": "All checks passed. From here on the world changes. For a character target the amount was cut to what fits in his inventory (command.c:3826), so he may receive and pay for fewer pieces than requested."
     },
     {
       "from": "take",
@@ -490,6 +516,7 @@
   ],
   "notes": [
     "The transitions follow the server body, which is EXACT in SERVER. The client twin (command.c:3981-4319) is NEAR_MATCHING in GOLDTL, GOLD and GOLDDETL. Its GOLDTL body (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:4296-4311). Register level details of the client twin were not compared.",
+    "With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (command.c:3869-3871), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.",
     "Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.",
     "Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:3796-3812) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:4261-4268). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.",
     "The group check cm_ChkSellObjekt (command.c:2477) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.",

@@ -217,7 +217,7 @@
         "ret = 0"
       ],
       "src": "character.c:264",
-      "doc": "The character has nothing queued, so no handler runs this frame."
+      "doc": "The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (character.c:268)."
     },
     {
       "from": "idle",
@@ -599,7 +599,8 @@
     }
   ],
   "notes": [
-    "ch_DeclareAction accepts kinds 0 to 63 and refuses a slot that already has a handler.",
+    "ch_DeclareAction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.",
+    "After the handler and the counter increment, ch_ExecuteAction runs the entry's completion callback when it is due; see ch-action-completion-latch.",
     "ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (character.c:147, character.c:203).",
     "Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.",
     "The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest."

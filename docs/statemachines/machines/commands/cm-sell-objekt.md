@@ -12,7 +12,7 @@ Command 0x11 moves a number of objects of one prototype from a source owner to a
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 26 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Object sale and transfer (command 0x11)](../../svg/commands/cm-sell-objekt.svg)
 
@@ -78,15 +78,15 @@ stateDiagram-v2
 | 3 | Validate source | automatic | `!src_owner` | Rejected, returns 1 | The ware to sell belongs to nobody. | `reason = 2`<br>`ret = 1` |  | `command.c:3675` |
 | 4 | Validate source | automatic | `!obj_found` | Rejected, returns 1 | The giver does not have this ware. | `reason = 3`<br>`ret = 1` |  | `command.c:3692` |
 | 5 | Validate source | automatic | `!enough` | Rejected, returns 1 | The giver has fewer than asked for. Also command.c:3706 for storage sources, which count through gm_GetMsgField. | `reason = 4`<br>`ret = 1` |  | `command.c:3718` |
-| 6 | Validate source | automatic |  | Validate target | The seller exists and has enough of the ware. Now the buyer is checked. |  |  | `command.c:3724` |
+| 6 | Validate source | automatic |  | Validate target | The seller exists and has enough of the ware. Now the buyer is checked. |  | `gm_GetFieldByType` `gm_ResolveEntityById` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_GetMsgField` `gm_QueryEntitySum` | `command.c:3724` |
 | 7 | Validate target | automatic | `!has_dst` | Sale limit and capacity | There is no receiver: the wares are simply removed, as when goods are consumed. |  |  | `command.c:3796` |
 | 8 | Validate target | automatic | `!dst_found` | Rejected, returns 1 | The receiver does not exist. | `reason = 5`<br>`ret = 1` |  | `command.c:3740` |
 | 9 | Validate target | automatic | `!storage_room` | Rejected, returns 1 | The receiver's Lager (storage) is full. | `reason = 6`<br>`ret = 1` |  | `command.c:3766` |
 | 10 | Validate target | automatic | `!dst_credits` | Rejected, returns 1 | The receiver cannot afford the price. | `reason = 7`<br>`ret = 1` |  | `command.c:3792` |
-| 11 | Validate target | automatic |  | Sale limit and capacity | The receiver's side is fine. |  |  | `command.c:3796` |
+| 11 | Validate target | automatic |  | Sale limit and capacity | The receiver's side is fine. |  | `gm_GetFieldByType` `gm_ResolveEntityById` `gm_eval_SlotVoll` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_QueryEntitySum` | `command.c:3796` |
 | 12 | Sale limit and capacity | automatic | `!limit_ok` | Rejected, returns 1 | The storage would sell more than its Verkaufslimit (sale limit) allows. | `reason = 8`<br>`ret = 1` |  | `command.c:3811` |
-| 13 | Sale limit and capacity | automatic | `!inv_room` | Rejected, returns 1 | The receiving character cannot carry that much. | `reason = 9`<br>`ret = 1` |  | `command.c:3828` |
-| 14 | Sale limit and capacity | automatic |  | Take from source | All checks passed. From here on the world changes. |  |  | `command.c:3846` |
+| 13 | Sale limit and capacity | automatic | `!inv_room` | Rejected, returns 1 | The receiving character cannot carry any of this ware. | `reason = 9`<br>`ret = 1` | `gm_CheckInventoryCapacity` | `command.c:3828` |
+| 14 | Sale limit and capacity | automatic |  | Take from source | All checks passed. From here on the world changes. For a character target the amount was cut to what fits in his inventory (command.c:3826), so he may receive and pay for fewer pieces than requested. |  | `gm_ResolveParentEntity` `gm_GetMsgField` `compute_size` `gm_CheckInventoryCapacity` `gm_FindSlotById` | `command.c:3846` |
 | 15 | Take from source | automatic | `!has_src` | Give to target | Nothing to take, there is no giver. |  |  | `command.c:3895` |
 | 16 | Take from source | automatic | `src_emptied && room_kind && !src_is_geb` | Rejected, returns 1 | The last piece of a room-bound item left a giver that is not a building. This is an inconsistent state and the command stops. | `reason = 10`<br>`ret = 1` |  | `command.c:3862` |
 | 17 | Take from source | automatic |  | Give to target | The giver's stock is reduced and the proceeds are credited. |  | `gm_RemoveObjectWrapper` `gm_RemoveObjectByType` `gm_AddObjekt` | `command.c:3869` |
@@ -120,7 +120,7 @@ stateDiagram-v2
 | `storage_room` | input | bool | 1 |  | gm_eval_SlotVoll leaves room for the amount. |
 | `dst_credits` | input | bool | 1 |  | Target owner can pay amount times unit price. |
 | `limit_ok` | input | bool | 1 |  | The sale limit test for storage sources passes. |
-| `inv_room` | input | bool | 1 |  | gm_CheckInventoryCapacity for a character target. |
+| `inv_room` | input | bool | 1 |  | For a character target gm_CheckInventoryCapacity returns how many of the ware still fit: all of a category 9 ware; 0 for wares 0x179 and 0x17a, for categories outside its list (8, 0xc, 0x12, 0x19, 0x22, 0x20, 0x27) and, for kinds 6 and 7, for wares in the ahm table; otherwise up to 3 per stack, a new stack only while fewer than 6 other objects are carried. 0 rejects; any other value replaces the amount. |
 | `src_emptied` | input | bool | 0 |  | The source count drops to 0. |
 | `room_kind` | input | bool | 0 |  | Prototype category 2 or 6, an object that lives in a building. |
 | `src_is_geb` | input | bool | 1 |  | The giver is a Gebaeude (building). |
@@ -140,6 +140,7 @@ stateDiagram-v2
 ## Notes
 
 - The transitions follow the server body, which is EXACT in SERVER. The client twin (command.c:3981-4319) is NEAR_MATCHING in GOLDTL, GOLD and GOLDDETL. Its GOLDTL body (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:4296-4311). Register level details of the client twin were not compared.
+- With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (command.c:3869-3871), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.
 - Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.
 - Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:3796-3812) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:4261-4268). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.
 - The group check cm_ChkSellObjekt (command.c:2477) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.

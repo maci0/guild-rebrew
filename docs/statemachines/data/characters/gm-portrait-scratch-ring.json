@@ -20,7 +20,7 @@
       "file": "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c",
       "module": "GOLD",
       "va": "0x004fb390",
-      "basis": "source"
+      "basis": "native"
     }
   ],
   "variables": [
@@ -84,11 +84,11 @@
       "from": "pick",
       "to": "idle",
       "src": "gm_SelectEntityHeadSet.c:73",
-      "doc": "Spies (kind 0x11), office holders, workers and children get a head set from the fixed tables and the ring is not touched."
+      "doc": "Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code."
     }
   ],
   "notes": [
     "gm_SelectEntityHeadSet is NEAR_MATCHING; the cursor update was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).",
-    "GOLD names the function gm_LookupPortraitSpec and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40."
+    "GOLD names the function gm_LookupPortraitSpec (NEAR_MATCHING) and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420."
   ]
 }

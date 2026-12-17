@@ -12,7 +12,7 @@ Each character owns a linked queue of action entries. ch_ExecuteAction runs the 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 19 | 37 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character action dispatch](../../svg/characters/ch-action-queue.svg)
 
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No handler running | execute | `!has_head` | No handler running | The character has nothing queued, so no handler runs this frame. | `ret = 0` |  | `character.c:264` |
+| 0 | No handler running | execute | `!has_head` | No handler running | The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (character.c:268). | `ret = 0` |  | `character.c:264` |
 | 1 | No handler running | execute | `kind == 7` | 7 Turn 90 degrees | The head action is a quarter turn on the spot. |  | `ch_ExecuteTurn90` | `ch_InitActionQueue.c:40` |
 | 2 | No handler running | execute | `kind == 0` | 0 Finish animation (also fallback for unregistered kinds) | The head action waits for the current animation to end. |  | `ch_ExecFinishAnimation` | `ch_InitActionQueue.c:41` |
 | 3 | No handler running | execute | `kind == 23` | 23 Play animation | The head action plays a named animation. |  | `ch_ExecPlayAnimation` | `ch_InitActionQueue.c:42` |
@@ -184,7 +184,8 @@ stateDiagram-v2
 
 ## Notes
 
-- ch_DeclareAction accepts kinds 0 to 63 and refuses a slot that already has a handler.
+- ch_DeclareAction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.
+- After the handler and the counter increment, ch_ExecuteAction runs the entry's completion callback when it is due; see ch-action-completion-latch.
 - ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (character.c:147, character.c:203).
 - Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.
 - The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest.

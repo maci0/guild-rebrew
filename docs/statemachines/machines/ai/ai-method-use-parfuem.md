@@ -12,7 +12,7 @@ Computer player method 0x23: use a perfume (Parfuem). The pick callback only acc
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 8 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x23 Use Parfuem](../../svg/ai/ai-method-use-parfuem.svg)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | Request is type 1 with code 3? |  | choice | The perfume method never starts on its own. It only answers another method that asks for an owned object to be used (record type 1, request code 3). |  |
 | Selected (returns 0x23) | `0x23` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
-| gm_UseSpecialObject |  | choice | The character uses its perfume. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2]. |  |
+| gm_UseSpecialObject |  | choice | The character uses the requested object. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2]. gm_UseSpecialObject returns 1 on success and sets the result-text flag. |  |
 | Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
@@ -70,12 +70,12 @@ stateDiagram-v2
 | 6 | Request is type 1 with code 3? | automatic | `req_type == 1 && req_code == 3` | Selected (returns 0x23) | Another method asked for exactly this kind of use, so the perfume method offers itself. | `ret = 35`<br>returns `35` |  | `ai_StartUseParfuem.c:7` |
 | 7 | Request is type 1 with code 3? | automatic |  | Rejected (returns 0) | Any other call, including the top-level decision loop, is refused. | returns `0` |  | `ai_StartUseParfuem.c:9` |
 | 8 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseParfuem.c:27` |
-| 9 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_RunUseParfuem.c:31` |
-| 10 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  |  | `ai_RunUseParfuem.c:32` |
+| 9 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseParfuem.c:31` |
+| 10 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseParfuem.c:32` |
 | 11 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseParfuem.c:35` |
-| 12 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = 2`<br>returns `0x23` |  | `ai_RunUseParfuem.c:36` |
-| 13 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = -1`<br>returns `0x23` |  | `ai_RunUseParfuem.c:43` |
-| 14 | gm_UseSpecialObject | automatic |  | Executed | The object was used without a reported direction. The action still counts as executed. | `run_ret = 0x23`<br>`effect_scale_x2 = 0`<br>returns `0x23` |  | `ai_RunUseParfuem.c:49` |
+| 12 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set, which holds for every object the code 3 requests name (0x170, 0x171, 0x16f, 0x15c), so the four effect values are recorded for the desire update. | `run_ret = 0x23`<br>`effect_scale_x2 = 2`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem.c:36` |
+| 13 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values. | `run_ret = 0x23`<br>`effect_scale_x2 = -1`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem.c:43` |
+| 14 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed. | `run_ret = 0x23`<br>`effect_scale_x2 = 0`<br>returns `0x23` | `gm_UseSpecialObject` | `ai_RunUseParfuem.c:49` |
 
 ## Events
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | `item_found` | input | bool | 1 |  | gm_QueryEntities finds the item named in args[1] in the entity inventory (entity+0x178). |
 | `def_found` | input | bool | 1 |  | gm_LookupSpecialObject returns a definition. |
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returns 1. |
-| `effect_direction` | input | int | 1 | -1..1 | Req.effect_direction after gm_UseSpecialObject. The function does not initialise it. |
+| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc after gm_UseSpecialObject. ai_RunUseParfuem leaves it uninitialised, but gm_UseSpecialObject writes it before every path that returns 1. It is a show-result-text flag: 1, or 0 only for object 0x175 on a failed 0.66 roll. No known effect handler writes -1. |
 | `effect_scale_x2` | output | int | 0 |  | Twice the factor applied to am_MethodEffectValues[ctx[4]*37 + 0,2,4,6] * def[3]: 2 for +1.0, -1 for -0.5, 0 when the globals stay unchanged. |
 | `req_type` | input | int | 1 |  | First byte of the fourth argument (request record type). |
 | `req_code` | input | int | 3 |  | Third argument (request code from ai_SelectBestMethod). |
@@ -108,3 +108,4 @@ stateDiagram-v2
 ## Notes
 
 - ai_StartUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0.
+- The pick callback accepts any type 1 request with code 3, not only perfume. The requests of this kind come from ai_StartUseDynastyObject and ai_StartUseObjectAnsehen (object 0x170) and ai_StartUseObjectSicherheit (slots 1 to 3: 0x171, 0x16f, 0x15c).

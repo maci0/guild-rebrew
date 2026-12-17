@@ -23,6 +23,14 @@
       "va": "0x0047d810",
       "status": "RELOC",
       "basis": "source"
+    },
+    {
+      "function": "ai_InitContextAndGoodsLists",
+      "file": "src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c",
+      "module": "GOLDTL",
+      "va": "0x0047ce90",
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -81,6 +89,11 @@
       "id": "tick",
       "label": "ai_StepEntityTurns()",
       "doc": "Called once per game tick from cm_ExAdvanceGameTick while ai_TickEnabled is set."
+    },
+    {
+      "id": "init",
+      "label": "ai_InitContextAndGoodsLists()",
+      "doc": "AI start-up at program start: resets the scheduler before the method table is built."
     }
   ],
   "initial": "waiting",
@@ -189,12 +202,28 @@
       ],
       "doc": "Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour.",
       "src": "ai_StepEntityTurns.c:86"
+    },
+    {
+      "from": "*",
+      "to": "waiting",
+      "event": "init",
+      "actions": [
+        "cursor = 0",
+        "carry5 = 0"
+      ],
+      "calls": [
+        "sim_SetSyncParams",
+        "am_InitMethods"
+      ],
+      "src": "ai_InitContextAndGoodsLists.c:27",
+      "doc": "The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0)."
     }
   ],
   "notes": [
     "The wrap test at ai_StepEntityTurns.c:107 (cursor == 0x300) can never be true because the cursor is reduced modulo 0x300 in the loop. The hour increment and carry reset behind it are dead code.",
-    "After each visit an entity simulated here whose field +0x24 is not 0, or any entity with flag bits 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns.c:95..101), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity.c:242) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_unit_defeat_and_pickup.c:67, 71), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect.c:81, NEAR_MATCHING C body). The step is the slow healing of wounds.",
+    "After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns.c:95..101), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity.c:242) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_unit_defeat_and_pickup.c:67, 71), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect.c:81, NEAR_MATCHING C body). The step is the slow healing of wounds.",
     "The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.",
-    "ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night."
+    "ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night.",
+    "ls_SaveGame writes and ls_WaitAndLoadNetSave reads 0x18 bytes starting at ai_NextTurnEntityIndex (ls_SaveGame.c:56, ls_WaitAndLoadNetSave.c:86), so the cursor and the neighbouring scheduler state are restored from a save; which fields the 0x18 bytes cover besides the cursor was not checked."
   ]
 }

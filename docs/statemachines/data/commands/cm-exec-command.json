@@ -111,7 +111,7 @@
     {
       "id": "call",
       "label": "cm_ExecCommand()",
-      "doc": "The game loop or server loop calls the queue walker."
+      "doc": "The client calls the queue walker from its network step (cm_StepCommandQueue), the frame loop and game set-up code. The server uses its own walker, cm_ProcessCommandQueue."
     },
     {
       "id": "next",

@@ -4,7 +4,7 @@ Generated from [`data/audio/music-scheduler.json`](../../data/audio/music-schedu
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md)
 
-Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.
+Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/music-scheduler)
 
@@ -12,7 +12,7 @@ Chooses the background music while the world HUD is shown. main_RunFrameLoop cal
 | --- | --- | ---: | ---: | --- |
 | fsm | 2 (Feature) | 4 | 14 | `tp_msx_CurrentTrack, msx_PauseStartTime` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Background music scheduler](../../svg/audio/music-scheduler.svg)
 
@@ -53,17 +53,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | season-change | `enabled && !season_known` | No current track | First call only records the season. The state does not change in the game; the simulator starts in silence. | `season_known = 1` |  | `msx_StopOutdoorTrackOnSeason.c:94` |
-| 1 | Outdoor track | season-change | `enabled && outdoor_active` | No current track | The season has changed, so the outdoor piece of the old season fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track fades out, its name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1. | `paused = 1` | `msx_StopTrack` | `msx_StopOutdoorTrackOnSeason.c:81` |
-| 2 | Location track | season-change | `enabled` | Location track | The outdoor group is not active. Only its remembered track name is cleared and the location track keeps playing. |  |  | `msx_StopOutdoorTrackOnSeason.c:88` |
-| 3 | Outdoor track | season-change | `enabled` | Outdoor track | The season changed while outdoor music plays but the outdoor group is not marked active. Only the remembered outdoor piece is forgotten so the next outdoor start draws a piece for the new season. |  |  | `msx_StopOutdoorTrackOnSeason.c:88` |
-| 4 | No current track | season-change | `enabled` | No current track | The season changed during silence. The remembered outdoor piece is forgotten so the next outdoor start fits the new season. |  |  | `msx_StopOutdoorTrackOnSeason.c:88` |
+| 0 | any state | season-change | `enabled && !season_known` | No current track | msx_LastMusicSeason is 0, either on the first call or because the season ending is spring: the new season is only recorded and no music is stopped. The state does not change in the game; the simulator starts in silence. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason.c:94` |
+| 1 | Outdoor track | season-change | `enabled && outdoor_active` | No current track | The season has changed, so the outdoor piece of the old season fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track fades out, its name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1. | `paused = 1`<br>`season_known = !to_spring` | `msx_StopTrack` | `msx_StopOutdoorTrackOnSeason.c:81` |
+| 2 | Location track | season-change | `enabled` | Location track | The outdoor group is not active. Only its remembered track name is cleared and the location track keeps playing. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason.c:88` |
+| 3 | Outdoor track | season-change | `enabled` | Outdoor track | The season changed while outdoor music plays but the outdoor group is not marked active. Only the remembered outdoor piece is forgotten so the next outdoor start draws a piece for the new season. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason.c:88` |
+| 4 | No current track | season-change | `enabled` | No current track | The season changed during silence. The remembered outdoor piece is forgotten so the next outdoor start fits the new season. | `season_known = !to_spring` |  | `msx_StopOutdoorTrackOnSeason.c:88` |
 | 5 | Location track | track-ended | `enabled` | No current track | The building's piece has ended and a silent pause begins, longer when the player set music to play less often. Active group: active = 0, and the remembered name is cleared when fewer than 20000 ms were left. msx_PauseLengthMs = (1.0 - msx_MusicFrequency) * 240000. | `paused = 1` |  | `msx_StopOutdoorTrackOnSeason.c:113` |
 | 6 | Outdoor track | track-ended | `enabled` | No current track | The outdoor piece played to its end. A silent pause starts whose length depends on the music frequency option: the lower the frequency, the longer the pause (up to 4 minutes). | `paused = 1` |  | `msx_StopOutdoorTrackOnSeason.c:113` |
 | 7 | No current track | frame | `enabled && pause_over` | Pick next track | The silent pause is over, so the next piece is chosen. | `paused = 0` |  | `msx_StopOutdoorTrackOnSeason.c:184` |
 | 8 | Location track | location-change | `enabled && roll < score && !covered` | Pick next track | The player has moved and chance decides that the running piece is interrupted. Random decision to interrupt the running track. msx_LastLocationCheckTick = now. |  |  | `msx_StopOutdoorTrackOnSeason.c:173` |
 | 9 | Outdoor track | location-change | `enabled && roll < score && !covered` | Pick next track | The player entered a building while outdoor music plays and the random roll decided to interrupt it with fitting music. |  |  | `msx_StopOutdoorTrackOnSeason.c:173` |
-| 10 | Location track | location-change | `enabled` | Location track | Roll failed: the next check is allowed 15000 ms earlier. When the roll passed but the group covers the location nothing is written. |  |  | `msx_StopOutdoorTrackOnSeason.c:177` |
+| 10 | Location track | location-change | `enabled` | Location track | Roll failed: the next check is allowed 15000 ms earlier. When the roll passed but the group covers the location the check tick is not written. In every case msx_LastVisitedBuilding and msx_LastSelectedBuilding were already updated before the roll. |  |  | `msx_StopOutdoorTrackOnSeason.c:177` |
 | 11 | Outdoor track | location-change | `enabled` | Outdoor track | The player changed location but the roll decided to keep the outdoor piece. The next check comes 15 seconds earlier than the normal 40 second spacing. |  |  | `msx_StopOutdoorTrackOnSeason.c:177` |
 | 12 | Pick next track | automatic | `in_building` | Location track | The player is inside a building, so that building's music is started. |  | `msx_StartLocationTrack` | `msx_StopOutdoorTrackOnSeason.c:192` |
 | 13 | Pick next track | automatic |  | Outdoor track | The player is in the open town, so seasonal outdoor music is started. |  | `msx_SelectOutdoorTrack` | `msx_StopOutdoorTrackOnSeason.c:195` |
@@ -88,7 +88,8 @@ stateDiagram-v2
 | `roll` | input | int | 0 | 0..127 | gm_RandomMod(0x80) for the interrupt decision. |
 | `score` | input | int | 30 |  | score of the active track group. See music-group-score. |
 | `covered` | input | bool | 0 |  | The new location id is one of the ids of the active group, so the running track already fits. |
-| `season_known` | internal | bool | 0 |  | A season was recorded at an earlier update, so a change of season can be noticed (msx_LastMusicSeason). |
+| `season_known` | internal | bool | 0 |  | msx_LastMusicSeason != 0. The code treats 0 as no season recorded, but season 0 is also spring (gm_GetSeason is game time % 4), so the value is 0 both before the first record and through all of spring. A change of season away from spring therefore only records the new season. |
+| `to_spring` | input | bool | 0 |  | The new season is spring (0). Recording it sets msx_LastMusicSeason back to 0. |
 | `paused` | output | bool | 0 |  | The scheduler is inside the silent pause between two pieces (msx_PauseStartTime is set). |
 
 ## Sources
@@ -112,4 +113,6 @@ stateDiagram-v2
 - After an interrupt the old track is not stopped here. msx_StartTrack queues the new track behind it and fades the old one out (see music-track-channel).
 - On a season change with a running track that is not the outdoor track the code only logs "Track still running after seasonchange is %s".
 - msx_PauseStartTime = 1 after a season stop makes the pause test compare 1 + msx_PauseLengthMs with the current time, so the old pause length still applies from time 1.
+- A season change is ignored entirely when no group with key 0x2694 exists (msx_StopOutdoorTrackOnSeason.c:65); the season is still recorded.
+- The second location test (selected building changed and the last visited building has category 2) is not gated by the 40000 ms spacing or by the override track test (msx_StopOutdoorTrackOnSeason.c:134-145).
 - The interrupt score is read from msx_LocationTrackGroups[msx_FindActiveGroup()] without a check for -1.

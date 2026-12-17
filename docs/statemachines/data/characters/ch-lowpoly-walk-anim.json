@@ -85,6 +85,11 @@
       "to": "failed",
       "event": "update",
       "guard": "cur_walk",
+      "calls": [
+        "d3_FindAnimByName",
+        "d3_LoadAnimStream",
+        "d3_AttachAnimationToContext"
+      ],
       "src": "character_c/ch_Updatelowpoly.c:356",
       "doc": "The character walks but the walk clip of the simple model could not be attached."
     },

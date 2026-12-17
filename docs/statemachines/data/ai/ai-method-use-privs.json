@@ -230,6 +230,9 @@
       "actions": [
         "ret = 0x2d"
       ],
+      "calls": [
+        "ai_SelectPrivTarget"
+      ],
       "returns": "0x2d",
       "doc": "Both 0x18 byte records are copied to the outputs.",
       "src": "ai_StartUsePrivs.c:44"

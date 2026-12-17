@@ -217,7 +217,7 @@
         "main_RunAdvanceGameDialog",
         "main_ExitToFrameHandler"
       ],
-      "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games.",
+      "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive).",
       "src": "main_RunFrameLoop.c:503"
     },
     {

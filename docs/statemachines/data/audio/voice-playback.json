@@ -151,7 +151,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "SOUND_VOICE.playback_flags. Bit 1 fade in, bit 2 fade out, bit 4 fixed variation index taken from priority, bit 8 ended by the game, bit 0x10 keep (voice is not reused and its timestamps are refreshed)."
+      "doc": "SOUND_VOICE.playback_flags. Mask 1 fade in, mask 2 fade out, mask 4 fixed variation index taken from priority, mask 8 ended by the game, mask 0x10 keep (voice is not reused and its timestamps are refreshed)."
     },
     {
       "name": "repeat_interval",
@@ -253,7 +253,7 @@
     {
       "id": "pooled",
       "label": "In pool",
-      "doc": "Not playing. sb_AllocVoice may hand the voice out when bit 0x10 is clear; it prefers the voice with the oldest last_start_tick."
+      "doc": "Not playing. sb_AllocVoice may hand the voice out when mask 0x10 is clear; it prefers the voice with the oldest last_start_tick."
     },
     {
       "id": "ready",
@@ -269,12 +269,12 @@
     {
       "id": "fade-in",
       "label": "Fading in",
-      "doc": "The sound is swelling up from silence to its set loudness. Bit 1 set. Volume = elapsed / sb_SampleFadeDuration * vol."
+      "doc": "The sound is swelling up from silence to its set loudness. Mask 1 set. Volume = elapsed / sb_SampleFadeDuration * vol."
     },
     {
       "id": "fade-out",
       "label": "Fading out",
-      "doc": "The sound is dying away and will end when it is silent. Bit 2 set. Volume = (duration - elapsed) / duration * vol. When bit 1 is still set the fade in formula keeps being used until the duration is over."
+      "doc": "The sound is dying away and will end when it is silent. Mask 2 set. Volume = (duration - elapsed) / duration * vol. When mask 1 is still set the fade in formula keeps being used until the duration is over."
     },
     {
       "id": "repeat-wait",
@@ -291,7 +291,7 @@
       "id": "ended",
       "label": "Ended",
       "value": "8",
-      "doc": "Bit 8 set by an explicit stop."
+      "doc": "Mask 8 set by an explicit stop."
     }
   ],
   "transitions": [
@@ -491,7 +491,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:570",
+      "src": "sb_UpdateVoices.c:70",
       "doc": "The fade in time is over. The sound now plays at its full set loudness."
     },
     {
@@ -501,7 +501,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:546",
+      "src": "sb_UpdateVoices.c:47",
       "doc": "The fade in continues: the loudness is raised in proportion to the time since the start."
     },
     {
@@ -515,7 +515,7 @@
       "calls": [
         "msx_EndSample"
       ],
-      "src": "sb_UpdateVoices.c:563",
+      "src": "sb_UpdateVoices.c:63",
       "doc": "The fade out time is over. The sound is ended and the voice can be reused."
     },
     {
@@ -525,7 +525,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:556",
+      "src": "sb_UpdateVoices.c:54",
       "doc": "The fade out continues: the loudness is lowered in proportion to the time since the stop request."
     },
     {
@@ -533,7 +533,7 @@
       "to": "repeat-wait",
       "event": "sample-done",
       "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
-      "src": "sb_UpdateVoices.c:577",
+      "src": "sb_UpdateVoices.c:76",
       "doc": "The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals."
     },
     {
@@ -544,7 +544,15 @@
         "has_callback = 0"
       ],
       "doc": "On the next update the callback, if set, is called once and cleared.",
-      "src": "sb_UpdateVoices.c:594"
+      "src": "sb_UpdateVoices.c:93"
+    },
+    {
+      "from": "fade-in",
+      "to": "repeat-wait",
+      "event": "sample-done",
+      "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
+      "src": "sb_UpdateVoices.c:76",
+      "doc": "A repeating sound that ends during its fade in also waits for its repeat: mask 1 is not part of the 0xe test. The fade in bit stays set and is cleared on the first update after the restart."
     },
     {
       "from": "fade-in",
@@ -553,7 +561,7 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:594",
+      "src": "sb_UpdateVoices.c:93",
       "doc": "The sample finished while fading in. The end callback is called and the voice returns to the pool."
     },
     {
@@ -563,8 +571,19 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:594",
+      "src": "sb_UpdateVoices.c:93",
       "doc": "The sample finished before its fade out was over. The end callback is called and the voice returns to the pool."
+    },
+    {
+      "from": "ended",
+      "to": "ended",
+      "event": "tick",
+      "guard": "has_callback",
+      "actions": [
+        "has_callback = 0"
+      ],
+      "src": "sb_UpdateVoices.c:93",
+      "doc": "A voice stopped by the game is not playing, and mask 8 blocks the repeat, so the next update still calls its end callback once and clears it."
     },
     {
       "from": "repeat-wait",
@@ -577,14 +596,14 @@
       "calls": [
         "sb_StartVoice"
       ],
-      "src": "sb_UpdateVoices.c:586",
+      "src": "sb_UpdateVoices.c:86",
       "doc": "The repeat interval has passed. The sample plays again and one repeat is used up."
     },
     {
       "from": "repeat-wait",
       "to": "repeat-wait",
       "event": "tick",
-      "src": "sb_UpdateVoices.c:590",
+      "src": "sb_UpdateVoices.c:81",
       "doc": "The repeat interval is still running. The voice stays silent."
     },
     {
@@ -717,9 +736,11 @@
   "notes": [
     "Every function returns early when sb_WaveDriver is 0. sb_AllocVoice then returns the shared sb_DummyVoice and sb_CheckVoicePlaying returns 1.",
     "sb_UpdateVoices returns before the per voice loop when sb_SampleFadeDuration is 0, so repeats and end callbacks also stop in that case.",
-    "No writer of flag bit 0x10 was found under src/Develop. sb_PreparePrioritizedVoice and sb_PlayPrioritizedVoice set bit 4.",
+    "No writer of flag mask 0x10 was found under src/Develop. sb_PreparePrioritizedVoice and sb_PlayPrioritizedVoice set mask 4.",
     "playing_query is declared for sb_CheckVoicePlaying, which only reads the AIL status. The simulator does not update it.",
     "sb_SetVoiceLoopCount stores loop_count and forwards it to msx_SetSampleLoopCount without a range check.",
+    "sb_AllocVoice takes any voice whose AIL status is not 4 and whose mask 0x10 is clear, so a halted voice (after sb_ResetVoice) or an allocated voice that was never started can also be handed out again (sb_AllocVoice.c:24).",
+    "A halted voice is not status 4 either, so sb_UpdateVoices treats it like a finished one: its repeat runs when the repeat test passes, otherwise its callback is called (sb_UpdateVoices.c:76-95). The halted state does not model that.",
     "sb_StopAllVoices with a nonzero duration is modelled in voice-stop-all-fade."
   ]
 }

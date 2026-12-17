@@ -219,6 +219,17 @@
       "src": "main_ExitToFrameHandler.c:13"
     },
     {
+      "from": "unwinding",
+      "to": "running",
+      "event": "exit-to-handler",
+      "guard": "levels == 0",
+      "actions": [
+        "close_req = 0"
+      ],
+      "doc": "The named loop is already on top, so the count is set to 0 and the pending close is cancelled. A handler that is not on the stack leaves the count unchanged.",
+      "src": "main_ExitToFrameHandler.c:13"
+    },
+    {
       "from": "*",
       "to": "unwinding",
       "event": "exit-to-game-loop",
@@ -245,12 +256,24 @@
     },
     {
       "from": "unwinding",
+      "to": "running",
+      "event": "exit-to-game-loop",
+      "guard": "depth == 1",
+      "actions": [
+        "exit_game_loop = 1",
+        "close_req = 0"
+      ],
+      "doc": "The game loop is on top while a close is pending; main_ExitToFrameHandler sets the count to 0, so nothing more closes and the game loop ends by its exit flag.",
+      "src": "main_ExitToGameLoop.c:10"
+    },
+    {
+      "from": "unwinding",
       "to": "unwinding",
       "event": "exit-to-game-loop",
       "actions": [
         "exit_game_loop = 1"
       ],
-      "doc": "The game is told to end while loops are already closing; the pending count is kept.",
+      "doc": "The game loop is not on the stack while loops are already closing; the pending count is kept.",
       "src": "main_ExitToGameLoop.c:10"
     },
     {

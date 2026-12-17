@@ -89,7 +89,7 @@
       "id": "role-name",
       "label": "4 Role and first name",
       "value": "4",
-      "doc": "A role title chosen by byte +0x164 (bank 0x130 or 0x18f) or else byte +0x165 (bank 0x20d or 0x230), then the first name. Bank 0x130/0x18f is the master grade (key _BERUFE, entry 0 'No Master Grade', 1 'Master Thief'), bank 0x20d/0x230 the job (key _PERSONAL, entry 0 freelance, 1 'Journeyman Thief')."
+      "doc": "A role title chosen by byte +0x164 (bank 0x130 or 0x18f) or else byte +0x165 (bank 0x20d or 0x230), then the first name. In the possessive variant an s or an apostrophe is appended after the first name, and twice when the character has neither title (the untitled branch already formats it with the ending). Bank 0x130/0x18f is the master grade (key _BERUFE, entry 0 'No Master Grade', 1 'Master Thief'), bank 0x20d/0x230 the job (key _PERSONAL, entry 0 freelance, 1 'Journeyman Thief')."
     },
     {
       "id": "office-only",

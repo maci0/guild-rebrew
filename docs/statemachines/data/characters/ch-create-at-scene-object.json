@@ -95,24 +95,30 @@
         "active = 1"
       ],
       "calls": [
+        "d3_FindSceneObject",
+        "d3_TransformPoint",
+        "ch_CreateAtPosition",
+        "d3_TransformDirection",
+        "d3_SignedPlanarAngle",
         "d3_SetObjectRotation",
         "ch_PlaceOnGround",
         "d3_InvalidateSubTreeFlags",
         "ch_PreloadCharacterMotions",
         "RegisterStatusText"
       ],
-      "doc": "Preloads bewegung/gehen, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1.",
+      "doc": "The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1.",
       "src": "ch_CreateCharacterAtSceneObject.c:64"
     },
     {
       "from": "created",
       "to": "created",
       "event": "create",
+      "guard": "object_found && create_ok",
       "actions": [
         "walker_class = 4",
         "active = 1"
       ],
-      "doc": "Each call creates another character.",
+      "doc": "Each successful call creates another character.",
       "src": "ch_CreateCharacterAtSceneObject.c:54"
     }
   ],

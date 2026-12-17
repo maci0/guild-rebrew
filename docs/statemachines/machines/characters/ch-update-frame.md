@@ -12,7 +12,7 @@ One ch_Update call per game frame. It stamps the update time, refreshes the path
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 11 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Character update pass (ch_Update)](../../svg/characters/ch-update-frame.svg)
 
@@ -80,10 +80,10 @@ stateDiagram-v2
 | 4 | Animation morph check | next | `has_action && noise_attached && cur_anim` | Run head action | The idle noise animation is removed before the action runs. | `noise_attached = 0`<br>`cur_anim = 0` | `d3_RemoveObjectAnimation` `ch_ExecuteAction` | `ch_Update.c:74` |
 | 5 | Animation morph check | next | `has_action` | Run head action | The character has a queued action, so its handler runs. |  | `ch_ExecuteAction` | `ch_Update.c:82` |
 | 6 | Animation morph check | next | `in_active_scene && !avoid_blocked` | Idle avoidance | An idle character in the visible scene is checked for standing too close to others. |  |  | `ch_Update.c:85` |
-| 7 | Animation morph check | next |  | Attached model follow | An idle character outside the visible scene needs no crowd check. | `debug_flag8 = 0` |  | `ch_Update.c:97` |
+| 7 | Animation morph check | next |  | Attached model follow | An idle character outside the visible scene, or one that is in an animation event, sits, is hidden, carries a model or has flag 0x8000, gets no crowd check, and its debug walk marker is cleared. | `debug_flag8 = 0` |  | `ch_Update.c:97` |
 | 8 | Run head action | next |  | Attached model follow | The action handler returned and the pass goes on with the carried object. |  |  | `ch_Update.c:99` |
 | 9 | Idle avoidance | next | `nearby && cell_found` | Attached model follow | Other characters stand too close, so the idle character gets a short walk to a free cell nearby. | `avoid_walk_queued = 1` | `ch_FindNearbyCharacters` `ch_SelectNearbyPosition` `d3sm_3D2SuperMap` `ch_CreateAction` | `ch_Update.c:92` |
-| 10 | Idle avoidance | next |  | Attached model follow | Nobody is too close or no free cell was found, so the character stays where it is. |  |  | `ch_Update.c:88` |
+| 10 | Idle avoidance | next |  | Attached model follow | Nobody is too close or no free cell was found, so the character stays where it is. |  | `ch_FindNearbyCharacters` `ch_SelectNearbyPosition` `d3sm_3D2SuperMap` | `ch_Update.c:88` |
 | 11 | Attached model follow | next | `has_attached` | Low poly switch | The character carries an object, which is moved along with it. |  | `ch_UpdateAttachedModelPosition` | `ch_Update.c:100` |
 | 12 | Attached model follow | next |  | Low poly switch | The character carries nothing. |  |  | `ch_Update.c:99` |
 | 13 | Low poly switch | next | `has_lowpoly` | Idle noise animation | The character has a simple model, so the detail switch is evaluated. |  | `ch_Updatelowpoly` | `ch_Update.c:103` |

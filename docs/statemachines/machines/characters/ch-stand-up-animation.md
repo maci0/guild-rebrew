@@ -12,7 +12,7 @@ Handler of action kind 48 (0x30). It waits until the character has no clip and n
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Stand up animation (kind 48)](../../svg/characters/ch-stand-up-animation.svg)
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | `sitting` | internal | bool | 1 |  | Character flag 0x10. |
 | `attach_ok` | input | bool | 1 |  | ch_AttachAni returned a clip. |
 | `finish_ret` | input | int | 0 | 0 = running, -1 = finished | Return value of ch_FinishAnimation. |
-| `claimed` | internal | bool | 0 |  | Bit 1 of the entry's feature byte (merkmale). |
+| `claimed` | internal | bool | 0 |  | Mask 1 of the entry's feature byte (merkmale). Once set, a running clip or morph no longer makes the handler wait. |
 
 ## Sources
 

@@ -131,7 +131,7 @@
         "press_t = 0",
         "arm_t = -1"
       ],
-      "doc": "A message box was just closed with the mouse; the release that follows must not act on what lies under the box.",
+      "doc": "A message box was just closed with the mouse; the release that follows must not act on what lies under the box. The update also clears the left held field (index 4) and io_MessageBoxClickPending.",
       "src": "0x00411c15"
     },
     {
@@ -267,9 +267,9 @@
       "guard": "now - arm_t > 0x28",
       "actions": [
         "arm_t = -1",
-        "press_t = now"
+        "press_t = 0"
       ],
-      "doc": "The double click window ran out while the button was down; this press is treated as a first press.",
+      "doc": "The double click window ran out while the button was down. The press time is cleared and restarts at the next update, so this press is treated as a first press.",
       "src": "0x00411c6d"
     },
     {
@@ -328,6 +328,6 @@
     "A release of the right button after a right drag also clears the left held and left drag fields (0x411d97)."
   ],
   "findings": [
-    "The C source clears the press time (0x6b5c98) unconditionally after the left button block. The native code has no such store, so the press timer survives between calls as modelled here."
+    "The Gold branch of the C (REBREW_GOLD, io_UpdateMouseClickState.c:107) clears the press time (0x6310c8) unconditionally after the left button block. Gold native 0x00410ac0 has no such store (0x00410c0a falls through to the right button code), so the press timer survives between calls as modelled here. The GoldTL branch of the C matches native."
   ]
 }

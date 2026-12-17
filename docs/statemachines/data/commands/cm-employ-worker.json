@@ -142,7 +142,7 @@
     {
       "id": "attached",
       "label": "Worker attached, status 1",
-      "doc": "The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4 (the stored Meisterbrief settings, bit 0 of which is character-script-flag)."
+      "doc": "The character now works for the building. Role, occupation and state byte come from the packet; the workplace pointer +0x16c is set, the residence (if any) passed to sim_PriorityUpdate, field +0x174 cleared, flag mask 0x2000 cleared in +0x1c8, the AI state reset, and 16 bytes from building +0x99 copied to +0x1b4. With a worker kind set, the dword at +0x1b8 is then overwritten with building +0x39 (ai_spending_budget)."
     },
     {
       "id": "failed-create",
@@ -254,7 +254,11 @@
         "ret = 0"
       ],
       "src": "cm_ClientExEmployWorker.c:128",
-      "doc": "The worker is bound to the workplace."
+      "doc": "The worker is bound to the workplace.",
+      "calls": [
+        "sim_PriorityUpdate",
+        "ahm_ResetEntityState"
+      ]
     },
     {
       "from": "take-tool",
@@ -264,7 +268,11 @@
         "ret = 0"
       ],
       "src": "cm_ClientExEmployWorker.c:128",
-      "doc": "The worker is bound to the workplace."
+      "doc": "The worker is bound to the workplace.",
+      "calls": [
+        "sim_PriorityUpdate",
+        "ahm_ResetEntityState"
+      ]
     },
     {
       "from": "keep",
@@ -274,7 +282,11 @@
         "ret = 0"
       ],
       "src": "cm_ClientExEmployWorker.c:128",
-      "doc": "The worker is bound to the workplace."
+      "doc": "The worker is bound to the workplace.",
+      "calls": [
+        "sim_PriorityUpdate",
+        "ahm_ResetEntityState"
+      ]
     },
     {
       "from": "attached",

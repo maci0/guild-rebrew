@@ -12,7 +12,7 @@ io_PollKeyboardInput drains the buffered DirectInput keyboard events, keeps a ke
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Keyboard poll and key repeat](../../svg/app/app-io-keyboard-repeat.svg)
 

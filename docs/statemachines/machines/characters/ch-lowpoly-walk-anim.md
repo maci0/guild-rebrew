@@ -12,7 +12,7 @@ In the city the low poly model plays its own walk clip while the high poly model
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Low poly walk clip](../../svg/characters/ch-lowpoly-walk-anim.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No low poly clip | update | `cur_walk && attach_ok` | Low poly walk clip attached | The clip starts at the current frame of the high poly clip. |  | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `character_c/ch_Updatelowpoly.c:353` |
-| 1 | No low poly clip | update | `cur_walk` | Attach failed (flag 0x80) | The character walks but the walk clip of the simple model could not be attached. |  |  | `character_c/ch_Updatelowpoly.c:356` |
+| 1 | No low poly clip | update | `cur_walk` | Attach failed (flag 0x80) | The character walks but the walk clip of the simple model could not be attached. |  | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `character_c/ch_Updatelowpoly.c:356` |
 | 2 | No low poly clip | update |  | No low poly clip | The character does not walk, so the simple model needs no clip. |  |  | `character_c/ch_Updatelowpoly.c:336` |
 | 3 | Low poly walk clip attached | update | `!cur_anim` | No low poly clip | The character stopped, so the simple model's walk clip is removed. |  | `d3_RemoveObjectAnim` | `character_c/ch_Updatelowpoly.c:364` |
 | 4 | Low poly walk clip attached | update |  | Low poly walk clip attached | Playback speed (+0x60 of the clip) is copied. |  |  | `character_c/ch_Updatelowpoly.c:368` |

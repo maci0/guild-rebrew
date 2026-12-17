@@ -41,13 +41,6 @@
       "doc": "gm_CalcEscortCost for the cart value and escort count."
     },
     {
-      "name": "is_local",
-      "role": "input",
-      "type": "bool",
-      "init": 1,
-      "doc": "The owner is the local player."
-    },
-    {
       "name": "ret",
       "role": "output",
       "type": "int",
@@ -88,7 +81,7 @@
     {
       "id": "requested",
       "label": "Transport action requested",
-      "doc": "The trip is ordered. The cart will set off when the action starts. Message type 0xf with owner id, start time now plus one unit, cart id, origin id, target id and escort count, sent with cm_SendCopyEntityData.",
+      "doc": "The trip is ordered. The cart will set off when the action starts. Message type 0xf with owner id, start time now plus one second (gm_AddTime(..., 0, 0, 1)), cart id, origin id, target id and escort count, sent with cm_SendCopyEntityData.",
       "kind": "choice"
     },
     {

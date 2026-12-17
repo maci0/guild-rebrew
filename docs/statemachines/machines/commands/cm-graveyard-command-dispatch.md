@@ -12,7 +12,7 @@ Command 0x60 carries a sub command number at +0x10 that selects one of seven gra
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 24 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graveyard sub command dispatch (command 0x60)](../../svg/commands/cm-graveyard-command-dispatch.svg)
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 | 20 | 6 gv_ValidateEntityAction | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:117` |
 | 21 | Idle | exec-client | `sub > 6` | Unknown sub command, returns -1 | The client does not know this sub command. | `status = 2` |  | `cm_graveyard_war_commands.c:115` |
 | 22 | Idle | exec-server | `sub > 6` | Unknown sub command, returns -1 | The server does not know this sub command. |  |  | `command.c:7672` |
-| 23 | Unknown sub command, returns -1 | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. |  |  | `cm_graveyard_war_commands.c:115` |
+| 23 | Unknown sub command, returns -1 | return |  | Idle | No callee runs. The handler returns -1 and the client status stays at the preset 2. |  |  | `cm_graveyard_war_commands.c:115` |
 
 ## Events
 

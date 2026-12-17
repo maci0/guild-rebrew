@@ -100,7 +100,7 @@
     {
       "id": "disabled",
       "label": "Disabled (0x1000 clear)",
-      "doc": "The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again, only ch_CreateMesh sets it.",
+      "doc": "The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey.c:181) set it. Coming from the attached state, flag 0x2000 stays set.",
       "value": "0"
     }
   ],
@@ -146,7 +146,7 @@
         "ch_AttachAni"
       ],
       "src": "ch_Update.c:129",
-      "doc": "The idle animation could not be attached again, so the feature is switched off for this character."
+      "doc": "The idle animation could not be attached again, so the feature is switched off for this character. Flag 0x2000 is not cleared on this path."
     },
     {
       "from": "armed",

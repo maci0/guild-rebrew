@@ -12,7 +12,7 @@ Handler of action kind 0x2d. The first call builds a grid path to the target cel
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 7 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Walk on path action (kind 45)](../../svg/characters/ch-walk-on-path.svg)
 
@@ -50,7 +50,7 @@ stateDiagram-v2
     s1 --> s1: tick
     s1 --> s1: rebuild-request
     s1 --> s3: turn-request
-    s4 --> s5: tick [anim_arrived]
+    s4 --> s5: tick [anim_arrived && exact_flag]
     s4 --> s4: tick
     s6 --> [*]
 ```
@@ -94,8 +94,8 @@ stateDiagram-v2
 | 20 | Walking along waypoints | tick |  | Walking along waypoints | A normal walk frame: the character follows the ground, footsteps sound, the waypoint advances and the character turns toward it. |  | `ch_AdjustHeightToGround` `ch_PlayFootstepSound` `ch_UpdateWalkOnPath` `ch_WalkOnPathRotation` | `ch_WalkOnPath.c:175` |
 | 21 | Walking along waypoints | rebuild-request |  | Walking along waypoints | Something changed on the map, so the walker is told to compute its path again. | `rebuild_flag = 1` |  | `ch_WalkOnPath.c:111` |
 | 22 | Walking along waypoints | turn-request |  | Waiting for the turn animation | The next waypoint lies at a sharp angle, so the character turns on the spot first. |  |  | `ch_WalkOnPath.c:124` |
-| 23 | Path used up, walking to the exact end position | tick | `anim_arrived` | Arrived, waiting for the stop morph | The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position. |  | `ch_FinishAni` `d3_SetNodePosition` `ch_PlaceOnGround` | `ch_WalkOnPath.c:187` |
-| 24 | Path used up, walking to the exact end position | tick |  | Path used up, walking to the exact end position | The character keeps turning and walking toward the exact end position. |  | `ch_WalkOnPathRotation` | `ch_WalkOnPath.c:197` |
+| 23 | Path used up, walking to the exact end position | tick | `anim_arrived && exact_flag` | Arrived, waiting for the stop morph | The character has reached its target and stops walking. Flag 0x80 is set and the character is placed exactly on the end position. |  | `ch_FinishAni` `d3_SetNodePosition` `ch_PlaceOnGround` | `ch_WalkOnPath.c:187` |
+| 24 | Path used up, walking to the exact end position | tick |  | Path used up, walking to the exact end position | The character keeps turning and walking toward the exact end position. With flag 0x10 cleared this repeats until the walk is cancelled or rebuilt, because the freed buffer keeps ch_UpdateWalkOnPath from running and nothing else ends the walk. |  | `ch_WalkOnPathRotation` | `ch_WalkOnPath.c:197` |
 
 ## Events
 
@@ -117,6 +117,7 @@ stateDiagram-v2
 | `turn_anim` | input | int | 0 | 0 = none, 1 = running, 2 = finished | Animation in +0x70 while flag 0x40 is set. |
 | `step_result` | input | int | 0 | 0 = continue, 1 = blocked, wait, 2 = path finished, 3 = retarget exact end position, 4 = replan found no way | Outcome of ch_UpdateWalkOnPath in this call. |
 | `anim_arrived` | input | bool | 0 |  | Bit 0x8 at +0x74 of the walk animation: the target point is reached. |
+| `exact_flag` | input | bool | 1 |  | Flag 0x10 of +0x160 is still set. ch_UpdateWalkOnPath clears it in the city after more than 4 retargets (ch_UpdateWalkOnPath.c:160) and still enters the final approach. |
 | `morph_running` | input | bool | 0 |  | Morph animation (+0x7c) exists and is not finished. |
 | `rebuild_flag` | internal | bool | 0 |  | Flag 0x20 of +0x160: rebuild the path on the next call. |
 | `started` | internal | bool | 0 |  | Field +0x104: the walk animation is attached. |

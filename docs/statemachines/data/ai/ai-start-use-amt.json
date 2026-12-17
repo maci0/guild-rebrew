@@ -121,8 +121,8 @@
       "to": "rejected",
       "guard": "a != 0 || c != 0",
       "returns": "0",
-      "src": "ai_StartUseAmt.c:23",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "src": "ai_StartUseAmt.c:23-28",
+      "doc": "The callback was reached as a nested request (nonzero parent method or request code), so the method is refused."
     },
     {
       "from": "c-top",
@@ -146,6 +146,9 @@
       "to": "selected",
       "actions": [
         "ret = 0x27"
+      ],
+      "calls": [
+        "ai_SelectPrivilegeAction"
       ],
       "returns": "0x27",
       "doc": "An office action and its target are stored for the run callback.",

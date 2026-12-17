@@ -5,7 +5,7 @@
   "parent": "audio-overview",
   "subsystem": "audio",
   "kind": "lifecycle",
-  "summary": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. Every other wrapper returns -1 while it is 0.",
+  "summary": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example msx_StartStream) return -1 while it is 0; msx_SetMasterVolume does not test it and checks only that the driver is in msx_WaveDrivers.",
   "stateVar": "msx_Initialized",
   "sources": [
     {

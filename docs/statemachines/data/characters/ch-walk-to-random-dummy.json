@@ -77,7 +77,7 @@
         "ch_RemoveQueueEntry"
       ],
       "src": "ch_RunWalkToRandomDummy.c:40",
-      "doc": "The character is not in the scene that is being updated, so the action is dropped."
+      "doc": "The character is no longer in the room (scene context) the action was queued for, so the action is dropped."
     },
     {
       "from": "new",
@@ -88,13 +88,14 @@
         "walk_inserted = 1"
       ],
       "calls": [
+        "d3_SelectSceneContext",
         "ch_SelectRandomDummy",
         "d3_TransformPoint",
         "d3sm_3D2SuperMap",
         "ch_InsertAction",
         "ch_RemoveQueueEntry"
       ],
-      "doc": "The walk entry is labeled Walk2RndDummy at +0x70.",
+      "doc": "A walk to a random dummy marker of the room is queued in front of this entry, labeled Walk2RndDummy at +0x70, and this entry leaves the queue.",
       "src": "ch_RunWalkToRandomDummy.c:48"
     },
     {
@@ -102,13 +103,16 @@
       "to": "removed",
       "event": "tick",
       "calls": [
+        "d3_SelectSceneContext",
+        "ch_SelectRandomDummy",
         "ch_RemoveQueueEntry"
       ],
       "src": "ch_RunWalkToRandomDummy.c:56",
-      "doc": "A random marker was chosen and a walk to it queued, so this action is done."
+      "doc": "The room has no dummy marker, the character has no supermap, or the marker lies off the supermap, so no walk is queued and the action is dropped."
     }
   ],
   "notes": [
-    "A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy.c:33). Every path of the first call removes the entry, so that case was not reached in the traced code."
+    "A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy.c:33). Every path of the first call removes the entry, so that case was not reached in the traced code.",
+    "ch_InsertAction can return 0 (no free queue entry, or a target cell it rejects); ch_RunWalkToRandomDummy.c:49 then writes through the null pointer. That path is not modelled."
   ]
 }

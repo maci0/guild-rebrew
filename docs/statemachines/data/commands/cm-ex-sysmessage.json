@@ -279,7 +279,7 @@
         "status = 1"
       ],
       "src": "0x004c95ce",
-      "doc": "The server tells clients to hold or release the game loop while players synchronise."
+      "doc": "The server ends the day: it sends this at hour 23 or later, payload 1 to the first connected player and 0 to the rest. The round end flag makes the client close the day."
     },
     {
       "from": "t2",
@@ -345,7 +345,7 @@
         "srv_SeedRandom"
       ],
       "src": "0x004c96ef",
-      "doc": "All clients restart their random numbers from the same seed, and the history scroll is closed."
+      "doc": "All clients restart their random numbers from the same seed, and hst_ShowDueHistoryScroll stops waiting and may show the due history scroll."
     },
     {
       "from": "t5",
@@ -381,7 +381,7 @@
         "status = 1"
       ],
       "src": "0x004c9704",
-      "doc": "A four byte value is distributed. Its game meaning is unknown."
+      "doc": "The server sends each connected player its index in the connection loop at game start (server.c:423). What the client uses the value for was not traced."
     },
     {
       "from": "t7",
@@ -556,7 +556,7 @@
         "status = 1"
       ],
       "src": "0x004c9830",
-      "doc": "A pair of ids is added to a table of eight. Its game meaning is unknown."
+      "doc": "A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all eight entries are used, nothing is stored."
     },
     {
       "from": "t16",

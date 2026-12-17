@@ -12,7 +12,7 @@ io_PollMouseInput reads buffered DirectInput mouse events one at a time and swit
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![DirectInput mouse event dispatch](../../svg/app/app-io-mouse-event-dispatch.svg)
 
@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Fetch next event |  | initial | The edge fields (released and pressed of all three buttons, wheel up and down) are zeroed, then one event is requested from the mouse device. |  |
+| Fetch next event |  | initial | The edge fields (released and pressed of all three buttons, the left double-click field 7, wheel up and down) are zeroed, then one event is requested from the mouse device. |  |
 | X movement | `0` | normal | The cursor moves horizontally by the scaled delta. |  |
 | Y movement | `4` | normal | The cursor moves vertically by the scaled delta. |  |
 | Wheel | `8` | normal | The wheel turned. A positive value sets the flag at index 17, a negative one the flag at index 16. Which consumers read them is outside this function. |  |

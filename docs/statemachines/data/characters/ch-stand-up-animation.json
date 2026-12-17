@@ -67,7 +67,7 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 1 of the entry's feature byte (merkmale)."
+      "doc": "Mask 1 of the entry's feature byte (merkmale). Once set, a running clip or morph no longer makes the handler wait."
     }
   ],
   "events": [

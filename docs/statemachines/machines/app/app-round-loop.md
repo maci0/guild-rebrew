@@ -12,7 +12,7 @@ The loop at the heart of main_RunGameLoop. Each pass begins a round, finds the l
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 13 | 23 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round loop of a session](../../svg/app/app-round-loop.svg)
 
@@ -70,9 +70,9 @@ stateDiagram-v2
 | Command queue sync |  | normal | Skipped for mode bit 0x02. Restarts personal simulation, the Markt (market) supervisor and action 0xa6 when bit 0x08 is set or the network sync flag 8 is set, clears the active player actions and drains the queue. |  |
 | Autosave |  | normal | Local game: copies autosave.sav to autosave.bak, loads the preview from standard.scr and saves Gamedata\Saves\Autosave.SAV. Network host (bit 0x10): system message 15 with the name AUTOSAVE. |  |
 | World HUD loop |  | normal | d2_ToggleActionPopupBar, ai_SysMessageRoundFlag = 0, main_RoundEndRequested = 0, then d2_RunWorldHudLoop runs the playable part of the round. |  |
-| Advance clock to 23:00 |  | normal | The rest of the day until 23:00 passes before the round is evaluated. gm_AdvanceGameClock is paused. Without mode bit 0x08 the game time is advanced in 0x1e steps until the hour field reaches 0x17, one cm_RequestUpdateGameTime per step. |  |
+| Advance clock to 23:00 |  | normal | The rest of the day until 23:00 passes before the round is evaluated. gm_AdvanceGameClock is paused. Without mode bit 0x08 the game time is advanced in 30-minute steps (gm_AddTime(t, 0, 0x1e, 0)) until the hour field reaches 0x17, one cm_RequestUpdateGameTime per step. |  |
 | Round summary dialog |  | normal | The end-of-round summary is shown to the player and waits for confirmation. |  |
-| Round end |  | normal | Offline: clock paused, time advanced to hour 0x17, gm_AddTime(t, 0x18, 0, 0), sync parameters 6 and a final time update, clock resumed. Offline or with network sync flag 8: office elections. A nonzero election result sends staged packet 0x61 listing the dynasty ids (kinds 6 and 7); otherwise amt_SyncAllOfficeSlots. Network games wait for sync 0x24087. Then gm_RunRoundUpdate. |  |
+| Round end |  | normal | Offline: clock paused, time advanced to hour 0x17 in 30-minute steps, gm_AddTime(t, 0x18, 0, 0) adds 24 hours (the next day), sync parameters 6 and a final time update, clock resumed. Offline or with network sync flag 8: office elections. A nonzero election result sends staged packet 0x61 listing the dynasty ids (kinds 6 and 7); otherwise amt_SyncAllOfficeSlots. Network games wait for sync 0x24087. Then gm_RunRoundUpdate. |  |
 | Count round |  | choice | One loop pass is finished and the round counter goes up. Entry: `round++`. |  |
 | Loop left |  | final | The round loop is over; the session moves to its teardown. |  |
 
@@ -135,10 +135,15 @@ stateDiagram-v2
 | `main_RunGameLoop` | native disassembly | NEAR_MATCHING | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 | `main_RundenBeginn` | C source | RELOC | GOLDTL `0x0053fc80` | [`main_RundenBeginn.c`](../../../../src/Develop/DieGildeAddOn/game/main_RundenBeginn.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- main_RunGameLoop.c:704-709 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
+
 ## Notes
 
 - Read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH) between 0x544048 and 0x5446e9.
-- The wait after cm_EnqueueStagedPacket is a full loop on cm_GetCommandStatus in native code (0x54468c). The C source leaves it after one step.
 - The loop that advances the clock to hour 0x17 has no bound in the code other than the hour field of the local time copy.
-- The units of gm_AddTime arguments are not named in this file. The values 0x1e and 0x18 are copied from the code.
+- gm_AddTime takes (time, hours, minutes, seconds): 0x1e is 30 minutes per step and 0x18 is 24 hours.
 - main_RundenBeginn skips entities that are not locally simulated in a network game, and kind 7 slots in any network game.

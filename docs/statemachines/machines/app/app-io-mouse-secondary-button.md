@@ -4,15 +4,15 @@ Generated from [`data/app/app-io-mouse-secondary-button.json`](../../data/app/ap
 
 [Atlas](../../README.md) / [app](README.md) / [All systems of the game](game-systems.md) / [Client program overview](app-overview.md) / [Per-frame input polling order](app-io-input-frame-poll.md)
 
-The right and the middle button share one pattern in io_UpdateMouseClickState. A press that lasts longer than 15 ticks or moves more than 3 pixels sets a drag latch. For the right button a release without the latch passes through as a right click and a release after a drag is swallowed. The states use the right button fields.
+The right and the middle button share one pattern in io_UpdateMouseClickState. An update while the button is down that finds the press older than 15 ticks or the cursor more than 3 pixels away sets a drag latch. For the right button a release without the latch passes through as a right click and a release after a drag is swallowed. The states use the right button fields.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/app-io-mouse-secondary-button)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 4 (Micro) | 3 | 7 |  |
+| fsm | 4 (Micro) | 3 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Right and middle button click or drag detector](../../svg/app/app-io-mouse-secondary-button.svg)
 
@@ -25,7 +25,6 @@ stateDiagram-v2
     s0 --> s1: down
     s1 --> s2: tick [now - t0 ＞ 0xf || moved]
     s1 --> s1: tick
-    s1 --> s0: up [now - t0 ≤ 0xf && !moved]
     s1 --> s0: up
     s2 --> s2: tick
     s2 --> s0: up
@@ -46,10 +45,9 @@ stateDiagram-v2
 | 0 | Button up | down |  | Down, timing a click | The press point and time are remembered. | `t0 = now`<br>`released = 0` |  | `0x00411ce3` |
 | 1 | Down, timing a click | tick | `now - t0 > 0xf \|\| moved` | Drag latch set | Held too long or moved: this is a drag, not a click. | `drag = 1`<br>`t0 = 0` |  | `0x00411d1f` |
 | 2 | Down, timing a click | tick |  | Down, timing a click | Still within the click limits. |  |  | `0x00411d16` |
-| 3 | Down, timing a click | up | `now - t0 <= 0xf && !moved` | Button up | A short press without movement: the release is reported as a right click. | `released = 1`<br>`t0 = 0` |  | `0x00411da3` |
-| 4 | Down, timing a click | up |  | Button up | The limits were passed in the same update as the release; it is treated as the end of a drag. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `0x00411d87` |
-| 5 | Drag latch set | tick |  | Drag latch set | The player still holds the button; the drag goes on. |  |  | `0x00411d08` |
-| 6 | Drag latch set | up |  | Button up | The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `0x00411d87` |
+| 3 | Down, timing a click | up |  | Button up | Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag. | `released = 1`<br>`t0 = 0` |  | `0x00411da3` |
+| 4 | Drag latch set | tick |  | Drag latch set | The player still holds the button; the drag goes on. |  |  | `0x00411d08` |
+| 5 | Drag latch set | up |  | Button up | The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `0x00411d87` |
 
 ## Events
 
@@ -78,6 +76,7 @@ stateDiagram-v2
 ## Notes
 
 - Read from the GoldTL bytes at 0x411cd0 to 0x411da9 (right) and 0x411da9 to 0x411e7e (middle).
+- io_PollMouseInput sets the held and released fields before each call and calls this function for wheel and button events and once after the event loop, not for cursor movement events, so a press that moves and is released within one poll still counts as a click.
 - Middle button differences: fields 12 (released), 13 (held), 14 (drag), timer 0x6b5ca0. Its release field is always cleared by this function (0x411e61), with or without a drag, so the game never sees a middle click edge from here.
 - While the latch is set and the button stays down the timer restarts on each update without further effect.
 - The repository symbol for index 10 is io_MiddleButtonHeld although the field is written from the right button. main_RunFrameLoop tests it to skip hover handling.

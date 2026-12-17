@@ -81,7 +81,7 @@
       "id": "c61",
       "label": "0x61 cmdt_MOVE_SLOT",
       "value": "0x61",
-      "doc": "Moves something between graveyard slots. The client handler name is cm_ChkGraveyardTransfer. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ChkGraveyardTransfer. Server handler: cm_DispatchMoveSlot."
+      "doc": "Moves an entry between graveyard slots: both handlers pass the payload at +0x10 to gv_MoveSlotEntry, and the client reports status 1 when it returns 0. Client handler: cm_ChkGraveyardTransfer. Server handler: cm_DispatchMoveSlot."
     },
     {
       "id": "c62",
@@ -117,7 +117,7 @@
       "id": "c67",
       "label": "0x67 cm_ExAdjustResourceSlots",
       "value": "0x67",
-      "doc": "Adjusts resource slots. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExAdjustResourceSlots. Server handler: cm_ChainNoop."
+      "doc": "Fires a cannon tower shot: gm_ExecCannonFire finds the tower entry, takes the first of its three free shot slots, subtracts the given amount from one of its float counters (not below 0) and stores the shot data. Returns -1 when the tower or a free shot slot is missing. Client handler: cm_ExAdjustResourceSlots. Server handler: cm_ChainNoop."
     },
     {
       "id": "c68",
@@ -129,7 +129,7 @@
       "id": "c69",
       "label": "0x69 cm_ExClearObjektResources",
       "value": "0x69",
-      "doc": "Clears the resources of an object. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExClearObjektResources. Server handler: cm_ChainNoop."
+      "doc": "Frees the route of an object record (gm_FindRecordById) and sets its route pointer to 0. Returns -1 when the record is missing. Client handler: cm_ExClearObjektResources. Server handler: cm_ChainNoop."
     }
   ],
   "transitions": [
@@ -170,7 +170,7 @@
       "calls": [
         "cm_ChkGraveyardTransfer"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves something between graveyard slots. The client handler name is cm_ChkGraveyardTransfer. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Moves an entry between graveyard slots through gv_MoveSlotEntry; status 1 when it returns 0.",
       "src": "0x0068ab64"
     },
     {
@@ -181,7 +181,7 @@
       "calls": [
         "cm_DispatchMoveSlot"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_DispatchMoveSlot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves something between graveyard slots. The client handler name is cm_ChkGraveyardTransfer.",
+      "doc": "The server first applies the command to its own copy of the world (cm_DispatchMoveSlot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an entry between graveyard slots through gv_MoveSlotEntry.",
       "src": "command.c:2151"
     },
     {
@@ -286,7 +286,7 @@
       "calls": [
         "cm_ExSetCutsceneState"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sets the state of a cutscene. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Stores a new value in field +0xc of the cutscene record; fails with 1 when the cutscene id is unknown.",
       "src": "0x0068ab74"
     },
     {
@@ -315,7 +315,7 @@
       "calls": [
         "cm_ExDispatchSlotNCt"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. cm_ExDispatchSlotNCt. Its game meaning is unknown. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Reserves or frees a cannon tower slot by four character code; any other code or a failed call returns -1.",
       "src": "0x0068ab78"
     },
     {
@@ -344,7 +344,7 @@
       "calls": [
         "cm_ExAdjustResourceSlots"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Adjusts resource slots. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Fires a cannon tower shot through gm_ExecCannonFire; fails with -1 when the tower or a free shot slot is missing.",
       "src": "0x0068ab7c"
     },
     {
@@ -373,7 +373,7 @@
       "calls": [
         "cm_ExSetEntityRoute"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sets the route of a character or cart. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Replaces the route of an object record with the points from the attached data; fails with -1 when the record is missing.",
       "src": "0x0068ab80"
     },
     {
@@ -402,7 +402,7 @@
       "calls": [
         "cm_ExClearObjektResources"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Clears the resources of an object. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Frees the route of an object record; fails with -1 when the record is missing.",
       "src": "0x0068ab84"
     },
     {

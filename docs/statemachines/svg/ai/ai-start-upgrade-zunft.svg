@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1741 1248" width="1741" height="1248" role="img" aria-labelledby="t d" data-machine="ai-start-upgrade-zunft" data-body="0 74 1741 1174">
-<title id="t">AI method 0x39 Upgrade Zunft (pick)</title><desc id="d">Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay first; when they fall short the master donates from his treasury above a reserve of 80000.</desc>
+<title id="t">AI method 0x39 Upgrade Zunft (pick)</title><desc id="d">Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is the other way round: the purchase is delegated when the price reaches the fund value, and the master donates when the price is below it.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

@@ -229,13 +229,13 @@
       "to": "rejected",
       "guard": "a0 != 0 || a2 != 0 || office != 0xf",
       "returns": "0",
-      "src": "0x0049d300",
+      "src": "0x0049d31f",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-hall",
-      "src": "0x0049d300",
+      "src": "0x0049d340",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -243,29 +243,30 @@
       "to": "rejected",
       "guard": "!hall_found",
       "calls": [
-        "gm_GetGuildHall",
-        "gm_QueryEntities",
-        "gm_SumQueryEntryValues"
+        "gm_GetGuildHall"
       ],
       "returns": "0",
-      "src": "0x0049d300",
+      "src": "0x0049d34c",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-hall",
       "to": "c-mode",
       "calls": [
+        "gm_GetGuildHall",
+        "gm_QueryEntities",
+        "gm_SumQueryEntryValues",
         "gm_GetCityStatsSummary"
       ],
       "doc": "The funds are read and all 0x100 building records are scanned for category 1 buildings.",
-      "src": "0x0049d300"
+      "src": "0x0049d352"
     },
     {
       "from": "c-mode",
       "to": "c-grow",
       "guard": "grow",
       "doc": "The statistic exceeds the limit, so the mayor wants more or bigger buildings.",
-      "src": "0x0049d300"
+      "src": "0x0049d43c"
     },
     {
       "from": "c-mode",
@@ -275,14 +276,14 @@
         "gm_RandomMod"
       ],
       "doc": "No growth is wanted and a damaged building exists.",
-      "src": "0x0049d300"
+      "src": "0x0049d56d"
     },
     {
       "from": "c-mode",
       "to": "rejected",
       "returns": "0",
       "doc": "No growth is wanted and nothing is damaged.",
-      "src": "0x0049d300"
+      "src": "0x0049d56f"
     },
     {
       "from": "c-grow",
@@ -295,7 +296,7 @@
         "gm_GetTypeProductValue"
       ],
       "doc": "A plain building is free and becomes type 2.",
-      "src": "0x0049d300"
+      "src": "0x0049d454"
     },
     {
       "from": "c-grow",
@@ -308,7 +309,7 @@
         "gm_GetTypeProductValue"
       ],
       "doc": "A type 2 building is free and becomes type 3.",
-      "src": "0x0049d300"
+      "src": "0x0049d481"
     },
     {
       "from": "c-grow",
@@ -322,7 +323,7 @@
       ],
       "returns": "0",
       "doc": "A new building needs funds of 1.2 times its value (float at 0x664198, value taken from the C constant flt_1_2), which the town lacks.",
-      "src": "0x0049d300"
+      "src": "0x0049d50d"
     },
     {
       "from": "c-grow",
@@ -332,11 +333,12 @@
         "target_type = 1"
       ],
       "calls": [
-        "ai_PrepareBuildSite"
+        "ai_PrepareBuildSite",
+        "gm_GetTypeProductValue"
       ],
       "returns": "0",
       "doc": "The town cannot grow, because there is no site for a new building. The mayor drops the plan for this turn.",
-      "src": "0x0049d300"
+      "src": "0x0049d53c"
     },
     {
       "from": "c-grow",
@@ -345,9 +347,13 @@
         "target_type = 1",
         "ret = 0x2e"
       ],
+      "calls": [
+        "gm_GetTypeProductValue",
+        "ai_PrepareBuildSite"
+      ],
       "returns": "0x2e",
       "doc": "A new type 1 building is ordered on the prepared site.",
-      "src": "0x0049d300"
+      "src": "0x0049d542"
     },
     {
       "from": "c-pay",
@@ -355,7 +361,7 @@
       "guard": "funds < price * 4 / 10",
       "returns": "0",
       "doc": "The town funds are too low for the upgrade.",
-      "src": "0x0049d300"
+      "src": "0x0049d4b2"
     },
     {
       "from": "c-pay",
@@ -365,7 +371,7 @@
       ],
       "returns": "0x2e",
       "doc": "The mayor will have a building of the town upgraded from the town funds. order = {type 4, target type, 1}, {type 4, building id, 1}.",
-      "src": "0x0049d300"
+      "src": "0x0049d4b8"
     },
     {
       "from": "c-repair",
@@ -373,7 +379,7 @@
       "guard": "worst - rnd32 > 0x41",
       "returns": "0",
       "doc": "The damage is not bad enough this time.",
-      "src": "0x0049d300"
+      "src": "0x0049d58f"
     },
     {
       "from": "c-repair",
@@ -386,14 +392,17 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The repair method accepts the job, paid from the town funds.",
-      "src": "0x0049d300"
+      "src": "0x0049d5f8"
     },
     {
       "from": "c-repair",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "doc": "The repair method refuses, for example because the funds do not cover the cost.",
-      "src": "0x0049d300"
+      "src": "0x0049d602"
     }
   ],
   "notes": [

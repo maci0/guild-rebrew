@@ -12,7 +12,7 @@ The client side of the command system. Game code builds a 0x99 byte packet and q
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 6 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Client command pipeline](../../svg/commands/cm-client-command-pipeline.svg)
 
@@ -32,7 +32,7 @@ stateDiagram-v2
     s3 --> s4: next
     s4 --> s5: next
     s5 --> s1: next
-    s1 --> s0: reset
+    s1 --> s1: reset
 ```
 
 ## States
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 4 | 1 Flush outgoing | next |  | 2 Poll incoming | Sending is finished or the line is busy. Next the incoming side is read. |  | `cm_PollCommandQueue` | `cm_StepCommandQueue.c:14` |
 | 5 | 2 Poll incoming | next |  | 3 Execute ready commands | Everything received so far is in the execute queue. Next it is applied. |  | `cm_ExecCommand` | `cm_StepCommandQueue.c:15` |
 | 6 | 3 Execute ready commands | next |  | Idle between steps | The step is over. The world now reflects every command that came back. |  |  | `cm_StepCommandQueue.c:16` |
-| 7 | Idle between steps | reset |  | Queues not set up | A reset rebuilds the pool and repeats the handshake. |  |  | `cm_ResetCommandQueue.c:34` |
+| 7 | Idle between steps | reset |  | Idle between steps | A reset rebuilds the pool and repeats the handshake. The queues are ready again at once. |  | `cm_ResetCommandQueue` | `cm_ResetCommandQueue.c:34` |
 
 ## Events
 

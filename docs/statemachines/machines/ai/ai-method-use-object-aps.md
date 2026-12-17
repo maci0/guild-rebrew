@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-method-use-object-aps.json`](../../data/ai/ai-method
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Computer player method 0x1d: use an object that gives action points (APS). The pick callback checks objects 0x173 and 0x15b, buys a missing one through a sub-method, or selects an owned one. The run callback uses the object and stores the signed effect in g_1009658.
+Computer player method 0x1d: use an object that gives action points (APS). The pick callback checks objects 0x173 and 0x15b, buys a missing one through a sub-method, or selects an owned one. The run callback uses the object and stores g_1009638 * def.f_c in g_1009658 when the result-text flag is 1.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-method-use-object-aps)
 
@@ -12,7 +12,7 @@ Computer player method 0x1d: use an object that gives action points (APS). The p
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 12 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x1d UseObject (APS)](../../svg/ai/ai-method-use-object-aps.svg)
 
@@ -64,14 +64,14 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
+| busy == 0? |  | choice | Entry test: only a request with request code 0 is served. A nonzero parent method id is accepted and replaces 0x1d as the method passed to sub-methods. |  |
 | Inventory usable? |  | choice | The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked. |  |
 | Owns an APS object? |  | choice | An owned action point object is used. Otherwise the actor tries to buy one when a slot is free. |  |
 | Delegate: buy a missing object |  | choice | a = {type 2, object id, 1, f 0.05}, b = {type 7, entity id, 1}, request code 2. |  |
 | Which owned object? |  | choice | b = {type 1, object entity id, 1}, a = {type 0, -1, -1, d 0x1d}. |  |
 | Selected (returns 0x1d or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 | Item and definition present? |  | choice | The run step looks for the chosen object in the actor's inventory and for its special object definition. |  |
-| gm_UseSpecialObject |  | choice | The actor uses the object through the shared special object routine, which reports whether it worked and in which direction. |  |
+| gm_UseSpecialObject |  | choice | The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag. |  |
 | Executed |  | normal | The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method. |  |
 | Run failed (returns 0) |  | normal | The run callback returned 0, so no desire effects are applied this turn. |  |
 
@@ -87,23 +87,23 @@ stateDiagram-v2
 | 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_StartEducationObject.c:56` |
 | 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps.c:48` |
 | 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps.c:48` |
-| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps.c:53` |
-| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps.c:54` |
+| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps.c:53` |
+| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps.c:54` |
 | 10 | Owns an APS object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartUseObjectAps.c:55` |
 | 11 | Owns an APS object? | automatic | `cnt_free != 0` | Which owned object? | The actor owns a usable object and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAps.c:74` |
 | 12 | Owns an APS object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectAps.c:99` |
 | 13 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:66` |
-| 14 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartUseObjectAps.c:71` |
+| 14 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:71` |
 | 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps.c:95` |
 | 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:86` |
-| 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` |  | `ai_StartUseObjectAps.c:91` |
+| 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:91` |
 | 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_StartEducationObject.c:74` |
-| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_LookupSpecialObject` | `ai_StartEducationObject.c:77` |
-| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  |  | `ai_StartEducationObject.c:78` |
+| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_StartEducationObject.c:77` |
+| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_StartEducationObject.c:78` |
 | 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:83` |
-| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The object worked in the actor's favor and the full effect value is recorded for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` |  | `ai_StartEducationObject.c:84` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | The object backfired and a negative effect value is recorded for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` |  | `ai_StartEducationObject.c:88` |
-| 24 | gm_UseSpecialObject | automatic |  | Executed | The object was used without a reported direction. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` |  | `ai_StartEducationObject.c:92` |
+| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:84` |
+| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:88` |
+| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:92` |
 
 ## Events
 
@@ -126,7 +126,7 @@ stateDiagram-v2
 | `item_found` | input | bool | 1 |  | Run: gm_QueryEntities finds the item named in arg[1]. |
 | `def_found` | input | bool | 1 |  | Run: gm_LookupSpecialObject returns a definition. |
 | `use_ok` | input | bool | 1 |  | Run: gm_UseSpecialObject returns 1. |
-| `effect_direction` | input | int | 1 | -1..1 | Run: effect_direction after gm_UseSpecialObject (preset to 0). |
+| `effect_direction` | input | int | 1 | -1..1 | Run: request field +0xc (preset to 0) after gm_UseSpecialObject. gm_UseSpecialObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1. |
 | `effect_scale_x2` | output | int | 0 |  | Twice the factor applied to g_1009638 * def.f_c stored in g_1009658: 2 for +1.0, -1 for -0.5, 0 when unchanged. |
 | `ret` | output | int | 0 |  | Return value of ai_StartUseObjectAps. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunUseObjectAps. Nonzero makes ai_RunSelectedMethod apply the desire effects. |

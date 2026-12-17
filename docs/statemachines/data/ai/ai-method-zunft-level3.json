@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CheckHighOfficeEligibility(entity) == 1."
+      "doc": "amt_CheckHighOfficeEligibility(entity) == 1: byte +0x169 is 0x1e..0x21, the matching building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 3 or more, the actor has no mask 0x10000000 at +0x1c8, and its value at +0x194 is at least 8. The results 0, -1 and -2 all reject."
     },
     {
       "name": "office",
@@ -268,6 +268,9 @@
     {
       "from": "c-elig",
       "to": "c-office",
+      "calls": [
+        "amt_CheckHighOfficeEligibility"
+      ],
       "src": "ai_StartZunftLevel3.c:26",
       "doc": "The actor is eligible. Its office decides the action."
     },

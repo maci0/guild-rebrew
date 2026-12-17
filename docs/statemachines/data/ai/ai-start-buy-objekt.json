@@ -83,7 +83,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The building type's component list contains the object (for a container: after the container's own entry)."
+      "doc": "The building type's component list contains the object (for a container: after the container's own entry). For a container the building it belongs to (gm_SearchTable67 of the container's parent id) must also resolve, otherwise the purchase is refused."
     },
     {
       "name": "prereq_ok",
@@ -220,13 +220,13 @@
       "to": "rejected",
       "guard": "arg != 1 || item_type != 2",
       "returns": "0",
-      "src": "0x00497030",
+      "src": "0x0049703c",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-req",
       "to": "c-proto",
-      "src": "0x00497030",
+      "src": "0x0049704f",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -234,13 +234,13 @@
       "to": "rejected",
       "guard": "proto_flag != 0 || proto_kind == 2",
       "returns": "0",
-      "src": "0x00497030",
+      "src": "0x00497067",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-proto",
       "to": "c-target",
-      "src": "0x00497030",
+      "src": "0x00497076",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -249,7 +249,7 @@
       "guard": "target_type != 1 && target_type != 4 && target_type != 7",
       "returns": "0",
       "doc": "The purchase is refused, because the request does not say whether the object is for a room, a building or a person (types 1, 4 and 7).",
-      "src": "0x00497030"
+      "src": "0x004972a4"
     },
     {
       "from": "c-target",
@@ -262,38 +262,49 @@
       ],
       "returns": "0",
       "doc": "The target no longer exists.",
-      "src": "0x00497030"
+      "src": "0x004970a6"
     },
     {
       "from": "c-target",
       "to": "c-pay",
       "guard": "target_type == 7",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
       "doc": "A person receives the object and pays for it.",
-      "src": "0x00497030"
+      "src": "0x004972b8"
     },
     {
       "from": "c-target",
       "to": "c-pay",
       "guard": "target_type == 1 && container_kind != 2 && container_kind != 6",
+      "calls": [
+        "gm_FindRecordById"
+      ],
       "doc": "The container is neither a room nor kind 6, so no component rules apply.",
-      "src": "0x00497030"
+      "src": "0x004970c7"
     },
     {
       "from": "c-target",
       "to": "c-fit",
+      "calls": [
+        "gm_FindRecordById",
+        "gm_SearchTable67"
+      ],
       "doc": "A room or building is the target, so the building type's component list decides.",
-      "src": "0x00497030"
+      "src": "0x004970cd"
     },
     {
       "from": "c-fit",
       "to": "rejected",
       "guard": "already_there",
       "calls": [
-        "gm_QueryEntities"
+        "gm_QueryEntities",
+        "gm_SearchTable67"
       ],
       "returns": "0",
       "doc": "The object is already installed.",
-      "src": "0x00497030"
+      "src": "0x004970e3"
     },
     {
       "from": "c-fit",
@@ -301,7 +312,7 @@
       "guard": "!listed",
       "returns": "0",
       "doc": "This building type cannot hold the object.",
-      "src": "0x00497030"
+      "src": "0x00497147"
     },
     {
       "from": "c-fit",
@@ -312,13 +323,17 @@
       ],
       "returns": "0",
       "doc": "An object this one builds on is still missing.",
-      "src": "0x00497030"
+      "src": "0x004971a7"
     },
     {
       "from": "c-fit",
       "to": "c-pay",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_SearchTable67"
+      ],
       "doc": "The object fits and its prerequisites are present.",
-      "src": "0x00497030"
+      "src": "0x004972c0"
     },
     {
       "from": "c-pay",
@@ -329,7 +344,7 @@
       ],
       "returns": "0",
       "doc": "Nobody can be charged for the object.",
-      "src": "0x00497030"
+      "src": "0x004972f0"
     },
     {
       "from": "c-pay",
@@ -337,11 +352,12 @@
       "guard": "budget < price",
       "calls": [
         "gm_GetSeasonTreasury",
-        "gm_GetSeasonPrice"
+        "gm_GetSeasonPrice",
+        "gm_ResolveEntityOwnerBuilding"
       ],
       "returns": "0",
       "doc": "The budget does not cover the current price.",
-      "src": "0x00497030"
+      "src": "0x00497384"
     },
     {
       "from": "c-pay",
@@ -349,12 +365,17 @@
       "actions": [
         "ret = 0xb"
       ],
+      "calls": [
+        "gm_ResolveEntityOwnerBuilding",
+        "gm_GetSeasonTreasury",
+        "gm_GetSeasonPrice"
+      ],
       "returns": "0xb",
       "doc": "The purchase is offered. item+0x10 is set to 0x39 for a guild purchase and 0 otherwise.",
-      "src": "0x00497030"
+      "src": "0x00497384"
     }
   ],
   "notes": [
-    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:28..167."
+    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:28..167."
   ]
 }

@@ -12,7 +12,7 @@ msx_StartLocationTrack starts the music of the building the player visits. It se
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Location track start](../../svg/audio/music-location-track-start.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | Search msx_LocationTrackTable |  | choice | The group has no remembered piece, so the location table is searched for a row that fits the building category, its owner and the season. |  |
 | Remembered track resumed |  | normal | The group's earlier piece is playing or queued again. msx_StartTrack continues it where it was interrupted. |  |
 | New track started |  | normal | A newly drawn piece for this kind of building is playing or queued. |  |
-| Nothing started |  | normal | No location music was started. Whatever played before keeps playing. |  |
+| Nothing started |  | normal | No location music was started. Whatever played before keeps playing, but when this state is reached after the settle step its group has already lost its active flag and its points. |  |
 
 ## Transitions
 

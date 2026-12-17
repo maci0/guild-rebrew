@@ -53,7 +53,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Req.effect_direction after gm_UseSpecialObject. The function does not initialise it."
+      "doc": "Request field +0xc after gm_UseSpecialObject. ai_RunUseParfuem leaves it uninitialised, but gm_UseSpecialObject writes it before every path that returns 1. It is a show-result-text flag: 1, or 0 only for object 0x175 on a failed 0.66 roll. No known effect handler writes -1."
     },
     {
       "name": "effect_scale_x2",
@@ -136,7 +136,7 @@
     {
       "id": "r-use",
       "label": "gm_UseSpecialObject",
-      "doc": "The character uses its perfume. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2].",
+      "doc": "The character uses the requested object. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2]. gm_UseSpecialObject returns 1 on success and sets the result-text flag.",
       "kind": "choice"
     },
     {
@@ -247,6 +247,7 @@
       "to": "run-failed",
       "guard": "!def_found",
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -256,6 +257,10 @@
     {
       "from": "r-item",
       "to": "r-use",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
+      ],
       "src": "ai_RunUseParfuem.c:32",
       "doc": "Object and definition are present, so the actor uses the object."
     },
@@ -278,9 +283,12 @@
         "run_ret = 0x23",
         "effect_scale_x2 = 2"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x23",
       "src": "ai_RunUseParfuem.c:36",
-      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+      "doc": "The use succeeded with the result-text flag set, which holds for every object the code 3 requests name (0x170, 0x171, 0x16f, 0x15c), so the four effect values are recorded for the desire update."
     },
     {
       "from": "r-use",
@@ -290,9 +298,12 @@
         "run_ret = 0x23",
         "effect_scale_x2 = -1"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x23",
       "src": "ai_RunUseParfuem.c:43",
-      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+      "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record negated half values."
     },
     {
       "from": "r-use",
@@ -301,12 +312,16 @@
         "run_ret = 0x23",
         "effect_scale_x2 = 0"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x23",
       "src": "ai_RunUseParfuem.c:49",
-      "doc": "The object was used without a reported direction. The action still counts as executed."
+      "doc": "The use succeeded with the result-text flag clear, which only object 0x175 can produce; the globals stay unchanged. The action still counts as executed."
     }
   ],
   "notes": [
-    "ai_StartUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0."
+    "ai_StartUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0.",
+    "The pick callback accepts any type 1 request with code 3, not only perfume. The requests of this kind come from ai_StartUseDynastyObject and ai_StartUseObjectAnsehen (object 0x170) and ai_StartUseObjectSicherheit (slots 1 to 3: 0x171, 0x16f, 0x15c)."
   ]
 }

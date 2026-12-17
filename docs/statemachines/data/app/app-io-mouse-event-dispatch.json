@@ -91,7 +91,7 @@
     {
       "id": "fetch",
       "label": "Fetch next event",
-      "doc": "The edge fields (released and pressed of all three buttons, wheel up and down) are zeroed, then one event is requested from the mouse device."
+      "doc": "The edge fields (released and pressed of all three buttons, the left double-click field 7, wheel up and down) are zeroed, then one event is requested from the mouse device."
     },
     {
       "id": "move-x",

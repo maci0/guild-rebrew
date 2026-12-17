@@ -12,7 +12,7 @@ Handler of action kind 47. The first call attaches the named clip and marks the 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sit down animation event (kind 47)](../../svg/characters/ch-animation-event.svg)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | New entry (call counter 0) | tick | `has_name && !model_anim && hold_last` | Clip running | The clip is stored in +0x70 and in the seat slot +0x74. | `anim_event = 1` | `ch_AttachAni` `d3_SetAnimFrame` | `ch_RunAnimationEvent.c:43` |
-| 1 | New entry (call counter 0) | tick | `has_name && !model_anim` | Clip running | The named clip is attached and the character is marked as busy with an animation event. | `anim_event = 1` | `ch_AttachAni` | `ch_RunAnimationEvent.c:49` |
+| 1 | New entry (call counter 0) | tick | `has_name && !model_anim` | Clip running | The named clip is attached into +0x70 and the seat slot +0x74 and the character is marked as busy with an animation event. The attached clip then gets started = 1, its flag mask 3 cleared and its loop bit set. | `anim_event = 1` | `ch_AttachAni` | `ch_RunAnimationEvent.c:49` |
 | 2 | New entry (call counter 0) | tick |  | Clip running | The character keeps the animation it already has, because the action names no clip or the model has an animation block of its own. An existing clip in +0x70 gets started = 1 and its loop bit. |  |  | `ch_RunAnimationEvent.c:54` |
 | 3 | Clip running | tick | `finish_ret == -1` | Entry removed | The clip ended. The character now counts as sitting and the action is removed. | `sitting = 1`<br>`anim_event = 0` | `ch_FinishAnimation` `d3_SelectSceneContext` `ch_RemoveQueueEntry` | `ch_RunAnimationEvent.c:60` |
 | 4 | Clip running | tick |  | Clip running | The character is still sitting down, because the clip has not ended. |  | `ch_FinishAnimation` | `ch_RunAnimationEvent.c:60` |
@@ -60,7 +60,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_name` | input | bool | 1 |  | Clip name at +0xf0 of the entry is not empty. |
 | `model_anim` | input | bool | 0 |  | The model's animation block field is not 0 (offset 0x390, GOLD 0x84). |
-| `hold_last` | input | bool | 0 |  | Bit 1 at +0x18c of the entry: jump to the last frame at once. |
+| `hold_last` | input | bool | 0 |  | Mask 1 at +0x18c of the entry: jump to the last frame at once. |
 | `finish_ret` | input | int | 0 | 0 = running, -1 = finished | Return value of ch_FinishAnimation. |
 | `anim_event` | output | bool | 0 |  | Character flag 0x2. |
 | `sitting` | output | bool | 0 |  | Character flag 0x10. |

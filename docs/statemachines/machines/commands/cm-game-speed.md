@@ -12,7 +12,7 @@ The game speed is an index from 0 to 4 that selects the simulation tick interval
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 13 | `cm_GameSpeedIndex` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Game speed index](../../svg/commands/cm-game-speed.svg)
 
@@ -54,19 +54,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Speed index 0 | increase |  | Speed index 1 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` | `cm_RequestIncreaseGameSpeed.c:12` |
-| 1 | any state | set | `min(target, 4) == 0` | Speed index 0 | A speed is chosen directly, for example from the options. Values above 4 count as 4. |  |  | `command.c:5596` |
-| 2 | Speed index 1 | increase |  | Speed index 2 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` | `cm_RequestIncreaseGameSpeed.c:12` |
-| 3 | Speed index 1 | decrease |  | Speed index 0 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` | `cm_SendDecreaseGameSpeed.c:12` |
-| 4 | any state | set | `min(target, 4) == 1` | Speed index 1 | A speed is chosen directly, for example from the options. Values above 4 count as 4. |  |  | `command.c:5596` |
-| 5 | Speed index 2 | increase |  | Speed index 3 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` | `cm_RequestIncreaseGameSpeed.c:12` |
-| 6 | Speed index 2 | decrease |  | Speed index 1 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` | `cm_SendDecreaseGameSpeed.c:12` |
-| 7 | any state | set | `min(target, 4) == 2` | Speed index 2 | A speed is chosen directly, for example from the options. Values above 4 count as 4. |  |  | `command.c:5596` |
-| 8 | Speed index 3 | increase |  | Speed index 4 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` | `cm_RequestIncreaseGameSpeed.c:12` |
-| 9 | Speed index 3 | decrease |  | Speed index 2 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` | `cm_SendDecreaseGameSpeed.c:12` |
-| 10 | any state | set | `min(target, 4) == 3` | Speed index 3 | A speed is chosen directly, for example from the options. Values above 4 count as 4. |  |  | `command.c:5596` |
-| 11 | Speed index 4 | decrease |  | Speed index 3 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` | `cm_SendDecreaseGameSpeed.c:12` |
-| 12 | any state | set | `min(target, 4) == 4` | Speed index 4 | A speed is chosen directly, for example from the options. Values above 4 count as 4. |  |  | `command.c:5596` |
+| 0 | Speed index 0 | increase |  | Speed index 1 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_RequestIncreaseGameSpeed.c:12` |
+| 1 | any state | set | `min(target, 4) == 0` | Speed index 0 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `command.c:5596` |
+| 2 | Speed index 1 | increase |  | Speed index 2 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_RequestIncreaseGameSpeed.c:12` |
+| 3 | Speed index 1 | decrease |  | Speed index 0 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_SendDecreaseGameSpeed.c:12` |
+| 4 | any state | set | `min(target, 4) == 1` | Speed index 1 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `command.c:5596` |
+| 5 | Speed index 2 | increase |  | Speed index 3 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_RequestIncreaseGameSpeed.c:12` |
+| 6 | Speed index 2 | decrease |  | Speed index 1 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_SendDecreaseGameSpeed.c:12` |
+| 7 | any state | set | `min(target, 4) == 2` | Speed index 2 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `command.c:5596` |
+| 8 | Speed index 3 | increase |  | Speed index 4 | The player presses 'faster'. The request goes to the server and every machine speeds up together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_RequestIncreaseGameSpeed.c:12` |
+| 9 | Speed index 3 | decrease |  | Speed index 2 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_SendDecreaseGameSpeed.c:12` |
+| 10 | any state | set | `min(target, 4) == 3` | Speed index 3 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `command.c:5596` |
+| 11 | Speed index 4 | decrease |  | Speed index 3 | The player presses 'slower'. Every machine slows down together. |  | `cm_RequestSysMessage` `d2_ShowStatusBanner` `gm_ApplyGameSettings` | `cm_SendDecreaseGameSpeed.c:12` |
+| 12 | any state | set | `min(target, 4) == 4` | Speed index 4 | A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4. |  |  | `command.c:5596` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `increase` | cm_RequestIncreaseGameSpeed() | The player asks for a faster game. |
 | `decrease` | cm_SendDecreaseGameSpeed() | The player asks for a slower game. |
-| `set` | cm_SetGameSpeedSetting(target) | A specific speed is requested, for example from the options screen. |
+| `set` | cm_SetGameSpeedSetting(target) | A specific speed is requested. The only caller in the source is ls_StartNetworkGame, which requests index 2 when a network game starts. |
 
 ## Variables
 

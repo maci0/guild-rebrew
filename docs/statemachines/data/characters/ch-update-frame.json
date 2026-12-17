@@ -295,7 +295,7 @@
         "debug_flag8 = 0"
       ],
       "src": "ch_Update.c:97",
-      "doc": "An idle character outside the visible scene needs no crowd check."
+      "doc": "An idle character outside the visible scene, or one that is in an animation event, sits, is hidden, carries a model or has flag 0x8000, gets no crowd check, and its debug walk marker is cleared."
     },
     {
       "from": "run-action",
@@ -325,6 +325,11 @@
       "from": "idle-avoid",
       "to": "attached-model",
       "event": "next",
+      "calls": [
+        "ch_FindNearbyCharacters",
+        "ch_SelectNearbyPosition",
+        "d3sm_3D2SuperMap"
+      ],
       "src": "ch_Update.c:88",
       "doc": "Nobody is too close or no free cell was found, so the character stays where it is."
     },

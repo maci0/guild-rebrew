@@ -12,7 +12,7 @@ Command 0x20 carries a one byte sub type at +0x10. The client handler switches o
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 25 | 51 | `*(unsigned char*) (pkt + 0x10)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![System message dispatch (command 0x20)](../../svg/commands/cm-ex-sysmessage.svg)
 
@@ -136,17 +136,17 @@ stateDiagram-v2
 | 1 | 0 weather day and RNG seed | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 2 | Idle | exec-client | `sub == 1` | 1 no client action | Sub type 1 is for the server only: the sender's connection is flagged. Clients ignore it. Jump table slot points at the common exit 0x004c98e9. | `status = 1` |  | `0x004c9924` |
 | 3 | 1 no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 4 | Idle | exec-client | `sub == 2` | 2 net sync flags | The server tells clients to hold or release the game loop while players synchronise. | `status = 1` |  | `0x004c95ce` |
+| 4 | Idle | exec-client | `sub == 2` | 2 net sync flags | The server ends the day: it sends this at hour 23 or later, payload 1 to the first connected player and 0 to the rest. The round end flag makes the client close the day. | `status = 1` |  | `0x004c95ce` |
 | 5 | 2 net sync flags | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 6 | Idle | exec-client | `sub == 3` | 3 set game time | All clients set their game clock to the host's time. | `status = 1` | `tb_IsCallbackPaused` `tb_SetCallbackPaused` | `0x004c960a` |
 | 7 | 3 set game time | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 8 | Idle | exec-client | `sub == 4` | 4 refresh building view | A building's appearance has changed and its view is refreshed. | `status = 1` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `d3_UpdateBuildingView` | `0x004c9698` |
 | 9 | 4 refresh building view | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 10 | Idle | exec-client | `sub == 5` | 5 reseed RNG | All clients restart their random numbers from the same seed, and the history scroll is closed. | `status = 1` | `srv_SeedRandom` | `0x004c96ef` |
+| 10 | Idle | exec-client | `sub == 5` | 5 reseed RNG | All clients restart their random numbers from the same seed, and hst_ShowDueHistoryScroll stops waiting and may show the due history scroll. | `status = 1` | `srv_SeedRandom` | `0x004c96ef` |
 | 11 | 5 reseed RNG | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 12 | Idle | exec-client | `sub == 6` | 6 store byte 0x6a375c | A one byte setting is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c9713` |
 | 13 | 6 store byte 0x6a375c | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | A four byte value is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c9704` |
+| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (server.c:423). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
 | 15 | 7 store dword 0x14cbcb4 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 16 | Idle | exec-client | `sub == 8 && !mission_active && entity_ok` | 8 begin mission entity | A mission begins for one character. Only one mission can be active. | `status = 1` | `gm_LookupEntityRecordById` | `0x004c971e` |
 | 17 | 8 begin mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
@@ -164,7 +164,7 @@ stateDiagram-v2
 | 29 | 14 sync marker, no client action | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 30 | Idle | exec-client | `sub == 15` | 15 store id and text | An id and a text are stored for later display. Where they are shown is unknown. | `status = 1` |  | `0x004c9810` |
 | 31 | 15 store id and text | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A pair of ids is added to a table of eight. Its game meaning is unknown. | `status = 1` |  | `0x004c9830` |
+| 32 | Idle | exec-client | `sub == 16` | 16 append id pair | A player's save header report (entity id and checksum) goes into the first free entry of the eight entry table that ls_SaveNetworkGame waits on. When all eight entries are used, nothing is stored. | `status = 1` |  | `0x004c9830` |
 | 33 | 16 append id pair | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 34 | Idle | exec-client | `sub == 17` | 17 count foreign event | Counts an event that concerns another player's cutscene. The exact use is unknown. | `status = 1` |  | `0x004c9864` |
 | 35 | 17 count foreign event | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

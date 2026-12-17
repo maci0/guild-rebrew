@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-secret-room.json`](../../data/ai/ai-start-secr
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x41: use the secret room of the residence. It needs a building of category 0x1e, buys object 0x266 for it when missing, and otherwise draws one of four secret room actions.
+Pick callback of computer player method 0x41: use the secret room of the actor's building of category 0x1e (not the residence at +0x170). It needs that building, buys object 0x266 for it when missing, and otherwise draws one of four secret room actions.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-secret-room)
 
@@ -12,7 +12,7 @@ Pick callback of computer player method 0x41: use the secret room of the residen
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x41 Secret Room (pick)](../../svg/ai/ai-start-secret-room.svg)
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | Top-level, not kind 3? |  | choice | The secret room serves only itself and is not available to entity kind 3 (meaning of kind 3 not established). |  |
-| Category 0x1e building? |  | choice | The secret room belongs to the actor's building of category 0x1e (the residence, as the Domizil methods use the same search). |  |
+| Category 0x1e building? |  | choice | The secret room belongs to the actor's own building of category 0x1e, found by the same search as in ai_StartCannonTower. It is not the residence at +0x170. |  |
 | Object 0x266 present? |  | choice | Object 0x266 is the secret room itself. Without it the actor first has to buy it. |  |
 | Delegate: buy object 0x266 |  | choice | a={type 2, 0x266, 1, f 0.22}, b={type 4, building id, 1}, request code 1. |  |
 | Action 0x99 already running? |  | choice | Only one secret room action (action 0x99) can run for the building at a time. |  |

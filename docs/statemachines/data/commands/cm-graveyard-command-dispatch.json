@@ -368,7 +368,7 @@
       "to": "idle",
       "event": "return",
       "src": "cm_graveyard_war_commands.c:115",
-      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+      "doc": "No callee runs. The handler returns -1 and the client status stays at the preset 2."
     }
   ],
   "notes": [

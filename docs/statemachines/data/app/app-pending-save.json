@@ -32,20 +32,11 @@
       "doc": "main_LoopFlags & 0x200000."
     },
     {
-      "name": "ticks",
-      "role": "input",
-      "type": "int",
-      "init": 0,
-      "min": 0,
-      "max": 8,
-      "doc": "Value written to main_FrameCountdownTicks by the requester."
-    },
-    {
       "name": "countdown",
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "main_FrameCountdownTicks."
+      "doc": "main_FrameCountdownTicks (unsigned): frames on which cm_SaveGameAndWait still has to run."
     },
     {
       "name": "name_kind",
@@ -72,12 +63,12 @@
     {
       "id": "request-save",
       "label": "Title stored in g_774988",
-      "doc": "Code outside this slice stored a save title in g_774988; the frame loop saves at the end of a frame."
+      "doc": "System message 15 (command.c:5775) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame."
     },
     {
       "id": "request-wait",
-      "label": "main_FrameCountdownTicks set",
-      "doc": "Code outside this slice set a positive frame countdown; the save-and-wait routine then runs on that many frame ends."
+      "label": "main_FrameCountdownTicks + 1",
+      "doc": "System message 17 (command.c:5802) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end."
     },
     {
       "id": "frame",
@@ -122,23 +113,31 @@
       "from": "idle",
       "to": "counting",
       "event": "request-wait",
-      "guard": "ticks > 0",
       "actions": [
-        "countdown = ticks"
+        "countdown++"
       ],
-      "doc": "A command asked for a save-and-wait that lasts the given number of frames.",
-      "src": "main_RunFrameLoop.c:617"
+      "doc": "Another player asked for a save-and-wait; it runs at the next frame end that allows saving.",
+      "src": "command.c:5809"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "request-wait",
+      "actions": [
+        "countdown++"
+      ],
+      "doc": "A further request while the countdown runs adds one more save-and-wait frame.",
+      "src": "command.c:5809"
     },
     {
       "from": "save-pending",
       "to": "save-pending",
       "event": "request-wait",
-      "guard": "ticks > 0",
       "actions": [
-        "countdown = ticks"
+        "countdown++"
       ],
-      "doc": "A countdown is started while a named save is still waiting.",
-      "src": "main_RunFrameLoop.c:617"
+      "doc": "A save-and-wait request arrives while a named save is still waiting.",
+      "src": "command.c:5809"
     },
     {
       "from": "save-pending",
@@ -206,7 +205,7 @@
     }
   ],
   "notes": [
-    "Who writes g_774988, cm_SaveRequestSlot and main_FrameCountdownTicks is outside this slice (command handlers).",
+    "g_774988 and cm_SaveRequestSlot are written by system message 15 and main_FrameCountdownTicks is incremented by system message 17, both in the command dispatcher in command.c.",
     "cm_SaveGameAndWait(flags, g_14ac5e8) is called on every counted frame, not only when the countdown ends."
   ]
 }

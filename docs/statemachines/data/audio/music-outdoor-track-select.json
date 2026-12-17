@@ -61,7 +61,7 @@
       "init": 0,
       "min": 0,
       "max": 3,
-      "doc": "Random number 0 to 3 that picks one of the pieces of the season."
+      "doc": "gm_RandomMod(0x75) % 4, drawn before the featured-piece roll: 0 has 30 of 117 chances, 1, 2 and 3 have 29 each. Picks one of the pieces of the season."
     },
     {
       "name": "same_as_last",
@@ -248,7 +248,7 @@
         "track = 2"
       ],
       "src": "msx_SelectOutdoorTrack.c:53",
-      "doc": "The second roll came up 0 (1 in 4): Burgfraeulein is chosen."
+      "doc": "The second roll came up 0 (30 in 117): Burgfraeulein is chosen."
     },
     {
       "from": "s0",
@@ -258,7 +258,7 @@
         "track = 3"
       ],
       "src": "msx_SelectOutdoorTrack.c:56",
-      "doc": "The second roll came up 1 (1 in 4): ImFruehling is chosen."
+      "doc": "The second roll came up 1 (29 in 117): ImFruehling is chosen."
     },
     {
       "from": "s0",
@@ -267,7 +267,7 @@
         "track = 4"
       ],
       "src": "msx_SelectOutdoorTrack.c:59",
-      "doc": "The second roll came up 2 or 3 (2 in 4): Crescendo is chosen."
+      "doc": "The second roll came up 2 or 3 (58 in 117): Crescendo is chosen."
     },
     {
       "from": "season",
@@ -294,7 +294,7 @@
         "track = 2"
       ],
       "src": "msx_SelectOutdoorTrack.c:70",
-      "doc": "The second roll came up 0 (1 in 4): Burgfraeulein is chosen."
+      "doc": "The second roll came up 0 (30 in 117): Burgfraeulein is chosen."
     },
     {
       "from": "s1",
@@ -304,7 +304,7 @@
         "track = 6"
       ],
       "src": "msx_SelectOutdoorTrack.c:73",
-      "doc": "The second roll came up 1 (1 in 4): ZurSommerzeit is chosen."
+      "doc": "The second roll came up 1 (29 in 117): ZurSommerzeit is chosen."
     },
     {
       "from": "s1",
@@ -313,7 +313,7 @@
         "track = 7"
       ],
       "src": "msx_SelectOutdoorTrack.c:76",
-      "doc": "The second roll came up 2 or 3 (2 in 4): MitFlinkemStich is chosen."
+      "doc": "The second roll came up 2 or 3 (58 in 117): MitFlinkemStich is chosen."
     },
     {
       "from": "season",
@@ -340,7 +340,7 @@
         "track = 9"
       ],
       "src": "msx_SelectOutdoorTrack.c:87",
-      "doc": "The second roll came up 0 (1 in 4): AufDenStrassen is chosen."
+      "doc": "The second roll came up 0 (30 in 117): AufDenStrassen is chosen."
     },
     {
       "from": "s2",
@@ -350,7 +350,7 @@
         "track = 10"
       ],
       "src": "msx_SelectOutdoorTrack.c:90",
-      "doc": "The second roll came up 1 (1 in 4): ImHerbst is chosen."
+      "doc": "The second roll came up 1 (29 in 117): ImHerbst is chosen."
     },
     {
       "from": "s2",
@@ -359,7 +359,7 @@
         "track = 11"
       ],
       "src": "msx_SelectOutdoorTrack.c:93",
-      "doc": "The second roll came up 2 or 3 (2 in 4): BurgUndFeste is chosen."
+      "doc": "The second roll came up 2 or 3 (58 in 117): BurgUndFeste is chosen."
     },
     {
       "from": "season",
@@ -386,7 +386,7 @@
         "track = 9"
       ],
       "src": "msx_SelectOutdoorTrack.c:104",
-      "doc": "The second roll came up 0 (1 in 4): AufDenStrassen is chosen."
+      "doc": "The second roll came up 0 (30 in 117): AufDenStrassen is chosen."
     },
     {
       "from": "s3",
@@ -396,7 +396,7 @@
         "track = 13"
       ],
       "src": "msx_SelectOutdoorTrack.c:107",
-      "doc": "The second roll came up 1 (1 in 4): InkalterNovembernacht is chosen."
+      "doc": "The second roll came up 1 (29 in 117): InkalterNovembernacht is chosen."
     },
     {
       "from": "s3",
@@ -405,7 +405,7 @@
         "track = 14"
       ],
       "src": "msx_SelectOutdoorTrack.c:110",
-      "doc": "The second roll came up 2 or 3 (2 in 4): ImmerKalt is chosen."
+      "doc": "The second roll came up 2 or 3 (58 in 117): ImmerKalt is chosen."
     },
     {
       "from": "check",
@@ -423,7 +423,7 @@
       "calls": [
         "msx_StartTrack"
       ],
-      "doc": "The drawn seasonal piece starts as the new outdoor music. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1.",
+      "doc": "The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1.",
       "src": "msx_SelectOutdoorTrack.c:125"
     },
     {

@@ -45,6 +45,13 @@
       "doc": "ch_AttachAni returned bewegung/gehen or bewegung/karren_ziehen."
     },
     {
+      "name": "foreign_clip",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A clip other than the walk clip is in +0x70 and has not finished (+0x6d mask 0x20 clear) while +0x104 is 0."
+    },
+    {
       "name": "cancel",
       "role": "input",
       "type": "bool",
@@ -167,11 +174,13 @@
       "event": "tick",
       "guard": "!ctx_match",
       "calls": [
+        "d3_RemoveObjectAnimation",
+        "d3_RemoveObjectAnim",
         "d3_GetContextIndex",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ab0a",
-      "doc": "The character is not in the scene that is being updated, so the walk is dropped."
+      "doc": "The character is no longer in the scene context the walk was queued for, so the walk is dropped. Its morph and animation slots, flag 0x8 and blocker cache were already cleared before this test."
     },
     {
       "from": "new",
@@ -194,7 +203,7 @@
       "from": "start-anim",
       "to": "removed",
       "event": "tick",
-      "guard": "!attach_ok",
+      "guard": "!foreign_clip && !attach_ok",
       "calls": [
         "ch_AttachAni",
         "m_FreeTracked",
@@ -209,12 +218,22 @@
       "event": "tick",
       "guard": "cancel",
       "calls": [
+        "ch_AttachAni",
         "d3_RemoveObjectAnimation",
         "ch_AdjustHeightToGround",
+        "m_FreeTracked",
         "ch_RemoveQueueEntry"
       ],
       "src": "0x0040ad63",
-      "doc": "The walk was cancelled before the first step. The character is put on the ground and the action removed."
+      "doc": "The walk was cancelled before the first step. The cancel test comes after the walk clip was attached, so that clip is removed again, the character is put on the ground, the buffer is freed and the action removed."
+    },
+    {
+      "from": "start-anim",
+      "to": "start-anim",
+      "event": "tick",
+      "guard": "foreign_clip",
+      "src": "0x0040ae02",
+      "doc": "Another clip is still playing in +0x70 and has not finished, so the walk waits without attaching its own clip. A cancel request still removes the entry first."
     },
     {
       "from": "start-anim",

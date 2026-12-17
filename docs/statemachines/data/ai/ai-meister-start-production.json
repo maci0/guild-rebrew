@@ -219,7 +219,7 @@
     {
       "id": "c-gate",
       "label": "Workers and tasks?",
-      "doc": "Blocked worker actions are cancelled, then free workers are counted (employees not currently in action 0x14 or 0x15) and given an action slot. Tasks are the rows marked 8 or 0x10, at most one per worker.",
+      "doc": "Blocked worker actions are cancelled, then free workers are counted (employees not currently in action 0x14 or 0x15) and given an action slot. Tasks are the rows marked 8 plus the rows marked 0x10 (a row with both counts twice); the task count is clamped to the number of free workers.",
       "kind": "choice"
     },
     {
@@ -456,7 +456,7 @@
         "ai_CancelBlockedActions",
         "he_AssignActionSlot"
       ],
-      "doc": "There are workers and tasks. The task count is clamped to the number of workers.",
+      "doc": "There are workers and tasks. The clamped task count and the worker count go into the request that ai_DispatchMeisterAction receives.",
       "src": "0x0047f29c"
     },
     {
@@ -468,7 +468,7 @@
       "calls": [
         "ai_DispatchMeisterAction"
       ],
-      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20 and as 0x15 when it carries 0x200. Otherwise a row marked 8 is dispatched as production (action kind 4).",
+      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:101-106 (SIZE_MISMATCH, not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder.",
       "src": "0x0047f29c"
     },
     {

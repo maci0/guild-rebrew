@@ -12,7 +12,7 @@ Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 10 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Frame loop key dispatch](../../svg/app/app-frame-hotkeys.svg)
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No key handled | key-pressed | `key == 1 && (flags & 0x2000)` | Pause and options menu | Esc opens the pause and options menu; the sound is turned down while it is open. |  | `SetMasterVolume` `sb_SetMasterVolume` `d2_RunPauseOptionsMenu` | `main_RunFrameLoop.c:486` |
 | 1 | No key handled | key-pressed | `key == 0x1c && in_world_hud && network && chat_field_free && (flags & 0x2000)` | Chat console | Enter opens the chat console, only in a network game and when no text field has the focus. |  | `d2_RunChatConsole` | `main_RunFrameLoop.c:499` |
-| 2 | No key handled | key-pressed | `key == 0xcf && in_world_hud && !(flags & 0x10000) && !network` | End round or fast-forward | End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games. |  | `main_RunAdvanceGameDialog` `main_ExitToFrameHandler` | `main_RunFrameLoop.c:503` |
+| 2 | No key handled | key-pressed | `key == 0xcf && in_world_hud && !(flags & 0x10000) && !network` | End round or fast-forward | End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive). |  | `main_RunAdvanceGameDialog` `main_ExitToFrameHandler` | `main_RunFrameLoop.c:503` |
 | 3 | No key handled | key-pressed | `key == 0x39 && in_world_hud && !pause_open && !network && !(flags & 0x8000)` | Pause game loop | Space pauses a single player game, unless the pause menu is already open. |  | `d2_PauseGameLoop` | `main_RunFrameLoop.c:516` |
 | 4 | No key handled | key-pressed | `key == 0x1f && in_world_hud && !(flags & 0x300000) && !inside_building` | Screenshot | S takes a screenshot while in the world view. |  | `d2_SaveScreenshot` | `main_HandleHotkeyAction.c:24` |
 | 5 | No key handled | key-pressed | `key == 0x10 && in_world_hud && !(flags & 0x310000) && !inside_building && chat_field_free` | Quick save | Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags. |  | `ls_QuickSave` | `main_HandleHotkeyAction.c:27` |
@@ -119,7 +119,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Fast-forward dialog (main_RunAdvanceGameDialog)](app-advance-game-dialog.md): The End key in the world HUD opens a small dialog that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.
+- [Fast-forward dialog (main_RunAdvanceGameDialog)](app-advance-game-dialog.md): In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop.c:503; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.
 - [Game speed level keys (main_HandleHotkeyAction)](app-game-speed-hotkeys.md): Numpad plus (0x4e) and minus (0x4a) change the game speed. In a local game the level derived from io_OptGameSpeed (steps of 40, levels 0 to 4) moves by one and the settings are applied. A network host only sends the speed command; a network guest gets a status banner.
 
 ## Notes

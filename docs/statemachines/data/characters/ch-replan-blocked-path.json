@@ -84,7 +84,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Start cell equals goal cell after the search."
+      "doc": "The start cell (after the optional free start search) equals the last waypoint of the new spliced path, which is the goal cell when no old tail was kept and the end of the old path otherwise (0x00408fd8 to 0x00408fea)."
     },
     {
       "name": "new_count",
@@ -104,7 +104,7 @@
         "-1": "wait",
         "0": "continue"
       },
-      "doc": "Return value."
+      "doc": "Return value. A positive value is the number of detour waypoints from ch_DownsamplePath (new path installed)."
     },
     {
       "name": "cooldown",
@@ -141,7 +141,7 @@
     {
       "id": "record",
       "label": "Record blockers",
-      "doc": "Cache +0x90 is cleared and filled with (blocker, flags) pairs."
+      "doc": "Cache +0x90 (0x20 dwords) is cleared and filled with one (blocker, flags) pair per blocker passed in; every pair gets the same final scan flag value (0x00408958 to 0x00408966)."
     },
     {
       "id": "mark-grid",
@@ -233,7 +233,7 @@
         "ret = 0"
       ],
       "doc": "Slow down only: the cache is written and the walk continues.",
-      "src": "0x0040892d"
+      "src": "0x00408968"
     },
     {
       "from": "record",
@@ -257,7 +257,7 @@
         "d3sm_3D2SuperMap"
       ],
       "src": "0x00408c4b",
-      "doc": "The character's own cell could not be found on the map grid, so the old path stays."
+      "doc": "The character's own cell could not be found on the map grid, so the old path stays. This exit (0x00408c55 to 0x0040900b) skips ch_RestoreGridRegion, so the blocker cells already marked in the shared path grid stay marked until the next restore of that grid, and other walkers' path searches treat them as blocked."
     },
     {
       "from": "mark-grid",
@@ -337,7 +337,7 @@
         "ch_RestoreGridRegion"
       ],
       "src": "0x00408fd1",
-      "doc": "The character already stands on the goal cell, so there is no detour to walk. A cooldown delays the next attempt."
+      "doc": "The character already stands on the last waypoint of the new path, so there is no detour to walk. The new buffer is installed anyway and a cooldown delays the next attempt."
     },
     {
       "from": "splice",

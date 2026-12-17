@@ -12,7 +12,7 @@ Walks the execute queue once. A closed connection fails everything. Otherwise ea
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Execute ready commands (client)](../../svg/commands/cm-exec-command.svg)
 
@@ -97,7 +97,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | cm_ExecCommand() | The game loop or server loop calls the queue walker. |
+| `call` | cm_ExecCommand() | The client calls the queue walker from its network step (cm_StepCommandQueue), the frame loop and game set-up code. The server uses its own walker, cm_ProcessCommandQueue. |
 | `next` | advance to the next node | The current step is finished and the loop moves on. |
 
 ## Variables

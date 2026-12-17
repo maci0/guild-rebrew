@@ -180,7 +180,7 @@
       "id": "c-target",
       "label": "Target building found?",
       "kind": "choice",
-      "doc": "The dungeon (Kerker) is found through the favor filter."
+      "doc": "A random building of category 6 (mask 0x40) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by ai_FindEntityInFavorRange; the method name says this is the dungeon (Kerker)."
     },
     {
       "id": "c-treasury",
@@ -247,6 +247,9 @@
       "from": "c-pre",
       "to": "rejected",
       "guard": "ctx != 0 || office != 0xf || out1_type != 0",
+      "calls": [
+        "gm_FindPublicTreasury"
+      ],
       "returns": "0",
       "src": "ai_StartBuergermeisterKerker.c:68",
       "doc": "This test fails, so the action is not available to the actor this turn."
@@ -254,6 +257,9 @@
     {
       "from": "c-pre",
       "to": "c-drive",
+      "calls": [
+        "gm_FindPublicTreasury"
+      ],
       "src": "ai_StartBuergermeisterKerker.c:68",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -281,11 +287,15 @@
       ],
       "returns": "0",
       "src": "ai_StartBuergermeisterKerker.c:76",
-      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+      "doc": "No owned category 6 building (filter kind 2, mask 0x40) was found in the building records, or its id does not resolve, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-treasury",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById"
+      ],
       "src": "ai_StartBuergermeisterKerker.c:76",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -304,6 +314,10 @@
     {
       "from": "c-treasury",
       "to": "c-repair",
+      "calls": [
+        "gm_FindPublicTreasury",
+        "gm_SumQueryEntryValues"
+      ],
       "src": "ai_StartBuergermeisterKerker.c:88",
       "doc": "The treasury exists and its value is read."
     },
@@ -325,10 +339,12 @@
       "from": "c-repair",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "ai_FindMissingBuildingUpgrade",
+        "gm_RandomMod",
+        "ai_SelectBestMethod"
       ],
       "src": "ai_StartBuergermeisterKerker.c:111",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "No repair is due, or the repair method refused it. The building is checked for a missing upgrade next."
     },
     {
       "from": "c-upgrade",
@@ -346,8 +362,11 @@
     {
       "from": "c-upgrade",
       "to": "c-extend",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "src": "ai_StartBuergermeisterKerker.c:133",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next."
     },
     {
       "from": "c-extend",
@@ -355,7 +374,7 @@
       "guard": "flags_41",
       "returns": "0",
       "src": "ai_StartBuergermeisterKerker.c:162",
-      "doc": "The building is under construction or otherwise blocked (flag bits 0x41)."
+      "doc": "The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged."
     },
     {
       "from": "c-extend",
@@ -394,6 +413,11 @@
       "actions": [
         "next_type = btype + 1",
         "ret = 0x3c"
+      ],
+      "calls": [
+        "gm_GetCityStatsSummary",
+        "gm_RandomMod",
+        "gm_GetTypeProductValue"
       ],
       "returns": "0x3c",
       "doc": "The mayor will have the dungeon enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}.",

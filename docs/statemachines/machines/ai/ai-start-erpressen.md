@@ -12,7 +12,7 @@ Pick callback of computer player method 0x2c: blackmail someone (Erpressen). It 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x2c Erpressen (pick)](../../svg/ai/ai-start-erpressen.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| k == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
+| k == 0? |  | choice | Entry test: a nonzero request code is refused. The parent method id is not tested here; it is forwarded to ai_SelectPrivTarget, which ignores it. |  |
 | ai_SelectPrivTarget |  | choice | The privilege selector checks that the actor holds this privilege and chooses the victim. |  |
 | Selected (returns 0x2c) | `0x2c` | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 

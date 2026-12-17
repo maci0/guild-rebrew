@@ -12,7 +12,7 @@ ch_Update plays a looping idle animation on a character that has no action and n
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 3 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Idle noise animation](../../svg/characters/ch-idle-noise-animation.svg)
 
@@ -38,7 +38,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Armed (0x1000 set, 0x2000 clear) | `0x1000` | initial | The character may play an idle animation when it has nothing to do, but none is attached now. |  |
 | Idle animation attached (0x2000 set) | `0x3000` | normal | The character is playing its looping idle animation. |  |
-| Disabled (0x1000 clear) | `0` | normal | The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again, only ch_CreateMesh sets it. |  |
+| Disabled (0x1000 clear) | `0` | normal | The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey.c:181) set it. Coming from the attached state, flag 0x2000 stays set. |  |
 
 ## Transitions
 
@@ -46,7 +46,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle animation attached (0x2000 set) | frame | `has_action && cur_anim` | Armed (0x1000 set, 0x2000 clear) | The character got an action, so the idle animation is removed to make room for the action's own animation. | `cur_anim = 0`<br>`anim = 0` | `d3_RemoveObjectAnimation` | `ch_Update.c:74` |
 | 1 | Armed (0x1000 set, 0x2000 clear) | frame | `!has_action && in_scene && !cur_anim && !busy && !attach_ok` | Disabled (0x1000 clear) | The idle animation could not be attached, so the feature is switched off for this character. | `anim = 0` | `ch_AttachAni` | `ch_Update.c:118` |
-| 2 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy && !attach_ok` | Disabled (0x1000 clear) | The idle animation could not be attached again, so the feature is switched off for this character. | `anim = 0` | `ch_AttachAni` | `ch_Update.c:129` |
+| 2 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy && !attach_ok` | Disabled (0x1000 clear) | The idle animation could not be attached again, so the feature is switched off for this character. Flag 0x2000 is not cleared on this path. | `anim = 0` | `ch_AttachAni` | `ch_Update.c:129` |
 | 3 | Armed (0x1000 set, 0x2000 clear) | frame | `!has_action && in_scene && !cur_anim && !busy && sitting` | Idle animation attached (0x2000 set) | An idle character that sits gets the seated idle animation. | `anim = 1`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update.c:111` |
 | 4 | Armed (0x1000 set, 0x2000 clear) | frame | `!has_action && in_scene && !cur_anim && !busy` | Idle animation attached (0x2000 set) | An idle character that stands gets the standing idle animation. | `anim = 2`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update.c:122` |
 | 5 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy && sitting` | Idle animation attached (0x2000 set) | Re-attached after the previous clip ended. | `anim = 1`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update.c:111` |

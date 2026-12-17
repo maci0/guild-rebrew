@@ -12,7 +12,7 @@ Computer player method 0x36: a guild master manipulates prices (Preismanipulatio
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 11 | 22 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x36 Zunft Preismanipulation](../../svg/ai/ai-method-zunft-preismanipulation.svg)
 
@@ -80,10 +80,10 @@ stateDiagram-v2
 | 3 | Executed | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
 | 4 | Run failed (returns 0) | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
 | 5 | Selected (returns 0x36) | run |  | Record type 0x15? | The decision loop executes the stored method for the entity. |  |  | `ai_StartZunftAufruhr.c:32` |
-| 6 | Top-level call by an entitled guild master? | automatic | `parent != 0 \|\| mode != 0 \|\| !allowed` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
-| 7 | Top-level call by an entitled guild master? | automatic |  | Two rated trades? | This test is passed and the evaluation moves on to the next question. |  |  | `0x0049f6d0` |
-| 8 | Two rated trades? | automatic | `!pair_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_MapBuildingCatToGuildSlot` `ai_EvalRecipePriceRatios` | `0x0049f6d0` |
-| 9 | Two rated trades? | automatic |  | Is the low trade weak ground? | This test is passed and the evaluation moves on to the next question. | `tie = 0` |  | `0x0049f6d0` |
+| 6 | Top-level call by an entitled guild master? | automatic | `parent != 0 \|\| mode != 0 \|\| !allowed` | Rejected (returns 0) | The call is a nested request, or the guild rules do not let the actor manipulate prices, so the method is refused. | returns `0` | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
+| 7 | Top-level call by an entitled guild master? | automatic |  | Two rated trades? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
+| 8 | Two rated trades? | automatic | `!pair_found` | Rejected (returns 0) | Fewer than two trades could be rated, or the lowest and highest scoring slot are the same, so there is nothing to play off. | returns `0` | `gm_MapBuildingCatToGuildSlot` `ai_EvalRecipePriceRatios` | `0x0049f6d0` |
+| 9 | Two rated trades? | automatic |  | Is the low trade weak ground? | This test is passed and the evaluation moves on to the next question. | `tie = 0` | `gm_MapBuildingCatToGuildSlot` `ai_EvalRecipePriceRatios` | `0x0049f6d0` |
 | 10 | Is the low trade weak ground? | automatic | `(k_avg_gt1 \|\| k_own == 0) && (best_avg_lt1 \|\| !best_minor)` | Rejected (returns 0) | The actor has no stake in the low trade and the high trade is not one where it is a minor player with good prices. | returns `0` |  | `0x0049f6d0` |
 | 11 | Is the low trade weak ground? | automatic | `k_avg_gt1 \|\| k_own == 0` | Is the high trade attractive? | The direction is fixed to -1. | `tie = -1` |  | `0x0049f6d0` |
 | 12 | Is the low trade weak ground? | automatic |  | Is the high trade attractive? | The actor has a stake in the low trade and its prices are not above normal. |  |  | `0x0049f6d0` |
@@ -93,7 +93,7 @@ stateDiagram-v2
 | 16 | Roll the direction | automatic | `tie == -1` | Selected (returns 0x36) | Direction -1 was fixed earlier. | `direction = -1`<br>`ret = 0x36`<br>returns `0x36` |  | `0x0049f6d0` |
 | 17 | Roll the direction | automatic | `rnd4 == 0` | Selected (returns 0x36) | The roll gives direction -1. | `direction = -1`<br>`ret = 0x36`<br>returns `0x36` | `gm_RandomMod` | `0x0049f6d0` |
 | 18 | Roll the direction | automatic | `rnd4 == 2` | Selected (returns 0x36) | The roll gives direction +1. | `direction = 1`<br>`ret = 0x36`<br>returns `0x36` | `gm_RandomMod` | `0x0049f6d0` |
-| 19 | Roll the direction | automatic |  | Rejected (returns 0) | The roll gives 0 or 2, so the actor leaves prices alone this turn. | returns `0` |  | `0x0049f6d0` |
+| 19 | Roll the direction | automatic |  | Rejected (returns 0) | The roll gives direction 0 or 2 (gm_RandomMod result 1 or 3), so the actor leaves prices alone this turn. | returns `0` | `gm_RandomMod` | `0x0049f6d0` |
 | 20 | Record type 0x15? | automatic | `rec_type == 0x15` | Executed | The order {3, guild slot, direction} is executed by the guild code. | `run_ret = 0x36`<br>returns `0x36` | `gm_ExecZunftPreismanipulation` | `ai_StartZunftAufruhr.c:37` |
 | 21 | Record type 0x15? | automatic |  | Run failed (returns 0) | The stored request is not a price order. | returns `0` |  | `ai_StartZunftAufruhr.c:43` |
 

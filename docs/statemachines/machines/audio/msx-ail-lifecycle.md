@@ -4,7 +4,7 @@ Generated from [`data/audio/msx-ail-lifecycle.json`](../../data/audio/msx-ail-li
 
 [Atlas](../../README.md) / [audio](README.md) / [All systems of the game](../app/game-systems.md) / [Sound and music overview](audio-overview.md)
 
-msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. Every other wrapper returns -1 while it is 0.
+msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. The stream, sample and driver wrappers (for example msx_StartStream) return -1 while it is 0; msx_SetMasterVolume does not test it and checks only that the driver is in msx_WaveDrivers.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/msx-ail-lifecycle)
 
@@ -12,7 +12,7 @@ msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). ms
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 2 (Feature) | 2 | 6 | `msx_Initialized` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Miles Sound System startup flag](../../svg/audio/msx-ail-lifecycle.svg)
 

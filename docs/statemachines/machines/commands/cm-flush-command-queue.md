@@ -12,7 +12,7 @@ Empties the outgoing list. Offline, each packet is copied into the execute queue
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 5 | 11 | `cm_ClientPacketQueueHead` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Flush outgoing packets](../../svg/commands/cm-flush-command-queue.svg)
 

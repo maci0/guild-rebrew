@@ -10,9 +10,9 @@ One of 0x8000 ten byte records that report the outcome of a request to the code 
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 3 | 9 | `cm_CommandStatusQueue[handle].status` |
+| fsm | 3 (Component) | 3 | 10 | `cm_CommandStatusQueue[handle].status` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Command status slot](../../svg/commands/cm-command-status-slot.svg)
 
@@ -27,6 +27,7 @@ stateDiagram-v2
     s1 --> s2: exec-begin
     s2 --> s0: handler-ok
     s2 --> s2: handler-fail
+    s2 --> s2: handler-ok-2
     s1 --> s2: connection-closed
     s0 --> s2: connection-closed
     s1 --> s0: reset
@@ -39,21 +40,22 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | 1 Done (or never used) | `1` | initial | The request succeeded, or the handle was never used. Callers treat 1 as 'done'. |  |
 | 0 Pending | `0` | normal | The request is on its way to the server or back. Callers keep waiting. |  |
-| 2 Failed or executing | `2` | normal | The request failed, or it is just now being executed. Callers that see 2 after the step treat the action as refused. |  |
+| 2 Failed or executing | `2` | normal | The request failed, or it is just now being executed, or it is one of the character commands whose handler writes 2 on success. Callers that see 2 after the step treat the action as refused. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. | `kind = 0`<br>`has_result = 0` |  | `cm_EnqueueClientPacket.c:56` |
-| 1 | 2 Failed or executing | enqueue |  | 0 Pending | The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks. | `kind = 0`<br>`has_result = 0` |  | `cm_EnqueueClientPacket.c:56` |
+| 0 | 1 Done (or never used) | enqueue |  | 0 Pending | A new request takes this handle. |  |  | `cm_EnqueueClientPacket.c:56` |
+| 1 | 2 Failed or executing | enqueue |  | 0 Pending | The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks. |  |  | `cm_EnqueueClientPacket.c:56` |
 | 2 | 0 Pending | exec-begin |  | 2 Failed or executing | The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise. | `kind = 0`<br>`has_result = 0` |  | `cm_IsQueuedCommandComplete.c:152` |
 | 3 | 2 Failed or executing | handler-ok |  | 1 Done (or never used) | The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType. | `kind = result_kind`<br>`has_result = result_kind != 0 && result_kind != 8` |  | `command.c:3105` |
 | 4 | 2 Failed or executing | handler-fail |  | 2 Failed or executing | The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1. |  |  | `cm_IsQueuedCommandComplete.c:186` |
-| 5 | 0 Pending | connection-closed |  | 2 Failed or executing | The connection broke while the request was under way. It will never be answered, so it counts as failed. |  |  | `cm_IsQueuedCommandComplete.c:90` |
-| 6 | 1 Done (or never used) | connection-closed |  | 2 Failed or executing | The connection broke. All handles are forced to 'failed' so that no caller waits forever. The drain loop writes 2 into every slot, used or not. |  |  | `cm_IsQueuedCommandComplete.c:99` |
-| 7 | 0 Pending | reset |  | 1 Done (or never used) | A new session starts and old handles are cleared. |  |  | `cm_InitCommandQueue.c:36` |
-| 8 | 2 Failed or executing | reset |  | 1 Done (or never used) | A new session starts and old failures are forgotten. |  |  | `cm_InitCommandQueue.c:36` |
+| 5 | 2 Failed or executing | handler-ok-2 |  | 2 Failed or executing | The handler succeeded but writes status 2, kind and result itself, so the slot looks the same as a refusal and cm_AreQueuedCommandsDone reports -1. Handlers doing this: commands 0x2e, 0x30, 0x31, 0x32, 0x33, 0x34 (kind 7), 0x36, 0x37 and 0x3e (kind 1). | `kind = result_kind`<br>`has_result = result_kind != 0` |  | `cm_SetCharacterPosition.c:23` |
+| 6 | 0 Pending | connection-closed |  | 2 Failed or executing | The connection broke while the request was under way. It will never be answered, so it counts as failed. | `kind = 0`<br>`has_result = 0` |  | `cm_IsQueuedCommandComplete.c:90` |
+| 7 | 1 Done (or never used) | connection-closed |  | 2 Failed or executing | The connection broke. All handles are forced to 'failed' so that no caller waits forever. The drain loop writes 2 into every slot, used or not. |  |  | `cm_IsQueuedCommandComplete.c:99` |
+| 8 | 0 Pending | reset |  | 1 Done (or never used) | A new session starts and old handles are cleared. |  |  | `cm_InitCommandQueue.c:36` |
+| 9 | 2 Failed or executing | reset |  | 1 Done (or never used) | A new session starts and old failures are forgotten. |  |  | `cm_InitCommandQueue.c:36` |
 
 ## Events
 
@@ -62,6 +64,7 @@ stateDiagram-v2
 | `enqueue` | request queued | A request is queued and takes this handle. |
 | `exec-begin` | cm_ExecCommand reaches the reply | The request has come back and is about to run. |
 | `handler-ok` | handler writes status 1 | The handler applied the change. |
+| `handler-ok-2` | handler succeeds with status 2 | A character or scene handler did its work but writes 2 into the status byte, as cm_SetCharacterPosition and the other character commands do. |
 | `handler-fail` | handler returns without status 1 | The handler refused the command. |
 | `connection-closed` | connection lost | The connection to the server is lost. |
 | `reset` | queues reset | A new session clears all handles. |
@@ -70,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `result_kind` | input | int | 0 | 0 = no object, 1 = Spieler or character record, 2 = Gebaeude record, 3 = Objekt record, 4 = Handlung record, 5 = plant record, 6 = Straftat record, 8 = no object (default reply), 9 = cutscene record | Byte 1 the handler writes into the slot. |
+| `result_kind` | input | int | 0 | 0 = no object, 1 = Spieler or character record, 2 = Gebaeude record, 3 = Objekt record, 4 = Handlung record, 5 = plant record, 6 = Straftat record, 7 = character scene instance (cm_ExSpawnBuildingCharacter with status 2, cm_ExChrGotoBuilding with status 1), 8 = cutscene reply; the pointer is 0 except for cm_ExSendCutInfo, which returns the participant slot, 9 = cutscene record | Byte 1 the handler writes into the slot. |
 | `kind` | output | int | 0 |  | Slot byte 1 (f1). |
 | `has_result` | output | bool | 0 |  | Slot result pointer at +6 is nonzero. |
 
@@ -89,5 +92,6 @@ stateDiagram-v2
 ## Notes
 
 - cm_GetCommandStatus returns the status byte, or -1 for a handle outside 0 to 0x7fff. cm_GetCommandResult returns the pointer at +6, or 0.
-- Result kinds were collected from the handlers in command.c and the client handler files. Kind 7 was not seen.
+- Result kinds were collected from the handlers in command.c and the client handler files.
 - Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails.
+- cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket.c:32-45). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0.

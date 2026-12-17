@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "msx_FindFreeStreamSlot found a zero entry."
+      "doc": "msx_FindFreeStreamSlot found a zero entry. It first requires the driver's active_handle_count, which counts open streams and allocated sample handles together, to be below sample_handle_limit."
     },
     {
       "name": "ail_open_ok",
@@ -116,6 +116,28 @@
     }
   ],
   "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "start",
+      "guard": "!ail_up",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_StartStream.c:22",
+      "doc": "With the sound library down, starting fails with -1 and the stream stays as it is."
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "close",
+      "guard": "!ail_up",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_CloseStream.c:25",
+      "doc": "With the sound library down, closing fails with -1 and the stream stays in the table."
+    },
     {
       "from": "closed",
       "to": "closed",
@@ -236,6 +258,7 @@
     }
   ],
   "notes": [
-    "msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails."
+    "msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.",
+    "msx_ReleaseWaveDriver (msx_ReleaseWaveDriver.c:23) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers.c:12), but not before releasing the ambient driver."
   ]
 }

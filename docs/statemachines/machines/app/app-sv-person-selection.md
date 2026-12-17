@@ -12,7 +12,7 @@ Keeps the set of selected characters inside a building (selected flag per entity
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 4 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Selected people, selection box and move orders](../../svg/app/app-sv-person-selection.svg)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | 2 | Nobody selected | drag-start | `own_building && !right_held` | Selection box open | The player starts to drag a box in an own building. |  | `d3_BeginSelectionBox` | `0x005316c9` |
 | 3 | People selected | drag-start | `own_building && !right_held` | Selection box open | A new box is started; what it catches replaces the selection. |  | `d3_BeginSelectionBox` | `0x005316c9` |
 | 4 | Selection box open | drag-end |  | Recount | The button is released: a sound plays, the box disappears and the people it marked are counted. |  | `d3snd_PlaySelectedObjectClickSound` `d3_ClearSelectionBox` | `0x00531672` |
-| 5 | People selected | ground-click | `inside` | People selected | Every selected, controllable person is told to walk to the clicked floor cell. If that cell is blocked one of eight neighbour offsets is tried. A running action and script of the person are stopped first. | `orders += count` | `d3sm_RaycastScreenPoint` `he_AssignActionSlot` `evt_RequestScriptExit` `cm_RequestWalkOnPath` | `0x005318f7` |
+| 5 | People selected | ground-click | `inside` | People selected | Every selected, controllable person is told to walk to the clicked floor cell. The clicked cell is tried first, then six neighbour offsets in a fixed order; a cell outside the walk map or with id 0 or 0xd is skipped. The seventh offset is computed but never accepted, so when none of the first seven fits the person walks to the clicked cell anyway. A running action and script of the person are stopped first. | `orders += count` | `d3sm_RaycastScreenPoint` `he_AssignActionSlot` `evt_RequestScriptExit` `cm_RequestWalkOnPath` | `0x005318f7` |
 | 6 | People selected | gate-click |  | Nobody selected | The people of the current scene are sent through the clicked gate or out of the building, and the selection is dropped. | `orders += count`<br>`count = 0` | `cm_SendCancelCharacterActions` `he_AssignActionSlot` `init_EnsureObjektSceneContext` `init_AllocateGebaeudeSceneSlot` `cm_RequestUseGate` `sv_ClearObjectSelection` | `0x00531a23` |
 | 7 | People selected | patrol-click |  | People selected | The click recorded a building as target (global 0x7e4318). he_RedirectStreifeSelection sends the selected Streife (patrol) there; what else that function does is outside this slice. |  | `he_RedirectStreifeSelection` | `0x00531a58` |
 | 8 | People selected | right-click |  | Nobody selected | A right click deselects everybody. | `count = 0` | `sv_ClearObjectSelection` | `0x00531b64` |

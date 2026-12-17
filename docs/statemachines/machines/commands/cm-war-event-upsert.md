@@ -12,7 +12,7 @@ Command 0x5e files a spy report (Gebaeude-Spionage). The spies' home building ke
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 4 (Micro) | 6 | 9 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![War event record create or update (command 0x5e)](../../svg/commands/cm-war-event-upsert.svg)
 

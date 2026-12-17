@@ -12,7 +12,7 @@ Each frame the object under the mouse in the 3D view is found and classified by 
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 5 | 14 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Scene hover target and cursor (sv_UpdateSceneHover)](../../svg/app/app-sv-scene-hover.svg)
 
@@ -109,3 +109,5 @@ stateDiagram-v2
 - Cursor ids are passed to the cursor code as numbers; their pictures are not defined in this function.
 - The door and gate checks run after the kind switch for every hovered object, so they can also change the cursor of an Objekt, Gebaeude or character hover. The gate branch sets cursor 0x0b at 0x530327.
 - GoldDETL 0x518760 has the same size (1830 bytes); Gold 0x52a6b0 is 3 bytes longer. Neither was compared.
+- With a fixed cursor (d2_CursorStateId 1 to 8) the function zeroes d2_HoveredSceneObject before it returns (0x0052fdf1), so sv_HandleObjects sees no hovered object in that frame; the typed hover pointers keep their values.
+- The tp_TUER door test reads bit 1 of the UI flag word left by the kind switch or the gate branch (0x005303c4). For an object of kind 4 that is not a contact_gate_ object that word is 0, so such a door gets the tooltip without the use cursor.

@@ -184,7 +184,7 @@
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
       "src": "ai_StartUseObjectSicherheit.c:50",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
@@ -201,11 +201,14 @@
       ],
       "returns": "0",
       "src": "ai_StartUseObjectSicherheit.c:63",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The inventory is full without one of the ten objects, or every one of them is blocked, so the method is refused."
     },
     {
       "from": "c-slots",
       "to": "c-own",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartUseObjectSicherheit.c:64",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -246,7 +249,7 @@
       "actions": [
         "request_code = 4"
       ],
-      "doc": "Object 0x17c is offered with request code 4, the same code the health method uses for it.",
+      "doc": "Object 0x17c is offered with request code 4, the code the health method uses for its own objects 0x17e and 0x175 and the APS method for 0x173.",
       "src": "ai_StartUseObjectSicherheit.c:102"
     },
     {
@@ -286,6 +289,9 @@
     {
       "from": "c-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "doc": "No method takes the request.",
       "src": "ai_StartUseObjectSicherheit.c:84"

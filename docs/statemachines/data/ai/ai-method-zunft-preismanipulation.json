@@ -277,11 +277,14 @@
       ],
       "returns": "0",
       "src": "0x0049f6d0",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The call is a nested request, or the guild rules do not let the actor manipulate prices, so the method is refused."
     },
     {
       "from": "c-pre",
       "to": "c-pair",
+      "calls": [
+        "gm_CheckZunftPreismanipulation"
+      ],
       "src": "0x0049f6d0",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -295,13 +298,17 @@
       ],
       "returns": "0",
       "src": "0x0049f6d0",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "Fewer than two trades could be rated, or the lowest and highest scoring slot are the same, so there is nothing to play off."
     },
     {
       "from": "c-pair",
       "to": "c-k",
       "actions": [
         "tie = 0"
+      ],
+      "calls": [
+        "gm_MapBuildingCatToGuildSlot",
+        "ai_EvalRecipePriceRatios"
       ],
       "src": "0x0049f6d0",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -402,8 +409,11 @@
       "from": "c-roll",
       "to": "rejected",
       "returns": "0",
-      "doc": "The roll gives 0 or 2, so the actor leaves prices alone this turn.",
-      "src": "0x0049f6d0"
+      "doc": "The roll gives direction 0 or 2 (gm_RandomMod result 1 or 3), so the actor leaves prices alone this turn.",
+      "src": "0x0049f6d0",
+      "calls": [
+        "gm_RandomMod"
+      ]
     },
     {
       "from": "r-type",

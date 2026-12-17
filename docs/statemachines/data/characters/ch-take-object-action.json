@@ -148,7 +148,7 @@
       "from": "new",
       "to": "removed",
       "event": "drop",
-      "guard": "carrying && !(has_motion && next_pending)",
+      "guard": "carrying && !next_pending",
       "actions": [
         "done = 1"
       ],
@@ -158,18 +158,18 @@
         "ch_RemoveQueueEntry"
       ],
       "src": "character_object.c:69",
-      "doc": "No motion was queued as next animation, so the slot is emptied at once and the entry removed."
+      "doc": "No next animation is pending after the optional motion load (no motion, or the load queued nothing), so the slot is emptied at once and the entry removed."
     },
     {
       "from": "new",
       "to": "playing",
       "event": "drop",
-      "guard": "carrying && has_motion && next_pending",
+      "guard": "carrying && next_pending",
       "calls": [
         "ch_LoadCharacterMotion"
       ],
       "src": "character_object.c:66",
-      "doc": "The drop motion is loaded into +0x174 and queued; the action waits for it to start."
+      "doc": "The drop motion is loaded into +0x174 and queued, or another next animation is already pending; the action waits for it to start."
     },
     {
       "from": "playing",

@@ -90,6 +90,7 @@ Game functions cited as the source of a machine.
 | `ai_FlagIdleWorkersForRecovery` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | RELOC |
 | `ai_FlagWorkerTrainingNeeded` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | RELOC |
 | `ai_GetMaxActiveTradeActions` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | RELOC |
+| `ai_InitContextAndGoodsLists` | [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) | source | RELOC |
 | `ai_IsEntityTurnActive` | [AI entity decision turn](machines/ai/ai-entity-turn.md) | source | RELOC |
 | `ai_IsMethodActive` | [Active method stack](machines/ai/ai-active-method-stack.md) | source | RELOC |
 | `ai_IsMethodActive` | [Prerequisite method selection (ai_SelectBestMethod)](machines/ai/ai-sub-method-selection.md) | source | RELOC |
@@ -190,6 +191,7 @@ Game functions cited as the source of a machine.
 | `ai_RunSecretRoomSpyKiller` | [Run: secret room actions](machines/ai/ai-run-secret-room.md) | source | RELOC |
 | `ai_RunSecurityObject` | [Run: use a special object (six methods)](machines/ai/ai-run-use-special-object.md) | source | RELOC |
 | `ai_RunSelectedMethod` | [AI decision: choose and run one method](machines/ai/ai-decision-cycle.md) | source | RELOC |
+| `ai_RunSelectedMethod` | [Computer character feud (Fehde) life cycle](machines/ai/ai-entity-feud.md) | source | RELOC |
 | `ai_RunSelectedMethod` | [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) | source | RELOC |
 | `ai_RunSpionage` | [Run: Spionage (spy on a person)](machines/ai/ai-run-spionage.md) | source | RELOC |
 | `ai_RunStammtisch` | [Run: Stammtisch (regulars' table)](machines/ai/ai-run-stammtisch.md) | source | RELOC |
@@ -446,13 +448,14 @@ Game functions cited as the source of a machine.
 | `ch_ExecuteAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
 | `ch_ExecuteAction` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | EXACT |
 | `ch_ExecuteAction` | [Characters overview](machines/characters/characters-overview.md) | source | EXACT |
-| `ch_ExecuteTurn90` | [Turn 90 action (kind 7)](machines/characters/ch-turn90-action.md) | source | NEAR_MATCHING |
+| `ch_ExecuteTurn90` | [Turn 90 action (kind 7)](machines/characters/ch-turn90-action.md) | native | NEAR_MATCHING |
 | `ch_FinishAni` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
 | `ch_FinishAnimation` | [Finish animation helper](machines/characters/ch-finish-animation.md) | source | RELOC |
 | `ch_GetFreeQueueEntry` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | RELOC |
 | `ch_InitActionQueue` | [Character action dispatch](machines/characters/ch-action-queue.md) | source | RELOC |
 | `ch_InsertAction` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | RELOC |
 | `ch_LeaveLowPolyUnchanged` | [Low poly model switch](machines/characters/ch-lowpoly-switch.md) | source | EXACT |
+| `ch_LoadCharacterMotion` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
 | `ch_PlayFootstepSound` | [Footstep sound latch](machines/characters/ch-footstep-sound.md) | source | RELOC |
 | `ch_QueueStandUpAnimation` | [Stand up animation (kind 48)](machines/characters/ch-stand-up-animation.md) | source | RELOC |
 | `ch_RemoveQueueEntry` | [Action queue entry lifecycle](machines/characters/ch-action-entry-lifecycle.md) | source | EXACT |
@@ -766,6 +769,9 @@ Game functions cited as the source of a machine.
 | `cut_UpdateActiveBombs` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `cut_UpdateActiveBombs` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | RELOC |
 | `cut_UpdateClock` | [Turn clock of a cutscene](machines/cutscenes/cut-turn-clock.md) | source | RELOC |
+| `cut_UpdateCombatEffects` | [Context character counter (+8)](machines/characters/ch-context-counter-e8.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md) | native | RELOC |
 | `cut_UpdateCombatEffects` | [Hidden fighter](machines/cutscenes/cut-combat-cloak-visibility.md) | native | RELOC |
 | `cut_UpdateCombatEffects` | [Lingering damage of a fighter](machines/cutscenes/cut-combat-poison-countdown.md) | native | RELOC |
 | `cut_UpdateCombatHoverTarget` | [Mouse pointer on the battle map](machines/cutscenes/cut-combat-hover-cursor.md) | source | RELOC |
@@ -2265,7 +2271,7 @@ Game functions cited as the source of a machine.
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_LoadHistoricalTable` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | RELOC |
-| `gm_LookupPortraitSpec` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | source | NEAR_MATCHING |
+| `gm_LookupPortraitSpec` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | NEAR_MATCHING |
 | `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
 | `gm_NextEntityQueryMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | RELOC |
 | `gm_NextEntityQueryMatch` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | RELOC |
@@ -3176,7 +3182,7 @@ Game functions cited as the source of a machine.
 | `sb_CheckVoicePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | RELOC |
 | `sb_EnsureSampleMemory` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_FindOldestUnusedSample` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
-| `sb_InitializeVoicePlayback` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | SIZE_MISMATCH |
+| `sb_InitializeVoicePlayback` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | native | SIZE_MISMATCH |
 | `sb_LoadEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_LoadSampleBank` | [Sound and music overview](machines/audio/audio-overview.md) | source | RELOC |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |

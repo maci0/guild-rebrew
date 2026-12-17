@@ -12,7 +12,7 @@ One game session from the mode chosen in the menu to the return to the menu: opt
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 19 | 28 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Game session lifecycle (main_RunGameLoop)](../../svg/app/app-game-session.svg)
 

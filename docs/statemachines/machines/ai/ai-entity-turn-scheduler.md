@@ -10,9 +10,9 @@ Spreads the computer players' decision turns over game time. Each game tick it c
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 2 (Feature) | 4 | 8 | `ai_NextTurnEntityIndex` |
+| fsm | 2 (Feature) | 4 | 9 | `ai_NextTurnEntityIndex` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI entity turn scheduler](../../svg/ai/ai-entity-turn-scheduler.svg)
 
@@ -22,6 +22,7 @@ stateDiagram-v2
     state "Time gate" as s1
     state "How many slots this tick?" as s2
     state "Visit slots" as s3
+    state "any state" as any_state
     [*] --> s0
     s0 --> s1: tick
     s1 --> s0: [minutes ≤ 0 || hour ＞ 0x16 || hour ＜ 6]
@@ -31,6 +32,7 @@ stateDiagram-v2
     s2 --> s3: [carry5 + (minutes * 64) % 5 ≥ 5]
     s2 --> s3
     s3 --> s0
+    any_state --> s0: init
 ```
 
 ## States
@@ -54,12 +56,14 @@ stateDiagram-v2
 | 5 | How many slots this tick? | automatic | `carry5 + (minutes * 64) % 5 >= 5` | Visit slots | 12.8 slots per minute. The fractional rest has added up to a whole slot, which is visited now. | `visited = minutes * 64 / 5 + 1`<br>`carry5 = carry5 + (minutes * 64) % 5 - 5` |  | `ai_StepEntityTurns.c:79` |
 | 6 | How many slots this tick? | automatic |  | Visit slots | 12.8 slots per minute. The fractional rest is carried to the next tick. | `visited = minutes * 64 / 5`<br>`carry5 = carry5 + (minutes * 64) % 5` |  | `ai_StepEntityTurns.c:78` |
 | 7 | Visit slots | automatic |  | Waiting for the next tick | Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour. | `cursor = (cursor + visited) % 0x300` | `ai_RepairMeisterObjects` `ai_UpdateEntityTurn` `gm_IsLocalSimEntity` `cm_RequestChangeAttribute` | `ai_StepEntityTurns.c:86` |
+| 8 | any state | init |  | Waiting for the next tick | The AI starts over: the cursor goes back to slot 0, the carry is cleared and the saved timestamp is reset with unit 0 and sim_SetSyncParams(6, 0, 0). | `cursor = 0`<br>`carry5 = 0` | `sim_SetSyncParams` `am_InitMethods` | `ai_InitContextAndGoodsLists.c:27` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `tick` | ai_StepEntityTurns() | Called once per game tick from cm_ExAdvanceGameTick while ai_TickEnabled is set. |
+| `init` | ai_InitContextAndGoodsLists() | AI start-up at program start: resets the scheduler before the method table is built. |
 
 ## Variables
 
@@ -78,6 +82,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_StepEntityTurns` | C source | RELOC | GOLDTL `0x0047da10` | [`ai_StepEntityTurns.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c) |
 | `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai_UpdateEntityTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c) |
+| `ai_InitContextAndGoodsLists` | C source | RELOC | GOLDTL `0x0047ce90` | [`ai_InitContextAndGoodsLists.c`](../../../../src/Develop/DieGildeAddOn/game/ai_InitContextAndGoodsLists.c) |
 
 ## Sub-machines
 
@@ -86,6 +91,7 @@ stateDiagram-v2
 ## Notes
 
 - The wrap test at ai_StepEntityTurns.c:107 (cursor == 0x300) can never be true because the cursor is reduced modulo 0x300 in the loop. The hour increment and carry reset behind it are dead code.
-- After each visit an entity simulated here whose field +0x24 is not 0, or any entity with flag bits 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns.c:95..101), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity.c:242) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_unit_defeat_and_pickup.c:67, 71), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect.c:81, NEAR_MATCHING C body). The step is the slow healing of wounds.
+- After each visit an entity simulated here whose field +0x24 is not 0, or any entity with mask 0x3000 at +0x1cc, gets a change of -x + (int)(0.89 x) on +0x24 (ai_StepEntityTurns.c:95..101), so the field loses 11% of its value per visit. The C struct calls it gold, but +0x24 is an integer health modifier: gm_AgeAndUpdateEntity (RELOC, gm_AgeAndUpdateEntity.c:242) adds it to the health value +0x1c and the character dies when the sum reaches 0; combat sets it to -(health) - 20 or 10 - health (cut_unit_defeat_and_pickup.c:67, 71), revival and the death cutscene reset it to 0, and a miracle halves negative values (gm_ApplyMiracleEffect.c:81, NEAR_MATCHING C body). The step is the slow healing of wounds.
 - The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.
 - ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night.
+- ls_SaveGame writes and ls_WaitAndLoadNetSave reads 0x18 bytes starting at ai_NextTurnEntityIndex (ls_SaveGame.c:56, ls_WaitAndLoadNetSave.c:86), so the cursor and the neighbouring scheduler state are restored from a save; which fields the 0x18 bytes cover besides the cursor was not checked.

@@ -12,7 +12,7 @@ Commands that create a record must produce the same id on every machine. The ser
 | --- | --- | ---: | ---: | --- |
 | protocol | 4 (Micro) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server assigned ids for created records](../../svg/commands/cm-server-id-assignment.svg)
 

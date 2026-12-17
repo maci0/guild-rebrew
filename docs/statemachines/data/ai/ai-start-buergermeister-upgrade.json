@@ -200,7 +200,7 @@
         "ai_SelectBestMethod"
       ],
       "src": "ai_StartBuergermeisterUpgrade.c:77",
-      "doc": "A public building lacks an upgrade and a method can buy it."
+      "doc": "A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it."
     },
     {
       "from": "c-try",
@@ -209,12 +209,24 @@
       "actions": [
         "tries--"
       ],
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById",
+        "ai_FindMissingBuildingUpgrade",
+        "ai_SelectBestMethod"
+      ],
       "src": "ai_StartBuergermeisterUpgrade.c:85",
       "doc": "This attempt found nothing, so another building is tried."
     },
     {
       "from": "c-try",
       "to": "rejected",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById",
+        "ai_FindMissingBuildingUpgrade",
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartBuergermeisterUpgrade.c:86",
       "doc": "Four attempts found nothing to buy."

@@ -89,7 +89,7 @@
       "id": "c-target",
       "label": "Target found?",
       "kind": "choice",
-      "doc": "The actor spies on a highly ranked entity from its relations."
+      "doc": "The target is the feud target when it passes filter 0xf00500, otherwise the next candidate of the entity ring whose score lies between 0 and the random limit 10..34 (ai_SelectRankedCandidates)."
     },
     {
       "id": "c-price",
@@ -101,7 +101,7 @@
       "id": "c-active",
       "label": "No spying action active?",
       "kind": "choice",
-      "doc": "Only one spying action (action 0x18) may run per actor."
+      "doc": "Only one spying action (action 0x18, HE_SPIONAGE) may run per actor."
     },
     {
       "id": "selected",

@@ -10,9 +10,9 @@ One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 4 | 10 |  |
+| lifecycle | 3 (Component) | 4 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Wave driver slot](../../svg/audio/msx-wave-driver.svg)
 
@@ -32,7 +32,8 @@ stateDiagram-v2
     s3 --> s0: release [ail_up]
     s0 --> s0: release
     s2 --> s3: focus-lost [ail_up]
-    s3 --> s2: focus-back [ail_up]
+    s3 --> s2: focus-back [ail_up && reacquired]
+    s3 --> s3: focus-back [ail_up]
 ```
 
 ## States
@@ -56,8 +57,9 @@ stateDiagram-v2
 | 5 | Driver open | release | `ail_up` | Slot free | The output device is closed and its record and handle tables are freed. | `ret = 0` | `AIL_waveOutClose` `m_FreeTracked` | `msx_ReleaseWaveDriver.c:28` |
 | 6 | Digital handle released | release | `ail_up` | Slot free | The output device is closed while its sound card handle was given away. Record and tables are freed. | `ret = 0` | `AIL_waveOutClose` `m_FreeTracked` | `msx_ReleaseWaveDriver.c:28` |
 | 7 | Slot free | release |  | Slot free | Releasing a driver that is not registered fails with -1. | `ret = -1` |  | `msx_ReleaseWaveDriver.c:31` |
-| 8 | Driver open | focus-lost | `ail_up` | Digital handle released | The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0. | `ret = 0` | `AIL_digital_handle_release` | `msx_ReleaseDigitalHandle.c:3` |
-| 9 | Digital handle released | focus-back | `ail_up` | Driver open | The player is back in the game, so the sound card is taken back. When the reacquire fails (returns 0), the function posts the given window message (>= 0x400) to try again, and the handle stays released. |  | `AIL_digital_handle_reacquire` `PostMessageA` | `msx_ReacquireWaveDriver.c:3` |
+| 8 | Driver open | focus-lost | `ail_up` | Digital handle released | The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0. | `ret = 0` | `AIL_digital_handle_release` | `msx_ReleaseDigitalHandle.c:16` |
+| 9 | Digital handle released | focus-back | `ail_up && reacquired` | Driver open | The player is back in the game, so the sound card is taken back. |  | `AIL_digital_handle_reacquire` | `msx_ReacquireWaveDriver.c:12` |
+| 10 | Digital handle released | focus-back | `ail_up` | Digital handle released | The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds. |  | `AIL_digital_handle_reacquire` `PostMessageA` | `msx_ReacquireWaveDriver.c:13` |
 
 ## Events
 
@@ -76,6 +78,7 @@ stateDiagram-v2
 | `free_slot` | input | bool | 1 |  | msx_FindFreeWaveDriver returned an index. |
 | `wave_ok` | input | bool | 1 |  | Windows gave the sound library a wave output device. |
 | `first_driver` | input | bool | 1 |  | msx_CountActiveWaveDrivers() == 1 and msx_SampleHandleLimit == 0. |
+| `reacquired` | input | bool | 1 |  | AIL_digital_handle_reacquire returned nonzero. The call is only made when the message argument is at least 0x400; the game passes WM_PRIVATE_7E7. |
 | `limit_set` | output | bool | 0 |  | msx_SampleHandleLimit was taken from AIL preference 1. |
 | `ret` | output | int | 0 |  | Result reported to the caller of the last function. |
 

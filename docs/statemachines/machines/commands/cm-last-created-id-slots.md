@@ -12,7 +12,7 @@ Three remembered ids let a later command refer to a record that an earlier comma
 | --- | --- | ---: | ---: | --- |
 | flags | 4 (Micro) | 2 | 5 | `srv_ConnectionSlots[slot] + 0x264200 / +0x264204 / +0x264208` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Placeholder ids for records created in the same batch](../../svg/commands/cm-last-created-id-slots.svg)
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3317 (client Spieler) and command.c:6844 (character). | `last_spieler = new_id` |  | `command.c:3265` |
 | 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:6944 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3198` |
-| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:6276 (sermon topic object) and command.c:7607 (war event object). | `last_objekt = new_id` |  | `command.c:4717` |
+| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:3948 (object created at the destination by cm_ExSellObjekt), command.c:6276 (sermon topic object) and command.c:7607 (war event object). | `last_objekt = new_id` |  | `command.c:4717` |
 | 3 | Nothing created yet | resolve |  | Nothing created yet | A command refers to a record by placeholder before anything was created. It gets a stale value. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1988` |
 | 4 | At least one id remembered | resolve |  | At least one id remembered | A command refers to 'the one just created' and gets the real id. Ordinary ids pass through. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1988` |
 
@@ -81,4 +81,4 @@ stateDiagram-v2
 - The server indexes the slot by packet byte 3, the sender's connection slot (command.c:1989-1996).
 - The client twin uses three globals instead (cm_free_entity.c:12-24).
 - cm_DistributeStartingWares relies on this: it sends the credit transfer for a new figure with target -2 right after the allocation request.
-- The slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset.
+- The server slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset. The client keeps its three globals in the saved command queue: ls_LoadCommandQueue sets cm_LastEntityId to 0 and then reads all three from the save (GOLDTL 0x00525563 to 0x0052559d).

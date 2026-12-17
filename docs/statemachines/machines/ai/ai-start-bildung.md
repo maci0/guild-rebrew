@@ -12,7 +12,7 @@ Pick callback of computer player method 4: education (Bildung), training one of 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 18 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 4 Bildung (pick)](../../svg/ai/ai-start-bildung.svg)
 
@@ -69,21 +69,21 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495a80` |
 | 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495a80` |
 | 2 | Selected (returns 4 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `0x00495a80` |
-| 3 | Top-level call? | automatic | `phase != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00495a80` |
-| 4 | Top-level call? | automatic |  | Has a home to learn in? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00495a80` |
-| 5 | Has a home to learn in? | automatic | `!has_home && !kind3` | Delegate to sub-method | Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer. | `request_code = 1` |  | `0x00495a80` |
-| 6 | Has a home to learn in? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_StartHandlungSearch` | `0x00495a80` |
-| 7 | Has a home to learn in? | automatic | `req_type == 0xe` | Named talent trainable? | The incoming record already names a talent, so only that talent is priced. |  | `gm_CheckPrivilege` | `0x00495a80` |
-| 8 | Has a home to learn in? | automatic |  | Any talent affordable? | All five talents are priced against the action points. |  | `gm_GetCitySkillAverage` `gm_CheckPrivilege` | `0x00495a80` |
-| 9 | Named talent trainable? | automatic | `req_cost_ok && !req_maxed` | Selected (returns 4 or sub-method id) | The cost is written to the request (+0x10) and the method is accepted. | `ret = 4`<br>returns `4` |  | `0x00495a80` |
-| 10 | Named talent trainable? | automatic |  | Rejected (returns 0) | The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the test in the main loop; the reason is not established. | returns `0` |  | `0x00495a80` |
-| 11 | Any talent affordable? | automatic | `affordable == 0` | Rejected (returns 0) | The actor has too few action points for every talent, or all are at the maximum. | returns `0` |  | `0x00495a80` |
-| 12 | Any talent affordable? | automatic |  | Can the talent be trained at home? | A random affordable talent is chosen, starting from a random index. |  | `gm_RandomMod` | `0x00495a80` |
-| 13 | Can the talent be trained at home? | automatic | `kind3 && pick >= 2 && !flag_ok` | Rejected (returns 0) | A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established. | returns `0` |  | `0x00495a80` |
-| 14 | Can the talent be trained at home? | automatic | `!kind3 && pick >= 2 && !item_present` | Delegate to sub-method | The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}. | `request_code = 1` | `gm_QueryEntities` | `0x00495a80` |
-| 15 | Can the talent be trained at home? | automatic |  | Selected (returns 4 or sub-method id) | The character will train the chosen talent at home. out1 = {type 0xe, talent index, cost in points at +0x10}. | `ret = 4`<br>returns `4` |  | `0x00495a80` |
-| 16 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 4 or sub-method id) | A method takes the request. Both request records are copied out and its id is returned. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x00495a80` |
-| 17 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` |  | `0x00495a80` |
+| 3 | Top-level call? | automatic | `phase != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00495ac8` |
+| 4 | Top-level call? | automatic |  | Has a home to learn in? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00495ad7` |
+| 5 | Has a home to learn in? | automatic | `!has_home && !kind3` | Delegate to sub-method | Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer. | `request_code = 1` |  | `0x00495b22` |
+| 6 | Has a home to learn in? | automatic | `training` | Rejected (returns 0) | The actor is already in training (action 0x60). | returns `0` | `he_StartHandlungSearch` | `0x00495b3e` |
+| 7 | Has a home to learn in? | automatic | `req_type == 0xe` | Named talent trainable? | The incoming record already names a talent, so only that talent is priced. |  | `gm_CheckPrivilege` `he_StartHandlungSearch` | `0x00495b57` |
+| 8 | Has a home to learn in? | automatic |  | Any talent affordable? | All five talents are priced against the action points. |  | `gm_GetCitySkillAverage` `gm_CheckPrivilege` `he_StartHandlungSearch` | `0x00495c68` |
+| 9 | Named talent trainable? | automatic | `req_cost_ok && !req_maxed` | Selected (returns 4 or sub-method id) | The cost is written to the request (+0x10) and the method is accepted. | `ret = 4`<br>returns `4` |  | `0x00495c4e` |
+| 10 | Named talent trainable? | automatic |  | Rejected (returns 0) | The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the test in the main loop; the reason is not established. | returns `0` |  | `0x00495c17` |
+| 11 | Any talent affordable? | automatic | `affordable == 0` | Rejected (returns 0) | The actor has too few action points for every talent, or all are at the maximum. | returns `0` |  | `0x00495de3` |
+| 12 | Any talent affordable? | automatic |  | Can the talent be trained at home? | A random affordable talent is chosen, starting from a random index. |  | `gm_RandomMod` | `0x00495df2` |
+| 13 | Can the talent be trained at home? | automatic | `kind3 && pick >= 2 && !flag_ok` | Rejected (returns 0) | A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established. | returns `0` |  | `0x00495e35` |
+| 14 | Can the talent be trained at home? | automatic | `!kind3 && pick >= 2 && !item_present` | Delegate to sub-method | The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}. | `request_code = 1` | `gm_QueryEntities` | `0x00495ecd` |
+| 15 | Can the talent be trained at home? | automatic |  | Selected (returns 4 or sub-method id) | The character will train the chosen talent at home. out1 = {type 0xe, talent index, cost in points at +0x10}. | `ret = 4`<br>returns `4` | `gm_QueryEntities` | `0x00495f52` |
+| 16 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 4 or sub-method id) | A method takes the request. Both request records are copied out and its id is returned. | `ret = sub_ret` | `ai_SelectBestMethod` | `0x00495f21` |
+| 17 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `0x00495f21` |
 
 ## Events
 
@@ -103,7 +103,7 @@ stateDiagram-v2
 | `flag_ok` | input | bool | 1 |  | For kind 3 entities: the bit of actor+0x1e8 for the chosen talent is set (2 for talent 2, 8 for talent 3, 4 for talent 4). Talents 0 and 1 need no bit. |
 | `item_present` | input | bool | 1 |  | gm_QueryEntities finds the training item for the chosen talent in the home inventory (home+0x5d). |
 | `sub_ret` | input | int | 11 |  | Return value of ai_SelectBestMethod. |
-| `request_code` | output | int | 0 | 0 = none, 1 = put an item or a home in place (code 1), 2 = profession request (code 0) | Request passed to ai_SelectBestMethod. |
+| `request_code` | output | int | 0 | 0 = none, 1 = put an item or a home in place (code 1) | Request passed to ai_SelectBestMethod. |
 | `req_type` | input | int | 0 | 0..15 | Type byte of the incoming first record. 0xe means a training request for a named talent. |
 | `req_cost_ok` | input | bool | 1 |  | For a preset request: the cost of the named talent is not below the action points at +0x194. |
 | `req_maxed` | input | bool | 0 |  | For a preset request: the named talent is at 252. |

@@ -13,7 +13,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ch_ExecuteTurn90.c",
       "module": "GOLDTL",
       "va": "0x004079f0",
-      "basis": "source",
+      "basis": "native",
       "status": "NEAR_MATCHING"
     }
   ],
@@ -119,7 +119,7 @@
       "actions": [
         "zustand = -1"
       ],
-      "src": "ch_ExecuteTurn90.c:46",
+      "src": "0x00407a17",
       "doc": "Another clip or morph is still playing, so the run is skipped; the counter goes back to 0 after the queue increments it, and the next run tries again."
     },
     {
@@ -136,7 +136,7 @@
         "ch_AttachAni",
         "d3_CreateObjectAnimation"
       ],
-      "src": "ch_ExecuteTurn90.c:75",
+      "src": "0x00407b14",
       "doc": "A clearly positive angle attaches bewegung/dreh_90_links; the rotation key time comes from the clip's last frame."
     },
     {
@@ -153,7 +153,7 @@
         "ch_AttachAni",
         "d3_CreateObjectAnimation"
       ],
-      "src": "ch_ExecuteTurn90.c:71",
+      "src": "0x00407b0c",
       "doc": "A clearly negative angle attaches bewegung/dreh_90_rechts; the rotation key time comes from the clip's last frame."
     },
     {
@@ -167,7 +167,7 @@
       "calls": [
         "d3_CreateObjectAnimation"
       ],
-      "src": "ch_ExecuteTurn90.c:132",
+      "src": "0x00407cc5",
       "doc": "The angle is below 0.2 radians either way or no clip could be attached, so the character only rotates, with the second key at time 8."
     },
     {
@@ -182,7 +182,7 @@
         "d3_FreeObjectAnimation",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_ExecuteTurn90.c:139",
+      "src": "0x00407cfe",
       "doc": "The rotation without a clip has finished, so the animation is freed and the entry removed."
     },
     {
@@ -191,7 +191,6 @@
       "event": "tick",
       "guard": "clip && clip_done",
       "actions": [
-        "clip = 0",
         "anim = 0"
       ],
       "calls": [
@@ -200,8 +199,8 @@
         "d3_FreeObjectAnimation",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_ExecuteTurn90.c:143",
-      "doc": "The turn clip has ended: it is removed from the model, the rotation stored in the entry (+0x18..+0x20) is applied, the transform animation is freed and the entry removed."
+      "src": "0x00407d0f",
+      "doc": "The turn clip has ended: it is removed from the model, the rotation stored in the entry (+0x18..+0x20) is applied, the transform animation is freed and the entry removed. +0x70 is not cleared and still points at the removed clip."
     },
     {
       "from": "turning",
@@ -214,7 +213,7 @@
       "calls": [
         "d3_FreeObjectAnimation"
       ],
-      "src": "ch_ExecuteTurn90.c:136",
+      "src": "0x00407ceb",
       "doc": "The rotation finished before the clip; the animation is freed and the action waits for the clip to end."
     },
     {
@@ -225,14 +224,14 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_ExecuteTurn90.c:155",
+      "src": "0x00407d71",
       "doc": "Neither a clip nor a transform animation is left, so the entry is removed."
     },
     {
       "from": "turning",
       "to": "turning",
       "event": "tick",
-      "src": "ch_ExecuteTurn90.c:154",
+      "src": "0x00407d79",
       "doc": "Clip and rotation are still running; nothing changes this frame."
     }
   ],
@@ -241,6 +240,7 @@
     "Native check: GOLDTL 0x004079f0 sets the counter to -1 at 0x00407a17, pushes dreh_90_links at 0x00407b14 for angles of 0.2 and above and dreh_90_rechts at 0x00407b0c for angles below -0.2, sets the started byte at 0x00407b2a and handles later calls from 0x00407cda (clip end at 0x00407d0f, final remove at 0x00407d71), the same branches as the C body. GOLD 0x00406e60 has the same branches.",
     "When parameter +0x34 is zero the target rotation stored in the entry is the current rotation plus the angle; when it is set the entry's rotation fields are not written by this handler.",
     "The direction choice agrees with ch_StartTurn90Animation (see ch-turn90-start).",
+    "After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, C line 143-151), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.",
     "A NaN angle fails both comparisons, so no clip is attached."
   ]
 }

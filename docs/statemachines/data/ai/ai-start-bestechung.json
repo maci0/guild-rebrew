@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x400 of entity+0x1e8."
+      "doc": "Mask 0x400 of entity+0x1e8."
     },
     {
       "name": "rnd8",
@@ -59,7 +59,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 2 of the byte at entity+0x1e8 (kind 3 entities need it)."
+      "doc": "Mask 2 of the byte at entity+0x1e8 (kind 3 entities need it)."
     },
     {
       "name": "has_0x14",
@@ -186,7 +186,7 @@
       "id": "c-home",
       "label": "Has residence or is kind 3?",
       "kind": "choice",
-      "doc": "Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 2 instead."
+      "doc": "Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 instead."
     },
     {
       "id": "c-sub",
@@ -299,7 +299,7 @@
       "guard": "kind3 && !flag_2",
       "returns": "0",
       "src": "ai_StartBestechung.c:56",
-      "doc": "A kind 3 entity without flag bit 2 cannot bribe."
+      "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot bribe."
     },
     {
       "from": "c-home",
@@ -315,7 +315,9 @@
       "from": "c-home",
       "to": "c-target",
       "calls": [
-        "gm_GetSeasonTreasury"
+        "gm_GetSeasonTreasury",
+        "gm_RandomMod",
+        "gm_QueryEntities"
       ],
       "src": "ai_StartBestechung.c:70",
       "doc": "The actor is equipped. A third of its treasury is the most it will offer."
@@ -336,6 +338,9 @@
     {
       "from": "c-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartBestechung.c:174",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
@@ -393,7 +398,7 @@
       "guard": "!rival_found",
       "returns": "0",
       "src": "ai_StartBestechung.c:91",
-      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+      "doc": "amt_CollectOfficeCandidates returned no candidate, or every candidate is the feud target or has a favor value of 100 or more, so the plan is dropped."
     },
     {
       "from": "c-rival",
@@ -435,7 +440,8 @@
         "ret = 9"
       ],
       "calls": [
-        "gm_RandomFloat01"
+        "gm_RandomFloat01",
+        "gm_CalcPersonWealth"
       ],
       "returns": "9",
       "doc": "The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}.",
@@ -463,10 +469,11 @@
       ],
       "returns": "9",
       "src": "ai_StartBestechung.c:160",
-      "doc": "The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget."
+      "doc": "The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget. No check against the treasury is made on this path: when 15% of the budget is below 3200 the amount is drawn between that value and 3200."
     }
   ],
   "notes": [
-    "GOLDDETL status is NEAR_MATCHING; GOLD and GOLDTL match the C body, which is the evidence used here."
+    "GOLDDETL status is NEAR_MATCHING; GOLD and GOLDTL match the C body, which is the evidence used here.",
+    "c-rival and c-ranked leave the scan of candidates and the loop over the office list as single inputs (rival_found, ranked_found)."
   ]
 }

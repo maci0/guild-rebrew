@@ -157,9 +157,12 @@
     },
     {
       "from": "idle",
-      "to": "uninitialized",
+      "to": "idle",
       "event": "reset",
-      "doc": "A reset rebuilds the pool and repeats the handshake.",
+      "calls": [
+        "cm_ResetCommandQueue"
+      ],
+      "doc": "A reset rebuilds the pool and repeats the handshake. The queues are ready again at once.",
       "src": "cm_ResetCommandQueue.c:34"
     }
   ],

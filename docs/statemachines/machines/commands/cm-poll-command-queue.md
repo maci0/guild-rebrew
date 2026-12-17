@@ -12,7 +12,7 @@ Moves every fully received packet from the single receive slot into the execute 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 6 | `nt_RecvBuffer` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Poll incoming packets](../../svg/commands/cm-poll-command-queue.svg)
 

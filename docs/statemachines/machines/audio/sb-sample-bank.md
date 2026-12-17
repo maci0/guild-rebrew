@@ -12,7 +12,7 @@ One sample bank (.sbf file) in the list at sb_BankListHead. sb_LoadSampleBank re
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 12 | `bank->reference_count` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Sound effect sample bank](../../svg/audio/sb-sample-bank.svg)
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Not loaded | release | `driver_open` | Not loaded | The handle is not in the list; nothing happens. | `ret = 0` |  | `sb_FindVoiceBySample.c:168` |
 | 5 | Loaded | release | `!driver_open` | Loaded | Without a sound effect driver release does nothing and reports 1. | `ret = 1` |  | `sb_FindVoiceBySample.c:150` |
 | 6 | Loaded | release | `refs > 1` | Loaded | Another user still holds the bank, so only the reference count drops. | `refs--`<br>`ret = 0` |  | `sb_FindVoiceBySample.c:170` |
-| 7 | Loaded | release | `refs <= 1` | Not loaded | The last user lets go: the bank leaves the list, every voice still playing one of its samples is stopped at once and detached, all loaded sound data and the record are freed and MemUsed drops. | `refs = 0`<br>`loaded = 0`<br>`ret = 0` | `sb_FindVoiceBySample` `sb_StopVoice` `m_FreeTracked` | `sb_FindVoiceBySample.c:174` |
+| 7 | Loaded | release | `refs <= 1` | Not loaded | The last user lets go: the bank leaves the list, every voice attached to one of its loaded samples, playing or not, is ended with sb_StopVoice(voice, 0) and detached, all loaded sound data and the record are freed and MemUsed drops. | `refs = 0`<br>`loaded = 0`<br>`ret = 0` | `sb_FindVoiceBySample` `sb_StopVoice` `m_FreeTracked` | `sb_FindVoiceBySample.c:174` |
 | 8 | Loaded | release-all | `driver_open` | Not loaded | At shutdown each bank is freed whatever its reference count, after stopping its voices and freeing its sound data; the list head is cleared. | `refs = 0`<br>`loaded = 0` | `sb_FindVoiceBySample` `sb_StopVoice` `m_FreeTracked` | `sb_FindVoiceBySample.c:238` |
 | 9 | Loaded | load-entry | `driver_open && loaded < sample_count` | Loaded | The sample's sound data (one sound, or a group of variations) is read from the bank file; its last play tick is set to the current game time. | `loaded++`<br>`ret = 0` | `fopen` `sb_EnsureSampleMemory` `m_alloc` | `sb_LoadEntry.c:173` |
 | 10 | Loaded | evict | `loaded > 0 && !oldest_in_use` | Loaded | The loaded sample played longest ago is freed and MemUsed drops; this repeats until the request fits. | `loaded--`<br>`ret = 0` | `sb_FindOldestUnusedSample` `m_FreeTracked` | `sb_EnsureSampleMemory.c:28` |
@@ -98,7 +98,7 @@ stateDiagram-v2
 
 - The model follows one bank. sb_FindOldestUnusedSample picks the loaded sample with the lowest last_play_tick across all banks, so an eviction may hit another bank than the one being loaded.
 - sb_FindOldestUnusedSample tests (voice->playback_flags | 0x10) != 0 (sb_FindVoiceBySample.c:97), which is always true: as soon as any voice points at the chosen sample the search gives up and returns 0, and the following voice->sample = 0 (line 101) is never reached. It does not try the next oldest sample. The C is RELOC in all three editions, so the native code does the same.
-- sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:181 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory.
+- sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:181 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_EnsureSampleMemory becomes the return value although the data was loaded (line 229), so sb_StartVoice fails and that first play is silent; the next start finds the data in memory.
 - sb_FindBankByPath matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.
 - sb_ReleaseSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.
 - GOLD keeps the loader as sb_LoadSampleBankFromFile (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40.

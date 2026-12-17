@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Pick callback of computer player method 0x42: fire the cannon tower of the residence. It buys object 0x256 when missing, requests the tower slot once, and otherwise picks a disliked building as target and checks the shot.",
+  "summary": "Pick callback of computer player method 0x42: fire the cannon of the actor's Domizil building (category 0x1e). It buys object 0x256 when missing, requests the tower slot while none exists, and otherwise picks a building of another owner as target and checks the shot.",
   "stateVar": "entity+0x1cc bit 0x80000000",
   "sources": [
     {
@@ -65,14 +65,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x80000000 of entity+0x1cc. Nothing sets it (the request goes to +0x1e8), so it is always 0."
+      "doc": "Mask 0x80000000 of entity+0x1cc. Nothing sets it (the request goes to +0x1e8), so it is always 0."
     },
     {
       "name": "target_found",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "ai_FindEntityInFavorRange(kind 6, filter 0xe07c43b4/1, 0..gm_RandomMod(0x20)+0x20) finds a target that resolves."
+      "doc": "ai_FindEntityInFavorRange(kind 6: building of another owner, filter 0xe07c43b4/1, favor window 0..gm_RandomMod(0x20)+0x20) finds a target that resolves. Because the window is narrower than 0..100 the favor test is active, and in native code it compares the favor with an uninitialised stack float for both bounds (GOLDTL 0x004a5f6d, 0x004a5f7b; see ai-building-filter), so only a building whose owner's favor equals that stale value passes."
     },
     {
       "name": "shot_ok",
@@ -125,7 +125,7 @@
       "id": "c-building",
       "label": "Category 0x1e building?",
       "kind": "choice",
-      "doc": "The tower belongs to the actor's category 0x1e building (the residence)."
+      "doc": "The cannon belongs to the actor's Domizil building (category 0x1e: country seat, castle or palace), found by gm_StartFilteredEntitySearch. This is not the home at +0x170."
     },
     {
       "id": "c-object",
@@ -149,7 +149,7 @@
       "id": "c-target",
       "label": "Target found?",
       "kind": "choice",
-      "doc": "The actor aims at a building of an entity it dislikes."
+      "doc": "The actor aims at a building owned by another entity. The intended favor window (0 up to 32..63) does not work as written: native code compares the favor with an uninitialised local, so a target is found only when the favor equals that stale value."
     },
     {
       "id": "c-shot",
@@ -226,7 +226,8 @@
       "from": "c-building",
       "to": "c-object",
       "calls": [
-        "gm_QueryEntities"
+        "gm_QueryEntities",
+        "gm_StartFilteredEntitySearch"
       ],
       "src": "ai_StartCannonTower.c:63",
       "doc": "This test is passed and the evaluation moves on to the next question."
@@ -263,8 +264,11 @@
     {
       "from": "c-buy",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
-      "doc": "r is 0 here and is returned through the result label.",
+      "doc": "No method will buy the cannon object this turn, so the callback returns 0.",
       "src": "ai_StartCannonTower.c:77"
     },
     {
@@ -279,7 +283,7 @@
         "cm_SendSlotAddNCta"
       ],
       "returns": "0",
-      "doc": "Requests bit 0x80000000 at offset 0x1e8 with width 4 and sends the slot add request. Returns 0 this turn.",
+      "doc": "The Domizil has no slot entry, so the callback asks the server to set mask 0x80000000 at +0x1e8 and to add the slot, and returns 0 this turn.",
       "src": "ai_StartCannonTower.c:80"
     },
     {
@@ -299,11 +303,16 @@
       ],
       "returns": "0",
       "src": "ai_StartCannonTower.c:88",
-      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+      "doc": "No building of another owner passed the filter and the favor test, or its id does not resolve, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-shot",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_RandomMod",
+        "gm_ResolveEntityById"
+      ],
       "src": "ai_StartCannonTower.c:88",
       "doc": "A target building is chosen."
     },
@@ -324,7 +333,10 @@
       "actions": [
         "ret = 0x42"
       ],
-      "doc": "The character will fire its cannon at the disliked owner's building. first = {type 4, tower id}, second = {type 4, target building id}.",
+      "calls": [
+        "gm_ComputeCannonShot"
+      ],
+      "doc": "The character will fire its cannon at the chosen building of another owner. first = {type 4, tower id}, second = {type 4, target building id}.",
       "src": "ai_StartCannonTower.c:98"
     }
   ],

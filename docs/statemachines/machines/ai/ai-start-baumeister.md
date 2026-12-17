@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-baumeister.json`](../../data/ai/ai-start-baume
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance upgrades a wall or tower or prepares a new build site.
+Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance has a town building raised to type 9 or 10 or prepares a site for a new type 8 building. The run callback (ai_RunBaumeister) logs these as upgr_brunnen and bau_brunnen, so the buildings are the town wells (Brunnen).
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-baumeister)
 
@@ -12,7 +12,7 @@ Pick callback of computer player method 0x2f: the town master builder (Baumeiste
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x2f Baumeister (pick)](../../svg/ai/ai-start-baumeister.svg)
 
@@ -68,13 +68,13 @@ stateDiagram-v2
 | 3 | Baumeister at top level, time >= 4? | automatic | `game_time < 4 \|\| busy != 0 \|\| office != 0xa \|\| a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister.c:45` |
 | 4 | Baumeister at top level, time >= 4? | automatic |  | Hall found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBaumeister.c:45` |
 | 5 | Hall found? | automatic | `!hall_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetGuildHall` | `ai_StartBaumeister.c:49` |
-| 6 | Hall found? | automatic |  | Funds >= (rnd + 1000) * 32? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBaumeister.c:49` |
+| 6 | Hall found? | automatic |  | Funds >= (rnd + 1000) * 32? | This test is passed and the evaluation moves on to the next question. |  | `gm_GetGuildHall` | `ai_StartBaumeister.c:49` |
 | 7 | Funds >= (rnd + 1000) * 32? | automatic | `funds < (rnd3000 + 1000) * 32` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_RandomMod` | `ai_StartBaumeister.c:54` |
-| 8 | Funds >= (rnd + 1000) * 32? | automatic |  | Scan 0x100 buildings | The funds are sufficient. The town buildings are inspected. |  |  | `ai_StartBaumeister.c:58` |
+| 8 | Funds >= (rnd + 1000) * 32? | automatic |  | Scan 0x100 buildings | The funds are sufficient. The town buildings are inspected. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_RandomMod` | `ai_StartBaumeister.c:58` |
 | 9 | Scan 0x100 buildings | automatic | `damaged && sub_ret != 0` | Selected (returns 0x2f or sub-method id) | First building whose repair sub-method is accepted ends the scan. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBaumeister.c:78` |
-| 10 | Scan 0x100 buildings | automatic |  | 1 in 8 roll | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `ai_StartBaumeister.c:102` |
+| 10 | Scan 0x100 buildings | automatic |  | 1 in 8 roll | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `ai_SelectBestMethod` | `ai_StartBaumeister.c:102` |
 | 11 | 1 in 8 roll | automatic | `rnd8 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBaumeister.c:103` |
-| 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a wall or tower of the town upgraded. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister.c:106` |
+| 12 | 1 in 8 roll | automatic | `free_other` | Selected (returns 0x2f or sub-method id) | The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found. | `upgrade_to = 9`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister.c:106` |
 | 13 | 1 in 8 roll | automatic | `free_type9` | Selected (returns 0x2f or sub-method id) | No other building is free but a type 9 building is: it is upgraded to type 10. | `upgrade_to = 10`<br>`ret = 0x2f`<br>returns `0x2f` |  | `ai_StartBaumeister.c:115` |
 | 14 | 1 in 8 roll | automatic | `site_ok` | Selected (returns 0x2f or sub-method id) | Nothing can be upgraded, but a site for a new type 8 building was found. | `upgrade_to = 8`<br>`ret = 0x2f`<br>returns `0x2f` | `ai_PrepareBuildSite` | `ai_StartBaumeister.c:132` |
 | 15 | 1 in 8 roll | automatic |  | Rejected (returns 0) | Nothing to upgrade and no site for a new building. | returns `0` |  | `ai_StartBaumeister.c:138` |

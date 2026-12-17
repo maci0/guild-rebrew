@@ -175,7 +175,7 @@
       "guard": "kind3 || !has_home || out1_type != 0",
       "returns": "0",
       "src": "ai_StartWohnsitzUpgraden.c:29",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused."
     },
     {
       "from": "c-pre",
@@ -192,11 +192,14 @@
       ],
       "returns": "0",
       "src": "ai_StartWohnsitzUpgraden.c:31",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The residence lacks nothing the search looks for, so there is nothing to buy."
     },
     {
       "from": "c-upgrade",
       "to": "c-target",
+      "calls": [
+        "ai_FindMissingBuildingUpgrade"
+      ],
       "src": "ai_StartWohnsitzUpgraden.c:32",
       "doc": "Something is missing. A purchase request for it is built."
     },
@@ -217,7 +220,7 @@
         "target_type = 4"
       ],
       "src": "ai_StartWohnsitzUpgraden.c:40",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "The missing item has no container (-1), so the request names the home building itself (record type 4)."
     },
     {
       "from": "c-sub",
@@ -235,6 +238,9 @@
     {
       "from": "c-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartWohnsitzUpgraden.c:52",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."

@@ -116,11 +116,14 @@
         "faded = visible"
       ],
       "calls": [
+        "d2_StartScreenFade",
+        "main_RunFrameLoop",
         "d3_FindFreeSceneContext",
-        "d3_LoadScene",
-        "d3_SelectSceneContext"
+        "d3_SelectSceneContext",
+        "init_GetGebaeudeSceneName",
+        "d3_LoadScene"
       ],
-      "doc": "The scene file could not be loaded. The previous context is selected again and the table entry stays empty.",
+      "doc": "The scene file could not be loaded and the table entry stays empty. init_LoadGebaeudeScene selects the previous context again; init_LoadObjektScene leaves the new context selected.",
       "src": "init_LoadGebaeudeScene.c:104"
     },
     {
@@ -169,17 +172,20 @@
       "to": "stale",
       "event": "request",
       "calls": [
-        "d3_LoadScene",
-        "d3_SelectSceneContext"
+        "d2_StartScreenFade",
+        "main_RunFrameLoop",
+        "d3_SelectSceneContext",
+        "init_GetGebaeudeSceneName",
+        "d3_LoadScene"
       ],
-      "doc": "The reload failed; the context stays marked.",
+      "doc": "The reload failed; the context stays marked. init_LoadGebaeudeScene selects the previous context again; init_LoadObjektScene leaves the reloaded context selected.",
       "src": "init_LoadGebaeudeScene.c:145"
     }
   ],
   "notes": [
     "init_LoadGebaeudeScene is RELOC in GoldTL and GoldDETL; neither function is listed for Gold. init_LoadObjektScene is NEAR_MATCHING, so its branch structure was read from the GoldTL bytes at 0x510c90; it agrees with the C source.",
     "Both functions pause the game clock callback (gm_AdvanceGameClock) around the load when mode bit 0x08 is set and it was not already paused, and resume it on every exit path.",
-    "Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, and calls ch_PlaceOnGround for characters that keep their position.",
+    "Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, calls ch_PlaceOnGround for characters that keep their position, and on a failed d3_LoadScene jumps straight to the clock resume (0x00510db7 and 0x00510e6b to 0x00511011) without selecting the saved context again.",
     "When no free context exists the code reports \"init_LoadGebaeudeScene:Could not find a free universe...\" and still continues with index -1.",
     "No transition back to unloaded exists in these two functions. d3_ResetSceneContextIndices, called from main_OpenEngine, is outside this slice."
   ]

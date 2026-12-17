@@ -12,7 +12,7 @@ ahm_ExAllocAlchemist executes the hire command for an alchemist. It checks the t
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 7 | 11 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Hire alchemist command (ahm_ExAllocAlchemist)](../../svg/crafts/alchemy-alloc-alchemist.svg)
 
@@ -47,9 +47,9 @@ stateDiagram-v2
 | Idle |  | initial | No hire command is being executed. |  |
 | Check laboratory |  | choice | The command names the building the alchemist is hired for. |  |
 | Find character entry |  | choice | The game holds at most 0x300 characters. A never used entry is preferred, otherwise the entry of a dead character is recycled. |  |
-| Create character |  | choice | The entry is wiped and filled: next object id, kind from the command, random appearance bytes, a random skill value and random sympathy values toward all 0x300 characters. On the client the name is copied from the name tables and the 3D figure is placed in the building. |  |
+| Create character |  | choice | The entry is wiped and filled: next object id, kind from the command, the five skill bytes at +0x80 drawn from 84 to 147 each, random float fields at +0x10 and +0x14 whose game meaning is not established, and random sympathy values from -32 to 31 toward and from all 0x300 characters. On the client the first and last name are copied from the two name tables and the 3D figure is placed in the building. |  |
 | Reset laboratory record |  | choice | The laboratory record is created if needed and cleared, then takes the alchemist's id, a skill factor derived from the fourth essence byte, the four essence bytes and the first recipe id. |  |
-| Alchemist hired |  | normal | The laboratory's product list was emptied and now holds only the first recipe's product. The available goods of the town are recomputed. |  |
+| Alchemist hired |  | normal | The laboratory's product list was emptied and now holds only the first recipe's product. The available goods of the town are recomputed and the character gets mask 4 in his flags at +0x1cc, which ahm_CheckFlag tests to accept later alchemy commands. |  |
 | 0xffff Hire failed | `0xffff` | normal | No alchemist was created. The SERVER build logs the reason (cant find target geb, wrong type of target geb, array overflow). |  |
 
 ## Transitions

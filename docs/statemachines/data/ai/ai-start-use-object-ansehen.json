@@ -213,7 +213,7 @@
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
       "src": "ai_StartUseObjectAnsehen.c:71",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
@@ -230,11 +230,14 @@
       ],
       "returns": "0",
       "src": "ai_StartUseObjectAnsehen.c:90",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused."
     },
     {
       "from": "c-slots",
       "to": "c-own",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartUseObjectAnsehen.c:96",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -320,6 +323,9 @@
     {
       "from": "c-buy-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "doc": "No method can buy the object now.",
       "src": "ai_StartUseObjectAnsehen.c:137"
@@ -343,6 +349,10 @@
       "actions": [
         "ret = 0x1c"
       ],
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
       "returns": "0x1c",
       "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (lines 154 and 165).",
       "src": "ai_StartUseObjectAnsehen.c:158"
@@ -364,6 +374,9 @@
       "from": "c-use",
       "to": "rejected",
       "guard": "idx == 8",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "doc": "No method takes the use request for object 0x170.",
       "src": "ai_StartUseObjectAnsehen.c:179"

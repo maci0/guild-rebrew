@@ -85,7 +85,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "io_MouseAcquireFlags bit 4: follow the Windows cursor."
+      "doc": "io_MouseAcquireFlags mask 4: follow the Windows cursor."
+    },
+    {
+      "name": "mouse_device",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_MouseDevice is not null (the DirectInput mouse was created)."
     },
     {
       "name": "more_events",
@@ -207,6 +214,17 @@
     },
     {
       "from": "mouse-events",
+      "to": "idle",
+      "event": "step",
+      "guard": "!mouse_device",
+      "actions": [
+        "frames++"
+      ],
+      "doc": "Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update.",
+      "src": "io_PollMouseInput.c:249"
+    },
+    {
+      "from": "mouse-events",
       "to": "mouse-events",
       "event": "step",
       "guard": "more_events",
@@ -243,6 +261,7 @@
       "from": "clamp",
       "to": "click-state",
       "event": "step",
+      "guard": "acquire_flags4",
       "calls": [
         "GetCursorPos",
         "ScreenToClient",
@@ -250,6 +269,16 @@
       ],
       "doc": "Absolute mode: the game cursor takes the clamped Windows cursor position.",
       "src": "io_PollMouseInput.c:370"
+    },
+    {
+      "from": "clamp",
+      "to": "click-state",
+      "event": "step",
+      "calls": [
+        "io_UpdateMouseClickState"
+      ],
+      "doc": "The Windows cursor is not followed: the cursor keeps the clamped DirectInput position.",
+      "src": "io_PollMouseInput.c:373"
     },
     {
       "from": "click-state",
@@ -277,9 +306,11 @@
       "to": "idle",
       "event": "immediate-poll",
       "calls": [
-        "io_FormatInputError"
+        "io_FormatInputError",
+        "ClientToScreen",
+        "SetCursorPos"
       ],
-      "doc": "Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events and writes cursor position and the left button held flag straight into the published state. No caller of it exists in the reconstructed sources.",
+      "doc": "Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. No caller of it exists in the reconstructed sources.",
       "src": "io_PollDirectInputMouse.c:49"
     }
   ],

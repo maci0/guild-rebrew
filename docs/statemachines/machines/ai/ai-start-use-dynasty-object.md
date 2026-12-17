@@ -12,7 +12,7 @@ Pick callback of computer player method 0x20: use an object that serves the fami
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x20 UseObject (Dynastie) (pick)](../../svg/ai/ai-start-use-dynasty-object.svg)
 
@@ -74,14 +74,14 @@ stateDiagram-v2
 | 2 | Selected (returns 0x20 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseDynastyObject.c:40` |
 | 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartUseDynastyObject.c:61` |
 | 4 | Top-level call? | automatic |  | Family situation | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` | `ai_StartUseDynastyObject.c:77` |
-| 5 | Family situation | automatic | `young_child` | Inventory usable? | There is a young child, so the three child objects are candidates. | `n = 3`<br>`object = 0x162` |  | `ai_StartUseDynastyObject.c:86` |
+| 5 | Family situation | automatic | `young_child` | Inventory usable? | There is a young child (or a fifth child, see young_child), so the three child objects are candidates for use on that child. | `n = 3`<br>`object = 0x162` |  | `ai_StartUseDynastyObject.c:86` |
 | 6 | Family situation | automatic | `!single` | Rejected (returns 0) | A married actor without a young child has no use for family objects. | returns `0` |  | `ai_StartUseDynastyObject.c:113` |
-| 7 | Family situation | automatic | `courting && !partner_ok` | Rejected (returns 0) | The courted person no longer exists. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartUseDynastyObject.c:97` |
-| 8 | Family situation | automatic | `courting` | Inventory usable? | The actor is courting someone (action 0x41), so the courting object is the candidate. | `n = 1`<br>`object = 0x167` |  | `ai_StartUseDynastyObject.c:99` |
-| 9 | Family situation | automatic |  | Inventory usable? | The actor is single and not courting, so the partner search object is the candidate. | `n = 1`<br>`object = 0x170` |  | `ai_StartUseDynastyObject.c:107` |
+| 7 | Family situation | automatic | `courting && !partner_ok` | Rejected (returns 0) | The first courtship action naming the actor points to a person that no longer exists; the search stops there. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartUseDynastyObject.c:97` |
+| 8 | Family situation | automatic | `courting` | Inventory usable? | The actor is courting someone (action 0x41), so the courting object is the candidate. | `n = 1`<br>`object = 0x167` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_StartUseDynastyObject.c:99` |
+| 9 | Family situation | automatic |  | Inventory usable? | The actor is single and not courting, so the partner search object is the candidate. | `n = 1`<br>`object = 0x170` | `he_StartHandlungSearch` `he_fn_Handlung` | `ai_StartUseDynastyObject.c:107` |
 | 10 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == n` | Rejected (returns 0) | No room for the object, or all candidates are blocked. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseDynastyObject.c:118` |
-| 11 | Inventory usable? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a candidate object | The actor owns none of the candidates and has a free slot. |  | `gm_RandomMod` | `ai_StartUseDynastyObject.c:128` |
-| 12 | Inventory usable? | automatic |  | switch (object id) | The actor owns a candidate and picks one at random. |  | `gm_RandomMod` | `ai_StartUseDynastyObject.c:155` |
+| 11 | Inventory usable? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a candidate object | The actor owns none of the candidates and has a free slot. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` | `ai_StartUseDynastyObject.c:128` |
+| 12 | Inventory usable? | automatic |  | switch (object id) | The actor owns a candidate and picks one at random. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` | `ai_StartUseDynastyObject.c:155` |
 | 13 | Delegate: buy a candidate object | automatic | `sub_ret != 0` | Selected (returns 0x20 or sub-method id) | A purchase method takes the request and is returned in place of 0x20. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseDynastyObject.c:139` |
 | 14 | Delegate: buy a candidate object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` |  | `ai_StartUseDynastyObject.c:142` |
 | 15 | switch (object id) | automatic | `object == 0x170` | Delegate: partner search | The partner search object has no target and is handed to a sub-method with request code 3. |  |  | `ai_StartUseDynastyObject.c:187` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `kind` | input | int | 0 |  | First argument (parent method id). Must be 0. |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `young_child` | input | bool | 0 |  | One of the five child records has profession_type below 0x28. |
+| `young_child` | input | bool | 0 |  | The child loop over the five child ids (+0x68..+0x78) stops at a record whose word +0xa is below 0x28. When no record stops it, the last lookup (fifth child, +0x78) is kept, so a resolvable fifth child also sets this, whatever its word +0xa. The kept record is the target of the child objects. |
 | `single` | input | bool | 1 |  | Partner id at +0x5c is -1. |
 | `courting` | input | bool | 0 |  | An active action 0x41 names the actor (+0xac). |
 | `partner_ok` | input | bool | 1 |  | The other party of that action resolves. |
@@ -122,5 +122,6 @@ stateDiagram-v2
 
 ## Notes
 
+- Because the second child loop keeps its last lookup when no child matches (lines 78..85), an actor whose fifth child id (+0x78) resolves always takes the child branch with that child as target, even when no child has word +0xa below 0x28.
 - The first loop at lines 71..76 tests the age word +0xa and its result is overwritten by the second loop.
 - Object names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8): 0x162 Spinning Top, 0x163 Stone Soldier, 0x164 Slate Board, 0x167 Poem, 0x170 Musk Scent, all of class 32. They match the targets the code assigns.

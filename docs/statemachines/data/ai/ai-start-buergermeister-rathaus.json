@@ -173,7 +173,7 @@
       "id": "c-target",
       "label": "Town hall found?",
       "kind": "choice",
-      "doc": "The town hall (Rathaus) is found through the favor filter."
+      "doc": "A random building of category 15 (mask 0x8000) that has an owner, is not flagged 1 at +0x5a and has a scene object is picked by ai_FindEntityInFavorRange; the method name says this is the town hall (Rathaus)."
     },
     {
       "id": "c-repair",
@@ -268,14 +268,16 @@
       ],
       "returns": "0",
       "src": "ai_StartBuergermeisterRathaus.c:68",
-      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+      "doc": "No owned category 15 building (filter kind 2, mask 0x8000) was found in the building records, or its id does not resolve, so the plan is dropped."
     },
     {
       "from": "c-target",
       "to": "c-repair",
       "calls": [
         "gm_QueryEntities",
-        "gm_SumQueryEntryValues"
+        "gm_SumQueryEntryValues",
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById"
       ],
       "src": "ai_StartBuergermeisterRathaus.c:75",
       "doc": "The town hall exists and its funds are read."
@@ -298,10 +300,12 @@
       "from": "c-repair",
       "to": "c-upgrade",
       "calls": [
-        "ai_FindMissingBuildingUpgrade"
+        "ai_FindMissingBuildingUpgrade",
+        "gm_RandomMod",
+        "ai_SelectBestMethod"
       ],
       "src": "ai_StartBuergermeisterRathaus.c:101",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "No repair is due, or the repair method refused it. The building is checked for a missing upgrade next."
     },
     {
       "from": "c-upgrade",
@@ -319,8 +323,11 @@
     {
       "from": "c-upgrade",
       "to": "c-extend",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "src": "ai_StartBuergermeisterRathaus.c:124",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next."
     },
     {
       "from": "c-extend",
@@ -328,7 +335,7 @@
       "guard": "flags_41",
       "returns": "0",
       "src": "ai_StartBuergermeisterRathaus.c:153",
-      "doc": "The building is under construction or otherwise blocked (flag bits 0x41)."
+      "doc": "The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged."
     },
     {
       "from": "c-extend",
@@ -367,6 +374,11 @@
       "actions": [
         "next_type = btype + 1",
         "ret = 0x31"
+      ],
+      "calls": [
+        "gm_GetCityStatsSummary",
+        "gm_RandomMod",
+        "gm_GetTypeProductValue"
       ],
       "returns": "0x31",
       "doc": "The mayor will have the town hall enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}.",

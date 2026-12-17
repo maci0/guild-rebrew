@@ -82,8 +82,7 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "put an item or a home in place (code 1)",
-        "2": "profession request (code 0)"
+        "1": "put an item or a home in place (code 1)"
       },
       "doc": "Request passed to ai_SelectBestMethod."
     },
@@ -224,13 +223,13 @@
       "to": "rejected",
       "guard": "phase != 0",
       "returns": "0",
-      "src": "0x00495a80",
+      "src": "0x00495ac8",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-home",
-      "src": "0x00495a80",
+      "src": "0x00495ad7",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -241,7 +240,7 @@
         "request_code = 1"
       ],
       "doc": "Without a home the actor sends an empty request with code 1 under parent id 4 (f 0.66), which lets a housing method answer.",
-      "src": "0x00495a80"
+      "src": "0x00495b22"
     },
     {
       "from": "c-home",
@@ -252,27 +251,29 @@
       ],
       "returns": "0",
       "doc": "The actor is already in training (action 0x60).",
-      "src": "0x00495a80"
+      "src": "0x00495b3e"
     },
     {
       "from": "c-home",
       "to": "c-preset",
       "guard": "req_type == 0xe",
       "calls": [
-        "gm_CheckPrivilege"
+        "gm_CheckPrivilege",
+        "he_StartHandlungSearch"
       ],
       "doc": "The incoming record already names a talent, so only that talent is priced.",
-      "src": "0x00495a80"
+      "src": "0x00495b57"
     },
     {
       "from": "c-home",
       "to": "c-talents",
       "calls": [
         "gm_GetCitySkillAverage",
-        "gm_CheckPrivilege"
+        "gm_CheckPrivilege",
+        "he_StartHandlungSearch"
       ],
       "doc": "All five talents are priced against the action points.",
-      "src": "0x00495a80"
+      "src": "0x00495c68"
     },
     {
       "from": "c-preset",
@@ -283,14 +284,14 @@
       ],
       "returns": "4",
       "doc": "The cost is written to the request (+0x10) and the method is accepted.",
-      "src": "0x00495a80"
+      "src": "0x00495c4e"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "returns": "0",
       "doc": "The talent is at its maximum or fails the cost test. In the native this test passes when the cost is at least the action points, the opposite of the test in the main loop; the reason is not established.",
-      "src": "0x00495a80"
+      "src": "0x00495c17"
     },
     {
       "from": "c-talents",
@@ -298,7 +299,7 @@
       "guard": "affordable == 0",
       "returns": "0",
       "doc": "The actor has too few action points for every talent, or all are at the maximum.",
-      "src": "0x00495a80"
+      "src": "0x00495de3"
     },
     {
       "from": "c-talents",
@@ -307,7 +308,7 @@
         "gm_RandomMod"
       ],
       "doc": "A random affordable talent is chosen, starting from a random index.",
-      "src": "0x00495a80"
+      "src": "0x00495df2"
     },
     {
       "from": "c-means",
@@ -315,7 +316,7 @@
       "guard": "kind3 && pick >= 2 && !flag_ok",
       "returns": "0",
       "doc": "A kind 3 entity lacks the flag for this talent. The meaning of the bits at +0x1e8 is not established.",
-      "src": "0x00495a80"
+      "src": "0x00495e35"
     },
     {
       "from": "c-means",
@@ -328,7 +329,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The training item is missing. The actor asks the method table to put it into the home: {type 2, item id, 1, f 0.44} and {type 4, home building id, 1}.",
-      "src": "0x00495a80"
+      "src": "0x00495ecd"
     },
     {
       "from": "c-means",
@@ -336,9 +337,12 @@
       "actions": [
         "ret = 4"
       ],
+      "calls": [
+        "gm_QueryEntities"
+      ],
       "returns": "4",
       "doc": "The character will train the chosen talent at home. out1 = {type 0xe, talent index, cost in points at +0x10}.",
-      "src": "0x00495a80"
+      "src": "0x00495f52"
     },
     {
       "from": "c-sub",
@@ -351,14 +355,17 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A method takes the request. Both request records are copied out and its id is returned.",
-      "src": "0x00495a80"
+      "src": "0x00495f21"
     },
     {
       "from": "c-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "doc": "No method takes the request.",
-      "src": "0x00495a80"
+      "src": "0x00495f21"
     }
   ],
   "notes": [

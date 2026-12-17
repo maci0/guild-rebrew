@@ -12,7 +12,7 @@ Pick callback of computer player method 0x27: use the powers of an office (Amt).
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 5 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x27 UseAmt (pick)](../../svg/ai/ai-start-use-amt.svg)
 
@@ -50,10 +50,10 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:18` |
 | 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:18` |
 | 2 | Selected (returns 0x27) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:18` |
-| 3 | Top-level call? | automatic | `a != 0 \|\| c != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartUseAmt.c:23` |
+| 3 | Top-level call? | automatic | `a != 0 \|\| c != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero parent method or request code), so the method is refused. | returns `0` |  | `ai_StartUseAmt.c:23-28` |
 | 4 | Top-level call? | automatic |  | Choose a privilege action | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseAmt.c:29` |
 | 5 | Choose a privilege action | automatic | `!action_ok` | Rejected (returns 0) | The actor holds no office action it can use now. | returns `0` | `ai_SelectPrivilegeAction` | `ai_StartUseAmt.c:33` |
-| 6 | Choose a privilege action | automatic |  | Selected (returns 0x27) | An office action and its target are stored for the run callback. | `ret = 0x27`<br>returns `0x27` |  | `ai_StartUseAmt.c:35` |
+| 6 | Choose a privilege action | automatic |  | Selected (returns 0x27) | An office action and its target are stored for the run callback. | `ret = 0x27`<br>returns `0x27` | `ai_SelectPrivilegeAction` | `ai_StartUseAmt.c:35` |
 
 ## Events
 

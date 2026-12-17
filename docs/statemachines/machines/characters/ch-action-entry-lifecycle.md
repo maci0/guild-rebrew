@@ -10,9 +10,9 @@ One of the 2000 entries of ch_ActionQueuePool. ch_InsertAction links an entry in
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 3 | 9 |  |
+| lifecycle | 3 (Component) | 3 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Action queue entry lifecycle](../../svg/characters/ch-action-entry-lifecycle.svg)
 
@@ -23,6 +23,7 @@ stateDiagram-v2
     state "Linked, handler has run" as s2
     [*] --> s0
     s0 --> s0: insert [!pool_free]
+    s0 --> s1: insert [beyond_map]
     s0 --> s0: insert [!args_valid]
     s0 --> s1: insert
     s1 --> s2: execute
@@ -46,14 +47,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Free pool entry | insert | `!pool_free` | Free pool entry | All pool entries are in use, so the new action is dropped and the game reports an error message. | `ret = 0` | `ReportClientMessage` | `character.c:152` |
-| 1 | Free pool entry | insert | `!args_valid` | Free pool entry | The fresh entry is linked first and removed again when the kind specific check fails. | `ret = 0` | `ch_RemoveQueueEntry` | `character.c:175` |
-| 2 | Free pool entry | insert |  | Linked, not run yet | A free pool entry is taken and linked into the character's queue as a new pending action. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 1` | `ch_GetFreeQueueEntry` `ch_ValidateActionLinks` | `character.c:156` |
-| 3 | Linked, not run yet | execute |  | Linked, handler has run | The action reaches the head of the queue and its handler runs for the first time. | `zustand++` |  | `character.c:269` |
-| 4 | Linked, handler has run | execute |  | Linked, handler has run | The handler runs again on a later frame because the action is not finished. | `zustand++` |  | `character.c:270` |
-| 5 | Linked, not run yet | cancel |  | Linked, not run yet | Only the head entry is flagged. All entries behind it are removed. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_RemoveQueueEntry` `ch_QueueStandUpAnimation` | `character.c:297` |
-| 6 | Linked, handler has run | cancel |  | Linked, handler has run | A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_RemoveQueueEntry` `ch_QueueStandUpAnimation` | `character.c:297` |
-| 7 | Linked, not run yet | remove |  | Free pool entry | A queued action is removed before it ever ran and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `character.c:109` |
-| 8 | Linked, handler has run | remove |  | Free pool entry | The running action finished or was removed and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `character.c:109` |
+| 1 | Free pool entry | insert | `beyond_map` | Linked, not run yet | A walk target outside the map removes the entry given as insert position instead of the new one. The new walk entry stays linked in the queue and will run, but the caller gets 0. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 0` | `ch_GetFreeQueueEntry` `ch_RemoveQueueEntry` | `character.c:198` |
+| 2 | Free pool entry | insert | `!args_valid` | Free pool entry | The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message. | `ret = 0` | `ReportClientMessage` `ch_RemoveQueueEntry` | `character.c:175` |
+| 3 | Free pool entry | insert |  | Linked, not run yet | A free pool entry is taken and linked into the character's queue as a new pending action. | `zustand = 0`<br>`cancel_requested = 0`<br>`ret = 1` | `ch_GetFreeQueueEntry` `ch_ValidateActionLinks` | `character.c:156` |
+| 4 | Linked, not run yet | execute |  | Linked, handler has run | The action reaches the head of the queue and its handler runs for the first time. | `zustand++` |  | `character.c:269` |
+| 5 | Linked, handler has run | execute |  | Linked, handler has run | The handler runs again on a later frame because the action is not finished. | `zustand++` |  | `character.c:270` |
+| 6 | Linked, not run yet | cancel |  | Linked, not run yet | Only the head entry is flagged. All entries behind it are removed. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_RemoveQueueEntry` `ch_QueueStandUpAnimation` | `character.c:297` |
+| 7 | Linked, handler has run | cancel |  | Linked, handler has run | A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued. | `cancel_requested = 1`<br>`standup_queued = sitting` | `ch_RemoveQueueEntry` `ch_QueueStandUpAnimation` | `character.c:297` |
+| 8 | Linked, not run yet | remove |  | Free pool entry | A queued action is removed before it ever ran and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `character.c:109` |
+| 9 | Linked, handler has run | remove |  | Free pool entry | The running action finished or was removed and the pool entry becomes free again. | `zustand = 0`<br>`cancel_requested = 0` |  | `character.c:109` |
 
 ## Events
 
@@ -70,6 +72,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `pool_free` | input | bool | 1 |  | ch_GetFreeQueueEntry found an unused entry among the 2000. |
 | `args_valid` | input | bool | 1 |  | Kind specific checks pass: kind 0x33 needs a consistent id and universe pair, kind 0x2d needs cell 0..256, universe 0..64 and an unlocked universe. |
+| `beyond_map` | input | bool | 0 |  | Kind 0x2d only: the owner's scene has a supermap (+0xb0) and the target column or row is larger than the universe's map size (+0xb4). |
 | `sitting` | input | bool | 0 |  | Owner flag 0x10. |
 | `zustand` | internal | int | 0 |  | Call counter of the entry (+0xc). 0 means the handler has not run yet. |
 | `cancel_requested` | internal | bool | 0 |  | Byte +0x190 of the entry. Handlers poll it. |
@@ -89,5 +92,6 @@ stateDiagram-v2
 
 ## Notes
 
+- ch_InsertAction returns 0 without taking an entry when the insert position is null (character.c:144). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.
 - ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (character.c:122).
 - For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (character.c:198).

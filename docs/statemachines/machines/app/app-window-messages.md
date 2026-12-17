@@ -12,7 +12,7 @@ The window procedure of the game window. It handles close, paint, background era
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 9 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Main window message dispatch (main_WindowProc)](../../svg/app/app-window-messages.svg)
 

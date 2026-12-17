@@ -117,7 +117,7 @@
         "gm_LookupEntityRecordById"
       ],
       "src": "ch_StartMovement.c:64",
-      "doc": "The person does not exist any more, so the order is dropped."
+      "doc": "The person's entity record has byte +8 cleared, so the order is dropped and nothing is sent. The meaning of that byte is not verified. A person without any record is not rejected here."
     },
     {
       "from": "*",
@@ -125,6 +125,7 @@
       "event": "request",
       "guard": "mode == 0 && target == -1",
       "calls": [
+        "gm_LookupEntityRecordById",
         "gm_SearchTable67"
       ],
       "src": "ch_StartMovement.c:66",
@@ -140,6 +141,7 @@
         "ret = 0"
       ],
       "calls": [
+        "gm_LookupEntityRecordById",
         "cm_EnqueueClientPacket"
       ],
       "src": "ch_StartMovement.c:88",
@@ -180,6 +182,7 @@
   ],
   "notes": [
     "Packet layout (0x99 bytes): type 0x35, who, key, target, mode, name[0x20], text[0x20].",
+    "The name is copied up to its terminator with no length limit (ch_StartMovement.c:53), so a name of 0x20 bytes or more runs past name[] into the following packet bytes.",
     "The server side handling of packet 0x35 is outside this slice."
   ]
 }

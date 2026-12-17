@@ -4,7 +4,7 @@ Generated from [`data/ai/ai-start-upgrade-zunft.json`](../../data/ai/ai-start-up
 
 [Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md) / [AI decision: choose and run one method](ai-decision-cycle.md)
 
-Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay first; when they fall short the master donates from his treasury above a reserve of 80000.
+Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is the other way round: the purchase is delegated when the price reaches the fund value, and the master donates when the price is below it.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-start-upgrade-zunft)
 
@@ -12,7 +12,7 @@ Pick callback of computer player method 0x39: a guild master looks after the gui
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 23 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x39 Upgrade Zunft (pick)](../../svg/ai/ai-start-upgrade-zunft.svg)
 
@@ -85,7 +85,7 @@ stateDiagram-v2
 | 11 | Missing furnishing? | automatic | `item_price < funds` | Donate for repair or furnishing? | The code donates when the item price is below the fund value (comparison t >= price at line 150 fails). This is the branch as matched; the intent looks inverted. | `need = item_price` | `gm_GetSeasonPrice` | `ai_StartUpgradeZunft.c:158` |
 | 12 | Missing furnishing? | automatic | `sub_ret != 0` | Selected (returns 0x39 or sub-method id) | A purchase method takes the request for the missing furnishing. | `action = 2`<br>`ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUpgradeZunft.c:150` |
 | 13 | Missing furnishing? | automatic |  | Rejected (returns 0) | No method can buy the furnishing now. | returns `0` |  | `ai_StartUpgradeZunft.c:152` |
-| 14 | Enlarge the guild house? | automatic | `flags_45` | Rejected (returns 0) | The building is burning, under construction or otherwise blocked. | returns `0` |  | `ai_StartUpgradeZunft.c:163` |
+| 14 | Enlarge the guild house? | automatic | `flags_45` | Rejected (returns 0) | A bit of mask 0x45 is set in the building's state flags at +0x5a (meaning of these bits not established). | returns `0` |  | `ai_StartUpgradeZunft.c:163` |
 | 15 | Enlarge the guild house? | automatic | `at_max_level` | Rejected (returns 0) | The guild house is already at its largest size. | returns `0` |  | `ai_StartUpgradeZunft.c:166` |
 | 16 | Enlarge the guild house? | automatic | `extend_price < funds` | Selected (returns 0x39 or sub-method id) | The guild fund covers the extension, so it is ordered. | `action = 3`<br>`ret = 0x39`<br>returns `0x39` | `gm_GetTypeProductValue` | `ai_StartUpgradeZunft.c:171` |
 | 17 | Enlarge the guild house? | automatic | `treasury < 80000` | Rejected (returns 0) | The master keeps a personal reserve of 80000 and will not donate below it. | returns `0` | `gm_GetSeasonTreasury` | `ai_StartUpgradeZunft.c:182` |
@@ -135,5 +135,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD status is NEAR_MATCHING; GOLDTL and GOLDDETL match the C body used here.
-- The range test at line 66 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.
+- The range test at line 65 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.
 - On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag).

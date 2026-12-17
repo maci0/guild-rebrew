@@ -10,9 +10,9 @@ One decision turn of a computer-run entity. It hires a Meister (workshop manager
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| sequence | 3 (Component) | 8 | 13 | `entity+0x132 (current_method)` |
+| sequence | 3 (Component) | 8 | 14 | `entity+0x132 (saved_method)` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI entity decision turn](../../svg/ai/ai-entity-turn.svg)
 
@@ -36,7 +36,8 @@ stateDiagram-v2
     s4 --> s0: [health ≤ 0]
     s4 --> s5
     s5 --> s6
-    s6 --> s0: [busy != 0 || picked == 0]
+    s6 --> s0: [busy != 0]
+    s6 --> s0: [picked == 0]
     s6 --> s7
     s7 --> s0: [method_changed || repeatable]
     s7 --> s0
@@ -48,8 +49,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not this entity's turn |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Is this entity ours to run? |  | choice | Only computer-run kinds take turns. In multiplayer each machine runs only the entities whose id falls on its shard. |  |
-| Flags 0x3000 clear? |  | choice | Entities with either bit set at +0x1cc take no decisions (the bits' names are not established; the scheduler also uses them for the money correction). |  |
-| Hire missing Meisters |  | choice | All 0x100 building records are scanned for workshops of the entity that have no Meister or acting Meister among the entities. |  |
+| Flags 0x3000 clear? |  | choice | Entities with either bit set at +0x1cc take no decisions (the bits' names are not established; the scheduler also uses them to select entities for the wound healing step on +0x24). |  |
+| Hire missing Meisters |  | choice | All 0x100 building records are scanned for workshops of the entity that no entity of kind 1 or 2 is linked to through its +0x16c pointer; the hiring log text calls the missing person the Meister. |  |
 | Alive? |  | choice | A dead entity (health 0) manages its workshops no further and takes no action. |  |
 | Update feud target |  | choice | The entity reviews whom it is feuding with. The result is published in g_6f0468 (ai_FeudTargetEntity) for the pick callbacks of this turn. | [Computer character feud (Fehde) life cycle](ai-entity-feud.md) |
 | Select a method |  | choice | Unless the entity is busy, every registered method is scored and its pick callback asked. The best one and its request records are stored on the entity. |  |
@@ -68,10 +69,11 @@ stateDiagram-v2
 | 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test. |  |  | `ai_UpdateEntityTurn.c:105` |
 | 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_UpdateEntityFeud` | `ai_UpdateEntityTurn.c:107` |
 | 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn.c:108` |
-| 9 | Select a method | automatic | `busy != 0 \|\| picked == 0` | Not this entity's turn | The entity is busy with something, or no method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:110` |
-| 10 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:111` |
-| 11 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn.c:113` |
-| 12 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:116` |
+| 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:110` |
+| 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:110` |
+| 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:111` |
+| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn.c:113` |
+| 13 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:116` |
 
 ## Events
 
@@ -104,7 +106,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Computer character feud (Fehde) life cycle](ai-entity-feud.md): Once per turn a computer character checks its feud (Fehde). Without one it may declare a feud on the character it likes least. A declared feud first builds up for a few turns, then is active (the routine returns the enemy so the turn can pick hostile methods), and ends after a cool-down or when either side stops qualifying.
+- [Computer character feud (Fehde) life cycle](ai-entity-feud.md): Once per turn a computer character checks its feud (Fehde). Without one it may declare a feud on the character it likes least. A declared feud first builds up for a few turns, then is active (the routine returns the enemy so the turn can pick hostile methods) until the method runs of the turn raise its counter to its length, and ends after a cool-down or when either side stops qualifying.
 
 ## Notes
 

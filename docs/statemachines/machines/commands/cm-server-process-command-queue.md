@@ -12,7 +12,7 @@ The server walks the incoming queue of each of its 8 connection slots. A packet 
 | --- | --- | ---: | ---: | --- |
 | sequence | 2 (Feature) | 10 | 20 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Server command queue processing](../../svg/commands/cm-server-process-command-queue.svg)
 
@@ -107,8 +107,7 @@ stateDiagram-v2
 | `sub` | input | int | 0 | 0..255 | Packet byte +0x10 (sub type of command 0x20). |
 | `in_group` | input | bool | 0 |  | A type 5 packet is held. |
 | `handler_ret` | input | int | 0 |  | Return value of the handler. 0 means success. |
-| `sender_active` | input | bool | 1 |  | Bit 1 of the sender's connection flags. |
-| `multisync` | input | bool | 0 |  | The sender's flag 0x40 is already set when a sync arrives. |
+| `sender_active` | input | bool | 1 |  | Mask 1 of the sender's connection flags: the slot is connected and active. |
 | `sent_sender` | output | bool | 0 |  | A packet went back to the sender. |
 | `sent_others` | output | bool | 0 |  | The packet was relayed to the other clients. |
 | `out_type` | output | int | 0 |  | Type byte of the packet sent back. |
@@ -128,5 +127,4 @@ stateDiagram-v2
 - Unlike the client walker, the server does not test fragment chains here.
 - The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.
 - held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.
-- A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1717). The model folds it into put_ok.
-- SERVERDE indexes the per slot queue tables by slot number (server.c:1638).
+- A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1717). The model does not show these -1 returns.

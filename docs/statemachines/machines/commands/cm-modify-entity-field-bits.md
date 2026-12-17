@@ -12,7 +12,7 @@ Command 0x19 clears one mask and sets another in a field of 1, 2 or 4 bytes. Its
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 3 (Component) | 9 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![CHANGE_BITS check and apply](../../svg/commands/cm-modify-entity-field-bits.svg)
 

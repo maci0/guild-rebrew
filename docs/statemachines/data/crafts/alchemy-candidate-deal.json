@@ -106,7 +106,7 @@
     {
       "id": "load",
       "label": "ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0)",
-      "doc": "A saved game is loaded and the drawn candidates are reset."
+      "doc": "A saved game is loaded: the three draw slots, the name cursors, the list position and the seed are read from the save, then the list is shuffled again with the saved seed."
     }
   ],
   "initial": "none",
@@ -119,7 +119,7 @@
     {
       "id": "offer",
       "label": "Candidates on offer",
-      "doc": "Up to three candidates are shown, each at a pseudo random position on a 25 by 25 grid."
+      "doc": "Up to three candidates are offered. Each has a first name and a last name, picked as indexes 0 to 24 into two name tables of 25 text entries (screen_y and screen_x of the draw slot, shown by d2_RunAlchemyDialog and in text 0x4044)."
     },
     {
       "id": "reshuffle",
@@ -157,7 +157,7 @@
         "draw_idx += 3",
         "offered = 3"
       ],
-      "doc": "Three new candidates replace the old offer. Each gets the next screen position from the two cursors, which advance by fixed steps modulo 25.",
+      "doc": "Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25.",
       "src": "ahm_DealPlayerPrototypes.c:22"
     },
     {
@@ -173,7 +173,7 @@
         "ahm_ShufflePlayerPrototypes",
         "gm_RandomMod"
       ],
-      "doc": "A new seed is taken from the system clock, the list is shuffled again and the position cursors and their steps are drawn anew.",
+      "doc": "A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew.",
       "src": "ahm_alchemy_recipe_state.c:39"
     },
     {
@@ -189,7 +189,7 @@
         "ahm_ClearDrawSlot",
         "cm_RequestMoveCredits"
       ],
-      "doc": "The player hires a candidate. The hire command is sent with the candidate's essences, recipe and position, and the candidate disappears from the offer.",
+      "doc": "The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer.",
       "src": "ahm_ClearDrawSlot.c:10"
     },
     {

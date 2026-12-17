@@ -12,7 +12,7 @@ Lets a caller queue several commands and wait for all of them. cm_BeginCommandSy
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 5 | 10 | `cm_CommandSyncStart, cm_CommandSyncEnd` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Batch completion window](../../svg/commands/cm-command-sync-window.svg)
 
@@ -92,3 +92,5 @@ stateDiagram-v2
 
 - The scan returns 0 at the first pending slot it meets, so a failed slot before a pending one is not reported until everything has finished.
 - Replies can also arrive while the window is still open. The simulator only counts them after the seal.
+- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily.c:100, cut_SetupBattleArena.c:331) only wait for a nonzero result and do not test for -1.
+- cm_BeginCommandSync can be called again at any time and simply moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.

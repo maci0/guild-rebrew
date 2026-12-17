@@ -269,7 +269,7 @@
         "sb_StopVoice",
         "m_FreeTracked"
       ],
-      "doc": "The last user lets go: the bank leaves the list, every voice still playing one of its samples is stopped at once and detached, all loaded sound data and the record are freed and MemUsed drops.",
+      "doc": "The last user lets go: the bank leaves the list, every voice attached to one of its loaded samples, playing or not, is ended with sb_StopVoice(voice, 0) and detached, all loaded sound data and the record are freed and MemUsed drops.",
       "src": "sb_FindVoiceBySample.c:174"
     },
     {
@@ -340,7 +340,7 @@
   "notes": [
     "The model follows one bank. sb_FindOldestUnusedSample picks the loaded sample with the lowest last_play_tick across all banks, so an eviction may hit another bank than the one being loaded.",
     "sb_FindOldestUnusedSample tests (voice->playback_flags | 0x10) != 0 (sb_FindVoiceBySample.c:97), which is always true: as soon as any voice points at the chosen sample the search gives up and returns 0, and the following voice->sample = 0 (line 101) is never reached. It does not try the next oldest sample. The C is RELOC in all three editions, so the native code does the same.",
-    "sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:181 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory.",
+    "sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:181 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_EnsureSampleMemory becomes the return value although the data was loaded (line 229), so sb_StartVoice fails and that first play is silent; the next start finds the data in memory.",
     "sb_FindBankByPath matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.",
     "sb_ReleaseSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.",
     "GOLD keeps the loader as sb_LoadSampleBankFromFile (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40."

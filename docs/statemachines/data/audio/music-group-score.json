@@ -128,7 +128,7 @@
       "actions": [
         "score -= owned ? 0x1e : 0x14"
       ],
-      "doc": "The outdoor group always loses 0x1e here.",
+      "doc": "A building's music is about to start, so the current group is no longer current and gives back its start points: 30 when the player owns one of its ids, 20 otherwise. The outdoor group (first id 0x2694) always loses 30.",
       "src": "msx_StartLocationTrack.c:59"
     },
     {
@@ -161,6 +161,6 @@
   ],
   "notes": [
     "msx_FindActiveGroup returns the first group whose active byte is nonzero, so at most one group is treated as active.",
-    "A group started while it is already active gets the start bonus again."
+    "msx_StartLocationTrack and msx_SelectOutdoorTrack first deactivate the active group and subtract its points, even when it is the group about to start, so restarting the current group leaves its score unchanged unless ownership changed in between."
   ]
 }

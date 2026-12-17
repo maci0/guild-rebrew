@@ -96,9 +96,6 @@
       "from": "closed",
       "to": "sampling",
       "event": "open",
-      "actions": [
-        "frames = 0"
-      ],
       "calls": [
         "tb_OpenFunction"
       ],

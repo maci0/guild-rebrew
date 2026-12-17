@@ -12,7 +12,7 @@ The game offers three alchemist candidates at a time in ahm_DrawSlots. They are 
 | --- | --- | ---: | ---: | --- |
 | fsm | 3 (Component) | 3 | 9 | `ahm_PlayerPrototypeDrawIdx, ahm_DrawSlots[i].is_active` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Alchemist candidate draw](../../svg/crafts/alchemy-candidate-deal.svg)
 
@@ -39,7 +39,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | No candidates |  | initial | No candidate is on offer, either before the first turn or because the alchemy data has no prototypes. |  |
-| Candidates on offer |  | normal | Up to three candidates are shown, each at a pseudo random position on a 25 by 25 grid. |  |
+| Candidates on offer |  | normal | Up to three candidates are offered. Each has a first name and a last name, picked as indexes 0 to 24 into two name tables of 25 text entries (screen_y and screen_x of the draw slot, shown by d2_RunAlchemyDialog and in text 0x4044). |  |
 | List used up |  | choice | The deal reached the end of the shuffled list. |  |
 
 ## Transitions
@@ -48,9 +48,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | turn | `count == 0` | No candidates | Without candidate prototypes nothing is dealt. |  |  | `ahm_DealPlayerPrototypes.c:17` |
 | 1 | any state | turn | `draw_idx + 3 >= count` | List used up | Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes.c:21` |
-| 2 | any state | turn |  | Candidates on offer | Three new candidates replace the old offer. Each gets the next screen position from the two cursors, which advance by fixed steps modulo 25. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes.c:22` |
-| 3 | List used up | automatic |  | Candidates on offer | A new seed is taken from the system clock, the list is shuffled again and the position cursors and their steps are drawn anew. | `draw_idx = 0`<br>`reseeds++` | `timeGetTime` `srand` `ahm_ShufflePlayerPrototypes` `gm_RandomMod` | `ahm_alchemy_recipe_state.c:39` |
-| 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and position, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot.c:10` |
+| 2 | any state | turn |  | Candidates on offer | Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes.c:22` |
+| 3 | List used up | automatic |  | Candidates on offer | A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew. | `draw_idx = 0`<br>`reseeds++` | `timeGetTime` `srand` `ahm_ShufflePlayerPrototypes` `gm_RandomMod` | `ahm_alchemy_recipe_state.c:39` |
+| 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot.c:10` |
 | 5 | Candidates on offer | hire | `recipe_known && order_ok` | No candidates | The last candidate on offer is hired. | `offered = 0` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot.c:10` |
 | 6 | Candidates on offer | hire |  | Candidates on offer | The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays. |  |  | `ahm_DispatchAlchemistCommand.c:30` |
 | 7 | No candidates | load |  | No candidates | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_alchemy_recipe_state.c:32` |
@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `turn` | gm_BeginPlayerTurn -> ahm_DealPlayerPrototypes() | A player turn begins and new candidates are dealt. |
 | `hire` | d2_DispatchAlchemyOrder -> ahm_DispatchAlchemistCommand | The player hires the candidate shown in one draw slot. |
-| `load` | ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0) | A saved game is loaded and the drawn candidates are reset. |
+| `load` | ls_LoadAlchemyDrawSlots -> ahm_ResetAlchemyState(0) | A saved game is loaded: the three draw slots, the name cursors, the list position and the seed are read from the save, then the list is shuffled again with the saved seed. |
 
 ## Variables
 

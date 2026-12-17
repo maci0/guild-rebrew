@@ -148,7 +148,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Meister grave care trigger (Grabpflege)](ai-meister-grabpflege-latch.md): Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a graveyard starts grave care (Grabpflege, action 0x8d) once. Bit 0x800 at entity+0x1b4 latches the hour so the order is sent only once per trigger hour.
+- [Meister grave care trigger (Grabpflege)](ai-meister-grabpflege-latch.md): Three times a day (hours 7, 12 and 18) every Meister (workshop manager) that ai_PlanMasterProduction reaches tries once to start grave care (Grabpflege, action 0x8d) in his building; only a building with object 0x1f8 and a grave slot below the threshold gets one. Mask 0x800 at entity+0x1b4 latches the hour so the attempt runs only once per trigger hour.
 - [Product reset latch at hours 8 and 13](ai-plan-master-hour-latch.md): Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared and the remembered product is kept as long as it can be produced.
 
 ## Notes

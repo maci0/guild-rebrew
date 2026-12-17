@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 2 of the byte at entity+0x1e8 (needed by kind 3 entities)."
+      "doc": "Mask 2 of the byte at entity+0x1e8 (needed by kind 3 entities)."
     },
     {
       "name": "has_0x14",
@@ -161,7 +161,7 @@
       "id": "c-home",
       "label": "Residence and object 0x14?",
       "kind": "choice",
-      "doc": "Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 2 instead."
+      "doc": "Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 at +0x1e8 instead."
     },
     {
       "id": "c-sub",
@@ -185,7 +185,7 @@
       "id": "c-target",
       "label": "Target building?",
       "kind": "choice",
-      "doc": "The victim's building comes from the feud target or from a disliked owner, and no sabotage may already run against that owner."
+      "doc": "The victim's building is a building of the feud target or, failing that, a building of another owner the actor likes little (favor at most 19..50). The actor must have no action 0x88 running against that owner (0x88 lies beyond the he_ActionNames table, so it has no name)."
     },
     {
       "id": "c-cost",
@@ -266,7 +266,7 @@
       "guard": "kind3 && !flag_2",
       "returns": "0",
       "src": "ai_StartSabotieren.c:90",
-      "doc": "A kind 3 entity without flag bit 2 cannot sabotage."
+      "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot sabotage."
     },
     {
       "from": "c-home",

@@ -12,7 +12,7 @@ ch_CreateCharacterAtSceneObject spawns a character at a named scene object, turn
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 4 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Create character at scene object](../../svg/characters/ch-create-at-scene-object.svg)
 
@@ -24,7 +24,7 @@ stateDiagram-v2
     s0 --> s0: create [!object_found]
     s0 --> s0: create [!create_ok]
     s0 --> s1: create
-    s1 --> s1: create
+    s1 --> s1: create [object_found && create_ok]
 ```
 
 ## States
@@ -40,8 +40,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No character | create | `!object_found` | No character | The scene has no marker of that name, so no character is created. |  |  | `ch_CreateCharacterAtSceneObject.c:51` |
 | 1 | No character | create | `!create_ok` | No character | The marker exists but the character could not be created. |  | `d3_TransformPoint` `ch_CreateAtPosition` | `ch_CreateCharacterAtSceneObject.c:55` |
-| 2 | No character | create |  | Character created and placed | Preloads bewegung/gehen, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1. | `walker_class = 4`<br>`active = 1` | `d3_SetObjectRotation` `ch_PlaceOnGround` `d3_InvalidateSubTreeFlags` `ch_PreloadCharacterMotions` `RegisterStatusText` | `ch_CreateCharacterAtSceneObject.c:64` |
-| 3 | Character created and placed | create |  | Character created and placed | Each call creates another character. | `walker_class = 4`<br>`active = 1` |  | `ch_CreateCharacterAtSceneObject.c:54` |
+| 2 | No character | create |  | Character created and placed | The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1. | `walker_class = 4`<br>`active = 1` | `d3_FindSceneObject` `d3_TransformPoint` `ch_CreateAtPosition` `d3_TransformDirection` `d3_SignedPlanarAngle` `d3_SetObjectRotation` `ch_PlaceOnGround` `d3_InvalidateSubTreeFlags` `ch_PreloadCharacterMotions` `RegisterStatusText` | `ch_CreateCharacterAtSceneObject.c:64` |
+| 3 | Character created and placed | create | `object_found && create_ok` | Character created and placed | Each successful call creates another character. | `walker_class = 4`<br>`active = 1` |  | `ch_CreateCharacterAtSceneObject.c:54` |
 
 ## Events
 

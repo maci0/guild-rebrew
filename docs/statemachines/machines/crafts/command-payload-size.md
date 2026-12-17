@@ -12,7 +12,7 @@ ahm_GetCommandPayloadSize returns the length in bytes of a command packet from i
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 6 | 98 | `*cmd_payload` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Command packet length by command id](../../svg/crafts/command-payload-size.svg)
 
@@ -166,7 +166,7 @@ stateDiagram-v2
 | 21 | switch (command id) | automatic | `opcode == 0x1d` | Length known | Command 0x1d is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x5f (95) bytes long. | `bytes = 0x5f` |  | `ahm_GetCommandPayloadSize.c:111` |
 | 22 | switch (command id) | automatic | `opcode == 0x1e` | Length known | Command 0x1e is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1e (30) bytes long. | `bytes = 0x1e` |  | `ahm_GetCommandPayloadSize.c:80` |
 | 23 | switch (command id) | automatic | `opcode == 0x20 && sub == 0xe` | Length known | Command 0x20 is cmdt_SYS_MESSAGE (inferred name: system message). With sub type 0xe at byte 0x10 the packet is only the 0x11 byte header. | `bytes = 0x11` |  | `ahm_GetCommandPayloadSize.c:113` |
-| 24 | switch (command id) | automatic | `opcode == 0x20` | Length known | Command 0x20 with any other sub type carries a 0x7c byte body after the header, 0x8d bytes in all (probably the message text). | `bytes = 0x8d` |  | `ahm_GetCommandPayloadSize.c:113` |
+| 24 | switch (command id) | automatic | `opcode == 0x20` | Length known | Command 0x20 with any other sub type carries a 0x7c byte body after the header, 0x8d bytes in all (cm_RequestSysMessage copies 0x7c bytes of sub type data there). | `bytes = 0x8d` |  | `ahm_GetCommandPayloadSize.c:113` |
 | 25 | switch (command id) | automatic | `opcode == 0x21` | Length known | Command 0x21 is cmdt_KILL_SPIELER (inferred name: remove a player character). Its packet is always 0x18 (24) bytes long. | `bytes = 0x18` |  | `ahm_GetCommandPayloadSize.c:119` |
 | 26 | switch (command id) | automatic | `opcode == 0x22` | Length known | Command 0x22 is cmdt_ADD_STRAFTAT (inferred name: record a crime (Straftat)). Its packet is always 0x3d (61) bytes long. | `bytes = 0x3d` |  | `ahm_GetCommandPayloadSize.c:115` |
 | 27 | switch (command id) | automatic | `opcode == 0x23` | Length known | Command 0x23 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x18 (24) bytes long. | `bytes = 0x18` |  | `ahm_GetCommandPayloadSize.c:121` |
@@ -216,14 +216,14 @@ stateDiagram-v2
 | 71 | switch (command id) | automatic | `opcode == 0x50` | Length known | Command 0x50 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x44 (68) bytes long. | `bytes = 0x44` |  | `ahm_GetCommandPayloadSize.c:193` |
 | 72 | switch (command id) | automatic | `opcode == 0x51` | Length known | Command 0x51 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x44 (68) bytes long. | `bytes = 0x44` |  | `ahm_GetCommandPayloadSize.c:195` |
 | 73 | switch (command id) | automatic | `opcode == 0x52` | Length known | Command 0x52 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x1c (28) bytes long. | `bytes = 0x1c` |  | `ahm_GetCommandPayloadSize.c:30` |
-| 74 | switch (command id) | automatic | `opcode == 0x53` | Length known | Command 0x53 is cmdt_ELECTION_OR_TRADE (inferred name: election or trade action). Its packet is always 0x24 (36) bytes long. | `bytes = 0x24` |  | `ahm_GetCommandPayloadSize.c:109` |
+| 74 | switch (command id) | automatic | `opcode == 0x53` | Length known | Command 0x53 is cmdt_ELECTION_OR_TRADE (inferred name; it clears or buys from the evidence offer of a Dunkle Ecke, see cm-election-or-trade). Its packet is always 0x24 (36) bytes long. | `bytes = 0x24` |  | `ahm_GetCommandPayloadSize.c:109` |
 | 75 | switch (command id) | automatic | `opcode == 0x54` | Length known | Command 0x54 is cmdt_JOIN_LEAVE_ELECTION (inferred name: join or leave an election). Its packet is always 0x1c (28) bytes long. | `bytes = 0x1c` |  | `ahm_GetCommandPayloadSize.c:32` |
 | 76 | switch (command id) | automatic | `opcode == 0x55` | Length known | Command 0x55 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x61 (97) bytes long. | `bytes = 0x61` |  | `ahm_GetCommandPayloadSize.c:197` |
 | 77 | switch (command id) | automatic | `opcode == 0x56` | Length known | Command 0x56 is cmdt_COND_WRITE2 (inferred name: conditional write). Its packet is always 0x38 (56) bytes long. | `bytes = 0x38` |  | `ahm_GetCommandPayloadSize.c:199` |
 | 78 | switch (command id) | automatic | `opcode == 0x57` | Length known | Command 0x57 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long. | `bytes = 0x14` |  | `ahm_GetCommandPayloadSize.c:58` |
 | 79 | switch (command id) | automatic | `opcode == 0x58` | Length known | Command 0x58 is an unnamed command whose purpose is not known from command_ids.h. Its packet is always 0x14 (20) bytes long. | `bytes = 0x14` |  | `ahm_GetCommandPayloadSize.c:60` |
 | 80 | switch (command id) | automatic | `opcode == 0x5a` | Length known | Command 0x5a is cmdt_MODIFY_HEALTH (inferred name; it changes the action points at +0x194, not the health). Its packet is always 0x18 (24) bytes long. | `bytes = 0x18` |  | `ahm_GetCommandPayloadSize.c:139` |
-| 81 | switch (command id) | automatic | `opcode == 0x5b` | Length known | Command 0x5b is cmdt_MODIFY_STAMINA (inferred name: change stamina). Its packet is always 0x1c (28) bytes long. | `bytes = 0x1c` |  | `ahm_GetCommandPayloadSize.c:34` |
+| 81 | switch (command id) | automatic | `opcode == 0x5b` | Length known | Command 0x5b is cmdt_MODIFY_STAMINA (inferred name; it changes the byte +0x1b1 that counts the terms a character is blocked, see cm-health-clamp). Its packet is always 0x1c (28) bytes long. | `bytes = 0x1c` |  | `ahm_GetCommandPayloadSize.c:34` |
 | 82 | switch (command id) | automatic | `opcode == 0x5c` | Length known | Command 0x5c is cmdt_SIM_COMMAND (inferred name: simulation command). Its packet is always 0x1a (26) bytes long. | `bytes = 0x1a` |  | `ahm_GetCommandPayloadSize.c:201` |
 | 83 | switch (command id) | automatic | `opcode == 0x5d` | Length known | Command 0x5d is cmdt_MODIFY_STAT (inferred name: change a stat). Its packet is always 0x1c (28) bytes long. | `bytes = 0x1c` |  | `ahm_GetCommandPayloadSize.c:36` |
 | 84 | switch (command id) | automatic | `opcode == 0x5e` | Length known | Command 0x5e is cmdt_ALLOC_WAR_EVENT (inferred name: create a war event). Its packet is always 0x34 (52) bytes long. | `bytes = 0x34` |  | `ahm_GetCommandPayloadSize.c:167` |

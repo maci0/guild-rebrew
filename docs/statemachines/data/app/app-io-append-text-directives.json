@@ -5,7 +5,7 @@
   "parent": "app-overview",
   "subsystem": "app",
   "kind": "dispatcher",
-  "summary": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window. It knows the same directives plus four that act on the window: W, X, l or t, and m.",
+  "summary": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window when a parameter directive or X asks for it. It knows the same directives plus four that act on the window: W, X, l or t, and m.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
@@ -131,9 +131,9 @@
     },
     {
       "id": "grouped-int",
-      "label": "Number with thousands dots",
+      "label": "Integer 'I'",
       "value": "'I'",
-      "doc": "Inserts an integer argument with a dot after every three digits, as money amounts are shown."
+      "doc": "Inserts an integer argument without thousands dots, zero padded to the width given by a digit before I."
     },
     {
       "id": "name",
@@ -145,7 +145,7 @@
       "id": "string",
       "label": "Text or noun",
       "value": "'S'/'s'",
-      "doc": "Inserts a text argument (text number or string). For a noun with variants the digit picks the grammatical form, s uses the short variant list unless a number that is 0 or above 1 was printed before, and a pending article is put in front."
+      "doc": "Inserts a text argument (text number or string). For a noun with variants the digit picks the grammatical form, s uses the short variant list unless a number that is 0 or above 1 was printed before, and a pending article is put in front. Written with a dollar sign ($S or $s) the directive is replaced by ten spaces instead."
     },
     {
       "id": "money",
@@ -181,7 +181,7 @@
       "id": "lower-b",
       "label": "Article case 3",
       "value": "'b'",
-      "doc": "Asks for an article of table B before the next noun."
+      "doc": "Asks for an article of table B before the next noun. Only honoured when written with a percent sign."
     },
     {
       "id": "lower-e",
@@ -199,7 +199,7 @@
       "id": "int",
       "label": "Integer",
       "value": "'i'",
-      "doc": "Inserts an integer argument, zero padded to the given width if a digit precedes it. A value of 0 or above 1 switches following s nouns to the plural. The two-letter codes ii, ic, ib, ia and in are render directives and are skipped."
+      "doc": "Inserts an integer argument with a dot after every three digits; with a digit before i the number is zero padded to that width first. A value of 0 or above 1 switches following s nouns to the plural. The two-letter codes ii, ic and ib store their argument in the window's parameter list, ia, in and it store -1, 2 or 5 there depending on whether the window type is 0x53 or 0x55; more than 0x40 parameters before a redraw report 'io_Text(): too many icons before redraw!'."
     },
     {
       "id": "param",
@@ -211,7 +211,7 @@
       "id": "menu",
       "label": "Render directive m",
       "value": "'m'",
-      "doc": "mt uses up two arguments and mb none; both are kept in the text for the renderer."
+      "doc": "mt stores its two arguments in the window's parameter list, mb and any other letter after m store -1 there; the letters stay in the text for the renderer."
     },
     {
       "id": "random",
@@ -286,6 +286,9 @@
       "event": "directive",
       "guard": "ch == 0x43",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "d2_ClearWindowChildren"
+      ],
       "src": "0x005192fd"
     },
     {
@@ -301,6 +304,10 @@
       "event": "directive",
       "guard": "ch == 0x44",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "gm_PackGameTime",
+        "gm_GetSeasonFromDate"
+      ],
       "src": "0x0051a86d"
     },
     {
@@ -346,6 +353,10 @@
       "event": "directive",
       "guard": "ch == 0x47",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "io_SelectDelimitedString",
+        "main_GetLanguage"
+      ],
       "src": "0x0051a930"
     },
     {
@@ -376,6 +387,9 @@
       "event": "directive",
       "guard": "ch == 0x4e",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "gm_FormatEntityTitleAndName"
+      ],
       "src": "0x0051a54a"
     },
     {
@@ -391,6 +405,11 @@
       "event": "directive",
       "guard": "ch == 0x53 || ch == 0x73",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "io_SelectDelimitedString",
+        "io_CopyTrailingDigits",
+        "main_GetLanguage"
+      ],
       "src": "0x00519335"
     },
     {
@@ -406,6 +425,9 @@
       "event": "directive",
       "guard": "ch == 0x54",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "d2_FormatCurrencyString"
+      ],
       "src": "0x0051985e"
     },
     {
@@ -436,6 +458,9 @@
       "event": "directive",
       "guard": "ch == 0x57",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "d2_SetForm"
+      ],
       "src": "0x0051a27d"
     },
     {
@@ -526,6 +551,9 @@
       "event": "directive",
       "guard": "ch == 0x69",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "ReportClientMessage"
+      ],
       "src": "0x005199cb"
     },
     {
@@ -571,6 +599,10 @@
       "event": "directive",
       "guard": "ch == 0x72",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "ReportClientMessage",
+        "gm_RandomMod"
+      ],
       "src": "0x0051a705"
     },
     {
@@ -616,6 +648,9 @@
       "event": "directive",
       "guard": "ch == 0x77",
       "doc": "The letter after the marker and optional digit selects this handler through the jump table.",
+      "calls": [
+        "io_SelectDelimitedString"
+      ],
       "src": "0x0051990c"
     },
     {
@@ -644,6 +679,11 @@
       "to": "finished",
       "event": "end-of-text",
       "doc": "The whole text has been expanded; no characters are left.",
+      "calls": [
+        "d2_DrawWindow",
+        "d2_RenderFormToTextures",
+        "d2_RenderAndPresentFrame"
+      ],
       "src": "0x0051acd1"
     }
   ],
@@ -651,8 +691,12 @@
     "The directive set and the handler addresses were decoded from the native jump table (index bytes at 0x51aea4, targets at 0x51ae3c, letters 0x25 to 0x77). The meaning of each handler is taken from the C source, which is SIZE_MISMATCH. For every jump target the named calls of the native handler were compared in order with the C case and agree: C d2_ClearWindowChildren; S and s io_SelectDelimitedString, io_CopyTrailingDigits and main_GetLanguage; T d2_FormatCurrencyString; w io_SelectDelimitedString; i itoa, sprintf and ReportClientMessage; I and a two sprintf each; f itoa and sprintf; W strncat and d2_SetForm; N gm_FormatEntityTitleAndName; r ReportClientMessage and gm_RandomMod; D gm_PackGameTime, gm_GetSeasonFromDate and sprintf; G io_SelectDelimitedString, sprintf and main_GetLanguage. Constants and branches inside a handler were not compared.",
     "Returns -1 when no text engine is loaded (0x1052de0), when the window has no text buffer, or when the text entry is missing or too long.",
     "The C handler for C also clears the window's parameter list and child controls.",
-    "After the loop the expanded text is appended to the window text, the window is marked for redraw (value 2 at +0x10161b8) and d2_DrawWindow is called; with an X directive the frame is presented at once. This tail is described from the C source only.",
+    "After the loop the expanded text is appended to the window text and the window is marked for redraw (value 2 at +0x10161b8). Only when a parameter directive (l, t, m or an i icon code) was seen is the window drawn: d2_RenderAndPresentFrame with an X directive, else d2_RenderFormToTextures when the form's +0x198 is set, else d2_DrawWindow. Without such a directive only X causes a redraw (d2_RenderAndPresentFrame). Checked in native code at 0x0051ad5d to 0x0051ae33.",
     "The article states used by u, U, b, B, e and E follow the same scheme as app-io-format-text-article; io_AppendText keeps its own local copy of that state.",
     "GoldDETL 0x503c00 has the same size (7527 bytes); Gold 0x515990 is 9 bytes longer."
+  ],
+  "findings": [
+    "io_AppendText.c:974 handles %% with memcpy(text + i + 4, text + i + 1, ...); native GOLDTL 0x0051acbb..0x0051acc4 moves text + i + 1 to text + i, so the second percent sign is removed.",
+    "io_AppendText.c:707 and 722 move the text after b and B to the marker position + 2 and continue at the marker position; native GOLDTL 0x0051a444..0x0051a45c and 0x0051a4a4..0x0051a4bc move it to the marker position itself and continue at the marker position - 1."
   ]
 }

@@ -12,7 +12,7 @@ Pick callback of computer player method 0x29: spread pamphlets (Pamphlete) again
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x29 Pamphlete (pick)](../../svg/ai/ai-start-pamphlete.svg)
 
@@ -52,7 +52,7 @@ stateDiagram-v2
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | busy == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
 | Flag 0x100 roll passed? |  | choice | Flag 0x100 at +0x1e8 (meaning not established) makes the actor hold back three times out of four. |  |
-| Residence and object 0x15? |  | choice | Pamphlets are made at the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 4 instead. |  |
+| Residence and object 0x15? |  | choice | Pamphlets are made at the residence with object 0x15. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 4 at +0x1e8 instead. |  |
 | Delegate to sub-method |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
 | Target chosen? |  | choice | The victim of the pamphlets is chosen. |  |
 | Selected (returns 0x29 or sub-method id) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
@@ -69,13 +69,13 @@ stateDiagram-v2
 | 5 | Flag 0x100 roll passed? | automatic | `flag_100 && rnd4 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartPamphlete.c:35` |
 | 6 | Flag 0x100 roll passed? | automatic |  | Residence and object 0x15? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartPamphlete.c:39` |
 | 7 | Residence and object 0x15? | automatic | `!has_home && !kind3` | Delegate to sub-method | Request {type 5, a 4, b 1} under parent id 0x28, request code 1. |  |  | `ai_StartPamphlete.c:46` |
-| 8 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A kind 3 entity without flag bit 4 cannot spread pamphlets. | returns `0` |  | `ai_StartPamphlete.c:55` |
+| 8 | Residence and object 0x15? | automatic | `kind3 && !flag_4` | Rejected (returns 0) | A kind 3 entity without mask 4 at +0x1e8 cannot spread pamphlets. | returns `0` |  | `ai_StartPamphlete.c:55` |
 | 9 | Residence and object 0x15? | automatic | `!kind3 && !has_0x15` | Delegate to sub-method | Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1. |  | `gm_QueryEntities` | `ai_StartPamphlete.c:66` |
 | 10 | Residence and object 0x15? | automatic |  | Target chosen? | The actor is equipped and chooses a victim. |  |  | `ai_StartPamphlete.c:73` |
 | 11 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x29 or sub-method id) | The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at lines 48 or 68. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartPamphlete.c:47` |
 | 12 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartPamphlete.c:51` |
 | 13 | Target chosen? | automatic | `target_ok` | Selected (returns 0x29 or sub-method id) | A victim was found and the pamphlet campaign is selected. | `ret = 0x29`<br>returns `0x29` | `ai_SelectPamphletTarget` | `ai_StartPamphlete.c:76` |
-| 14 | Target chosen? | automatic |  | Rejected (returns 0) | The character spreads no pamphlets, because it knows nobody suitable to slander. | returns `0` |  | `ai_StartPamphlete.c:80` |
+| 14 | Target chosen? | automatic |  | Rejected (returns 0) | ai_SelectPamphletTarget refuses: the actor has no action point left (+0x194 < 1), no ranked candidate is found, he_CountEntityActions or he_HasNoActiveAction0x88 rejects the candidate, more than 3 actions already concern the candidate, or a random roll below count * 0.25 fails. | returns `0` |  | `ai_StartPamphlete.c:80` |
 
 ## Events
 
@@ -88,11 +88,11 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `busy` | input | int | 0 |  | Third argument (request code). Must be 0. |
-| `flag_100` | input | bool | 0 |  | Bit 0x100 of entity+0x1e8. |
+| `flag_100` | input | bool | 0 |  | Mask 0x100 of entity+0x1e8. |
 | `rnd4` | input | int | 0 | 0..3 | gm_RandomMod(4), read when bit 0x100 is set. |
 | `has_home` | input | bool | 1 |  | entity+0x170 is set. |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
-| `flag_4` | input | bool | 0 |  | Bit 4 of the byte at entity+0x1e8 (needed by kind 3 entities). |
+| `flag_4` | input | bool | 0 |  | Mask 4 of the byte at entity+0x1e8 (needed by kind 3 entities). |
 | `has_0x15` | input | bool | 1 |  | The residence contains object 0x15. |
 | `sub_ret` | input | int | 16 |  | Return value of ai_SelectBestMethod. |
 | `target_ok` | input | bool | 1 |  | ai_SelectPamphletTarget returns nonzero. |

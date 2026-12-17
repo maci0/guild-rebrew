@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1126 956" width="1126" height="956" role="img" aria-labelledby="t d" data-machine="ai-start-cannon-tower" data-body="0 74 1126 882">
-<title id="t">AI method 0x42 Cannon Tower (pick)</title><desc id="d">Pick callback of computer player method 0x42: fire the cannon tower of the residence. It buys object 0x256 when missing, requests the tower slot once, and otherwise picks a disliked building as target and checks the shot.</desc>
+<title id="t">AI method 0x42 Cannon Tower (pick)</title><desc id="d">Pick callback of computer player method 0x42: fire the cannon of the actor's Domizil building (category 0x1e). It buys object 0x256 when missing, requests the tower slot while none exists, and otherwise picks a building of another owner as target and checks the shot.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

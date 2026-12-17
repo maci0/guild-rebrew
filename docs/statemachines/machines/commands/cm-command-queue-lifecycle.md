@@ -10,9 +10,9 @@ Builds the command node pool, clears the status slots, sends the type 3 init pac
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| lifecycle | 3 (Component) | 6 | 9 |  |
+| lifecycle | 3 (Component) | 6 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Command queue setup and handshake](../../svg/commands/cm-command-queue-lifecycle.svg)
 
@@ -33,7 +33,8 @@ stateDiagram-v2
     s3 --> s5: [reply != 1]
     s4 --> s2: reset
     s5 --> s2: reset
-    s4 --> s5: pool-exhausted
+    s4 --> s5: pool-exhausted [online]
+    s4 --> s4: pool-exhausted
 ```
 
 ## States
@@ -56,10 +57,11 @@ stateDiagram-v2
 | 2 | Pool linked, slots cleared | reset |  | Init packet queued | A session starts: the client introduces itself to the server. |  | `cm_SendCommandQueueInit` | `cm_ResetCommandQueue.c:59` |
 | 3 | Init packet queued | wait |  | Waiting for type 3 reply | The scene setup asks for the server's answer and waits for it. |  | `cm_WaitForQueuedCommand` | `cm_RecvSceneInitPacket.c:15` |
 | 4 | Waiting for type 3 reply | automatic | `reply == 1` | Running | The server answered with the right magic number. The scene state is initialised from the reply and play can begin. |  | `d3_InitSceneState` `cm_RecycleCommandQueueNode` | `cm_RecvSceneInitPacket.c:22` |
-| 5 | Waiting for type 3 reply | automatic | `reply != 1` | Connection closed | No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:16 and :19). |  | `nt_CloseClientConnection` | `cm_ResetCommandQueue.c:61` |
+| 5 | Waiting for type 3 reply | automatic | `reply != 1` | Connection closed | No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:16 and :19). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too. |  | `nt_CloseClientConnection` | `cm_ResetCommandQueue.c:61` |
 | 6 | Running | reset |  | Init packet queued | A new session starts while one is running, for example when a new game is joined. |  |  | `cm_ResetCommandQueue.c:33` |
 | 7 | Connection closed | reset |  | Init packet queued | After a lost connection a new session starts from the introduction again. |  |  | `cm_ResetCommandQueue.c:33` |
-| 8 | Running | pool-exhausted |  | Connection closed | So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open. |  | `nt_CloseClientConnection` | `cm_EnqueueCommand.c:23` |
+| 8 | Running | pool-exhausted | `online` | Connection closed | So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open. |  | `nt_CloseClientConnection` | `cm_EnqueueCommand.c:23` |
+| 9 | Running | pool-exhausted |  | Running | Without a server connection the received command is dropped: cm_EnqueueCommand returns 1 and nothing is closed, so that command never runs. |  |  | `cm_EnqueueCommand.c:25` |
 
 ## Events
 
@@ -75,6 +77,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `reply` | input | int | 1 | 0 = no type 3 packet within 0x165 ticks, 1 = type 3 with magic 0xa03ef57c, 2 = type 3, wrong magic | Outcome of the wait for the server's init reply. |
+| `online` | input | bool | 1 |  | nt_ClientSocket is not -1, so a server connection exists. |
 
 ## Sources
 

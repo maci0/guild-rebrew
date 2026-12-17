@@ -75,7 +75,7 @@
       "id": "c-sub",
       "label": "Sub-method result",
       "kind": "choice",
-      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+      "doc": "The callback asks ai_SelectBestMethod for the best scoring other method (skipping the saved method and methods already on the active stack) and looks at what that method costs. When 0x1a is itself already active, the nested search returns 0 at once."
     },
     {
       "id": "selected",
@@ -150,7 +150,7 @@
         "ret = 0x1a"
       ],
       "returns": "0x1a",
-      "doc": "Lines 41 and 46 test effects[] and other_effects[].",
+      "doc": "The best other method has a negative effect of type 0 in effects[] or other_effects[], so the actor saves instead of spending on it. The output records are left as the caller passed them.",
       "src": "ai_StartApsSparen.c:42"
     },
     {

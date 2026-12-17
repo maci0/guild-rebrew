@@ -12,7 +12,7 @@ ai_StartMeisterProduction is the production pass of an AI Meister (workshop mast
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 12 | 22 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Meister production pass, categories 0xe, 8 and 0x20 (ai_StartMeisterProduction)](../../svg/ai/ai-meister-start-production.svg)
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | Random producible good? |  | choice | The plan rows are visited in a shuffled order, first for a good that can be made right now, then for one whose ingredients must still be bought. A row is eligible when the craft store levels (bytes +0x1c and +0x1d) reach the plan's two minimum levels, the plan capacity covers one batch (object prototype +0x36), a town holder for the good exists (gm_FindCityItemHolder) and has room for one batch plus the planned stock (gm_eval_SlotVoll). Rows with flag 0x20 or 0x200 (service rows of this building type) are never chosen as product. Goods of object kind 0x17 or 0x25 are skipped once 5 are in stock. |  |
 | Product chosen, order materials |  | choice | The product id for this pass is stored at +0x1bc (0 when nothing can be made). Ingredient purchases are requested and the restocking of raw materials is planned. |  |
 | Ingredients really in store? |  | choice | The produce mark (flag 8) survives only on rows whose four ingredient requests are covered by the store. Rows with flag 0x20 or 0x200 lose the mark as well, and a resource request flagged 0x10 with 0x20 or 0x200 puts flag 0x10 on its plan row. |  |
-| Workers and tasks? |  | choice | Blocked worker actions are cancelled, then free workers are counted (employees not currently in action 0x14 or 0x15) and given an action slot. Tasks are the rows marked 8 or 0x10, at most one per worker. |  |
+| Workers and tasks? |  | choice | Blocked worker actions are cancelled, then free workers are counted (employees not currently in action 0x14 or 0x15) and given an action slot. Tasks are the rows marked 8 plus the rows marked 0x10 (a row with both counts twice); the task count is clamped to the number of free workers. |  |
 | Hand out tasks |  | choice | Every marked plan row is handed to ai_DispatchMeisterAction, which sends the workers to do it. |  |
 | Trade pass |  | choice | Finished transports are collected and the Meister buys ingredients and sells products through the building's carts. | [AI Meister trade pass](ai-meister-trade.md) |
 
@@ -95,8 +95,8 @@ stateDiagram-v2
 | 16 | Ingredients really in store? | automatic | `marked == 1 && !stock_ok` | Workers and tasks? | An ingredient is short in the store, so the produce mark is removed and nothing is produced from this row in this pass. | `marked = 0` |  | `0x0047f29c` |
 | 17 | Ingredients really in store? | automatic |  | Workers and tasks? | The marks stand as they are. |  |  | `0x0047f29c` |
 | 18 | Workers and tasks? | automatic | `workers == 0 \|\| (marked == 0 && other_rows == 0)` | Trade pass | No free worker or no task: nothing is dispatched and only the trade pass runs. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047f29c` |
-| 19 | Workers and tasks? | automatic |  | Hand out tasks | There are workers and tasks. The task count is clamped to the number of workers. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047f29c` |
-| 20 | Hand out tasks | automatic |  | Trade pass | A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20 and as 0x15 when it carries 0x200. Otherwise a row marked 8 is dispatched as production (action kind 4). | `dispatched = marked + other_rows` | `ai_DispatchMeisterAction` | `0x0047f29c` |
+| 19 | Workers and tasks? | automatic |  | Hand out tasks | There are workers and tasks. The clamped task count and the worker count go into the request that ai_DispatchMeisterAction receives. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047f29c` |
+| 20 | Hand out tasks | automatic |  | Trade pass | A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:101-106 (SIZE_MISMATCH, not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder. | `dispatched = marked + other_rows` | `ai_DispatchMeisterAction` | `0x0047f29c` |
 | 21 | Trade pass | automatic |  | Not in a pass | The pass ends with the trade pass and returns to ai_EvaluateMeister. |  | `ai_MeisterCollectTrans` `ai_MeisterTrade` | `0x0047f29c` |
 
 ## Events

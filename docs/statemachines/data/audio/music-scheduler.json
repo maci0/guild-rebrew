@@ -5,7 +5,7 @@
   "parent": "audio-overview",
   "subsystem": "audio",
   "kind": "fsm",
-  "summary": "Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.",
+  "summary": "Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.",
   "stateVar": "tp_msx_CurrentTrack, msx_PauseStartTime",
   "sources": [
     {
@@ -87,7 +87,14 @@
       "role": "internal",
       "type": "bool",
       "init": 0,
-      "doc": "A season was recorded at an earlier update, so a change of season can be noticed (msx_LastMusicSeason)."
+      "doc": "msx_LastMusicSeason != 0. The code treats 0 as no season recorded, but season 0 is also spring (gm_GetSeason is game time % 4), so the value is 0 both before the first record and through all of spring. A change of season away from spring therefore only records the new season."
+    },
+    {
+      "name": "to_spring",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The new season is spring (0). Recording it sets msx_LastMusicSeason back to 0."
     },
     {
       "name": "paused",
@@ -152,9 +159,9 @@
       "event": "season-change",
       "guard": "enabled && !season_known",
       "actions": [
-        "season_known = 1"
+        "season_known = !to_spring"
       ],
-      "doc": "First call only records the season. The state does not change in the game; the simulator starts in silence.",
+      "doc": "msx_LastMusicSeason is 0, either on the first call or because the season ending is spring: the new season is only recorded and no music is stopped. The state does not change in the game; the simulator starts in silence.",
       "src": "msx_StopOutdoorTrackOnSeason.c:94"
     },
     {
@@ -163,7 +170,8 @@
       "event": "season-change",
       "guard": "enabled && outdoor_active",
       "actions": [
-        "paused = 1"
+        "paused = 1",
+        "season_known = !to_spring"
       ],
       "calls": [
         "msx_StopTrack"
@@ -176,6 +184,9 @@
       "to": "location",
       "event": "season-change",
       "guard": "enabled",
+      "actions": [
+        "season_known = !to_spring"
+      ],
       "doc": "The outdoor group is not active. Only its remembered track name is cleared and the location track keeps playing.",
       "src": "msx_StopOutdoorTrackOnSeason.c:88"
     },
@@ -184,6 +195,9 @@
       "to": "outdoor",
       "event": "season-change",
       "guard": "enabled",
+      "actions": [
+        "season_known = !to_spring"
+      ],
       "src": "msx_StopOutdoorTrackOnSeason.c:88",
       "doc": "The season changed while outdoor music plays but the outdoor group is not marked active. Only the remembered outdoor piece is forgotten so the next outdoor start draws a piece for the new season."
     },
@@ -192,6 +206,9 @@
       "to": "silence",
       "event": "season-change",
       "guard": "enabled",
+      "actions": [
+        "season_known = !to_spring"
+      ],
       "src": "msx_StopOutdoorTrackOnSeason.c:88",
       "doc": "The season changed during silence. The remembered outdoor piece is forgotten so the next outdoor start fits the new season."
     },
@@ -249,7 +266,7 @@
       "to": "location",
       "event": "location-change",
       "guard": "enabled",
-      "doc": "Roll failed: the next check is allowed 15000 ms earlier. When the roll passed but the group covers the location nothing is written.",
+      "doc": "Roll failed: the next check is allowed 15000 ms earlier. When the roll passed but the group covers the location the check tick is not written. In every case msx_LastVisitedBuilding and msx_LastSelectedBuilding were already updated before the roll.",
       "src": "msx_StopOutdoorTrackOnSeason.c:177"
     },
     {
@@ -285,6 +302,8 @@
     "After an interrupt the old track is not stopped here. msx_StartTrack queues the new track behind it and fades the old one out (see music-track-channel).",
     "On a season change with a running track that is not the outdoor track the code only logs \"Track still running after seasonchange is %s\".",
     "msx_PauseStartTime = 1 after a season stop makes the pause test compare 1 + msx_PauseLengthMs with the current time, so the old pause length still applies from time 1.",
+    "A season change is ignored entirely when no group with key 0x2694 exists (msx_StopOutdoorTrackOnSeason.c:65); the season is still recorded.",
+    "The second location test (selected building changed and the last visited building has category 2) is not gated by the 40000 ms spacing or by the override track test (msx_StopOutdoorTrackOnSeason.c:134-145).",
     "The interrupt score is read from msx_LocationTrackGroups[msx_FindActiveGroup()] without a check for -1."
   ]
 }

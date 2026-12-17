@@ -12,7 +12,7 @@ ch_StartMovement builds the client packet 0x35 that asks the server to move an e
 | --- | --- | ---: | ---: | --- |
 | protocol | 3 (Component) | 4 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Start movement request (packet 0x35)](../../svg/characters/ch-start-movement-request.svg)
 
@@ -44,9 +44,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | request | `entity_dead` | Rejected locally | The person does not exist any more, so the order is dropped. | `ret = -1` | `gm_LookupEntityRecordById` | `ch_StartMovement.c:64` |
-| 1 | any state | request | `mode == 0 && target == -1` | Resolve target | The order names a destination without a target, so the target is looked up first. |  | `gm_SearchTable67` | `ch_StartMovement.c:66` |
-| 2 | any state | request |  | Packet 0x35 queued | The order is complete and is sent to the server as it is. | `out_mode = mode`<br>`out_target_set = target != -1`<br>`ret = 0` | `cm_EnqueueClientPacket` | `ch_StartMovement.c:88` |
+| 0 | any state | request | `entity_dead` | Rejected locally | The person's entity record has byte +8 cleared, so the order is dropped and nothing is sent. The meaning of that byte is not verified. A person without any record is not rejected here. | `ret = -1` | `gm_LookupEntityRecordById` | `ch_StartMovement.c:64` |
+| 1 | any state | request | `mode == 0 && target == -1` | Resolve target | The order names a destination without a target, so the target is looked up first. |  | `gm_LookupEntityRecordById` `gm_SearchTable67` | `ch_StartMovement.c:66` |
+| 2 | any state | request |  | Packet 0x35 queued | The order is complete and is sent to the server as it is. | `out_mode = mode`<br>`out_target_set = target != -1`<br>`ret = 0` | `gm_LookupEntityRecordById` `cm_EnqueueClientPacket` | `ch_StartMovement.c:88` |
 | 3 | Resolve target | automatic | `record_found && query_found` | Packet 0x35 queued | The person is sent to the exact object found at its destination. The target comes from gm_QueryEntities(record +0x5d, 1, 0, 0xfd) for records that pass gm_CheckEntityType, and from gm_SetupEntityQuery otherwise. | `out_mode = 0`<br>`out_target_set = 1`<br>`ret = 0` | `gm_CheckEntityType` `gm_QueryEntities` `gm_SetupEntityQuery` `cm_EnqueueClientPacket` | `ch_StartMovement.c:72` |
 | 4 | Resolve target | automatic |  | Packet 0x35 queued | No target was found for the destination, so the order is sent in the plain move mode. | `out_mode = 1`<br>`out_target_set = 0`<br>`ret = 0` | `cm_EnqueueClientPacket` | `ch_StartMovement.c:84` |
 
@@ -78,4 +78,5 @@ stateDiagram-v2
 ## Notes
 
 - Packet layout (0x99 bytes): type 0x35, who, key, target, mode, name[0x20], text[0x20].
+- The name is copied up to its terminator with no length limit (ch_StartMovement.c:53), so a name of 0x20 bytes or more runs past name[] into the following packet bytes.
 - The server side handling of packet 0x35 is outside this slice.

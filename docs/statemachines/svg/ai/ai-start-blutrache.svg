@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 1059" width="1030" height="1059" role="img" aria-labelledby="t d" data-machine="ai-start-blutrache" data-body="0 74 1030 985">
-<title id="t">AI method 0x44 Blutrache (pick)</title><desc id="d">Pick callback of computer player method 0x44: declare a blood feud (Blutrache). It needs an owned category 0x1f building holding object 0x27c, a ranked rival, and up to four allies whose cost fits the actor's action points (+0x194).</desc>
+<title id="t">AI method 0x44 Blutrache (pick)</title><desc id="d">Pick callback of computer player method 0x44: declare a blood feud (Blutrache). It needs an owned category 0x1f building holding object 0x27c, a ranked rival, and up to four allies; an ally is kept only when its cost plus the running total reaches or exceeds the actor's action points (+0x194).</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

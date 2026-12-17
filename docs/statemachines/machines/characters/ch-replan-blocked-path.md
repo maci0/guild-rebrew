@@ -12,7 +12,7 @@ ch_ReplanBlockedPath checks the walkers near a walking character, records them i
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 7 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Replan around blocking walkers](../../svg/characters/ch-replan-blocked-path.svg)
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | No detour search is running. |  |
 | Scan blockers |  | normal | For each blocker the occupied cells from ch_CollectCharacterOccupiedCells are compared with the character's cell, its next waypoint cell and its cart cell. |  |
-| Record blockers |  | normal | Cache +0x90 is cleared and filled with (blocker, flags) pairs. |  |
+| Record blockers |  | normal | Cache +0x90 (0x20 dwords) is cleared and filled with one (blocker, flags) pair per blocker passed in; every pair gets the same final scan flag value (0x00408958 to 0x00408966). |  |
 | Mark blocker cells in the path grid |  | normal | The cells occupied by the blocking characters are marked as walls in the path grid. |  |
 | Find a free goal cell |  | normal | The search looks for a free cell further along the old path to aim at. |  |
 | Search the detour |  | normal | The path finder searches a way from the character to the goal cell. |  |
@@ -64,15 +64,15 @@ stateDiagram-v2
 | 2 | Not running | call |  | Scan blockers | Walkers are near, so the search collects the map area and the character's own cell. |  | `d3sm_GetObjectSuperMap` `ch_CopyMapBounds` `ch_ConvertGridPointToCharacterGrid` `ch_WorldToGridCoordinates` | `0x00408584` |
 | 3 | Scan blockers | next | `scan_flags == 0` | Not running | None of the nearby walkers actually stands on the path ahead, so the old path stays. | `ret = 0` | `ch_CollectCharacterOccupiedCells` | `0x0040892d` |
 | 4 | Scan blockers | next |  | Record blockers | Flags 2 also set the speed ramp (+0x1a4) to distance * 0.01 * 0.5, capped at 1.0. |  | `ch_CollectCharacterOccupiedCells` | `0x0040869c` |
-| 5 | Record blockers | next | `(scan_flags & 1) == 0` | Not running | Slow down only: the cache is written and the walk continues. | `ret = 0` |  | `0x0040892d` |
+| 5 | Record blockers | next | `(scan_flags & 1) == 0` | Not running | Slow down only: the cache is written and the walk continues. | `ret = 0` |  | `0x00408968` |
 | 6 | Record blockers | next |  | Mark blocker cells in the path grid | The speed ramp is raised to at least 0.5. Two waypoints of every walking blocker are marked with value 1 (0xd for its last waypoint). |  | `ch_MarkGridDiamond` | `0x00408a51` |
-| 7 | Mark blocker cells in the path grid | next | `!own_cell_found` | Not running | The character's own cell could not be found on the map grid, so the old path stays. | `ret = 0` | `d3sm_3D2SuperMap` | `0x00408c4b` |
+| 7 | Mark blocker cells in the path grid | next | `!own_cell_found` | Not running | The character's own cell could not be found on the map grid, so the old path stays. This exit (0x00408c55 to 0x0040900b) skips ch_RestoreGridRegion, so the blocker cells already marked in the shared path grid stay marked until the next restore of that grid, and other walkers' path searches treat them as blocked. | `ret = 0` | `d3sm_3D2SuperMap` | `0x00408c4b` |
 | 8 | Mark blocker cells in the path grid | next |  | Find a free goal cell | Walking blockers are marked with 0 and the search radius, standing ones with 0xd and a radius of at most 9, attached models with twice the radius. |  | `d3sm_3D2SuperMap` `ch_MarkGridDiamond` | `0x00408af2` |
 | 9 | Find a free goal cell | next | `!goal_found` | Not running | No free goal cell exists behind the blockers, so the replan fails and the grid is restored. | `ret = -1` | `ch_FindWalkableCell` `ch_RestoreGridRegion` | `0x00408d42` |
 | 10 | Find a free goal cell | next |  | Search the detour | When the start cell has type 0xd a free start cell is searched too (0x00408df9). |  | `ch_FindWalkableCell` | `0x00408d31` |
 | 11 | Search the detour | next | `!path_found` | Not running | The path finder found no way around the blockers, so the replan fails and the grid is restored. | `ret = -1` | `FindPath` `ch_RestoreGridRegion` | `0x00408e56` |
 | 12 | Search the detour | next |  | Splice detour and old tail | A detour was found and replaces the old waypoint buffer. |  | `FindPath` `m_FreeTracked` `m_alloc` `ch_DownsamplePath` | `0x00408e47` |
-| 13 | Splice detour and old tail | next | `start_is_goal` | Not running | The character already stands on the goal cell, so there is no detour to walk. A cooldown delays the next attempt. | `ret = -2`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreGridRegion` | `0x00408fd1` |
+| 13 | Splice detour and old tail | next | `start_is_goal` | Not running | The character already stands on the last waypoint of the new path, so there is no detour to walk. The new buffer is installed anyway and a cooldown delays the next attempt. | `ret = -2`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreGridRegion` | `0x00408fd1` |
 | 14 | Splice detour and old tail | next |  | Not running | The entry gets the new buffer, index 0, count = detour plus kept tail, and the last waypoint as world target. | `ret = new_count`<br>`cooldown = 4` | `d3_GridPointToWorld` `ch_RestoreGridRegion` | `0x00408fd1` |
 
 ## Events
@@ -92,9 +92,9 @@ stateDiagram-v2
 | `own_cell_found` | input | bool | 1 |  | d3sm_3D2SuperMap mapped the character position. |
 | `goal_found` | input | bool | 1 |  | ch_FindWalkableCell found a free cell near the waypoint 16 steps ahead. |
 | `path_found` | input | bool | 1 |  | FindPath did not return -1. |
-| `start_is_goal` | input | bool | 0 |  | Start cell equals goal cell after the search. |
+| `start_is_goal` | input | bool | 0 |  | The start cell (after the optional free start search) equals the last waypoint of the new spliced path, which is the goal cell when no old tail was kept and the end of the old path otherwise (0x00408fd8 to 0x00408fea). |
 | `new_count` | input | int | 3 | 1.. | Waypoint count returned by ch_DownsamplePath. |
-| `ret` | output | int | 0 | 0 = continue, -2 = give up, -1 = wait | Return value. |
+| `ret` | output | int | 0 | 0 = continue, -2 = give up, -1 = wait | Return value. A positive value is the number of detour waypoints from ch_DownsamplePath (new path installed). |
 | `cooldown` | output | int | 0 |  | Replan cooldown byte (+0x8e). |
 
 ## Sources

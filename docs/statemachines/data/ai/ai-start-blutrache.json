@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x44: declare a blood feud (Blutrache). It needs an owned category 0x1f building holding object 0x27c, a ranked rival, and up to four allies whose cost fits the actor's action points (+0x194).",
+  "summary": "Pick callback of computer player method 0x44: declare a blood feud (Blutrache). It needs an owned category 0x1f building holding object 0x27c, a ranked rival, and up to four allies; an ally is kept only when its cost plus the running total reaches or exceeds the actor's action points (+0x194).",
   "sources": [
     {
       "function": "ai_StartBlutrache",
@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 8 of the byte at entity+0x1cc."
+      "doc": "Mask 8 of the byte at entity+0x1cc. ai_RunBlutrache sets it when the feud is carried out."
     },
     {
       "name": "x194",
@@ -65,7 +65,7 @@
       "type": "int",
       "init": 2,
       "min": 0,
-      "doc": "Largest gm_CountBuildingExtensions over own category 0x1f buildings that hold object 0x27c. 0 when none."
+      "doc": "Largest gm_CountBuildingExtensions over own category 0x1f buildings that hold object 0x27c. 0 when none. Passed to ai_CollectEligibleEntities as the largest allowed office level difference between actor and ally."
     },
     {
       "name": "rival_found",
@@ -88,7 +88,7 @@
       "init": 2,
       "min": 0,
       "max": 4,
-      "doc": "ai_CollectEligibleEntities(4, filter, 25..75, extensions) result count."
+      "doc": "ai_CollectEligibleEntities(4, filter, favor 25..75, extensions) result count: up to 4 entities whose favor value gm_CalcEntityFavor(candidate, actor) lies in 25..75 and whose office level differs from the actor's by at most extensions. The current feud target is taken first when it passes the filter."
     },
     {
       "name": "joined",
@@ -137,19 +137,19 @@
       "id": "c-pre",
       "label": "Preconditions",
       "kind": "choice",
-      "doc": "A blood feud needs skill 0xe, at least 5 action points (+0x194), no feud already declared (bit 8) and a top-level or own call."
+      "doc": "A blood feud needs skill 0xe, at least 5 action points (+0x194), mask 8 at +0x1cc clear (ai_RunBlutrache sets it after a feud) and a top-level or own call."
     },
     {
       "id": "c-building",
       "label": "Building with object 0x27c?",
       "kind": "choice",
-      "doc": "The feud is declared from an own category 0x1f building that holds object 0x27c. The number of building extensions limits how many allies can join."
+      "doc": "The feud is declared from an own category 0x1f building that holds object 0x27c; the one with the most extensions is used. Its extension count is the largest office level difference allowed between the actor and an ally."
     },
     {
       "id": "c-rival",
       "label": "Rival found?",
       "kind": "choice",
-      "doc": "The most disliked entity becomes the target of the feud."
+      "doc": "The target is the current feud target when it passes filter 0xf00500, otherwise the first entity in the candidate ring whose score lies between 0 and a random 25..56 and that passes the filter."
     },
     {
       "id": "c-cost",
@@ -161,7 +161,7 @@
       "id": "c-allies",
       "label": "Eligible allies?",
       "kind": "choice",
-      "doc": "Friends with favor between 25 and 75 are collected as possible allies."
+      "doc": "Entities whose favor value gm_CalcEntityFavor(candidate, actor) lies between 25 and 75 and whose office level is close enough to the actor's are collected as possible allies, at most four."
     },
     {
       "id": "c-join",
@@ -239,6 +239,10 @@
     {
       "from": "c-building",
       "to": "c-rival",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_CountBuildingExtensions"
+      ],
       "src": "ai_StartBlutrache.c:189",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -252,11 +256,15 @@
       ],
       "returns": "0",
       "src": "ai_StartBlutrache.c:193",
-      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+      "doc": "No entity passes the filter and the score limit, so the plan is dropped."
     },
     {
       "from": "c-rival",
       "to": "c-cost",
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
       "src": "ai_StartBlutrache.c:193",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -274,6 +282,9 @@
     {
       "from": "c-cost",
       "to": "c-allies",
+      "calls": [
+        "amt_GetRoleLevel"
+      ],
       "src": "ai_StartBlutrache.c:205",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -291,6 +302,9 @@
     {
       "from": "c-allies",
       "to": "c-join",
+      "calls": [
+        "ai_CollectEligibleEntities"
+      ],
       "src": "ai_StartBlutrache.c:217",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -312,12 +326,15 @@
         "participants = joined",
         "ret = 0x44"
       ],
+      "calls": [
+        "amt_GetRoleLevel"
+      ],
       "doc": "The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4.",
       "src": "ai_StartBlutrache.c:233"
     }
   ],
   "notes": [
     "Line numbers refer to the GOLDTL and GOLDDETL body (lines 136..247). The GOLD body (lines 23..127) is the same logic with g_entity_ptr, g_entity_type_table and ai_GatherEligibleEntities in place of lpGebaeudeINST, lpGebaeudePROT and ai_CollectEligibleEntities.",
-    "Bit 8 at +0x1cc is the Blutrache counterpart of bit 0x10 used by Verfluchen. Its writer (ai_RunBlutrache) is outside this slice part."
+    "Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache.c:49)."
   ]
 }

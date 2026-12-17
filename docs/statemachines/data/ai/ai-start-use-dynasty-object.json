@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "One of the five child records has profession_type below 0x28."
+      "doc": "The child loop over the five child ids (+0x68..+0x78) stops at a record whose word +0xa is below 0x28. When no record stops it, the last lookup (fifth child, +0x78) is kept, so a resolvable fifth child also sets this, whatever its word +0xa. The kept record is the target of the child objects."
     },
     {
       "name": "single",
@@ -235,7 +235,7 @@
         "n = 3",
         "object = 0x162"
       ],
-      "doc": "There is a young child, so the three child objects are candidates.",
+      "doc": "There is a young child (or a fifth child, see young_child), so the three child objects are candidates for use on that child.",
       "src": "ai_StartUseDynastyObject.c:86"
     },
     {
@@ -255,7 +255,7 @@
         "he_fn_Handlung"
       ],
       "returns": "0",
-      "doc": "The courted person no longer exists.",
+      "doc": "The first courtship action naming the actor points to a person that no longer exists; the search stops there.",
       "src": "ai_StartUseDynastyObject.c:97"
     },
     {
@@ -266,6 +266,11 @@
         "n = 1",
         "object = 0x167"
       ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_LookupEntityRecordById"
+      ],
       "doc": "The actor is courting someone (action 0x41), so the courting object is the candidate.",
       "src": "ai_StartUseDynastyObject.c:99"
     },
@@ -275,6 +280,10 @@
       "actions": [
         "n = 1",
         "object = 0x170"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
       ],
       "doc": "The actor is single and not courting, so the partner search object is the candidate.",
       "src": "ai_StartUseDynastyObject.c:107"
@@ -295,6 +304,7 @@
       "to": "c-buy",
       "guard": "cnt_total < 6 && cnt_free == 0",
       "calls": [
+        "gm_CheckEntityObjectSlots",
         "gm_RandomMod"
       ],
       "doc": "The actor owns none of the candidates and has a free slot.",
@@ -304,6 +314,7 @@
       "from": "c-slots",
       "to": "c-use",
       "calls": [
+        "gm_CheckEntityObjectSlots",
         "gm_RandomMod"
       ],
       "doc": "The actor owns a candidate and picks one at random.",
@@ -376,6 +387,7 @@
     }
   ],
   "notes": [
+    "Because the second child loop keeps its last lookup when no child matches (lines 78..85), an actor whose fifth child id (+0x78) resolves always takes the child branch with that child as target, even when no child has word +0xa below 0x28.",
     "The first loop at lines 71..76 tests the age word +0xa and its result is overwritten by the second loop.",
     "Object names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8): 0x162 Spinning Top, 0x163 Stone Soldier, 0x164 Slate Board, 0x167 Poem, 0x170 Musk Scent, all of class 32. They match the targets the code assigns."
   ]

@@ -66,6 +66,13 @@
       "doc": "Kind specific checks pass: kind 0x33 needs a consistent id and universe pair, kind 0x2d needs cell 0..256, universe 0..64 and an unlocked universe."
     },
     {
+      "name": "beyond_map",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Kind 0x2d only: the owner's scene has a supermap (+0xb0) and the target column or row is larger than the universe's map size (+0xb4)."
+    },
+    {
       "name": "sitting",
       "role": "input",
       "type": "bool",
@@ -160,6 +167,23 @@
     },
     {
       "from": "free",
+      "to": "queued",
+      "event": "insert",
+      "guard": "beyond_map",
+      "actions": [
+        "zustand = 0",
+        "cancel_requested = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "ch_GetFreeQueueEntry",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "A walk target outside the map removes the entry given as insert position instead of the new one. The new walk entry stays linked in the queue and will run, but the caller gets 0.",
+      "src": "character.c:198"
+    },
+    {
+      "from": "free",
       "to": "free",
       "event": "insert",
       "guard": "!args_valid",
@@ -167,9 +191,10 @@
         "ret = 0"
       ],
       "calls": [
+        "ReportClientMessage",
         "ch_RemoveQueueEntry"
       ],
-      "doc": "The fresh entry is linked first and removed again when the kind specific check fails.",
+      "doc": "The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message.",
       "src": "character.c:175"
     },
     {
@@ -262,6 +287,7 @@
     }
   ],
   "notes": [
+    "ch_InsertAction returns 0 without taking an entry when the insert position is null (character.c:144). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.",
     "ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (character.c:122).",
     "For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (character.c:198)."
   ]

@@ -190,7 +190,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "doc": "The player's character is dead or dying (byte +8 is 0) and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing.",
+      "doc": "There is no local player slot (0xffff) or the player's character is dead or dying (byte +8 is 0), and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing.",
       "src": "main_RunFrameLoop.c:564"
     },
     {

@@ -152,7 +152,7 @@
       "actions": [
         "last_objekt = new_id"
       ],
-      "doc": "A new object was created. Later commands can call it -4. Also command.c:6276 (sermon topic object) and command.c:7607 (war event object).",
+      "doc": "A new object was created. Later commands can call it -4. Also command.c:3948 (object created at the destination by cm_ExSellObjekt), command.c:6276 (sermon topic object) and command.c:7607 (war event object).",
       "src": "command.c:4717"
     },
     {
@@ -180,6 +180,6 @@
     "The server indexes the slot by packet byte 3, the sender's connection slot (command.c:1989-1996).",
     "The client twin uses three globals instead (cm_free_entity.c:12-24).",
     "cm_DistributeStartingWares relies on this: it sends the credit transfer for a new figure with target -2 right after the allocation request.",
-    "The slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset."
+    "The server slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset. The client keeps its three globals in the saved command queue: ls_LoadCommandQueue sets cm_LastEntityId to 0 and then reads all three from the save (GOLDTL 0x00525563 to 0x0052559d)."
   ]
 }

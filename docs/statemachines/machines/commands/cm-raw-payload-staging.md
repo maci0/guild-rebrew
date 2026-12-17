@@ -12,7 +12,7 @@ Holds one variable length payload of up to 0x3fe bytes for the next queued comma
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 | `cm_StagedRawPacketLen` |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Raw payload staging buffer](../../svg/commands/cm-raw-payload-staging.svg)
 

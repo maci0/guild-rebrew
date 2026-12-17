@@ -44,7 +44,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "amt_CanUpgradeBuildingTier2(entity) == 1."
+      "doc": "amt_CanUpgradeBuildingTier2(entity) == 1: the actor byte +0x169 is 0x1e..0x21, the matching guild building (kind 0x17..0x1a) exists, is not flagged (mask 1 at +0x5a) and has level 2 or more, the actor has no mask 0x8000000 at +0x1c8, and its value at +0x194 is at least 5. The results 0, -1 and -2 all reject."
     },
     {
       "name": "wealth",
@@ -285,6 +285,9 @@
     {
       "from": "c-rank",
       "to": "c-cost",
+      "calls": [
+        "amt_CanUpgradeBuildingTier2"
+      ],
       "src": "ai_StartZunftAufruhr.c:62",
       "doc": "The rank is sufficient. Next is the price."
     },
@@ -303,6 +306,10 @@
     {
       "from": "c-cost",
       "to": "c-target",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_GetSeasonTreasury"
+      ],
       "src": "ai_StartZunftAufruhr.c:66",
       "doc": "The actor can afford it and looks for a target."
     },
@@ -321,6 +328,10 @@
     {
       "from": "c-target",
       "to": "c-resolve",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_RandomMod"
+      ],
       "src": "ai_StartZunftAufruhr.c:72",
       "doc": "A target id was found and is now resolved to its record."
     },
@@ -338,6 +349,9 @@
     {
       "from": "c-resolve",
       "to": "c-members",
+      "calls": [
+        "gm_ResolveEntityById"
+      ],
       "src": "ai_StartZunftAufruhr.c:76",
       "doc": "The target exists. The actor checks that someone belongs to it."
     },
@@ -382,7 +396,7 @@
     }
   ],
   "notes": [
-    "ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-start-zunft-preismanipulation.",
+    "ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.",
     "The guards use integer arithmetic in place of the float products 0.01f and 0.22f."
   ]
 }

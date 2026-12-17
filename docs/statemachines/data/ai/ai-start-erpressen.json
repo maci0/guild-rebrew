@@ -62,7 +62,7 @@
       "id": "c-k",
       "label": "k == 0?",
       "kind": "choice",
-      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+      "doc": "Entry test: a nonzero request code is refused. The parent method id is not tested here; it is forwarded to ai_SelectPrivTarget, which ignores it."
     },
     {
       "id": "c-target",

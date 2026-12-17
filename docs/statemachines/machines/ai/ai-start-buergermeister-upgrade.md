@@ -12,7 +12,7 @@ Pick callback of computer player method 0x30 for the mayor (Buergermeister, offi
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 10 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x30 Buergermeister upgrade (pick)](../../svg/ai/ai-start-buergermeister-upgrade.svg)
 
@@ -59,9 +59,9 @@ stateDiagram-v2
 | 4 | Mayor with empty request? | automatic |  | Nested call only with drive 6 or 9? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBuergermeisterUpgrade.c:47` |
 | 5 | Nested call only with drive 6 or 9? | automatic | `kind != 0 && drive != 6 && drive != 9` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBuergermeisterUpgrade.c:50` |
 | 6 | Nested call only with drive 6 or 9? | automatic |  | Try a building | This test is passed and the evaluation moves on to the next question. | `tries = 4` |  | `ai_StartBuergermeisterUpgrade.c:54` |
-| 7 | Try a building | automatic | `try_ok && sub_ret != 0` | Selected (returns sub-method id) | A public building lacks an upgrade and a method can buy it. | `ret = sub_ret` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:77` |
-| 8 | Try a building | automatic | `tries > 1` | Try a building | This attempt found nothing, so another building is tried. | `tries--` |  | `ai_StartBuergermeisterUpgrade.c:85` |
-| 9 | Try a building | automatic |  | Rejected (returns 0) | Four attempts found nothing to buy. | returns `0` |  | `ai_StartBuergermeisterUpgrade.c:86` |
+| 7 | Try a building | automatic | `try_ok && sub_ret != 0` | Selected (returns sub-method id) | A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it. | `ret = sub_ret` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:77` |
+| 8 | Try a building | automatic | `tries > 1` | Try a building | This attempt found nothing, so another building is tried. | `tries--` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:85` |
+| 9 | Try a building | automatic |  | Rejected (returns 0) | Four attempts found nothing to buy. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:86` |
 
 ## Events
 

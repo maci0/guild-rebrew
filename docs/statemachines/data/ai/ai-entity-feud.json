@@ -5,7 +5,7 @@
   "parent": "ai-entity-turn",
   "subsystem": "ai",
   "kind": "fsm",
-  "summary": "Once per turn a computer character checks its feud (Fehde). Without one it may declare a feud on the character it likes least. A declared feud first builds up for a few turns, then is active (the routine returns the enemy so the turn can pick hostile methods), and ends after a cool-down or when either side stops qualifying.",
+  "summary": "Once per turn a computer character checks its feud (Fehde). Without one it may declare a feud on the character it likes least. A declared feud first builds up for a few turns, then is active (the routine returns the enemy so the turn can pick hostile methods) until the method runs of the turn raise its counter to its length, and ends after a cool-down or when either side stops qualifying.",
   "stateVar": "entity+0x210 (enemy id, -1 none), entity+0x215 (counter) against entity+0x216 (length)",
   "sources": [
     {
@@ -15,6 +15,14 @@
       "va": "0x0047d2a0",
       "status": "SIZE_MISMATCH",
       "basis": "native"
+    },
+    {
+      "function": "ai_RunSelectedMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495690",
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -48,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The scan of 256 entity slots found a rival: a kind 6 or 7 entity or a computer character with +0x164 or +0x167 set, whose relation score is below 128 and whose favor value (cm_GetFavorValue) is below 34."
+      "doc": "The scan of 256 entity slots found a rival: a kind 6 or 7 entity or a computer character with +0x164 or +0x167 set, whose relation score is below 128 and whose favor value (gm_CalcEntityFavor) is below 34."
     },
     {
       "name": "hate_enough",
@@ -90,6 +98,20 @@
       "doc": "gm_RandomMod(2) + 1, the build-up step."
     },
     {
+      "name": "run_inc",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 1,
+      "max": 3,
+      "values": {
+        "1": "1 method ran, current and saved method differ",
+        "2": "2 method ran, current method equals saved method",
+        "3": "3 no saved method or its run callback returned 0"
+      },
+      "doc": "Amount ai_RunSelectedMethod adds to the counter +0x215 when it is called in a turn where this routine returned the enemy (ai_FeudTargetEntity, GOLDTL 0x77261c, set by ai_UpdateEntityTurn) and the enemy id equals +0x210."
+    },
+    {
       "name": "ret",
       "role": "output",
       "type": "int",
@@ -102,6 +124,11 @@
       "id": "turn",
       "label": "ai_UpdateEntityFeud(entity)",
       "doc": "Called from the character's turn update (ai_UpdateEntityTurn)."
+    },
+    {
+      "id": "method-run",
+      "label": "ai_RunSelectedMethod(entity)",
+      "doc": "Called from ai_UpdateEntityTurn after ai_UpdateEntityFeud when the entity selected a method (+0x1b1 clear, ai_SelectEntityMethod nonzero, and the method changed or has flag 0x200). ai_FeudTargetEntity holds the value this routine returned and is cleared after the turn."
     }
   ],
   "initial": "none",
@@ -161,7 +188,8 @@
       "event": "turn",
       "calls": [
         "gm_IsNpcEntityState",
-        "cm_GetFavorValue"
+        "amt_GetEffectiveRoleLevel",
+        "gm_CalcEntityFavor"
       ],
       "doc": "The character scans the first 256 entity slots for the rival with the lowest relation score, weighted by how close their ranks are.",
       "src": "0x0047d2a0"
@@ -324,8 +352,39 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "The feud stays active and the enemy is returned. This routine does not raise the counter here; what advances it during the active phase was not established in this routine.",
+      "doc": "The feud stays active and the enemy is returned. This routine does not raise the counter here; ai_RunSelectedMethod does in the same turn (event method-run).",
       "src": "0x0047d2a0"
+    },
+    {
+      "from": "active",
+      "to": "cooling",
+      "event": "method-run",
+      "guard": "counter + run_inc >= length",
+      "actions": [
+        "counter = counter + run_inc"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute"
+      ],
+      "src": "ai_RunSelectedMethod.c:46-79",
+      "doc": "The character carried out (or failed to carry out) a method while the feud was active. The counter rises by 1, 2 or 3 and reaches the feud length, so from the next turn the feud cools down."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "method-run",
+      "actions": [
+        "counter = counter + run_inc"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute"
+      ],
+      "src": "ai_RunSelectedMethod.c:46-79",
+      "doc": "The character carried out (or failed to carry out) a method while the feud was active. The counter rises by 1, 2 or 3 and the feud stays active."
     },
     {
       "from": "brewing",
@@ -367,7 +426,7 @@
     "GOLDTL status is SIZE_MISMATCH. Transitions were read from the GOLDTL decompile at 0x0047d2a0; ai_UpdateEntityFeud.c agrees with it.",
     "Field writes go through the packet helpers (begin at 0x004c4510, set 0x004c4570, add 0x004c4670, commit 0x004c5360), so they replicate to network peers.",
     "Byte +0x218 (method_eligibility_mask) filters which methods the character may choose: ai_SelectEntityMethod (RELOC, ai_SelectEntityMethod.c:76) and ai_CalculateMatchingMethodEffects (RELOC, line 28) skip a method when (method flags & +0x218) is 0, and ai_SelectBestMethod turns 0 into 1. The method flags come from am_RegisterGameMethods (RELOC): almost every method has bit 1, hostile ones add bits 0x40, 0x80 or 0x100 (Sabotieren 0x1c3, Verpruegeln 0x1c9, Beleidigen 0xc9, Erpressen 0xc9, UseObject (Gemeinheit) 0xc9). So 1 means ordinary behaviour. Byte +0x217 is the character's personal feud mask, drawn at creation from 0x3c, 0x3e, 0x4e, 0x56, 0x58, 0x5c and 0xc2 (gm_CreateCharacterEntity.c:166..266), none with bit 1. On escalation +0x218 takes that mask, so while the feud lasts the character only considers the methods of its own feud style, and when the feud ends or cools down it returns to 1.",
-    "The candidate score is delta[self-row offset][candidate] * (10 - 0.5 * |rank difference|) * 0.1, lower is worse. The rank values come from the function at 0x00508eb0.",
-    "The counter is not raised by this routine while the feud is active (counter above 3 and below the length). The code that advances it there was not located."
+    "The candidate score is delta[candidate][self] (row candidate * 0x300 + self index, 0x0047d372) * (10 - 0.5 * |rank difference|) * 0.1, lower is worse. The rank values come from the function at 0x00508eb0.",
+    "During the active phase this routine does not raise the counter. ai_RunSelectedMethod (RELOC, ai_RunSelectedMethod.c:46-79, native 0x004957c5..0x00495878) does: when ai_FeudTargetEntity is set and its id equals +0x210 it adds 2 (method ran, current equals saved method), 1 (ran, methods differ) or 3 (no saved method or run returned 0). The active phase therefore lasts until those adds reach the length."
   ]
 }

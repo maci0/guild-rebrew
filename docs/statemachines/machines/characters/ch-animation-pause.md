@@ -12,7 +12,7 @@ ch_SetAnimationPaused deactivates or reactivates the current clip of a character
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Animation pause toggle](../../svg/characters/ch-animation-pause.svg)
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 ## Notes
 
 - ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. It is a lookup and not part of this machine.
-- GOLD has ch_GetCameraView (0x00404c80) but no ch_SetAnimationPaused row.
+- GOLD has the same function under the name ch_SetObjectAnimationPaused (0x00404c20, 94 bytes, RELOC, ch_SetObjectAnimationPaused.c), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one.

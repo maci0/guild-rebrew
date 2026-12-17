@@ -12,7 +12,7 @@ Command 0x3d attaches a worker to a building. An existing unemployed character i
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 10 | 16 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Employ worker (command 0x3d)](../../svg/commands/cm-employ-worker.svg)
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 | Tool object 0x154 allocated |  | normal | The job needs a tool the worker does not have. It gets one and is shown holding it. |  |
 | Held tool object removed |  | normal | The job needs no tool but the worker still holds one from an earlier job. It is taken away. |  |
 | Tool unchanged |  | normal | The worker's tool situation already fits the job. |  |
-| Worker attached, status 1 |  | normal | The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4 (the stored Meisterbrief settings, bit 0 of which is character-script-flag). |  |
+| Worker attached, status 1 |  | normal | The character now works for the building. Role, occupation and state byte come from the packet; the workplace pointer +0x16c is set, the residence (if any) passed to sim_PriorityUpdate, field +0x174 cleared, flag mask 0x2000 cleared in +0x1c8, the AI state reset, and 16 bytes from building +0x99 copied to +0x1b4. With a worker kind set, the dword at +0x1b8 is then overwritten with building +0x39 (ai_spending_budget). |  |
 | No citizen, returns 2 |  | normal | No townsman could be created for the job. Hiring fails. Status 2 with result kind 1. |  |
 | Rejected, returns 1 |  | normal | The employer building or the home does not exist. Nobody is hired. |  |
 
@@ -76,9 +76,9 @@ stateDiagram-v2
 | 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker.c:117` |
 | 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker.c:124` |
 | 9 | Adjust tool object | automatic |  | Tool unchanged | The worker already has the right tool, or needs none and has none. |  |  | `cm_ClientExEmployWorker.c:128` |
-| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` |  | `cm_ClientExEmployWorker.c:128` |
-| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` |  | `cm_ClientExEmployWorker.c:128` |
-| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` |  | `cm_ClientExEmployWorker.c:128` |
+| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:128` |
+| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:128` |
+| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:128` |
 | 13 | Worker attached, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:144` |
 | 14 | No citizen, returns 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:74` |
 | 15 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:42` |

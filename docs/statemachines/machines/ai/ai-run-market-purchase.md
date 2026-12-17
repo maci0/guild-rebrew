@@ -46,8 +46,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run-objekt | `o1_kind == 2` | Goods bought | The character pays the season price for the goods. | `ret = 0x0c`<br>returns `0x0c` | `gm_GetSeasonPrice` `cm_SendSellObjekt` | `ai_RunObjektKaufen.c:18` |
 | 1 | any state | run-objekt |  | Rejected | The order is not a goods order. | `ret = 0`<br>returns `0` |  | `ai_RunObjektKaufen.c:15` |
-| 2 | any state | run-raum | `building_ok && o1_kind == 2` | Room bought | The owner buys a room extension for the building. | `ret = 0x0e`<br>returns `0x0e` | `gm_SearchTable67` `gm_GetSeasonPrice` `cm_SendSellObjekt` | `ai_RunRaumKaufen.c:43` |
-| 3 | any state | run-raum |  | Rejected | The building is gone or the order is not a goods order. | `ret = 0`<br>returns `0` |  | `ai_RunRaumKaufen.c:37` |
+| 2 | any state | run-raum | `building_ok && o1_kind == 2` | Room bought | The owner buys a room extension for the building. | `ret = 0x0e`<br>returns `0x0e` | `gm_SearchTable67` `gm_GetSeasonPrice` `cm_SendSellObjekt` | `ai_RunRaumKaufen.c:22` |
+| 3 | any state | run-raum |  | Rejected | The building is gone or the order is not a goods order. | `ret = 0`<br>returns `0` |  | `ai_RunRaumKaufen.c:16` |
 
 ## Events
 

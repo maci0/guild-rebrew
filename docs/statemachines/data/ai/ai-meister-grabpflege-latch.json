@@ -5,7 +5,7 @@
   "parent": "ai-plan-master-production",
   "subsystem": "ai",
   "kind": "fsm",
-  "summary": "Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a graveyard starts grave care (Grabpflege, action 0x8d) once. Bit 0x800 at entity+0x1b4 latches the hour so the order is sent only once per trigger hour.",
+  "summary": "Three times a day (hours 7, 12 and 18) every Meister (workshop manager) that ai_PlanMasterProduction reaches tries once to start grave care (Grabpflege, action 0x8d) in his building; only a building with object 0x1f8 and a grave slot below the threshold gets one. Mask 0x800 at entity+0x1b4 latches the hour so the attempt runs only once per trigger hour.",
   "stateVar": "entity+0x1b4 bit 0x800",
   "sources": [
     {
@@ -39,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gv_FindLowestCostSlot(building, gm_RandomMod(0x40)+0x80) returns a grave slot."
+      "doc": "gv_FindLowestCostSlot(building, gm_RandomMod(0x40)+0x80) returns a slot: the building is owned by neither nobody (0xffff) nor the city, holds object 0x1f8 (kind 6), and has a slot whose byte +0xc is below the threshold 0x80..0xbf; the slot with the lowest byte wins."
     },
     {
       "name": "worker_found",

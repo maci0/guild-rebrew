@@ -221,7 +221,7 @@
         "evt_RequestScriptExit",
         "cm_RequestWalkOnPath"
       ],
-      "doc": "Every selected, controllable person is told to walk to the clicked floor cell. If that cell is blocked one of eight neighbour offsets is tried. A running action and script of the person are stopped first.",
+      "doc": "Every selected, controllable person is told to walk to the clicked floor cell. The clicked cell is tried first, then six neighbour offsets in a fixed order; a cell outside the walk map or with id 0 or 0xd is skipped. The seventh offset is computed but never accepted, so when none of the first seven fits the person walks to the clicked cell anyway. A running action and script of the person are stopped first.",
       "src": "0x005318f7"
     },
     {

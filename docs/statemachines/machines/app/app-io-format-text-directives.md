@@ -12,7 +12,7 @@ io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The te
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 24 | 45 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Text formatting directives (io_FormatTextBuffer)](../../svg/app/app-io-format-text-directives.svg)
 
@@ -131,21 +131,21 @@ stateDiagram-v2
 | 3 | Article case 4 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051be50` |
 | 4 | Copy plain text | directive | `ch == 0x43` | Clear | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b01c` |
 | 5 | Clear | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b01c` |
-| 6 | Copy plain text | directive | `ch == 0x44` | Season of a date | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051c078` |
+| 6 | Copy plain text | directive | `ch == 0x44` | Season of a date | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_PackGameTime` `gm_GetSeasonFromDate` | `0x0051c078` |
 | 7 | Season of a date | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051c078` |
 | 8 | Copy plain text | directive | `ch == 0x45` | Article case 6 | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bef1` |
 | 9 | Article case 6 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bef1` |
 | 10 | Copy plain text | directive | `ch == 0x46` | Render directive F | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bd6f` |
 | 11 | Render directive F | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bd6f` |
-| 12 | Copy plain text | directive | `ch == 0x47` | Gebaeude name | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051c11c` |
+| 12 | Copy plain text | directive | `ch == 0x47` | Gebaeude name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SelectDelimitedString` `io_CopyTrailingDigits` `main_GetLanguage` | `0x0051c11c` |
 | 13 | Gebaeude name | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051c11c` |
 | 14 | Copy plain text | directive | `ch == 0x49` | Number with thousands dots | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b63d` |
 | 15 | Number with thousands dots | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b63d` |
-| 16 | Copy plain text | directive | `ch == 0x4e` | Person name | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bf3a` |
+| 16 | Copy plain text | directive | `ch == 0x4e` | Person name | The letter after the marker and optional digit selects this handler through the jump table. |  | `gm_FormatEntityTitleAndName` | `0x0051bf3a` |
 | 17 | Person name | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bf3a` |
-| 18 | Copy plain text | directive | `ch == 0x53 \|\| ch == 0x73` | Text or noun | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b02b` |
+| 18 | Copy plain text | directive | `ch == 0x53 \|\| ch == 0x73` | Text or noun | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SelectDelimitedString` `io_CopyTrailingDigits` `main_GetLanguage` | `0x0051b02b` |
 | 19 | Text or noun | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b02b` |
-| 20 | Copy plain text | directive | `ch == 0x54` | Money amount | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b95e` |
+| 20 | Copy plain text | directive | `ch == 0x54` | Money amount | The letter after the marker and optional digit selects this handler through the jump table. |  | `d2_FormatCurrencyString` | `0x0051b95e` |
 | 21 | Money amount | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b95e` |
 | 22 | Copy plain text | directive | `ch == 0x55` | Article case 2 | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bdbe` |
 | 23 | Article case 2 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bdbe` |
@@ -159,13 +159,13 @@ stateDiagram-v2
 | 31 | Decimal number | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051baa7` |
 | 32 | Copy plain text | directive | `ch == 0x69` | Integer | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b4d2` |
 | 33 | Integer | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b4d2` |
-| 34 | Copy plain text | directive | `ch == 0x72` | Random text | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051c5ca` |
+| 34 | Copy plain text | directive | `ch == 0x72` | Random text | The letter after the marker and optional digit selects this handler through the jump table. |  | `ReportClientMessage` `gm_RandomMod` | `0x0051c5ca` |
 | 35 | Random text | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051c5ca` |
 | 36 | Copy plain text | directive | `ch == 0x75` | Article case 1 | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bd75` |
 | 37 | Article case 1 | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bd75` |
 | 38 | Copy plain text | directive | `ch == 0x76` | Render directive v | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051bd55` |
 | 39 | Render directive v | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051bd55` |
-| 40 | Copy plain text | directive | `ch == 0x77` | Objekt name | The letter after the marker and optional digit selects this handler through the jump table. |  |  | `0x0051b9e8` |
+| 40 | Copy plain text | directive | `ch == 0x77` | Objekt name | The letter after the marker and optional digit selects this handler through the jump table. |  | `io_SelectDelimitedString` | `0x0051b9e8` |
 | 41 | Objekt name | done |  | Copy plain text | The directive was replaced or skipped and scanning goes on behind it. |  |  | `0x0051b9e8` |
 | 42 | Copy plain text | directive |  | Unknown letter | No handler exists for this letter. |  |  | `0x0051afc4` |
 | 43 | Unknown letter | done |  | Copy plain text | Scanning goes on with the next character. |  |  | `0x0051afc4` |

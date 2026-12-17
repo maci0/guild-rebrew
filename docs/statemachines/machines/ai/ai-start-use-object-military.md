@@ -12,7 +12,7 @@ Pick callback of computer player method 0x1b: use military object 0x161 on one o
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 8 | 15 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x1b UseObject (Military) (pick)](../../svg/ai/ai-start-use-object-military.svg)
 
@@ -64,16 +64,16 @@ stateDiagram-v2
 | 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectMilitary.c:51` |
 | 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectMilitary.c:51` |
 | 2 | Selected (returns 0x1b or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectMilitary.c:51` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartUseObjectMilitary.c:69` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectMilitary.c:69` |
 | 4 | Top-level call? | automatic |  | Own building found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectMilitary.c:69` |
-| 5 | Own building found? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartUseObjectMilitary.c:73` |
-| 6 | Own building found? | automatic |  | Need high enough? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectMilitary.c:73` |
-| 7 | Need high enough? | automatic | `rnd4 + avg_x59 < 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartUseObjectMilitary.c:87` |
-| 8 | Need high enough? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectMilitary.c:87` |
-| 9 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectMilitary.c:91` |
-| 10 | Inventory usable? | automatic |  | Owns object 0x161? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectMilitary.c:92` |
+| 5 | Own building found? | automatic | `!building_found` | Rejected (returns 0) | No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartUseObjectMilitary.c:73` |
+| 6 | Own building found? | automatic |  | Need high enough? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartUseObjectMilitary.c:73` |
+| 7 | Need high enough? | automatic | `rnd4 + avg_x59 < 6` | Rejected (returns 0) | The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used. | returns `0` | `gm_RandomMod` | `ai_StartUseObjectMilitary.c:87` |
+| 8 | Need high enough? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `ai_StartUseObjectMilitary.c:87` |
+| 9 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 1` | Rejected (returns 0) | The inventory is full without object 0x161, or the object is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectMilitary.c:91` |
+| 10 | Inventory usable? | automatic |  | Owns object 0x161? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectMilitary.c:92` |
 | 11 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0 && sub_ret != 0` | Selected (returns 0x1b or sub-method id) | A purchase method takes the request for object 0x161 (request code 2). | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectMilitary.c:102` |
-| 12 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0` | Rejected (returns 0) | No method can buy the object now. | returns `0` |  | `ai_StartUseObjectMilitary.c:107` |
+| 12 | Owns object 0x161? | automatic | `cnt_total < 6 && cnt_free == 0` | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectMilitary.c:107` |
 | 13 | Owns object 0x161? | automatic | `cnt_free != 0` | Selected (returns 0x1b or sub-method id) | The character will use its military object on the chosen building of its own. out1 = {type 1, object id}, out2 = {type 4, building id, d 0x1b}. | `ret = 0x1b`<br>returns `0x1b` |  | `ai_StartUseObjectMilitary.c:119` |
 | 14 | Owns object 0x161? | automatic |  | Rejected (returns 0) | Neither the object nor a free slot. | returns `0` |  | `ai_StartUseObjectMilitary.c:128` |
 

@@ -31,7 +31,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x10 of the byte at entity+0x1cc: the entity has already cursed. Set by the run callback."
+      "doc": "Mask 0x10 of the byte at entity+0x1cc: the entity has already cursed this round. Requested by the run callback and cleared at every round change."
     },
     {
       "name": "action",
@@ -149,7 +149,7 @@
       "id": "c-flag",
       "label": "Already cursed?",
       "kind": "choice",
-      "doc": "An entity may hold only one curse at a time. Bit 0x10 marks that it has already cursed someone."
+      "doc": "An entity may curse only once per round. Mask 0x10 of +0x1cc marks that it has already cursed in this round."
     },
     {
       "id": "c-action",
@@ -263,7 +263,7 @@
       "guard": "flag_0x10",
       "returns": "0",
       "src": "ai_StartVerfluchen.c:43",
-      "doc": "The actor already has a curse running, so it cannot curse again."
+      "doc": "The actor has already cursed someone this round, so it cannot curse again until the round changes."
     },
     {
       "from": "c-flag",
@@ -299,6 +299,9 @@
     {
       "from": "c-pre",
       "to": "c-building",
+      "calls": [
+        "gm_CheckStatLevel"
+      ],
       "src": "ai_StartVerfluchen.c:49",
       "doc": "The actor is able to curse. It now needs a place to do it."
     },
@@ -317,6 +320,10 @@
     {
       "from": "c-building",
       "to": "c-rival",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetBuildingSlotCapacity"
+      ],
       "src": "ai_StartVerfluchen.c:70",
       "doc": "A suitable building exists. Its slot capacity limits the curse strength."
     },
@@ -337,6 +344,12 @@
       "to": "c-tier",
       "actions": [
         "n = capacity - 1"
+      ],
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod",
+        "gm_SumQueryEntryValues",
+        "gm_CalcPersonWealth"
       ],
       "src": "ai_StartVerfluchen.c:80",
       "doc": "A victim is chosen. The strength is now lowered until the actor can pay for it."

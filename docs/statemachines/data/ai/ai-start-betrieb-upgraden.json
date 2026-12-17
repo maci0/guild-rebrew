@@ -109,14 +109,14 @@
     {
       "id": "c-req",
       "label": "Incoming request empty?",
-      "doc": "Lines 50 and 53 reject a nonzero type for both busy == 0 and busy != 0.",
+      "doc": "A request already filled in by a caller is refused, whether or not the call is nested (busy == 0 and busy != 0 both test it).",
       "kind": "choice"
     },
     {
       "id": "c-building",
       "label": "Building found?",
       "kind": "choice",
-      "doc": "One of the actor's own business buildings is picked through the favor filter."
+      "doc": "A random building owned by the actor (filter kind 4, category mask 0xa07d7bb0 and category 32, not flagged 1 at +0x5a, with a scene object) is picked by probing the 256 building records from a random start."
     },
     {
       "id": "c-upgrade",
@@ -215,6 +215,9 @@
     {
       "from": "c-building",
       "to": "c-upgrade",
+      "calls": [
+        "ai_FindEntityInFavorRange"
+      ],
       "src": "ai_StartBetriebUpgraden.c:60",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -233,6 +236,10 @@
     {
       "from": "c-upgrade",
       "to": "c-target",
+      "calls": [
+        "gm_ResolveEntityById",
+        "ai_FindMissingBuildingUpgrade"
+      ],
       "src": "ai_StartBetriebUpgraden.c:68",
       "doc": "An upgrade is missing. A purchase request for it is built."
     },
@@ -253,7 +260,7 @@
         "target_type = 4"
       ],
       "src": "ai_StartBetriebUpgraden.c:78",
-      "doc": "This test is passed and the evaluation moves on to the next question."
+      "doc": "The missing item has no container, so the request names the building itself (type 4, building id)."
     },
     {
       "from": "c-sub",
@@ -271,6 +278,9 @@
     {
       "from": "c-sub",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartBetriebUpgraden.c:85",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."

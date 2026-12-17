@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "lifecycle",
-  "summary": "Computer player method 0x1d: use an object that gives action points (APS). The pick callback checks objects 0x173 and 0x15b, buys a missing one through a sub-method, or selects an owned one. The run callback uses the object and stores the signed effect in g_1009658.",
+  "summary": "Computer player method 0x1d: use an object that gives action points (APS). The pick callback checks objects 0x173 and 0x15b, buys a missing one through a sub-method, or selects an owned one. The run callback uses the object and stores g_1009638 * def.f_c in g_1009658 when the result-text flag is 1.",
   "sources": [
     {
       "function": "ai_StartUseObjectAps",
@@ -108,7 +108,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Run: effect_direction after gm_UseSpecialObject (preset to 0)."
+      "doc": "Run: request field +0xc (preset to 0) after gm_UseSpecialObject. gm_UseSpecialObject sets it to 1, or to 0 only for object 0x175 on a failed 0.66 roll; it is a show-result-text flag, not a success or backfire direction. No known effect handler writes -1, so for the APS objects 0x173 and 0x15b it is 1 whenever the use returns 1."
     },
     {
       "name": "effect_scale_x2",
@@ -160,7 +160,7 @@
       "id": "c-busy",
       "label": "busy == 0?",
       "kind": "choice",
-      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+      "doc": "Entry test: only a request with request code 0 is served. A nonzero parent method id is accepted and replaces 0x1d as the method passed to sub-methods."
     },
     {
       "id": "c-slots",
@@ -201,7 +201,7 @@
       "id": "r-use",
       "label": "gm_UseSpecialObject",
       "kind": "choice",
-      "doc": "The actor uses the object through the shared special object routine, which reports whether it worked and in which direction."
+      "doc": "The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag."
     },
     {
       "id": "run-ok",
@@ -300,11 +300,14 @@
       ],
       "returns": "0",
       "src": "ai_StartUseObjectAps.c:53",
-      "doc": "This test fails, so the action is not available to the actor this turn."
+      "doc": "The inventory is full without one of the two objects, or both are blocked, so the method is refused."
     },
     {
       "from": "c-slots",
       "to": "c-own",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartUseObjectAps.c:54",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -351,6 +354,9 @@
     {
       "from": "c-buy",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartUseObjectAps.c:71",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
@@ -382,6 +388,9 @@
     {
       "from": "c-use",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartUseObjectAps.c:91",
       "doc": "No method takes the use request for object 0x173."
@@ -402,6 +411,7 @@
       "to": "run-failed",
       "guard": "!def_found",
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -411,6 +421,10 @@
     {
       "from": "r-item",
       "to": "r-use",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
+      ],
       "src": "ai_StartEducationObject.c:78",
       "doc": "Object and definition are present, so the actor uses the object."
     },
@@ -433,9 +447,12 @@
         "run_ret = 0x1d",
         "effect_scale_x2 = 2"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x1d",
       "src": "ai_StartEducationObject.c:84",
-      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+      "doc": "The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update."
     },
     {
       "from": "r-use",
@@ -445,9 +462,12 @@
         "run_ret = 0x1d",
         "effect_scale_x2 = -1"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x1d",
       "src": "ai_StartEducationObject.c:88",
-      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+      "doc": "Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value."
     },
     {
       "from": "r-use",
@@ -456,9 +476,12 @@
         "run_ret = 0x1d",
         "effect_scale_x2 = 0"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x1d",
       "src": "ai_StartEducationObject.c:92",
-      "doc": "The object was used without a reported direction. The action still counts as executed."
+      "doc": "The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [

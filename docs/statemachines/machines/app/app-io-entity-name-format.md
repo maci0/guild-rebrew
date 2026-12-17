@@ -12,7 +12,7 @@ Builds the display name of a character in one of nine layouts selected by the fo
 | --- | --- | ---: | ---: | --- |
 | dispatcher | 2 (Feature) | 13 | 21 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Person name layouts (io_FormatEntityNameMarkup)](../../svg/app/app-io-entity-name-format.svg)
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | 1 First name | `1` | normal | Only the name at +0x30. In the possessive variant an s or an apostrophe is added. |  |
 | 2 Title and first name | `2` | normal | The title from the text bank at 0x114 (0x11e for the other sex) chosen by byte +0xd, then the first name. Without a title only the name. |  |
 | 3 Office, first and family name | `3` | normal | The office or rank title chosen by byte +0x166 (text bank 0x253 or 0x27b), then first name and family name as far as they exist. The possessive ending is added after the family name. |  |
-| 4 Role and first name | `4` | normal | A role title chosen by byte +0x164 (bank 0x130 or 0x18f) or else byte +0x165 (bank 0x20d or 0x230), then the first name. Bank 0x130/0x18f is the master grade (key _BERUFE, entry 0 'No Master Grade', 1 'Master Thief'), bank 0x20d/0x230 the job (key _PERSONAL, entry 0 freelance, 1 'Journeyman Thief'). |  |
+| 4 Role and first name | `4` | normal | A role title chosen by byte +0x164 (bank 0x130 or 0x18f) or else byte +0x165 (bank 0x20d or 0x230), then the first name. In the possessive variant an s or an apostrophe is appended after the first name, and twice when the character has neither title (the untitled branch already formats it with the ending). Bank 0x130/0x18f is the master grade (key _BERUFE, entry 0 'No Master Grade', 1 'Master Thief'), bank 0x20d/0x230 the job (key _PERSONAL, entry 0 freelance, 1 'Journeyman Thief'). |  |
 | 5 Office title only | `5` | normal | Only the office or rank title of byte +0x166. |  |
 | 6 Family name | `6` | normal | The family name at +0x40, or the first name when there is none. |  |
 | 7 First and family name | `7` | normal | First name and family name joined by the markup $A, with possessive ending if asked for. |  |

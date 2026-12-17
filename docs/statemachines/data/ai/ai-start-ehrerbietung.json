@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x20 of the byte at entity+0x1cc."
+      "doc": "Mask 0x20 of the byte at entity+0x1cc, set by ai_RunEhrerbietung after homage was paid."
     },
     {
       "name": "x194",
@@ -120,7 +120,7 @@
       "id": "c-flag",
       "label": "Flag 0x20 clear?",
       "kind": "choice",
-      "doc": "Bit 0x20 at +0x1cc marks that the actor has already paid homage (set elsewhere, not traced)."
+      "doc": "Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung.c:17 sets it through cm_RequestChangeBits. No code that clears it was found by grep."
     },
     {
       "id": "c-x194",

@@ -53,7 +53,14 @@
       "role": "input",
       "type": "int",
       "init": 0,
-      "doc": "Third argument. Bit 2 selects the mouse cooperative level 0xa instead of 5, bit 1 the keyboard level 0x15 instead of 0xa."
+      "doc": "Third argument, stored as io_MouseAcquireFlags. Mask 2 selects the mouse cooperative level 0xa instead of 5, mask 1 the keyboard level 0x15 instead of 0xa; mask 4 is read later by io_PollMouseInput (follow the Windows cursor)."
+    },
+    {
+      "name": "activated",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_WindowActivated, set to 1 once by main_OpenEngine. Before that, focus changes do not touch the devices."
     },
     {
       "name": "result",
@@ -212,9 +219,10 @@
         "result = 0"
       ],
       "calls": [
+        "io_AcquireKeyboard",
         "io_FormatInputError"
       ],
-      "doc": "The keyboard could not be opened, so the game cannot read input and the setup fails.",
+      "doc": "The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt.",
       "src": "io_InitDirectInputMouse.c:167"
     },
     {
@@ -231,6 +239,9 @@
       "event": "step",
       "actions": [
         "result = 0"
+      ],
+      "calls": [
+        "io_FormatInputError"
       ],
       "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
       "src": "io_InitDirectInputMouse.c:182"
@@ -253,22 +264,37 @@
       "from": "acquired",
       "to": "released",
       "event": "focus-lost",
+      "guard": "activated",
       "calls": [
         "io_AcquireKeyboard",
-        "io_AcquireMouse"
+        "io_AcquireMouse",
+        "msx_ReleaseAllDrivers",
+        "SetWindowPos"
       ],
-      "doc": "The player switched to another program, so the game stops reading input.",
+      "doc": "The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom.",
       "src": "main_WindowProc.c:102"
+    },
+    {
+      "from": "acquired",
+      "to": "acquired",
+      "event": "focus-lost",
+      "doc": "Before main_OpenEngine has set main_WindowActivated, a deactivation only marks the window minimized and moves it to the bottom; the devices stay acquired.",
+      "calls": [
+        "SetWindowPos"
+      ],
+      "src": "main_WindowProc.c:100"
     },
     {
       "from": "released",
       "to": "acquired",
       "event": "focus-gained",
       "calls": [
+        "d3_TestCooperativeLevel",
+        "msx_ReacquireAllWaveDrivers",
         "io_AcquireKeyboard",
         "io_AcquireMouse"
       ],
-      "doc": "The player came back and input is read again.",
+      "doc": "The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again.",
       "src": "main_WindowProc.c:90"
     },
     {

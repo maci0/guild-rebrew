@@ -12,7 +12,7 @@ main_RoundEndRequested (0x774960) latches the end of the playable part of a roun
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Round end request flag](../../svg/app/app-round-end-request.svg)
 
@@ -81,5 +81,5 @@ stateDiagram-v2
 ## Notes
 
 - The reset is read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH). The setters are in main_RunFrameLoop, which is RELOC.
-- Other writers of main_RoundEndRequested outside this slice were not searched.
+- One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form "Runde beenden" and, when the player picks button 2, sets main_RoundEndRequested to 1 and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog.c:31). No caller of it was found in the source tree.
 - The clock is resumed by main_RunGameLoop in its round end (tb_SetCallbackPaused(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.

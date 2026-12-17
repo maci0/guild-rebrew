@@ -73,7 +73,7 @@
 <rect class="fa-lbg" x="1355.0" y="176.0" width="245" height="48" rx="4"/>
 <text class="fa-ev" x="1477.5" y="190.0" text-anchor="middle">step</text>
 <text class="fa-gd" x="1477.5" y="204.0" text-anchor="middle">[index + 1 &gt;= count &amp;&amp; exact_end &amp;…]</text>
-<text class="fa-ac" x="1477.5" y="218.0" text-anchor="middle">/ index++ …</text>
+<text class="fa-ac" x="1477.5" y="218.0" text-anchor="middle">/ exact_end = (in_city &amp;&amp; retar… …</text>
 </g>
 <g class="fa-edge" data-i="6">
 <path class="fa-line" d="M1180.0,130.0 C1011.0,154.0 1011.0,165.0 1011.0,174.5 C1011.0,184.0 1011.0,192.0 1011.0,200.0 C1011.0,208.0 1011.0,216.0 1011.0,225.5 C1011.0,235.0 1011.0,246.0 921.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1180.0,130.0 C1011.0,154.0 1011.0,165.0 1011.0,174.5 C1011.0,184.0 1011.0,192.0 1011.0,200.0 C1011.0,208.0 1011.0,216.0 1011.0,225.5 C1011.0,235.0 1011.0,246.0 921.0,268.0"/>

@@ -12,7 +12,7 @@ Creates the starting figures of a new game in two command batches. Batch one all
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 6 | 7 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Starting figures and bonus distribution](../../svg/commands/cm-distribute-starting-wares.svg)
 

@@ -142,6 +142,9 @@
         "msx_InitSample",
         "sbs_GetFileSize",
         "m_alloc",
+        "fopen",
+        "fread",
+        "sbs_GetAudioFormat",
         "msx_SetSampleData",
         "msx_StartSample"
       ],
@@ -175,6 +178,9 @@
         "msx_InitSample",
         "m_FreeTracked",
         "m_alloc",
+        "fopen",
+        "fread",
+        "sbs_GetAudioFormat",
         "msx_SetSampleData",
         "msx_StartSample"
       ],
@@ -193,6 +199,9 @@
         "msx_InitSample",
         "m_FreeTracked",
         "m_alloc",
+        "fopen",
+        "fread",
+        "sbs_GetAudioFormat",
         "msx_SetSampleData",
         "msx_StartSample"
       ],
@@ -234,7 +243,7 @@
         "sbs_PlaySample"
       ],
       "src": "sbs_PlaySample.c:94",
-      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1."
+      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample.c:108). A set with no entries divides by zero in rand() % size."
     },
     {
       "from": "playing",
@@ -264,6 +273,7 @@
       "to": "no-handle",
       "event": "shutdown",
       "calls": [
+        "sbs_DestroySB",
         "msx_ReleaseSampleHandle",
         "m_FreeTracked",
         "d3snd_Shutdown"
@@ -279,6 +289,7 @@
         "playing = 0"
       ],
       "calls": [
+        "sbs_DestroySB",
         "msx_ReleaseSampleHandle",
         "m_FreeTracked",
         "d3snd_Shutdown"

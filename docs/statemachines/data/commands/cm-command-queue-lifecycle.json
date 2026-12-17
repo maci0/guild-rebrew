@@ -64,6 +64,13 @@
         "2": "type 3, wrong magic"
       },
       "doc": "Outcome of the wait for the server's init reply."
+    },
+    {
+      "name": "online",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_ClientSocket is not -1, so a server connection exists."
     }
   ],
   "events": [
@@ -178,7 +185,7 @@
       "calls": [
         "nt_CloseClientConnection"
       ],
-      "doc": "No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:16 and :19).",
+      "doc": "No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:16 and :19). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too.",
       "src": "cm_ResetCommandQueue.c:61"
     },
     {
@@ -203,7 +210,15 @@
         "nt_CloseClientConnection"
       ],
       "doc": "So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open.",
-      "src": "cm_EnqueueCommand.c:23"
+      "src": "cm_EnqueueCommand.c:23",
+      "guard": "online"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "pool-exhausted",
+      "src": "cm_EnqueueCommand.c:25",
+      "doc": "Without a server connection the received command is dropped: cm_EnqueueCommand returns 1 and nothing is closed, so that command never runs."
     }
   ],
   "notes": [

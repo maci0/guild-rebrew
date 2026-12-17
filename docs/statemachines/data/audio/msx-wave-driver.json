@@ -73,6 +73,13 @@
       "doc": "msx_CountActiveWaveDrivers() == 1 and msx_SampleHandleLimit == 0."
     },
     {
+      "name": "reacquired",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AIL_digital_handle_reacquire returned nonzero. The call is only made when the message argument is at least 0x400; the game passes WM_PRIVATE_7E7."
+    },
+    {
       "name": "limit_set",
       "role": "output",
       "type": "bool",
@@ -250,19 +257,30 @@
         "AIL_digital_handle_release"
       ],
       "doc": "The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0.",
-      "src": "msx_ReleaseDigitalHandle.c:3"
+      "src": "msx_ReleaseDigitalHandle.c:16"
     },
     {
       "from": "suspended",
       "to": "open",
+      "event": "focus-back",
+      "guard": "ail_up && reacquired",
+      "calls": [
+        "AIL_digital_handle_reacquire"
+      ],
+      "doc": "The player is back in the game, so the sound card is taken back.",
+      "src": "msx_ReacquireWaveDriver.c:12"
+    },
+    {
+      "from": "suspended",
+      "to": "suspended",
       "event": "focus-back",
       "guard": "ail_up",
       "calls": [
         "AIL_digital_handle_reacquire",
         "PostMessageA"
       ],
-      "doc": "The player is back in the game, so the sound card is taken back. When the reacquire fails (returns 0), the function posts the given window message (>= 0x400) to try again, and the handle stays released.",
-      "src": "msx_ReacquireWaveDriver.c:3"
+      "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds.",
+      "src": "msx_ReacquireWaveDriver.c:13"
     }
   ],
   "notes": [

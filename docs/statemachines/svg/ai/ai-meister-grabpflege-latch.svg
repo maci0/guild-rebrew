@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 753 530" width="753" height="530" role="img" aria-labelledby="t d" data-machine="ai-meister-grabpflege-latch" data-body="0 74 753 456">
-<title id="t">Meister grave care trigger (Grabpflege)</title><desc id="d">Three times a day (hours 7, 12 and 18) the Meister (workshop manager) of a graveyard starts grave care (Grabpflege, action 0x8d) once. Bit 0x800 at entity+0x1b4 latches the hour so the order is sent only once per trigger hour.</desc>
+<title id="t">Meister grave care trigger (Grabpflege)</title><desc id="d">Three times a day (hours 7, 12 and 18) every Meister (workshop manager) that ai_PlanMasterProduction reaches tries once to start grave care (Grabpflege, action 0x8d) in his building; only a building with object 0x1f8 and a grave slot below the threshold gets one. Mask 0x800 at entity+0x1b4 latches the hour so the attempt runs only once per trigger hour.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

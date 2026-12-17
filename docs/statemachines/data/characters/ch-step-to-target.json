@@ -59,6 +59,11 @@
       "id": "step",
       "label": "ch_StepToTargetPosition()",
       "doc": "The per frame update moves a gliding character one small step toward its target."
+    },
+    {
+      "id": "path-fail",
+      "label": "ch_BuildWalkPath() finds no path",
+      "doc": "A walk action of this character asked FindPath for a route and got none."
     }
   ],
   "initial": "idle",
@@ -139,9 +144,23 @@
       ],
       "src": "ch_StepToTargetPosition.c:47",
       "doc": "The character slides one step closer and one step of its budget is used up."
+    },
+    {
+      "from": "gliding",
+      "to": "idle",
+      "event": "path-fail",
+      "actions": [
+        "steps = 0",
+        "snapped = 0"
+      ],
+      "calls": [
+        "FindPath"
+      ],
+      "src": "ch_BuildWalkPath.c:164",
+      "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are."
     }
   ],
   "notes": [
-    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller was found in the reconstructed C, and gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type."
+    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:164, clears it. gm_EquipDuelist.c:20 writes an int to +0x110 of a different object type."
   ]
 }

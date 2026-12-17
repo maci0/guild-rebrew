@@ -12,7 +12,7 @@ ch_FinishAnimation is polled by animation handlers. On the first call of an entr
 | --- | --- | ---: | ---: | --- |
 | fsm | 4 (Micro) | 2 | 8 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Finish animation helper](../../svg/characters/ch-finish-animation.svg)
 

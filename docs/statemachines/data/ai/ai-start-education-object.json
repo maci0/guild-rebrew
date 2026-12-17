@@ -179,6 +179,9 @@
     {
       "from": "c-slots",
       "to": "c-own",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartEducationObject.c:124",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
@@ -229,6 +232,9 @@
     {
       "from": "c-buy",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartEducationObject.c:159",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."

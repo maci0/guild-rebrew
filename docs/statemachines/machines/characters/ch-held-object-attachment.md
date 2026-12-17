@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-held-object-attachment.json`](../../data/cha
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment name is ob_<OBJECT NAME> in upper case; the current name is held at +0x64 of the character.
+Keeps body attachment slot 2 of an entity's character in line with its equipped combat gear. The attachment model is ob_<OBJECT NAME> in upper case. +0x64 of the character holds the attached scene object (right hand), and the name stored at the start of that object is compared with the wanted name.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-held-object-attachment)
 
@@ -12,7 +12,7 @@ Keeps body attachment slot 2 of an entity's character in line with its equipped 
 | --- | --- | ---: | ---: | --- |
 | lifecycle | 3 (Component) | 2 | 6 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Held object attachment](../../svg/characters/ch-held-object-attachment.svg)
 
@@ -70,4 +70,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The object name comes from lpObjektePROT, record size 0x41, name at +1.
+- The object name comes from lpObjektePROT, record size 0x41, name at +1. _strupr converts that table entry to upper case in place.
+- When d3_CreateSceneModelObject fails, ch_SetBodyAttachment leaves +0x64 null (ch_SetBodyAttachment.c:33), so the transitions to attached then end in the empty state; that failure is not modelled.

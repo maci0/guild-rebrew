@@ -12,7 +12,7 @@ One pass that brings up the game subsystems behind the first loading form: text 
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 9 | 13 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Engine open sequence (main_OpenEngine)](../../svg/app/app-engine-open.svg)
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 | `sound_enabled` | input | bool | 1 |  | d3snd_SoundEnabled, from game.INI [Sound] sfx. |
 | `sb_init_failed` | input | bool | 0 |  | sb_Init(10000000, 0x30, 2, 0x10, 44100) returned nonzero. |
 | `music_enabled` | input | bool | 1 |  | msx_MusicEnabled, from game.INI [Sound] msx. |
-| `fade_done` | input | bool | 0 |  | Bit 4 of the first byte of the fade overlay sprite. |
+| `fade_done` | input | bool | 0 |  | Mask 4 of the first byte of the fade overlay sprite: set when the fade has finished. |
 | `sound_on` | output | bool | 0 |  | d3snd_SoundEnabled after the sound phase. |
 | `music_on` | output | bool | 0 |  | msx_MusicEnabled after the sound phase. |
 | `result` | output | int | 0 |  | Return value. |

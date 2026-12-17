@@ -19,7 +19,7 @@
       "function": "sb_InitializeVoicePlayback",
       "module": "GOLD",
       "va": "0x00427110",
-      "basis": "source"
+      "basis": "native"
     }
   ],
   "variables": [
@@ -130,7 +130,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The voice is marked as fading in (playback flag bit 1)."
+      "doc": "The voice is marked as fading in (playback flag mask 1)."
     },
     {
       "name": "repeat_interval",
@@ -200,7 +200,7 @@
     {
       "id": "started",
       "label": "Sample started",
-      "doc": "The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag bit 8 is cleared, msx_StartSample is called."
+      "doc": "The sound is now being heard. last_start_tick and the sample's last_play_tick are set to now, flag mask 8 is cleared, msx_StartSample is called."
     },
     {
       "id": "failed",

@@ -93,25 +93,25 @@
       "id": "c23",
       "label": "0x23 cm_ExRemoveStraftat",
       "value": "0x23",
-      "doc": "Deletes a crime record, for example after its trial or when it expires. Client handler: cm_ExRemoveStraftat. Server handler: cm_ChainNoop."
+      "doc": "Releases one reference to a crime record: gs_RemoveStraftat lowers its count and deletes the record, its crime grid entry and its evidence links only when the count reaches 0 (or the command forces it) and the record is in state 1. Client handler: cm_ExRemoveStraftat. Server handler: cm_ChainNoop."
     },
     {
       "id": "c24",
       "label": "0x24 cm_ExLinkEvidence",
       "value": "0x24",
-      "doc": "Links a piece of Beweis (evidence) to a crime record. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExLinkEvidence. Server handler: cm_ChainNoop."
+      "doc": "Stores an (owner, key) pair in a free slot of the 0x800 entry evidence link table, which ties a person who holds evidence to a crime record. Client handler: cm_ExLinkEvidence. Server handler: cm_ChainNoop."
     },
     {
       "id": "c25",
       "label": "0x25 cm_ExClearEvidenceLink",
       "value": "0x25",
-      "doc": "Removes an evidence link from a crime record. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExClearEvidenceLink. Server handler: cm_ChainNoop."
+      "doc": "Removes the matching (owner, key) pair from the evidence link table. Client handler: cm_ExClearEvidenceLink. Server handler: cm_ChainNoop."
     },
     {
       "id": "c26",
       "label": "0x26 cm_ExSendCutInfo",
       "value": "0x26",
-      "doc": "Sends state of a running cutscene to the other players. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSendCutInfo. Server handler: cm_ChainNoop."
+      "doc": "Delivers one participant's cutscene status (valid, ready and time fields) and stores it in that participant's slot when the cutscene is the active one. Client handler: cm_ExSendCutInfo. Server handler: cm_ChainNoop."
     },
     {
       "id": "c27",
@@ -123,19 +123,19 @@
       "id": "c28",
       "label": "0x28 cm_ExCreateCutsceneEntry",
       "value": "0x28",
-      "doc": "Adds an entry to a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExCreateCutsceneEntry. Server handler: cm_ChainNoop."
+      "doc": "Creates a cutscene record in the cutscene queue from the payload, like 0x27 but without taking the server's cutscene id and timestamp. A full queue is reported as \"Cutscene-Queue is full!\". Client handler: cm_ExCreateCutsceneEntry. Server handler: cm_ChainNoop."
     },
     {
       "id": "c29",
       "label": "0x29 cm_ExAddCutsceneParticipant",
       "value": "0x29",
-      "doc": "Adds a character as participant of a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExAddCutsceneParticipant. Server handler: cm_ChainNoop."
+      "doc": "Adds a character as participant of a cutscene. Client handler: cm_ExAddCutsceneParticipant. Server handler: cm_ChainNoop."
     },
     {
       "id": "c2a",
       "label": "0x2a cm_ExRemoveCutsceneParticipant",
       "value": "0x2a",
-      "doc": "Removes a participant from a cutscene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExRemoveCutsceneParticipant. Server handler: cm_ChainNoop."
+      "doc": "Removes a participant from a cutscene. Client handler: cm_ExRemoveCutsceneParticipant. Server handler: cm_ChainNoop."
     },
     {
       "id": "c2b",
@@ -159,25 +159,25 @@
       "id": "c2e",
       "label": "0x2e cm_ExWalkToDummyAction",
       "value": "0x2e",
-      "doc": "Starts a walk of a character to a 'dummy', a named marker point in a scene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExWalkToDummyAction. Server handler: cm_ChainNoop."
+      "doc": "Queues the walk action 0x2d (ch_WalkOnPath, animation \"bewegung/gehen\") for the character named sp_<id>, with three parameters from the packet. Client handler: cm_ExWalkToDummyAction. Server handler: cm_ChainNoop."
     },
     {
       "id": "c2f",
       "label": "0x2f cm_ExChrWalkToDummy",
       "value": "0x2f",
-      "doc": "Makes a character walk to a dummy marker. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExChrWalkToDummy. Server handler: cm_ChainNoop."
+      "doc": "Makes a character stand up and walk to a named dummy marker in the scene of an Objekt or Gebaeude, or, without a dummy name, enter that scene with action 0x39. Client handler: cm_ExChrWalkToDummy. Server handler: cm_ChainNoop."
     },
     {
       "id": "c30",
       "label": "0x30 cm_ExChrGotoSceneObject",
       "value": "0x30",
-      "doc": "Makes a character walk to an object in the scene. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExChrGotoSceneObject. Server handler: cm_ChainNoop."
+      "doc": "Makes a character walk to an object or to the entrance of a building in its scene. Client handler: cm_ExChrGotoSceneObject. Server handler: cm_ChainNoop."
     },
     {
       "id": "c31",
       "label": "0x31 cm_ExCancelCharacterActions",
       "value": "0x31",
-      "doc": "Cancels the actions a character is currently performing. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExCancelCharacterActions. Server handler: cm_ChainNoop."
+      "doc": "Cancels every queued action of a character (ch_CancelActionQueue). Client handler: cm_ExCancelCharacterActions. Server handler: cm_ChainNoop."
     },
     {
       "id": "c32",
@@ -195,25 +195,25 @@
       "id": "c34",
       "label": "0x34 cm_ExSpawnBuildingCharacter",
       "value": "0x34",
-      "doc": "Makes a character appear at a building. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSpawnBuildingCharacter. Server handler: cm_ChainNoop."
+      "doc": "Creates the 3D character of a person in a building (init_SpawnBuildingCharacter); a person that already has a character is refused. Client handler: cm_ExSpawnBuildingCharacter. Server handler: cm_ChainNoop."
     },
     {
       "id": "c35",
       "label": "0x35 cm_ExChrGotoBuilding",
       "value": "0x35",
-      "doc": "Sends a character to a building. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExChrGotoBuilding. Server handler: cm_ChainNoop."
+      "doc": "Sends a character to a building. (Meaning taken from the handler name; the native body, SIZE_MISMATCH in C, was read only for its result: status 1 with kind 7 and the character, 0x004cb434.) Client handler: cm_ExChrGotoBuilding. Server handler: cm_ChainNoop."
     },
     {
       "id": "c36",
       "label": "0x36 cm_ExUseGate",
       "value": "0x36",
-      "doc": "Makes a character pass a gate. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExUseGate. Server handler: cm_ChainNoop."
+      "doc": "Makes a character walk through a gate of a building into the scene behind it (ch_UseGate). Client handler: cm_ExUseGate. Server handler: cm_ChainNoop."
     },
     {
       "id": "c37",
       "label": "0x37 cm_ExPlayCharacterAnimation",
       "value": "0x37",
-      "doc": "Plays an animation on a character. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExPlayCharacterAnimation. Server handler: cm_ChainNoop."
+      "doc": "Queues an animation, named in the packet, on a character (ch_QueuePlayAnimation). Client handler: cm_ExPlayCharacterAnimation. Server handler: cm_ChainNoop."
     },
     {
       "id": "c38",
@@ -255,7 +255,7 @@
       "id": "c3e",
       "label": "0x3e cm_ExSwapEntityModel",
       "value": "0x3e",
-      "doc": "Swaps the 3D model of a character or object. (Meaning taken from the handler name. The body was not read for this slice.) Client handler: cm_ExSwapEntityModel. Server handler: cm_ChainNoop."
+      "doc": "Replaces the 3D model of a person's character with the model named in the packet, keeping position and rotation. Objects without a character are refused. Client handler: cm_ExSwapEntityModel. Server handler: cm_ChainNoop."
     },
     {
       "id": "c3f",
@@ -313,7 +313,7 @@
       "calls": [
         "cm_ExKillSpieler"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExKillSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Removes a person from the game (death or departure).",
+      "doc": "The server kills the person in its own copy of the world (cm_ExKillSpieler). It returns success even when the id is unknown (it only logs \"Could not find SpielerID!\"), so the packet is always relayed. Removes a person from the game (death or departure).",
       "src": "command.c:2084"
     },
     {
@@ -360,7 +360,7 @@
       "calls": [
         "cm_ExRemoveStraftat"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Deletes a crime record, for example after its trial or when it expires.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The crime record loses one reference. It is deleted when no reference is left or the command forces it; otherwise the handler returns 1, 2 or 3 without marking the request done.",
       "src": "0x0068aa6c"
     },
     {
@@ -389,7 +389,7 @@
       "calls": [
         "cm_ExLinkEvidence"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Links a piece of Beweis (evidence) to a crime record. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The evidence link is stored when gs_AllocEvidenceSlot finds a slot; the request is marked done either way.",
       "src": "0x0068aa70"
     },
     {
@@ -418,7 +418,7 @@
       "calls": [
         "cm_ExClearEvidenceLink"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Removes an evidence link from a crime record. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The first matching evidence link is cleared. If none matches, the request ends refused.",
       "src": "0x0068aa74"
     },
     {
@@ -447,7 +447,7 @@
       "calls": [
         "cm_ExSendCutInfo"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sends state of a running cutscene to the other players. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The status block of the named participant is copied into its slot of the active cutscene. A participant that is not among the 16 slots makes the request fail.",
       "src": "0x0068aa78"
     },
     {
@@ -505,7 +505,7 @@
       "calls": [
         "cm_ExCreateCutsceneEntry"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Adds an entry to a cutscene. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. A cutscene record is created locally from the payload. If the queue is full the client reports it and the request fails.",
       "src": "0x0068aa80"
     },
     {
@@ -534,7 +534,7 @@
       "calls": [
         "cm_ExAddCutsceneParticipant"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Adds a character as participant of a cutscene. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character joins the cutscene; an unknown cutscene or a failed cut_AddParticipant refuses the request.",
       "src": "0x0068aa84"
     },
     {
@@ -563,7 +563,7 @@
       "calls": [
         "cm_ExRemoveCutsceneParticipant"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Removes a participant from a cutscene. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character leaves the cutscene; an unknown cutscene or a failed cut_RemoveParticipant refuses the request.",
       "src": "0x0068aa88"
     },
     {
@@ -679,7 +679,7 @@
       "calls": [
         "cm_ExWalkToDummyAction"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Starts a walk of a character to a 'dummy', a named marker point in a scene. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character gets the walk action. A character that is not found is ignored and the handler still returns 0.",
       "src": "0x0068aa98"
     },
     {
@@ -708,7 +708,7 @@
       "calls": [
         "cm_ExChrWalkToDummy"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Makes a character walk to a dummy marker. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character stands up and walks. A missing character, scene, busy scene or dummy refuses the request with return codes 1 to 4.",
       "src": "0x0068aa9c"
     },
     {
@@ -737,7 +737,7 @@
       "calls": [
         "cm_ExChrGotoSceneObject"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Makes a character walk to an object in the scene. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character starts walking; a missing character, building or object returns 1, 2 or 3.",
       "src": "0x0068aaa0"
     },
     {
@@ -766,7 +766,7 @@
       "calls": [
         "cm_ExCancelCharacterActions"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Cancels the actions a character is currently performing. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character's action queue is cancelled; a missing character returns 2.",
       "src": "0x0068aaa4"
     },
     {
@@ -795,7 +795,7 @@
       "calls": [
         "cm_SetCharacterPosition"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sets a character's position directly. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character named sp_<id> is moved to the position in the packet with ch_SetPosition; a missing character returns 1.",
       "src": "0x0068aaa8"
     },
     {
@@ -853,7 +853,7 @@
       "calls": [
         "cm_ExSpawnBuildingCharacter"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Makes a character appear at a building. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character appears in the building; on failure the request ends refused.",
       "src": "0x0068aab0"
     },
     {
@@ -882,7 +882,7 @@
       "calls": [
         "cm_ExChrGotoBuilding"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sends a character to a building. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sends a character to a building. (Meaning taken from the handler name; the native body was not read in full.)",
       "src": "0x0068aab4"
     },
     {
@@ -911,7 +911,7 @@
       "calls": [
         "cm_ExUseGate"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Makes a character pass a gate. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character uses the gate. The building looked up by id is not checked for null.",
       "src": "0x0068aab8"
     },
     {
@@ -940,7 +940,7 @@
       "calls": [
         "cm_ExPlayCharacterAnimation"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Plays an animation on a character. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The character plays the animation; a missing character returns 2.",
       "src": "0x0068aabc"
     },
     {
@@ -1143,7 +1143,7 @@
       "calls": [
         "cm_ExSwapEntityModel"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Swaps the 3D model of a character or object. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The new model is created and the old one destroyed. A person without a character, or a model that fails to load, refuses the request.",
       "src": "0x0068aad8"
     },
     {
@@ -1172,7 +1172,7 @@
       "calls": [
         "cm_ExSetMarktSlot"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Sets the stock of a Markt (market) slot. (Meaning taken from the handler name. The body was not read for this slice.)",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The market record of the ware is found by town index and item id and overwritten with the 0x80 bytes of the packet; an unknown slot refuses the request.",
       "src": "0x0068aadc"
     },
     {
@@ -1198,6 +1198,7 @@
     "Client transitions cite the address of the table slot in the GOLDTL binary. Server transitions cite the table row in command.c.",
     "State labels use the names from command_ids.h where one exists, otherwise the client handler name. The names in command_ids.h are inferred, not original.",
     "cm_ChainNoop (server) and cm_ExNoop (client) return 0 and change nothing.",
-    "Oddity: cm_SetCharacterPosition returns 0 (success) after it moved the character, but writes 2, the failure mark, as the command status. A caller that polls the status would see a failed command although the character was moved."
+    "Oddity: cm_SetCharacterPosition returns 0 (success) after it moved the character, but writes 2, the failure mark, as the command status. A caller that polls the status would see a failed command although the character was moved. Handlers 0x2e, 0x30, 0x31, 0x33, 0x34, 0x36, 0x37 and 0x3e do the same.",
+    "Client cm_ExAllocCutscene reads byte 8 of the new record even when cut_AllocCutscene returned 0 (command.c:6076), and raises cut_NextCutsceneId on failure too."
   ]
 }

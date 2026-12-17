@@ -5,7 +5,7 @@
   "parent": "ai-decision-cycle",
   "subsystem": "ai",
   "kind": "sequence",
-  "summary": "Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay first; when they fall short the master donates from his treasury above a reserve of 80000.",
+  "summary": "Pick callback of computer player method 0x39: a guild master looks after the guild house (Zunfthaus). In order it tries a repair, a missing furnishing, and an extension to the next building type. The guild's own funds (object 0x142) pay a repair or an extension first; when they fall short the master donates from his treasury above a reserve of 80000. For a furnishing the test is the other way round: the purchase is delegated when the price reaches the fund value, and the master donates when the price is below it.",
   "sources": [
     {
       "function": "ai_StartUpgradeZunft",
@@ -379,7 +379,7 @@
       "to": "rejected",
       "guard": "flags_45",
       "returns": "0",
-      "doc": "The building is burning, under construction or otherwise blocked.",
+      "doc": "A bit of mask 0x45 is set in the building's state flags at +0x5a (meaning of these bits not established).",
       "src": "ai_StartUpgradeZunft.c:163"
     },
     {
@@ -470,7 +470,7 @@
   ],
   "notes": [
     "GOLD status is NEAR_MATCHING; GOLDTL and GOLDDETL match the C body used here.",
-    "The range test at line 66 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
+    "The range test at line 65 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.",
     "On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag)."
   ]
 }

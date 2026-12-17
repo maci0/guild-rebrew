@@ -12,7 +12,7 @@ Pick callback of computer player method 0x9: bribe someone (Bestechung). Without
 | --- | --- | ---: | ---: | --- |
 | sequence | 3 (Component) | 11 | 25 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![AI method 0x9 Bestechung (pick)](../../svg/ai/ai-start-bestechung.svg)
 
@@ -64,7 +64,7 @@ stateDiagram-v2
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
 | mode == 0? |  | choice | Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused. |  |
-| Has residence or is kind 3? |  | choice | Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 2 instead. |  |
+| Has residence or is kind 3? |  | choice | Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs mask 2 instead. |  |
 | Delegate to sub-method |  | choice | The actor lacks a prerequisite, so the callback asks the method table for another method that provides it. |  |
 | Target source |  | choice | The victim is either named by the calling method (record type 7) or chosen here. |  |
 | Office rival found? |  | choice | An actor applying for an office bribes the competing candidate who likes it least, never its feud target. |  |
@@ -84,24 +84,24 @@ stateDiagram-v2
 | 4 | mode == 0? | automatic |  | Has residence or is kind 3? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBestechung.c:40` |
 | 5 | Has residence or is kind 3? | automatic | `!has_home && !kind3` | Delegate to sub-method | Bribes are paid from a residence, and the character has none, so it first tries to get one. It asks the other methods with an empty request and f = 0.66 (0x3f28f5c3). |  |  | `ai_StartBestechung.c:48` |
 | 6 | Has residence or is kind 3? | automatic | `flag_400 && rnd8 != 0` | Rejected (returns 0) | Flag 0x400 at +0x1e8 is set (meaning not established) and the one in eight roll failed. | returns `0` | `gm_RandomMod` | `ai_StartBestechung.c:52` |
-| 7 | Has residence or is kind 3? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without flag bit 2 cannot bribe. | returns `0` |  | `ai_StartBestechung.c:56` |
+| 7 | Has residence or is kind 3? | automatic | `kind3 && !flag_2` | Rejected (returns 0) | A kind 3 entity without mask 2 at +0x1e8 cannot bribe. | returns `0` |  | `ai_StartBestechung.c:56` |
 | 8 | Has residence or is kind 3? | automatic | `!kind3 && !has_0x14` | Delegate to sub-method | Buy request {type 2, object 0x14, 1, f 0.22 (0x3e6147ae)} for the residence {type 4, building id}. |  | `gm_QueryEntities` | `ai_StartBestechung.c:67` |
-| 9 | Has residence or is kind 3? | automatic |  | Target source | The actor is equipped. A third of its treasury is the most it will offer. |  | `gm_GetSeasonTreasury` | `ai_StartBestechung.c:70` |
+| 9 | Has residence or is kind 3? | automatic |  | Target source | The actor is equipped. A third of its treasury is the most it will offer. |  | `gm_GetSeasonTreasury` `gm_RandomMod` `gm_QueryEntities` | `ai_StartBestechung.c:70` |
 | 10 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 9 or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBestechung.c:170` |
-| 11 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartBestechung.c:174` |
+| 11 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartBestechung.c:174` |
 | 12 | Target source | automatic | `out1_kind == 7` | Preset target valid? | The calling method named the person to bribe. |  | `gm_LookupEntityRecordById` | `ai_StartBestechung.c:150` |
 | 13 | Target source | automatic | `out1_kind != 0` | Rejected (returns 0) | The caller passed a request this method does not understand. | returns `0` |  | `ai_StartBestechung.c:148` |
 | 14 | Target source | automatic | `office != 0` | Office rival found? | The actor is applying for an office and looks at its competitors. |  | `amt_CollectOfficeCandidates` `gm_CalcEntityFavor` | `ai_StartBestechung.c:76` |
 | 15 | Target source | automatic | `flags_1c000` | Rejected (returns 0) | Flag bits 0x1c000 at +0x1cc are set (meaning not established), which forbids a free bribe. | returns `0` |  | `ai_StartBestechung.c:99` |
 | 16 | Target source | automatic |  | Ranked candidate found? | No application is running. A candidate is chosen from the actor's relations. |  | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartBestechung.c:102` |
-| 17 | Office rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` |  | `ai_StartBestechung.c:91` |
+| 17 | Office rival found? | automatic | `!rival_found` | Rejected (returns 0) | amt_CollectOfficeCandidates returned no candidate, or every candidate is the feud target or has a favor value of 100 or more, so the plan is dropped. | returns `0` |  | `ai_StartBestechung.c:91` |
 | 18 | Office rival found? | automatic |  | Minimum within strength? | A competitor is chosen. Next is the amount. |  |  | `ai_StartBestechung.c:117` |
 | 19 | Ranked candidate found? | automatic | `!ranked_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` |  | `ai_StartBestechung.c:110` |
 | 20 | Ranked candidate found? | automatic |  | Minimum within strength? | A candidate is chosen. Next is the amount. |  |  | `ai_StartBestechung.c:117` |
 | 21 | Minimum within strength? | automatic | `minimum > strength` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` | `ai_StartBestechung.c:132` |
-| 22 | Minimum within strength? | automatic |  | Selected (returns 9 or sub-method id) | The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}. | `lo = minimum`<br>`hi = min(strength, minimum + 320000)`<br>`ret = 9`<br>returns `9` | `gm_RandomFloat01` | `ai_StartBestechung.c:138` |
+| 22 | Minimum within strength? | automatic |  | Selected (returns 9 or sub-method id) | The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}. | `lo = minimum`<br>`hi = min(strength, minimum + 320000)`<br>`ret = 9`<br>returns `9` | `gm_RandomFloat01` `gm_CalcPersonWealth` | `ai_StartBestechung.c:138` |
 | 23 | Preset target valid? | automatic | `!preset_ok` | Rejected (returns 0) | The named person is gone or is the feud target. | returns `0` |  | `ai_StartBestechung.c:152` |
-| 24 | Preset target valid? | automatic |  | Selected (returns 9 or sub-method id) | The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget. | `lo = max(strength / 100, 3200)`<br>`hi = min(strength * 15 / 100, 160000)`<br>`ret = 9`<br>returns `9` | `gm_RandomFloat01` `gm_CalcPersonWealth` | `ai_StartBestechung.c:160` |
+| 24 | Preset target valid? | automatic |  | Selected (returns 9 or sub-method id) | The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget. No check against the treasury is made on this path: when 15% of the budget is below 3200 the amount is drawn between that value and 3200. | `lo = max(strength / 100, 3200)`<br>`hi = min(strength * 15 / 100, 160000)`<br>`ret = 9`<br>returns `9` | `gm_RandomFloat01` `gm_CalcPersonWealth` | `ai_StartBestechung.c:160` |
 
 ## Events
 
@@ -116,9 +116,9 @@ stateDiagram-v2
 | `mode` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `has_home` | input | bool | 1 |  | entity+0x170 is set. |
 | `kind3` | input | bool | 0 |  | entity+2 == 3. |
-| `flag_400` | input | bool | 0 |  | Bit 0x400 of entity+0x1e8. |
+| `flag_400` | input | bool | 0 |  | Mask 0x400 of entity+0x1e8. |
 | `rnd8` | input | int | 0 | 0..7 | gm_RandomMod(8), read when bit 0x400 is set. |
-| `flag_2` | input | bool | 0 |  | Bit 2 of the byte at entity+0x1e8 (kind 3 entities need it). |
+| `flag_2` | input | bool | 0 |  | Mask 2 of the byte at entity+0x1e8 (kind 3 entities need it). |
 | `has_0x14` | input | bool | 1 |  | The residence contains object 0x14. |
 | `sub_ret` | input | int | 16 |  | Return value of ai_SelectBestMethod(9, entity, 1, ...). |
 | `out1_kind` | input | int | 0 | 0 = none, 7 = entity preset | Type byte of the incoming first record: 0 = choose target, 7 = target preset. |
@@ -142,3 +142,4 @@ stateDiagram-v2
 ## Notes
 
 - GOLDDETL status is NEAR_MATCHING; GOLD and GOLDTL match the C body, which is the evidence used here.
+- c-rival and c-ranked leave the scan of candidates and the loop over the office list as single inputs (rival_found, ranked_found).

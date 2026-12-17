@@ -113,6 +113,13 @@
       "doc": "Bit 0x8 at +0x74 of the walk animation: the target point is reached."
     },
     {
+      "name": "exact_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x10 of +0x160 is still set. ch_UpdateWalkOnPath clears it in the city after more than 4 retargets (ch_UpdateWalkOnPath.c:160) and still enters the final approach."
+    },
+    {
       "name": "morph_running",
       "role": "input",
       "type": "bool",
@@ -448,7 +455,7 @@
       "from": "final-approach",
       "to": "arrival-morph",
       "event": "tick",
-      "guard": "anim_arrived",
+      "guard": "anim_arrived && exact_flag",
       "calls": [
         "ch_FinishAni",
         "d3_SetNodePosition",
@@ -465,7 +472,7 @@
         "ch_WalkOnPathRotation"
       ],
       "src": "ch_WalkOnPath.c:197",
-      "doc": "The character keeps turning and walking toward the exact end position."
+      "doc": "The character keeps turning and walking toward the exact end position. With flag 0x10 cleared this repeats until the walk is cancelled or rebuilt, because the freed buffer keeps ch_UpdateWalkOnPath from running and nothing else ends the walk."
     }
   ],
   "notes": [

@@ -62,7 +62,7 @@
     {
       "id": "set",
       "label": "cm_SetGameSpeedSetting(target)",
-      "doc": "A specific speed is requested, for example from the options screen."
+      "doc": "A specific speed is requested. The only caller in the source is ls_StartNetworkGame, which requests index 2 when a network game starts."
     }
   ],
   "initial": "s2",
@@ -104,7 +104,9 @@
       "to": "s1",
       "event": "increase",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_RequestIncreaseGameSpeed.c:12",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
@@ -115,14 +117,16 @@
       "event": "set",
       "guard": "min(target, 4) == 0",
       "src": "command.c:5596",
-      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s1",
       "to": "s2",
       "event": "increase",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_RequestIncreaseGameSpeed.c:12",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
@@ -132,7 +136,9 @@
       "to": "s0",
       "event": "decrease",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_SendDecreaseGameSpeed.c:12",
       "doc": "The player presses 'slower'. Every machine slows down together."
@@ -143,14 +149,16 @@
       "event": "set",
       "guard": "min(target, 4) == 1",
       "src": "command.c:5596",
-      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s2",
       "to": "s3",
       "event": "increase",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_RequestIncreaseGameSpeed.c:12",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
@@ -160,7 +168,9 @@
       "to": "s1",
       "event": "decrease",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_SendDecreaseGameSpeed.c:12",
       "doc": "The player presses 'slower'. Every machine slows down together."
@@ -171,14 +181,16 @@
       "event": "set",
       "guard": "min(target, 4) == 2",
       "src": "command.c:5596",
-      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s3",
       "to": "s4",
       "event": "increase",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_RequestIncreaseGameSpeed.c:12",
       "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
@@ -188,7 +200,9 @@
       "to": "s2",
       "event": "decrease",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_SendDecreaseGameSpeed.c:12",
       "doc": "The player presses 'slower'. Every machine slows down together."
@@ -199,14 +213,16 @@
       "event": "set",
       "guard": "min(target, 4) == 3",
       "src": "command.c:5596",
-      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
       "from": "s4",
       "to": "s3",
       "event": "decrease",
       "calls": [
-        "cm_RequestSysMessage"
+        "cm_RequestSysMessage",
+        "d2_ShowStatusBanner",
+        "gm_ApplyGameSettings"
       ],
       "src": "cm_SendDecreaseGameSpeed.c:12",
       "doc": "The player presses 'slower'. Every machine slows down together."
@@ -217,7 +233,7 @@
       "event": "set",
       "guard": "min(target, 4) == 4",
       "src": "command.c:5596",
-      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+      "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     }
   ],
   "notes": [

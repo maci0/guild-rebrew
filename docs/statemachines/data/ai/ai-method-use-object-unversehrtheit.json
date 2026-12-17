@@ -113,7 +113,7 @@
       "init": 1,
       "min": -1,
       "max": 1,
-      "doc": "Req.effect_direction written by gm_UseSpecialObject."
+      "doc": "Request field +0xc (preset to 0) after gm_UseSpecialObject. It is a show-result-text flag: gm_UseSpecialObject sets it to 1, but for object 0x175 to 0 when its gm_RandomFloat01 roll is below 0.66. No known effect handler writes -1."
     },
     {
       "name": "object_id",
@@ -131,7 +131,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 means the global is left unchanged."
+      "doc": "Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 means the global is left unchanged. -1 has no known writer of the flag that selects it."
     },
     {
       "name": "ret",
@@ -176,7 +176,7 @@
       "id": "c-busy",
       "label": "busy == 0?",
       "kind": "choice",
-      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+      "doc": "Entry test: only request code 0 is served. A nonzero parent method id is accepted and replaces 0x1f as the method passed to sub-methods."
     },
     {
       "id": "c-object",
@@ -217,7 +217,7 @@
       "id": "r-use",
       "label": "gm_UseSpecialObject",
       "kind": "choice",
-      "doc": "The actor uses the object through the shared special object routine, which reports whether it worked and in which direction."
+      "doc": "The actor uses the object through the shared special object routine, which returns 1 on success and sets the request result-text flag (for object 0x175 only on a roll of at least 0.66)."
     },
     {
       "id": "run-ok",
@@ -298,7 +298,7 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectUnversehrtheit.c:92",
+      "src": "ai_StartUseObjectUnversehrtheit.c:47",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
@@ -352,6 +352,9 @@
       "from": "c-slots",
       "to": "c-buy",
       "guard": "cnt_total < 6 && cnt_free == 0",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartUseObjectUnversehrtheit.c:60",
       "doc": "The actor does not own the object but has a free slot, so it plans to buy one."
     },
@@ -359,12 +362,18 @@
       "from": "c-slots",
       "to": "c-use",
       "guard": "cnt_free != 0",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "src": "ai_StartUseObjectUnversehrtheit.c:75",
       "doc": "The actor owns a usable copy, so it plans to use it."
     },
     {
       "from": "c-slots",
       "to": "rejected",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
       "returns": "0",
       "src": "ai_StartUseObjectUnversehrtheit.c:92",
       "doc": "No free slot and nothing usable: the method is dropped."
@@ -385,6 +394,9 @@
     {
       "from": "c-buy",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartUseObjectUnversehrtheit.c:73",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
@@ -405,6 +417,9 @@
     {
       "from": "c-use",
       "to": "rejected",
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
       "returns": "0",
       "src": "ai_StartUseObjectUnversehrtheit.c:88",
       "doc": "No method takes the use request, so the plan is dropped for this turn."
@@ -425,6 +440,7 @@
       "to": "run-failed",
       "guard": "!def_found",
       "calls": [
+        "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
@@ -434,6 +450,10 @@
     {
       "from": "r-item",
       "to": "r-use",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_LookupSpecialObject"
+      ],
       "src": "ai_RunUseObjectUnversehrtheit.c:31",
       "doc": "Object and definition are present, so the actor uses the object."
     },
@@ -456,9 +476,12 @@
         "run_ret = 0x1f",
         "effect_sign = 1"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x1f",
       "src": "ai_RunUseObjectUnversehrtheit.c:38",
-      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+      "doc": "The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update."
     },
     {
       "from": "r-use",
@@ -468,9 +491,12 @@
         "run_ret = 0x1f",
         "effect_sign = -1"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x1f",
       "src": "ai_RunUseObjectUnversehrtheit.c:42",
-      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+      "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value."
     },
     {
       "from": "r-use",
@@ -479,9 +505,12 @@
         "run_ret = 0x1f",
         "effect_sign = 0"
       ],
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
       "returns": "0x1f",
       "src": "ai_RunUseObjectUnversehrtheit.c:45",
-      "doc": "The object was used without a reported direction. The action still counts as executed."
+      "doc": "Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
