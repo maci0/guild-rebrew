@@ -1191,6 +1191,7 @@ int g_14a9a0c = 0;
 char * g_14a9a10 = 0;
 char g_14a9a14[1] = {0};
 char * g_14a9a28 = 0;
+char * g_14a9a44 = 0;
 char * g_14a9a54 = 0;
 char * g_14a9a58 = 0;
 char * g_14a9a5c = 0;
@@ -2189,6 +2190,7 @@ int he_SensenmannMusicActive = 0;
 int he_StreifeTargetGroup = 0;
 void * he_TradeCartSearchList = 0;
 const int hp_SpecialProdEntries[1] = {0};
+int hst_CommandTagFourcc = 0;
 int hst_CommandlineErrorFlag = 0;
 int hst_DueEventEndOffset = 0;
 int hst_DueEventReadOffset = 0;
@@ -2201,7 +2203,6 @@ void* hst_HistoricalRulerEntries = 0;
 int hst_HistoricalRulerEntryCount = 0;
 char hst_HistoryGroups[1] = {0};
 char hst_HistoryTextActive = 0;
-int hst_HistoryTextBase = 0;
 int hst_HistoryTextCursor = 0;
 int hst_HistoryTextSize = 0;
 int imp_AIL_close_stream = 0;
@@ -2821,6 +2822,7 @@ char str_Run_script_s[15] = {0};
 char str_Runde_i_T_N[1] = {0};
 int str_SCENARIO = 0;
 char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
+char str_SET_cmd[5] = {0};
 char str_SIM_WIRTSHAUS[1] = {0};
 char str_SPIONAGE[1] = {0};
 char str_STADTAUSWAHL_s_INFO_0[24] = {0};
@@ -3054,6 +3056,8 @@ char str_he_fn_Handlung_invalid_Handlungen_LAST[42] = {0};
 char str_historie_prefix[1] = {0};
 char str_historie_text_H_s[1] = {0};
 char str_hp_AddProdSetting[1] = {0};
+char str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[1] = {0};
+char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er[1] = {0};
 char str_hund_HUND[1] = {0};
 char str_i_c[5] = {0};
 char str_i_s[1] = {0};
@@ -4172,11 +4176,6 @@ void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
 
-int __cdecl cut_NotifyHinrichtung(char* event)
-{
-	return 0;
-}
-
 void __cdecl cut_PauseWorldAndCharacters(void)
 {
 }
@@ -4203,10 +4202,6 @@ void __cdecl cut_RunPleiteCutscene(char* event)
 }
 
 void __cdecl cut_RunProzess(char* event)
-{
-}
-
-void __cdecl cut_RunTobyCutscene(char* event)
 {
 }
 

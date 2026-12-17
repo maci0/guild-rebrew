@@ -26,87 +26,6 @@ void hst_SetHistoryScrollMode(unsigned char value)
 	hst_HistoryTextActive = value;
 }
 #endif
-#if defined(REBREW_GOLD)
-/* clang-format off */
-#include <string.h>
-#include <stdio.h>
-/* clang-format on */
-
-/* Name attested by the Gold syntax-error diagnostic. */
-/* ADDRESS: GOLD 0x004b1fa0 */
-int hst_ParseText_Fake_1st_Pass(char* output, int id)
-{
-	char buffer[0x17d0];
-	char message[0x100];
-	char *open, *p;
-	char* volatile hash;
-	volatile int fill_len;
-	volatile void* fill_dst;
-
-	if (*(int*) 0xfe7c20 == 0) {
-		return 0;
-	}
-	open = 0;
-	hash = 0;
-	fill_len = sizeof(buffer);
-	fill_dst = buffer;
-	memset(fill_dst, 0, fill_len);
-	if (id < 0x4800) {
-		p = ((char**) 0x143a1c0)[id];
-		if (p == 0) {
-			return 0;
-		}
-		if (strlen(p) > 0x17c0) {
-			sprintf(message, "hst_ParseText_Fake_1st_Pass() failed: Label %i is too long", id);
-			return 0;
-		}
-		strncpy(buffer, p, 0x17c0);
-	}
-	else {
-		strcpy(buffer, (char*) id);
-	}
-	p = buffer;
-	while (*p != 0) {
-		if (*p == '[') {
-			if (open != 0) {
-				sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
-				return 0;
-			}
-			open = p;
-			p++;
-		}
-		else if (*p == '#') {
-			if (open == 0 || hash != 0) {
-				sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
-				return 0;
-			}
-			hash = p;
-			p++;
-		}
-		else if (*p == ']') {
-			if (open == 0 || hash == 0) {
-				sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
-				return 0;
-			}
-			memmove(p, p + 1, strlen(p + 1) + 1);
-			memmove(open, hash + 1, strlen(hash + 1) + 1);
-			p += (open - hash) - 1;
-			hash = 0;
-			open = 0;
-		}
-		else {
-			p++;
-		}
-	}
-	if (open != 0 || hash != 0) {
-		sprintf(message, (char*) 0x601c48, id - *(int*) 0x601038);
-		return 0;
-	}
-	sprintf(output, "%s", buffer);
-	return 1;
-}
-#endif
-#if !defined(REBREW_GOLD)
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
@@ -120,6 +39,7 @@ extern char
 
 int sprintf(char*, const char*, ...);
 
+/* ADDRESS: GOLD 0x004b1fa0 */
 /* ADDRESS: GOLDTL 0x004b20e0 */
 /* ADDRESS: GOLDDETL 0x004a0400 */
 int hst_ParseText_Fake_1st_Pass(char* out, int id)
@@ -214,7 +134,6 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 	sprintf(out, "%s", buf);
 	return 1;
 }
-#endif
 /* ADDRESS: GOLD 0x004b2380 */
 /* ADDRESS: GOLDTL 0x004b24c0 */
 /* ADDRESS: GOLDDETL 0x004a07e0 */
@@ -323,214 +242,6 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 	}
 	return 0;
 }
-#if defined(REBREW_GOLD)
-/* clang-format off */
-#include "client_table_names.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-/* clang-format on */
-
-typedef void (*HST_NATIVE_COMMAND)(int, int, char*);
-
-/* Attested name in the native label and group diagnostics. */
-/* ADDRESS: GOLD 0x004b2530 */
-int hst_ParseCommandline_2nd_Pass(int textRef)
-{
-	char label[0x17d0];
-	char token[0x100];
-	char *p, *write, *start, *name;
-	int group, slot, selector, index, in_token;
-	char c;
-
-	group = 0;
-	if (*(int*) 0xfe7c20 == 0) {
-		return 0;
-	}
-	memset(label, 0, sizeof(label));
-	memset(token, 0, sizeof(token));
-	if (textRef < 0x4800) {
-		p = ((char**) 0x143a1c0)[textRef];
-		if (p == 0) {
-			return 0;
-		}
-		if (strlen(p) > 0x17c0) {
-			sprintf(token, (char*) 0x601e34, textRef);
-			return 0;
-		}
-		strncpy(label, p, 0x17c0);
-	}
-	else {
-		strcpy(label, (char*) textRef);
-	}
-	if (*(int*) (label + 1) == *(int*) 0x601ae0 || *(int*) (label + 1) == *(int*) 0x601ae5) {
-		token[0] = label[6];
-		slot = atoi(token);
-		if (slot < 0 || slot >= 4) {
-			sprintf(token, (char*) 0x601de8, textRef - *(int*) 0x601038);
-			return 0;
-		}
-		group = (int) hst_HistoryGroups + slot * 0x44;
-		if (*(int*) group == 0) {
-			return 0;
-		}
-		p = label + 7;
-	}
-	else {
-		p = label;
-	}
-	memset(token, 0, sizeof(token));
-	write = token;
-	in_token = 0;
-	for (;;) {
-		c = *p;
-		if (c == ' ' || c == 0) {
-			if (in_token) {
-				selector = 8;
-				if (*(int*) (token + 1) == *(int*) 0x601ae5) {
-					selector = atoi(token);
-					start = token + 8;
-				}
-				else {
-					start = token + 2;
-				}
-				for (index = 0; index < 27; ++index) {
-					name = (char*) hst_CommandNames + index * 0x40;
-					if (memcmp(start, name, strlen(name)) == 0) {
-						break;
-					}
-				}
-				if (index < 27) {
-					((HST_NATIVE_COMMAND*) 0x601b30)[index](group, selector, start + strlen(name));
-				}
-				if (c == 0) {
-					return 1;
-				}
-				memset(token, 0, sizeof(token));
-				write = token;
-				in_token = 0;
-			}
-			else if (c == 0) {
-				return 1;
-			}
-		}
-		else {
-			*write++ = c;
-			in_token = 1;
-		}
-		++p;
-	}
-}
-#endif
-#if defined(REBREW_GOLD)
-/* clang-format off */
-#include <ctype.h>
-/* clang-format on */
-
-int hst_ParseContext(char*, int*, int*);
-
-/* Attested name in the native syntax diagnostic at 0x601e78. */
-/* ADDRESS: GOLD 0x004b28d0 */
-int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
-{
-	char buf[0x17d0], msg[0x400], label[0x100], expansion[0x100];
-	char *out, *s, *d, *p, *q;
-	Slot* slot;
-	int in_label, dashes;
-	char c;
-
-	out = (char*) outRef;
-	in_label = 0;
-	dashes = 0;
-	memset(buf, 0, sizeof(buf));
-	memcpy(buf, out, strlen(out));
-	slot = hst_ParseCommandline_1st_Pass(id);
-	s = buf;
-	d = out;
-	if (*s != 0) {
-		do {
-			if (in_label == 0) {
-				c = *s;
-				if (c == '_') {
-					memset(label, 0, sizeof(label));
-					p = label;
-					*p++ = *s;
-					in_label = 1;
-					dashes = 0;
-				}
-				else {
-					*d++ = c;
-				}
-				++s;
-				continue;
-			}
-			c = *s;
-			if (c == ' ') {
-				goto syntax_error;
-			}
-			if (c == '-') {
-				++dashes;
-				*p++ = c;
-				++s;
-				if (dashes > 2) {
-					goto syntax_error;
-				}
-				continue;
-			}
-			if (dashes < 2) {
-				*p++ = c;
-				++s;
-				continue;
-			}
-			if (dashes == 2) {
-				if (isdigit(c) == 0) {
-					goto syntax_error;
-				}
-				while (isdigit(*s) && *s != 0) {
-					*p++ = *s++;
-				}
-				memset(expansion, 0, sizeof(expansion));
-				*p = 0;
-				if (hst_ParseContext(label, (int*) expansion, (int*) slot) == 0) {
-					goto parse_fail;
-				}
-				q = expansion;
-				while (*q != 0) {
-					*d++ = *q++;
-				}
-				*d++ = *s;
-				++s;
-				dashes = 0;
-				in_label = 0;
-			}
-		} while (*s != 0);
-	}
-	if (in_label != 0 && dashes < 2) {
-	syntax_error:
-		sprintf(msg, (char*) 0x601e78, id - *(int*) 0x601038 - 1, label);
-		return 0;
-	}
-	if (in_label == 1 && dashes == 2) {
-		memset(expansion, 0, sizeof(expansion));
-		*p = 0;
-		if (hst_ParseContext(label, (int*) expansion, (int*) slot) == 0) {
-			goto parse_fail;
-		}
-		q = expansion;
-		while (*q != 0) {
-			*d++ = *q++;
-		}
-	}
-	*d = 0;
-	return 1;
-parse_fail:
-	if (slot != 0) {
-		slot->x0 = 0;
-	}
-	return 0;
-}
-#endif
-#if !defined(REBREW_GOLD)
 /* clang-format off */
 #include "client_table_names.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
@@ -568,6 +279,7 @@ __inline static void fill0(char* dst, int size)
 	/* clang-format on */
 }
 
+/* ADDRESS: GOLD 0x004b2530 */
 /* ADDRESS: GOLDTL 0x004b2670 */
 /* ADDRESS: GOLDDETL 0x004a0990 */
 int hst_ParseCommandline_2nd_Pass(int textRef)
@@ -578,6 +290,8 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define hst_CommandNames ((char (*)[64]) 0x62a308)
 #define HST_COMMAND_CALLBACKS 0x62ade8
+#elif defined(REBREW_GOLD)
+#define HST_COMMAND_CALLBACKS 0x601b30
 #else
 #define HST_COMMAND_CALLBACKS 0x680798
 #endif
@@ -707,6 +421,117 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 #undef hst_HistoryTextBase
 #undef hst_CommandNames
 #endif
+}
+#if defined(REBREW_GOLD)
+/* clang-format off */
+#include "client_table_names.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+/* clang-format on */
+
+int hst_ParseContext(char*, int*, int*);
+
+/* Attested name in the native syntax diagnostic at 0x601e78. */
+/* ADDRESS: GOLD 0x004b28d0 */
+int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
+{
+	char buf[0x17d0], msg[0x400], label[0x100], expansion[0x100];
+	char *out, *s, *d, *p, *q;
+	Slot* slot;
+	int in_label, dashes;
+	char c;
+
+	out = (char*) outRef;
+	in_label = 0;
+	dashes = 0;
+	memset(buf, 0, sizeof(buf));
+	memcpy(buf, out, strlen(out));
+	slot = hst_ParseCommandline_1st_Pass(id);
+	s = buf;
+	d = out;
+	if (*s != 0) {
+		do {
+			if (in_label == 0) {
+				c = *s;
+				if (c == '_') {
+					memset(label, 0, sizeof(label));
+					p = label;
+					*p++ = *s;
+					in_label = 1;
+					dashes = 0;
+				}
+				else {
+					*d++ = c;
+				}
+				++s;
+				continue;
+			}
+			c = *s;
+			if (c == ' ') {
+				goto syntax_error;
+			}
+			if (c == '-') {
+				++dashes;
+				*p++ = c;
+				++s;
+				if (dashes > 2) {
+					goto syntax_error;
+				}
+				continue;
+			}
+			if (dashes < 2) {
+				*p++ = c;
+				++s;
+				continue;
+			}
+			if (dashes == 2) {
+				if (isdigit(c) == 0) {
+					goto syntax_error;
+				}
+				while (isdigit(*s) && *s != 0) {
+					*p++ = *s++;
+				}
+				memset(expansion, 0, sizeof(expansion));
+				*p = 0;
+				if (hst_ParseContext(label, (int*) expansion, (int*) slot) == 0) {
+					goto parse_fail;
+				}
+				q = expansion;
+				while (*q != 0) {
+					*d++ = *q++;
+				}
+				*d++ = *s;
+				++s;
+				dashes = 0;
+				in_label = 0;
+			}
+		} while (*s != 0);
+	}
+	if (in_label != 0 && dashes < 2) {
+	syntax_error:
+		sprintf(msg, (char*) 0x601e78, id - *(int*) 0x601038 - 1, label);
+		return 0;
+	}
+	if (in_label == 1 && dashes == 2) {
+		memset(expansion, 0, sizeof(expansion));
+		*p = 0;
+		if (hst_ParseContext(label, (int*) expansion, (int*) slot) == 0) {
+			goto parse_fail;
+		}
+		q = expansion;
+		while (*q != 0) {
+			*d++ = *q++;
+		}
+	}
+	*d = 0;
+	return 1;
+parse_fail:
+	if (slot != 0) {
+		slot->x0 = 0;
+	}
+	return 0;
 }
 #endif
 #if !defined(REBREW_GOLD)

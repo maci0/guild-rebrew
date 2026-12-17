@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 int cut_RunTurnRound(int a, int b);
 
+/* ADDRESS: GOLD 0x004e0010 */
 /* ADDRESS: GOLDTL 0x004e1920 */
 /* ADDRESS: GOLDDETL 0x004ce340 */
 void cut_RunTobyCutscene(int cutscene)

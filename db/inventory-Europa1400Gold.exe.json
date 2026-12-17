@@ -18704,8 +18704,59 @@
   },
   {
     "va": 5111792,
-    "size": 1424,
-    "name": "fcn.004dfff0"
+    "size": 19,
+    "name": "fcn.004dfff0",
+    "extent_history": [
+      {
+        "old_size": 1424,
+        "new_size": 19,
+        "reason": "Gold d2_RunDuellPromptDialog is 19 bytes (two tail jmps, same as GoldTL 0x4e1900); 0x4e0003-0x4e000f is 0x90 fill and 0x4e0010 starts cut_RunTobyCutscene",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T16:49:34.412741+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5111824,
+    "size": 47,
+    "name": "fcn.004e0010",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 47,
+        "reason": "Starts hidden in the old 0x4dfff0 extent, each after 0x90 fill at a 16-byte boundary and ending at its ret or tail jmp: cut_RunTobyCutscene (47B, GoldTL 0x4e1920), cut_NotifyHinrichtung (414B, GoldTL 0x4e1960), and the Gold counterpart of cut_PlayHinrichtung (899B; GoldTL 0x4e1b00 is 920B)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T16:49:37.792677+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5111872,
+    "size": 414,
+    "name": "fcn.004e0040",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 414,
+        "reason": "Starts hidden in the old 0x4dfff0 extent, each after 0x90 fill at a 16-byte boundary and ending at its ret or tail jmp: cut_RunTobyCutscene (47B, GoldTL 0x4e1920), cut_NotifyHinrichtung (414B, GoldTL 0x4e1960), and the Gold counterpart of cut_PlayHinrichtung (899B; GoldTL 0x4e1b00 is 920B)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T16:49:37.792677+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5112288,
+    "size": 899,
+    "name": "fcn.004e01e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 899,
+        "reason": "Starts hidden in the old 0x4dfff0 extent, each after 0x90 fill at a 16-byte boundary and ending at its ret or tail jmp: cut_RunTobyCutscene (47B, GoldTL 0x4e1920), cut_NotifyHinrichtung (414B, GoldTL 0x4e1960), and the Gold counterpart of cut_PlayHinrichtung (899B; GoldTL 0x4e1b00 is 920B)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-17T16:49:37.792677+00:00"
+      }
+    ]
   },
   {
     "va": 5113216,
