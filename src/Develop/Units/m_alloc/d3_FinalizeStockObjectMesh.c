@@ -70,8 +70,8 @@ void d3_RecalculateMeshNormals(StockObjectData* m);
 int d3_BuildStockObjectMesh(StockObjectData* m);
 void d3_GenerateVertexExpandedMesh(StockObjectData* m);
 #include "Develop/Units/m_alloc/m_alloc.h"
-StockPlane* __stdcall D3DXPlaneFromPointsDispatch(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
-StockPlane* __stdcall D3DXPlaneNormalizeDispatch(StockPlane* out, StockPlane* in);
+StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
+StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
 /* ADDRESS: GOLDTL 0x0044a770 */
 /* ADDRESS: GOLDDE 0x00440d50 */
@@ -104,8 +104,8 @@ void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)
 				planePoints[k].y = mesh->verts[mesh->faces[i].idx[k]].pos.y;
 				planePoints[k].z = mesh->verts[mesh->faces[i].idx[k]].pos.z;
 			}
-			D3DXPlaneFromPointsDispatch(&mesh->plane, &planePoints[0], &planePoints[1], &planePoints[2]);
-			D3DXPlaneNormalizeDispatch(&mesh->plane, &mesh->plane);
+			D3DXPlaneFromPoints(&mesh->plane, &planePoints[0], &planePoints[1], &planePoints[2]);
+			D3DXPlaneNormalize(&mesh->plane, &mesh->plane);
 			mesh->flags |= 4;
 			break;
 		}

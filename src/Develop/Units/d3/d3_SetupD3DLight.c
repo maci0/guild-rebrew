@@ -46,8 +46,8 @@ extern float d3_LightAtten2Scale;
 extern float d3_DirLightPowerScale;
 extern float d3_PointLightPowerScale;
 
-void __stdcall D3DXVec3TransformCoordDispatch(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
-void __stdcall D3DXVec3TransformNormalDispatch(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
+void __stdcall D3DXVec3TransformCoord(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
+void __stdcall D3DXVec3TransformNormal(D3_D3DLIGHT_VEC3*, D3_D3DLIGHT_VEC3*, float*);
 
 /* ADDRESS: GOLDTL 0x00451150 */
 /* ADDRESS: GOLDDE 0x00446d30 */
@@ -66,7 +66,7 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 		light.Direction.y = ((D3_OBJECT_VIEW_TL*) e)->lightVectorY;
 		light.Direction.z = ((D3_OBJECT_VIEW_TL*) e)->lightVectorZ;
 		if (m7 != 0) {
-			D3DXVec3TransformNormalDispatch(&light.Direction, &light.Direction, m7);
+			D3DXVec3TransformNormal(&light.Direction, &light.Direction, m7);
 		}
 		light.Range = sqrt(dbl_flt_max);
 		power = d3_DirLightPowerScale * ((D3_OBJECT_VIEW_TL*) e)->lightIntensity.f32 * scale;
@@ -83,7 +83,7 @@ char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7)
 		light.Position.y = ((D3_OBJECT_VIEW_TL*) e)->lightVectorY;
 		light.Position.z = ((D3_OBJECT_VIEW_TL*) e)->lightVectorZ;
 		if (m4 != 0) {
-			D3DXVec3TransformCoordDispatch(&light.Position, &light.Position, m4);
+			D3DXVec3TransformCoord(&light.Position, &light.Position, m4);
 		}
 		light.Range = ((D3_OBJECT_VIEW_TL*) e)->lightRange.f32;
 		if (((D3_OBJECT_VIEW_TL*) e)->f_1e8.vp != 0) {

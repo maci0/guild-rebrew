@@ -104072,7 +104072,7 @@
   },
   {
     "va": 6205837,
-    "size": 200,
+    "size": 139,
     "name": "fcn.005eb18d",
     "extent_history": [
       {
@@ -104081,12 +104081,117 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 200,
+        "new_size": 139,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj links its COMDATs in object order with unreferenced ones dropped: c_D3DXVec3Transform (139 bytes) ends at 0x5eb218 where init_D3DXVec3TransformCoord starts (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), and c_D3DXVec3TransformNormal (102 bytes, ret 0xc at 0x5eb2b9) ends at 0x5eb2bc where init_D3DXVec3Project starts; the old extents ran over the public thunks at 0x5eb225 and 0x5eb250",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:42.388713+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205976,
+    "size": 13,
+    "name": "fcn.005eb218",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDATs in object order between the thunks admitted at 0x5eb225, 0x5eb250 and 0x5eb2e4: init_D3DXVec3TransformCoord 13 bytes at 0x5eb218 (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), ??0D3DXQUATERNION and ??0D3DXPLANE 3 bytes each at 0x5eb22b and 0x5eb22e (mov eax, ecx; ret), init_D3DXVec3TransformNormal 13 bytes at 0x5eb231 (jmp [0x6ad650]), ??0D3DXVECTOR2@@QAE@MM@Z 18 bytes at 0x5eb23e (ret 8 at 0x5eb24d), init_D3DXVec3Project 17 bytes at 0x5eb2bc (jmp [0x6ad670]); the retired 37- and 40-byte rows at 0x5eb22b and 0x5eb2bc spanned several of these and overlapped 0x5eb2cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:48:44.112063+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205989,
+    "size": 6,
+    "name": "fcn.005eb225",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Public d3dx8.lib thunks from obj\\i386\\d3dxmath.obj, each one 6-byte jmp [g_D3DXFastTable+off] (table base 0x6ad638): _D3DXVec3TransformCoord@12 at 0x5eb225 (jmp [0x6ad660], +0x28), _D3DXVec3TransformNormal@12 at 0x5eb250 (jmp [0x6ad650], +0x18), _D3DXVec3Project@24 at 0x5eb2e4 (jmp [0x6ad670], +0x38); each sits in the object's COMDAT order between its init_ stub and the next COMDAT, and GoldTL game code calls these VAs directly (0x004511c8, 0x00451265, 0x004451e5, 0x0044529a, 0x00441d11, 0x00534817, 0x00534b03)",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:54.677139+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205995,
+    "size": 3,
+    "name": "fcn.005eb22b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDATs in object order between the thunks admitted at 0x5eb225, 0x5eb250 and 0x5eb2e4: init_D3DXVec3TransformCoord 13 bytes at 0x5eb218 (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), ??0D3DXQUATERNION and ??0D3DXPLANE 3 bytes each at 0x5eb22b and 0x5eb22e (mov eax, ecx; ret), init_D3DXVec3TransformNormal 13 bytes at 0x5eb231 (jmp [0x6ad650]), ??0D3DXVECTOR2@@QAE@MM@Z 18 bytes at 0x5eb23e (ret 8 at 0x5eb24d), init_D3DXVec3Project 17 bytes at 0x5eb2bc (jmp [0x6ad670]); the retired 37- and 40-byte rows at 0x5eb22b and 0x5eb2bc spanned several of these and overlapped 0x5eb2cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:48:44.112063+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205998,
+    "size": 3,
+    "name": "fcn.005eb22e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDATs in object order between the thunks admitted at 0x5eb225, 0x5eb250 and 0x5eb2e4: init_D3DXVec3TransformCoord 13 bytes at 0x5eb218 (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), ??0D3DXQUATERNION and ??0D3DXPLANE 3 bytes each at 0x5eb22b and 0x5eb22e (mov eax, ecx; ret), init_D3DXVec3TransformNormal 13 bytes at 0x5eb231 (jmp [0x6ad650]), ??0D3DXVECTOR2@@QAE@MM@Z 18 bytes at 0x5eb23e (ret 8 at 0x5eb24d), init_D3DXVec3Project 17 bytes at 0x5eb2bc (jmp [0x6ad670]); the retired 37- and 40-byte rows at 0x5eb22b and 0x5eb2bc spanned several of these and overlapped 0x5eb2cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:48:44.112063+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206001,
+    "size": 13,
+    "name": "fcn.005eb231",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDATs in object order between the thunks admitted at 0x5eb225, 0x5eb250 and 0x5eb2e4: init_D3DXVec3TransformCoord 13 bytes at 0x5eb218 (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), ??0D3DXQUATERNION and ??0D3DXPLANE 3 bytes each at 0x5eb22b and 0x5eb22e (mov eax, ecx; ret), init_D3DXVec3TransformNormal 13 bytes at 0x5eb231 (jmp [0x6ad650]), ??0D3DXVECTOR2@@QAE@MM@Z 18 bytes at 0x5eb23e (ret 8 at 0x5eb24d), init_D3DXVec3Project 17 bytes at 0x5eb2bc (jmp [0x6ad670]); the retired 37- and 40-byte rows at 0x5eb22b and 0x5eb2bc spanned several of these and overlapped 0x5eb2cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:48:44.112063+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206014,
+    "size": 18,
+    "name": "fcn.005eb23e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 18,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDATs in object order between the thunks admitted at 0x5eb225, 0x5eb250 and 0x5eb2e4: init_D3DXVec3TransformCoord 13 bytes at 0x5eb218 (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), ??0D3DXQUATERNION and ??0D3DXPLANE 3 bytes each at 0x5eb22b and 0x5eb22e (mov eax, ecx; ret), init_D3DXVec3TransformNormal 13 bytes at 0x5eb231 (jmp [0x6ad650]), ??0D3DXVECTOR2@@QAE@MM@Z 18 bytes at 0x5eb23e (ret 8 at 0x5eb24d), init_D3DXVec3Project 17 bytes at 0x5eb2bc (jmp [0x6ad670]); the retired 37- and 40-byte rows at 0x5eb22b and 0x5eb2bc spanned several of these and overlapped 0x5eb2cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:48:44.112063+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206032,
+    "size": 6,
+    "name": "fcn.005eb250",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Public d3dx8.lib thunks from obj\\i386\\d3dxmath.obj, each one 6-byte jmp [g_D3DXFastTable+off] (table base 0x6ad638): _D3DXVec3TransformCoord@12 at 0x5eb225 (jmp [0x6ad660], +0x28), _D3DXVec3TransformNormal@12 at 0x5eb250 (jmp [0x6ad650], +0x18), _D3DXVec3Project@24 at 0x5eb2e4 (jmp [0x6ad670], +0x38); each sits in the object's COMDAT order between its init_ stub and the next COMDAT, and GoldTL game code calls these VAs directly (0x004511c8, 0x00451265, 0x004451e5, 0x0044529a, 0x00441d11, 0x00534817, 0x00534b03)",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:54.677139+00:00"
       }
     ]
   },
   {
     "va": 6206038,
-    "size": 118,
+    "size": 102,
     "name": "fcn.005eb256",
     "extent_history": [
       {
@@ -104095,6 +104200,27 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 118,
+        "new_size": 102,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj links its COMDATs in object order with unreferenced ones dropped: c_D3DXVec3Transform (139 bytes) ends at 0x5eb218 where init_D3DXVec3TransformCoord starts (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), and c_D3DXVec3TransformNormal (102 bytes, ret 0xc at 0x5eb2b9) ends at 0x5eb2bc where init_D3DXVec3Project starts; the old extents ran over the public thunks at 0x5eb225 and 0x5eb250",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:42.388713+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206140,
+    "size": 17,
+    "name": "fcn.005eb2bc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "d3dx8.lib obj\\i386\\d3dxmath.obj COMDATs in object order between the thunks admitted at 0x5eb225, 0x5eb250 and 0x5eb2e4: init_D3DXVec3TransformCoord 13 bytes at 0x5eb218 (push 1; call D3DXCpuOptimizations; jmp [0x6ad660]), ??0D3DXQUATERNION and ??0D3DXPLANE 3 bytes each at 0x5eb22b and 0x5eb22e (mov eax, ecx; ret), init_D3DXVec3TransformNormal 13 bytes at 0x5eb231 (jmp [0x6ad650]), ??0D3DXVECTOR2@@QAE@MM@Z 18 bytes at 0x5eb23e (ret 8 at 0x5eb24d), init_D3DXVec3Project 17 bytes at 0x5eb2bc (jmp [0x6ad670]); the retired 37- and 40-byte rows at 0x5eb22b and 0x5eb2bc spanned several of these and overlapped 0x5eb2cd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:48:44.112063+00:00"
       }
     ]
   },
@@ -104116,6 +104242,20 @@
         "reason": "split exact D3DX8 member bodies and omit padding using complete archived-object disassembly",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-12-15T03:18:54.269679+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206180,
+    "size": 6,
+    "name": "fcn.005eb2e4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Public d3dx8.lib thunks from obj\\i386\\d3dxmath.obj, each one 6-byte jmp [g_D3DXFastTable+off] (table base 0x6ad638): _D3DXVec3TransformCoord@12 at 0x5eb225 (jmp [0x6ad660], +0x28), _D3DXVec3TransformNormal@12 at 0x5eb250 (jmp [0x6ad650], +0x18), _D3DXVec3Project@24 at 0x5eb2e4 (jmp [0x6ad670], +0x38); each sits in the object's COMDAT order between its init_ stub and the next COMDAT, and GoldTL game code calls these VAs directly (0x004511c8, 0x00451265, 0x004451e5, 0x0044529a, 0x00441d11, 0x00534817, 0x00534b03)",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T02:38:54.677139+00:00"
       }
     ]
   },

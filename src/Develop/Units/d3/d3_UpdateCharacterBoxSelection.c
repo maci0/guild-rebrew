@@ -19,7 +19,7 @@ typedef struct {
 } Mat4;
 /* SIZE 0x40 */
 
-typedef float* (* BoundsFn)(char*, char*, int);
+typedef float* (*BoundsFn)(char*, char*, int);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -34,7 +34,7 @@ extern int d3_SelectionBoxEndY;
 extern float d3_ProjectionMatrix[16];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_UpdateObjectCameraTransform(char*, char*, int);
-Vec3* __stdcall D3DXVec3ProjectDispatch(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
+Vec3* __stdcall D3DXVec3Project(Vec3*, Vec3*, char*, Mat4*, Mat4*, Mat4*);
 
 /* ADDRESS: GOLDDE 0x0051cea0 */
 void d3_UpdateCharacterBoxSelection(void)
@@ -88,8 +88,8 @@ void d3_UpdateCharacterBoxSelection(void)
 			c.x = 0.0f;
 			c.y = 0.0f;
 			c.z = 0.0f;
-			m.m[0][1] = m.m[0][2] = m.m[0][3] = m.m[1][0] = m.m[1][2] = m.m[1][3] = m.m[2][0] = m.m[2][1] =
-			    m.m[2][3] = m.m[3][0] = m.m[3][1] = m.m[3][2] = 0.0f;
+			m.m[0][1] = m.m[0][2] = m.m[0][3] = m.m[1][0] = m.m[1][2] = m.m[1][3] = m.m[2][0] = m.m[2][1] = m.m[2][3] =
+				m.m[3][0] = m.m[3][1] = m.m[3][2] = 0.0f;
 			m.m[0][0] = m.m[1][1] = m.m[2][2] = m.m[3][3] = 1.0f;
 			for (i = 0; i < 8; i++) {
 				c.x += p[0];
@@ -103,7 +103,7 @@ void d3_UpdateCharacterBoxSelection(void)
 			v.y = c.y;
 			v.z = c.z;
 			if (v.z >= 0.0f) {
-				D3DXVec3ProjectDispatch(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
+				D3DXVec3Project(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
 				if (v.z >= 0.0f && v.z <= 1.0f && x0 <= v.x && x1 >= v.x && y0 <= v.y && y1 >= v.y) {
 					e[0x188] = 1;
 				}

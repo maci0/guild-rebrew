@@ -180797,26 +180797,26 @@ name = "d3_FinalizeStockObjectMesh"
 similarity = 98.543689
 
 ["GOLDTL.0x0044a770".verification]
-source_hash = "c3a8d8a19787fbef7477ab494397fc0fe1ab83182b4e9bdef6b08d8497487719"
+source_hash = "f2db426a469d5de1137b51edbd209ec8e9c68e5f7eab168cb67657583efeb7a4"
 reference_hash = "f8813edbafef4a45b567aad8ad1ef5e80d4a69add89ddf0d41c4bf0966f9533f"
 reference_size = "639"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a0b90b54f2ee4ef9637272a68f6135e45d39a8d911d69fbd01c51af08eba2848"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x44a770"
 context_hash = ""
 defines = "(none)"
-input_hash = "953adf2f9a7eefda22f97a9849772b7082df7a51ce20699b0b84d826a8ca8fb5"
+input_hash = "ab9bc62007bfd6c2b8771d12feef1b2ba7119325ee704d7938fb756d63a8659b"
 aligned_pairs = 203
 target_instructions = 206
 candidate_instructions = 206
 hunks = 3
 similarity = 98.543689
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:03+00:00"
 
 ["GOLDTL.0x0044b200"]
 size = 318
@@ -187683,26 +187683,26 @@ name = "d3_RenderPlanarReflections"
 similarity = 94.444444
 
 ["GOLDTL.0x00451df0".verification]
-source_hash = "cd949d4675150270eee68d5fd0d6dad1895129a69d3d89f2d8d046901a426670"
+source_hash = "6a825ef813448efa3464f886a98ed41635f44b1a3d352a832039da33245a3f25"
 reference_hash = "441e71055f174114c8fc7a23dba55ff713359ac559cf4af81753772da3edd365"
 reference_size = "385"
-headers_hash = "286150d935f9ca52e7ecc6b86ea524f7c294af265f4e54f9583fdd2ea9a27202"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "39e964e0a321433b4bfd2efdf0df4d33c55f19455df26e64748d9934b96fe82f"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x451df0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ceb17c5f9d8b3fb93de5772d2903af8b4a6c1f5df8a9e6ef2560ab9e5a03ac27"
+input_hash = "353ffb45f0549c918df1fa1f95b09c2aad46e69f843b3be7450281cdb089083a"
 aligned_pairs = 102
 target_instructions = 108
 candidate_instructions = 108
 hunks = 5
 similarity = 94.444444
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:23+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:38+00:00"
 
 ["GOLDTL.0x00451f80"]
 size = 760
@@ -264423,26 +264423,26 @@ name = "d3_UpdateCharacterBoxSelection"
 similarity = 97.979797
 
 ["GOLDTL.0x005345b0".verification]
-source_hash = "e619667f9a85772d639cf6a0bb1fb49d93eb34f73784b9bc1eb3a9f85ba5b3ad"
+source_hash = "8465abc54f29b9afe1fcb18dec663240acf4bc4eb082f9bae2a4e3211ae7badb"
 reference_hash = "27e76768997369d2d67da04a9f5a0eb847c9d84396e987e57d6b657c80e877e3"
 reference_size = "749"
-headers_hash = "9cfb96cd1cb90c2fb3f699725dbe8b28eb9135b70fc118946c71586790fa3068"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4826936a92c25909bca67a6277d43b76660dff462d4cdabf8d41f5c5cc6e62bc"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5345b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7bcdd092bff8e19394f4590d49ca48b7e9a2f2e5c77d6660be58ee141862958c"
+input_hash = "a86c6e7723c959992dd58ea3553e25119f14a6d3373402f81568add4289b9f65"
 aligned_pairs = 194
 target_instructions = 198
 candidate_instructions = 198
 hunks = 4
 similarity = 97.979797
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:27+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:46:48+00:00"
 
 ["GOLDTL.0x005348a0"]
 size = 745
@@ -264456,26 +264456,26 @@ name = "d3_UpdateSelectionBoxCharacters"
 similarity = 97.959183
 
 ["GOLDTL.0x005348a0".verification]
-source_hash = "b8cf82da7a52812b65c0265202731cf9f88f93a3fd7897f64d3607fd2f96411d"
+source_hash = "742e33663372c1d51c6f1e8221fcb47ef9828f4654e432002aa4f0e523d57606"
 reference_hash = "d17b3300ea95f44cbdb3a9ff554e007cb34726f8bec0ce5473915f145a66fd02"
 reference_size = "745"
-headers_hash = "9cfb96cd1cb90c2fb3f699725dbe8b28eb9135b70fc118946c71586790fa3068"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4826936a92c25909bca67a6277d43b76660dff462d4cdabf8d41f5c5cc6e62bc"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5348a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "c90386d4572392e80110cad56abd27e868c96582964887b3cb697720fda656bc"
+input_hash = "f3b63feb9199edeb1b7377f14e7df8f7a1d2084c3e94f4f965eb4e0155297894"
 aligned_pairs = 192
 target_instructions = 196
 candidate_instructions = 196
 hunks = 4
 similarity = 97.959183
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:27+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:46:59+00:00"
 
 ["GOLDTL.0x00534b90"]
 size = 134
@@ -638730,26 +638730,13 @@ kind = "LIBRARY"
 name = "fcn_0062a1cd"
 symbol = "fcn_0062a1cd"
 ["GOLDTL.0x005eb2e4"]
-size = 35
+size = 6
 updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005eb2e4".verification]
-source_hash = "98731d690d621f6bc8e2b939525642ad3397bf508ac41fd51166aabf3b0e473e"
-reference_hash = "f35d2c2896a85b20a8c2ab97a3263d223762d10607aa7859ed9a8c25ac1f43ff"
-reference_size = "35"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eb2e4"
-context_hash = ""
-defines = "[]"
-input_hash = "7f184e1278122f51725dab2a48ac3f51cd53c056b4bbbfa4ffb570bed4135071"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-23T19:04:48+00:00"
+updated_at = "2026-12-17T02:40:22+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3Project@24"
+name = "D3DXVec3Project"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eb2e4".binding_history]]
 action = "retire"
@@ -638784,6 +638771,38 @@ writer = "test"
 measured_at = "2026-10-23T19:04:48+00:00"
 
 ["GOLDTL.0x005eb2e4".binding_history.replacement]
+
+[["GOLDTL.0x005eb2e4".binding_history]]
+action = "rebind"
+reason = "6-byte public thunk jmp [0x6ad670]: masked bytes match _D3DXVec3Project@24 in d3dx8.lib obj\\i386\\d3dxmath.obj, and the operand is g_D3DXFastTable+0x38 (table base 0x6ad638), the same offset as the object's jmpl *0x38 against ?g_D3DXFastTable@@3UD3DXFASTTABLE@@A; called directly by GoldTL game code at 0x0044529a,0x00441d11,0x00534817,0x00534b03"
+changed_at = "2026-12-17T02:40:22.535254+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb2e4".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005eb2e4".binding_history.previous.verification]
+source_hash = "98731d690d621f6bc8e2b939525642ad3397bf508ac41fd51166aabf3b0e473e"
+reference_hash = "f35d2c2896a85b20a8c2ab97a3263d223762d10607aa7859ed9a8c25ac1f43ff"
+reference_size = "35"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eb2e4"
+context_hash = ""
+defines = "[]"
+input_hash = "7f184e1278122f51725dab2a48ac3f51cd53c056b4bbbfa4ffb570bed4135071"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T19:04:48+00:00"
+
+["GOLDTL.0x005eb2e4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3Project@24"
+name = "D3DXVec3Project"
+kind = "LIBRARY"
 ["GOLDTL.0x0062af4d"]
 size = 35
 updated_by = "rehome"
@@ -638942,26 +638961,13 @@ symbol = "??0CD3DXBuffer@@QAE@XZ"
 name = "_0CD3DXBuffer_QAE_XZ"
 kind = "LIBRARY"
 ["GOLDTL.0x005eb2bc"]
-size = 40
+size = 17
 updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005eb2bc".verification]
-source_hash = "2db64ed7f0cac8dabc71471f4f8becb546d9d51bf59ebc505e09fd89cf928446"
-reference_hash = "d9e7bfbf7eeba30bf8472fd26d157b7d0e28d5bf5c1430c2cc0f90cddb74e36b"
-reference_size = "40"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eb2bc"
-context_hash = ""
-defines = "[]"
-input_hash = "21099231e06dab73924483d158662ea7099494662fe710b890bc308b73aba23b"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-23T19:01:08+00:00"
+updated_at = "2026-12-17T02:49:34+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3Project@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBU_D3DVIEWPORT8@@PBUD3DXMATRIX@@33@Z"
+name = "init_D3DXVec3Project_YGPAUD3DXVECTOR3_PAU1_PBU1_PBU_D3DVIEWPORT8_PBUD3DXMATRIX_33_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eb2bc".binding_history]]
 action = "retire"
@@ -638996,6 +639002,38 @@ writer = "test"
 measured_at = "2026-10-23T19:01:08+00:00"
 
 ["GOLDTL.0x005eb2bc".binding_history.replacement]
+
+[["GOLDTL.0x005eb2bc".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT section 114 (17 bytes), directly after ?c_D3DXVec3TransformNormal (section 112, 102 bytes) at 0x5eb256; masked bytes match and its jmp [0x6ad670] is g_D3DXFastTable+0x38, the Project slot"
+changed_at = "2026-12-17T02:49:34.475217+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb2bc".binding_history.previous]
+size = 17
+
+["GOLDTL.0x005eb2bc".binding_history.previous.verification]
+source_hash = "2db64ed7f0cac8dabc71471f4f8becb546d9d51bf59ebc505e09fd89cf928446"
+reference_hash = "d9e7bfbf7eeba30bf8472fd26d157b7d0e28d5bf5c1430c2cc0f90cddb74e36b"
+reference_size = "40"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eb2bc"
+context_hash = ""
+defines = "[]"
+input_hash = "21099231e06dab73924483d158662ea7099494662fe710b890bc308b73aba23b"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T19:01:08+00:00"
+
+["GOLDTL.0x005eb2bc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3Project@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBU_D3DVIEWPORT8@@PBUD3DXMATRIX@@33@Z"
+name = "init_D3DXVec3Project_YGPAUD3DXVECTOR3_PAU1_PBU1_PBU_D3DVIEWPORT8_PBUD3DXMATRIX_33_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0064d4fa"]
 size = 40
 updated_by = "rename"
@@ -639758,26 +639796,13 @@ new_status = "RELOC"
 changed_at = "2026-12-01T02:00:09.165553+00:00"
 updated_by = "test"
 ["GOLDTL.0x005eb225"]
-size = 43
+size = 6
 updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005eb225".verification]
-source_hash = "9730ffc5427d2cb096e8bf07a9a666f575a321a0b1cd84e3ff2b82dbecc52294"
-reference_hash = "7eb8ef6e5138088f80c00da0ab8895cbaeae9c6379e476c1b63b0372f0ccef44"
-reference_size = "43"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eb225"
-context_hash = ""
-defines = "[]"
-input_hash = "9a26eb17724af412bd426d157611eed2560a92e7012b5181d7b6ed1b585e45cc"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_at = "2026-12-17T02:40:04+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3TransformCoord@12"
+name = "D3DXVec3TransformCoord"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eb225".binding_history]]
 action = "retire"
@@ -639812,6 +639837,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005eb225".binding_history.replacement]
+
+[["GOLDTL.0x005eb225".binding_history]]
+action = "rebind"
+reason = "6-byte public thunk jmp [0x6ad660]: masked bytes match _D3DXVec3TransformCoord@12 in d3dx8.lib obj\\i386\\d3dxmath.obj, and the operand is g_D3DXFastTable+0x28 (table base 0x6ad638), the same offset as the object's jmpl *0x28 against ?g_D3DXFastTable@@3UD3DXFASTTABLE@@A; called directly by GoldTL game code at 0x00451265,0x004451e5,0x004452b9"
+changed_at = "2026-12-17T02:40:04.297916+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb225".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005eb225".binding_history.previous.verification]
+source_hash = "9730ffc5427d2cb096e8bf07a9a666f575a321a0b1cd84e3ff2b82dbecc52294"
+reference_hash = "7eb8ef6e5138088f80c00da0ab8895cbaeae9c6379e476c1b63b0372f0ccef44"
+reference_size = "43"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eb225"
+context_hash = ""
+defines = "[]"
+input_hash = "9a26eb17724af412bd426d157611eed2560a92e7012b5181d7b6ed1b585e45cc"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005eb225".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3TransformCoord@12"
+name = "D3DXVec3TransformCoord"
+kind = "LIBRARY"
 ["GOLDTL.0x005fc10c"]
 size = 44
 updated_by = "rehome"
@@ -665440,26 +665497,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x00451150".verification]
-source_hash = "b16dc86c48fb16f124963909ac6d983149b10892bae9483e12e0dc5930ead86d"
+source_hash = "594b377bdecf4ab476e9c0215a35fadf75592ad6f76ce0f89da27a576fca01c9"
 reference_hash = "bd1fe750563783fedfb21cfce2e09f6e1652f516f98c7323ffab766707fa57ba"
 reference_size = "489"
-headers_hash = "3fae0b73572c842f750ae7f74d38cdce48813c3d8ccdac6c6faf8f21a92a387e"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "05a542a0407e70d64344ce408c87044cb8da1dd1e5cd1dc8c5e33d3b112775d1"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x451150"
 context_hash = ""
 defines = "(none)"
-input_hash = "2dbc080443dc5f284dc12890545fb58743f7518cb5c23e5d87dbad41b046c90e"
+input_hash = "0cddcf203ef155e5688418726cf557c4c7e9ab9b774d5ee2e1dbd03396fd464a"
 aligned_pairs = 115
 target_instructions = 115
 candidate_instructions = 115
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:23+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:20+00:00"
 
 [["GOLDTL.0x00451150".status_history]]
 old_status = "STUB"
@@ -684584,29 +684641,29 @@ updated_at = "2026-12-13T04:22:20+00:00"
 status = "NEAR_MATCHING"
 blocker = "Best kept body: 249/1116 bytes, obj 1056 vs 1116. Candidate frame 0xe8 vs target 0xf4 (12 bytes short). Confirmed target loop/tail details this round: target spills b at [esp+0x20]/frame 0x10, a at 0x24/0x14, cell at 0x38/0x28 with cell += 0x1f4, best at 0x3c/0x2c, packed at 0x50/0x40; best/z update stores out[0..2] from p[0..2] via arg5 [esp+0x118] and sets packed only when (w*b+row) < *(int*)o and (w*a+col) < *(int*)o; p[2] bounds use float globals 0x6628a8/0x6628a0, not literals; u32 viewport fields compare through fild qword temps. Candidate still keeps b/a in registers, missing the 32B u32->float qword temp band and the three dword spill slots that make up the 0xc frame delta; tail corrections applied locally lowered byte match (238/1074) so the 249 body is kept."
 blocker_delta = 60
-similarity = 95.0
+similarity = 97.857142
 
 ["GOLDTL.0x00441ab0".verification]
-source_hash = "bc7cefb5ee009ccecbc01da37e51b6acb4ea2cf14b7e24b952fc0b43f6924f8a"
+source_hash = "8ef47d468aaa781ef75909b0f9674c40144d42e966d6436588836b271825d46f"
 reference_hash = "6924b30b5f277309e032329849e080403693c7e442537968dcd8412c0a9edfbe"
 reference_size = "1116"
-headers_hash = "8bfd18502783b429439da538c68066ca53e61657843a83940dd6c166e51ef99f"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "7483b488c7a9ca05cdbb344d830c26571f46fa94efd4627296c62ebe138e3db8"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x441ab0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e69095f8f58a79d4fd81daa843f4f545b6b716699958579ef9e8844b85cf34f4"
-aligned_pairs = 266
+input_hash = "75be6c722c3a6614c6ce5da30600de6ee972313c35e77ae719f1a1ac29b8d81b"
+aligned_pairs = 274
 target_instructions = 280
 candidate_instructions = 280
-hunks = 11
-similarity = 95.0
-writer = "verify"
+hunks = 7
+similarity = 97.857142
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:20+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:46:38+00:00"
 
 [["GOLDTL.0x00441ab0".status_history]]
 old_status = "STUB"
@@ -689262,29 +689319,29 @@ updated_by = "rehome"
 updated_at = "2026-12-01T03:49:33+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 56.951871
+similarity = 58.02139
 
 ["GOLDTL.0x00444ff0".verification]
-source_hash = "b4c02b8ed3091dee9be5221ee0b0afb49fd2646b614b0fabc56255210698ae6e"
+source_hash = "b0515872c12341a6c683b48aaa4edd639a169dcc3c4ab25f11730323853cb2cc"
 reference_hash = "7e62ebc417705d8533a520efa857c6dc4d13758c343b85867ec55955fff24ad1"
 reference_size = "1379"
-headers_hash = "353483d73cb0b9519c07e74162b5a1319a752c1d336fcead92d662aaf0f2c313"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "48fc50c654f49a495b4153efa78876fc6bc89ab8f6b81f155540ef453735a8aa"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x444ff0"
 context_hash = ""
 defines = "(none)"
-input_hash = "8b3d5ed5e2712bf3cbd8d9441526cc19d01e49562570fc10e19aa25883e8cd8f"
-aligned_pairs = 213
+input_hash = "1de61b427a630f801880d95649b5d381a2c49dcd5770675b570bde30b75e8607"
+aligned_pairs = 217
 target_instructions = 371
 candidate_instructions = 377
-hunks = 86
-similarity = 56.951871
-writer = "verify"
+hunks = 82
+similarity = 58.02139
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:39+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:29+00:00"
 
 [["GOLDTL.0x00444ff0".status_history]]
 old_status = "STUB"
@@ -903533,9 +903590,9 @@ symbol = "??KD3DXVECTOR2@@QBE?AU0@M@Z"
 name = "KD3DXVECTOR2_QBE_AU0_M_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005eb22b"]
-size = 37
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
+size = 3
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T02:48:45+00:00"
 
 [["GOLDTL.0x005eb22b".binding_history]]
 action = "retire"
@@ -914273,12 +914330,13 @@ kind = "LIBRARY"
 name = "fcn_005edb8a"
 symbol = "_fcn_005edb8a"
 ["GOLDTL.0x005eddde"]
-updated_by = "rename"
-updated_at = "2026-12-02T03:03:01+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T02:39:38+00:00"
+size = 6
 file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneNormalize@8"
+name = "D3DXPlaneNormalize"
 kind = "LIBRARY"
-name = "D3DXPlaneNormalizeDispatch"
-symbol = "_D3DXPlaneNormalizeDispatch"
 
 [["GOLDTL.0x005eddde".binding_history]]
 action = "rebind"
@@ -914294,13 +914352,32 @@ file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "fcn_005eddde"
 symbol = "_fcn_005eddde"
-["GOLDTL.0x005edf95"]
-updated_by = "rename"
-updated_at = "2026-12-02T03:03:04+00:00"
+
+[["GOLDTL.0x005eddde".binding_history]]
+action = "rebind"
+reason = "6-byte public thunk jmp [0x6ad68c]: masked bytes match _D3DXPlaneNormalize@8 in d3dx8.lib obj\\i386\\d3dxmath.obj, and the operand is g_D3DXFastTable+0x54 (table base 0x6ad638), the same offset as the object's jmpl *0x54 against ?g_D3DXFastTable@@3UD3DXFASTTABLE@@A; called directly by GoldTL game code at 0x0044a8b6"
+changed_at = "2026-12-17T02:39:38.524118+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eddde".binding_history.previous]
 file = "src/library_d3dx8.h"
 kind = "LIBRARY"
-name = "D3DXPlaneFromPointsDispatch"
-symbol = "_D3DXPlaneFromPointsDispatch"
+name = "D3DXPlaneNormalizeDispatch"
+symbol = "_D3DXPlaneNormalizeDispatch"
+
+["GOLDTL.0x005eddde".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneNormalize@8"
+name = "D3DXPlaneNormalize"
+kind = "LIBRARY"
+["GOLDTL.0x005edf95"]
+updated_by = "rehome"
+updated_at = "2026-12-17T02:39:47+00:00"
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneFromPoints@16"
+name = "D3DXPlaneFromPoints"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005edf95".binding_history]]
 action = "rebind"
@@ -914316,13 +914393,32 @@ file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "fcn_005edf95"
 symbol = "_fcn_005edf95"
-["GOLDTL.0x005ee04a"]
-updated_by = "rename"
-updated_at = "2026-12-02T03:03:05+00:00"
+
+[["GOLDTL.0x005edf95".binding_history]]
+action = "rebind"
+reason = "6-byte public thunk jmp [0x6ad66c]: masked bytes match _D3DXPlaneFromPoints@16 in d3dx8.lib obj\\i386\\d3dxmath.obj, and the operand is g_D3DXFastTable+0x34 (table base 0x6ad638), the same offset as the object's jmpl *0x34 against ?g_D3DXFastTable@@3UD3DXFASTTABLE@@A; called directly by GoldTL game code at 0x0044a8af"
+changed_at = "2026-12-17T02:39:47.154914+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005edf95".binding_history.previous]
 file = "src/library_d3dx8.h"
 kind = "LIBRARY"
-name = "D3DXPlaneTransformDispatch"
-symbol = "_D3DXPlaneTransformDispatch"
+name = "D3DXPlaneFromPointsDispatch"
+symbol = "_D3DXPlaneFromPointsDispatch"
+
+["GOLDTL.0x005edf95".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneFromPoints@16"
+name = "D3DXPlaneFromPoints"
+kind = "LIBRARY"
+["GOLDTL.0x005ee04a"]
+updated_by = "rehome"
+updated_at = "2026-12-17T02:39:55+00:00"
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneTransform@12"
+name = "D3DXPlaneTransform"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005ee04a".binding_history]]
 action = "rebind"
@@ -914338,6 +914434,24 @@ file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "fcn_005ee04a"
 symbol = "_fcn_005ee04a"
+
+[["GOLDTL.0x005ee04a".binding_history]]
+action = "rebind"
+reason = "6-byte public thunk jmp [0x6ad6c0]: masked bytes match _D3DXPlaneTransform@12 in d3dx8.lib obj\\i386\\d3dxmath.obj, and the operand is g_D3DXFastTable+0x88 (table base 0x6ad638), the same offset as the object's jmpl *0x88 against ?g_D3DXFastTable@@3UD3DXFASTTABLE@@A; called directly by GoldTL game code at 0x00451e90,0x00451ee6"
+changed_at = "2026-12-17T02:39:55.903843+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ee04a".binding_history.previous]
+file = "src/library_d3dx8.h"
+kind = "LIBRARY"
+name = "D3DXPlaneTransformDispatch"
+symbol = "_D3DXPlaneTransformDispatch"
+
+["GOLDTL.0x005ee04a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXPlaneTransform@12"
+name = "D3DXPlaneTransform"
+kind = "LIBRARY"
 ["GOLDTL.0x005f020c"]
 updated_by = "rehome"
 updated_at = "2026-11-10T14:02:26+00:00"
@@ -1073708,32 +1073822,31 @@ kind = "FUNCTION"
 symbol = "_d3_PickFloorPoint"
 size = 1116
 status = "NEAR_MATCHING"
-similarity = 95.0
+similarity = 97.857142
 updated_by = "verify"
 updated_at = "2026-12-13T04:22:29+00:00"
 
 ["GOLDDE.0x0043a430".verification]
-source_hash = "bc7cefb5ee009ccecbc01da37e51b6acb4ea2cf14b7e24b952fc0b43f6924f8a"
+source_hash = "8ef47d468aaa781ef75909b0f9674c40144d42e966d6436588836b271825d46f"
 reference_hash = "243d93f04b8448804966f5b00d3bd8e1901e71ef77398dd4920e6f089cefbbfb"
 reference_size = "1116"
-headers_hash = "8bfd18502783b429439da538c68066ca53e61657843a83940dd6c166e51ef99f"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "7483b488c7a9ca05cdbb344d830c26571f46fa94efd4627296c62ebe138e3db8"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x43a430"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "94f68b8c4cb378f81466fe5cd71fd60c88d8b0467cc6425cf04478d72b633331"
-aligned_pairs = 266
+input_hash = "7d0e769e374f44d35cfbe349d81a158ca1c5951af7f20a797dcaad41dd18bfe2"
+aligned_pairs = 274
 target_instructions = 280
 candidate_instructions = 280
-hunks = 11
-similarity = 95.0
-writer = "verify"
+hunks = 7
+similarity = 97.857142
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:29+00:00"
-
+writer = "test"
+measured_at = "2026-12-17T02:46:42+00:00"
 
 [["GOLDDE.0x0043a430".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1075746,26 +1075859,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:55+00:00"
 
 ["GOLDDE.0x004476a0".verification]
-source_hash = "cd949d4675150270eee68d5fd0d6dad1895129a69d3d89f2d8d046901a426670"
+source_hash = "6a825ef813448efa3464f886a98ed41635f44b1a3d352a832039da33245a3f25"
 reference_hash = "f2b277f25653656fe111251e08f5fd31fa741e2e519512b11c6ced1909d60714"
 reference_size = "385"
-headers_hash = "286150d935f9ca52e7ecc6b86ea524f7c294af265f4e54f9583fdd2ea9a27202"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "39e964e0a321433b4bfd2efdf0df4d33c55f19455df26e64748d9934b96fe82f"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4476a0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "439322e449fc3fa39060f6491c2404145caad69fb7fddb51e9377a823c17ecf6"
+input_hash = "016d4ffad90ef626b51371de99745953f541a2523f48ecd1179fdbf947b584cc"
 aligned_pairs = 102
 target_instructions = 108
 candidate_instructions = 108
 hunks = 5
 similarity = 94.444444
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:41+00:00"
 ["GOLDDE.0x0044da90"]
 file = "src/Develop/Units/d3/d3_RenderProjectedShadow.c"
 name = "d3_RenderProjectedShadow"
@@ -1077858,26 +1077971,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:55+00:00"
 
 ["GOLDDE.0x00446d30".verification]
-source_hash = "b16dc86c48fb16f124963909ac6d983149b10892bae9483e12e0dc5930ead86d"
+source_hash = "594b377bdecf4ab476e9c0215a35fadf75592ad6f76ce0f89da27a576fca01c9"
 reference_hash = "e3ac52dc8fa8cff8c10f6a123fc8fcc073a29ad5636f06e3a932635221ba49ed"
 reference_size = "489"
-headers_hash = "3fae0b73572c842f750ae7f74d38cdce48813c3d8ccdac6c6faf8f21a92a387e"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "05a542a0407e70d64344ce408c87044cb8da1dd1e5cd1dc8c5e33d3b112775d1"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x446d30"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "a02d811475c897ed84f0245f4f9b40cd900c6cd5de913852d3abd8b18f07395c"
+input_hash = "4ce429d3c2aaa55c8792faf47d140e731a7988a0f25a57a454c0b7b03f1f52fd"
 aligned_pairs = 115
 target_instructions = 115
 candidate_instructions = 115
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:24+00:00"
 ["GOLDDE.0x0044b450"]
 file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
 name = "d3_SetupRightEdgeStep"
@@ -1079360,26 +1079473,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDE.0x0051cea0".verification]
-source_hash = "e619667f9a85772d639cf6a0bb1fb49d93eb34f73784b9bc1eb3a9f85ba5b3ad"
+source_hash = "8465abc54f29b9afe1fcb18dec663240acf4bc4eb082f9bae2a4e3211ae7badb"
 reference_hash = "c5ce8c2b17d65b447c2705554b8162dbd352d25e618baed2c40dc30f59ffed1a"
 reference_size = "749"
-headers_hash = "9cfb96cd1cb90c2fb3f699725dbe8b28eb9135b70fc118946c71586790fa3068"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4826936a92c25909bca67a6277d43b76660dff462d4cdabf8d41f5c5cc6e62bc"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x51cea0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "fbf31c1e3a2876095c64a788a8f7ad8b62b2b1b464ddf2a8d3b1259ff18ff57e"
+input_hash = "8a953ddd5361204bb7406634a9e3a19ebfd82fb1244a80ce1e438835a75f75b7"
 aligned_pairs = 194
 target_instructions = 198
 candidate_instructions = 198
 hunks = 4
 similarity = 97.979797
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:46:52+00:00"
 ["GOLDDE.0x004e9770"]
 file = "src/Develop/Units/d3/d3_UpdateEntityTextureVariant.c"
 name = "d3_UpdateEntityTextureVariant"
@@ -1079896,26 +1080009,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDE.0x0051d190".verification]
-source_hash = "b8cf82da7a52812b65c0265202731cf9f88f93a3fd7897f64d3607fd2f96411d"
+source_hash = "742e33663372c1d51c6f1e8221fcb47ef9828f4654e432002aa4f0e523d57606"
 reference_hash = "28b1bb5495d9906302294b27498b74470a5c7c03e497d03e88512d018e85147a"
 reference_size = "745"
-headers_hash = "9cfb96cd1cb90c2fb3f699725dbe8b28eb9135b70fc118946c71586790fa3068"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "4826936a92c25909bca67a6277d43b76660dff462d4cdabf8d41f5c5cc6e62bc"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x51d190"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "3cdead5adb7f5fd31b36a3ff5ce251934644ef1c3ca7c0019d5b0687667d808e"
+input_hash = "fd38a6dda6599877ed0417d1497a4718aa22f659e4ab6280801ff0cb74d1dbbf"
 aligned_pairs = 192
 target_instructions = 196
 candidate_instructions = 196
 hunks = 4
 similarity = 97.959183
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:47:03+00:00"
 ["GOLDDE.0x00415d00"]
 file = "src/Develop/Units/d3/d3_UpdateSmokeParticles.c"
 name = "d3_UpdateSmokeParticles"
@@ -1084560,31 +1084673,31 @@ kind = "FUNCTION"
 symbol = "_d3_CollectObjectScreenCorners"
 size = 1379
 status = "SIZE_MISMATCH"
-similarity = 56.951871
+similarity = 58.02139
 updated_by = "rehome"
 updated_at = "2026-12-01T03:49:33+00:00"
 
 ["GOLDDE.0x0043cd80".verification]
-source_hash = "b4c02b8ed3091dee9be5221ee0b0afb49fd2646b614b0fabc56255210698ae6e"
+source_hash = "b0515872c12341a6c683b48aaa4edd639a169dcc3c4ab25f11730323853cb2cc"
 reference_hash = "ecbd431f631c4bdee98cdc3c5083b1845f5a3c4a3ab253f7310e4854ea82eb0a"
 reference_size = "1379"
-headers_hash = "353483d73cb0b9519c07e74162b5a1319a752c1d336fcead92d662aaf0f2c313"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "48fc50c654f49a495b4153efa78876fc6bc89ab8f6b81f155540ef453735a8aa"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x43cd80"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "48b191d2276bd6accea6052da4cc3c5b2794c8378b9acf05f3591ce86659e7bb"
-aligned_pairs = 213
+input_hash = "1bff89d24744aba18c6871c2861c5cfa1fd63a13442f8c9ab9674dee66ce3f51"
+aligned_pairs = 217
 target_instructions = 371
 candidate_instructions = 377
-hunks = 86
-similarity = 56.951871
-writer = "verify"
+hunks = 82
+similarity = 58.02139
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:45+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:32+00:00"
 ["GOLDDE.0x00449ee0"]
 file = "src/Develop/Units/m_alloc/d3_quadtree.c"
 name = "d3_CollectObjectsInBounds"
@@ -1084991,26 +1085104,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x00440d50".verification]
-source_hash = "c3a8d8a19787fbef7477ab494397fc0fe1ab83182b4e9bdef6b08d8497487719"
+source_hash = "f2db426a469d5de1137b51edbd209ec8e9c68e5f7eab168cb67657583efeb7a4"
 reference_hash = "00a4905d628a0e84292c6ef3bd93cee03168c1404907558d229907c3de64811c"
 reference_size = "639"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "a0b90b54f2ee4ef9637272a68f6135e45d39a8d911d69fbd01c51af08eba2848"
+compiler_hash = "998257854bf9fb52d64ffee1022dedef7ac95cb9665e85075e8cc580e9afe93e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x440d50"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "74a1151671d465155a073cd8ef5540b2d5c79a8c528b441956e5181fcd71af58"
+input_hash = "e75641110ec03d91ea1161148b8f548d5d128d7cfc5a8ad1c8f09b9313a516f9"
 aligned_pairs = 203
 target_instructions = 206
 candidate_instructions = 206
 hunks = 3
 similarity = 98.543689
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-17T02:42:07+00:00"
 ["GOLDDE.0x004169f0"]
 file = "src/Develop/Units/m_alloc/d3snd_FreeSoundSources.c"
 name = "d3snd_FreeSoundSources"
@@ -1134737,4 +1134850,103 @@ reviewed_at = "2026-12-16T05:58:57.565707+00:00"
 file = "src/library_libcmt.h"
 symbol = "__allshl"
 name = "_allshl"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb250"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T02:40:13+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3TransformNormal@12"
+name = "D3DXVec3TransformNormal"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb250".binding_history]]
+action = "rebind"
+reason = "6-byte public thunk jmp [0x6ad650]: masked bytes match _D3DXVec3TransformNormal@12 in d3dx8.lib obj\\i386\\d3dxmath.obj, and the operand is g_D3DXFastTable+0x18 (table base 0x6ad638), the same offset as the object's jmpl *0x18 against ?g_D3DXFastTable@@3UD3DXFASTTABLE@@A; called directly by GoldTL game code at 0x004511c8"
+changed_at = "2026-12-17T02:40:13.604106+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb250".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005eb250".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_D3DXVec3TransformNormal@12"
+name = "D3DXVec3TransformNormal"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb218"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T02:49:08+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "init_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb218".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT section 98 (13 bytes), directly before _D3DXVec3TransformCoord@12 at 0x5eb225; masked bytes match and its jmp [0x6ad660] is g_D3DXFastTable+0x28, the TransformCoord slot"
+changed_at = "2026-12-17T02:49:08.477624+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb218".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005eb218".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "init_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005eb22e"]
+size = 3
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T02:48:45+00:00"
+
+["GOLDTL.0x005eb231"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T02:49:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "init_D3DXVec3TransformNormal_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb231".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT section 106 (13 bytes); masked bytes match and its jmp [0x6ad650] is g_D3DXFastTable+0x18, the TransformNormal slot"
+changed_at = "2026-12-17T02:49:18.404931+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb231".binding_history.previous]
+size = 13
+
+["GOLDTL.0x005eb231".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "init_D3DXVec3TransformNormal_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+["GOLDTL.0x005eb23e"]
+size = 18
+updated_by = "rehome"
+updated_at = "2026-12-17T02:49:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXVECTOR2@@QAE@MM@Z"
+name = "_0D3DXVECTOR2_QAE_MM_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb23e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\d3dxmath.obj COMDAT section 108 (18 bytes, ret 8), between init_D3DXVec3TransformNormal at 0x5eb231 and _D3DXVec3TransformNormal@12 at 0x5eb250"
+changed_at = "2026-12-17T02:49:26.335329+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb23e".binding_history.previous]
+size = 18
+
+["GOLDTL.0x005eb23e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXVECTOR2@@QAE@MM@Z"
+name = "_0D3DXVECTOR2_QAE_MM_Z"
 kind = "LIBRARY"
