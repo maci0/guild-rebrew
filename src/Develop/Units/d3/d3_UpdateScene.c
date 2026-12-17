@@ -46,7 +46,7 @@ int d3_UpdateScene(void)
 }
 #else
 /* Flushes cached timing and walks the scene tree, then refreshes both
- * frame-rate counters. Re-entrant calls only run the trailing mode hook. */
+ * frame-rate counters. Re-entrant calls return before the mode hook. */
 /* ADDRESS: GOLDTL 0x0043b170 */
 /* ADDRESS: GOLDDETL 0x00433f30 */
 void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep)
