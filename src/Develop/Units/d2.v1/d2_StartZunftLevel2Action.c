@@ -12,7 +12,6 @@ typedef struct {
 /* clang-format on */
 extern int d2_ActionFailedMessage;
 extern int g_14aac9c;
-extern char g_7d4190[];
 
 int amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
 void d2_ShowModalMessageBox(int, int);
@@ -61,7 +60,7 @@ void d2_StartZunftLevel2Action(void)
 	*(int*) (buf + 0) = 1;
 	*(int*) (buf + 4) = -1;
 	*(int*) (buf + 0x10) = 6;
-	*(char**) (buf + 8) = g_7d4190;
+	*(int*) (buf + 8) = 0x7d4190;
 	*(int*) (buf + 0xc) = 1;
 	*(int*) (buf + 0x4c) = 0x727;
 	d2_RunCityScrollMapDialog(1, buf, g_14aac9c, d2_RunZunftLevel2Dialog, 0);
