@@ -684,6 +684,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				v.m.ids[cnt] = id;
 				v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 				cnt++;
+				acc = 1;
 				*p -= tmp;
 				v.st.goods_ids[j] = id;
 				if (*p == 0) {
@@ -742,6 +743,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 						v.m.ids[cnt] = *(int*) ((char*) w - 0x44);
 						v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 						cnt++;
+						acc = 1;
 						*(int*) w -= tmp;
 						v.st.goods_ids[j] = *(int*) ((char*) w - 0x44);
 						if (*(int*) w == 0) {
@@ -811,6 +813,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 						v.m.ids[cnt] = w->id;
 						v.m.slots[cnt] = *(int*) (gm_MarketEntity + 1);
 						cnt++;
+						acc = 1;
 						w->qty18 -= tmp;
 						v.st.goods_ids[j] = w->id;
 						if (w->qty18 == 0) {
@@ -825,7 +828,6 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 		}
 		/* 0x1483-0x14ff: leftover producer stock becomes a request */
 		cnt = 0;
-		acc = 0;
 		{
 			int* w = (int*) TRADE_QUANTITY;
 
