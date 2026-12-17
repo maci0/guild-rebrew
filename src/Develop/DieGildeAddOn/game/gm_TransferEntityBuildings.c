@@ -36,7 +36,7 @@ extern int gm_SlotTableKindView[768];
 void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 {
 	BUILDING_RECORD* ent;
-	volatile int cnt;
+	int cnt;
 	void* found;
 	int type;
 	int i;
@@ -51,7 +51,6 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int newState;
 	unsigned char kind;
 
-	ent = 0;
 	cnt = 0;
 	flag = 0;
 	if (gv_FindEntityGraveyardSlot(fromEntity, (void**) &ent, &found)) {

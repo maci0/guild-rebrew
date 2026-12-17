@@ -692533,33 +692533,33 @@ symbol = "_gm_TransferEntityBuildings"
 name = "gm_TransferEntityBuildings"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-10T13:31:23+00:00"
-status = "STUB"
-blocker = "Object size equals native 1498 bytes but under half the bytes match positionally; 56 hunks of register and block-order differences remain (9c8c7b7fd ent = 0)"
+updated_at = "2026-12-17T08:16:05+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Object is 1490 bytes against 1498, 416 of 476 instructions aligned. The native loop keeps gm_CityEntity in edi across the gm_GetBuildingTypeCategory and gm_FindNextFilteredEntity calls, reloading it only after calls into other modules. A probe that defined those two callees earlier in the same file reproduced the hoisted load, so the function most likely belongs in the spiel.c unit (its address lies between spiel.c functions 0x503e80 and 0x50d2f0); compiled alone, every call invalidates the global."
 blocker_delta = 37
-similarity = 84.931506
+similarity = 87.763713
 
 ["GOLDTL.0x005099e0".verification]
-source_hash = "39f6db89a07638b07cacb47faca4bc2c20433fde09616683a7209880ac1ca1bd"
+source_hash = "19bdf8aa392273da8936285c946dabceaeb9457b4a0d3311257501012053ed20"
 reference_hash = "86c004f6c9055ee0562093c652edbfbe63bf0eb33e74250b84832e001559af33"
 reference_size = "1498"
-headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
-compiler_hash = "9d837246f72da26366015354e962c0dfa285a824a49b1e14e5697d85a45849f5"
+headers_hash = "59a904c740825be57dc3346e2676f43e9a37de1d57d596bee4f1364be8cb9f61"
+compiler_hash = "583eb129e108ab08345739c4cc685ffadd8ec0e16cb86722f4c07a39ea86388d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5099e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "df7c49c5b5050f8be8d62be59bc87ec7df273330473d242093751e530fb4830c"
-aligned_pairs = 403
+input_hash = "98c724b0fefff66a54b216a95e8fa3608f573aaed56a332525a619ebf875d33e"
+aligned_pairs = 416
 target_instructions = 476
-candidate_instructions = 473
-hunks = 56
-similarity = 84.931506
-status = "STUB"
+candidate_instructions = 472
+hunks = 43
+similarity = 87.763713
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-10T13:24:51+00:00"
+measured_at = "2026-12-17T08:15:22+00:00"
 
 [["GOLDTL.0x005099e0".status_history]]
 old_status = "STUB"
@@ -692571,6 +692571,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-10T13:24:51.940360+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005099e0".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:15:22.278023+00:00"
 updated_by = "test"
 ["GOLDTL.0x005fad9e"]
 size = 1507
@@ -864722,36 +864728,36 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x00506890"]
 size = 1498
 updated_by = "blocker"
-updated_at = "2026-12-10T13:31:41+00:00"
+updated_at = "2026-12-17T08:16:08+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c"
 name = "gm_TransferEntityBuildings"
 symbol = "_gm_TransferEntityBuildings"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 84.931506
-blocker = "Object size equals native 1498 bytes but under half the bytes match positionally; 56 hunks of register and block-order differences remain (9c8c7b7fd ent = 0)"
+status = "SIZE_MISMATCH"
+similarity = 87.763713
+blocker = "Object is 1490 bytes against 1498, 416 of 476 instructions aligned. The native loop keeps gm_CityEntity in edi across the gm_GetBuildingTypeCategory and gm_FindNextFilteredEntity calls, reloading it only after calls into other modules. A probe that defined those two callees earlier in the same file reproduced the hoisted load, so the function most likely belongs in the spiel.c unit (its address lies between spiel.c functions 0x503e80 and 0x50d2f0); compiled alone, every call invalidates the global."
 
 ["GOLD.0x00506890".verification]
-source_hash = "39f6db89a07638b07cacb47faca4bc2c20433fde09616683a7209880ac1ca1bd"
+source_hash = "19bdf8aa392273da8936285c946dabceaeb9457b4a0d3311257501012053ed20"
 reference_hash = "1cf93eac421f54f79db920e35b03f672f7894720138de3ce41086075e04dd306"
 reference_size = "1498"
-headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
-compiler_hash = "d5e481d69b42b86c27acd3e73ab69675cad91583456080ff4b3252ee7249154e"
+headers_hash = "59a904c740825be57dc3346e2676f43e9a37de1d57d596bee4f1364be8cb9f61"
+compiler_hash = "9a3209a517ccd5f1b6263f040d3fec5901609a1c390fc70eba899739f8151b07"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x506890"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "35713d8dcab7a38e458f1d531976b2cc25c5383f74eca38509889c112faebcba"
-aligned_pairs = 403
+input_hash = "51899d89739b0ac12c7c16e3b5355da8ea0529881724f08334287768d8cb521b"
+aligned_pairs = 416
 target_instructions = 476
-candidate_instructions = 473
-hunks = 56
-similarity = 84.931506
-status = "STUB"
+candidate_instructions = 472
+hunks = 43
+similarity = 87.763713
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-10T13:25:22+00:00"
+measured_at = "2026-12-17T08:15:36+00:00"
 
 [["GOLD.0x00506890".binding_history]]
 action = "retire"
@@ -864818,6 +864824,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c"
 name = "gm_TransferEntityBuildings"
 symbol = "_gm_TransferEntityBuildings"
 kind = "FUNCTION"
+
+[["GOLD.0x00506890".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:15:36.584631+00:00"
+updated_by = "test"
 ["GOLD.0x005d6aa0"]
 size = 1514
 updated_by = "test"
@@ -1009908,39 +1009920,44 @@ name = "gm_TransferEntityBuildings"
 kind = "FUNCTION"
 symbol = "_gm_TransferEntityBuildings"
 size = 1498
-status = "STUB"
-similarity = 84.931506
+status = "SIZE_MISMATCH"
+similarity = 87.763713
 updated_by = "blocker"
-updated_at = "2026-12-10T13:31:32+00:00"
-blocker = "Object size equals native 1498 bytes but under half the bytes match positionally; 56 hunks of register and block-order differences remain (9c8c7b7fd ent = 0)"
+updated_at = "2026-12-17T08:16:11+00:00"
+blocker = "Object is 1490 bytes against 1498, 416 of 476 instructions aligned. The native loop keeps gm_CityEntity in edi across the gm_GetBuildingTypeCategory and gm_FindNextFilteredEntity calls, reloading it only after calls into other modules. A probe that defined those two callees earlier in the same file reproduced the hoisted load, so the function most likely belongs in the spiel.c unit (its address lies between spiel.c functions 0x503e80 and 0x50d2f0); compiled alone, every call invalidates the global."
 
 ["GOLDDETL.0x004f4a60".verification]
-source_hash = "39f6db89a07638b07cacb47faca4bc2c20433fde09616683a7209880ac1ca1bd"
+source_hash = "19bdf8aa392273da8936285c946dabceaeb9457b4a0d3311257501012053ed20"
 reference_hash = "cdd2afdd2b1c410de01a8d2a2de365925751509a14a78ba4edb67f8c3a1e2258"
 reference_size = "1498"
-headers_hash = "88898c02ef450a864159c1347f5b10caeee79d540bfe000d5b7fc861b8a424e7"
-compiler_hash = "9d837246f72da26366015354e962c0dfa285a824a49b1e14e5697d85a45849f5"
+headers_hash = "59a904c740825be57dc3346e2676f43e9a37de1d57d596bee4f1364be8cb9f61"
+compiler_hash = "583eb129e108ab08345739c4cc685ffadd8ec0e16cb86722f4c07a39ea86388d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f4a60"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b021600e97d0e647dc9be7d62d310f84cf958e831e41697f88ade60effe6b427"
-aligned_pairs = 403
+input_hash = "5ed37ac35ce14bdb9192c45fe33eb519091a71deb1356c61a1db3da1f89d1db4"
+aligned_pairs = 416
 target_instructions = 476
-candidate_instructions = 473
-hunks = 56
-similarity = 84.931506
-status = "STUB"
+candidate_instructions = 472
+hunks = 43
+similarity = 87.763713
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-10T13:25:07+00:00"
-
+measured_at = "2026-12-17T08:15:00+00:00"
 
 [["GOLDDETL.0x004f4a60".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-12-10T13:25:07.359448+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x004f4a60".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T08:15:00.842084+00:00"
 updated_by = "test"
 ["GOLDDETL.0x00476920"]
 file = "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c"
