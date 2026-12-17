@@ -638452,25 +638452,12 @@ measured_at = "2026-12-12T00:55:29+00:00"
 
 ["GOLDTL.0x0064e780"]
 size = 16
-updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
-
-["GOLDTL.0x0064e780".verification]
-source_hash = "a321b16f4213413575e7bf4f3da69d4b577dd9fa99016a73d386c5ac774e9909"
-reference_hash = "c5cd39a96627c4a5e99b94b8bc03100ce31732a9ea1d5b7a85b268451164068c"
-reference_size = "16"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x64e780"
-context_hash = ""
-defines = "[]"
-input_hash = "9a8662b5f55982a855bbcd759a3ea9f412ea2a0014fb67eff2f3cc025f47c936"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-23T19:02:39+00:00"
+updated_by = "match"
+updated_at = "2026-12-17T10:17:33+00:00"
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_0064e780"
+name = "libcmt_sections_0064e780"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064e780".binding_history]]
 action = "retire"
@@ -638507,6 +638494,7 @@ measured_at = "2026-10-23T19:02:39+00:00"
 ["GOLDTL.0x0064e780".binding_history.replacement]
 
 
+
 [["GOLDTL.0x0064e780".binding_history]]
 action = "rebind"
 reason = "0x0064e780 lies in the declared D3DX8 external range 0x5e0000-0x64ffff (linker-supplied band). No configured archive member matches these bytes, so the build provider is unresolved; recorded as LIBRARY without provider attribution. Band evidence: 0x0064e780    16 kernel32-import-thunk      import thunk/IAT stub"
@@ -638539,6 +638527,7 @@ kind = "LIBRARY"
 name = "fcn_0064e780"
 symbol = "fcn_0064e780"
 
+
 [["GOLDTL.0x0064e780".binding_history]]
 action = "retire"
 reason = "Retire a metadata row whose inventory start no longer exists: the native boundary repair merged this fragment into the preceding function using branch evidence, so the row identity was a fragment, not a separate unit. The merged head row owns the bytes."
@@ -638570,6 +638559,45 @@ writer = "test"
 measured_at = "2026-10-23T19:02:39+00:00"
 
 ["GOLDTL.0x0064e780".binding_history.replacement]
+
+[["GOLDTL.0x0064e780".binding_history]]
+action = "rebind"
+reason = "strchr.obj section head; GoldTL links d3dx8.lib and LIBCMT; extent is whole symbol-less COFF sections matched by adopt --section"
+changed_at = "2026-12-17T10:17:30.080597+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064e780".binding_history.previous]
+size = 16
+
+["GOLDTL.0x0064e780".binding_history.previous.verification]
+source_hash = "a321b16f4213413575e7bf4f3da69d4b577dd9fa99016a73d386c5ac774e9909"
+reference_hash = "c5cd39a96627c4a5e99b94b8bc03100ce31732a9ea1d5b7a85b268451164068c"
+reference_size = "16"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x64e780"
+context_hash = ""
+defines = "[]"
+input_hash = "9a8662b5f55982a855bbcd759a3ea9f412ea2a0014fb67eff2f3cc025f47c936"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T19:02:39+00:00"
+
+["GOLDTL.0x0064e780".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_0064e780"
+name = "libcmt_sections_0064e780"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0064e780".library_sections]]
+offset = 0
+size = 16
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\strchr.obj"
+section = 1
+name = ".text"
 ["GOLDTL.0x005ec8bf"]
 size = 17
 updated_by = "rehome"
@@ -660775,25 +660803,12 @@ changed_at = "2026-10-19T23:24:44.219101+00:00"
 updated_by = "test"
 ["GOLDTL.0x00654c50"]
 size = 17
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:46:13+00:00"
-
-["GOLDTL.0x00654c50".verification]
-source_hash = "436daa0e75a604f56b0d18d1136605aa7cfb7b83d291d9cd00290302d9d47fe8"
-reference_hash = "6e38cb801701f647f8e60683cac06297a3c28130dee4b3a640dbd44a8ec8ff03"
-reference_size = "350"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x654c50"
-context_hash = ""
-defines = "[]"
-input_hash = "290539c03ad366a34e1cec9cf9297daf7333b3ffd708482b2e58a6881d187853"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-17T10:17:40+00:00"
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_00654c50"
+name = "libcmt_sections_00654c50"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00654c50".binding_history]]
 action = "retire"
@@ -660830,6 +660845,7 @@ measured_at = "2026-10-23T09:43:41+00:00"
 ["GOLDTL.0x00654c50".binding_history.replacement]
 
 
+
 [["GOLDTL.0x00654c50".binding_history]]
 action = "rebind"
 reason = "0x00654c50 lies in the declared CRT/thunk external range 0x650000-0x66ffff. No unique archive match exists and no CRT sources are configured, so the build provider is unresolved; recorded as LIBRARY without provider attribution."
@@ -660862,6 +660878,7 @@ kind = "LIBRARY"
 name = "fcn_00654c50"
 symbol = "fcn_00654c50"
 
+
 [["GOLDTL.0x00654c50".binding_history]]
 action = "retire"
 reason = "Retire a metadata row whose inventory start no longer exists: the native boundary repair merged this fragment into the preceding function using branch evidence, so the row identity was a fragment, not a separate unit. The merged head row owns the bytes."
@@ -660893,6 +660910,45 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x00654c50".binding_history.replacement]
+
+[["GOLDTL.0x00654c50".binding_history]]
+action = "rebind"
+reason = "87tran.obj section head; GoldTL links d3dx8.lib and LIBCMT; extent is whole symbol-less COFF sections matched by adopt --section"
+changed_at = "2026-12-17T10:17:37.679395+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654c50".binding_history.previous]
+size = 17
+
+["GOLDTL.0x00654c50".binding_history.previous.verification]
+source_hash = "436daa0e75a604f56b0d18d1136605aa7cfb7b83d291d9cd00290302d9d47fe8"
+reference_hash = "6e38cb801701f647f8e60683cac06297a3c28130dee4b3a640dbd44a8ec8ff03"
+reference_size = "350"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x654c50"
+context_hash = ""
+defines = "[]"
+input_hash = "290539c03ad366a34e1cec9cf9297daf7333b3ffd708482b2e58a6881d187853"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x00654c50".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_00654c50"
+name = "libcmt_sections_00654c50"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00654c50".library_sections]]
+offset = 0
+size = 17
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:..\\build\\intel\\mt_obj\\87tran.obj"
+section = 1
+name = ".text"
 ["GOLDTL.0x004d31d0"]
 size = 352
 file = "src/Develop/DieGildeAddOn/game/gm_FindBestBalancedTile.c"
@@ -947102,10 +947158,532 @@ kind = "LIBRARY"
 
 ["GOLDTL.0x00660ae0"]
 size = 2314
-updated_by = "blocker"
-updated_at = "2026-12-17T09:28:25+00:00"
+updated_by = "match"
+updated_at = "2026-12-17T10:17:25+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_00660ae0"
+name = "d3dx8_sections_00660ae0"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00660ae0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib .text$x EH funclets; GoldTL links d3dx8.lib and LIBCMT; extent is whole symbol-less COFF sections matched by adopt --section"
+changed_at = "2026-12-17T10:17:23.428140+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00660ae0".binding_history.previous]
+size = 2314
 blocker = "d3dx8.lib .text$x EH region: 111 unwind funclets and __ehhandler stubs (mov eax,FuncInfo; jmp __CxxFrameHandler 0x650b1b) for 70 D3DX parents in 0x5f0fc3-0x62c4c9; all 2314 bytes match d3dx8.lib .text$x sections after relocation masking (.scratch/nosrc3-660ae0-textx.txt). Sections are anonymous and short ones repeat, so library adopt has no unique symbol; needs .text$x support in rebrew, not C."
 
+["GOLDTL.0x00660ae0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_00660ae0"
+name = "d3dx8_sections_00660ae0"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 0
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 278
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 20
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 284
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 40
+size = 30
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 93
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 70
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 290
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 100
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 312
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 130
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 323
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 160
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 779
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 180
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 783
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 200
+size = 30
+object = "d3dx8.lib:obj\\i386\\cd3dxassembler.obj"
+section = 144
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 230
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 805
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 250
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 809
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 270
+size = 21
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 885
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 291
+size = 21
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 958
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 312
+size = 30
+object = "d3dx8.lib:obj\\i386\\ceffect.obj"
+section = 16
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 342
+size = 21
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1058
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 363
+size = 21
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1064
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 384
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1074
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 414
+size = 20
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 89
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 434
+size = 20
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 52
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 454
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 795
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 484
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 962
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 514
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1132
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 534
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1144
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 554
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1156
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 574
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1160
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 594
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1164
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 625
+size = 28
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1168
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 653
+size = 21
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1178
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 674
+size = 21
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1184
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 695
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1194
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 715
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1200
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 735
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1222
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 755
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1226
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 785
+size = 40
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1238
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 825
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1249
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 845
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1253
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 875
+size = 40
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1259
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 915
+size = 26
+object = "d3dx8.lib:obj\\i386\\d3dx8tex.obj"
+section = 29
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 941
+size = 26
+object = "d3dx8.lib:obj\\i386\\d3dx8tex.obj"
+section = 43
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 967
+size = 61
+object = "d3dx8.lib:obj\\i386\\d3dx8tex.obj"
+section = 106
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1028
+size = 21
+object = "d3dx8.lib:obj\\i386\\d3dx8tex.obj"
+section = 134
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1049
+size = 10
+object = "d3dx8.lib:obj\\i386\\cpudetect.obj"
+section = 16
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1059
+size = 95
+object = "d3dx8.lib:obj\\i386\\cd3dxassembler.obj"
+section = 6
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1154
+size = 95
+object = "d3dx8.lib:obj\\i386\\cd3dxassembler.obj"
+section = 10
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1249
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1088
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1279
+size = 18
+object = "d3dx8.lib:obj\\i386\\loadx.obj"
+section = 89
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1297
+size = 18
+object = "d3dx8.lib:obj\\i386\\loadx.obj"
+section = 99
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1315
+size = 23
+object = "d3dx8.lib:obj\\i386\\loadx.obj"
+section = 107
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1338
+size = 18
+object = "d3dx8.lib:obj\\i386\\cleanmesh.obj"
+section = 40
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1356
+size = 18
+object = "d3dx8.lib:obj\\i386\\cleanmesh.obj"
+section = 48
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1374
+size = 26
+object = "d3dx8.lib:obj\\i386\\cd3dximage.obj"
+section = 57
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1400
+size = 40
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 28
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1440
+size = 20
+object = "d3dx8.lib:obj\\i386\\cdeclaration.obj"
+section = 74
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1460
+size = 30
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 302
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1490
+size = 30
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 97
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1520
+size = 40
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 101
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1560
+size = 40
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 106
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1600
+size = 30
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 113
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1630
+size = 30
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 117
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1660
+size = 40
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 121
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1700
+size = 18
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 32
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1718
+size = 20
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 37
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1738
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1080
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1758
+size = 28
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 213
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1786
+size = 20
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 432
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1806
+size = 18
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 492
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 1824
+size = 380
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 502
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 2204
+size = 20
+object = "d3dx8.lib:obj\\i386\\cd3dxstack.obj"
+section = 24
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 2224
+size = 20
+object = "d3dx8.lib:obj\\i386\\cdeclaration.obj"
+section = 65
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 2244
+size = 20
+object = "d3dx8.lib:obj\\i386\\loadutil.obj"
+section = 101
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 2264
+size = 30
+object = "d3dx8.lib:obj\\i386\\loadutil.obj"
+section = 107
+name = ".text$x"
+
+[["GOLDTL.0x00660ae0".library_sections]]
+offset = 2294
+size = 20
+object = "d3dx8.lib:obj\\i386\\loadutil.obj"
+section = 117
+name = ".text$x"
 ["ADVAPI32.0x005ea9ea"]
 file = "src/library_advapi32.h"
 kind = "LIBRARY"
