@@ -700904,10 +700904,10 @@ updated_by = "blocker"
 updated_at = "2026-12-17T13:43:04+00:00"
 status = "SIZE_MISMATCH"
 blocker = "rebrew-sr 0.68.0 unblock --reg-wall (4 rounds, beam 6): aligned 92.65% -> 93.50%; remaining size and layout differences not attributed"
-similarity = 93.504639
+similarity = 92.648108
 
 ["GOLDTL.0x00487f90".verification]
-source_hash = "28ccbba294c110503b982dd3fb21643a1b6307a50dc3d9ed07e80ac1170ad4ca"
+source_hash = "5342cee6782a8f5bd191bc488a1caaa61630f9d5138b4ea8c26683c52999fcfe"
 reference_hash = "784839c2284298c2f5ac0625114ef94ea4e3aab907e304d92655b92afdb5f463"
 reference_size = "2309"
 headers_hash = "dad738406fee1a26cb4cd5d92e61b051462c6e64aee78d6c6252d483bae36e83"
@@ -700918,15 +700918,15 @@ module = "GOLDTL"
 va = "0x487f90"
 context_hash = ""
 defines = "(none)"
-input_hash = "5e9319c0f7ff19b8f320f8aa98a9d6f6e1249372fd68fad6951e4bf46b8a4e10"
-aligned_pairs = 655
+input_hash = "1764b1f8c07c352740a6913f6c0d11807392e928f9da04bffaf3bc4b329871ed"
+aligned_pairs = 649
 target_instructions = 692
 candidate_instructions = 709
-hunks = 35
-similarity = 93.504639
+hunks = 45
+similarity = 92.648108
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T13:10:39+00:00"
+measured_at = "2026-12-17T14:10:49+00:00"
 
 [["GOLDTL.0x00487f90".status_history]]
 old_status = "STUB"
