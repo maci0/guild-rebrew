@@ -687757,10 +687757,10 @@ updated_by = "test"
 updated_at = "2026-12-17T11:42:02+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 95.442359
+similarity = 96.921017
 
 ["GOLDTL.0x004ff8f0".verification]
-source_hash = "4b76d37074d4aaddfddf4b24b7338822bb62eab801b97d1d08caa77c19f1fedc"
+source_hash = "e022078748e49db22751e0b7d33828b6528da610326773d42f160cbae2d9e3ae"
 reference_hash = "a569c84b0b7d9c625af25c82fd9d22a25bda47367a1ad4a9298eef178083a4aa"
 reference_size = "1179"
 headers_hash = "d6b1206480530e54153d882d112c710aa8e784a9505ae48d017132a8c6e4f8e9"
@@ -687771,15 +687771,15 @@ module = "GOLDTL"
 va = "0x4ff8f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "cab8569ac20f238019272359f30c1f443f42c9a6ad3b1007ea57a5a39c1e1469"
-aligned_pairs = 356
+input_hash = "3b29b0b069092017a7ca65ce68a0cae127ff3bfc7aa7ce010b4071ee7e20bd2d"
+aligned_pairs = 362
 target_instructions = 374
-candidate_instructions = 372
-hunks = 17
-similarity = 95.442359
+candidate_instructions = 373
+hunks = 11
+similarity = 96.921017
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:42:02+00:00"
+measured_at = "2026-12-17T12:31:02+00:00"
 
 [["GOLDTL.0x004ff8f0".status_history]]
 old_status = "STUB"
@@ -854544,36 +854544,36 @@ changed_at = "2026-12-04T13:29:40.843602+00:00"
 updated_by = "test"
 ["GOLD.0x004fd120"]
 size = 1179
-updated_by = "verify"
-updated_at = "2026-12-03T06:11:33+00:00"
+updated_by = "test"
+updated_at = "2026-12-17T12:31:06+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
 name = "gm_MaintainNpcPopulation"
 symbol = "_gm_MaintainNpcPopulation"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 67.539267
+status = "NEAR_MATCHING"
+similarity = 96.921017
 
 ["GOLD.0x004fd120".verification]
-source_hash = "cfcb9d411a79b4553e200f75a200ffed325e982d8761811272f28ccbfcde7d4b"
+source_hash = "e022078748e49db22751e0b7d33828b6528da610326773d42f160cbae2d9e3ae"
 reference_hash = "baae420abc5e8a44e998ffd68e3b45405d09631818063f27815835dad07a8711"
 reference_size = "1179"
-headers_hash = "3b3816fe3094b37bda1e530f0f643d898820bfcf725518aa56a2ca743187c68f"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "d6b1206480530e54153d882d112c710aa8e784a9505ae48d017132a8c6e4f8e9"
+compiler_hash = "0c0fe776cfd6bf9b06984bdc036a52c75ced0d0d8f8ab7ffa76ab117d18ca8d7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4fd120"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "702113cb6ee3e52281347254d1e62847c9502fafe8d2361598af6d9e80bebb68"
-aligned_pairs = 258
+input_hash = "a1aa8380d2e489a0c8c63254e2a5b6ea03c34bc15486bbe728a6a73cc1dc3027"
+aligned_pairs = 362
 target_instructions = 374
-candidate_instructions = 390
-hunks = 75
-similarity = 67.539267
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:31+00:00"
+candidate_instructions = 373
+hunks = 11
+similarity = 96.921017
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T12:31:06+00:00"
 
 [["GOLD.0x004fd120".binding_history]]
 action = "retire"
@@ -854640,6 +854640,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c"
 name = "gm_MaintainNpcPopulation"
 symbol = "_gm_MaintainNpcPopulation"
 kind = "FUNCTION"
+
+[["GOLD.0x004fd120".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T12:31:06.851331+00:00"
+updated_by = "test"
 ["GOLD.0x0050dc30"]
 size = 1180
 updated_by = "rehome"
@@ -1008179,32 +1008185,39 @@ name = "gm_MaintainNpcPopulation"
 kind = "FUNCTION"
 symbol = "_gm_MaintainNpcPopulation"
 size = 1179
-status = "SIZE_MISMATCH"
-similarity = 67.539267
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+status = "NEAR_MATCHING"
+similarity = 96.921017
+updated_by = "test"
+updated_at = "2026-12-17T12:31:10+00:00"
 
 ["GOLDDETL.0x004eb300".verification]
-source_hash = "cfcb9d411a79b4553e200f75a200ffed325e982d8761811272f28ccbfcde7d4b"
+source_hash = "e022078748e49db22751e0b7d33828b6528da610326773d42f160cbae2d9e3ae"
 reference_hash = "418521af5f55cd592883ac297bdc157c97a17dc8bfb3a54e3950e454389a6287"
 reference_size = "1179"
-headers_hash = "3b3816fe3094b37bda1e530f0f643d898820bfcf725518aa56a2ca743187c68f"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "d6b1206480530e54153d882d112c710aa8e784a9505ae48d017132a8c6e4f8e9"
+compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4eb300"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "41a2478a99b3175a9efe698d7abaa6e5e02d6e1138888228ef405695ff698df2"
-aligned_pairs = 258
+input_hash = "6356ada5590e2f563356c2eb48d0d77899512a214c735e9e7d57a9d37d78630c"
+aligned_pairs = 362
 target_instructions = 374
-candidate_instructions = 390
-hunks = 75
-similarity = 67.539267
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:38+00:00"
+candidate_instructions = 373
+hunks = 11
+similarity = 96.921017
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-17T12:31:10+00:00"
+
+
+[["GOLDDETL.0x004eb300".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-17T12:31:10.491683+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004f2dd0"]
 file = "src/Develop/DieGildeAddOn/game/gm_MapEntityToCategorySlot.c"
 name = "gm_MapEntityToCategorySlot"

@@ -25,12 +25,10 @@ extern unsigned char g_entity_base[];
 /* ADDRESS: GOLDDETL 0x004eb300 */
 void gm_MaintainNpcPopulation(void)
 {
-	unsigned short _mk_97 = 0xffff;
 	ENTITY_SLOT* q;
 	BOOL tmp;
 	unsigned char* s;
 	ENTITY_SLOT* p;
-	unsigned char _mk_4;
 	unsigned char* e;
 	unsigned char fifteen;
 	int active;
@@ -42,14 +40,13 @@ void gm_MaintainNpcPopulation(void)
 	int val;
 	int syncVal;
 	int initFlag;
-	_mk_4 = -1;
 
 	count ^= count;
-	top = 8;
+	top = 0;
 	active = 0;
 	s = g_slot_table;
 	while ((int) s < ADDR_85A0A0) {
-		if (*(short*) s != -1 && s[8]) {
+		if (*(unsigned short*) s != 0xffff && s[8]) {
 			active++;
 		}
 		s += 0x21c;
@@ -59,7 +56,7 @@ void gm_MaintainNpcPopulation(void)
 	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
-		if (*(short*) e == -1 || !e[8] || e[2] != 3) {
+		if (*(unsigned short*) e == 0xffff || !e[8] || e[2] != 3) {
 			goto cont2;
 		}
 		if (*(unsigned short*) (e + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c) && (float) active < 652.8f) {
@@ -79,7 +76,7 @@ void gm_MaintainNpcPopulation(void)
 	s = (unsigned char*) ((int) g_slot_table + 2);
 	do {
 		e = s - 2;
-		if (*(short*) e == _mk_4 || e[8] <= 1) {
+		if (*(unsigned short*) e == 0xffff || e[8] <= 1) {
 			goto cont3;
 		}
 		if ((float) active > 652.8f && e[2] == 8) {
