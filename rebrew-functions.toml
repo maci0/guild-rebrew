@@ -1135350,35 +1135350,6 @@ kind = "LIBRARY"
 name = "AIL_shutdown"
 symbol = "_AIL_shutdown@0"
 
-["GOLDTL.0x0057d250"]
-size = 3288
-updated_by = "test"
-updated_at = "2026-12-08T14:47:44+00:00"
-status = "STUB"
-similarity = 15.369554576603035
-
-["GOLDTL.0x0057d250".verification]
-source_hash = "065e560a8cca9603bec785a34f47b0269069f1c52bb380d1af4a260b8f617376"
-reference_hash = "0aa295186fbd371b93e8be9b58b131ade6878ead0c1d67fc2392fff7c95b79f5"
-reference_size = "3288"
-headers_hash = "add470e7c974308cb0b6342e0e51ac969a05739adde56f610c94e5472fc785d3"
-compiler_hash = "fb8de428175a9778f1a08b8b0a0562e0ae81425dedf3d562d00322383393d65b"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x57d250"
-context_hash = ""
-defines = "(none)"
-input_hash = "146f6c47efa075e0d5c445ebc869bd191a396e9d547a120d04137f33993a8428"
-aligned_pairs = 157
-target_instructions = 1062
-candidate_instructions = 981
-hunks = 148
-similarity = 15.369554576603035
-status = "STUB"
-writer = "test"
-measured_at = "2026-12-08T14:47:44+00:00"
-
 ["GOLD.0x004067f0"]
 size = 629
 updated_by = "blocker"
